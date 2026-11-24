@@ -20,8 +20,8 @@ namespace Necrocis
         float IItemCompanionOwner.GuardianOrganOrbitRadius => guardianOrganOrbitRadius;
         float IItemCompanionOwner.GuardianOrganBlockRadius => guardianOrganBlockRadius;
         float IItemCompanionOwner.GuardianOrganCooldown => ((IItemCombatSettings)this).guardianOrganCooldown;
-        EnemyController IItemCompanionOwner.FindClosestEnemy(Vector3 center,float radius)
-            => Queries.FindClosestEnemy(center,radius);
+        EnemyController IItemCompanionOwner.FindClosestEnemy(Vector3 center, float radius, bool preferNormal)
+            => Queries.FindClosestEnemy(center, radius, preferNormal: preferNormal);
         float IItemCompanionOwner.GetCompanionBaseDamage() => Queries.GetCompanionBaseDamage();
         Vector3 IItemCompanionOwner.GetPlayerVisualCenter() => GetPlayerVisualCenter();
         void IItemCompanionOwner.ReleaseBioSummon(PlayerBioSummon summon) => ReleaseBioSummon(summon);

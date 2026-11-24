@@ -28,6 +28,7 @@ namespace Necrocis
         public int bloodContractMaxHealthGainCount { get; internal set; }
         public float bloodDroneDamageMultiplier { get; internal set; }
         public float bloodDroneFireInterval { get; internal set; }
+        public float bloodDroneTargetRadius { get; internal set; }
         public float bloodPressurePerTenPercentMissingAdd { get; internal set; }
         public float bloodflowAccelerationAttackSpeedBonus { get; internal set; }
         public float bloodflowAccelerationRadius { get; internal set; }

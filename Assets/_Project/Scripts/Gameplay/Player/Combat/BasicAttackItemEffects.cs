@@ -44,7 +44,7 @@ namespace Necrocis
         float GetAccuracyPenaltyAngle();
         float GetAttackCooldownMultiplier(bool meleeAttack = false);
         Vector3 ResolveBeamDirection(Vector3 direction, float range);
-        void ApplyBeamExplosion(Vector3 center, EnemyController primary, float sourceDamage);
+        void ApplyBeamExplosion(Vector3 center, EnemyController primary, float sourceDamage, Vector3? beamContact = null);
         float GetBackShotDamageMultiplier();
         int GetForwardProjectileCount();
         float GetForwardProjectileDamageMultiplier(int projectileCount);

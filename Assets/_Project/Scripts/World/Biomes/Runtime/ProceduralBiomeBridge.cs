@@ -166,6 +166,8 @@ namespace Necrocis
             var merchantSpawner = WorldMerchantSpawner.Ensure(this);
             merchantSpawner?.SpawnNow();
             WorldRecoveryPlacement.SpawnForBiome(this, mapGenerator, merchantSpawner);
+            if (config.spawnWorldItems && biomeType != BiomeType.None)
+                gameObject.AddComponent<GoldenVessel>().Initialize(this, mapGenerator, merchantSpawner);
             context.MarkEncounterPrepared();
         }
 

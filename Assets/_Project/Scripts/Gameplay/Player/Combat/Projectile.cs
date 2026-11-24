@@ -21,7 +21,6 @@ namespace Necrocis
         private const int HitBufferSize = 8;
         private const int ExplosionBufferSize = 24;
         private const int ObstacleHitBufferSize = 12;
-        private const string ExplosionVisualPoolName = "Projectile.ExplosiveBloodCellVisual";
 
         [SerializeField] private float speed = 15f;
         [SerializeField] private float lifeTime = 3f;
@@ -700,7 +699,7 @@ namespace Necrocis
             float explosionDamage = Mathf.Max(0f, sourceDamage * effects.GetExplosionDamageMultiplier());
             ResidueRubble.HitArea(transform.position, radius, Vector3.forward, 180, explosionDamage, targetMask, propAttackToken);
             if (!IsCurrentFlight(generation)) return;
-            SpawnExplosionVisual(transform.position, radius);
+            ExplosiveBloodCellVfx.Play(transform.position, radius);
             if (!IsCurrentFlight(generation)) return;
             for (int i = 0; i < hitCount; i++)
             {
@@ -726,20 +725,6 @@ namespace Necrocis
                 effects.ApplyCommonOnHitEffects(enemy, appliedExplosionDamage, transform.position, hitLife.Generation);
                 if (!IsCurrentFlight(generation)) return;
             }
-        }
-
-        private static void SpawnExplosionVisual(Vector3 center, float radius)
-        {
-            Sprite effectSprite = TextureSpriteCache.LoadResourceSprite("ItemEffects/explosive_blood_cell_effect");
-            ItemEffectVisuals.SpawnPooledCircleVisual(
-                ExplosionVisualPoolName,
-                "ExplosiveBloodCellFx",
-                new Vector3(center.x, center.y + 0.08f, center.z),
-                Mathf.Max(0.2f, radius * 2f * 0.85f),
-                effectSprite != null ? Color.white : new Color(1f, 0.26f, 0.12f, 0.55f),
-                5100,
-                0.2f,
-                effectSprite);
         }
 
         private float GetRemainingRange()

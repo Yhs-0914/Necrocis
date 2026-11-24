@@ -607,14 +607,15 @@ namespace Necrocis
             origin += forward * projectileSpawnOffset;
             origin.y += projectileSpawnHeight + projectileSpawnExtraHeight + beamHeightOffset;
 
-            Vector3 end = origin + forward * Mathf.Max(0.5f, range);
+            float beamLength = Mathf.Max(0.5f, range);
+            Vector3 end = origin + forward * beamLength;
             float radius = HasItemEffects ? itemEffects.BeamRadius : 0.8f;
             float halfHeight = Mathf.Max(0.05f, beamVerticalHalfHeight);
             SpawnBeamVisual(origin, end, radius);
             ResidueRubble.HitAlongSegment(origin, end, radius, damage, rangedTargetMask, ResidueRubble.NextAttackToken());
 
             var hits=EnemyHitSnapshot.Box((origin+end)*.5f,
-                new Vector3(radius,halfHeight+radius,Vector3.Distance(origin,end)*.5f+radius),Quaternion.LookRotation(forward),
+                new Vector3(radius,halfHeight+radius,beamLength*.5f+radius),Quaternion.LookRotation(forward),
                 rangedTargetMask,QueryTriggerInteraction.Collide,ref beamOverlapResults);
             var hitData=hits;
             int hitCount=hits.Length;
@@ -650,7 +651,8 @@ namespace Necrocis
                         splitTriggered = true;
                         itemEffects.SpawnSplitProjectiles(hitPosition, forward, damage, rangedTargetMask, range);
                     }
-                    itemEffects.ApplyBeamExplosion(hitPosition, enemy, damage);
+                    float distanceAlongBeam = Mathf.Clamp(Vector3.Dot(hitPosition - origin, forward), 0f, beamLength);
+                    itemEffects.ApplyBeamExplosion(hitPosition, enemy, damage, origin + forward * distanceAlongBeam);
                 }
             }
         }

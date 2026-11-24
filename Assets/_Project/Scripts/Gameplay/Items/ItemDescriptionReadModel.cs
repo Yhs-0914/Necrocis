@@ -65,7 +65,7 @@ namespace Necrocis
                 case PlayerItemIds.SplitRegenerationId: return approved;
                 case PlayerItemIds.InfectedHostId: return $"일반 적 처치 시 {P(Mathf.Clamp01(values.infectedHostChance))}% 확률로 {F(Mathf.Max(.1f,values.infectedHostLifetime))}초간 공격력의 {P(Mathf.Max(.05f,values.infectedHostDamageMultiplier))}% 피해를 주는 아군 생성 (최대 {F(Mathf.Max(1,values.infectedHostMaxAllies))}명)";
                 case PlayerItemIds.SporeColonyId: return $"{F(Mathf.Max(.1f,values.sporeSpawnInterval))}초마다 적에게 달려드는 포자 소환 ({F(Mathf.Max(.1f,values.sporeLifetime))}초 유지, 공격력의 {P(Mathf.Max(.05f,values.sporeDamageMultiplier))}% 피해)";
-                case PlayerItemIds.BloodDroneId: return $"{F(Mathf.Max(.1f,values.bloodDroneFireInterval))}초마다 가까운 적에게 공격력의 {P(Mathf.Max(.05f,values.bloodDroneDamageMultiplier))}% 피해";
+                case PlayerItemIds.BloodDroneId: return $"{F(Mathf.Max(.1f,values.bloodDroneFireInterval))}초마다 드론 반경 {F(Mathf.Max(.1f,values.bloodDroneTargetRadius))} 안의 적에게 유도 혈탄 발사 (공격력의 {P(Mathf.Max(.05f,values.bloodDroneDamageMultiplier))}% 피해, 가까운 일반 적 우선)";
                 case PlayerItemIds.GuardianOrganId: return $"플레이어 주변을 맴돌며 {F(Mathf.Max(.1f,values.guardianOrganCooldown))}초마다 적 투사체 하나 방어";
                 case PlayerItemIds.TentacleColonyId: return $"{F(Mathf.Max(.1f,values.tentacleBindInterval))}초마다 적 {F(Mathf.Max(1,values.tentacleMaxTargets))}명에게 {F(Mathf.Max(.1f,values.tentacleBindDuration))}초간 {P(Mathf.Clamp01(values.tentacleSlowRatio))}% 둔화와 공격력의 {P(Mathf.Max(0f,values.tentacleDamageMultiplier))}% 피해";
                 case PlayerItemIds.ElectricNeuralNetworkId: return approved;

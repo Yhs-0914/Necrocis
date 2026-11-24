@@ -34,10 +34,9 @@ namespace Necrocis
         void TakeDamage(float amount,HealthEffectSource source);
         void ApplyBypassDamage(float amount,HealthEffectSource source);
         HealthEffectSource GetItemHealthEffectSource(string id,string effect);
-        Vector3 GetPlayerVisualCenter();
-        void SpawnLineVisual(string objectName,Vector3 start,Vector3 end,Color startColor,Color endColor,float startWidth,float endWidth,float duration,string textureResourcePath=null,int sortingOrder=5230);
+        void SpawnTentacleStrikeVisual(Vector3 hitPosition);
         void SpawnOverheatExplosionVisual();
-        void SpawnTentacleBindVisual(Vector3 position,float duration);
+        void SpawnTentacleBindVisual(EnemyHitLife target, float duration);
         void ClearPlateletMembraneOutline();
         void UpdatePlateletMembraneOutline();
         void ClearKillChainStatBuff(object source,ref float value);

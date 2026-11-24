@@ -50,10 +50,11 @@ namespace Necrocis
             return aimed.normalized;
         }
 
-        public void ApplyBeamExplosion(Vector3 center, EnemyController primary, float sourceDamage)
+        public void ApplyBeamExplosion(Vector3 center, EnemyController primary, float sourceDamage, Vector3? beamContact)
         {
             if (!ownership.HasExplosiveBloodCell) return;
             float radius = GetExplosionRadius();
+            ExplosiveBloodCellVfx.Play(center, radius, beamContact);
             float damage = sourceDamage * GetExplosionDamageMultiplier();
             HealthEffectSource source = host.GetItemHealthEffectSource(ExplosiveBloodCellId, "beam-explosion");
             using var targets = EnemyHitLife.CaptureOwned(EnemyController.ActiveEnemyControllers);
@@ -650,20 +651,7 @@ namespace Necrocis
                 enemy.TakeDamage(adjustedDamage, source);
                 TryApplyPostDamageExecutionInstinct(enemy, adjustedDamage, hitLife.Generation);
                 ApplyCommonOnHitEffects(enemy, adjustedDamage, hitPosition, hitLife.Generation);
-                Vector3 tentacleStart = host.GetPlayerVisualCenter();
-                Vector3 tentacleEnd = enemy.transform.position + Vector3.up * 0.4f;
-                Vector3 tentacleMidpoint = (tentacleStart + tentacleEnd) * 0.5f;
-                Vector3 extendedHalfLength = (tentacleEnd - tentacleStart) * 0.625f;
-                host.SpawnLineVisual(
-                    "OrganTentacleStrike",
-                    tentacleMidpoint - extendedHalfLength,
-                    tentacleMidpoint + extendedHalfLength,
-                    Color.white,
-                    Color.white,
-                    0.52f,
-                    0.24f,
-                    0.2f,
-                    OrganTentacleEffectPath);
+                host.SpawnTentacleStrikeVisual(hitPosition);
                 hitCount++;
             }
         }
@@ -826,6 +814,5 @@ namespace Necrocis
             randomEnemyCandidates.Clear();
             return selected;
         }
-        private const string OrganTentacleEffectPath = "ItemEffects/organ_tentacle_effect";
     }
 }

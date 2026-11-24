@@ -30,6 +30,7 @@ namespace Necrocis
             bloodContractMaxHealthGainCount = bloodContractMaxHealthGainCount,
             bloodDroneDamageMultiplier = bloodDroneDamageMultiplier,
             bloodDroneFireInterval = bloodDroneFireInterval,
+            bloodDroneTargetRadius = bloodDroneTargetRadius,
             bloodPressurePerTenPercentMissingAdd = bloodPressurePerTenPercentMissingAdd,
             bloodflowAccelerationAttackSpeedBonus = bloodflowAccelerationAttackSpeedBonus,
             bloodflowAccelerationRadius = bloodflowAccelerationRadius,

@@ -358,6 +358,7 @@ namespace Necrocis
                     continue;
                 }
 
+                var targetLife = new EnemyHitLife(enemy);
                 EnemyStatusEffectController status = queries.EnsureStatusController(enemy);
                 status?.ApplyMoveSpeedSlow(Mathf.Clamp01(settings.tentacleSlowRatio), Mathf.Max(0.1f, settings.tentacleBindDuration));
                 if (damage > 0f)
@@ -365,7 +366,7 @@ namespace Necrocis
                     enemy.TakeDamage(damage, source);
                 }
 
-                host.SpawnTentacleBindVisual(enemy.transform.position, Mathf.Max(0.1f, settings.tentacleBindDuration));
+                host.SpawnTentacleBindVisual(targetLife, Mathf.Max(0.1f, settings.tentacleBindDuration));
             }
         }
     }

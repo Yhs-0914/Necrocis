@@ -73,21 +73,17 @@ namespace Necrocis
         private const string OverheatExplosionVisualPoolName = "PlayerItem.OverheatExplosionVisual";
         private const string SporeBurstVisualPoolName = "PlayerItem.SporeBurstVisual";
         private const string GuardianBlockVisualPoolName = "PlayerItem.GuardianBlockVisual";
-        private const string TentacleBindVisualPoolName = "PlayerItem.TentacleBindVisual";
         private const string LineVisualPoolName = "PlayerItem.LineVisual";
         private const string BloodDronePoolName = "PlayerItem.BloodDrone";
         private const string GuardianOrganPoolName = "PlayerItem.GuardianOrgan";
         private const string BloodDroneProjectilePoolName = "PlayerItem.BloodDroneProjectile";
         private const string BioSummonPoolName = "PlayerItem.BioSummon";
         private const string OverheatedOrganEffectPath = "ItemEffects/overheated_organ_effect";
-        private const string OrganTentacleEffectPath = "ItemEffects/organ_tentacle_effect";
         private const string PlateletMembraneEffectPath = "ItemEffects/platelet_membrane_effect";
         private const string InfectedHostEffectPath = "ItemEffects/infected_host_effect";
         private const string SporeColonyEffectPath = "ItemEffects/spore_colony_effect";
         private const string BloodDroneEffectPath = "ItemEffects/blood_drone_effect";
         private const string GuardianOrganEffectPath = "ItemEffects/guardian_organ_effect";
-        private const string TentacleColonyEffectPath = "ItemEffects/tentacle_colony_effect";
-        private const string TentacleColonyConnectionEffectPath = "ItemEffects/tentacle_colony_connection_effect";
         private const string ElectricNeuralNetworkEffectPath = "ItemEffects/electric_neural_network_effect";
         private const string InfectionTransferenceEffectPath = "ItemEffects/infection_transference_effect";
         private const string ParasiticBombEffectPath = "ItemEffects/parasitic_bomb_effect";
@@ -581,7 +577,8 @@ namespace Necrocis
         private void UpdateDefensiveStates()
             => Timed.UpdateDefensiveStates();
         public Vector3 ResolveBeamDirection(Vector3 direction, float range) => Attack.ResolveBeamDirection(direction, range);
-        public void ApplyBeamExplosion(Vector3 center, EnemyController primary, float sourceDamage) => Attack.ApplyBeamExplosion(center, primary, sourceDamage);
+        public void ApplyBeamExplosion(Vector3 center, EnemyController primary, float sourceDamage, Vector3? beamContact = null)
+            => Attack.ApplyBeamExplosion(center, primary, sourceDamage, beamContact);
 
         public int GetForwardProjectileCount()
             => Attack.GetForwardProjectileCount();
@@ -897,34 +894,6 @@ namespace Necrocis
             => Companions.SpawnBioSummon(kind, position, sprite, attackSprites, visualScale, color, damage, lifetime, searchRadius, attackRadius, attackInterval, destroyOnAttack);
         private void ApplyTentacleBind()
             => Companions.ApplyTentacleBind();
-
-        private void SpawnTentacleBindVisual(Vector3 targetPosition, float duration)
-        {
-            Vector3 anchorPosition = GetPlayerVisualCenter() + Vector3.up * 0.15f;
-
-            SpawnPooledCircleVisual(
-                TentacleBindVisualPoolName,
-                "TentacleColonyBind",
-                targetPosition + Vector3.up * 0.4f,
-                1.45f,
-                Color.white,
-                5225,
-                duration,
-                TextureSpriteCache.LoadResourceSprite(TentacleColonyEffectPath));
-
-            SpawnLineVisual(
-                "TentacleColonyLine",
-                anchorPosition,
-                targetPosition + Vector3.up * 0.35f,
-                Color.white,
-                Color.white,
-                0.32f,
-                0.2f,
-                duration,
-                TentacleColonyConnectionEffectPath,
-                4900);
-
-        }
 
         private void CleanupBioSummonList()
             => Companions.CleanupBioSummonList();
@@ -1412,7 +1381,7 @@ namespace Necrocis
                 TextureSpriteCache.LoadResourceSprite(OverheatedOrganEffectPath));
         }
 
-        private Vector3 GetPlayerVisualCenter()
+        internal Vector3 GetPlayerVisualCenter()
         {
             SpriteRenderer renderer = FindPlayerSpriteRenderer();
             if (renderer != null && renderer.sprite != null)

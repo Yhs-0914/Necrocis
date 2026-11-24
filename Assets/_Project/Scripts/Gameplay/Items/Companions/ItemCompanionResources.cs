@@ -6,7 +6,6 @@ namespace Necrocis
         internal const string OverheatExplosionVisualPoolName = "PlayerItem.OverheatExplosionVisual";
         internal const string SporeBurstVisualPoolName = "PlayerItem.SporeBurstVisual";
         internal const string GuardianBlockVisualPoolName = "PlayerItem.GuardianBlockVisual";
-        internal const string TentacleBindVisualPoolName = "PlayerItem.TentacleBindVisual";
         internal const string LineVisualPoolName = "PlayerItem.LineVisual";
         internal const string BloodDronePoolName = "PlayerItem.BloodDrone";
         internal const string GuardianOrganPoolName = "PlayerItem.GuardianOrgan";

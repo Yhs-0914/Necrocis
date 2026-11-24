@@ -68,7 +68,6 @@ namespace Necrocis
                 || terrain.Data.GetCell(cell.x, cell.y).HasLava))
                 || (merchant != null && merchant.Merchant != null && (merchant.Merchant.Cell - cell).sqrMagnitude < 36)
                 || System.Array.Exists(recoveryCells, other => (other - cell).sqrMagnitude < 36);
-            var target = entrance + Vector2Int.right * 10;
             var candidates = MerchantPlacement.FindCandidates(biome.MapWidth, biome.MapHeight, entrance,
                 merchant?.BossArea, Walkable, biome.CanStepBetweenHeights, Excluded);
             if (candidates.Count == 0)
@@ -77,7 +76,8 @@ namespace Necrocis
                 fieldBoxHandled = true;
                 return;
             }
-            var spot = candidates.OrderBy(candidate => (candidate.Cell - target).sqrMagnitude).First().Cell;
+            int boxSeed = unchecked(biome.Seed * 397 ^ (int)biome.BiomeType ^ 0x424F58);
+            var spot = candidates[new System.Random(boxSeed).Next(candidates.Count)].Cell;
             var position = biome.GridToWorldWithHeight(spot.x, spot.y, itemGroundOffset);
             var reward = existing ?? PrepareReward(id, null, position);
             if (existing != null)

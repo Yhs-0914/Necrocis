@@ -19,7 +19,33 @@ namespace Necrocis
         private BoxCollider hitCollider;
         private float expiresAt;
         private int remainingHits;
+        private float fieldHealth;
         private bool landed, released;
+        private System.Action onFieldPropBroken;
+        private System.Action<bool> onFieldPropHit;
+        private bool CanReceiveHit => IsBlocking || (onFieldPropBroken != null && isActiveAndEnabled && !released);
+
+        // Field props share weapon hit detection without participating in movement blocking.
+        public static void CreateFieldTarget(Transform parent, Vector3 position, float health, System.Action onBroken,
+            System.Action<bool> onHit = null)
+        {
+            var go = new GameObject("Breakable field target");
+            go.transform.SetParent(parent, false);
+            go.transform.position = position;
+            var prop = go.AddComponent<ResidueRubble>();
+            prop.onFieldPropBroken = onBroken;
+            prop.onFieldPropHit = onHit;
+            prop.forward = Vector3.forward;
+            prop.right = Vector3.right;
+            prop.halfSize = Vector2.one;
+            prop.fieldHealth = health;
+            prop.hitCollider = go.AddComponent<BoxCollider>();
+            prop.hitCollider.isTrigger = true;
+            prop.hitCollider.size = new Vector3(2f, 2f, 2f);
+            prop.hitCollider.center = Vector3.up * .7f;
+            Active.Add(prop);
+        }
+
         public bool IsBlocking => landed && !released && gameObject.activeInHierarchy && lifetime != null && lifetime.IsCurrent(generation);
         public Vector2 Footprint => halfSize * 2;
         public int RemainingHits => remainingHits;
@@ -95,15 +121,22 @@ namespace Necrocis
 
         private void Update()
         {
-            if (released) return;
+            if (released || onFieldPropBroken != null) return;
             if (lifetime == null || !lifetime.IsCurrent(generation) || (landed && Time.time >= expiresAt)) Release();
         }
 
         public bool ApplyPlayerHit(float damage, int attackToken)
         {
-            if (!IsBlocking || !MonsterBalanceNumbers.Positive(damage) || !receivedAttacks.Add(attackToken)) return false;
-            remainingHits--;
-            if (remainingHits <= 0) Release();
+            if (!CanReceiveHit || !MonsterBalanceNumbers.Positive(damage) || !receivedAttacks.Add(attackToken)) return false;
+            if (onFieldPropBroken != null)
+            {
+                fieldHealth -= damage;
+                onFieldPropHit?.Invoke(fieldHealth <= 0f);
+                if (fieldHealth > 0f) return true;
+                Release();
+                onFieldPropBroken();
+            }
+            else if (--remainingHits <= 0) Release();
             return true;
         }
 
@@ -184,7 +217,7 @@ namespace Necrocis
             for (int i = Active.Count - 1; i >= 0; i--)
             {
                 ResidueRubble prop = Active[i];
-                if (prop == null || !prop.IsBlocking || (mask.value & (1 << prop.gameObject.layer)) == 0) continue;
+                if (prop == null || !prop.CanReceiveHit || (mask.value & (1 << prop.gameObject.layer)) == 0) continue;
                 if (CrossesRectangle(prop.Local(from), prop.Local(to), prop.halfSize + Vector2.one * Mathf.Max(0, radius)))
                     prop.ApplyPlayerHit(damage, attackToken);
             }
@@ -195,7 +228,7 @@ namespace Necrocis
             for (int i = Active.Count - 1; i >= 0; i--)
             {
                 ResidueRubble prop = Active[i];
-                if (prop == null || !prop.IsBlocking || (mask.value & (1 << prop.gameObject.layer)) == 0) continue;
+                if (prop == null || !prop.CanReceiveHit || (mask.value & (1 << prop.gameObject.layer)) == 0) continue;
                 Vector2 local = prop.Local(center);
                 Vector2 closest = new Vector2(Mathf.Clamp(local.x, -prop.halfSize.x, prop.halfSize.x), Mathf.Clamp(local.y, -prop.halfSize.y, prop.halfSize.y));
                 if ((local - closest).sqrMagnitude > radius * radius) continue;

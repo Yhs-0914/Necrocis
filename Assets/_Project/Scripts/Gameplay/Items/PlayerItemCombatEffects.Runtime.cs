@@ -69,11 +69,11 @@ namespace Necrocis
             if(coordinator!=null)coordinator.ApplyBypassDamage(amount,source);
             else playerStats.TakeDamage(amount,source);
         }
-        Vector3 IItemCombatHost.GetPlayerVisualCenter()=>GetPlayerVisualCenter();
-        void IItemCombatHost.SpawnLineVisual(string name,Vector3 start,Vector3 end,Color first,Color last,float firstWidth,float lastWidth,float duration,string texture,int sorting)
-            =>SpawnLineVisual(name,start,end,first,last,firstWidth,lastWidth,duration,texture,sorting);
+        void IItemCombatHost.SpawnTentacleStrikeVisual(Vector3 hitPosition)
+            => ItemTentacleVfx.PlayStrike(this, hitPosition);
         void IItemCombatHost.SpawnOverheatExplosionVisual()=>SpawnOverheatExplosionVisual();
-        void IItemCombatHost.SpawnTentacleBindVisual(Vector3 position,float duration)=>SpawnTentacleBindVisual(position,duration);
+        void IItemCombatHost.SpawnTentacleBindVisual(EnemyHitLife target, float duration)
+            => ItemTentacleVfx.PlayBind(this, target, duration);
         void IItemCombatHost.ClearPlateletMembraneOutline()=>ClearPlateletMembraneOutline();
         void IItemCombatHost.UpdatePlateletMembraneOutline()=>UpdatePlateletMembraneOutline();
         void IItemCombatHost.ClearKillChainStatBuff(object source,ref float value)=>ClearKillChainStatBuff(source,ref value);
