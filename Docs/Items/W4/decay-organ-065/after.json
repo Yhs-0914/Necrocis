@@ -1,0 +1,48 @@
+{
+    "status": "PASS",
+    "failure": "",
+    "unityVersion": "6000.3.9f1",
+    "projectRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+    "saveRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first/tmp/decayProbe-saves-339f35ba11cd45bf999a15802a817bbe",
+    "menuFrame": 6,
+    "hubFrame": 4105,
+    "finalFrame": 4135,
+    "checks": [
+        "actual MainMenu scene is active",
+        "fresh isolated save has no continue slot",
+        "New Game opens difficulty selection",
+        "Hub advances at least 30 frames",
+        "exactly one active player",
+        "Normal session restoration completed",
+        "Q and W actually hit",
+        "Q and W actually hit",
+        "Q and W actually hit",
+        "Q and W actually hit",
+        "Q and W actually hit",
+        "Q and W actually hit",
+        "Q and W actually hit"
+    ],
+    "consoleErrors": [],
+    "captures": [],
+    "description": "누적 전투 시간 90초마다 Q·W 기본 피해 +0.5(최대 +3). 전투를 벗어나면 남은 시간이 보존된다.",
+    "q": [
+        10.0,
+        10.0,
+        10.5,
+        11.0,
+        12.5,
+        13.0,
+        13.0
+    ],
+    "w": [
+        10.0,
+        10.0,
+        10.5,
+        11.0,
+        12.5,
+        13.0,
+        13.0
+    ],
+    "beforeIdle": 67.25,
+    "afterIdle": 67.25
+}

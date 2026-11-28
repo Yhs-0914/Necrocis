@@ -20,6 +20,7 @@ namespace Necrocis
         private static Texture2D particleTexture;
         private static Material particleMaterial;
         private static Material mistMaterial;
+        private static Material bloodCellBurstMaterial;
         private static Material lineMaterial;
 
         public static Sprite GetSoftCircleSprite()
@@ -480,6 +481,42 @@ namespace Necrocis
             }
 
             return lineMaterial;
+        }
+
+        internal static Material GetBloodCellBurstMaterial()
+        {
+            if (bloodCellBurstMaterial == null)
+                bloodCellBurstMaterial = CreateUnlitMaterial("BloodCellBurst", CreateBurstDropletTexture());
+            return bloodCellBurstMaterial;
+        }
+
+        // A transparent gutter keeps the point-filtered outline intact as each fleck rotates.
+        private static Texture2D CreateBurstDropletTexture()
+        {
+            string[] rows = {
+                "............", "....1.......", "....12......", ".....12.....",
+                ".....123....", "....12321...", "...1234321..", "..12344321..",
+                "..12344321..", "..12233321..", "...1223221..", "....12221...",
+                ".....111....", "............"
+            };
+            Color32[] inks = {
+                new(0, 0, 0, 0), new(99, 33, 51, 255), new(174, 48, 61, 255),
+                new(232, 76, 72, 255), new(255, 160, 119, 255)
+            };
+            var texture = new Texture2D(rows[0].Length, rows.Length, TextureFormat.RGBA32, false) {
+                name = "BloodCellBurstDroplet", filterMode = FilterMode.Point,
+                wrapMode = TextureWrapMode.Clamp, hideFlags = HideFlags.HideAndDontSave
+            };
+            var pixels = new Color32[texture.width * texture.height];
+            for (int y = 0; y < rows.Length; y++)
+            for (int x = 0; x < texture.width; x++)
+            {
+                char ink = rows[y][x];
+                pixels[(texture.height - y - 1) * texture.width + x] = inks[ink == '.' ? 0 : ink - '0'];
+            }
+            texture.SetPixels32(pixels);
+            texture.Apply(false, true);
+            return texture;
         }
 
         public static Material GetMistMaterial()

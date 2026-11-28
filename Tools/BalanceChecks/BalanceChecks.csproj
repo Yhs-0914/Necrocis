@@ -7,17 +7,42 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../../Assets/_Project/Scripts/Core/Stats/CharacterStats.cs" Link="Game/CharacterStats.cs" />
+    <Compile Include="../../Assets/_Project/Scripts/Core/Stats/HealthDeltaAccumulator.cs" Link="Game/HealthDeltaAccumulator.cs" />
+    <Compile Include="../../Assets/_Project/Scripts/Core/Stats/HealthEffectSource.cs" Link="Game/HealthEffectSource.cs" />
+    <Compile Include="../../Assets/_Project/Scripts/Core/Stats/PlayerItemStatDefinitions.cs" Link="Game/PlayerItemStatDefinitions.cs" />
     <Compile Include="../../Assets/_Project/Scripts/Core/Balance/MonsterDefinition.cs" Link="Game/MonsterDefinition.cs" />
     <Compile Include="../../Assets/_Project/Scripts/Core/Balance/CampaignRewardRules.cs" Link="Game/CampaignRewardRules.cs" />
     <Compile Include="../../Assets/_Project/Scripts/Gameplay/Items/PlayerStatItemCatalog.cs" Link="Game/PlayerStatItemCatalog.cs" />
-    <Compile Include="../../Assets/_Project/Scripts/Core/Balance/CampaignBalanceMetrics.cs" Link="Game/CampaignBalanceMetrics.cs" />
+    <Compile Include="../../Assets/_Project/Scripts/Gameplay/Items/PiercingItemCatalog.cs" Link="Game/PiercingItemCatalog.cs" />
+    <Compile Include="../../Assets/_Project/Scripts/Gameplay/Items/BeamItemCatalog.cs" Link="Game/BeamItemCatalog.cs" />
+    <Compile Include="../../Assets/_Project/Scripts/Gameplay/Items/SplitItemCatalog.cs" Link="Game/SplitItemCatalog.cs" />
+    <Compile Include="../../Assets/_Project/Scripts/Gameplay/Items/SlowItemCatalog.cs" Link="Game/SlowItemCatalog.cs" />
+    <Compile Include="../../Assets/_Project/Scripts/Gameplay/Items/BleedItemCatalog.cs" Link="Game/BleedItemCatalog.cs" />
+    <Compile Include="../../Assets/_Project/Scripts/Gameplay/Items/ShieldItemCatalog.cs" Link="Game/ShieldItemCatalog.cs" />
+    <Compile Include="../../Assets/_Project/Scripts/Gameplay/Items/RecoveryItemCatalog.cs" Link="Game/RecoveryItemCatalog.cs" />
+    <Compile Include="../../Assets/_Project/Scripts/Gameplay/Items/Runtime/PlateletMembraneRuntime.cs" Link="Game/PlateletMembraneRuntime.cs" />
+    <Compile Include="../../Assets/_Project/Scripts/Gameplay/Items/PoisonItemCatalog.cs" Link="Game/PoisonItemCatalog.cs" />
+    <Compile Include="../../Assets/_Project/Scripts/Gameplay/Items/WallReflectionCatalog.cs" Link="Game/WallReflectionCatalog.cs" />
+    <Compile Include="../../Assets/_Project/Scripts/Gameplay/Items/AcidItemCatalog.cs" Link="Game/AcidItemCatalog.cs" />
+    <Compile Include="../../Assets/_Project/Scripts/Gameplay/Items/ItemTierCatalog.cs" Link="Game/ItemTierCatalog.cs" />
+    <Compile Include="../../Assets/_Project/Scripts/Core/Contracts/CampaignBalanceMetrics.cs" Link="Game/CampaignBalanceMetrics.cs" />
+    <Compile Include="../../Assets/_Project/Scripts/Core/Contracts/PlayerItemIds.cs" Link="Game/PlayerItemIds.cs" />
+    <Compile Include="../../Assets/_Project/Scripts/Core/Contracts/CampaignRewardSaveData.cs" Link="Game/CampaignRewardSaveData.cs" />
+    <Compile Include="../../Assets/_Project/Scripts/Core/Contracts/SaveModels.cs" Link="Game/SaveModels.cs" />
+    <Compile Include="../../Assets/_Project/Scripts/Core/Contracts/SaveSchema.cs" Link="Game/SaveSchema.cs" />
+    <Compile Include="../../Assets/_Project/Scripts/Core/Contracts/SceneNames.cs" Link="Game/SceneNames.cs" />
+    <Compile Include="../../Assets/_Project/Scripts/Core/Contracts/BiomeEliteSaveData.cs" Link="Game/BiomeEliteSaveData.cs" />
+    <Compile Include="../../Assets/_Project/Scripts/Core/Contracts/StatRecipientContracts.cs" Link="Game/StatRecipientContracts.cs" />
+    <Compile Include="../../Assets/_Project/Scripts/Core/Contracts/JobType.cs" Link="Game/JobType.cs" />
+    <Compile Include="../../Assets/_Project/Scripts/Core/Contracts/LevelUpStatChoice.cs" Link="Game/LevelUpStatChoice.cs" />
     <Compile Include="../../Assets/_Project/Scripts/Core/Balance/MonsterProgressionProfile.cs" Link="Game/MonsterProgressionProfile.cs" />
     <Compile Include="../../Assets/_Project/Scripts/Core/Balance/MonsterBalanceResolver.cs" Link="Game/MonsterBalanceResolver.cs" />
     <Compile Include="../../Assets/_Project/Scripts/Core/Difficulty/DifficultyBalanceProfile.cs" Link="Game/DifficultyBalanceProfile.cs" />
-    <Compile Include="../../Assets/_Project/Scripts/Core/Types/BiomeType.cs" Link="Game/BiomeType.cs" />
+    <Compile Include="../../Assets/_Project/Scripts/Core/Contracts/BiomeType.cs" Link="Game/BiomeType.cs" />
     <Compile Include="../../Assets/_Project/Scripts/Gameplay/Player/Progression/LevelProgressionConfig.cs" Link="Game/LevelProgressionConfig.cs" />
     <Compile Include="../../Assets/_Project/Scripts/Gameplay/Player/Progression/LevelUpStatCatalog.cs" Link="Game/LevelUpStatCatalog.cs" />
     <Compile Include="../../Assets/_Project/Scripts/Gameplay/Player/Progression/LevelUpManager.cs" Link="Game/LevelUpManager.cs" />
+    <Compile Include="../../Assets/_Project/Scripts/Gameplay/Player/Progression/ProgressionPolicyBindings.cs" Link="Game/ProgressionPolicyBindings.cs" />
     <Compile Include="../../Assets/_Project/Scripts/Gameplay/Player/Combat/PlayerCombatCalculator.cs" Link="Game/PlayerCombatCalculator.cs" />
   </ItemGroup>
 </Project>

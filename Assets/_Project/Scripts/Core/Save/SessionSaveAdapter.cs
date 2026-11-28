@@ -40,6 +40,7 @@ namespace Necrocis
         internal void Capture(RunSaveData run)
         {
             run.player ??= new PlayerProgressSaveData();
+            source.ItemEffects?.SyncCombatRecovery();
             LevelUpManager.CaptureProgress(run.player);
 
             if (source.Stats != null)
@@ -88,6 +89,13 @@ namespace Necrocis
             }
 
             PlayerProgressSaveData progress = run.player ?? new PlayerProgressSaveData();
+            // Reserved volleys belong to the previous live session, not to the restored inventory.
+            player.GetComponent<PlayerAttack>()?.CancelReservedVolleys();
+            Projectile.ClearTransientFlightsForRestore(player.GetComponent<PlayerItemCombatEffects>());
+            // Ground fields are transient world effects, not saved inventory state.
+            var itemEffects = player.GetComponent<PlayerItemCombatEffects>();
+            itemEffects?.ClearAcidPuddles();
+            itemEffects?.ClearItemStatusesForRestore();
             // Start a new recipient/source life before any reset or item restoration.
             if (source.DamageCoordinator != null) source.DamageCoordinator.BeginLifetime();
             else playerStats.BeginHealthLifetime();

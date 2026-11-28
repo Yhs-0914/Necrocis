@@ -1,0 +1,149 @@
+{
+  "status": "PASS",
+  "dateKST": "2026-11-27",
+  "itemNumber": 57,
+  "id": "unstable_core",
+  "unity": "6000.3.9f1",
+  "dedicatedAssertions": 740,
+  "fieldAssertions": 24,
+  "acquisitionOrders": 58,
+  "normalSlotRestores": 11,
+  "distribution": {
+    "sampledWindows": 8192,
+    "min": 0.7000253796577454,
+    "max": 1.4999372959136963,
+    "mean": 1.1013901233673096,
+    "histogram": [
+      1011,
+      1028,
+      947,
+      1085,
+      1058,
+      1022,
+      1034,
+      1007
+    ]
+  },
+  "rollAfterContinue": {
+    "savedMultiplier": 1.4211922883987427,
+    "savedRemaining": 2.9000000000000004,
+    "restoredMultiplier": 1.4211922883987427,
+    "untilRealReroll": 2.9000000000000004,
+    "nextAfterRestoringSameSlot": [
+      1.3691596984863281,
+      1.1130810976028442,
+      1.230011224746704
+    ]
+  },
+  "fieldRolls": [
+    1.128594994544983,
+    0.7900210022926331,
+    1.0511958599090576,
+    0.9775024056434631
+  ],
+  "nativeHits": [
+    {
+      "attack": "basic/melee",
+      "seconds": 0.5,
+      "damage": 11.28594970703125
+    },
+    {
+      "attack": "basic/ranged",
+      "seconds": 1.7750000000000004,
+      "damage": 11.28594970703125
+    },
+    {
+      "attack": "basic/melee",
+      "seconds": 5.000000000000001,
+      "damage": 7.900209903717041
+    },
+    {
+      "attack": "basic/ranged",
+      "seconds": 5.175,
+      "damage": 11.28594970703125
+    },
+    {
+      "attack": "basic/ranged",
+      "seconds": 6.2749999999999995,
+      "damage": 7.900209903717041
+    },
+    {
+      "attack": "basic/melee",
+      "seconds": 15.0,
+      "damage": 9.7750244140625
+    },
+    {
+      "attack": "basic/ranged",
+      "seconds": 16.275000000000002,
+      "damage": 9.7750244140625
+    }
+  ],
+  "crossingShotLaunchSeconds": 4.8999999999999995,
+  "overdueBeamDamage": [
+    1.8000000715255737,
+    1.8231703042984009,
+    1.8000000715255737,
+    3.456537961959839
+  ],
+  "cardLayout": {
+    "1920x1080": {
+      "lines": 2,
+      "minimumSideMargin": 70.99993896484375
+    },
+    "1366x768": {
+      "lines": 2,
+      "minimumSideMargin": 73.962890625
+    }
+  },
+  "regressionAssertions": {
+    "proliferation050": 872,
+    "sustained": 126,
+    "eye053": 3751,
+    "hub-runtime": 27,
+    "description": 361,
+    "spasm056": 1347,
+    "rampage055": 715,
+    "overheat052": 542,
+    "beam-combat": 4642,
+    "itemReview": 122
+  },
+  "assetChecks": 206,
+  "balanceMathChecks": 6216,
+  "parserChecks": 57,
+  "approvedNumericFields": 65,
+  "hubDefaultDifferences": 0,
+  "fallbackDefaultDifferences": 0,
+  "staticNumericDifferences": 0,
+  "sourceSHA256": {
+    "Assets/_Project/Art/Generated/FinalBoss/FinalBossPlayerFallback.prefab": "37347a49c5d007a8bf217a358b8b7ced93c04a5c3747deb6dc10b91ba42391ee",
+    "Assets/_Project/Art/Images/Item/Icon/unstable_core.png": "8a21973f6b33c0c804ecadc57de86adb7366816f9f7a8129da83f8010c4399e7",
+    "Assets/_Project/Scenes/Hub.unity": "2d2ea05ee1d9966b92bccf25c6b52441288c0939bd475ced1b32f9243a75334a",
+    "Assets/_Project/Scripts/Core/Contracts/SaveModels.cs": "e4cafaf5d81f8c45f11f3746366c85bd15d9bcfbf40a686fad54133774a3d174",
+    "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemAttackEffects.cs": "d5eba8a71340cdf2e880d0082ad7f8fec571a2960af98c91538096841552e712",
+    "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemOwnershipTransitions.cs": "77dc4ccfe9645d1da3f63836466e0eea0772c2d0d5afba264f1837310c78361e",
+    "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemTimedModifiers.cs": "3bb7541fb7aca4174757976390967f4c960fede9787673ba076d7b969816480c",
+    "Assets/_Project/Scripts/Gameplay/Items/ItemDefinition.cs": "47e509309262488fb8f278deb6f8fb549e90e05237400d8fb8a5c928ee0fc1fe",
+    "Assets/_Project/Scripts/Gameplay/Items/ItemDescriptionReadModel.cs": "24f4c0512588bea1b8f64d8dd15eb64549995a62b2132fe788bd63dddd0784ef",
+    "Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.HealthSources.cs": "aa342f1624e30e13543aad53b3025b4828b598b80369b5ce041cfb4d9608fd22",
+    "Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.ReadModel.cs": "1acf5b76174ceb87a443030066ba843541af535584827eb8a6f70dc2c1c6743a",
+    "Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.cs": "7ededaa1d427157b2e94447f5c18a301decb63ec3f977e737ba36848b3b834fd",
+    "Assets/_Project/Scripts/Gameplay/Items/UnstableCoreRuntime.cs": "9e4e14ff9bb48bb44ea78e8ee52bb1a6458bbe9b52e8df74b0ddece47c39a3cf",
+    "Assets/_Project/Scripts/Gameplay/Items/UnstableCoreRuntime.cs.meta": "9bb92b2c3c27e73986b262deb586350d2219b9b986ed84729bfc9f2b262b1d77",
+    "Assets/_Project/Scripts/Gameplay/Player/Combat/BasicAttackItemEffects.cs": "706b45a865f352dd3995d0cadfe59f78e6d1b8c3dfbe41c1221f01a919fc697a",
+    "Assets/_Project/Scripts/Gameplay/Player/Combat/PlayerAttack.SustainedBeam.cs": "53b188bc9ddb08a5eb5b3cbbb6bd4812fadca1afd53f8f5a6fa2a756f35f04de",
+    "Assets/_Project/Scripts/Gameplay/Player/Combat/PlayerAttack.cs": "34d9857ac31603992534d92dc938285038865646898c4739d51499116dd80f47",
+    "Assets/_Project/Scripts/UI/HUD/StatUI.cs": "26ae8a58fa380ba7dc67536672d54f428874a77fdbcb646cbebd2520e7707651",
+    "Tools/ItemBaselineUnity/UnstableCoreFieldChecks.cs": "fba68a6c6a0c395ed3f1a9b27efa91dfed814f2ad8c566774b4568cb056d6224",
+    "Tools/ItemBaselineUnity/UnstableCoreItemChecks.cs": "edac76706fdf754b00c40d3e7182e89648237812d97fc27630f7f98b8ae1a6cf"
+  },
+  "artifactsSHA256": {
+    "1366x768/inventory.png": "377db3e5c2f1731e952435f9bae12be1565bdae633c4be0b45cbe18fed9d07b3",
+    "1366x768/selection.png": "ee2d90bec659c3b2a73d45e19b2ecfb7ccc0fba4d23028d55adddb48508b09ca",
+    "1920x1080/inventory.png": "924b6e004caa6d74746174f020a749237130823cc95d7bbb400e245706c928d6",
+    "1920x1080/selection.png": "bc7b4d7c2e90cb41079aac0054cfaecff0c0c5deb66c490b92d5c631948238d6",
+    "card.png": "34848b381c10bcdbd06c5ef9ce7b43ed84487619c0c47b71f50de0e5df500a99",
+    "field.mp4": "b5b89f07544e32f279c20300a5a6a66b3ef16037433e05b0f1d4eb71c2250551",
+    "rolls.gif": "2060f0d254130de4399917776e88ad445123cdec4bc9b518ea407de793f0b67b"
+  },
+  "consoleErrors": []
+}

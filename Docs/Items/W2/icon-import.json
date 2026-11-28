@@ -1,0 +1,23 @@
+{
+  "scope": "Onlynew007/009; existing008serializedSpritekept",
+  "icons": [
+    {
+      "id": "dilute_mucus",
+      "source": "/Users/kjh/local_dev/Necrocis/audit/2026-11-10/item-catalog/redesign-B-2026-11-11/icons/dilute_mucus.png",
+      "target": "Assets/Resources/ItemIcons/dilute_mucus.png",
+      "sha256": "999e57c3ca428a927aae22ea9656c186bb12bae1bb9c868c14c431921a3ee52f",
+      "width": 1312,
+      "height": 1199,
+      "importMaxSize": 512
+    },
+    {
+      "id": "binding_mucus",
+      "source": "/Users/kjh/local_dev/Necrocis/audit/2026-11-10/item-catalog/redesign-B-2026-11-11/icons/binding_mucus.png",
+      "target": "Assets/Resources/ItemIcons/binding_mucus.png",
+      "sha256": "08d1399739322153df9a1f00d03beda07f25b666d5b816f6db8a0b9f1d5f36ce",
+      "width": 1254,
+      "height": 1254,
+      "importMaxSize": 512
+    }
+  ]
+}

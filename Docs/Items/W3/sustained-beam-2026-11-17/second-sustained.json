@@ -1,0 +1,21 @@
+{
+    "status": "FAIL",
+    "failure": "System.TimeoutException: Case clock expired: W=False readable=True active=False release=False facing=(0.00, 0.00, 1.00) position=(3000.00, 20.00, 3000.00) near=(3000.00, 20.00, 3003.00) hits=0 lines=0 time=5.70511728316326 lastAttack=-Infinity\n  at NecrocisEditor.SustainedBeamChecks.Tick () [0x0021f] in /Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first/Assets/_Project/Editor/W0/SustainedBeamChecks.cs:137 ",
+    "projectRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+    "saveRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first/tmp/sustained-saves-dacbeb08cb9248308572e0f56d6cff60",
+    "graphicsDevice": "Null",
+    "scope": "Actual MainMenu/Hub and virtual W input; controlled runtime stats and captureDeltaTime; current clock and combo semantics, lifecycle and optional real URP renders. Not a natural encounter balance approval.",
+    "menuFrame": 6,
+    "hubFrame": 4868,
+    "finalFrame": 5199,
+    "checks": [
+        "actual Hub player exists",
+        "real starter selection resumes gameplay",
+        "controlled base damage100 expected=100 actual=100",
+        "controlled base damage100 expected=100 actual=100",
+        "acquire luminous_tissue None"
+    ],
+    "consoleErrors": [],
+    "captures": [],
+    "cases": []
+}

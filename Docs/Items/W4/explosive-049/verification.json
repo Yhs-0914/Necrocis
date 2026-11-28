@@ -1,0 +1,101 @@
+{
+  "status": "PASS",
+  "dateKST": "2026-11-26",
+  "itemNumber": 49,
+  "id": "explosive_blood_cell",
+  "unity": "6000.3.9f1",
+  "acquisitionOrders": 36,
+  "diskRestores": 9,
+  "reservationChanges": 4,
+  "dedicatedAssertions": 591,
+  "fieldAssertions": 54,
+  "playerTerrainHeightOffset": -1.9999452829360962,
+  "fieldDamage": [
+    {
+      "loadout": "baseline",
+      "directLoss": 40.0,
+      "nearbyLoss": 0.0,
+      "distantLoss": 0.0
+    },
+    {
+      "loadout": "explosion",
+      "directLoss": 28.0,
+      "nearbyLoss": 28.0,
+      "distantLoss": 0.0
+    },
+    {
+      "loadout": "beam",
+      "directLoss": 7.0,
+      "nearbyLoss": 7.0,
+      "distantLoss": 0.0
+    }
+  ],
+  "UI": {
+    "1920x1080": {
+      "lines": 2,
+      "minimumSideMarginInCardUnits": 97.0
+    },
+    "1366x768": {
+      "lines": 2,
+      "minimumSideMarginInCardUnits": 97.86
+    }
+  },
+  "regressions": {
+    "acid": 14101,
+    "slow": 13780,
+    "poison": 6006,
+    "bleed": 784,
+    "wall": 1505,
+    "sustained": 126,
+    "beam-combat": 4642,
+    "piercing-combat": 850,
+    "split-combat": 1900,
+    "description": 332,
+    "cores": 15145,
+    "homing": 251,
+    "size": 613,
+    "rear048": 474,
+    "itemReview": 122
+  },
+  "balanceChecks": 6216,
+  "iconSHA256": "865bffa22868feae7c57d4d4b6f3e8aea8ffa8f8b4fd361e4c942fa55d45f624",
+  "sourceSHA256": {
+    "Assets/_Project/Scripts/Gameplay/Player/Combat/BasicAttackItemEffects.cs": "2aa95e1833bf3936bbe791399617b7e1ee230885a4812213cbb8c94132c57acf",
+    "Assets/_Project/Scripts/Gameplay/Player/Combat/ItemExplosion.cs": "b89898c78e190a6a7a0d4a3d4c4b498912b675a19c3dde011d53343040b34b28",
+    "Assets/_Project/Scripts/Gameplay/Player/Combat/ItemExplosion.cs.meta": "4b97bc724d67aa16cdd5c52d9540e0a82336bdd9825d9979aff266945c44e771",
+    "Assets/_Project/Scripts/Gameplay/Player/Combat/EnemyHitSnapshot.cs": "d603a5576f29894c70afb4edea67088de522d440c9001b8a769f5b26db6c5b01",
+    "Assets/_Project/Scripts/Gameplay/Player/Combat/PlayerAttack.cs": "11eb839dbd56722b37ec011eafdb3f4ba19f774b1099483febcc2c9b9f9bcd39",
+    "Assets/_Project/Scripts/Gameplay/Player/Combat/Projectile.cs": "f967533fa2ec51826f5d6e7a0e3aa75f74370a596d754f15ece8c6f208dd9ffc",
+    "Assets/_Project/Scripts/Gameplay/Items/ItemDefinition.cs": "dbe6cb5c60bf97b3fd1838d1244abfde308905f2a07eee17b0848e624058bcad",
+    "Assets/_Project/Scripts/Gameplay/Items/ItemDescriptionReadModel.cs": "8f4a80b1c76a66d2c3cf4b1aaeeb52a6fff620b842469c0df921965ce690a994",
+    "Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.cs": "739c80194a38c964b3142a1b2a72823ba465f067fc9ab76485397060b6788d3e",
+    "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemAttackEffects.cs": "58c3481dd4ae52ddd4362a3ccd99efb816311c43f39d022a16ec865dc7d05083",
+    "Assets/_Project/Scenes/Hub.unity": "2dd293d47df2f9a3e2ce3f5804e50334faeb0dbefab8eab704c9b252f06464ea",
+    "Assets/_Project/Art/Generated/FinalBoss/FinalBossPlayerFallback.prefab": "a8bba8190984113628428401044d35d80a2f8a60bc49a99dcba1dbc27cec4c69",
+    "Assets/_Project/Editor/ItemBalanceReviewChecks.cs": "9f4180923cedfdec762f1463131944e69f5144e02183dfd5bf96366bf92dfbde",
+    "Assets/_Project/Art/Images/Item/Icon/explosive_blood_cell.png": "865bffa22868feae7c57d4d4b6f3e8aea8ffa8f8b4fd361e4c942fa55d45f624",
+    "Assets/_Project/Scripts/Gameplay/Effects/BloodCellBurstVfx.cs": "ee93eb519b8eec6f043f31e2fe8981fc39d7a9e5b841a7ef4c5cef0034b03c72",
+    "Assets/_Project/Scripts/Gameplay/Effects/BloodCellBurstVfx.cs.meta": "e1e345c1ea1e93634d30474f7f3b6fb5ada8c5753de280384aa4bdafda540c7a",
+    "Assets/_Project/Scripts/Gameplay/Effects/CombatVfxResources.cs": "deb0e31810cd95f162ad096c8a8a1e65eef1a65a201ed6996d8d7c05516655b9"
+  },
+  "outputSHA256": {
+    "card.png": "e7a29cc02124dddef9b0d59cf53c9d8dd34fa1d22e70a86bc39028278107e6a8",
+    "blood-cell-burst.gif": "4ee61d503e987422ef50a9043ebf2c67214d85c41713f1cf255236b6f95a216a",
+    "explosion.mp4": "995186c21e32b774d0f7440c3078a1a46b84ae0dfcc8007e232c7e7ba495bc5e",
+    "beam-held.mp4": "e38d900bcaf60fa8b24f8af8cef45c12813bff1b9268ec5783663b763dfc90e9",
+    "baseline.mp4": "d24c34310445e4af65abc7bec77ab000366afe82760373b4212a41b9dee6f544",
+    "comparison.gif": "3526c077ba31d1e1cf5bc2baa0146ff641b2e978a0d3b6dc638b4905d168a22e",
+    "beam.mp4": "d213492fc38dd406fde27cc5682daac3226a6f4fec18c2f55889dfee9943d666",
+    "1366x768/selection.png": "82bcf505ec79f0d524290498e6e5cfafc6ff57a13d8b24bab486b391ee2180a9",
+    "1366x768/inventory.png": "17a1e9e199e83c33e5501bf2238083b46da1ff85741e50655ded5072accd8f9d",
+    "1920x1080/selection.png": "0aa80c65bbe22a449506472dd582dae117e06915de5608753f1bc96c4cff6dca",
+    "1920x1080/inventory.png": "4ec3cbeed25cae1b5632793f454559cffc7fc48ea307aa96ac38856151a5f382"
+  },
+  "consoleErrors": [],
+  "burstVisual": {
+    "texture": "BloodCellBurstDroplet",
+    "peakDrops": 7,
+    "durationSeconds": 0.22,
+    "heldBeamImpacts": 4
+  }
+}

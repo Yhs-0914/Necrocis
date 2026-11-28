@@ -2,10 +2,23 @@ using System.Text.Json;
 using Necrocis;
 
 var json = new JsonSerializerOptions { IncludeFields = true };
+if (args.Length is < 1 or > 2)
+    throw new ArgumentException("Usage: BalanceChecks <validation_inputs.json> [report.json]");
 using var inputs = JsonDocument.Parse(File.ReadAllText(args[0]));
 int assertions = 0;
-void Require(bool condition, string message) { if (!condition) throw new Exception(message); assertions++; }
+var failures = new List<string>();
+void Require(bool condition, string message)
+{
+    assertions++;
+    if (!condition) failures.Add(message);
+}
 void Equal(float expected, float actual, string message) => Require(MathF.Abs(expected - actual) < .001f, $"{message}: {actual} expected {expected}");
+void Throws<TException>(Action action, string message) where TException : Exception
+{
+    try { action(); Require(false, message + ": no exception"); }
+    catch (TException) { Require(true, message); }
+    catch (Exception error) { Require(false, message + ": unexpected " + error.GetType().Name); }
+}
 T Read<T>(string key) => inputs.RootElement.GetProperty(key).Deserialize<T>(json);
 var growth = Read<LevelProgressionConfig>("growth");
 var stages = Read<MonsterProgressionProfile>("stages");
@@ -14,6 +27,7 @@ var hard = Read<DifficultyBalanceProfile>("hard");
 var definitions = Read<List<MonsterDefinition>>("definitions");
 DifficultyBalanceService.Progression = growth;
 DifficultyBalanceService.ActiveProfile = normal;
+ProgressionPolicyBindings.ResolveActiveConfig = () => DifficultyBalanceService.Progression;
 
 foreach (var (type, expected, mode) in new[]
 {
@@ -42,32 +56,51 @@ Equal(2f, LevelUpStatCatalog.GetStatEffect(LevelUpStatChoice.AttackPowerUp).flat
 DifficultyBalanceService.Progression = growth;
 Equal(1f, LevelUpStatCatalog.GetStatEffect(LevelUpStatChoice.AttackPowerUp).flatStats[CharacterStatType.AttackPower], "switch back cannot retain old cached growth");
 
+// Current main applies whole HP units with a separate remainder for each source.
+// The removed enemy-fractional/player-whole mode is not reintroduced for these tests.
 var stats = new CharacterStats();
-stats.ConfigureBaseStats(new CharacterStatValue(CharacterStatType.MaxHealth, 6.9f));
-for (int i = 0; i < 3; i++) stats.ApplyDamage(.5f);
-Equal(5.4f, stats.CurrentHealth, "fractional multi-hit damage");
-stats.AddModifier(CharacterStatType.MoveSpeed, 1f);
-Equal(5.4f, stats.CurrentHealth, "HP survives stat refresh");
-stats.SetCurrentHealth(.25f);
-Equal(.25f, stats.CurrentHealth, "fractional enemy restore");
-stats.RestoreHealth(.5f);
-Equal(.75f, stats.CurrentHealth, "fractional enemy healing");
-stats.UseWholeHealthUnits();
+var owner = new object();
+var hit = HealthEffectSource.ForOwner(owner, "hit", persistenceKey: "test:hit");
+var otherHit = HealthEffectSource.ForOwner(owner, "other-hit");
+var healing = HealthEffectSource.ForOwner(owner, "heal", persistenceKey: "test:heal");
 stats.ConfigureBaseStats(new CharacterStatValue(CharacterStatType.MaxHealth, 10));
-stats.ApplyDamage(.75f);
-Equal(10, stats.CurrentHealth, "player whole-heart units");
-float remainder = stats.DamageRemainder;
-stats.SetCurrentHealth(stats.CurrentHealth);
-stats.RestoreHealthRemainders(remainder, 0);
-for (int i = 0; i < 3; i++) stats.ApplyDamage(.75f);
-Equal(7, stats.CurrentHealth, "four 25% reduced hits after remainder restore");
-stats.ResetHealthToMax();
-stats.ApplyDamage(1);
-for (int i = 0; i < 4; i++) stats.RestoreHealth(.25f);
-Equal(10, stats.CurrentHealth, "four fractional heals");
-stats.ApplyDamage(float.NaN);
-stats.ApplyDamage(float.PositiveInfinity);
-Equal(10, stats.CurrentHealth, "non-finite damage rejected");
+stats.ApplyDamage(.75f, hit);
+Equal(10, stats.CurrentHealth, "fractional damage waits for a whole HP unit");
+Equal(.75f, stats.DamageRemainder(hit), "damage remainder belongs to its source");
+stats.ApplyDamage(.75f, otherHit);
+Equal(10, stats.CurrentHealth, "unrelated fractional sources do not combine");
+stats.AddModifier(CharacterStatType.MoveSpeed, 1f);
+Equal(.75f, stats.DamageRemainder(hit), "stat refresh preserves damage remainder");
+var savedRemainders = stats.CapturePersistentHealthDeltas();
+Require(savedRemainders.Count == 1 && savedRemainders[0].sourceId == "test:hit", "only persistent sources are exported");
+var restored = new CharacterStats();
+restored.ConfigureBaseStats(new CharacterStatValue(CharacterStatType.MaxHealth, 10));
+var restoredHit = HealthEffectSource.ForOwner(new object(), "hit", persistenceKey: "test:hit");
+restored.RestorePersistentHealthDeltas(savedRemainders, key => key == "test:hit" ? restoredHit : null);
+for (int i = 0; i < 3; i++) restored.ApplyDamage(.75f, restoredHit);
+Equal(7, restored.CurrentHealth, "four reduced hits across source-mapped remainder restore");
+Equal(0, restored.DamageRemainder(restoredHit), "exact whole damage leaves no remainder");
+stats.RemoveHealthEffectSource(otherHit);
+Equal(0, stats.DamageRemainder(otherHit), "retiring one source clears only its remainder");
+Equal(.75f, stats.DamageRemainder(hit), "retiring another source preserves retained source");
+stats.BeginHealthLifetime();
+Equal(0, stats.DamageRemainder(hit), "new lifetime clears old remainder");
+stats.ApplyDamage(1, hit);
+for (int i = 0; i < 3; i++) stats.RestoreHealth(.25f, healing);
+Equal(9, stats.CurrentHealth, "fractional healing accumulates without early rounding");
+stats.RestoreHealth(.25f, healing);
+Equal(10, stats.CurrentHealth, "four fractional heals grant exactly one HP");
+var preview = stats.PreviewDamage(1, hit);
+Require(stats.TryApplyDamage(preview, out var firstDamage), "first preview commit succeeds");
+Equal(1, firstDamage, "preview applies one HP");
+Require(!stats.TryApplyDamage(preview, out _), "reusing the same preview cannot double apply");
+var stalePreview = stats.PreviewDamage(1, hit);
+stats.BeginHealthLifetime();
+Require(!stats.TryApplyDamage(stalePreview, out _), "preview from an older lifetime is rejected");
+var invalidHealth = stats.CurrentHealth;
+Throws<ArgumentOutOfRangeException>(() => stats.ApplyDamage(float.NaN, hit), "NaN damage is rejected explicitly");
+Throws<ArgumentOutOfRangeException>(() => stats.ApplyDamage(float.PositiveInfinity, hit), "infinite damage is rejected explicitly");
+Equal(invalidHealth, stats.CurrentHealth, "invalid damage leaves HP unchanged");
 Equal(8990, Enumerable.Range(1, 29).Sum(growth.GetRequiredExpForCurrentLevel), "Lv30 cumulative experience");
 LevelUpManager.RestoreProgress(new PlayerProgressSaveData());
 LevelUpManager.AddResolvedEnemyKillExp(8990);
@@ -166,7 +199,7 @@ Equal(6, PlayerCombatCalculator.GetSkillCooldown(10, player), "cooldown capped a
 Equal(.625f, PlayerCombatCalculator.GetBasicAttackCooldown(.75f, player), "attack-speed scaling");
 int[] rolls = new int[3];
 for (int i = 0; i < 100000; i++) rolls[growth.RollGrowthMultiplier()]++;
-Require(rolls[0] == 0 && Math.Abs(rolls[1] - 70000) < 1000 && Math.Abs(rolls[2] - 30000) < 1000, "growth gamble guarantees growth with 30 percent double growth");
+Require(Math.Abs(rolls[0] - 20000) < 1000 && Math.Abs(rolls[1] - 60000) < 1000 && Math.Abs(rolls[2] - 20000) < 1000, "bio gamble stat gain uses 20/60/20 percent for zero, normal and double");
 var catalog = Read<string[]>("itemIds");
 var starterCandidates = new HashSet<string>();
 var starterSelections = new HashSet<string>();
@@ -183,7 +216,9 @@ for (int seed = 0; seed < 512; seed++)
     starterCandidates.UnionWith(starter);
     starterSelections.Add(string.Join(",", starter));
 }
-Require(starterCandidates.SetEquals(catalog), "every catalog item can appear as a starter choice");
+var expectedStarterPool = catalog.Where(id => id != PlayerItemIds.RefluxOrganId
+    && PlayerStatItemCatalog.IsRewardCandidate(id) && ItemTierCatalog.IsRewardCandidate(id, null));
+Require(starterCandidates.SetEquals(expectedStarterPool), "all enabled starter items are offered and retired reflux is excluded");
 Require(starterSelections.Count > 1, "new starter seeds produce different choices");
 Require(CampaignRewardRules.ChooseStarterOffers(null, null, 0).Count == 0, "empty starter catalog");
 Require(CampaignRewardRules.ChooseStarterOffers(new[] { "double_core", "DOUBLE_CORE", "triple_core", "", null }, null, 0).Count == 2, "small starter pool excludes duplicates and invalid IDs");
@@ -278,4 +313,19 @@ Equal(720, metrics.finalBossSeconds, "final boss duration");
 Equal(2100, metrics.sessionSeconds, "session duration includes pause time separately");
 for (int i = 0; i < 2000; i++) metrics.Record("test", "item");
 Equal(1024, metrics.events.Count, "bounded telemetry log");
-Console.WriteLine($"PASS: {assertions} assertions against actual C# math and serialized asset inputs. Engine lifecycle/physics/UI not exercised.");
+var status = failures.Count == 0 ? "PASS" : "FAIL";
+var report = new
+{
+    status,
+    assertions,
+    passed = assertions - failures.Count,
+    failed = failures.Count,
+    failures,
+    inputFile = Path.GetFullPath(args[0]),
+    scope = "Actual source-linked C# math, reward/progression rules and DTOs; engine lifecycle/physics/UI/Unity serialization are not exercised."
+};
+if (args.Length == 2)
+    File.WriteAllText(args[1], JsonSerializer.Serialize(report, new JsonSerializerOptions { WriteIndented = true }));
+Console.WriteLine($"{status}: {assertions - failures.Count}/{assertions} assertions against actual C# math and serialized asset inputs. Engine lifecycle/physics/UI not exercised.");
+foreach (string failure in failures) Console.WriteLine("FAIL: " + failure);
+Environment.ExitCode = failures.Count == 0 ? 0 : 1;

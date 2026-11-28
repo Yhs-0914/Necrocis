@@ -1,0 +1,978 @@
+{
+    "status": "PASS",
+    "failure": "",
+    "unityVersion": "6000.3.9f1",
+    "projectRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+    "saveRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first/tmp/rearField-saves-ca29e120b47a4901bf8af288b4686a47",
+    "menuFrame": 6,
+    "hubFrame": 256,
+    "finalFrame": 286,
+    "checks": [
+        "actual MainMenu scene is active",
+        "fresh isolated save has no continue slot",
+        "New Game opens difficulty selection",
+        "Hub advances at least 30 frames",
+        "exactly one active player",
+        "Normal session restoration completed",
+        "only the featured loadout is equipped",
+        "player at actual entry height expected=-1.999945 actual=-1.999891",
+        "BCell bound to campaign terrain",
+        "BCell stands on ground expected=0 actual=0",
+        "BCell bound to campaign terrain",
+        "BCell stands on ground expected=0 actual=0",
+        "one W creates correct shot count",
+        "front shot at mouth",
+        "shot flights finished",
+        "actual front HP loss expected=20 actual=20",
+        "actual rear HP loss expected=0 actual=0",
+        "both shots travel in their launch directions",
+        "acquire laryngeal_nerve None",
+        "only the featured loadout is equipped",
+        "player at actual entry height expected=-1.999945 actual=-1.999891",
+        "BCell bound to campaign terrain",
+        "BCell stands on ground expected=0 actual=0",
+        "BCell bound to campaign terrain",
+        "BCell stands on ground expected=0 actual=0",
+        "one W creates correct shot count",
+        "front shot at mouth",
+        "rear shot spawns behind player",
+        "rear shot at same height expected=0.5708127 actual=0.570823",
+        "shot flights finished",
+        "actual front HP loss expected=20 actual=20",
+        "actual rear HP loss expected=15 actual=15",
+        "both shots travel in their launch directions"
+    ],
+    "consoleErrors": [],
+    "captures": [],
+    "entryHeightAboveTerrain": -1.9999454021453858,
+    "trials": [
+        {
+            "name": "baseline",
+            "frontSprite": "침 투사체_2",
+            "rearSprite": "",
+            "mouth": {
+                "x": 157.72000122070313,
+                "y": 0.5708127021789551,
+                "z": 21.57071304321289
+            },
+            "rearOrigin": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "playerPosition": {
+                "x": 157.5,
+                "y": -1.9998979568481446,
+                "z": 21.500001907348634
+            },
+            "frontApex": 3.0,
+            "rearApex": 0.0,
+            "frames": [
+                {
+                    "frontMetres": 0.0,
+                    "rearMetres": 0.0,
+                    "frontLoss": 0.0,
+                    "rearLoss": 0.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 0.0,
+                    "rearMetres": 0.0,
+                    "frontLoss": 0.0,
+                    "rearLoss": 0.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 0.0,
+                    "rearMetres": 0.0,
+                    "frontLoss": 0.0,
+                    "rearLoss": 0.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 0.0,
+                    "rearMetres": 0.0,
+                    "frontLoss": 0.0,
+                    "rearLoss": 0.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 0.0,
+                    "rearMetres": 0.0,
+                    "frontLoss": 0.0,
+                    "rearLoss": 0.0,
+                    "frontFlying": true,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 0.5,
+                    "rearMetres": 0.0,
+                    "frontLoss": 0.0,
+                    "rearLoss": 0.0,
+                    "frontFlying": true,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 1.0,
+                    "rearMetres": 0.0,
+                    "frontLoss": 0.0,
+                    "rearLoss": 0.0,
+                    "frontFlying": true,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 1.5,
+                    "rearMetres": 0.0,
+                    "frontLoss": 0.0,
+                    "rearLoss": 0.0,
+                    "frontFlying": true,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 2.0,
+                    "rearMetres": 0.0,
+                    "frontLoss": 0.0,
+                    "rearLoss": 0.0,
+                    "frontFlying": true,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 2.5,
+                    "rearMetres": 0.0,
+                    "frontLoss": 0.0,
+                    "rearLoss": 0.0,
+                    "frontFlying": true,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 3.0,
+                    "rearMetres": 0.0,
+                    "frontLoss": 20.0,
+                    "rearLoss": 0.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 3.0,
+                    "rearMetres": 0.0,
+                    "frontLoss": 20.0,
+                    "rearLoss": 0.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 3.0,
+                    "rearMetres": 0.0,
+                    "frontLoss": 20.0,
+                    "rearLoss": 0.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 3.0,
+                    "rearMetres": 0.0,
+                    "frontLoss": 20.0,
+                    "rearLoss": 0.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 3.0,
+                    "rearMetres": 0.0,
+                    "frontLoss": 20.0,
+                    "rearLoss": 0.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 3.0,
+                    "rearMetres": 0.0,
+                    "frontLoss": 20.0,
+                    "rearLoss": 0.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 3.0,
+                    "rearMetres": 0.0,
+                    "frontLoss": 20.0,
+                    "rearLoss": 0.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 3.0,
+                    "rearMetres": 0.0,
+                    "frontLoss": 20.0,
+                    "rearLoss": 0.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 3.0,
+                    "rearMetres": 0.0,
+                    "frontLoss": 20.0,
+                    "rearLoss": 0.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 3.0,
+                    "rearMetres": 0.0,
+                    "frontLoss": 20.0,
+                    "rearLoss": 0.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 3.0,
+                    "rearMetres": 0.0,
+                    "frontLoss": 20.0,
+                    "rearLoss": 0.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 3.0,
+                    "rearMetres": 0.0,
+                    "frontLoss": 20.0,
+                    "rearLoss": 0.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 3.0,
+                    "rearMetres": 0.0,
+                    "frontLoss": 20.0,
+                    "rearLoss": 0.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 3.0,
+                    "rearMetres": 0.0,
+                    "frontLoss": 20.0,
+                    "rearLoss": 0.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 3.0,
+                    "rearMetres": 0.0,
+                    "frontLoss": 20.0,
+                    "rearLoss": 0.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 3.0,
+                    "rearMetres": 0.0,
+                    "frontLoss": 20.0,
+                    "rearLoss": 0.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 3.0,
+                    "rearMetres": 0.0,
+                    "frontLoss": 20.0,
+                    "rearLoss": 0.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 3.0,
+                    "rearMetres": 0.0,
+                    "frontLoss": 20.0,
+                    "rearLoss": 0.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 3.0,
+                    "rearMetres": 0.0,
+                    "frontLoss": 20.0,
+                    "rearLoss": 0.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 3.0,
+                    "rearMetres": 0.0,
+                    "frontLoss": 20.0,
+                    "rearLoss": 0.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 3.0,
+                    "rearMetres": 0.0,
+                    "frontLoss": 20.0,
+                    "rearLoss": 0.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 3.0,
+                    "rearMetres": 0.0,
+                    "frontLoss": 20.0,
+                    "rearLoss": 0.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 3.0,
+                    "rearMetres": 0.0,
+                    "frontLoss": 20.0,
+                    "rearLoss": 0.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 3.0,
+                    "rearMetres": 0.0,
+                    "frontLoss": 20.0,
+                    "rearLoss": 0.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 3.0,
+                    "rearMetres": 0.0,
+                    "frontLoss": 20.0,
+                    "rearLoss": 0.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 3.0,
+                    "rearMetres": 0.0,
+                    "frontLoss": 20.0,
+                    "rearLoss": 0.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 3.0,
+                    "rearMetres": 0.0,
+                    "frontLoss": 20.0,
+                    "rearLoss": 0.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 3.0,
+                    "rearMetres": 0.0,
+                    "frontLoss": 20.0,
+                    "rearLoss": 0.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 3.0,
+                    "rearMetres": 0.0,
+                    "frontLoss": 20.0,
+                    "rearLoss": 0.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 3.0,
+                    "rearMetres": 0.0,
+                    "frontLoss": 20.0,
+                    "rearLoss": 0.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 3.0,
+                    "rearMetres": 0.0,
+                    "frontLoss": 20.0,
+                    "rearLoss": 0.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 3.0,
+                    "rearMetres": 0.0,
+                    "frontLoss": 20.0,
+                    "rearLoss": 0.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 3.0,
+                    "rearMetres": 0.0,
+                    "frontLoss": 20.0,
+                    "rearLoss": 0.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 3.0,
+                    "rearMetres": 0.0,
+                    "frontLoss": 20.0,
+                    "rearLoss": 0.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                }
+            ]
+        },
+        {
+            "name": "rear",
+            "frontSprite": "침 투사체_2",
+            "rearSprite": "침 투사체_6",
+            "mouth": {
+                "x": 157.72000122070313,
+                "y": 0.5708127021789551,
+                "z": 21.57071304321289
+            },
+            "rearOrigin": {
+                "x": 156.85000610351563,
+                "y": 0.5708229541778565,
+                "z": 21.5
+            },
+            "playerPosition": {
+                "x": 157.5,
+                "y": -1.9998979568481446,
+                "z": 21.500001907348634
+            },
+            "frontApex": 3.0,
+            "rearApex": 2.5,
+            "frames": [
+                {
+                    "frontMetres": 0.0,
+                    "rearMetres": 0.0,
+                    "frontLoss": 0.0,
+                    "rearLoss": 0.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 0.0,
+                    "rearMetres": 0.0,
+                    "frontLoss": 0.0,
+                    "rearLoss": 0.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 0.0,
+                    "rearMetres": 0.0,
+                    "frontLoss": 0.0,
+                    "rearLoss": 0.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 0.0,
+                    "rearMetres": 0.0,
+                    "frontLoss": 0.0,
+                    "rearLoss": 0.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 0.0,
+                    "rearMetres": 0.0,
+                    "frontLoss": 0.0,
+                    "rearLoss": 0.0,
+                    "frontFlying": true,
+                    "rearFlying": true,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 0.5,
+                    "rearMetres": 0.5,
+                    "frontLoss": 0.0,
+                    "rearLoss": 0.0,
+                    "frontFlying": true,
+                    "rearFlying": true,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 1.0,
+                    "rearMetres": 1.0,
+                    "frontLoss": 0.0,
+                    "rearLoss": 0.0,
+                    "frontFlying": true,
+                    "rearFlying": true,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 1.5,
+                    "rearMetres": 1.5,
+                    "frontLoss": 0.0,
+                    "rearLoss": 0.0,
+                    "frontFlying": true,
+                    "rearFlying": true,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 2.0,
+                    "rearMetres": 2.0,
+                    "frontLoss": 0.0,
+                    "rearLoss": 0.0,
+                    "frontFlying": true,
+                    "rearFlying": true,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 2.5,
+                    "rearMetres": 2.5,
+                    "frontLoss": 0.0,
+                    "rearLoss": 15.0,
+                    "frontFlying": true,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 3.0,
+                    "rearMetres": 2.5,
+                    "frontLoss": 20.0,
+                    "rearLoss": 15.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 3.0,
+                    "rearMetres": 2.5,
+                    "frontLoss": 20.0,
+                    "rearLoss": 15.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 3.0,
+                    "rearMetres": 2.5,
+                    "frontLoss": 20.0,
+                    "rearLoss": 15.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 3.0,
+                    "rearMetres": 2.5,
+                    "frontLoss": 20.0,
+                    "rearLoss": 15.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 3.0,
+                    "rearMetres": 2.5,
+                    "frontLoss": 20.0,
+                    "rearLoss": 15.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 3.0,
+                    "rearMetres": 2.5,
+                    "frontLoss": 20.0,
+                    "rearLoss": 15.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 3.0,
+                    "rearMetres": 2.5,
+                    "frontLoss": 20.0,
+                    "rearLoss": 15.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 3.0,
+                    "rearMetres": 2.5,
+                    "frontLoss": 20.0,
+                    "rearLoss": 15.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 3.0,
+                    "rearMetres": 2.5,
+                    "frontLoss": 20.0,
+                    "rearLoss": 15.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 3.0,
+                    "rearMetres": 2.5,
+                    "frontLoss": 20.0,
+                    "rearLoss": 15.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 3.0,
+                    "rearMetres": 2.5,
+                    "frontLoss": 20.0,
+                    "rearLoss": 15.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 3.0,
+                    "rearMetres": 2.5,
+                    "frontLoss": 20.0,
+                    "rearLoss": 15.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 3.0,
+                    "rearMetres": 2.5,
+                    "frontLoss": 20.0,
+                    "rearLoss": 15.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 3.0,
+                    "rearMetres": 2.5,
+                    "frontLoss": 20.0,
+                    "rearLoss": 15.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 3.0,
+                    "rearMetres": 2.5,
+                    "frontLoss": 20.0,
+                    "rearLoss": 15.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 3.0,
+                    "rearMetres": 2.5,
+                    "frontLoss": 20.0,
+                    "rearLoss": 15.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 3.0,
+                    "rearMetres": 2.5,
+                    "frontLoss": 20.0,
+                    "rearLoss": 15.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 3.0,
+                    "rearMetres": 2.5,
+                    "frontLoss": 20.0,
+                    "rearLoss": 15.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 3.0,
+                    "rearMetres": 2.5,
+                    "frontLoss": 20.0,
+                    "rearLoss": 15.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 3.0,
+                    "rearMetres": 2.5,
+                    "frontLoss": 20.0,
+                    "rearLoss": 15.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 3.0,
+                    "rearMetres": 2.5,
+                    "frontLoss": 20.0,
+                    "rearLoss": 15.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 3.0,
+                    "rearMetres": 2.5,
+                    "frontLoss": 20.0,
+                    "rearLoss": 15.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 3.0,
+                    "rearMetres": 2.5,
+                    "frontLoss": 20.0,
+                    "rearLoss": 15.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 3.0,
+                    "rearMetres": 2.5,
+                    "frontLoss": 20.0,
+                    "rearLoss": 15.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 3.0,
+                    "rearMetres": 2.5,
+                    "frontLoss": 20.0,
+                    "rearLoss": 15.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 3.0,
+                    "rearMetres": 2.5,
+                    "frontLoss": 20.0,
+                    "rearLoss": 15.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 3.0,
+                    "rearMetres": 2.5,
+                    "frontLoss": 20.0,
+                    "rearLoss": 15.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 3.0,
+                    "rearMetres": 2.5,
+                    "frontLoss": 20.0,
+                    "rearLoss": 15.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 3.0,
+                    "rearMetres": 2.5,
+                    "frontLoss": 20.0,
+                    "rearLoss": 15.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 3.0,
+                    "rearMetres": 2.5,
+                    "frontLoss": 20.0,
+                    "rearLoss": 15.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 3.0,
+                    "rearMetres": 2.5,
+                    "frontLoss": 20.0,
+                    "rearLoss": 15.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 3.0,
+                    "rearMetres": 2.5,
+                    "frontLoss": 20.0,
+                    "rearLoss": 15.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 3.0,
+                    "rearMetres": 2.5,
+                    "frontLoss": 20.0,
+                    "rearLoss": 15.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                },
+                {
+                    "frontMetres": 3.0,
+                    "rearMetres": 2.5,
+                    "frontLoss": 20.0,
+                    "rearLoss": 15.0,
+                    "frontFlying": false,
+                    "rearFlying": false,
+                    "frontReturning": false,
+                    "rearReturning": false
+                }
+            ]
+        }
+    ]
+}

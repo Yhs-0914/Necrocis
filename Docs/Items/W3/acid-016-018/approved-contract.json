@@ -1,0 +1,54 @@
+{
+  "dateKST": "2026-11-17",
+  "scope": [
+    16,
+    17,
+    18
+  ],
+  "radii": [
+    1.5,
+    2,
+    2.5
+  ],
+  "maxPuddles": [
+    1,
+    2,
+    2
+  ],
+  "duration": 4,
+  "tickInterval": 1,
+  "tickDamage": 0.5,
+  "allowedOrigins": [
+    "direct Q/W/E/R",
+    "split child"
+  ],
+  "excludedOrigins": [
+    "item explosions",
+    "void child",
+    "automatic item attacks",
+    "DOT and reflection"
+  ],
+  "overlap": "each field deals .5; same item acquisition shares fractional damage accumulation",
+  "refresh": "preserve pending tick, refresh full4second lifetime",
+  "capacity": "keep existing fields; refresh first nearby field; do not evict on distant hit at capacity",
+  "ownership": "clear old fields and their source state on replacement/removal/restore; active fields are not saved",
+  "lookup": "current acid ownership at impact; no new projectile-wide acid snapshot",
+  "nextFamilyStarted": false,
+  "userDecisions": {
+    "radii": [
+      1.5,
+      2,
+      2.5
+    ],
+    "allowedOrigins": [
+      "direct Q/W/E/R",
+      "split child"
+    ],
+    "overlap": "each field deals .5",
+    "oneFamilyPerOfferScreen": true
+  },
+  "pendingDecision": null,
+  "fractionalAccounting": "Implementation correction: same acquisition shares fractional damage until acquisition/lifetime retirement.",
+  "rewardPolicy": "Each draw contains at most one stage per family; valid saved offers remain stable; older duplicate-family drafts retain highest eligible stage and refill other slots.",
+  "publication": "016 and018 enabled after initial combat/lifecycle/render checks and shared-reward validation"
+}

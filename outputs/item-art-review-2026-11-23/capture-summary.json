@@ -1,0 +1,183 @@
+{
+  "scope": "034–036 and 043–044 since November 19 VFX review",
+  "scene": "Intestine",
+  "presentation": "Stationary BCell test recipients arranged in the original Game View. Ambient spawners and transit hazard disabled for recording only. Restored pending 0.5s interval for recovery. No game assets or runtime code edited.",
+  "fps": 30,
+  "screen": [
+    1366,
+    768
+  ],
+  "unity": "6000.3.9f1",
+  "consoleErrors": [],
+  "clips": {
+    "043": {
+      "originals": 2,
+      "children": 0,
+      "lines": 0,
+      "nearHits": 2,
+      "farHits": 0,
+      "hp": [
+        9.0
+      ],
+      "frames": 40,
+      "sprite": "Assets/Resources/침 투사체.png",
+      "splitSprite": ""
+    },
+    "044": {
+      "originals": 3,
+      "children": 0,
+      "lines": 0,
+      "nearHits": 1,
+      "farHits": 0,
+      "hp": [
+        9.0
+      ],
+      "frames": 40,
+      "sprite": "Assets/Resources/침 투사체.png",
+      "splitSprite": ""
+    },
+    "043-044": {
+      "originals": 4,
+      "children": 0,
+      "lines": 0,
+      "nearHits": 1,
+      "farHits": 0,
+      "hp": [
+        9.0
+      ],
+      "frames": 40,
+      "sprite": "Assets/Resources/침 투사체.png",
+      "splitSprite": ""
+    },
+    "pierce": {
+      "originals": 4,
+      "children": 0,
+      "lines": 0,
+      "nearHits": 3,
+      "farHits": 1,
+      "hp": [
+        9.0
+      ],
+      "frames": 40,
+      "sprite": "Assets/Resources/침 투사체.png",
+      "splitSprite": ""
+    },
+    "split": {
+      "originals": 4,
+      "children": 2,
+      "lines": 0,
+      "nearHits": 3,
+      "farHits": 0,
+      "hp": [
+        9.0
+      ],
+      "frames": 40,
+      "sprite": "Assets/Resources/침 투사체.png",
+      "splitSprite": "Assets/Resources/침 투사체.png"
+    },
+    "beam": {
+      "originals": 0,
+      "children": 0,
+      "lines": 4,
+      "nearHits": 15,
+      "farHits": 0,
+      "hp": [
+        9.0
+      ],
+      "frames": 54,
+      "sprite": "",
+      "splitSprite": ""
+    },
+    "combined": {
+      "originals": 0,
+      "children": 6,
+      "lines": 4,
+      "nearHits": 45,
+      "farHits": 5,
+      "hp": [
+        9.0
+      ],
+      "frames": 54,
+      "sprite": "",
+      "splitSprite": "Assets/Resources/침 투사체.png"
+    },
+    "034": {
+      "originals": 0,
+      "children": 0,
+      "lines": 0,
+      "nearHits": 0,
+      "farHits": 0,
+      "hp": [
+        4.0,
+        5.0
+      ],
+      "frames": 35,
+      "sprite": "",
+      "splitSprite": ""
+    },
+    "035": {
+      "originals": 0,
+      "children": 0,
+      "lines": 0,
+      "nearHits": 0,
+      "farHits": 0,
+      "hp": [
+        4.0,
+        5.0
+      ],
+      "frames": 35,
+      "sprite": "",
+      "splitSprite": ""
+    },
+    "036": {
+      "originals": 0,
+      "children": 0,
+      "lines": 0,
+      "nearHits": 0,
+      "farHits": 0,
+      "hp": [
+        4.0,
+        5.0
+      ],
+      "frames": 35,
+      "sprite": "",
+      "splitSprite": ""
+    }
+  },
+  "isolatedCommonEffects": {
+    "muzzle": "CombatVfx.PlayRangedMuzzle",
+    "impact": "CombatVfx.PlayProjectileImpact",
+    "renderedFrames": 23,
+    "samplingFps": 60,
+    "previewPlaybackRate": 0.25,
+    "checks": [
+      "both live pooled impact instances found",
+      "visible effect 0 pixels=6341",
+      "visible effect 400 pixels=219"
+    ]
+  },
+  "plainWControl": {
+    "commitAddingBothCalls": "3686ac1cbbb1cf93cf7476eaa23a9772b58afd65",
+    "inventoryCount": 0,
+    "frames": 40,
+    "shotCount": 1,
+    "muzzleFrames": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "impactFrames": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "acceptedHits": 1,
+    "capture": "media/plain-w.mp4"
+  }
+}

@@ -1,0 +1,23 @@
+[
+  {
+    "id": "cooling_nerve",
+    "asset": "Assets/Resources/ItemIcons/cooling_nerve.png",
+    "sha256": "988b515ef207176843c47f2fa509565350705df31947e9103b58e1046036187d",
+    "number": 25,
+    "source": "/Users/kjh/local_dev/Necrocis/audit/2026-11-10/item-catalog/redesign-B-2026-11-11/icons/cooling_nerve.png"
+  },
+  {
+    "id": "freezing_nerve",
+    "asset": "Assets/_Project/Art/Images/Item/Icon/freezing_nerve.png",
+    "sha256": "a39cbaeee873882af75ff0a00cf68f1925684ed179e85e77e59602492e745952",
+    "number": 26,
+    "source": "/Users/kjh/local_dev/Necrocis/audit/2026-11-10/item-catalog/redesign-B-2026-11-11/icons/freezing_nerve.png"
+  },
+  {
+    "id": "frost_ganglion",
+    "asset": "Assets/Resources/ItemIcons/frost_ganglion.png",
+    "sha256": "db92e0b9d34557954a41e85acb46de0f38da1ed9ac989c0921a91073b1cc433a",
+    "number": 27,
+    "source": "/Users/kjh/local_dev/Necrocis/audit/2026-11-10/item-catalog/redesign-B-2026-11-11/icons/frost_ganglion.png"
+  }
+]

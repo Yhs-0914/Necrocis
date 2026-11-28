@@ -1,0 +1,29 @@
+{
+  "dateKST": "2026-11-17",
+  "status": "AWAITING_USER_RULE_DECISIONS",
+  "runtimeStatus": "MEASURED",
+  "runtimeProcedureChecks": 13,
+  "consoleErrors": [],
+  "compileErrors": [],
+  "gameFilesCompared": 3185,
+  "gameFilesChanged": [],
+  "icons": [
+    {
+      "id": "acid_leak",
+      "file": "/Users/kjh/local_dev/Necrocis/audit/2026-11-10/item-catalog/redesign-B-2026-11-11/icons/acid_leak.png",
+      "exists": true,
+      "sha256": "acb6b7b424033e9b54bd15c1e947127843893aede923dc248c2a7c61c5958015",
+      "matchesRecorded": true
+    },
+    {
+      "id": "acid_cyst",
+      "file": "/Users/kjh/local_dev/Necrocis/audit/2026-11-10/item-catalog/redesign-B-2026-11-11/icons/acid_cyst.png",
+      "exists": true,
+      "sha256": "a79aef13053d14c4571dbcff2d05687a11a15eee3fc0edf166ae85f468ee8bb3",
+      "matchesRecorded": true
+    }
+  ],
+  "localLinksChecked": 7,
+  "brokenLinks": [],
+  "implementationComplete": false
+}

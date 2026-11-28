@@ -1,0 +1,374 @@
+{
+  "status": "PASS",
+  "dateKST": "2026-11-27",
+  "unity": "6000.3.9f1",
+  "itemWave": "W power size and mouth-origin beams",
+  "dedicatedAssertions": 348,
+  "fieldAssertions": 146,
+  "field": [
+    {
+      "label": "shot1",
+      "scale": 1.0,
+      "reach": 8.0,
+      "width": 1.6719999313354492,
+      "radius": 0.5799999833106995,
+      "socketError": 0.0,
+      "lines": 1,
+      "start": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "end": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "screenStart": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "shader": "",
+      "uvOffset": {
+        "x": 0.0,
+        "y": 0.0
+      }
+    },
+    {
+      "label": "shot10",
+      "scale": 1.1799999475479126,
+      "reach": 8.0,
+      "width": 1.9729597568511963,
+      "radius": 0.6843999624252319,
+      "socketError": 0.0,
+      "lines": 1,
+      "start": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "end": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "screenStart": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "shader": "",
+      "uvOffset": {
+        "x": 0.0,
+        "y": 0.0
+      }
+    },
+    {
+      "label": "shot16",
+      "scale": 1.2999999523162842,
+      "reach": 8.0,
+      "width": 2.1735997200012207,
+      "radius": 0.7539999485015869,
+      "socketError": 0.0,
+      "lines": 1,
+      "start": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "end": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "screenStart": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "shader": "",
+      "uvOffset": {
+        "x": 0.0,
+        "y": 0.0
+      }
+    },
+    {
+      "label": "shot46",
+      "scale": 1.8849999904632568,
+      "reach": 10.0,
+      "width": 3.151719808578491,
+      "radius": 1.0932999849319458,
+      "socketError": 0.0,
+      "lines": 1,
+      "start": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "end": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "screenStart": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "shader": "",
+      "uvOffset": {
+        "x": 0.0,
+        "y": 0.0
+      }
+    },
+    {
+      "label": "shot44",
+      "scale": 1.8849999904632568,
+      "reach": 10.0,
+      "width": 3.151719808578491,
+      "radius": 1.0932999849319458,
+      "socketError": 0.0,
+      "lines": 5,
+      "start": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "end": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "screenStart": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "shader": "",
+      "uvOffset": {
+        "x": 0.0,
+        "y": 0.0
+      }
+    },
+    {
+      "label": "beam1",
+      "scale": 1.0,
+      "reach": 8.0,
+      "width": 1.600000023841858,
+      "radius": 0.800000011920929,
+      "socketError": 0.0,
+      "lines": 1,
+      "start": {
+        "x": 151.0201416015625,
+        "y": 0.5849199295043945,
+        "z": 21.58482551574707
+      },
+      "end": {
+        "x": 159.0201416015625,
+        "y": 0.5849199295043945,
+        "z": 21.58482551574707
+      },
+      "screenStart": {
+        "x": 709.6314697265625,
+        "y": 390.14190673828125,
+        "z": 14.142135620117188
+      },
+      "shader": "Necrocis/BeamBody",
+      "uvOffset": {
+        "x": 0.029999999329447746,
+        "y": 0.0
+      }
+    },
+    {
+      "label": "beam10",
+      "scale": 1.090000033378601,
+      "reach": 8.0,
+      "width": 1.7440000772476196,
+      "radius": 0.8720000386238098,
+      "socketError": 0.0,
+      "lines": 1,
+      "start": {
+        "x": 151.0201416015625,
+        "y": 0.5849199295043945,
+        "z": 21.58482551574707
+      },
+      "end": {
+        "x": 159.0201416015625,
+        "y": 0.5849199295043945,
+        "z": 21.58482551574707
+      },
+      "screenStart": {
+        "x": 709.6360473632812,
+        "y": 390.138427734375,
+        "z": 14.142135620117188
+      },
+      "shader": "Necrocis/BeamBody",
+      "uvOffset": {
+        "x": 0.029999999329447746,
+        "y": 0.0
+      }
+    },
+    {
+      "label": "beam16",
+      "scale": 1.149999976158142,
+      "reach": 8.0,
+      "width": 1.840000033378601,
+      "radius": 0.9200000166893005,
+      "socketError": 0.0,
+      "lines": 1,
+      "start": {
+        "x": 151.0201416015625,
+        "y": 0.5849199295043945,
+        "z": 21.58482551574707
+      },
+      "end": {
+        "x": 159.0201416015625,
+        "y": 0.5849199295043945,
+        "z": 21.58482551574707
+      },
+      "screenStart": {
+        "x": 709.6295166015625,
+        "y": 390.14007568359375,
+        "z": 14.142135620117188
+      },
+      "shader": "Necrocis/BeamBody",
+      "uvOffset": {
+        "x": 0.029999999329447746,
+        "y": 0.0
+      }
+    },
+    {
+      "label": "beam46",
+      "scale": 1.6675000190734863,
+      "reach": 10.0,
+      "width": 2.6679999828338623,
+      "radius": 1.3339999914169312,
+      "socketError": 0.0,
+      "lines": 1,
+      "start": {
+        "x": 151.0201416015625,
+        "y": 0.5849199295043945,
+        "z": 21.58482551574707
+      },
+      "end": {
+        "x": 161.0201416015625,
+        "y": 0.5849199295043945,
+        "z": 21.58482551574707
+      },
+      "screenStart": {
+        "x": 709.6282348632812,
+        "y": 390.14447021484375,
+        "z": 14.142135620117188
+      },
+      "shader": "Necrocis/BeamBody",
+      "uvOffset": {
+        "x": 0.029999999329447746,
+        "y": 0.0
+      }
+    },
+    {
+      "label": "beam44",
+      "scale": 1.6675000190734863,
+      "reach": 9.999999046325684,
+      "width": 2.6679999828338623,
+      "radius": 1.3339999914169312,
+      "socketError": 0.0,
+      "lines": 5,
+      "start": {
+        "x": 151.0201416015625,
+        "y": 0.5849199295043945,
+        "z": 21.58482551574707
+      },
+      "end": {
+        "x": 160.60833740234375,
+        "y": 0.5849199295043945,
+        "z": 24.42498016357422
+      },
+      "screenStart": {
+        "x": 709.6380004882812,
+        "y": 390.1637878417969,
+        "z": 14.142135620117188
+      },
+      "shader": "Necrocis/BeamBody",
+      "uvOffset": {
+        "x": 0.029999999329447746,
+        "y": 0.0
+      }
+    }
+  ],
+  "guidedFieldAssertions": 174,
+  "guidedFieldHits": [
+    [
+      "baseline",
+      4
+    ],
+    [
+      "eye",
+      2
+    ],
+    [
+      "cores",
+      8
+    ],
+    [
+      "beam",
+      5
+    ],
+    [
+      "guided",
+      16
+    ]
+  ],
+  "normalDiskRestores": 5,
+  "proliferationCases": 4,
+  "regressionAssertions": {
+    "heat052": 542,
+    "sustained": 126,
+    "rear048": 474,
+    "explosive049": 591,
+    "cores043": 15147,
+    "eye053": 3751,
+    "repeat050": 872,
+    "hub-runtime": 27,
+    "core057": 740,
+    "spasm056": 1347,
+    "blood055": 715,
+    "size046": 613,
+    "split-combat": 1900,
+    "homing045": 251,
+    "beam-combat": 4642,
+    "items": 122
+  },
+  "sourceSHA256": {
+    "Assets/Resources/AttackVisuals/BeamBody.shader": "fd029b0fcdbd2cd694b78b8c63e43b762756fd28e8c5c630dbdad54b64d6056b",
+    "Assets/Resources/AttackVisuals/BeamBody.shader.meta": "ebc5b23ee5b29e630f1f40f58c254d0aed2e19474817e091daab40ab2efabf79",
+    "Assets/_Project/Scripts/Gameplay/Player/Combat/BasicAttackItemEffects.cs": "e25cd3c049056852576624556af2ba8a68061b5f373faaf0bc5acf6017ca7d79",
+    "Assets/_Project/Scripts/Gameplay/Player/Combat/PlayerAttack.Proliferation.cs": "972242af5b196ca18c611589771df192ed59696d69c4f11b235851b6c8a6d761",
+    "Assets/_Project/Scripts/Gameplay/Player/Combat/PlayerAttack.SustainedBeam.cs": "41a50db2340b6654e2ccf84e9a9235448c87c71b12ae2927f17505239186b3d6",
+    "Assets/_Project/Scripts/Gameplay/Player/Combat/PlayerAttack.cs": "5f70dbc52dedd17ad9580529211a6cf7e3b524a95c0cf4ac8e4679ff6b555a11",
+    "Assets/_Project/Scripts/Gameplay/Player/Combat/Projectile.cs": "7e545b09516b949dc4d5fca483c640bcb9e38f7a4401f67645ca675c58afe038",
+    "Tools/ItemBaselineUnity/HubCombatFixture.cs": "d488c5b05ff0a5138435e461f9e701b59291d717562be1a8cef3ebff4809a38e",
+    "Tools/ItemBaselineUnity/HypertrophyFieldChecks.cs": "886d96b5d5c6c7304841e96767af67dc7d5105bee5a98f9c2077c44355ec8648",
+    "Tools/ItemBaselineUnity/HypertrophyItemChecks.cs": "c9e29144e077b00c6f94988fda509017a7652c5229390b8ae344eb46b8402246",
+    "Tools/ItemBaselineUnity/MutantEyeFieldChecks.cs": "83e12cd40a88e6a230303341ff14a418f7684cc17e3e08197bef5d6a2a8cdb8c",
+    "Tools/ItemBaselineUnity/MutantEyeItemChecks.cs": "1ba674d8fa9f1d0557aa1ebeb3db01c19510e1ab1d0cceb53c2574146805809e",
+    "Tools/ItemBaselineUnity/OverheatItemChecks.cs": "8d32979e347c60bb80fca6a480fe8285ff25f67369268c92636c3506077f56cd",
+    "Tools/ItemBaselineUnity/ProliferationItemChecks.cs": "48cbdb99be83c48c12c7a18afffb3fb9af2f9bc94cb32ed6792f261de00a37a0",
+    "Tools/ItemBaselineUnity/RangedPowerFieldChecks.cs": "5f0802cad04c7f6535c0bff26b08be773f3a606f4e9e653964e37ef0baecbd67",
+    "Tools/ItemBaselineUnity/RangedPowerItemChecks.cs": "23db6a99e9a54fda64d07cc754500773c2c3dde7ebb372164897bcd6dd2b43d9",
+    "Tools/ItemBaselineUnity/RearShotItemChecks.cs": "49671cb43fddb000b4174d062ec6c71789cd14dbcef15ce4fd8c20bcd32a2144",
+    "Tools/ItemBaselineUnity/SustainedBeamChecks.cs": "7afb6800225b41b2887c51441be6548a16935f47df6133078701f8b541b3a7b4"
+  },
+  "outputSHA256": {
+    "beam-mouth.gif": "3f8bd8998bd13f2cb5a27ca16d6a92399dfce72f1dd90920fc81036d1a0a9b22",
+    "beam-mouth.mp4": "bb27130faf0a2ab6df955285405e37011ebfe85c0657d3fed53a18df52e983af",
+    "four-and-rear.gif": "14c41b919dffef7ee19dfb6e221a5dc7fb8b229b5dd68153b561adbe49837fca",
+    "four-and-rear.mp4": "2482ea5bca4f579d990a76cc0d39757dca847c3e2e4234c4d7af91d3a0d4eba6",
+    "sizes.png": "ce7512134ce80e698aaac57d9562a2e66a9bb420d1e26d81498f6335656cf9cf"
+  },
+  "assetChecks": 206,
+  "mathChecks": 6216,
+  "parserChecks": 57,
+  "consoleErrors": []
+}

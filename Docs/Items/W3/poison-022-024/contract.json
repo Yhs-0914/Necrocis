@@ -1,0 +1,32 @@
+{
+  "dateKST": "2026-11-19",
+  "tiers": [
+    {
+      "id": "dilute_mucosa",
+      "number": 22,
+      "duration": 2,
+      "hitPercent": 15
+    },
+    {
+      "id": "toxic_mucosa",
+      "number": 23,
+      "duration": 4,
+      "hitPercent": 15
+    },
+    {
+      "id": "concentrated_mucosa",
+      "number": 24,
+      "duration": 4,
+      "hitPercent": 22
+    }
+  ],
+  "intervalSeconds": 1,
+  "allowed": [
+    "player Q/W/E/R primary hits",
+    "split child hits"
+  ],
+  "directDamage": "Require accepted unblocked direct hit, including sub-HP hits. Nominal hit after attacking modifiers; receiving vulnerability is applied once when each tick hits. No minimum poison damage.",
+  "sources": "Independent damage, expiry, clock and fractional remainder per source. Same acquisition retains strongest intensity and refreshes duration.",
+  "archerR": "Use poisoned state immediately before arrow damage to decide conditional virus explosion.",
+  "exactDeadline": "At an exact tie the due period uses the old strength; the following period uses the refreshed strength."
+}

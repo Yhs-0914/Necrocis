@@ -39,9 +39,6 @@ namespace Necrocis
         float poisonTickDamageRatio { get; }
         float freezeSlowRatio { get; }
         float freezeDuration { get; }
-        float bleedDuration { get; }
-        float bleedTickInterval { get; }
-        float bleedTickDamageRatio { get; }
         float cellProliferationChance { get; }
         float cellProliferationDamageMultiplier { get; }
         float beamRadius { get; }
@@ -50,7 +47,6 @@ namespace Necrocis
         int overheatMaxStacks { get; }
         float overheatStackWindow { get; }
         float overheatPerStackAttackSpeedBonus { get; }
-        float overheatDecayInterval { get; }
         float overheatExplosionRadius { get; }
         float overheatExplosionDamageMultiplier { get; }
         float overheatExplosionSelfDamage { get; }
@@ -72,8 +68,10 @@ namespace Necrocis
         float bioResonanceStackDamageBonus { get; }
         int bioResonanceMaxStacks { get; }
         float bioResonanceStackWindow { get; }
-        float bloodPressureBaseAttackSpeedAdd { get; }
-        float bloodPressurePerTenPercentMissingAdd { get; }
+        int bloodPressureLowHealthPercent { get; }
+        float bloodPressureLowSpeedBonus { get; }
+        int bloodPressureCriticalHealthPercent { get; }
+        float bloodPressureCriticalSpeedBonus { get; }
         float voidCellChance { get; }
         float voidCellDamageMultiplier { get; }
         float voidCellSpawnRadius { get; }
@@ -81,7 +79,8 @@ namespace Necrocis
         float forbiddenGrowthFlatAttackBonus { get; }
         float overclockNerveMaxHealthPenalty { get; }
         float overclockNerveFlatMoveSpeedBonus { get; }
-        float bloodContractIncomingDamageMultiplier { get; }
+        int bloodContractHitsPerPenalty { get; }
+        int bloodContractExtraDamage { get; }
         int bloodContractKillsPerHeal { get; }
         float bloodContractHealthGainAmount { get; }
         int bloodContractMaxHealthGainCount { get; }
@@ -100,10 +99,6 @@ namespace Necrocis
         float severanceReflexFlatAttackBonus { get; }
         float exoskeletonDamageReductionRatio { get; }
         float exoskeletonMoveSpeedPenalty { get; }
-        float plateletMembraneInterval { get; }
-        float plateletMembraneShieldAmount { get; }
-        float recoveryFactorInterval { get; }
-        float recoveryFactorHealAmount { get; }
         float reflectiveSkinDamageRatio { get; }
         float bioBarrierIdleSecondsPerStep { get; }
         float bioBarrierReductionPerStep { get; }
@@ -225,9 +220,6 @@ namespace Necrocis
         float IItemCombatSettings.poisonTickDamageRatio => poisonTickDamageRatio;
         float IItemCombatSettings.freezeSlowRatio => freezeSlowRatio;
         float IItemCombatSettings.freezeDuration => freezeDuration;
-        float IItemCombatSettings.bleedDuration => bleedDuration;
-        float IItemCombatSettings.bleedTickInterval => bleedTickInterval;
-        float IItemCombatSettings.bleedTickDamageRatio => bleedTickDamageRatio;
         float IItemCombatSettings.cellProliferationChance => cellProliferationChance;
         float IItemCombatSettings.cellProliferationDamageMultiplier => cellProliferationDamageMultiplier;
         float IItemCombatSettings.beamRadius => beamRadius;
@@ -236,7 +228,6 @@ namespace Necrocis
         int IItemCombatSettings.overheatMaxStacks => overheatMaxStacks;
         float IItemCombatSettings.overheatStackWindow => overheatStackWindow;
         float IItemCombatSettings.overheatPerStackAttackSpeedBonus => overheatPerStackAttackSpeedBonus;
-        float IItemCombatSettings.overheatDecayInterval => overheatDecayInterval;
         float IItemCombatSettings.overheatExplosionRadius => overheatExplosionRadius;
         float IItemCombatSettings.overheatExplosionDamageMultiplier => overheatExplosionDamageMultiplier;
         float IItemCombatSettings.overheatExplosionSelfDamage => overheatExplosionSelfDamage;
@@ -258,8 +249,10 @@ namespace Necrocis
         float IItemCombatSettings.bioResonanceStackDamageBonus => bioResonanceStackDamageBonus;
         int IItemCombatSettings.bioResonanceMaxStacks => bioResonanceMaxStacks;
         float IItemCombatSettings.bioResonanceStackWindow => bioResonanceStackWindow;
-        float IItemCombatSettings.bloodPressureBaseAttackSpeedAdd => bloodPressureBaseAttackSpeedAdd;
-        float IItemCombatSettings.bloodPressurePerTenPercentMissingAdd => bloodPressurePerTenPercentMissingAdd;
+        int IItemCombatSettings.bloodPressureLowHealthPercent => bloodPressureLowHealthPercent;
+        float IItemCombatSettings.bloodPressureLowSpeedBonus => bloodPressureLowSpeedBonus;
+        int IItemCombatSettings.bloodPressureCriticalHealthPercent => bloodPressureCriticalHealthPercent;
+        float IItemCombatSettings.bloodPressureCriticalSpeedBonus => bloodPressureCriticalSpeedBonus;
         float IItemCombatSettings.voidCellChance => voidCellChance;
         float IItemCombatSettings.voidCellDamageMultiplier => voidCellDamageMultiplier;
         float IItemCombatSettings.voidCellSpawnRadius => voidCellSpawnRadius;
@@ -267,7 +260,8 @@ namespace Necrocis
         float IItemCombatSettings.forbiddenGrowthFlatAttackBonus => forbiddenGrowthFlatAttackBonus;
         float IItemCombatSettings.overclockNerveMaxHealthPenalty => overclockNerveMaxHealthPenalty;
         float IItemCombatSettings.overclockNerveFlatMoveSpeedBonus => overclockNerveFlatMoveSpeedBonus;
-        float IItemCombatSettings.bloodContractIncomingDamageMultiplier => bloodContractIncomingDamageMultiplier;
+        int IItemCombatSettings.bloodContractHitsPerPenalty => bloodContractHitsPerPenalty;
+        int IItemCombatSettings.bloodContractExtraDamage => bloodContractExtraDamage;
         int IItemCombatSettings.bloodContractKillsPerHeal => bloodContractKillsPerHeal;
         float IItemCombatSettings.bloodContractHealthGainAmount => bloodContractHealthGainAmount;
         int IItemCombatSettings.bloodContractMaxHealthGainCount => bloodContractMaxHealthGainCount;
@@ -286,10 +280,6 @@ namespace Necrocis
         float IItemCombatSettings.severanceReflexFlatAttackBonus => severanceReflexFlatAttackBonus;
         float IItemCombatSettings.exoskeletonDamageReductionRatio => exoskeletonDamageReductionRatio;
         float IItemCombatSettings.exoskeletonMoveSpeedPenalty => exoskeletonMoveSpeedPenalty;
-        float IItemCombatSettings.plateletMembraneInterval => plateletMembraneInterval;
-        float IItemCombatSettings.plateletMembraneShieldAmount => plateletMembraneShieldAmount;
-        float IItemCombatSettings.recoveryFactorInterval => recoveryFactorInterval;
-        float IItemCombatSettings.recoveryFactorHealAmount => recoveryFactorHealAmount;
         float IItemCombatSettings.reflectiveSkinDamageRatio => reflectiveSkinDamageRatio;
         float IItemCombatSettings.bioBarrierIdleSecondsPerStep => bioBarrierIdleSecondsPerStep;
         float IItemCombatSettings.bioBarrierReductionPerStep => bioBarrierReductionPerStep;

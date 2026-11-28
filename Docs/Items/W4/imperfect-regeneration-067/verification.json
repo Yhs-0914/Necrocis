@@ -1,0 +1,87 @@
+{
+  "status": "PASS",
+  "dateKST": "2026-11-28",
+  "itemNumber": 67,
+  "id": "imperfect_regeneration",
+  "unity": "6000.3.9f1",
+  "dedicatedAssertions": 4228,
+  "fieldAssertions": 387,
+  "acquisitionOrders": 240,
+  "normalSlotRestores": 248,
+  "terrainHitsAfterFirst": [
+    0.0,
+    1.125,
+    4.6875,
+    18.25
+  ],
+  "terrainHealsAfterFirst": [
+    2.0,
+    20.25
+  ],
+  "cardLayout": {
+    "1920x1080": {
+      "text": "최대 HP -2 · 쿨 15초\n피격 2초 뒤 HP 1 회복",
+      "lines": 2,
+      "minimumSideInset": 84.99996948242188
+    },
+    "1366x768": {
+      "text": "최대 HP -2 · 쿨 15초\n피격 2초 뒤 HP 1 회복",
+      "lines": 2,
+      "minimumSideInset": 86.61605834960938
+    }
+  },
+  "approvedNumericFields": 84,
+  "numericDifferenceCount": 0,
+  "assetChecks": 206,
+  "balanceMathChecks": 6216,
+  "parserChecks": 57,
+  "regressionAssertions": {
+    "heat052": 542,
+    "sustained": 126,
+    "growth061": 2560,
+    "health": 1156,
+    "rupture066": 5012,
+    "piercing-combat": 850,
+    "shield": 1055,
+    "hub-runtime": 27,
+    "nerve062": 6000,
+    "description": 456,
+    "pressure059": 1186,
+    "split-combat": 1900,
+    "heart064": 2414,
+    "contract063": 2284,
+    "reflection": 576,
+    "recovery": 510,
+    "beam-combat": 4642,
+    "itemReview": 131
+  },
+  "sourceSHA256": {
+    "Assets/_Project/Art/Generated/FinalBoss/FinalBossPlayerFallback.prefab": "d8eae06226bc3f08996ac87ece850e7fe5bb2ecb349af183f486077188678865",
+    "Assets/_Project/Art/Images/Item/Icon/imperfect_regeneration.png": "fcdd03f09f878067796e96009f8dd856e481716916cf79df457284efb64e246a",
+    "Assets/_Project/Scenes/Hub.unity": "d286e9a858f3ee0e289602eff5973b3ecc03b2e980d627a0aea36ec21783da1d",
+    "Assets/_Project/Scripts/Core/Contracts/SaveModels.cs": "631a3858206a39e1c342e7ee01448f38f9348124d67ab78c3143fa3c55b585f5",
+    "Assets/_Project/Scripts/Core/Stats/CharacterStats.cs": "fb3225d88cb49f802a4649f61543714cb935932820baa2a84f1ebc9320b54a9b",
+    "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemOwnershipTransitions.cs": "796a057edcd6a8e841ba51ec7ee8c1540e59c7156b332a6bd0a6d241663bc900",
+    "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemTimedModifiers.cs": "48575ca9a8b7bf31e76c083dac89857a1374384bfd9093b07aeeffd428660c16",
+    "Assets/_Project/Scripts/Gameplay/Items/ImperfectRegenerationRuntime.cs": "3f299b44973c793458d9347e1fa3c4d60daef1d1c4a3e8a01e0ca23968937d6a",
+    "Assets/_Project/Scripts/Gameplay/Items/ImperfectRegenerationRuntime.cs.meta": "3743eda1aad21e3527bf79f1ca8e649c4aacc11f3d7314f46b1fad4ee26268f0",
+    "Assets/_Project/Scripts/Gameplay/Items/ItemDefinition.cs": "96201da19942f5dfa9fa084406f9ffdff6a44405b4917df89d2148d911e7998b",
+    "Assets/_Project/Scripts/Gameplay/Items/ItemDescriptionReadModel.cs": "21b6c6017a2848a995f0a3f773ecaa91b0d26303c9a203b8a427538cbe3528b2",
+    "Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.HealthSources.cs": "3944bb768fd6c13018e9e90dc3e4c17845f0043c94ab9423d5824a5b7dc6f925",
+    "Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.cs": "c1a6ecf9f559b43bbad7a75eab9cb3164d577e180f057e27d7f367b395ce798d",
+    "Assets/_Project/Scripts/Gameplay/Player/Runtime/PlayerDamageCoordinator.cs": "de21096b53b377f32d27b43cbe1fce4e6c81dce872b644f6585d08ffc1eda14c",
+    "Tools/ItemBaselineUnity/ImperfectRegenFieldChecks.cs": "9de7151e5ee83cf05ab412d6f27b218ca8af4ad832ccf8ca612fac5007a1e1d5",
+    "Tools/ItemBaselineUnity/ImperfectRegenItemChecks.cs": "1155cb6dad691164c05295cfb89ee5bc64d495c9b65bcb850d00d56e98ffd8ad",
+    "Tools/ItemBaselineUnity/OverheatItemChecks.cs": "1a7c5521b855d9d91cf6b0d8bb7712eeeda8761bb8cddb1619d602bdeffdc3fc"
+  },
+  "artifactsSHA256": {
+    "1366x768/inventory.png": "63cf85dd030b953693c9cba7f8ff5c542e6fb75ad8a57a2fd53977f139f4e185",
+    "1366x768/selection.png": "4ae27ea72c32ab253caea4caa6cf41544da87169d6d3b285a2e67988c44fb7e3",
+    "1920x1080/inventory.png": "f4d080dcba4a9ef7a208c19e7235da1aaf937841334d2f0432cb0e88df496ce8",
+    "1920x1080/selection.png": "b9bf5eac005f7785e62b8ce2d223b746d4add7323b491cab2a918e9ffc6b089d",
+    "card.png": "44f2fcc15fb6f96ce1b4b2b122eaa685e05063f3f18980dbc79a399a1ebb17f8",
+    "field.mp4": "a9ce2289c56848f202b0ee2cda2e4d59726679773b6b21415d056f272c767cc5",
+    "recovery.gif": "d4656502aa7a921bf0978ddb63b2acec2fcd5e669a3cfb3981c9fee8e0cc5ee4"
+  },
+  "consoleErrors": []
+}

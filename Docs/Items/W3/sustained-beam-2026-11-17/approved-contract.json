@@ -1,0 +1,23 @@
+{
+  "dateKST": "2026-11-17",
+  "scope": [
+    "010 luminous_tissue",
+    "011 beam_organ",
+    "012 focusing_organ"
+  ],
+  "input": "hold W, follow existing facing/aim; release stops channel",
+  "damageRatios": [
+    0.2,
+    0.25,
+    0.3
+  ],
+  "damageInterval": "current ordinary W interval /3, with existing attack-speed and cooldown modifiers",
+  "maxDirectTargets": "all valid enemies in each beam line",
+  "split": "once per damage period per beam line; no child resplit",
+  "targetOrder": "existing physics query order for all three tiers",
+  "basicAttackTriggers": "overheated_organ, void_cell, rupture_muscle keep ordinary W cadence",
+  "proliferation": "roll each beam damage period at existing chance and ratio; each reservation executes once",
+  "reservedValues": "preserve prior reserved damage/beam/split profile and execution-time count/backshot/homing",
+  "conversions": "pierce +10/20/30%, reflux +20%, wall reflection +15% additive",
+  "unapprovedPreviousProposal": "60/80/95% at ordinary W cadence was not adopted"
+}

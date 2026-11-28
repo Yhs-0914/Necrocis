@@ -1,0 +1,25 @@
+{
+  "editor": "/Applications/Unity/Hub/Editor/6000.3.9f1/Unity.app/Contents/MacOS/Unity",
+  "project": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+  "published": true,
+  "checks": [
+    {
+      "name": "split-visual",
+      "method": "NecrocisEditor.SplitEffectVisualChecks.Run",
+      "args": [
+        "-batchmode",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.SplitEffectVisualChecks.Run",
+        "-visualReport",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/bleed-028-030/split-visual/visual.json",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/bleed-028-030/split-visual/unity-split-visual.log"
+      ],
+      "exitCode": 0,
+      "compileErrors": [],
+      "exceptions": []
+    }
+  ]
+}

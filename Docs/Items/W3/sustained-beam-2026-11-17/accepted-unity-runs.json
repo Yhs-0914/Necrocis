@@ -1,0 +1,407 @@
+{
+  "source": "/Users/kjh/local_dev/Necrocis-item-plan",
+  "isolatedProject": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+  "editor": "/Applications/Unity/Hub/Editor/6000.3.9f1/Unity.app/Contents/MacOS/Unity",
+  "checks": [
+    {
+      "name": "sustained",
+      "method": "NecrocisEditor.SustainedBeamChecks.Run",
+      "args": [
+        "-batchmode",
+        "-nographics",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.SustainedBeamChecks.Run",
+        "-sustainedReport",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/sustained-beam-2026-11-17/final-frame-driver/sustained.json",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/sustained-beam-2026-11-17/final-frame-driver/unity-sustained.log"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "stderr": "",
+      "compileErrors": [],
+      "managedExceptions": [],
+      "engineErrorLines": [
+        "[Licensing::Module] Error: Access token is unavailable; failed to update"
+      ]
+    },
+    {
+      "name": "beam-combat",
+      "method": "NecrocisEditor.BeamCombatChecks.Run",
+      "args": [
+        "-batchmode",
+        "-nographics",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.BeamCombatChecks.Run",
+        "-w0Report",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/sustained-beam-2026-11-17/first-regression",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/sustained-beam-2026-11-17/first-regression/unity-beam-combat.log",
+        "-beamCombatReport",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/sustained-beam-2026-11-17/first-regression/beam-combat.json"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "stderr": "",
+      "compileErrors": [],
+      "managedExceptions": [],
+      "engineErrorLines": [
+        "[Licensing::Module] Error: Access token is unavailable; failed to update"
+      ]
+    },
+    {
+      "name": "beam-tiers",
+      "method": "NecrocisEditor.BeamTierChecks.Run",
+      "args": [
+        "-batchmode",
+        "-nographics",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.BeamTierChecks.Run",
+        "-w0Report",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/sustained-beam-2026-11-17/first-regression",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/sustained-beam-2026-11-17/first-regression/unity-beam-tiers.log",
+        "-beamTierReport",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/sustained-beam-2026-11-17/first-regression/beam-tiers.json"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "stderr": "",
+      "compileErrors": [],
+      "managedExceptions": [],
+      "engineErrorLines": [
+        "[Licensing::Module] Error: Access token is unavailable; failed to update"
+      ]
+    },
+    {
+      "name": "piercing-combat",
+      "method": "NecrocisEditor.PiercingCombatChecks.Run",
+      "args": [
+        "-batchmode",
+        "-nographics",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.PiercingCombatChecks.Run",
+        "-w0Report",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/sustained-beam-2026-11-17/first-regression",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/sustained-beam-2026-11-17/first-regression/unity-piercing-combat.log",
+        "-piercingCombatReport",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/sustained-beam-2026-11-17/first-regression/piercing-combat.json"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "stderr": "",
+      "compileErrors": [],
+      "managedExceptions": [],
+      "engineErrorLines": [
+        "[Licensing::Module] Error: Access token is unavailable; failed to update"
+      ]
+    },
+    {
+      "name": "split-combat",
+      "method": "NecrocisEditor.SplitCombatChecks.Run",
+      "args": [
+        "-batchmode",
+        "-nographics",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.SplitCombatChecks.Run",
+        "-w0Report",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/sustained-beam-2026-11-17/remaining-regression-2",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/sustained-beam-2026-11-17/remaining-regression-2/unity-split-combat.log",
+        "-splitCombatReport",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/sustained-beam-2026-11-17/remaining-regression-2/split-combat.json"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "stderr": "",
+      "compileErrors": [],
+      "managedExceptions": [],
+      "engineErrorLines": [
+        "[Licensing::Module] Error: Access token is unavailable; failed to update"
+      ]
+    },
+    {
+      "name": "split-tiers",
+      "method": "NecrocisEditor.SplitTierChecks.Run",
+      "args": [
+        "-batchmode",
+        "-nographics",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.SplitTierChecks.Run",
+        "-w0Report",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/sustained-beam-2026-11-17/final-descriptions",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/sustained-beam-2026-11-17/final-descriptions/unity-split-tiers.log",
+        "-splitTierReport",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/sustained-beam-2026-11-17/final-descriptions/split-tiers.json"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "stderr": "",
+      "compileErrors": [],
+      "managedExceptions": [],
+      "engineErrorLines": [
+        "[Licensing::Module] Error: Access token is unavailable; failed to update"
+      ]
+    },
+    {
+      "name": "split-pool",
+      "method": "NecrocisEditor.SplitPoolCapacityChecks.Run",
+      "args": [
+        "-batchmode",
+        "-nographics",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.SplitPoolCapacityChecks.Run",
+        "-w0Report",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/sustained-beam-2026-11-17/remaining-regression-2",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/sustained-beam-2026-11-17/remaining-regression-2/unity-split-pool.log",
+        "-splitPoolReport",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/sustained-beam-2026-11-17/remaining-regression-2/split-pool.json"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "stderr": "",
+      "compileErrors": [],
+      "managedExceptions": [],
+      "engineErrorLines": [
+        "[Licensing::Module] Error: Access token is unavailable; failed to update"
+      ]
+    },
+    {
+      "name": "piercing-tiers",
+      "method": "NecrocisEditor.PiercingTierChecks.Run",
+      "args": [
+        "-batchmode",
+        "-nographics",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.PiercingTierChecks.Run",
+        "-w0Report",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/sustained-beam-2026-11-17/remaining-regression-2",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/sustained-beam-2026-11-17/remaining-regression-2/unity-piercing-tiers.log",
+        "-piercingReport",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/sustained-beam-2026-11-17/remaining-regression-2/piercing-tiers.json"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "stderr": "",
+      "compileErrors": [],
+      "managedExceptions": [],
+      "engineErrorLines": [
+        "[Licensing::Module] Error: Access token is unavailable; failed to update"
+      ]
+    },
+    {
+      "name": "items",
+      "method": "NecrocisEditor.ItemBaselineW0Checks.RunExistingItemChecks",
+      "args": [
+        "-batchmode",
+        "-nographics",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.ItemBaselineW0Checks.RunExistingItemChecks",
+        "-w0Report",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/sustained-beam-2026-11-17/remaining-regression-2",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/sustained-beam-2026-11-17/remaining-regression-2/unity-items.log"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "stderr": "",
+      "compileErrors": [],
+      "managedExceptions": [],
+      "engineErrorLines": [
+        "[Licensing::Module] Error: Access token is unavailable; failed to update"
+      ]
+    },
+    {
+      "name": "repeatable",
+      "method": "NecrocisEditor.RepeatableStatItemChecks.Run",
+      "args": [
+        "-batchmode",
+        "-nographics",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.RepeatableStatItemChecks.Run",
+        "-w0Report",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/sustained-beam-2026-11-17/remaining-regression-2",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/sustained-beam-2026-11-17/remaining-regression-2/unity-repeatable.log",
+        "-w1Report",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/sustained-beam-2026-11-17/remaining-regression-2/repeatable.json"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "stderr": "",
+      "compileErrors": [],
+      "managedExceptions": [],
+      "engineErrorLines": [
+        "[Licensing::Module] Error: Access token is unavailable; failed to update"
+      ]
+    },
+    {
+      "name": "reflection",
+      "method": "NecrocisEditor.ReflectionDamageChecks.Run",
+      "args": [
+        "-batchmode",
+        "-nographics",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.ReflectionDamageChecks.Run",
+        "-w0Report",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/sustained-beam-2026-11-17/remaining-regression-2",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/sustained-beam-2026-11-17/remaining-regression-2/unity-reflection.log",
+        "-reflectionReport",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/sustained-beam-2026-11-17/remaining-regression-2/reflection.json"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "stderr": "",
+      "compileErrors": [],
+      "managedExceptions": [],
+      "engineErrorLines": [
+        "[Licensing::Module] Error: Access token is unavailable; failed to update"
+      ]
+    },
+    {
+      "name": "health",
+      "method": "NecrocisEditor.HealthHeartUnitChecks.Run",
+      "args": [
+        "-batchmode",
+        "-nographics",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.HealthHeartUnitChecks.Run",
+        "-w0Report",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/sustained-beam-2026-11-17/remaining-regression-2",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/sustained-beam-2026-11-17/remaining-regression-2/unity-health.log",
+        "-healthReport",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/sustained-beam-2026-11-17/remaining-regression-2/health.json"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "stderr": "",
+      "compileErrors": [],
+      "managedExceptions": [],
+      "engineErrorLines": [
+        "[Licensing::Module] Error: Access token is unavailable; failed to update"
+      ]
+    },
+    {
+      "name": "hub",
+      "method": "NecrocisEditor.ItemBaselineW0Checks.Run",
+      "args": [
+        "-batchmode",
+        "-nographics",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.ItemBaselineW0Checks.Run",
+        "-w0Report",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/sustained-beam-2026-11-17/final-descriptions",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/sustained-beam-2026-11-17/final-descriptions/unity-hub.log"
+      ],
+      "exitCode": 2,
+      "signal": null,
+      "timedOut": false,
+      "stderr": "",
+      "compileErrors": [],
+      "managedExceptions": [],
+      "engineErrorLines": [
+        "[Licensing::Module] Error: Access token is unavailable; failed to update"
+      ]
+    },
+    {
+      "name": "description",
+      "method": "NecrocisEditor.DescriptionValueChecks.Run",
+      "args": [
+        "-batchmode",
+        "-nographics",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.DescriptionValueChecks.Run",
+        "-w0Report",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/sustained-beam-2026-11-17/final-descriptions",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/sustained-beam-2026-11-17/final-descriptions/unity-description.log",
+        "-descriptionReport",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/sustained-beam-2026-11-17/final-descriptions/description.json",
+        "-descriptionMap",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/sustained-beam-2026-11-17/description-map.json"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "stderr": "",
+      "compileErrors": [],
+      "managedExceptions": [],
+      "engineErrorLines": [
+        "[Licensing::Module] Error: Access token is unavailable; failed to update"
+      ]
+    },
+    {
+      "name": "campaign",
+      "method": "NecrocisEditor.ItemBaselineW0Checks.RunCampaignChecks",
+      "args": [
+        "-batchmode",
+        "-nographics",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.ItemBaselineW0Checks.RunCampaignChecks",
+        "-w0Report",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/sustained-beam-2026-11-17/remaining-regression-2",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/sustained-beam-2026-11-17/remaining-regression-2/unity-campaign.log"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "stderr": "",
+      "compileErrors": [],
+      "managedExceptions": [],
+      "engineErrorLines": [
+        "[Licensing::Module] Error: Access token is unavailable; failed to update"
+      ]
+    }
+  ],
+  "note": "Latest passing execution per test. Earlier failed attempts remain preserved. Text-only split clarification is checked in final-descriptions; held frame loop in final-frame-driver; gameplay math and visuals unchanged by wording."
+}

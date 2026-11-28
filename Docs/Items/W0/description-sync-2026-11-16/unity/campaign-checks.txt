@@ -1,0 +1,434 @@
+PASS
+Run these checks in Edit Mode.
+main whole-health accounting retained expected=10 actual=10
+fractional damage retained by source expected=0.75 actual=0.75
+run-wide revival flag survives JSON
+reduced hits accumulate across load through main ledger expected=7 actual=7
+full heal clears residual damage expected=0 actual=0
+main fractional healing accumulation retained expected=10 actual=10
+normal progression loads
+Lv30 cumulative XP expected=8990 actual=8990
+growth config AttackPower
+growth value AttackPower expected=1 actual=1
+growth config AttackSpeed
+growth value AttackSpeed expected=20 actual=20
+growth config AttackRange
+growth value AttackRange expected=10 actual=10
+growth config Magic
+growth value Magic expected=25 actual=25
+growth config MoveSpeed
+growth value MoveSpeed expected=5 actual=5
+growth config MaxHealth
+growth value MaxHealth expected=2 actual=2
+large reward stops for job selection expected=5 actual=5
+overflow XP is banked expected=8750 actual=8750
+banked XP resumes after job selection expected=30 actual=30
+stage profile valid
+30 monster definitions
+boss.intestine/Default/Normal/0
+boss.intestine/Phase2/Normal/0
+boss.intestine/Default/Normal/1
+boss.intestine/Phase2/Normal/1
+boss.intestine/Default/Normal/2
+boss.intestine/Phase2/Normal/2
+boss.intestine/Default/Normal/3
+boss.intestine/Phase2/Normal/3
+boss.intestine/Default/Normal/4
+boss.intestine/Phase2/Normal/4
+boss.intestine/Default/Hard/0
+boss.intestine/Phase2/Hard/0
+boss.intestine/Default/Hard/1
+boss.intestine/Phase2/Hard/1
+boss.intestine/Default/Hard/2
+boss.intestine/Phase2/Hard/2
+boss.intestine/Default/Hard/3
+boss.intestine/Phase2/Hard/3
+boss.intestine/Default/Hard/4
+boss.intestine/Phase2/Hard/4
+boss.liver/Default/Normal/0
+boss.liver/Phase2/Normal/0
+boss.liver/Default/Normal/1
+boss.liver/Phase2/Normal/1
+boss.liver/Default/Normal/2
+boss.liver/Phase2/Normal/2
+boss.liver/Default/Normal/3
+boss.liver/Phase2/Normal/3
+boss.liver/Default/Normal/4
+boss.liver/Phase2/Normal/4
+boss.liver/Default/Hard/0
+boss.liver/Phase2/Hard/0
+boss.liver/Default/Hard/1
+boss.liver/Phase2/Hard/1
+boss.liver/Default/Hard/2
+boss.liver/Phase2/Hard/2
+boss.liver/Default/Hard/3
+boss.liver/Phase2/Hard/3
+boss.liver/Default/Hard/4
+boss.liver/Phase2/Hard/4
+boss.lung/Default/Normal/0
+boss.lung/Phase2/Normal/0
+boss.lung/Default/Normal/1
+boss.lung/Phase2/Normal/1
+boss.lung/Default/Normal/2
+boss.lung/Phase2/Normal/2
+boss.lung/Default/Normal/3
+boss.lung/Phase2/Normal/3
+boss.lung/Default/Normal/4
+boss.lung/Phase2/Normal/4
+boss.lung/Default/Hard/0
+boss.lung/Phase2/Hard/0
+boss.lung/Default/Hard/1
+boss.lung/Phase2/Hard/1
+boss.lung/Default/Hard/2
+boss.lung/Phase2/Hard/2
+boss.lung/Default/Hard/3
+boss.lung/Phase2/Hard/3
+boss.lung/Default/Hard/4
+boss.lung/Phase2/Hard/4
+boss.stomach/Default/Normal/0
+boss.stomach/Phase2/Normal/0
+boss.stomach/Default/Normal/1
+boss.stomach/Phase2/Normal/1
+boss.stomach/Default/Normal/2
+boss.stomach/Phase2/Normal/2
+boss.stomach/Default/Normal/3
+boss.stomach/Phase2/Normal/3
+boss.stomach/Default/Normal/4
+boss.stomach/Phase2/Normal/4
+boss.stomach/Default/Hard/0
+boss.stomach/Phase2/Hard/0
+boss.stomach/Default/Hard/1
+boss.stomach/Phase2/Hard/1
+boss.stomach/Default/Hard/2
+boss.stomach/Phase2/Hard/2
+boss.stomach/Default/Hard/3
+boss.stomach/Phase2/Hard/3
+boss.stomach/Default/Hard/4
+boss.stomach/Phase2/Hard/4
+elite.h-02/Default/Normal/0
+elite.h-02/Default/Normal/1
+elite.h-02/Default/Normal/2
+elite.h-02/Default/Normal/3
+elite.h-02/Default/Normal/4
+elite.h-02/Default/Hard/0
+elite.h-02/Default/Hard/1
+elite.h-02/Default/Hard/2
+elite.h-02/Default/Hard/3
+elite.h-02/Default/Hard/4
+elite.h-03/Default/Normal/0
+elite.h-03/Default/Normal/1
+elite.h-03/Default/Normal/2
+elite.h-03/Default/Normal/3
+elite.h-03/Default/Normal/4
+elite.h-03/Default/Hard/0
+elite.h-03/Default/Hard/1
+elite.h-03/Default/Hard/2
+elite.h-03/Default/Hard/3
+elite.h-03/Default/Hard/4
+elite.i-01/Default/Normal/0
+elite.i-01/Default/Normal/1
+elite.i-01/Default/Normal/2
+elite.i-01/Default/Normal/3
+elite.i-01/Default/Normal/4
+elite.i-01/Default/Hard/0
+elite.i-01/Default/Hard/1
+elite.i-01/Default/Hard/2
+elite.i-01/Default/Hard/3
+elite.i-01/Default/Hard/4
+elite.i-02/Default/Normal/0
+elite.i-02/Default/Normal/1
+elite.i-02/Default/Normal/2
+elite.i-02/Default/Normal/3
+elite.i-02/Default/Normal/4
+elite.i-02/Default/Hard/0
+elite.i-02/Default/Hard/1
+elite.i-02/Default/Hard/2
+elite.i-02/Default/Hard/3
+elite.i-02/Default/Hard/4
+legacy-elite.antibody/Default/Normal/0
+legacy-elite.antibody/Default/Normal/1
+legacy-elite.antibody/Default/Normal/2
+legacy-elite.antibody/Default/Normal/3
+legacy-elite.antibody/Default/Normal/4
+legacy-elite.antibody/Default/Hard/0
+legacy-elite.antibody/Default/Hard/1
+legacy-elite.antibody/Default/Hard/2
+legacy-elite.antibody/Default/Hard/3
+legacy-elite.antibody/Default/Hard/4
+legacy-elite.granuloma/Default/Normal/0
+legacy-elite.granuloma/Default/Normal/1
+legacy-elite.granuloma/Default/Normal/2
+legacy-elite.granuloma/Default/Normal/3
+legacy-elite.granuloma/Default/Normal/4
+legacy-elite.granuloma/Default/Hard/0
+legacy-elite.granuloma/Default/Hard/1
+legacy-elite.granuloma/Default/Hard/2
+legacy-elite.granuloma/Default/Hard/3
+legacy-elite.granuloma/Default/Hard/4
+normal.bcell/Default/Normal/0
+normal.bcell/Default/Normal/1
+normal.bcell/Default/Normal/2
+normal.bcell/Default/Normal/3
+normal.bcell/Default/Normal/4
+normal.bcell/Default/Hard/0
+normal.bcell/Default/Hard/1
+normal.bcell/Default/Hard/2
+normal.bcell/Default/Hard/3
+normal.bcell/Default/Hard/4
+normal.intestine-parasite/Default/Normal/0
+normal.intestine-parasite/Default/Normal/1
+normal.intestine-parasite/Default/Normal/2
+normal.intestine-parasite/Default/Normal/3
+normal.intestine-parasite/Default/Normal/4
+normal.intestine-parasite/Default/Hard/0
+normal.intestine-parasite/Default/Hard/1
+normal.intestine-parasite/Default/Hard/2
+normal.intestine-parasite/Default/Hard/3
+normal.intestine-parasite/Default/Hard/4
+normal.intestinefoldworm/Default/Normal/0
+normal.intestinefoldworm/Default/Normal/1
+normal.intestinefoldworm/Default/Normal/2
+normal.intestinefoldworm/Default/Normal/3
+normal.intestinefoldworm/Default/Normal/4
+normal.intestinefoldworm/Default/Hard/0
+normal.intestinefoldworm/Default/Hard/1
+normal.intestinefoldworm/Default/Hard/2
+normal.intestinefoldworm/Default/Hard/3
+normal.intestinefoldworm/Default/Hard/4
+normal.intestineknottedeel/Default/Normal/0
+normal.intestineknottedeel/Default/Normal/1
+normal.intestineknottedeel/Default/Normal/2
+normal.intestineknottedeel/Default/Normal/3
+normal.intestineknottedeel/Default/Normal/4
+normal.intestineknottedeel/Default/Hard/0
+normal.intestineknottedeel/Default/Hard/1
+normal.intestineknottedeel/Default/Hard/2
+normal.intestineknottedeel/Default/Hard/3
+normal.intestineknottedeel/Default/Hard/4
+normal.intestinevillushand/Default/Normal/0
+normal.intestinevillushand/Default/Normal/1
+normal.intestinevillushand/Default/Normal/2
+normal.intestinevillushand/Default/Normal/3
+normal.intestinevillushand/Default/Normal/4
+normal.intestinevillushand/Default/Hard/0
+normal.intestinevillushand/Default/Hard/1
+normal.intestinevillushand/Default/Hard/2
+normal.intestinevillushand/Default/Hard/3
+normal.intestinevillushand/Default/Hard/4
+normal.liverclot/Default/Normal/0
+normal.liverclot/Default/Normal/1
+normal.liverclot/Default/Normal/2
+normal.liverclot/Default/Normal/3
+normal.liverclot/Default/Normal/4
+normal.liverclot/Default/Hard/0
+normal.liverclot/Default/Hard/1
+normal.liverclot/Default/Hard/2
+normal.liverclot/Default/Hard/3
+normal.liverclot/Default/Hard/4
+normal.livercoagulationcore/Default/Normal/0
+normal.livercoagulationcore/Default/Normal/1
+normal.livercoagulationcore/Default/Normal/2
+normal.livercoagulationcore/Default/Normal/3
+normal.livercoagulationcore/Default/Normal/4
+normal.livercoagulationcore/Default/Hard/0
+normal.livercoagulationcore/Default/Hard/1
+normal.livercoagulationcore/Default/Hard/2
+normal.livercoagulationcore/Default/Hard/3
+normal.livercoagulationcore/Default/Hard/4
+normal.liversuturecell/Default/Normal/0
+normal.liversuturecell/Default/Normal/1
+normal.liversuturecell/Default/Normal/2
+normal.liversuturecell/Default/Normal/3
+normal.liversuturecell/Default/Normal/4
+normal.liversuturecell/Default/Hard/0
+normal.liversuturecell/Default/Hard/1
+normal.liversuturecell/Default/Hard/2
+normal.liversuturecell/Default/Hard/3
+normal.liversuturecell/Default/Hard/4
+normal.lungbreathbubble/Default/Normal/0
+normal.lungbreathbubble/Default/Normal/1
+normal.lungbreathbubble/Default/Normal/2
+normal.lungbreathbubble/Default/Normal/3
+normal.lungbreathbubble/Default/Normal/4
+normal.lungbreathbubble/Default/Hard/0
+normal.lungbreathbubble/Default/Hard/1
+normal.lungbreathbubble/Default/Hard/2
+normal.lungbreathbubble/Default/Hard/3
+normal.lungbreathbubble/Default/Hard/4
+normal.lungciliabrush/Default/Normal/0
+normal.lungciliabrush/Default/Normal/1
+normal.lungciliabrush/Default/Normal/2
+normal.lungciliabrush/Default/Normal/3
+normal.lungciliabrush/Default/Normal/4
+normal.lungciliabrush/Default/Hard/0
+normal.lungciliabrush/Default/Hard/1
+normal.lungciliabrush/Default/Hard/2
+normal.lungciliabrush/Default/Hard/3
+normal.lungciliabrush/Default/Hard/4
+normal.lungoverinflatedalveoli/Default/Normal/0
+normal.lungoverinflatedalveoli/Default/Normal/1
+normal.lungoverinflatedalveoli/Default/Normal/2
+normal.lungoverinflatedalveoli/Default/Normal/3
+normal.lungoverinflatedalveoli/Default/Normal/4
+normal.lungoverinflatedalveoli/Default/Hard/0
+normal.lungoverinflatedalveoli/Default/Hard/1
+normal.lungoverinflatedalveoli/Default/Hard/2
+normal.lungoverinflatedalveoli/Default/Hard/3
+normal.lungoverinflatedalveoli/Default/Hard/4
+normal.macrophage/Default/Normal/0
+normal.macrophage/Default/Normal/1
+normal.macrophage/Default/Normal/2
+normal.macrophage/Default/Normal/3
+normal.macrophage/Default/Normal/4
+normal.macrophage/Default/Hard/0
+normal.macrophage/Default/Hard/1
+normal.macrophage/Default/Hard/2
+normal.macrophage/Default/Hard/3
+normal.macrophage/Default/Hard/4
+normal.nkcell/Default/Normal/0
+normal.nkcell/Default/Normal/1
+normal.nkcell/Default/Normal/2
+normal.nkcell/Default/Normal/3
+normal.nkcell/Default/Normal/4
+normal.nkcell/Default/Hard/0
+normal.nkcell/Default/Hard/1
+normal.nkcell/Default/Hard/2
+normal.nkcell/Default/Hard/3
+normal.nkcell/Default/Hard/4
+normal.stomachgulp/Default/Normal/0
+normal.stomachgulp/Default/Normal/1
+normal.stomachgulp/Default/Normal/2
+normal.stomachgulp/Default/Normal/3
+normal.stomachgulp/Default/Normal/4
+normal.stomachgulp/Default/Hard/0
+normal.stomachgulp/Default/Hard/1
+normal.stomachgulp/Default/Hard/2
+normal.stomachgulp/Default/Hard/3
+normal.stomachgulp/Default/Hard/4
+normal.stomachmucussnail/Default/Normal/0
+normal.stomachmucussnail/Default/Normal/1
+normal.stomachmucussnail/Default/Normal/2
+normal.stomachmucussnail/Default/Normal/3
+normal.stomachmucussnail/Default/Normal/4
+normal.stomachmucussnail/Default/Hard/0
+normal.stomachmucussnail/Default/Hard/1
+normal.stomachmucussnail/Default/Hard/2
+normal.stomachmucussnail/Default/Hard/3
+normal.stomachmucussnail/Default/Hard/4
+normal.stomachoverfedsac/Default/Normal/0
+normal.stomachoverfedsac/Default/Normal/1
+normal.stomachoverfedsac/Default/Normal/2
+normal.stomachoverfedsac/Default/Normal/3
+normal.stomachoverfedsac/Default/Normal/4
+normal.stomachoverfedsac/Default/Hard/0
+normal.stomachoverfedsac/Default/Hard/1
+normal.stomachoverfedsac/Default/Hard/2
+normal.stomachoverfedsac/Default/Hard/3
+normal.stomachoverfedsac/Default/Hard/4
+elite.p-01/Default/Normal/0
+elite.p-01/Default/Normal/1
+elite.p-01/Default/Normal/2
+elite.p-01/Default/Normal/3
+elite.p-01/Default/Normal/4
+elite.p-01/Default/Hard/0
+elite.p-01/Default/Hard/1
+elite.p-01/Default/Hard/2
+elite.p-01/Default/Hard/3
+elite.p-01/Default/Hard/4
+elite.p-03/Default/Normal/0
+elite.p-03/Default/Normal/1
+elite.p-03/Default/Normal/2
+elite.p-03/Default/Normal/3
+elite.p-03/Default/Normal/4
+elite.p-03/Default/Hard/0
+elite.p-03/Default/Hard/1
+elite.p-03/Default/Hard/2
+elite.p-03/Default/Hard/3
+elite.p-03/Default/Hard/4
+elite.s-01/Default/Normal/0
+elite.s-01/Default/Normal/1
+elite.s-01/Default/Normal/2
+elite.s-01/Default/Normal/3
+elite.s-01/Default/Normal/4
+elite.s-01/Default/Hard/0
+elite.s-01/Default/Hard/1
+elite.s-01/Default/Hard/2
+elite.s-01/Default/Hard/3
+elite.s-01/Default/Hard/4
+elite.s-03/Default/Normal/0
+elite.s-03/Default/Normal/1
+elite.s-03/Default/Normal/2
+elite.s-03/Default/Normal/3
+elite.s-03/Default/Normal/4
+elite.s-03/Default/Hard/0
+elite.s-03/Default/Hard/1
+elite.s-03/Default/Hard/2
+elite.s-03/Default/Hard/3
+elite.s-03/Default/Hard/4
+resolve elite
+resolve boss
+field elite XP stage 0 expected=100 actual=100
+region boss XP stage 0 expected=240 actual=240
+region boss HP independent of stage 0 expected=360 actual=360
+resolve elite
+resolve boss
+field elite XP stage 1 expected=120 actual=120
+region boss XP stage 1 expected=300 actual=300
+region boss HP independent of stage 1 expected=360 actual=360
+resolve elite
+resolve boss
+field elite XP stage 2 expected=125 actual=125
+region boss XP stage 2 expected=300 actual=300
+region boss HP independent of stage 2 expected=360 actual=360
+resolve elite
+resolve boss
+field elite XP stage 3 expected=140 actual=140
+region boss XP stage 3 expected=350 actual=350
+region boss HP independent of stage 3 expected=360 actual=360
+resolve elite
+resolve boss
+field elite XP stage 4 expected=160 actual=160
+region boss XP stage 4 expected=400 actual=400
+region boss HP independent of stage 4 expected=360 actual=360
+valid region ordering
+valid region ordering
+valid region ordering
+valid region ordering
+valid region ordering
+valid region ordering
+valid region ordering
+valid region ordering
+valid region ordering
+valid region ordering
+valid region ordering
+valid region ordering
+valid region ordering
+valid region ordering
+valid region ordering
+valid region ordering
+valid region ordering
+valid region ordering
+valid region ordering
+valid region ordering
+valid region ordering
+valid region ordering
+valid region ordering
+valid region ordering
+prefab melee cooldown expected=0.55 actual=0.55
+prefab ranged cooldown expected=0.75 actual=0.75
+prefab hit immunity expected=0.6 actual=0.6
+prefab mageSkill1.additionalDamageMin expected=5 actual=5
+prefab mageSkill2.baseDamage expected=16 actual=16
+prefab archerSkill1.projectileDamage expected=1.5 actual=1.5
+prefab archerSkill2.projectileDamage expected=8 actual=8
+prefab warriorSkill1.damage expected=5 actual=5
+prefab warriorSkill2.damage expected=12 actual=12
+prefab double shot expected=0.7 actual=0.7
+prefab combat recovery interval expected=45 actual=45
+prefab revive HP expected=4 actual=4
+final boss config valid
+pillar HP expected=180 actual=180
+shared body HP expected=1600 actual=1600
+collapse seconds expected=60 actual=60
+no infinite summon XP expected=0 actual=0
+reflection ratio expected=0.3 actual=0.3

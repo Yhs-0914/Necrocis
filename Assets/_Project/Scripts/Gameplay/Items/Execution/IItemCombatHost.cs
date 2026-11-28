@@ -8,6 +8,7 @@ namespace Necrocis
         IItemCombatSettings Settings { get; }
         Transform Transform { get; }
         bool HasStatsOwner { get; }
+        SavedItemStateData TakeRestoringItemState(string id);
         bool RunRevivalUsed { get; set; }
         bool HasManagedStatsOwner { get; }
         CharacterStats Recipient { get; }
@@ -18,6 +19,8 @@ namespace Necrocis
         bool HasPlayerController { get; }
         Transform PlayerTransform { get; }
         bool PlayerIsMoving { get; }
+        void TrackRampageWalking(bool owned);
+        void TrackRuptureMovement(bool owned);
         Vector3 GlobalPlayerPosition { get; }
         object ModifierSource { get; }
         IProjectileItemEffects ProjectileEffects { get; }
@@ -30,12 +33,15 @@ namespace Necrocis
         bool InventoryContains(string id);
         void CopyItemIdsTo(HashSet<string> target);
         void SleepEmptyInventory();
+        double CombatDeadline();
+        double? LastActiveChannelPulse { get; }
+        void SyncCombatRecovery();
         void Heal(float amount,HealthEffectSource source);
         void TakeDamage(float amount,HealthEffectSource source);
-        void ApplyBypassDamage(float amount,HealthEffectSource source);
+        void PayHealthCost(float amount,HealthEffectSource source);
         HealthEffectSource GetItemHealthEffectSource(string id,string effect);
         Vector3 GetPlayerVisualCenter();
-        void SpawnLineVisual(string objectName,Vector3 start,Vector3 end,Color startColor,Color endColor,float startWidth,float endWidth,float duration,string textureResourcePath=null,int sortingOrder=5230);
+        void PlayOrganTentacleStrike(EnemyController enemy);
         void SpawnOverheatExplosionVisual();
         void SpawnTentacleBindVisual(Vector3 position,float duration);
         void ClearPlateletMembraneOutline();

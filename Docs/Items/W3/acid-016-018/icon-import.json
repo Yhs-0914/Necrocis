@@ -1,0 +1,22 @@
+[
+  {
+    "id": "acid_leak",
+    "source": "/Users/kjh/local_dev/Necrocis/audit/2026-11-10/item-catalog/redesign-B-2026-11-11/icons/acid_leak.png",
+    "destination": "Assets/Resources/ItemIcons/acid_leak.png",
+    "sha256": "acb6b7b424033e9b54bd15c1e947127843893aede923dc248c2a7c61c5958015"
+  },
+  {
+    "id": "acid_cyst",
+    "source": "/Users/kjh/local_dev/Necrocis/audit/2026-11-10/item-catalog/redesign-B-2026-11-11/icons/acid_cyst.png",
+    "destination": "Assets/Resources/ItemIcons/acid_cyst.png",
+    "sha256": "a79aef13053d14c4571dbcff2d05687a11a15eee3fc0edf166ae85f468ee8bb3"
+  },
+  {
+    "id": "acidic_rupture",
+    "source": "/Users/kjh/local_dev/Necrocis/audit/2026-11-10/item-catalog/redesign-B-2026-11-11/icons/acidic_rupture.png",
+    "destination": "Assets/_Project/Art/Images/Item/Icon/acidic_rupture.png",
+    "sha256": "3b8ba781e579bcd4505ef0bddb7dae035673216c0cac26684aafd64f6a46af02",
+    "previousSha256": "d8dd5e1be7b741fc839730abbbf18d3a94f03d209a2bab10c9ad8fddfbfbe097",
+    "existingSpriteGuidRetained": true
+  }
+]

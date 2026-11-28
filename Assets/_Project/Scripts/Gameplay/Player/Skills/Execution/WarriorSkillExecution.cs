@@ -22,7 +22,7 @@ namespace Necrocis
                 enemy =>
                 {
                     uint generation=enemy.SpawnGeneration;
-                    enemy.TakeDamage(damage, source);
+                    ApplyDirectSkillDamage(enemy, damage, source);
                     if(enemy==null || enemy.SpawnGeneration!=generation)return;
                     EnemyStatusEffectController status = EnsureStatusController(enemy);
                     status?.ApplyBleed(warriorSkill1.bleedDuration, warriorSkill1.bleedTickInterval, bleedTickDamage, source.WithEffect("bleed"));
@@ -111,7 +111,7 @@ namespace Necrocis
                     float damage = PlayerCombatCalculator.GetSkillDamage(warriorSkill2.damage, CurrentPlayerStats);
                     var hitLife=new EnemyHitLife(hitTarget);
                     Vector3 originalEffectPosition=GetTargetEffectPosition(hitTarget);
-                    hitTarget.TakeDamage(damage, source);
+                    ApplyDirectSkillDamage(hitTarget, damage, source);
                     if(hitLife.IsCurrent)
                     {
                         EnemyStatusEffectController status = EnsureStatusController(hitTarget);

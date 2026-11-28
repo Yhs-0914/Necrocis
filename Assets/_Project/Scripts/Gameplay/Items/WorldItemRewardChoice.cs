@@ -34,13 +34,11 @@ namespace Necrocis
             return reward;
         }
 
-        public static void PlayPickup(PlayerController player, string selected, Vector3 position)
+        public static void PlayPickupSound(PlayerItemManager inventory, string selected)
         {
             var category = PlayerItemCategory.BasicProjectile;
-            var inventory = player.GetComponent<PlayerItemManager>();
             if (inventory != null && inventory.TryGetItemEntry(selected, out var entry)) category = entry.Category;
             AudioManager.Instance?.PlayItemCategorySFX(category);
-            CombatVfx.PlayItemPickup(position, player.transform, category);
         }
     }
 }

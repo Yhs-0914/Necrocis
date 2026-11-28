@@ -7,16 +7,20 @@ namespace Necrocis
         bool HasHomingCell { get; }
         bool HasRefluxOrgan { get; }
         bool HasPiercingMucus { get; }
+        PiercingItemCatalog.Definition PiercingDefinition { get; }
         bool HasLaryngealNerve { get; }
         bool HasBeamOrgan { get; }
+        BeamItemCatalog.Definition BeamDefinition { get; }
         bool HasSplitTissue { get; }
+        SplitItemCatalog.Definition SplitDefinition { get; }
         bool HasExplosiveBloodCell { get; }
         bool HasAcidicRupture { get; }
+        AcidItemCatalog.Definition AcidDefinition { get; }
         bool HasPulseBullet { get; }
-        bool HasVascularReflection { get; }
-        bool HasToxicMucosa { get; }
-        bool HasFreezingNerve { get; }
-        bool HasHemorrhageOrgan { get; }
+        WallReflectionCatalog.Definition WallReflection { get; }
+        PoisonItemCatalog.Definition PoisonDefinition { get; }
+        SlowItemCatalog.Definition SlowDefinition { get; }
+        BleedItemCatalog.Definition BleedDefinition { get; }
         bool HasOverheatedOrgan { get; }
         bool HasMutantEye { get; }
         bool HasOrganTentacle { get; }
@@ -64,12 +68,10 @@ namespace Necrocis
         bool hasBerserkCellItem { get; }
         bool hasBioBarrierItem { get; }
         bool hasBioCompanionUpdateItems { get; }
-        bool hasBioResonanceItem { get; }
         bool hasBloodContractItem { get; }
         bool hasBloodDroneItem { get; }
         bool hasBossFightUpdateItems { get; }
         bool hasDecayOrganItem { get; }
-        bool hasDecayStateItems { get; }
         bool hasDefensiveUpdateItems { get; }
         bool hasFocusedNerveItem { get; }
         bool hasFrenzyHormoneItem { get; }

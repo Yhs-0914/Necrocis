@@ -4,78 +4,63 @@ using UnityEngine;
 using static Necrocis.PlayerItemIds;
 namespace Necrocis
 {
-    internal sealed class ItemAttackEffects
+    internal sealed partial class ItemAttackEffects
     {
         private readonly IItemCombatHost host;
         private IItemCombatSettings settings => host.Settings;
         private readonly IItemOwnershipView ownership;
         private readonly ItemCombatQueries queries;
         private readonly ItemTimedModifiers timed;
-        internal ItemAttackEffects(IItemCombatHost host,IItemOwnershipView ownership,ItemCombatQueries queries,ItemTimedModifiers timed){this.host=host;this.ownership=ownership;this.queries=queries;this.timed=timed;}
-        internal float tentacleNextAutoAttackTime;
-        internal float overheatLastAttackTime = float.NegativeInfinity;
-        internal float overheatNextDecayTime = float.PositiveInfinity;
-        internal int overheatStacks;
-        internal readonly Dictionary<EnemyLogicalLife, ResonanceState> resonanceStatesByEnemyId = new Dictionary<EnemyLogicalLife, ResonanceState>();
-        internal readonly List<EnemyLogicalLife> tempResonanceRemovalIds = new List<EnemyLogicalLife>();
-        internal float unstableCoreNextRerollTime;
-        internal float unstableCoreCurrentMultiplier = 1f;
-        internal bool unstableCoreInitialized;
-        internal readonly List<EnemyController> randomEnemyCandidates = new List<EnemyController>();
-
-        internal struct ResonanceState
+        internal AcidItemEffects Acid { get; }
+        internal PeriodicItemEffects Poison { get; }
+        internal PeriodicItemEffects Bleed { get; }
+        internal SlowItemEffects Slow { get; }
+        internal ItemAttackEffects(IItemCombatHost host,IItemOwnershipView ownership,ItemCombatQueries queries,ItemTimedModifiers timed)
         {
-            public int Stacks;
-            public float LastHitTime;
+            this.host=host;this.ownership=ownership;this.queries=queries;this.timed=timed;
+            Acid=new AcidItemEffects(host,ownership);
+            Poison = new PeriodicItemEffects(host, ownership, PeriodicStatus.Poison);
+            Bleed = new PeriodicItemEffects(host, ownership, PeriodicStatus.Bleed);
+            Slow = new SlowItemEffects(host, ownership);
         }
+        private uint sessionVersion;
 
-        public Vector3 ResolveBeamDirection(Vector3 direction, float range)
+        internal void InvalidateSession() { unchecked { sessionVersion++; } }
+        internal readonly BioResonanceRuntime resonance = new BioResonanceRuntime();
+        private readonly VoidCellTargeting voidTargets = new VoidCellTargeting();
+
+        public bool TryGetGuidedBeamDirection(Vector3 origin, Vector3 direction, float range, out Vector3 aim)
         {
-            if (!ownership.HasHomingCell) return direction;
-            EnemyController best = null;
-            float distance = range * range;
-            foreach (var enemy in EnemyController.ActiveEnemyControllers)
-            {
-                if (!ItemEnemyQueries.IsTargetable(enemy)) continue;
-                Vector3 delta = enemy.transform.position - host.Transform.position;
-                delta.y = 0f;
-                if (delta.sqrMagnitude <= 0.0001f || delta.sqrMagnitude > distance
-                    || Vector3.Dot(direction.normalized, delta.normalized) < 0.7071f) continue;
-                best = enemy;
-                distance = delta.sqrMagnitude;
-            }
-            if (best == null) return direction;
-            Vector3 aimed = best.transform.position - host.Transform.position;
+            aim = direction;
+            if (!ownership.HasHomingCell) return false;
+            var target = HomingTargeting.Nearest(origin, direction, range, HomingTargeting.BeamConeCosine, host.Transform);
+            if (target == null) return false;
+            Vector3 aimed = target.transform.position - origin;
             aimed.y = 0f;
-            return aimed.normalized;
+            aim = aimed.normalized;
+            return true;
         }
 
-        public void ApplyBeamExplosion(Vector3 center, EnemyController primary, float sourceDamage)
+        internal ExplosionAttackProfile CaptureExplosionProfile(bool beam)
         {
-            if (!ownership.HasExplosiveBloodCell) return;
-            float radius = GetExplosionRadius();
-            float damage = sourceDamage * GetExplosionDamageMultiplier();
-            HealthEffectSource source = host.GetItemHealthEffectSource(ExplosiveBloodCellId, "beam-explosion");
-            using var targets = EnemyHitLife.CaptureOwned(EnemyController.ActiveEnemyControllers);
-            for (int i = 0; i < targets.Length; i++)
-            {
-                var life = targets.Buffer[i];
-                EnemyController enemy = life.Enemy;
-                if (!life.IsActiveCandidate || enemy == primary || !ItemEnemyQueries.IsTargetable(enemy)) continue;
-                Vector3 delta = enemy.transform.position - center;
-                delta.y = 0f;
-                if (delta.sqrMagnitude > radius * radius) continue;
-                float applied = ApplyPerTargetDamageModifiers(enemy, damage);
-                enemy.TakeDamage(applied, source);
-                TryApplyPostDamageExecutionInstinct(enemy, applied, life.Generation);
-                ApplyCommonOnHitEffects(enemy, applied, center, life.Generation);
-            }
+            if (!ownership.HasExplosiveBloodCell) return default;
+            return new ExplosionAttackProfile(GetRangedBasicDamageMultiplier(), GetExplosionRadius(),
+                GetExplosionDamageMultiplier(), host.GetItemHealthEffectSource(ExplosiveBloodCellId, beam ? "beam-explosion" : "explosion"));
         }
 
         public int BeamHitBufferSize => Mathf.Max(1, settings.beamHitBufferSize);
-        public float BeamRadius => Mathf.Max(0.05f, settings.beamRadius) * GetScaleMultiplier() * (ownership.HasPulseBullet ? 1.2f : 1f);
-        public float BeamDamageMultiplier => Mathf.Max(0.05f, settings.beamDamageMultiplier)
-            * (1f + (ownership.HasPiercingMucus ? 0.2f : 0f) + (ownership.HasRefluxOrgan ? 0.2f : 0f) + (ownership.HasVascularReflection ? 0.15f : 0f));
+        public float BeamRadius => BeamRadiusForScale(GetScaleMultiplier());
+        public float BeamRadiusForScale(float scale) => Mathf.Max(0.05f, settings.beamRadius) * scale * (ownership.HasPulseBullet ? 1.2f : 1f);
+        public float BeamDamageMultiplier => CaptureBeamProfile().DamageMultiplier;
+        public BeamAttackProfile CaptureBeamProfile()
+        {
+            var definition = ownership.BeamDefinition;
+            // The no-beam getter keeps the existing 80% baseline; HasBeamOrgan controls attack conversion.
+            decimal baseRatio = (decimal)(definition?.DamageMultiplier ?? .8f);
+            decimal bonuses = (decimal)(ownership.PiercingDefinition?.ConversionDamageBonus ?? 0f)
+                + (ownership.HasRefluxOrgan ? .2m : 0m) + (ownership.WallReflection?.BeamBonus ?? 0m);
+            return new BeamAttackProfile(definition?.MaxTargets ?? int.MaxValue, baseRatio * (1m + bonuses), CaptureSplitProfile(), definition?.Tier ?? 0, GetScaleMultiplier());
+        }
         public float CellProliferationDamageMultiplier => Mathf.Max(0.05f, settings.cellProliferationDamageMultiplier);
 
         public int GetForwardProjectileCount()
@@ -130,7 +115,9 @@ namespace Necrocis
 
         public bool RollCellProliferation()
         {
-            return ownership.HasItem(CellProliferationId) && UnityEngine.Random.value <= settings.cellProliferationChance;
+            if (!ownership.HasItem(CellProliferationId)) return false;
+            float chance = settings.cellProliferationChance;
+            return chance >= 1f || (chance > 0f && UnityEngine.Random.value < chance);
         }
 
         public float GetRangeMultiplier()
@@ -145,23 +132,25 @@ namespace Necrocis
 
         public int GetPiercingHitCount()
         {
-            return ownership.HasPiercingMucus ? Mathf.Max(1, settings.piercingHitCount) : 1;
+            return ownership.PiercingDefinition?.MaxTargets ?? 1;
         }
 
         public float GetPiercingHitDamageMultiplier(int previousHitCount)
         {
-            if (!ownership.HasPiercingMucus || previousHitCount <= 0)
-            {
-                return 1f;
-            }
+            return CapturePiercingProfile().DamageMultiplier(previousHitCount);
+        }
 
-            float falloff = Mathf.Clamp(settings.piercingSubsequentHitDamageMultiplier, 0.05f, 1f);
-            return Mathf.Pow(falloff, previousHitCount);
+        public PiercingProjectileProfile CapturePiercingProfile()
+        {
+            var definition = ownership.PiercingDefinition;
+            return definition == null ? PiercingProjectileProfile.None
+                : new PiercingProjectileProfile(definition.MaxTargets, definition.SubsequentDamageRatio,
+                    definition.ConversionDamageBonus);
         }
 
         public int GetReflectionBounceCount()
         {
-            return ownership.HasVascularReflection ? Mathf.Max(1, settings.reflectionBounceCount) : 0;
+            return ownership.WallReflection?.Reflections ?? 0;
         }
 
         public float GetBoomerangReturnDistance()
@@ -206,17 +195,25 @@ namespace Necrocis
 
         public float GetSplitAngle()
         {
-            return Mathf.Max(90f, settings.splitAngle);
+            return SplitItemCatalog.SideAngleDegrees;
         }
 
         public float GetSplitDamageMultiplier()
         {
-            return Mathf.Max(0.05f, settings.splitDamageMultiplier);
+            return ownership.SplitDefinition?.ChildDamageRatio ?? .35f;
         }
 
         public float GetSplitRangeMultiplier()
         {
-            return Mathf.Max(0.05f, settings.splitRangeMultiplier);
+            return SplitItemCatalog.ChildRangeRatio;
+        }
+
+        public SplitAttackProfile CaptureSplitProfile()
+        {
+            var definition = ownership.SplitDefinition;
+            return definition == null ? SplitAttackProfile.None
+                : new SplitAttackProfile(definition.Id, definition.ChildDamageRatio,
+                    host.GetItemHealthEffectSource(definition.Id, "projectile"), GetScaleMultiplier());
         }
 
         public float GetExplosionRadius()
@@ -240,21 +237,18 @@ namespace Necrocis
         {
             float speedMultiplier = 1f;
 
-            if (ownership.HasOverheatedOrgan && overheatStacks > 0)
-            {
-                float bonus = 1f + Mathf.Max(0f, settings.overheatPerStackAttackSpeedBonus) * overheatStacks;
-                speedMultiplier *= bonus;
-            }
+            if (ownership.HasOverheatedOrgan)
+                speedMultiplier *= 1f + Mathf.Max(0f, settings.overheatPerStackAttackSpeedBonus) * timed.overheatRuntime.StacksAt(Time.timeAsDouble);
 
             if (ownership.HasBloodPressureBurst && host.HasStatsOwner && host.MaxHealth > 0f)
             {
-                float healthRatio = Mathf.Clamp01(host.CurrentHealth / host.MaxHealth);
-                int missingTenPercentSteps = Mathf.Clamp(Mathf.FloorToInt((1f - healthRatio) * 10f + 0.0001f), 0, 9);
-                float additiveAttackSpeed =
-                    Mathf.Max(0f, settings.bloodPressureBaseAttackSpeedAdd)
-                    + Mathf.Max(0f, settings.bloodPressurePerTenPercentMissingAdd) * missingTenPercentSteps;
-                float burstMultiplier = 1f + additiveAttackSpeed;
-                speedMultiplier *= burstMultiplier;
+                // Whole HP units: compare before division so the inclusive thresholds work for odd maximum HP as well.
+                double hpTimes100 = (double)host.CurrentHealth * 100;
+                double max = host.MaxHealth;
+                if (hpTimes100 <= max * settings.bloodPressureCriticalHealthPercent)
+                    speedMultiplier *= 1f + settings.bloodPressureCriticalSpeedBonus;
+                else if (hpTimes100 <= max * settings.bloodPressureLowHealthPercent)
+                    speedMultiplier *= 1f + settings.bloodPressureLowSpeedBonus;
             }
 
             if (ownership.HasMuscleSpasm && meleeAttack)
@@ -289,6 +283,23 @@ namespace Necrocis
 
         public float GetOutgoingBasicDamageFlatBonus()
         {
+            CaptureBasicDamage(0f, Time.timeAsDouble, out float flatBonus);
+            return flatBonus;
+        }
+
+        public BasicAttackDamage CaptureBasicDamage(float baseDamage, double attackTime, out float flatBonus)
+        {
+            flatBonus = OtherBasicDamageBonus(attackTime);
+            if (!ownership.HasHyperplasiaHeart || !host.HasStatsOwner || host.MaxHealth <= 0f) return baseDamage + flatBonus;
+            double maximum = host.MaxHealth;
+            double missing = maximum - Mathf.Clamp(host.CurrentHealth, 0f, host.MaxHealth);
+            double bonus = flatBonus + missing * Mathf.Max(0f, settings.hyperplasiaMissingHealthAttackBonusMax) / maximum;
+            flatBonus = (float)bonus;
+            return BasicAttackDamage.FromHealthRatio(baseDamage + bonus);
+        }
+
+        private float OtherBasicDamageBonus(double attackTime)
+        {
             float bonus = 0f;
             if (ownership.HasMutantEye)
             {
@@ -297,27 +308,18 @@ namespace Necrocis
 
             if (ownership.HasRampageBloodFlow)
             {
-                bonus += Mathf.Max(0, timed.rampageAttackBonus) * settings.rampageAttackBonusPerStack;
-            }
-
-            if (ownership.HasHyperplasiaHeart && host.HasStatsOwner && host.MaxHealth > 0f)
-            {
-                float healthRatio = Mathf.Clamp01(host.CurrentHealth / host.MaxHealth);
-                bonus += (1f - healthRatio) * Mathf.Max(0f, settings.hyperplasiaMissingHealthAttackBonusMax);
+                bonus += timed.rampage.Stacks * settings.rampageAttackBonusPerStack;
             }
 
             if (ownership.HasDecayOrgan)
             {
-                bonus += Mathf.Max(0, timed.decayRuntime.AttackBonus) * settings.decayOrganAttackBonusPerStack;
+                bonus += timed.decayRuntime.StacksAt(attackTime) * settings.decayOrganAttackBonusPerStack;
             }
 
-            if (ownership.HasRuptureMuscle && timed.ruptureMuscleStacks > 0)
-            {
-                int effectiveRuptureStacks = Mathf.FloorToInt(Mathf.Max(0f, timed.ruptureMuscleStacks));
-                bonus += Mathf.Max(0f, settings.ruptureMuscleAttackBonusPerStack) * effectiveRuptureStacks;
-            }
+            if (ownership.HasRuptureMuscle)
+                bonus += timed.rupture.StacksAt(attackTime) * Mathf.Max(0f, settings.ruptureMuscleAttackBonusPerStack);
 
-            if (ownership.HasSeveranceReflex && Time.time <= timed.severanceReflexBuffUntil)
+            if (timed.severance.ActiveAt(attackTime))
             {
                 bonus += Mathf.Max(0f, settings.severanceReflexFlatAttackBonus);
             }
@@ -340,32 +342,6 @@ namespace Necrocis
             return ownership.HasMutantEye ? Mathf.Max(0f, settings.mutantEyeAccuracyPenaltyAngle) : 0f;
         }
 
-        public float RollUnstableCoreDamageMultiplier()
-        {
-            if (!ownership.HasUnstableCore)
-            {
-                unstableCoreCurrentMultiplier = 1f;
-                unstableCoreInitialized = false;
-                return 1f;
-            }
-
-            if (!unstableCoreInitialized || Time.time >= unstableCoreNextRerollTime)
-            {
-                float attackPower = host.HasStatsOwner ? Mathf.Max(0.01f, host.AttackPower) : 1f;
-                float minDamage = attackPower * Mathf.Max(0f, settings.unstableCoreMinAttackRatio);
-                float maxDamage = attackPower * Mathf.Max(
-                    settings.unstableCoreMinAttackRatio,
-                    settings.unstableCoreMaxAttackRatio);
-                maxDamage = Mathf.Max(minDamage, maxDamage);
-                float rolledDamage = UnityEngine.Random.Range(minDamage, maxDamage);
-                unstableCoreCurrentMultiplier = rolledDamage / attackPower;
-                unstableCoreNextRerollTime = Time.time + Mathf.Max(0.1f, settings.unstableCoreRerollInterval);
-                unstableCoreInitialized = true;
-            }
-
-            return unstableCoreCurrentMultiplier;
-        }
-
         public float RollUnstableCellProjectileSpeedMultiplier(out float damageMultiplier)
         {
             damageMultiplier = 1f;
@@ -385,92 +361,44 @@ namespace Necrocis
             return speedMultiplier;
         }
 
-        public void NotifyBasicAttackPerformed(float attackDamage, LayerMask mask, float range, Vector3 forwardDirection)
+        public void NotifyBasicAttackPerformed(float attackDamage, LayerMask mask, float range, Vector3 forwardDirection, double attackTime)
         {
-            float now = Time.time;
+            bool hadRupture = timed.rupture.Owned;
+            uint ruptureGeneration = timed.rupture.Generation;
+            HealthEffectSource? voidSource = null;
+            float chance = settings.voidCellChance;
+            if (ownership.HasVoidCell && chance > 0f && (chance >= 1f || UnityEngine.Random.value < chance))
+                voidSource = host.GetItemHealthEffectSource(VoidCellId, "projectile");
 
-            if (ownership.HasOverheatedOrgan)
+            if (ownership.HasOverheatedOrgan && timed.overheatRuntime.Add(Time.timeAsDouble, settings.overheatStackWindow, settings.overheatMaxStacks))
             {
-                if (now - overheatLastAttackTime <= Mathf.Max(0.1f, settings.overheatStackWindow))
-                {
-                    overheatStacks = Mathf.Clamp(overheatStacks + 1, 1, Mathf.Max(1, settings.overheatMaxStacks));
-                }
-                else
-                {
-                    overheatStacks = 1;
-                }
-
-                overheatLastAttackTime = now;
-                overheatNextDecayTime = now + Mathf.Max(0.25f, settings.overheatDecayInterval);
-
-                if (overheatStacks >= Mathf.Max(1, settings.overheatMaxStacks))
-                {
-                    TriggerOverheatExplosion(attackDamage);
-                    overheatStacks = 0;
-                    overheatLastAttackTime = float.NegativeInfinity;
-                    overheatNextDecayTime = float.PositiveInfinity;
-                }
+                uint version = sessionVersion;
+                TriggerOverheatExplosion(attackDamage);
+                if (version != sessionVersion || host.IsDead) return;
             }
 
-            if (ownership.HasVoidCell && UnityEngine.Random.value <= Mathf.Clamp01(settings.voidCellChance))
+            if (voidSource.HasValue)
             {
-                SpawnVoidCellProjectile(attackDamage, mask, range, forwardDirection);
+                SpawnVoidCellProjectile(attackDamage, mask, range, voidSource.Value);
             }
 
-            if (ownership.HasRuptureMuscle)
+            if (hadRupture)
             {
-                timed.ruptureMuscleStacks = Mathf.Clamp(timed.ruptureMuscleStacks + 0.5f, 0f, Mathf.Max(1f, settings.ruptureMuscleMaxStacks));
-                timed.ruptureMuscleLastAttackTime = now;
+                timed.rupture.Record(attackTime, ruptureGeneration);
+                timed.SyncRuptureMovement(Time.timeAsDouble);
             }
         }
 
-        public float ApplyPerTargetDamageModifiers(EnemyController enemy, float damage)
+        public ItemTargetHit PrepareTargetHit(EnemyController enemy, BasicAttackDamage damage, bool canSwitch)
         {
-            float adjustedDamage = Mathf.Max(0f, damage);
-            if (enemy == null)
-            {
-                return adjustedDamage;
-            }
-
+            BasicAttackDamage adjusted = damage.Value < 0f ? (BasicAttackDamage)0f : damage;
+            if (enemy == null) return new ItemTargetHit(adjusted);
             if (ownership.HasHeartSniper && queries.IsEnemyAboveHealthRatio(enemy, Mathf.Clamp01(settings.heartSniperHealthThreshold)))
-            {
-                adjustedDamage *= 1f + Mathf.Max(0f, settings.heartSniperDamageBonusRatio);
-            }
-
-            if (!ownership.HasBioResonance || enemy == null)
-            {
-                return adjustedDamage;
-            }
-
-            var enemyId=enemy.LogicalLife;
-            if(enemyId==null||enemyId.IsRetired)return adjustedDamage;
-            float now = enemyId.Clock(Time.time);
-            int maxStacks = Mathf.Max(1, settings.bioResonanceMaxStacks);
-            float window = Mathf.Max(0.1f, settings.bioResonanceStackWindow);
-
-            if (!resonanceStatesByEnemyId.TryGetValue(enemyId, out ResonanceState state))
-            {
-                state = new ResonanceState
-                {
-                    Stacks = 0,
-                    LastHitTime = float.NegativeInfinity
-                };
-            }
-
-            int effectiveStacks = 0;
-            if (now - state.LastHitTime <= window)
-            {
-                effectiveStacks = Mathf.Clamp(state.Stacks, 0, maxStacks);
-            }
-
-            float stackBonus = Mathf.Max(0f, settings.bioResonanceStackDamageBonus) * effectiveStacks;
-            adjustedDamage *= 1f + stackBonus;
-
-            state.Stacks = Mathf.Clamp(effectiveStacks + 1, 1, maxStacks);
-            state.LastHitTime = now;
-            resonanceStatesByEnemyId[enemyId] = state;
-
-            return adjustedDamage;
+                adjusted = adjusted.Scale(1f + Mathf.Max(0f, settings.heartSniperDamageBonusRatio));
+            return ownership.HasBioResonance
+                ? resonance.Prepare(enemy.LogicalLife, adjusted, canSwitch, Time.timeAsDouble,
+                    settings.bioResonanceStackWindow, settings.bioResonanceMaxStacks, settings.bioResonanceStackDamageBonus)
+                : new ItemTargetHit(adjusted);
         }
 
         public void TryApplyPostDamageExecutionInstinct(EnemyController enemy, float appliedDamage, uint? expectedGeneration = null)
@@ -511,7 +439,7 @@ namespace Necrocis
         public void ApplyCommonOnHitEffects(
             EnemyController enemy,
             float hitDamage,
-            Vector3 hitPosition, uint? expectedGeneration = null)
+            Vector3 hitPosition, uint? expectedGeneration = null, ItemHitOrigin origin = ItemHitOrigin.DirectAttack, DamageResult directHit = default)
         {
             if (enemy == null)
             {
@@ -519,10 +447,9 @@ namespace Necrocis
             }
 
             // Spawn acid puddle immediately at hit position even when the enemy dies on impact.
-            if (ownership.HasAcidicRupture)
+            if (origin == ItemHitOrigin.DirectAttack || origin == ItemHitOrigin.SplitProjectile)
             {
-                float tickDamage = Mathf.Max(0.1f, settings.acidTickDamage);
-                AcidPuddle.Spawn(hitPosition, tickDamage, settings.acidDuration, GetExplosionRadius(), settings.acidTickInterval);
+                Acid.Spawn(hitPosition);
             }
 
             uint generation = expectedGeneration ?? enemy.SpawnGeneration;
@@ -531,42 +458,35 @@ namespace Necrocis
                 return;
             }
 
-            EnemyStatusEffectController status = queries.EnsureStatusController(enemy);
-
-            if (ownership.HasToxicMucosa)
+            if (origin == ItemHitOrigin.DirectAttack || origin == ItemHitOrigin.SplitProjectile)
             {
-                float tickDamage = Mathf.Max(0.05f, hitDamage * settings.poisonTickDamageRatio);
-                status?.ApplyPoison(settings.poisonDuration, settings.poisonTickInterval, tickDamage, host.GetItemHealthEffectSource(ToxicMucosaId, "poison"));
-            }
-
-            if (enemy == null || enemy.SpawnGeneration != generation) return;
-            if (ownership.HasFreezingNerve)
-            {
-                status?.ApplyMoveSpeedSlow(settings.freezeSlowRatio, settings.freezeDuration);
-            }
-
-            if (enemy == null || enemy.SpawnGeneration != generation) return;
-            if (ownership.HasHemorrhageOrgan)
-            {
-                float tickDamage = Mathf.Max(0.05f, hitDamage * settings.bleedTickDamageRatio);
-                status?.ApplyBleed(settings.bleedDuration, settings.bleedTickInterval, tickDamage, host.GetItemHealthEffectSource(HemorrhageOrganId, "bleed"));
+                Poison.Apply(enemy, generation, hitDamage, directHit);
+                Slow.Apply(enemy, generation, directHit);
+                Bleed.Apply(enemy, generation, hitDamage, directHit);
             }
         }
 
         public void SpawnSplitProjectiles(Vector3 origin, Vector3 forwardDirection, float damage, LayerMask mask, float range)
+            => SpawnCapturedSplitProjectiles(origin, forwardDirection, damage, mask, range, CaptureSplitProfile());
+
+        public void SpawnCapturedSplitProjectiles(Vector3 origin, Vector3 forwardDirection, float damage, LayerMask mask,
+            float range, SplitAttackProfile profile)
         {
+            if (!profile.Enabled) return;
+            var pool = queries.ResolvePool();
+            if (pool == null || !pool.EnsureInactiveCapacity(2)) return;
             Vector3 forward = forwardDirection.sqrMagnitude > 0.0001f
                 ? forwardDirection.normalized
                 : Vector3.forward;
             float angle = GetSplitAngle();
-            float sideDamage = damage * GetSplitDamageMultiplier();
-            float sideRange = range * GetSplitRangeMultiplier();
+            float sideDamage = profile.ScaleDamage(damage);
+            float sideRange = BeamAttackProfile.Scale(range, GetSplitRangeMultiplier());
 
-            SpawnChildProjectile(origin, Quaternion.Euler(0f, angle, 0f) * forward, sideDamage, mask, sideRange, Projectile.SpawnKind.SplitChild, host.GetItemHealthEffectSource(SplitTissueId, "projectile"));
-            SpawnChildProjectile(origin, Quaternion.Euler(0f, -angle, 0f) * forward, sideDamage, mask, sideRange, Projectile.SpawnKind.SplitChild, host.GetItemHealthEffectSource(SplitTissueId, "projectile"));
+            SpawnChildProjectile(origin, Quaternion.Euler(0f, angle, 0f) * forward, sideDamage, mask, sideRange, Projectile.SpawnKind.SplitChild, profile.Source, profile.ChildSize);
+            SpawnChildProjectile(origin, Quaternion.Euler(0f, -angle, 0f) * forward, sideDamage, mask, sideRange, Projectile.SpawnKind.SplitChild, profile.Source, profile.ChildSize);
         }
 
-        public void SpawnChildProjectile(Vector3 origin, Vector3 direction, float damage, LayerMask mask, float range, Projectile.SpawnKind spawnKind, HealthEffectSource source)
+        public void SpawnChildProjectile(Vector3 origin, Vector3 direction, float damage, LayerMask mask, float range, Projectile.SpawnKind spawnKind, HealthEffectSource source, float inheritedSize = 1f)
         {
             PlayerProjectilePool pool = queries.ResolvePool();
             if (pool == null)
@@ -589,7 +509,7 @@ namespace Necrocis
                 return;
             }
 
-            projectile.LaunchWithItemContext(direction, damage, mask, range, host.ProjectileEffects, spawnKind, source);
+            projectile.LaunchWithItemContext(direction, damage, mask, range, host.ProjectileEffects, spawnKind, source, inheritedSize);
             ProjectileDirectionalSprite directionalSprite = projectileObject.GetComponent<ProjectileDirectionalSprite>();
             if (directionalSprite == null)
             {
@@ -599,232 +519,51 @@ namespace Necrocis
             directionalSprite.SetDirection(direction);
         }
 
-        public void UpdateTentacleAutoAttack()
-        {
-            if (!ownership.hasOrganTentacleItem || !host.HasStatsOwner || host.IsDead)
-            {
-                return;
-            }
-
-            if (Time.time < tentacleNextAutoAttackTime)
-            {
-                return;
-            }
-
-            tentacleNextAutoAttackTime = Time.time + Mathf.Max(0.15f, settings.organTentacleAutoAttackInterval);
-
-            using var enemies = EnemyHitLife.CaptureOwned(EnemyController.ActiveEnemyControllers);
-            var enemyData=enemies.Buffer;
-            if (enemies.Length == 0)
-            {
-                return;
-            }
-
-            Vector3 center = host.Transform.position;
-            float radiusSqr = Mathf.Max(0.5f, settings.organTentacleAutoAttackRadius);
-            radiusSqr *= radiusSqr;
-            float damage = Mathf.Max(0.1f, host.AttackPower * Mathf.Max(0.05f, settings.organTentacleAutoAttackDamageMultiplier));
-            int hitLimit = Mathf.Max(1, settings.organTentacleMaxTargets);
-            int hitCount = 0;
-
-            HealthEffectSource source = host.GetItemHealthEffectSource(OrganTentacleId, "strike");
-            for (int i = 0; i < enemies.Length && hitCount < hitLimit; i++)
-            {
-                EnemyController enemy = enemyData[i].Enemy;
-                if (!enemyData[i].IsActiveCandidate || enemy.IsDead)
-                {
-                    continue;
-                }
-
-                Vector3 toEnemy = enemy.transform.position - center;
-                toEnemy.y = 0f;
-                if (toEnemy.sqrMagnitude > radiusSqr)
-                {
-                    continue;
-                }
-
-                float adjustedDamage = ApplyPerTargetDamageModifiers(enemy, damage);
-                var hitLife = new EnemyHitLife(enemy);
-                Vector3 hitPosition = enemy.transform.position;
-                enemy.TakeDamage(adjustedDamage, source);
-                TryApplyPostDamageExecutionInstinct(enemy, adjustedDamage, hitLife.Generation);
-                ApplyCommonOnHitEffects(enemy, adjustedDamage, hitPosition, hitLife.Generation);
-                Vector3 tentacleStart = host.GetPlayerVisualCenter();
-                Vector3 tentacleEnd = enemy.transform.position + Vector3.up * 0.4f;
-                Vector3 tentacleMidpoint = (tentacleStart + tentacleEnd) * 0.5f;
-                Vector3 extendedHalfLength = (tentacleEnd - tentacleStart) * 0.625f;
-                host.SpawnLineVisual(
-                    "OrganTentacleStrike",
-                    tentacleMidpoint - extendedHalfLength,
-                    tentacleMidpoint + extendedHalfLength,
-                    Color.white,
-                    Color.white,
-                    0.52f,
-                    0.24f,
-                    0.2f,
-                    OrganTentacleEffectPath);
-                hitCount++;
-            }
-        }
-
-        public void UpdateDecayStates()
-        {
-            float now = Time.time;
-            if (ownership.hasOverheatedOrganItem)
-            {
-                if (overheatStacks > 0 && now >= overheatNextDecayTime)
-                {
-                    overheatStacks = 0;
-                    overheatLastAttackTime = float.NegativeInfinity;
-                    overheatNextDecayTime = float.PositiveInfinity;
-                }
-            }
-            else
-            {
-                overheatStacks = 0;
-                overheatLastAttackTime = float.NegativeInfinity;
-                overheatNextDecayTime = float.PositiveInfinity;
-            }
-
-            if (!ownership.hasBioResonanceItem)
-            {
-                resonanceStatesByEnemyId.Clear();
-                return;
-            }
-
-            if (resonanceStatesByEnemyId.Count == 0)
-            {
-                return;
-            }
-
-            float cleanupThreshold = Mathf.Max(0.2f, settings.bioResonanceStackWindow * 4f);
-            tempResonanceRemovalIds.Clear();
-            foreach (KeyValuePair<EnemyLogicalLife, ResonanceState> pair in resonanceStatesByEnemyId)
-            {
-                if (pair.Key.IsRetired || pair.Key.Clock(now) - pair.Value.LastHitTime > cleanupThreshold)
-                {
-                    tempResonanceRemovalIds.Add(pair.Key);
-                }
-            }
-
-            for (int i = 0; i < tempResonanceRemovalIds.Count; i++)
-            {
-                resonanceStatesByEnemyId.Remove(tempResonanceRemovalIds[i]);
-            }
-        }
-
         public void TriggerOverheatExplosion(float attackDamage)
         {
-            host.SpawnOverheatExplosionVisual();
-
+            uint version = sessionVersion;
             Vector3 center = host.Transform.position;
-            HealthEffectSource explosionSource = host.GetItemHealthEffectSource(OverheatedOrganId, "explosion");
-            float radius = Mathf.Max(0.1f, settings.overheatExplosionRadius);
-            float radiusSqr = radius * radius;
-            float explosionDamage = Mathf.Max(
-                0.1f,
-                attackDamage * Mathf.Max(0.05f, settings.overheatExplosionDamageMultiplier));
+            var explosionSource = host.GetItemHealthEffectSource(OverheatedOrganId, "explosion");
+            var selfSource = host.GetItemHealthEffectSource(OverheatedOrganId, "self");
+            float cost = Mathf.Max(0, settings.overheatExplosionSelfDamage);
+            float radius = Mathf.Max(.1f, settings.overheatExplosionRadius);
+            float damage = BeamAttackProfile.Scale(attackDamage, Mathf.Max(.05f, settings.overheatExplosionDamageMultiplier));
             using var enemies = EnemyHitLife.CaptureOwned(EnemyController.ActiveEnemyControllers);
-            var enemyData=enemies.Buffer;
-            if (enemies.Length > 0)
+            bool canSwitchTarget = true;
+            host.SpawnOverheatExplosionVisual();
+            for (int i = 0; i < enemies.Length; i++)
             {
-                for (int i = 0; i < enemies.Length; i++)
-                {
-                    EnemyController enemy = enemyData[i].Enemy;
-                    if (!enemyData[i].IsActiveCandidate || enemy.IsDead)
-                    {
-                        continue;
-                    }
+                if (version != sessionVersion) return;
+                var life = enemies.Buffer[i];
+                var enemy = life.Enemy;
+                if (!life.IsActiveCandidate || enemy.IsDead) continue;
+                Vector3 hitPosition = enemy.transform.position;
+                Vector3 delta = hitPosition - center;
+                delta.y = 0f;
+                if (delta.sqrMagnitude > radius * radius) continue;
 
-                    Vector3 toEnemy = enemy.transform.position - center;
-                    toEnemy.y = 0f;
-                    if (toEnemy.sqrMagnitude > radiusSqr)
-                    {
-                        continue;
-                    }
-
-                    float appliedDamage = ApplyPerTargetDamageModifiers(enemy, explosionDamage);
-                    var hitLife = new EnemyHitLife(enemy);
-                    Vector3 hitPosition = enemy.transform.position;
-                    enemy.TakeDamage(appliedDamage, explosionSource);
-                    TryApplyPostDamageExecutionInstinct(enemy, appliedDamage, hitLife.Generation);
-                    ApplyCommonOnHitEffects(enemy, appliedDamage, hitPosition, hitLife.Generation);
-                }
+                var hit = PrepareTargetHit(enemy, damage, canSwitchTarget);
+                float adjusted = hit.Damage;
+                if (enemy.TakeItemHit(hit, explosionSource).IsUnblockedHit) canSwitchTarget = false;
+                if (version != sessionVersion) return;
+                TryApplyPostDamageExecutionInstinct(enemy, adjusted, life.Generation);
+                if (version != sessionVersion) return;
+                ApplyCommonOnHitEffects(enemy, adjusted, hitPosition, life.Generation, ItemHitOrigin.IndirectItem);
             }
-
-
+            if (version == sessionVersion && !host.IsDead) host.PayHealthCost(cost, selfSource);
         }
 
-        public void SpawnVoidCellProjectile(float attackDamage, LayerMask mask, float range, Vector3 fallbackDirection)
+        private void SpawnVoidCellProjectile(float attackDamage, LayerMask mask, float range, HealthEffectSource source)
         {
-            EnemyController target = FindRandomEnemyWithinRadius(12f);
-            if (target == null)
-            {
-                return;
-            }
+            var pool = queries.ResolvePool();
+            if (pool == null || !pool.IsPrefabAssigned) return;
+            float rangeBudget = Mathf.Max(.25f, range * .6f);
+            float bodyRadius = PlayerAttackGeometry.ColliderRadius(pool.PooledPrefab.GetComponent<Collider>());
+            if (!voidTargets.TryFind(host.Transform, mask, rangeBudget, settings.voidCellSpawnRadius, bodyRadius,
+                    out var position, out var direction)) return;
 
-            Vector3 targetPos = target.transform.position;
-            Vector2 randomCircle = UnityEngine.Random.insideUnitCircle.normalized * Mathf.Max(0.3f, settings.voidCellSpawnRadius);
-            Vector3 spawnPos = targetPos + new Vector3(randomCircle.x, 0f, randomCircle.y);
-            spawnPos.y = host.Transform.position.y + 0.2f;
-
-            Vector3 shootDir = targetPos - spawnPos;
-            shootDir.y = 0f;
-            if (shootDir.sqrMagnitude <= 0.0001f)
-            {
-                shootDir = fallbackDirection.sqrMagnitude > 0.0001f ? fallbackDirection.normalized : Vector3.forward;
-            }
-
-            SpawnChildProjectile(
-                spawnPos,
-                shootDir.normalized,
-                Mathf.Max(0.05f, attackDamage * Mathf.Max(0.05f, settings.voidCellDamageMultiplier)),
-                mask,
-                Mathf.Max(0.25f, range * 0.6f),
-                Projectile.SpawnKind.SplitChild, host.GetItemHealthEffectSource(VoidCellId, "projectile"));
+            float damage = BeamAttackProfile.Scale(attackDamage, settings.voidCellDamageMultiplier);
+            SpawnChildProjectile(position, direction, damage, mask, rangeBudget, Projectile.SpawnKind.VoidCellChild, source);
         }
-
-        public EnemyController FindRandomEnemyWithinRadius(float radius)
-        {
-            var enemies = EnemyController.ActiveEnemyControllers;
-            if (enemies == null || enemies.Count == 0)
-            {
-                return null;
-            }
-
-            randomEnemyCandidates.Clear();
-            Vector3 center = host.GlobalPlayerPosition;
-            float radiusSqr = Mathf.Max(0.5f, radius);
-            radiusSqr *= radiusSqr;
-
-            for (int i = 0; i < enemies.Count; i++)
-            {
-                EnemyController enemy = enemies[i];
-                if (enemy == null || enemy.IsDead)
-                {
-                    continue;
-                }
-
-                Vector3 toEnemy = enemy.transform.position - center;
-                toEnemy.y = 0f;
-                if (toEnemy.sqrMagnitude > radiusSqr)
-                {
-                    continue;
-                }
-
-                randomEnemyCandidates.Add(enemy);
-            }
-
-            if (randomEnemyCandidates.Count == 0)
-            {
-                return null;
-            }
-
-            int index = UnityEngine.Random.Range(0, randomEnemyCandidates.Count);
-            EnemyController selected = randomEnemyCandidates[index];
-            randomEnemyCandidates.Clear();
-            return selected;
-        }
-        private const string OrganTentacleEffectPath = "ItemEffects/organ_tentacle_effect";
     }
 }

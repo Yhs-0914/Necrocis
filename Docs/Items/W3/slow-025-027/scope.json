@@ -1,0 +1,152 @@
+{
+  "baseline": 3211,
+  "changed": [
+    {
+      "file": "Assets/_Project/Art/Images/Item/Icon/freezing_nerve.png",
+      "before": "a8cd2291d4e7ca0f4423f56aad0958ad8a42c4ea3f5894b2204745ae79d746d2",
+      "after": "a39cbaeee873882af75ff0a00cf68f1925684ed179e85e77e59602492e745952"
+    },
+    {
+      "file": "Assets/_Project/Editor/ItemBalanceReviewChecks.cs",
+      "before": "b95dfce3685b8982ee404491401371f93867eae6d798b7a0180d6e5b5c3e0107",
+      "after": "bc901a4b37e6da855bc6e88053de145cd5844cc78049e517dc15d9823683a912"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Core/Balance/CampaignRewardRules.cs",
+      "before": "005cf9bf8b93341776d0755a3108df829ab65d1dbe348b8318e8e92eb887c5b8",
+      "after": "ff4ebb00cd84e4ef90fde818ec5a398161353c4c842b10de27b3cf9d5c4411ae"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Core/Save/SessionSaveAdapter.cs",
+      "before": "3c73f7ca81384869b8574c101adfc05d6465d0f44526a40b34096f93c6deca30",
+      "after": "2c032664419b2c1670dae624c5c40800fb521167cffacfca58cc43ad09410312"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Core/Stats/CharacterStats.cs",
+      "before": "abd5382247201653f7b3ecf834ca6f8ec019976b326848210a8b16e6366b37bc",
+      "after": "8b717a774b5451ed7ebbd2d263e5036dcdd3c8e5c1492092777f46d5836a0006"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Enemies/Spawning/EnemyRuntimeSnapshot.cs",
+      "before": "e99a1a76dd6b795d669ebed0e06b2a2bd1023c73bb45f9fe9323410d6e04e45f",
+      "after": "08a950979905ca24c56057ec855526954fa3891a80b4eaeacf43d74f6cf6bfe9"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Enemies/StatusEffects/EnemyStatusEffectController.Poison.cs",
+      "before": "d80488358a1699fdd401a80d24a53c9026b668abeb9ffa122a868f526d5b0d5c",
+      "after": "2846489aa8a44c9a52dc35203e70980ca6b72aef8d1f64c2d4fcebfbe3085dbb"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Enemies/StatusEffects/EnemyStatusEffectController.cs",
+      "before": "da6da891d3b1d0365419c93ee0334522ba0c78d3abc11d5d7d0cbc526cab7f08",
+      "after": "45701e9262237c1b1145e14c1fb264d9a0c0b89c802719ce4d0a5e0e26674623"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Enemies/StatusEffects/EnemyStatusSuspension.cs",
+      "before": "b4a9f5ab8e4771ecd0f251dc614907e335f865052aaf67208fd0296d5b2cf97d",
+      "after": "31f067d54f519ce80861447b2b2d50b973862ddf5c32dffa246a17c1672fb9f7"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/Companions/ItemCompanionRuntime.cs",
+      "before": "f7ecf571f224c0832ca1bf0933ef4ca330c729301637c2e969ece2b4437cae88",
+      "after": "8423276d9776cedcd8fa24472ca6516fa1dc7b02b3319db4b000e4c08fa2059d"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/Execution/IItemOwnershipView.cs",
+      "before": "6e2274c5abecb25b415d960500497c336acefb82dd6344a9c43b1cb1254b9c17",
+      "after": "829e4cbebe6ecff9d831ea0f7a43a9d8f0b76193db31d201b2768baebd984049"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemAttackEffects.cs",
+      "before": "06d299d41ee698b88a137c29d961937d259d3e70ef40d8ee9e7a13da844d38b9",
+      "after": "aadbc1c4b73e2507cf63162a7ae62afc033866709e979c08459c3590bfc52785"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemOwnershipTransitions.cs",
+      "before": "1779f7ef360c2ce9e230971c8fdf79b1a39fa33bdb6fc59e7f22a23dcb442451",
+      "after": "328022d3b64d1a4569e8cc1ee1fdcb9b83b77424af6f7602d67535232702ae7e"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/Execution/PoisonItemEffects.cs",
+      "before": "25e11fc09e2934e5579a6ceb7d340fe404ff6570a4ee5fe27d81c84a2647acea",
+      "after": "23d45ce5caf1ee5ed476b5d5d6ea7f2c0b581b202fd3fa2a4eee66d5edb45273"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/ItemDefinition.cs",
+      "before": "0fbf3793178712b5ebfab8854f881322a67c12856dac8692c3efd07c49c06cb6",
+      "after": "03daa4fd0a49122950f8b492064ca467ca838b2c6a68883c24c3e16c693937c3"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/ItemDescriptionReadModel.cs",
+      "before": "e1576ef099f6a01f7a0551c26c3dbfd4d9af12c9e8024d05ca206541607ed6ca",
+      "after": "071bd8447b1a39111baed6d43a5b29b52995587a8ec13203aa10fe069b7dc82f"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/ItemTierCatalog.cs",
+      "before": "6b27befbf9ce36003524d834086ec38b90742e97b18a5f4e6aae83ddf7632c61",
+      "after": "23678bd9e71a4297181fa4a4bc6c196f6923650e0318abdf1b5720f61cce2e0d"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.HealthSources.cs",
+      "before": "8a25ae7abffac4364c0a375d54c9aae4fe51415540855bc192cc30aa42a36367",
+      "after": "60efe2fbd985d56f620523bbb2ebc0fd5c888b95bf9b508fdeeda67a8c2d8747"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.cs",
+      "before": "7f39154782b56eb1d889992e6dc07bd162c7f9b11670790a0479ad04d0298a52",
+      "after": "06271378c10f458b511f8dae5b994d3af92e398c17a05d096e2003aa13ca38e0"
+    }
+  ],
+  "added": [
+    {
+      "file": "Assets/Resources/ItemIcons/cooling_nerve.png",
+      "sha256": "988b515ef207176843c47f2fa509565350705df31947e9103b58e1046036187d"
+    },
+    {
+      "file": "Assets/Resources/ItemIcons/cooling_nerve.png.meta",
+      "sha256": "3374b5b311ff507dbf9bf4f8f2ac05e032f0417b03e80fa61108f21ca655b854"
+    },
+    {
+      "file": "Assets/Resources/ItemIcons/frost_ganglion.png",
+      "sha256": "db92e0b9d34557954a41e85acb46de0f38da1ed9ac989c0921a91073b1cc433a"
+    },
+    {
+      "file": "Assets/Resources/ItemIcons/frost_ganglion.png.meta",
+      "sha256": "b1ecfcb688df818c474093f29de6e4d30f0319cf10de3ed948a17cec99adc97a"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Enemies/StatusEffects/EnemyStatusEffectController.Slow.cs",
+      "sha256": "21df542b4114ca3ddca3f0c07613c54a5339d05c332e6858cec5c58102388519"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Enemies/StatusEffects/EnemyStatusEffectController.Slow.cs.meta",
+      "sha256": "16343ad5bf17c3fa52ff8651f4afbffd6e15d6dd2d8d7a69ee999ff2e5970531"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/Execution/SlowItemEffects.cs",
+      "sha256": "cdb799c3f907d3b07a9aaa429b0e2c176a299c6688915330ceb2ff985240b850"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/Execution/SlowItemEffects.cs.meta",
+      "sha256": "e4b977b55626750d78a8f68d8a5a4034f942cf9ce58be49bd97b3147fd0f1098"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/Execution/StatusItemAcquisition.cs",
+      "sha256": "76a86b88bd3ee6d6d3711d942109802bcc8ceed429338c20198c162c3e6c457d"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/Execution/StatusItemAcquisition.cs.meta",
+      "sha256": "8963ea0f62a99568db16e5380926cd4aa382fdf9130c4b0dac2032dca08bbba5"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/SlowItemCatalog.cs",
+      "sha256": "109013bf2f86a1aee4fd00012cf1318d53b49d28402273085b4fd97a911a2a26"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/SlowItemCatalog.cs.meta",
+      "sha256": "d8e894e589e36966910cf8a61ba45e871037b52198f0c48c0132a98b36111610"
+    }
+  ],
+  "missing": [],
+  "testedAssetsMatch": true
+}

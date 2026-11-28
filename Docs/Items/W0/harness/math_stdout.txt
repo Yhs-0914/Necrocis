@@ -1,0 +1,1 @@
+PASS: 6216/6216 assertions against actual C# math and serialized asset inputs. Engine lifecycle/physics/UI not exercised.

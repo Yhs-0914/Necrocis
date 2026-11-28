@@ -1,0 +1,62 @@
+{
+  "status": "PASS",
+  "units": 54,
+  "assets": 206,
+  "math": 6216,
+  "catalog": 82,
+  "staticStatus": "DIFFERENCES_FOUND",
+  "numericDifferences": 1,
+  "rows": [
+    {
+      "id": "cooling_nerve",
+      "name": "냉각 신경",
+      "family": "freezing_nerve",
+      "tier": 1,
+      "duration": 2,
+      "slowPercent": 15,
+      "enabledForRewards": true,
+      "enabledForRewardsSource": "explicit-literal",
+      "description": null,
+      "descriptionAvailability": "not-statically-observed",
+      "descriptionSource": "generated-by-csharp",
+      "kind": "special",
+      "category": "BasicProjectile",
+      "line": 37,
+      "source": "Assets/_Project/Scripts/Gameplay/Items/SlowItemCatalog.cs"
+    },
+    {
+      "id": "freezing_nerve",
+      "name": "빙결 신경",
+      "family": "freezing_nerve",
+      "tier": 2,
+      "duration": 2,
+      "slowPercent": 30,
+      "enabledForRewards": true,
+      "enabledForRewardsSource": "explicit-literal",
+      "description": null,
+      "descriptionAvailability": "not-statically-observed",
+      "descriptionSource": "generated-by-csharp",
+      "kind": "special",
+      "category": "BasicProjectile",
+      "line": 38,
+      "source": "Assets/_Project/Scripts/Gameplay/Items/SlowItemCatalog.cs"
+    },
+    {
+      "id": "frost_ganglion",
+      "name": "서리 신경절",
+      "family": "freezing_nerve",
+      "tier": 3,
+      "duration": 3,
+      "slowPercent": 30,
+      "enabledForRewards": true,
+      "enabledForRewardsSource": "explicit-literal",
+      "description": null,
+      "descriptionAvailability": "not-statically-observed",
+      "descriptionSource": "generated-by-csharp",
+      "kind": "special",
+      "category": "BasicProjectile",
+      "line": 39,
+      "source": "Assets/_Project/Scripts/Gameplay/Items/SlowItemCatalog.cs"
+    }
+  ]
+}

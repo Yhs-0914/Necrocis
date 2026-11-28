@@ -60,6 +60,9 @@ namespace Necrocis
             return false;
         }
         public static bool InBox(Vector3 center, Vector3 halfSize, Quaternion rotation, EnemyController enemy)
+            => InPaddedBox(center, halfSize + new Vector3(Padding, 0f, Padding), rotation, enemy);
+
+        internal static bool InPaddedBox(Vector3 center, Vector3 halfSize, Quaternion rotation, EnemyController enemy)
         {
             var receiving=enemy.GetComponent<EnemyReceivingShape>();
             if(receiving!=null && receiving.HasCustom){int n=receiving.ShapeCount;for(int i=0;i<n;i++)if(receiving.IsEnabled(i,~0) && InBoxBounds(center,halfSize,rotation,receiving.GetBounds(i)))return true;return false;}
@@ -69,7 +72,7 @@ namespace Necrocis
         {
             Vector2 delta = CombatHitGeometry.Flat(b.center - center);
             Vector2 right = CombatHitGeometry.Flat(rotation * Vector3.right).normalized, forward = CombatHitGeometry.Flat(rotation * Vector3.forward).normalized;
-            float x = halfSize.x + Padding, z = halfSize.z + Padding;
+            float x = halfSize.x, z = halfSize.z;
             bool Separated(Vector2 axis) => Mathf.Abs(Vector2.Dot(delta, axis)) > x * Mathf.Abs(Vector2.Dot(right, axis)) + z * Mathf.Abs(Vector2.Dot(forward, axis))
                 + b.extents.x * Mathf.Abs(axis.x) + b.extents.z * Mathf.Abs(axis.y);
             return !Separated(Vector2.right) && !Separated(Vector2.up) && !Separated(right) && !Separated(forward);

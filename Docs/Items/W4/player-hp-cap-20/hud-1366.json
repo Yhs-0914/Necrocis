@@ -1,0 +1,78 @@
+{
+    "status": "PASS",
+    "failure": "",
+    "unityVersion": "6000.3.9f1",
+    "projectRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+    "saveRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first/tmp/compactHud-saves-16a614b17d6746de887ede5d8fd4332b",
+    "menuFrame": 6,
+    "hubFrame": 272,
+    "finalFrame": 302,
+    "checks": [
+        "actual MainMenu scene is active",
+        "fresh isolated save has no continue slot",
+        "New Game opens difficulty selection",
+        "Hub advances at least 30 frames",
+        "exactly one active player",
+        "Normal session restoration completed",
+        "actual player HP starting",
+        "one heart per two HP starting",
+        "HUD stays within bounded top-left area",
+        "native health counter",
+        "actual player HP grown",
+        "one heart per two HP grown",
+        "HUD stays within bounded top-left area",
+        "native health counter",
+        "actual player HP critical",
+        "one heart per two HP critical",
+        "HUD stays within bounded top-left area",
+        "native health counter",
+        "actual player HP large-save",
+        "one heart per two HP large-save",
+        "HUD stays within bounded top-left area",
+        "native health counter"
+    ],
+    "consoleErrors": [],
+    "captures": [],
+    "samples": [
+        {
+            "name": "starting",
+            "current": 10,
+            "maximum": 10,
+            "hearts": 5,
+            "x": 13,
+            "y": 13,
+            "width": 177,
+            "height": 28
+        },
+        {
+            "name": "grown",
+            "current": 13,
+            "maximum": 20,
+            "hearts": 10,
+            "x": 13,
+            "y": 13,
+            "width": 287,
+            "height": 28
+        },
+        {
+            "name": "critical",
+            "current": 1,
+            "maximum": 19,
+            "hearts": 10,
+            "x": 13,
+            "y": 13,
+            "width": 287,
+            "height": 28
+        },
+        {
+            "name": "large-save",
+            "current": 19,
+            "maximum": 20,
+            "hearts": 10,
+            "x": 13,
+            "y": 13,
+            "width": 287,
+            "height": 28
+        }
+    ]
+}

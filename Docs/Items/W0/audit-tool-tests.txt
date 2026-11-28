@@ -1,0 +1,24 @@
+✔ comment lexer preserves strings and source line count (1.00175ms)
+✔ separate attributes retain actual declaration line, not Header line (0.148916ms)
+✔ numeric literals include exponent/sign but never execute expressions (0.153875ms)
+✔ unsupported initializer is fatal rather than silently skipped (0.060208ms)
+✔ empty or duplicate fields are rejected (0.075667ms)
+✔ script GUID must exist exactly once and be valid (0.120792ms)
+✔ component selection uses script GUID and component class, not class-name text (0.134959ms)
+✔ direct serialized difference, explicit default equality, missing candidate are distinguished (0.2225ms)
+✔ malformed or duplicate YAML values cannot turn into clean comparison (0.101708ms)
+✔ Unity quoted strings decode unicode,hex,wrapped lines,escaped slash correctly (0.187167ms)
+✔ catalog parser retains exact text and repeatability metadata (0.377ms)
+✔ catalog partial parse and duplicate IDs are fatal (0.106ms)
+✔ serialized manager entry boundaries do not consume following root fields (0.269208ms)
+✔ serialized field-looking text in strings is not a declaration (0.544292ms)
+✔ unknown serialized entries stop incomplete Awake inference rather than disappearing (0.099ms)
+✔ Awake inference preserves serialized identity/name/order and adds only missing templates (0.059334ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 73.153417

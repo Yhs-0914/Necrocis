@@ -1,0 +1,66 @@
+{
+    "status": "PASS",
+    "failure": "",
+    "unityVersion": "6000.3.9f1",
+    "projectRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+    "saveRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first/tmp/ruptureProbe-saves-99febe9b35e94742a58e691e969a17e6",
+    "menuFrame": 6,
+    "hubFrame": 4122,
+    "finalFrame": 4152,
+    "checks": [
+        "actual MainMenu scene is active",
+        "fresh isolated save has no continue slot",
+        "New Game opens difficulty selection",
+        "Hub advances at least 30 frames",
+        "exactly one active player",
+        "Normal session restoration completed",
+        "acquire rupture_muscle None",
+        "save Normal slot ",
+        "read Normal slot "
+    ],
+    "consoleErrors": [],
+    "captures": [],
+    "hit": [
+        10.0,
+        10.0,
+        11.0,
+        11.0,
+        12.0,
+        12.0,
+        13.0,
+        13.0
+    ],
+    "next": [
+        10.0,
+        11.0,
+        11.0,
+        12.0,
+        12.0,
+        13.0,
+        13.0,
+        13.0
+    ],
+    "moveBeforeUpdate": [
+        10.0,
+        9.850000381469727,
+        9.850000381469727,
+        9.699999809265137,
+        9.699999809265137,
+        9.550000190734864,
+        9.550000190734864,
+        9.550000190734864
+    ],
+    "moveAfterUpdate": [
+        10.0,
+        9.850000381469727,
+        9.850000381469727,
+        9.699999809265137,
+        9.699999809265137,
+        9.550000190734864,
+        9.550000190734864,
+        9.550000190734864
+    ],
+    "beforeSave": 3.0,
+    "afterRestore": 3.0,
+    "description": "Q·W 기본 공격 2회마다 다음 기본 공격 피해 +1, 이동속도 -0.15(최대 3중첩). 마지막 기본 공격 후 3초마다 1중첩 감소한다. 다중탄은 한 묶음, 유지형 광선은 일반 W 주기마다 1회로 센다."
+}

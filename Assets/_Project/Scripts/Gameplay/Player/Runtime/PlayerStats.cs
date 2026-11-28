@@ -84,6 +84,7 @@ namespace Necrocis
                     runtimeStats = GetComponent<CharacterStats>();
                     if (runtimeStats == null)
                         runtimeStats = gameObject.AddComponent<CharacterStats>();
+                    runtimeStats.SetMaximumHealthLimit(PlayerHealthRules.MaximumHP);
                 }
                 return runtimeStats;
             }
@@ -175,26 +176,29 @@ namespace Necrocis
 
         // 레벨업 선택지를 실제 모디파이어로 변환하여 적용
         // LevelUpStatCatalog에서 선택지의 효과(고정값/퍼센트)를 가져와서 CharacterStats에 추가
+        public void CommitGrowthChoice(System.Action resolve) => RuntimeStats.CommitGrowthChoice(resolve);
+
         public void ApplyLevelUpStatChoice(LevelUpStatChoice choice)
         {
             EnsureInitialized();
             LevelUpStatEffect effect = LevelUpStatCatalog.GetStatEffect(choice);
-            float previousMaxHealth = RuntimeStats.MaxHealth;
             var inventory = GetComponent<PlayerItemManager>();
-            int growthMultiplier = LevelUpManager.Config.bioGambleEnabled && inventory != null
-                && inventory.ContainsItem(PlayerItemIds.BioGambleId) ? LevelUpManager.Config.RollGrowthMultiplier() : 1;
+            bool usesGamble = LevelUpManager.Config.bioGambleEnabled && inventory != null && inventory.ContainsItem(PlayerItemIds.BioGambleId);
+            int growthMultiplier = usesGamble ? LevelUpManager.Config.RollGrowthMultiplier() : 1;
 
             // 고정값 모디파이어 적용 (예: 공격력 +3)
             foreach (var stat in effect.flatStats)
             {
+                float value = stat.Value * growthMultiplier;
+                if (stat.Key == CharacterStatType.MaxHealth) value = PlayerHealthRules.CapacityGrant(MaxHealth, value);
                 RuntimeStats.AddModifier(
                     stat.Key,
-                    stat.Value * growthMultiplier,
+                    value,
                     CharacterStatModifierMode.Flat,
                     choice); // source를 choice로 설정하여 추적 가능
                 LevelUpManager.RecordResolvedModifier(
                     stat.Key,
-                    stat.Value * growthMultiplier,
+                    value,
                     CharacterStatModifierMode.Flat);
             }
 
@@ -212,10 +216,10 @@ namespace Necrocis
                     CharacterStatModifierMode.PercentAdd);
             }
 
-            float maxHealthIncrease = RuntimeStats.MaxHealth - previousMaxHealth;
-            if (maxHealthIncrease > 0f)
+            float healing = effect.healing * growthMultiplier;
+            if (healing > 0f)
             {
-                RuntimeStats.RestoreHealth(maxHealthIncrease, GetHealthEffectSource("level-growth", "player:level-growth"));
+                RuntimeStats.RestoreHealth(healing, GetHealthEffectSource("level-growth", "player:level-growth"));
             }
         }
 

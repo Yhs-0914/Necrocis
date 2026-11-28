@@ -76,7 +76,6 @@ namespace Necrocis
             public int MaxItemSlots=>items.MaxItemSlots;
             public bool IsRestoringSavedItems=>items.IsRestoringSavedItems;
             public IReadOnlyList<IInventoryItemView> AcquiredItems=>items.AcquiredItems;
-            public bool RemoveItem(string id)=>items.RemoveItem(id);
             private void Add(Action<IInventoryItemView> callback,bool acquire)
             {
                 var map=acquire?added:removed;Action<PlayerItemManager,PlayerItemManager.AcquiredPlayerItem> bridge=(_,item)=>callback(item);

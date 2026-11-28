@@ -1,0 +1,62 @@
+{
+  "status": "PASS",
+  "staticStatus": "DIFFERENCES_FOUND",
+  "numericDifferences": 1,
+  "unitTests": 55,
+  "assets": 206,
+  "math": 6216,
+  "catalog": 84,
+  "rows": [
+    {
+      "id": "ruptured_capillary",
+      "name": "파열 모세혈관",
+      "family": "hemorrhage_organ",
+      "tier": 1,
+      "tickCount": 2,
+      "tickDamagePercent": 15,
+      "enabledForRewards": true,
+      "enabledForRewardsSource": "explicit-literal",
+      "description": null,
+      "descriptionAvailability": "not-statically-observed",
+      "descriptionSource": "generated-by-csharp",
+      "kind": "special",
+      "category": "BasicProjectile",
+      "line": 41,
+      "source": "Assets/_Project/Scripts/Gameplay/Items/BleedItemCatalog.cs"
+    },
+    {
+      "id": "hemorrhage_organ",
+      "name": "출혈 기관",
+      "family": "hemorrhage_organ",
+      "tier": 2,
+      "tickCount": 4,
+      "tickDamagePercent": 15,
+      "enabledForRewards": true,
+      "enabledForRewardsSource": "explicit-literal",
+      "description": null,
+      "descriptionAvailability": "not-statically-observed",
+      "descriptionSource": "generated-by-csharp",
+      "kind": "special",
+      "category": "BasicProjectile",
+      "line": 42,
+      "source": "Assets/_Project/Scripts/Gameplay/Items/BleedItemCatalog.cs"
+    },
+    {
+      "id": "spurting_vessel",
+      "name": "분출 혈관",
+      "family": "hemorrhage_organ",
+      "tier": 3,
+      "tickCount": 5,
+      "tickDamagePercent": 15,
+      "enabledForRewards": true,
+      "enabledForRewardsSource": "explicit-literal",
+      "description": null,
+      "descriptionAvailability": "not-statically-observed",
+      "descriptionSource": "generated-by-csharp",
+      "kind": "special",
+      "category": "BasicProjectile",
+      "line": 43,
+      "source": "Assets/_Project/Scripts/Gameplay/Items/BleedItemCatalog.cs"
+    }
+  ]
+}

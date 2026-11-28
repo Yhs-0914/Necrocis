@@ -1,0 +1,80 @@
+{
+    "status": "PASS",
+    "failure": "",
+    "unityVersion": "6000.3.9f1",
+    "projectRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+    "saveRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first/tmp/heartProbe-saves-ac4fd7fd9ba54bc891dad3e68c8f144a",
+    "menuFrame": 6,
+    "hubFrame": 4109,
+    "finalFrame": 4139,
+    "checks": [
+        "actual MainMenu scene is active",
+        "fresh isolated save has no continue slot",
+        "New Game opens difficulty selection",
+        "Hub advances at least 30 frames",
+        "exactly one active player",
+        "Normal session restoration completed",
+        "acquire hyperplasia_heart None",
+        "twenty Q/W contacts",
+        "twenty Q/W contacts",
+        "twenty Q/W contacts",
+        "twenty Q/W contacts",
+        "twenty Q/W contacts",
+        "twenty Q/W contacts",
+        "twenty Q/W contacts"
+    ],
+    "consoleErrors": [],
+    "captures": [],
+    "description": "잃은 HP 비율 × 3만큼 Q·W 기본 피해가 증가한다. 공격을 시작할 때의 현재·최대 HP로 계산한다.",
+    "rows": [
+        {
+            "hp": 10,
+            "q": 10.0,
+            "w": 10.0,
+            "qLoss": 100.0,
+            "wLoss": 100.0
+        },
+        {
+            "hp": 9,
+            "q": 10.300000190734864,
+            "w": 10.300000190734864,
+            "qLoss": 103.0,
+            "wLoss": 103.0
+        },
+        {
+            "hp": 7,
+            "q": 10.899999618530274,
+            "w": 10.899999618530274,
+            "qLoss": 109.0,
+            "wLoss": 109.0
+        },
+        {
+            "hp": 5,
+            "q": 11.5,
+            "w": 11.5,
+            "qLoss": 115.0,
+            "wLoss": 115.0
+        },
+        {
+            "hp": 4,
+            "q": 11.800000190734864,
+            "w": 11.800000190734864,
+            "qLoss": 118.0,
+            "wLoss": 118.0
+        },
+        {
+            "hp": 2,
+            "q": 12.399999618530274,
+            "w": 12.399999618530274,
+            "qLoss": 124.0,
+            "wLoss": 124.0
+        },
+        {
+            "hp": 1,
+            "q": 12.699999809265137,
+            "w": 12.699999809265137,
+            "qLoss": 127.0,
+            "wLoss": 127.0
+        }
+    ]
+}

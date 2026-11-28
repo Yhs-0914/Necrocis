@@ -1,6 +1,6 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace Necrocis
 {
@@ -55,8 +55,8 @@ namespace Necrocis
         private PlayerController playerController;
         private IBasicAttackItemEffects itemEffects;
         private bool HasItemEffects => itemEffects != null && itemEffects.IsAvailable;
-        private float lastAttackTime = float.NegativeInfinity;
-        private float lastMeleeTime = float.NegativeInfinity;
+        private double lastAttackTime = double.NegativeInfinity;
+        private double lastMeleeTime = double.NegativeInfinity;
         private Collider[] meleeOverlapResults;
         private Collider[] beamOverlapResults;
         private Sprite meleeSlashSprite;
@@ -64,6 +64,24 @@ namespace Necrocis
         private Texture2D beamTexture;
         private Material beamMaterial;
         private bool beamTextureLoadAttempted;
+        private uint volleyReservationVersion;
+        private System.Func<uint, bool> explosionVolleyIsCurrent;
+
+        internal void CancelReservedVolleys()
+        {
+            unchecked { volleyReservationVersion++; }
+            StopSustainedBeam(requireRelease: true);
+        }
+
+        private void OnEnable() => SceneManager.activeSceneChanged += OnAttackSceneChanged;
+
+        private void OnAttackSceneChanged(Scene previous, Scene next) => CancelReservedVolleys();
+
+        private void OnDisable()
+        {
+            SceneManager.activeSceneChanged -= OnAttackSceneChanged;
+            CancelReservedVolleys();
+        }
 
         private void Awake()
         {
@@ -112,62 +130,81 @@ namespace Necrocis
         {
             if (Time.timeScale <= Mathf.Epsilon)
             {
+                StopSustainedBeam(requireRelease: true);
                 return;
             }
 
             InputManager input = InputManager.Instance;
             if (input == null || !input.Gameplay.CanReadGameplay)
             {
+                StopSustainedBeam(requireRelease: true);
                 return;
             }
 
             if (playerController == null || playerController.IsDead || playerController.IsBossDisplaced || playerController.MovementExecutions.BlocksOrdinaryInput)
             {
+                StopSustainedBeam(requireRelease: true);
                 return;
             }
 
             PlayerStats stats = playerController.Stats;
             if (stats == null || stats.IsDead)
             {
+                StopSustainedBeam(requireRelease: true);
                 return;
             }
+
+            bool rangedHeld = input.RangedAttackAction.IsPressed();
+            bool meleePressed = input.MeleeAttackAction.WasPressedThisFrame();
+            bool rangedPressed = input.RangedAttackAction.WasPressedThisFrame();
+            if (HasItemEffects && (meleePressed || rangedPressed || (rangedHeld && itemEffects.HasBeamOrgan)))
+            {
+                uint session = volleyReservationVersion;
+                itemEffects.SettleRecoveryBeforeAttack();
+                if (!IsCurrentVolley(session) || playerController.IsDead || stats.IsDead) return;
+            }
+            if (!rangedHeld) sustainedNeedsRelease = false;
+            if (!rangedHeld || !HasItemEffects || !itemEffects.HasBeamOrgan) StopSustainedBeam();
+            if (sustainedBeamActive && sustainedSceneHandle != SceneManager.GetActiveScene().handle)
+                StopSustainedBeam(requireRelease: true);
 
             float effectiveAttackCooldown = PlayerCombatCalculator.GetBasicAttackCooldown(attackCooldown, stats);
             if (HasItemEffects)
             {
                 effectiveAttackCooldown *= itemEffects.GetAttackCooldownMultiplier();
             }
-            bool canAttack = Time.time >= lastAttackTime + effectiveAttackCooldown;
+            bool canAttack = Time.timeAsDouble + .000001 >= lastAttackTime + effectiveAttackCooldown;
 
             if (input.DebugLevelUpAction.WasPressedThisFrame())
             {
+                StopSustainedBeam(requireRelease: true);
                 LevelUpManager.DebugLevelUp();
                 return;
             }
 
-            if (input.MeleeAttackAction.WasPressedThisFrame())
+            if (meleePressed
+                && Time.timeAsDouble + .000001 >= lastMeleeTime + GetMeleeCooldown(stats, HasItemEffects ? itemEffects : null))
             {
-                float effectiveMeleeCooldown = PlayerCombatCalculator.GetBasicAttackCooldown(meleeCooldown, stats);
-                if (HasItemEffects)
-                {
-                    effectiveMeleeCooldown *= itemEffects.GetAttackCooldownMultiplier(true);
-                }
-
-                if (Time.time < lastMeleeTime + effectiveMeleeCooldown) return;
-
-                lastMeleeTime = Time.time;
+                StopSustainedBeam();
+                lastMeleeTime = Time.timeAsDouble;
                 MeleeAttack();
                 return;
             }
 
-            if (input.RangedAttackAction.WasPressedThisFrame())
+            if (HasItemEffects && itemEffects.HasBeamOrgan && rangedHeld && !sustainedNeedsRelease)
+            {
+                TickSustainedBeam(Time.timeAsDouble, effectiveAttackCooldown);
+                return;
+            }
+
+            if (rangedPressed && !(HasItemEffects && itemEffects.HasBeamOrgan))
             {
                 if (!canAttack)
                 {
                     return;
                 }
 
-                lastAttackTime = Time.time;
+                lastAttackTime = Time.timeAsDouble;
                 RangedAttack();
             }
         }
@@ -185,37 +222,49 @@ namespace Necrocis
             return direction.sqrMagnitude > 0.0001f ? direction.normalized : Vector3.forward;
         }
 
+        private float GetMeleeCooldown(PlayerStats stats, IBasicAttackItemEffects effects)
+            => PlayerCombatCalculator.GetBasicAttackCooldown(meleeCooldown, stats) * (effects?.GetAttackCooldownMultiplier(true) ?? 1f);
+
+        private (float offset, Vector3 halfExtents, float slashScale, float baseReach) GetMeleeArea(PlayerStats stats, Sprite slashSprite)
+        {
+            float multiplier = HasItemEffects ? itemEffects.GetMeleeRangeMultiplier() : 1f;
+            float offset = PlayerCombatCalculator.GetBasicAttackRange(meleeAttackOffset, stats);
+            float width = PlayerCombatCalculator.GetBasicAttackRange(meleeAttackBoxSize.x, stats);
+            float depth = PlayerCombatCalculator.GetBasicAttackRange(meleeAttackBoxSize.z, stats);
+            float slashSize = GetMeleeSlashTargetWorldSize(width, depth);
+            if (slashSprite != null) width = depth = slashSize;
+            float padding = PlayerAttackGeometry.Padding;
+            var halfExtents = new Vector3((width * .5f + padding) * multiplier, 10f,
+                (depth * .5f + padding) * multiplier);
+            return (offset * multiplier, halfExtents, GetMeleeSlashWorldScale(slashSprite, slashSize) * multiplier, offset + depth * .5f);
+        }
+
         private void MeleeAttack()
         {
+            uint volley = volleyReservationVersion;
             HealthEffectSource source = playerController.GetHealthEffectSource("basic/melee");
             PlayerStats stats = playerController.Stats;
             playerController?.PlayAttackAnimation(true);
             AudioManager.Instance?.PlayPlayerSfx(PlayerSoundId.MeleeAttack);
             Vector3 direction = GetAttackDirection();
-            float rangeMultiplier = HasItemEffects ? itemEffects.GetMeleeRangeMultiplier() : 1f;
-            float effectiveAttackOffset = PlayerCombatCalculator.GetBasicAttackRange(meleeAttackOffset * rangeMultiplier, stats);
-            Vector3 boxCenter = transform.position + direction * effectiveAttackOffset;
-            float configuredWidth = PlayerCombatCalculator.GetBasicAttackRange(meleeAttackBoxSize.x * rangeMultiplier, stats);
-            float configuredDepth = PlayerCombatCalculator.GetBasicAttackRange(meleeAttackBoxSize.z * rangeMultiplier, stats);
             Sprite slashSprite = GetMeleeSlashSprite();
-            float slashWorldSize = GetMeleeSlashTargetWorldSize(configuredWidth, configuredDepth);
-            float effectiveWidth = slashSprite != null ? slashWorldSize : configuredWidth;
-            float effectiveDepth = slashSprite != null ? slashWorldSize : configuredDepth;
-            Vector3 tallBoxSize = new Vector3(effectiveWidth, 20f, effectiveDepth);
+            var area = GetMeleeArea(stats, slashSprite);
+            Vector3 boxCenter = transform.position + direction * area.offset;
             Quaternion rotation = Quaternion.LookRotation(direction);
             float damageMultiplier = HasItemEffects ? itemEffects.GetOutgoingBasicDamageMultiplier() : 1f;
-            float flatDamageBonus = HasItemEffects ? itemEffects.GetOutgoingBasicDamageFlatBonus() : 0f;
-            float unstableMultiplier = HasItemEffects ? itemEffects.RollUnstableCoreDamageMultiplier() : 1f;
-            float baseDamage = PlayerCombatCalculator.GetBasicAttackDamage(stats, meleeAttackDamage) + flatDamageBonus;
-            float finalDamage = baseDamage * damageMultiplier * unstableMultiplier;
-            itemEffects?.NotifyBasicAttackPerformed(finalDamage, meleeTargetMask, effectiveAttackOffset + effectiveDepth * 0.5f, direction);
-            SpawnMeleeSlashVisual(boxCenter, direction, slashSprite, slashWorldSize);
+            float unstableMultiplier = HasItemEffects ? itemEffects.GetUnstableCoreMultiplierAt(Time.timeAsDouble) : 1f;
+            float baseDamage = PlayerCombatCalculator.GetBasicAttackDamage(stats, meleeAttackDamage);
+            BasicAttackDamage damage = HasItemEffects ? itemEffects.CaptureBasicDamage(baseDamage, out _) : (BasicAttackDamage)baseDamage;
+            var finalDamage = damage.Scale(damageMultiplier).Scale(unstableMultiplier);
+            itemEffects?.NotifyBasicAttackPerformed(finalDamage.Value, meleeTargetMask, area.baseReach, direction);
+            if (!IsCurrentVolley(volley) || playerController.IsDead) return;
+            SpawnMeleeSlashVisual(boxCenter, direction, slashSprite, area.slashScale);
 
             EnsureMeleeOverlapBuffer();
+            bool canSwitchTarget = true;
             var meleeHitEnemies=new HashSet<EnemyController>();
             int propAttackToken = ResidueRubble.NextAttackToken();
-            var hits=EnemyHitSnapshot.Box(boxCenter,
-                tallBoxSize/2f+new Vector3(PlayerAttackGeometry.Padding,0,PlayerAttackGeometry.Padding),
+            var hits=EnemyHitSnapshot.Box(boxCenter, area.halfExtents,
                 rotation,meleeTargetMask,QueryTriggerInteraction.Collide,ref meleeOverlapResults);
             var hitData=hits;
             int hitCount=hits.Length;
@@ -230,33 +279,33 @@ namespace Necrocis
                 }
 
                 if (hitCollider.TryGetComponent(out ResidueRubble rubble))
-                { rubble.ApplyPlayerHit(finalDamage, propAttackToken); continue; }
+                { rubble.ApplyPlayerHit(finalDamage.Value, propAttackToken); continue; }
                 EnemyController enemy = hitData[i].Enemy;
-                if (enemy == null || enemy.IsDead || !PlayerAttackGeometry.InBox(boxCenter, tallBoxSize / 2f, rotation, enemy) || !meleeHitEnemies.Add(enemy))
+                if (enemy == null || enemy.IsDead || !PlayerAttackGeometry.InPaddedBox(boxCenter, area.halfExtents, rotation, enemy) || !meleeHitEnemies.Add(enemy))
                 {
                     continue;
                 }
 
-                float appliedDamage = HasItemEffects
-                    ? itemEffects.ApplyPerTargetDamageModifiers(enemy, finalDamage)
-                    : finalDamage;
+                var itemHit = HasItemEffects ? itemEffects.PrepareBasicTargetHit(enemy, finalDamage, canSwitchTarget) : new ItemTargetHit(finalDamage);
+                float appliedDamage = itemHit.Damage;
                 var hitLife = new EnemyHitLife(enemy);
                 Vector3 hitPosition = enemy.transform.position;
-                enemy.TakeDamage(appliedDamage, source);
+                var directHit = enemy.TakeItemHit(itemHit, source);
+                if (directHit.IsUnblockedHit) canSwitchTarget = false;
                 itemEffects?.TryApplyPostDamageExecutionInstinct(enemy, appliedDamage, hitLife.Generation);
-                itemEffects?.ApplyCommonOnHitEffects(enemy, appliedDamage, hitPosition, hitLife.Generation);
+                itemEffects?.ApplyCommonOnHitEffects(enemy, appliedDamage, hitPosition, hitLife.Generation, directHit: directHit);
 
             }
         }
 
-        private void SpawnMeleeSlashVisual(Vector3 center, Vector3 direction, Sprite sprite, float targetWorldSize)
+        private void SpawnMeleeSlashVisual(Vector3 center, Vector3 direction, Sprite sprite, float worldScale)
         {
             if (sprite == null) return;
             GameObject pooledVisual = RuntimePool.Acquire(MeleeSlashPoolName, CreateMeleeSlashFunc);
             if (pooledVisual == null) return;
             pooledVisual.GetComponent<BasicMeleeSlashVisual>().Show(this, sprite,
                 new Vector3(center.x, transform.position.y + meleeSlashHeightOffset, center.z),
-                GetScreenAlignedRotation(direction), GetMeleeSlashWorldScale(sprite, targetWorldSize),
+                GetScreenAlignedRotation(direction), worldScale,
                 meleeSlashSortingOrder, Mathf.Max(0.02f, meleeSlashLifetime));
         }
 
@@ -356,64 +405,87 @@ namespace Necrocis
         }
 
         private void RangedAttack()
+            => PerformRangedAttack(true, Time.timeAsDouble);
+
+        private void PerformRangedAttack(bool notifyBasicAttack, double attackTime)
         {
-            playerController?.PlayAttackAnimation(false);
-            AudioManager.Instance?.PlayPlayerSfx(PlayerSoundId.RangedAttack);
+            uint volley = volleyReservationVersion;
+            bool firesBeam = HasItemEffects && itemEffects.HasBeamOrgan;
+            var repeat = RollProliferation(firesBeam);
+            if (notifyBasicAttack)
+            {
+                lastBasicAttackEventTime = attackTime;
+                if (!renderingSustainedPulse) playerController?.PlayAttackAnimation(false);
+                AudioManager.Instance?.PlayPlayerSfx(PlayerSoundId.RangedAttack);
+            }
 
             Vector3 direction = GetAttackDirection();
             PlayerStats stats = playerController.Stats;
-            float flatDamageBonus = HasItemEffects ? itemEffects.GetOutgoingBasicDamageFlatBonus() : 0f;
-            float damage = PlayerCombatCalculator.GetBasicAttackDamage(stats, rangedAttackDamage) + flatDamageBonus;
+            float flatDamageBonus = 0f;
+            float baseDamage = PlayerCombatCalculator.GetBasicAttackDamage(stats, rangedAttackDamage);
+            BasicAttackDamage damage = HasItemEffects ? itemEffects.CaptureBasicDamageAt(baseDamage, attackTime, out flatDamageBonus) : (BasicAttackDamage)baseDamage;
+            float accuracyOffset = RollAccuracyOffset();
+            var explosion = CaptureExplosion(firesBeam);
             float unstableMultiplier = 1f;
             if (HasItemEffects)
             {
-                damage *= itemEffects.GetOutgoingBasicDamageMultiplier();
-                damage *= itemEffects.GetRangedBasicDamageMultiplier();
-                unstableMultiplier = itemEffects.RollUnstableCoreDamageMultiplier();
-                damage *= unstableMultiplier;
+                damage = damage.Scale(itemEffects.GetOutgoingBasicDamageMultiplier());
+                damage = explosion.ScaleDirect(damage);
+                unstableMultiplier = itemEffects.GetUnstableCoreMultiplierAt(attackTime);
+                damage = damage.Scale(unstableMultiplier);
             }
             float effectiveProjectileRange = PlayerCombatCalculator.GetBasicAttackRange(projectileRange, stats);
-            itemEffects?.NotifyBasicAttackPerformed(damage, rangedTargetMask, effectiveProjectileRange, direction);
+            // Share the volley scale before per-projectile damage and beam tick coefficients.
+            var powerSize = new RangedPowerSize(((stats != null ? stats.AttackPower : rangedAttackDamage) + flatDamageBonus) * unstableMultiplier);
+            var beamProfile = firesBeam ? itemEffects.CaptureBeamProfile().WithPowerSize(powerSize) : default;
+            if (renderingSustainedPulse) sustainedPowerWidth = powerSize.Beam;
+            float beamRange = firesBeam ? effectiveProjectileRange * itemEffects.GetRangeMultiplier() : 0f;
+            if (notifyBasicAttack)
+                itemEffects?.NotifyBasicAttackPerformedAt(damage.Value, rangedTargetMask, effectiveProjectileRange, direction, attackTime);
 
-            Vector3 muzzleOrigin = firePoint != null ? firePoint.position : transform.position;
-            muzzleOrigin += direction * projectileSpawnOffset;
-            muzzleOrigin.y += projectileSpawnHeight + projectileSpawnExtraHeight;
-            CombatVfx.PlayRangedMuzzle(muzzleOrigin, direction);
+            if (!IsCurrentVolley(volley) || playerController.IsDead) return;
+            var muzzleBody = firesBeam ? null : playerController.AuthoredSpriteRenderer;
+            Vector3? forwardOrigin = RangedMuzzleSockets.TryGetWorldPosition(muzzleBody, out var socket)
+                ? socket : (Vector3?)null;
+            if (!firesBeam) CombatVfx.PlayRangedMuzzle(forwardOrigin ?? GetConfiguredSpawnPosition(direction), direction, muzzleBody);
 
-            if (HasItemEffects && itemEffects.HasBeamOrgan)
+            if (firesBeam)
             {
-                FireBeamVolley(
+                FireBeamVolleyWithProfile(
                     direction,
-                    damage * itemEffects.BeamDamageMultiplier,
-                    effectiveProjectileRange * itemEffects.GetRangeMultiplier(),
-                    true);
+                    beamProfile.ScaleDamage(damage),
+                    beamRange,
+                    repeat, playerController.GetHealthEffectSource("basic/beam"), beamProfile, explosion, accuracyOffset, CurrentBeamMuzzle());
                 return;
             }
 
-            FireProjectileVolley(direction, damage, effectiveProjectileRange, true);
+            Vector3? localMuzzle = repeat.Enabled && forwardOrigin.HasValue
+                ? transform.InverseTransformPoint(forwardOrigin.Value) : (Vector3?)null;
+            FireProjectileVolleyFromSource(direction, damage, effectiveProjectileRange,
+                playerController.GetHealthEffectSource("basic/ranged"), forwardOrigin, explosion, accuracyOffset, powerSize.Projectile);
+            if (repeat.Enabled && IsCurrentVolley(volley))
+                StartCoroutine(FireCellProliferationVolleyDelayed(direction, repeat.Scale(damage), effectiveProjectileRange,
+                    localMuzzle, explosion, repeat.Source, powerSize.Projectile));
             if (enableDebugLogs)
             {
                 Debug.Log($"[PlayerAttack] Fired ranged attack toward {direction}");
             }
         }
 
-        private void FireProjectileVolley(Vector3 direction, float damage, float range, bool allowExtraVolley)
-            => FireProjectileVolleyFromSource(direction, damage, range, allowExtraVolley, playerController.GetHealthEffectSource("basic/ranged"));
-
-        private void FireProjectileVolleyFromSource(Vector3 direction, float damage, float range, bool allowExtraVolley, HealthEffectSource source)
+        private void FireProjectileVolleyFromSource(Vector3 direction, BasicAttackDamage damage, float range,
+            HealthEffectSource source, Vector3? forwardOrigin, ExplosionAttackProfile explosion, float accuracyOffset, float powerSize, bool auxiliary = false)
         {
             int projectileCount = HasItemEffects ? itemEffects.GetForwardProjectileCount() : 1;
             float spread = HasItemEffects ? itemEffects.GetSpreadAngleForCount(projectileCount) : 0f;
-            float accuracyPenalty = HasItemEffects ? itemEffects.GetAccuracyPenaltyAngle() : 0f;
-            Vector3 firingDirection = ApplyAccuracyPenalty(direction, accuracyPenalty);
+            Vector3 firingDirection = Quaternion.Euler(0f, accuracyOffset, 0f) * direction;
             float forwardDamageMultiplier = HasItemEffects
                 ? itemEffects.GetForwardProjectileDamageMultiplier(projectileCount)
                 : 1f;
-            float forwardDamage = damage * forwardDamageMultiplier;
+            var forwardDamage = damage.Scale(forwardDamageMultiplier);
 
             if (projectileCount <= 1)
             {
-                SpawnProjectileFromSource(firingDirection, forwardDamage, range, Projectile.SpawnKind.Normal, source);
+                SpawnProjectileFromSource(firingDirection, forwardDamage, range, Projectile.SpawnKind.Normal, source, forwardOrigin, explosion, powerSize, auxiliary);
             }
             else
             {
@@ -422,137 +494,110 @@ namespace Necrocis
                 {
                     float offset = (i - center) * spread;
                     Vector3 shotDirection = Quaternion.Euler(0f, offset, 0f) * firingDirection;
-                    SpawnProjectileFromSource(shotDirection, forwardDamage, range, Projectile.SpawnKind.Normal, source);
+                    SpawnProjectileFromSource(shotDirection, forwardDamage, range, Projectile.SpawnKind.Normal, source, forwardOrigin, explosion, powerSize, auxiliary);
                 }
             }
 
             if (HasItemEffects && itemEffects.HasLaryngealNerve)
             {
+                Vector3 rearDirection = -direction;
+                Vector3 rearOrigin = GetConfiguredSpawnPosition(rearDirection);
+                if (forwardOrigin.HasValue) rearOrigin.y = forwardOrigin.Value.y;
                 SpawnProjectileFromSource(
-                    -firingDirection,
-                    damage * itemEffects.GetBackShotDamageMultiplier(),
+                    rearDirection,
+                    damage.ScaleAuthored(itemEffects.GetBackShotDamageMultiplier()),
                     range,
-                    Projectile.SpawnKind.Normal, itemEffects.GetItemHealthEffectSource(PlayerItemIds.LaryngealNerveId, "projectile").WithEffect(source.EffectId));
-            }
-
-            if (allowExtraVolley && HasItemEffects && itemEffects.RollCellProliferation())
-            {
-                StartCoroutine(FireCellProliferationVolleyDelayed(direction, damage, range));
+                    Projectile.SpawnKind.Normal, itemEffects.GetItemHealthEffectSource(PlayerItemIds.LaryngealNerveId, "projectile").WithEffect(source.EffectId), rearOrigin, explosion, powerSize, auxiliary: true);
             }
         }
 
-        private static Vector3 ApplyAccuracyPenalty(Vector3 direction, float penaltyAngle)
+        private float RollAccuracyOffset()
         {
-            Vector3 safeDirection = direction.sqrMagnitude > 0.0001f ? direction.normalized : Vector3.forward;
-            if (penaltyAngle <= 0f)
-            {
-                return safeDirection;
-            }
-
-            float randomOffset = Random.Range(-penaltyAngle, penaltyAngle);
-            return (Quaternion.Euler(0f, randomOffset, 0f) * safeDirection).normalized;
+            float limit = HasItemEffects ? itemEffects.GetAccuracyPenaltyAngle() : 0f;
+            return limit > 0f ? Random.Range(-limit, limit) : 0f;
         }
 
-        private IEnumerator FireCellProliferationVolleyDelayed(Vector3 direction, float damage, float range)
-            => FireCellProliferationVolleyDelayedFromSource(direction, damage, range,
-                itemEffects.GetItemHealthEffectSource(PlayerItemIds.CellProliferationId, "projectile"));
-
-        private IEnumerator FireCellProliferationVolleyDelayedFromSource(Vector3 direction, float damage, float range, HealthEffectSource source)
+        private Vector3 ResolveBeamAxis(Vector3 facing, float range, float accuracyOffset, Vector3? mouth)
         {
-            if (cellProliferationDelay > 0f)
-            {
-                yield return new WaitForSeconds(cellProliferationDelay);
-            }
-
-            if (!HasItemEffects || !isActiveAndEnabled)
-            {
-                yield break;
-            }
-
-            FireProjectileVolleyFromSource(
-                direction,
-                damage * itemEffects.CellProliferationDamageMultiplier,
-                range,
-                false, source);
+            if (HasItemEffects && itemEffects.TryGetGuidedBeamDirection(mouth ?? BeamOrigin(), facing, range, out var aim))
+                return aim;
+            return Quaternion.Euler(0f, accuracyOffset, 0f) * facing;
         }
 
-        private void FireBeamVolley(Vector3 direction, float damage, float range, bool allowExtraVolley)
-            => FireBeamVolleyFromSource(direction, damage, range, allowExtraVolley, playerController.GetHealthEffectSource("basic/beam"));
+        private ExplosionAttackProfile CaptureExplosion(bool beam) =>
+            HasItemEffects ? itemEffects.CaptureExplosionProfile(beam) : default;
 
-        private void FireBeamVolleyFromSource(Vector3 direction, float damage, float range, bool allowExtraVolley, HealthEffectSource source)
+        private BeamAttackProfile CaptureBeamProfile()
+            => HasItemEffects ? itemEffects.CaptureBeamProfile() : new BeamAttackProfile(int.MaxValue, .8m);
+
+        private void FireBeamVolleyWithProfile(Vector3 facing, BasicAttackDamage damage, float range, ProliferationRoll repeat,
+            HealthEffectSource source, BeamAttackProfile profile, ExplosionAttackProfile explosion, float accuracyOffset, Vector3? mouth, bool rollDamage = true, bool auxiliary = false)
         {
-            float volleyDamage = damage;
-            if (HasItemEffects)
+            uint volley = volleyReservationVersion;
+            Vector3? localMouth = repeat.Enabled && mouth.HasValue ? transform.InverseTransformPoint(mouth.Value) : (Vector3?)null;
+            var volleyDamage = damage;
+            if (HasItemEffects && rollDamage)
             {
-                direction = itemEffects.ResolveBeamDirection(direction, range);
                 itemEffects.RollUnstableCellProjectileSpeedMultiplier(out float beamRollDamage);
-                volleyDamage *= beamRollDamage;
+                volleyDamage = volleyDamage.ScaleAuthored(beamRollDamage);
             }
             int beamCount = HasItemEffects ? itemEffects.GetForwardProjectileCount() : 1;
             float spread = HasItemEffects ? itemEffects.GetSpreadAngleForCount(beamCount) : 0f;
-            float accuracyPenalty = HasItemEffects ? itemEffects.GetAccuracyPenaltyAngle() : 0f;
-            Vector3 firingDirection = ApplyAccuracyPenalty(direction, accuracyPenalty);
+            Vector3 firingDirection = ResolveBeamAxis(facing, range, accuracyOffset, mouth);
+            Vector3 rearDirection = RearBeamDirection(facing, firingDirection);
+            if (renderingSustainedPulse)
+                sustainedAccuracyAngle = accuracyOffset;
             float forwardDamageMultiplier = HasItemEffects
                 ? itemEffects.GetForwardProjectileDamageMultiplier(beamCount)
                 : 1f;
-            float forwardDamage = volleyDamage * forwardDamageMultiplier;
+            var forwardDamage = volleyDamage.ScaleAuthored(forwardDamageMultiplier);
 
             if (beamCount <= 1)
             {
-                FireBeamFromSource(firingDirection, forwardDamage, range, source);
+                FireBeamWithProfile(firingDirection, forwardDamage, range, source, profile, explosion, mouth, auxiliary);
             }
             else
             {
                 float center = (beamCount - 1) * 0.5f;
                 for (int i = 0; i < beamCount; i++)
                 {
+                    if (!IsCurrentVolley(volley)) return;
                     float offset = (i - center) * spread;
                     Vector3 beamDirection = Quaternion.Euler(0f, offset, 0f) * firingDirection;
-                    FireBeamFromSource(beamDirection, forwardDamage, range, source);
+                    FireBeamWithProfile(beamDirection, forwardDamage, range, source, profile, explosion, mouth, auxiliary);
                 }
             }
 
+            if (!IsCurrentVolley(volley)) return;
             if (HasItemEffects && itemEffects.HasLaryngealNerve)
             {
-                FireBeamFromSource(
-                    -firingDirection,
-                    volleyDamage * itemEffects.GetBackShotDamageMultiplier(),
-                    range, itemEffects.GetItemHealthEffectSource(PlayerItemIds.LaryngealNerveId, "beam").WithEffect(source.EffectId));
+                FireBeamWithProfile(
+                    rearDirection,
+                    volleyDamage.ScaleAuthored(itemEffects.GetBackShotDamageMultiplier()),
+                    range, itemEffects.GetItemHealthEffectSource(PlayerItemIds.LaryngealNerveId, "beam").WithEffect(source.EffectId), profile, explosion, auxiliary: true);
             }
-
-            if (allowExtraVolley && HasItemEffects && itemEffects.RollCellProliferation())
+            if (repeat.Enabled && IsCurrentVolley(volley))
             {
-                StartCoroutine(FireCellProliferationBeamVolleyDelayed(direction, damage, range));
+                StartCoroutine(FireReservedBeamVolley(facing, repeat.Scale(volleyDamage), range, repeat.Source,
+                    profile, explosion, localMouth));
             }
         }
 
-        private IEnumerator FireCellProliferationBeamVolleyDelayed(Vector3 direction, float damage, float range)
-            => FireCellProliferationBeamVolleyDelayedFromSource(direction, damage, range,
-                itemEffects.GetItemHealthEffectSource(PlayerItemIds.CellProliferationId, "beam"));
+        private bool IsCurrentVolley(uint version) =>
+            this != null && isActiveAndEnabled && version == volleyReservationVersion;
 
-        private IEnumerator FireCellProliferationBeamVolleyDelayedFromSource(Vector3 direction, float damage, float range, HealthEffectSource source)
+        private bool CanFireReservedVolley(uint version, int sceneHandle) =>
+            IsCurrentVolley(version) && sceneHandle == SceneManager.GetActiveScene().handle
+            && playerController != null && !playerController.IsDead;
+
+        private Vector3 GetConfiguredSpawnPosition(Vector3 forward)
         {
-            if (cellProliferationDelay > 0f)
-            {
-                yield return new WaitForSeconds(cellProliferationDelay);
-            }
-
-            if (!HasItemEffects || !isActiveAndEnabled)
-            {
-                yield break;
-            }
-
-            FireBeamVolleyFromSource(
-                direction,
-                damage * itemEffects.CellProliferationDamageMultiplier,
-                range,
-                false, source);
+            var origin = firePoint != null ? firePoint.position : transform.position;
+            return origin + forward * projectileSpawnOffset + Vector3.up * (projectileSpawnHeight + projectileSpawnExtraHeight);
         }
 
-        private void SpawnProjectile(Vector3 direction, float damage, float range, Projectile.SpawnKind spawnKind)
-            => SpawnProjectileFromSource(direction, damage, range, spawnKind, playerController.GetHealthEffectSource("basic/ranged"));
-
-        private void SpawnProjectileFromSource(Vector3 direction, float damage, float range, Projectile.SpawnKind spawnKind, HealthEffectSource source)
+        private void SpawnProjectileFromSource(Vector3 direction, BasicAttackDamage damage, float range, Projectile.SpawnKind spawnKind,
+            HealthEffectSource source, Vector3? origin, ExplosionAttackProfile explosion, float powerSize, bool auxiliary)
         {
             PlayerProjectilePool pooler = ResolveObjectPooler();
             if (pooler == null)
@@ -569,11 +614,7 @@ namespace Necrocis
             }
 
             Vector3 forward = direction.sqrMagnitude > 0.0001f ? direction.normalized : Vector3.forward;
-            Vector3 spawnOrigin = firePoint != null ? firePoint.position : transform.position;
-            Vector3 spawnPos = spawnOrigin + forward * projectileSpawnOffset;
-            spawnPos.y += projectileSpawnHeight + projectileSpawnExtraHeight;
-
-            projectile.transform.position = spawnPos;
+            projectile.transform.position = origin ?? GetConfiguredSpawnPosition(forward);
             projectile.SetActive(true);
 
             Projectile proj = projectile.GetComponent<Projectile>();
@@ -583,7 +624,7 @@ namespace Necrocis
                 return;
             }
 
-            proj.LaunchWithItemContext(forward, damage, rangedTargetMask, range, itemEffects, spawnKind, source);
+            proj.LaunchWithItemContext(forward, damage, rangedTargetMask, range, itemEffects, spawnKind, source, inheritedSize: 1f, reservedExplosion: explosion, powerSize: powerSize, auxiliary: auxiliary);
             ProjectileDirectionalSprite directionalSprite = projectile.GetComponent<ProjectileDirectionalSprite>();
             if (directionalSprite == null)
             {
@@ -597,21 +638,22 @@ namespace Necrocis
             => FireBeamFromSource(direction, damage, range, playerController.GetHealthEffectSource("basic/beam"));
 
         private void FireBeamFromSource(Vector3 direction, float damage, float range, HealthEffectSource source)
+            => FireBeamWithProfile(direction, damage, range, source, CaptureBeamProfile(), CaptureExplosion(true));
+
+        private void FireBeamWithProfile(Vector3 direction, BasicAttackDamage damage, float range, HealthEffectSource source, BeamAttackProfile profile, ExplosionAttackProfile explosion, Vector3? mouth = null, bool auxiliary = false)
         {
+            uint volley = volleyReservationVersion;
             EnsureBeamOverlapBuffer();
+            bool canSwitchTarget = !auxiliary;
             var beamHitEnemies=new HashSet<EnemyController>();
             bool splitTriggered = false;
 
             Vector3 forward = direction.sqrMagnitude > 0.0001f ? direction.normalized : Vector3.forward;
-            Vector3 origin = firePoint != null ? firePoint.position : transform.position;
-            origin += forward * projectileSpawnOffset;
-            origin.y += projectileSpawnHeight + projectileSpawnExtraHeight + beamHeightOffset;
-
-            Vector3 end = origin + forward * Mathf.Max(0.5f, range);
-            float radius = HasItemEffects ? itemEffects.BeamRadius : 0.8f;
+            GetBeamSegment(forward, range, mouth, out Vector3 origin, out Vector3 end);
+            float radius = HasItemEffects ? itemEffects.BeamRadiusForScale(profile.ProjectileScale) : .8f;
             float halfHeight = Mathf.Max(0.05f, beamVerticalHalfHeight);
-            SpawnBeamVisual(origin, end, radius);
-            ResidueRubble.HitAlongSegment(origin, end, radius, damage, rangedTargetMask, ResidueRubble.NextAttackToken());
+            SpawnBeamVisual(origin, end, radius, profile.VisualTier);
+            ResidueRubble.HitAlongSegment(origin, end, radius, damage.Value, rangedTargetMask, ResidueRubble.NextAttackToken());
 
             var hits=EnemyHitSnapshot.Box((origin+end)*.5f,
                 new Vector3(radius,halfHeight+radius,Vector3.Distance(origin,end)*.5f+radius),Quaternion.LookRotation(forward),
@@ -619,44 +661,76 @@ namespace Necrocis
             var hitData=hits;
             int hitCount=hits.Length;
 
-            for (int i = 0; i < hitCount; i++)
+            for (int i = 0; i < hitCount && beamHitEnemies.Count < profile.MaxTargets; i++)
             {
-                if(!hitData[i].IsCurrent)continue;
-                Collider collider = hitData[i].Collider;
+                if (!IsCurrentVolley(volley)) return;
+                int index = profile.MaxTargets < int.MaxValue
+                    ? FindNearestBeamTarget(hitData, beamHitEnemies, origin, end, radius, halfHeight) : i;
+                if (index < 0) break;
+                if(!hitData[index].IsCurrent)continue;
+                Collider collider = hitData[index].Collider;
                 if (collider == null)
                 {
                     continue;
                 }
 
-                EnemyController enemy = hitData[i].Enemy;
+                EnemyController enemy = hitData[index].Enemy;
 
                 if (enemy == null || enemy.IsDead || !EnemyReceivingShape.IntersectsBeam(enemy,collider,origin,end,radius,halfHeight) || !beamHitEnemies.Add(enemy))
                 {
                     continue;
                 }
 
-                float appliedDamage = HasItemEffects
-                    ? itemEffects.ApplyPerTargetDamageModifiers(enemy, damage)
-                    : damage;
+                var itemHit = HasItemEffects ? itemEffects.PrepareBasicTargetHit(enemy, damage, canSwitchTarget) : new ItemTargetHit(damage);
+                float appliedDamage = itemHit.Damage;
                 var hitLife = new EnemyHitLife(enemy);
                 Vector3 hitPosition = enemy.transform.position;
-                enemy.TakeDamage(appliedDamage, source);
+                var directHit = enemy.TakeItemHit(itemHit, source);
+                if (directHit.IsUnblockedHit) canSwitchTarget = false;
+                if (!IsCurrentVolley(volley)) return;
                 itemEffects?.TryApplyPostDamageExecutionInstinct(enemy, appliedDamage, hitLife.Generation);
-                itemEffects?.ApplyCommonOnHitEffects(enemy, appliedDamage, hitPosition, hitLife.Generation);
+                itemEffects?.ApplyCommonOnHitEffects(enemy, appliedDamage, hitPosition, hitLife.Generation, directHit: directHit);
                 if (HasItemEffects)
                 {
-                    if (itemEffects.HasSplitTissue && !splitTriggered)
+                    if (profile.SplitProfile.Enabled && !splitTriggered)
                     {
                         splitTriggered = true;
-                        itemEffects.SpawnSplitProjectiles(hitPosition, forward, damage, rangedTargetMask, range);
+                        itemEffects.SpawnCapturedSplitProjectiles(hitPosition, forward, damage.Value, rangedTargetMask, range, profile.SplitProfile);
                     }
-                    itemEffects.ApplyBeamExplosion(hitPosition, enemy, damage);
+                    if (explosion.Enabled && directHit.HitAccepted)
+                        ItemExplosion.Apply(explosion, hitPosition, enemy, damage.Value, rangedTargetMask, itemEffects,
+                            explosionVolleyIsCurrent ??= IsCurrentVolley, volley);
                 }
             }
         }
 
-        private void SpawnBeamVisual(Vector3 start, Vector3 end, float radius)
+        private static int FindNearestBeamTarget(EnemyHitSnapshot[] hits, HashSet<EnemyController> alreadyHit,
+            Vector3 origin, Vector3 end, float radius, float halfHeight)
         {
+            int selected = -1;
+            float closestDistance = float.PositiveInfinity;
+            long closestLife = long.MaxValue;
+            for (int i = 0; i < hits.Length; i++)
+            {
+                var candidate = hits[i];
+                var enemy = candidate.Enemy;
+                if (!candidate.IsCurrent || enemy == null || enemy.IsDead || alreadyHit.Contains(enemy)
+                    || !EnemyReceivingShape.IntersectsBeam(enemy, candidate.Collider, origin, end, radius, halfHeight)) continue;
+                float distance = (enemy.transform.position - origin).sqrMagnitude;
+                long life = enemy.LogicalLife?.Id ?? enemy.GetInstanceID();
+                if (distance > closestDistance || (distance == closestDistance && life >= closestLife)) continue;
+                selected = i; closestDistance = distance; closestLife = life;
+            }
+            return selected;
+        }
+
+        private void SpawnBeamVisual(Vector3 start, Vector3 end, float radius, int visualTier)
+        {
+            if (renderingSustainedPulse)
+            {
+                if (sustainedBeamActive) ShowSustainedBeamLine(sustainedVisualCursor++, start, end, radius, visualTier, true);
+                return;
+            }
             GameObject fx = RuntimePool.Acquire(BeamVisualPoolName, CreateBeamVisualFunc);
             if (fx == null || !fx.TryGetComponent(out PlayerBeamVisual visual))
             {
@@ -669,7 +743,7 @@ namespace Necrocis
                 end,
                 radius,
                 Mathf.Max(0.05f, beamVisualDuration),
-                GetBeamMaterial());
+                GetBeamMaterial(), visualTier);
         }
 
         private static GameObject CreateBeamVisualObject()
@@ -719,11 +793,17 @@ namespace Necrocis
 
             beamTexture.wrapMode = TextureWrapMode.Clamp;
             beamTexture.filterMode = FilterMode.Point;
-            beamMaterial = new Material(baseMaterial)
+            var shader = Resources.Load<Shader>("AttackVisuals/BeamBody");
+            beamMaterial = shader != null && shader.isSupported ? new Material(shader) : new Material(baseMaterial);
+            beamMaterial.name = "BeamOrganMaterial";
+            beamMaterial.mainTexture = beamTexture;
+            if (shader != null && beamMaterial.shader == shader && beamTextureResourcePath == "ItemEffects/beam_organ_beam")
             {
-                name = "BeamOrganMaterial",
-                mainTexture = beamTexture
-            };
+                // Skip the transparent left margin of the authored strip; the first visible body pixel belongs at the socket.
+                const float firstSolidU = .03f;
+                beamMaterial.mainTextureOffset = new Vector2(firstSolidU, 0f);
+                beamMaterial.mainTextureScale = new Vector2(1f - firstSolidU, 1f);
+            }
             return beamMaterial;
         }
 
@@ -806,6 +886,7 @@ namespace Necrocis
 
         private void OnDestroy()
         {
+            StopSustainedBeam();
             if (beamMaterial != null)
             {
                 Destroy(beamMaterial);
@@ -817,17 +898,16 @@ namespace Necrocis
         {
             Vector3 direction = GetAttackDirection();
             PlayerStats stats = PlayerStats.Instance;
-            float rangeMultiplier = HasItemEffects ? itemEffects.GetMeleeRangeMultiplier() : 1f;
-            float gizmoOffset = PlayerCombatCalculator.GetBasicAttackRange(meleeAttackOffset * rangeMultiplier, stats);
-            float gizmoWidth = PlayerCombatCalculator.GetBasicAttackRange(meleeAttackBoxSize.x * rangeMultiplier, stats);
-            float gizmoDepth = PlayerCombatCalculator.GetBasicAttackRange(meleeAttackBoxSize.z * rangeMultiplier, stats);
+            var sprite = Application.isPlaying ? GetMeleeSlashSprite()
+                : TextureSpriteCache.LoadResourceSprite(meleeSlashSpriteResourcePath);
+            var area = GetMeleeArea(stats, sprite);
 
             Gizmos.color = Color.red;
             Gizmos.matrix = Matrix4x4.TRS(
-                transform.position + direction * gizmoOffset,
+                transform.position + direction * area.offset,
                 Quaternion.LookRotation(direction),
                 Vector3.one);
-            Gizmos.DrawWireCube(Vector3.zero, new Vector3(gizmoWidth, 20f, gizmoDepth));
+            Gizmos.DrawWireCube(Vector3.zero, area.halfExtents * 2f);
         }
     }
 
@@ -836,6 +916,9 @@ namespace Necrocis
     {
         private LineRenderer line;
         private RuntimePoolAutoReturn autoReturn;
+        private int appearanceTier = -1;
+        private Color tierColor;
+        private float pulseAt = float.NegativeInfinity;
 
         public void Initialize(LineRenderer targetLine)
         {
@@ -852,57 +935,63 @@ namespace Necrocis
 
             line.positionCount = 2;
             line.useWorldSpace = true;
-            line.numCapVertices = 6;
+            line.numCapVertices = 0;
             line.sharedMaterial = TextureSpriteCache.GetSpriteMaterial();
             line.sortingOrder = 5005;
 
-            Color baseColor = new Color(1f, 0.24f, 0.15f, 0.85f);
-            Gradient gradient = new Gradient();
-            gradient.SetKeys(
-                new[]
-                {
-                    new GradientColorKey(baseColor, 0f),
-                    new GradientColorKey(new Color(1f, 0.7f, 0.2f, 1f), 0.55f),
-                    new GradientColorKey(baseColor, 1f)
-                },
-                new[]
-                {
-                    new GradientAlphaKey(0.95f, 0f),
-                    new GradientAlphaKey(0.65f, 0.8f),
-                    new GradientAlphaKey(0f, 1f)
-                });
-            line.colorGradient = gradient;
+
         }
 
-        public void Show(Vector3 start, Vector3 end, float radius, float duration, Material material)
+        public void Show(Vector3 start, Vector3 end, float radius, float duration, Material material, int visualTier = 0)
         {
-            if (line == null)
-            {
-                Initialize(GetComponent<LineRenderer>());
-            }
+            if (!SetSegment(start, end, radius, material, visualTier)) return;
+            autoReturn.Schedule(duration);
+        }
 
-            if (line == null)
-            {
-                RuntimePool.Release(gameObject);
-                return;
-            }
+        public void ShowContinuous(Vector3 start, Vector3 end, float radius, Material material, int visualTier, bool pulse)
+        {
+            if (!SetSegment(start, end, radius, material, visualTier)) return;
+            autoReturn.ResetTimer();
+            if (pulse) pulseAt = Time.time;
+            float pulseAmount = Mathf.Clamp01(1f - (Time.time - pulseAt) / .12f);
+            float strength = Mathf.Lerp(.65f, 1f, pulseAmount);
+            Color visible = new Color(tierColor.r * strength, tierColor.g * strength, tierColor.b * strength, Mathf.Lerp(.36f, .50f, pulseAmount));
+            line.startColor = line.endColor = visible;
+        }
 
-            if (material != null)
-            {
-                line.sharedMaterial = material;
-            }
-
+        private bool SetSegment(Vector3 start, Vector3 end, float radius, Material material, int visualTier)
+        {
+            if (line == null) Initialize(GetComponent<LineRenderer>());
+            if (line == null) { RuntimePool.Release(gameObject); return false; }
+            if (material != null) line.sharedMaterial = material;
+            SetTierAppearance(visualTier);
             line.SetPosition(0, start);
             line.SetPosition(1, end);
-            line.startWidth = Mathf.Max(0.05f, radius * 1.45f);
-            line.endWidth = Mathf.Max(0.03f, radius * 1.1f);
+            line.startWidth = line.endWidth = Mathf.Max(.05f, radius * 2f);
             line.enabled = true;
+            if (autoReturn == null) autoReturn = RuntimePool.EnsureAutoReturn(gameObject);
+            return true;
+        }
 
-            if (autoReturn == null)
+        private void SetTierAppearance(int tier)
+        {
+            if (appearanceTier == tier) return;
+            appearanceTier = tier;
+            tierColor = tier >= 3 ? new Color(1f, .9f, .55f) : tier == 2
+                ? new Color(1f, .5f, .15f) : new Color(1f, .18f, .12f);
+            line.colorGradient = new Gradient
             {
-                autoReturn = RuntimePool.EnsureAutoReturn(gameObject);
-            }
-            autoReturn.Schedule(duration);
+                colorKeys = new[] { new GradientColorKey(tierColor, 0), new GradientColorKey(Color.Lerp(tierColor, Color.white, .35f), .5f), new GradientColorKey(tierColor, 1) },
+                alphaKeys = new[] { new GradientAlphaKey(.31f, 0), new GradientAlphaKey(.31f, 1) }
+            };
+        }
+
+        private void OnDisable()
+        {
+            pulseAt = float.NegativeInfinity;
+            appearanceTier = -1;
+            if (autoReturn != null) autoReturn.ResetTimer();
+            if (line != null) line.enabled = false;
         }
     }
 }

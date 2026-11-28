@@ -22,8 +22,7 @@ namespace Necrocis
         float BloodContractGain { get; }
         bool HasStatsOwner { get; }
         CharacterStats Recipient { get; }
-        object ModifierSource { get; }
-        void HealBloodContract(float gain);
+        void GrantBloodContractHealth(float gain);
     }
     internal sealed class ItemKillEffects
     {
@@ -34,10 +33,16 @@ namespace Necrocis
         private bool processingKillEffects;
         internal void NotifyDefeated(EnemyController enemy, bool allowHostSpawn = true)
         {
-            if (processingKillEffects) return;
+            bool nestedKill = processingKillEffects;
             processingKillEffects = true;
-            try { HandleDefeated(enemy, allowHostSpawn); }
-            finally { processingKillEffects = false; }
+            try
+            {
+                // Every credited defeat counts. Only the outer kill may launch another chain.
+                if (actions.CanGrowBloodContract && blood.RecordKill(actions.BloodContractPeriod, actions.BloodContractMaximum))
+                    actions.GrantBloodContractHealth(actions.BloodContractGain);
+                if (!nestedKill) HandleDefeated(enemy, allowHostSpawn);
+            }
+            finally { processingKillEffects = nestedKill; }
         }
 
         private void HandleDefeated(EnemyController enemy, bool allowHostSpawn)
@@ -48,13 +53,6 @@ namespace Necrocis
             TriggerMacrophageBuff();
             TriggerGluttonousOrganBuff();
             TriggerParasiticBomb(enemy);
-            if (!actions.CanGrowBloodContract) return;
-            if (!blood.RecordKill(actions.BloodContractPeriod, actions.BloodContractMaximum)) return;
-            float gain=Mathf.Max(0f,actions.BloodContractGain);
-            if (gain<=0f) return;
-            actions.Recipient.AddModifier(CharacterStatType.MaxHealth,gain,CharacterStatModifierMode.Flat,actions.ModifierSource);
-            blood.CommitHealthGain();
-            actions.HealBloodContract(gain);
         }
         internal void TriggerElectricNeuralNetwork(EnemyController defeatedEnemy)
         {

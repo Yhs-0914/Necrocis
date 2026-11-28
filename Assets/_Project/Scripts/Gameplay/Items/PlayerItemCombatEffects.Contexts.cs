@@ -42,7 +42,24 @@ namespace Necrocis
         bool IItemKillActions.HasStatsOwner => playerStats != null;
         // Keep the original cached recipient readable across synchronous removal callbacks.
         CharacterStats IItemKillActions.Recipient => playerStats?.RuntimeStats;
-        object IItemKillActions.ModifierSource => this;
-        void IItemKillActions.HealBloodContract(float gain) => playerStats.Heal(gain,GetItemHealthEffectSource(BloodContractId,"heal"));
+        internal float TrimContractCapacity(float excess)
+        {
+            float removed = Mathf.Min(Timed.bloodRuntime.GrantedCapacity, excess);
+            if (removed > 0f)
+            {
+                Timed.bloodRuntime.SetGrantedCapacity(Timed.bloodRuntime.GrantedCapacity - removed);
+                playerStats.RuntimeStats.SetSourceModifier(CharacterStatType.MaxHealth, Timed.bloodRuntime.GrantedCapacity,
+                    CharacterStatModifierMode.FlatAfterMinimum, this);
+            }
+            return excess - removed;
+        }
+
+        void IItemKillActions.GrantBloodContractHealth(float gain)
+        {
+            gain = PlayerHealthRules.CapacityGrant(playerStats.MaxHealth, gain);
+            Timed.bloodRuntime.SetGrantedCapacity(Timed.bloodRuntime.GrantedCapacity + gain);
+            float healed = playerStats.RuntimeStats.GrantMaxHealthAndHeal(gain, this, GetItemHealthEffectSource(BloodContractId, "heal"));
+            SaveService.RecordPlayerHealing(healed);
+        }
     }
 }

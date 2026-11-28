@@ -1,0 +1,31 @@
+{
+  "status": "REVIEWED",
+  "graphics": "Metal",
+  "comparison": {
+    "tier1BeforeEqualsClear": true,
+    "tier2BeforeEqualsClear": true,
+    "tier3BeforeEqualsClear": true,
+    "bothOrdersProduceSameThreeStatusImage": true,
+    "tickDiffersFromActive": true,
+    "removalClearsBleedOnly": true
+  },
+  "files": {
+    "tier1-before.png": "d3300e632729d6e3901171145a1f1f64a014dd1042968167ca45653b7d3b7300",
+    "tier1-active.png": "5065e3e6b690b6d0467c357a1ffafe6fd06d9072331ae101ea1cadac7ea95e8e",
+    "tier1-tick.png": "4b47e7202018bf8b567c4c6ca6cbee2038d34093e9b582bf546fd84406907da2",
+    "tier1-cleared.png": "d3300e632729d6e3901171145a1f1f64a014dd1042968167ca45653b7d3b7300",
+    "tier2-before.png": "d3300e632729d6e3901171145a1f1f64a014dd1042968167ca45653b7d3b7300",
+    "tier2-active.png": "5065e3e6b690b6d0467c357a1ffafe6fd06d9072331ae101ea1cadac7ea95e8e",
+    "tier2-tick.png": "4b47e7202018bf8b567c4c6ca6cbee2038d34093e9b582bf546fd84406907da2",
+    "tier2-cleared.png": "d3300e632729d6e3901171145a1f1f64a014dd1042968167ca45653b7d3b7300",
+    "tier3-before.png": "d3300e632729d6e3901171145a1f1f64a014dd1042968167ca45653b7d3b7300",
+    "tier3-active.png": "5065e3e6b690b6d0467c357a1ffafe6fd06d9072331ae101ea1cadac7ea95e8e",
+    "tier3-tick.png": "6262fbe6ee4062571cde1671e8fa5707b5dffa95dac6348b96df7e977509a03b",
+    "tier3-cleared.png": "d3300e632729d6e3901171145a1f1f64a014dd1042968167ca45653b7d3b7300",
+    "bleed-last.png": "b3dd34aebf088f0d4aba3ba541c420ba9ece5e08f4ab432826d93e5cad71af0e",
+    "bleed-first.png": "b3dd34aebf088f0d4aba3ba541c420ba9ece5e08f4ab432826d93e5cad71af0e",
+    "after-bleed-removal.png": "ba55e655abfd7a24ce43a6f1ef89894595d8f31ad5e596600ba13bc850efae59",
+    "item-icons.png": "194195c9f12676da674de5e8d4a19a5b51f7d502c96988b55f1d893aa9e63865"
+  },
+  "splitCombinedRender": "split-visual/combined-acid-after.png"
+}

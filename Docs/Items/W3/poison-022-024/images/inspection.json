@@ -1,0 +1,81 @@
+{
+  "status": "REVIEWED",
+  "graphics": "Metal/URP",
+  "captures": [
+    {
+      "file": "tier1-before.png",
+      "sha256": "af8d8b88425b180ff6fb3579e27cb615c990d5dda2fda5fd25a6f8db6c9e7e5c"
+    },
+    {
+      "file": "tier1-active.png",
+      "sha256": "a62bd9d74be2f62ad44f34671a393f0678b0fb80c934c09e1fba22d1a50b2a06"
+    },
+    {
+      "file": "tier1-tick.png",
+      "sha256": "cbdb97978919880071cc23dc60f8a534471e6e3137d9c2c5f11c19b918bf68ef"
+    },
+    {
+      "file": "tier1-clear.png",
+      "sha256": "af8d8b88425b180ff6fb3579e27cb615c990d5dda2fda5fd25a6f8db6c9e7e5c"
+    },
+    {
+      "file": "tier2-before.png",
+      "sha256": "af8d8b88425b180ff6fb3579e27cb615c990d5dda2fda5fd25a6f8db6c9e7e5c"
+    },
+    {
+      "file": "tier2-active.png",
+      "sha256": "a62bd9d74be2f62ad44f34671a393f0678b0fb80c934c09e1fba22d1a50b2a06"
+    },
+    {
+      "file": "tier2-tick.png",
+      "sha256": "cbdb97978919880071cc23dc60f8a534471e6e3137d9c2c5f11c19b918bf68ef"
+    },
+    {
+      "file": "skill-after-item-removal.png",
+      "sha256": "a62bd9d74be2f62ad44f34671a393f0678b0fb80c934c09e1fba22d1a50b2a06"
+    },
+    {
+      "file": "tier2-clear.png",
+      "sha256": "af8d8b88425b180ff6fb3579e27cb615c990d5dda2fda5fd25a6f8db6c9e7e5c"
+    },
+    {
+      "file": "tier3-before.png",
+      "sha256": "af8d8b88425b180ff6fb3579e27cb615c990d5dda2fda5fd25a6f8db6c9e7e5c"
+    },
+    {
+      "file": "tier3-active.png",
+      "sha256": "a62bd9d74be2f62ad44f34671a393f0678b0fb80c934c09e1fba22d1a50b2a06"
+    },
+    {
+      "file": "tier3-tick.png",
+      "sha256": "fe1fd8f023ec03aff1718381a5c135c4eb208a7926f82dd667997696d61e7725"
+    },
+    {
+      "file": "tier3-clear.png",
+      "sha256": "af8d8b88425b180ff6fb3579e27cb615c990d5dda2fda5fd25a6f8db6c9e7e5c"
+    },
+    {
+      "file": "item-icons.png",
+      "sha256": "bb37aff2b0495a5ee0779a128628f758d8eedfcb89da7804c191dbb3298e3b83"
+    }
+  ],
+  "pairs": [
+    {
+      "tier": 1,
+      "expiredOrClearedMatchesInitial": true,
+      "tickDiffersFromActive": true
+    },
+    {
+      "tier": 2,
+      "expiredOrClearedMatchesInitial": true,
+      "tickDiffersFromActive": true
+    },
+    {
+      "tier": 3,
+      "expiredOrClearedMatchesInitial": true,
+      "tickDiffersFromActive": true
+    }
+  ],
+  "scope": "Actual B-cell sprite with controlled camera and pose. Current status preserved while independent skill poison remains; tick and cleared images inspected.",
+  "fullCampaignPlaytest": false
+}

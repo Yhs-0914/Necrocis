@@ -1,0 +1,111 @@
+{
+  "status": "PASS",
+  "dateKST": "2026-11-26",
+  "unity": "6000.3.9f1",
+  "itemNumber": 53,
+  "id": "mutant_eye",
+  "dedicatedAssertions": 3751,
+  "acquisitionOrderCases": 63,
+  "diskRestores": 8,
+  "sampledVolleys": 496,
+  "sampledMinAxisDegrees": -19.84549903869629,
+  "sampledMaxAxisDegrees": 19.955270767211914,
+  "widestIndividualShotDegrees": 33.65581130981445,
+  "overheatCallbackCases": 4,
+  "proliferationTransitions": 4,
+  "fieldAssertions": 57,
+  "nativeField": {
+    "baseline": {
+      "attacksOrPulses": 4,
+      "contacts": 4,
+      "damagePerContact": 10,
+      "targetHpLost": 40
+    },
+    "eye": {
+      "attacksOrPulses": 4,
+      "contacts": 2,
+      "damagePerContact": 12.5,
+      "targetHpLost": 25
+    },
+    "cores": {
+      "attacksOrPulses": 4,
+      "contacts": 7,
+      "damagePerContact": 6.25,
+      "targetHpLost": 43
+    },
+    "beam": {
+      "attacksOrPulses": 16,
+      "contacts": 5,
+      "damagePerContact": 3.125,
+      "targetHpLost": 15
+    },
+    "guided": {
+      "attacksOrPulses": 16,
+      "contacts": 16,
+      "damagePerContact": 3.125,
+      "targetHpLost": 50
+    }
+  },
+  "cards": {
+    "1920x1080": {
+      "lines": 2,
+      "sideMargin": 82.0
+    },
+    "1366x768": {
+      "lines": 2,
+      "sideMargin": 83.80422973632812
+    }
+  },
+  "regressions": {
+    "proliferation050": 872,
+    "sustained": 126,
+    "rear048": 474,
+    "explosive049": 591,
+    "wall": 1505,
+    "piercing-combat": 850,
+    "hub-runtime": 27,
+    "description": 336,
+    "split-combat": 1900,
+    "overheat052": 542,
+    "cores": 15145,
+    "beam-combat": 4642,
+    "homing": 251,
+    "items": 122
+  },
+  "staticNumericDifferences": 0,
+  "hubDefaultDifferences": 0,
+  "fallbackDefaultDifferences": 0,
+  "balanceMath": 6216,
+  "serializedAssets": 206,
+  "parser": 57,
+  "sourceSHA256": {
+    "Assets/_Project/Art/Generated/FinalBoss/FinalBossPlayerFallback.prefab": "570b35defb5dd4cf020eef85ec9c9511a4c362a48d773e42c0f218acfe5867ee",
+    "Assets/_Project/Art/Images/Item/Icon/mutant_eye.png": "be6d3e436e68c3a2c725dfe06a709847f5570b7f63f410ca4b2f09c45bf10823",
+    "Assets/_Project/Scenes/Hub.unity": "9915e1e88d6278e2f8240bd17e09dd1bf6c929c9b4b190ff716fcf18d05837ec",
+    "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemAttackEffects.cs": "d4d4081dfb54f1d82da23f92b79c54da93e438f3cff41b2dd4a7ab7cf44b446a",
+    "Assets/_Project/Scripts/Gameplay/Items/ItemDefinition.cs": "2e8edf43ce932010294a039c52a5c9d005f69cd5908d004076ca5312c6e52813",
+    "Assets/_Project/Scripts/Gameplay/Items/ItemDescriptionReadModel.cs": "77faa4b321d14e1fb99d1b5936a0bbf187bc0709bbd84a6e93dfcd1b231e36d0",
+    "Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.cs": "2cdf57d0533cfbc97bc17da7528a49ab10c257f5f40046de2f1ba9eb47d5921f",
+    "Assets/_Project/Scripts/Gameplay/Player/Combat/BasicAttackItemEffects.cs": "735e0c6266372d608f47f4a5d6471055c8e27706b612c9d4f5e8fd4686f854fc",
+    "Assets/_Project/Scripts/Gameplay/Player/Combat/PlayerAttack.Proliferation.cs": "4040fa845c54aaccbc848561deb314fe68d1d82398f6fcefdb6bf915f57929aa",
+    "Assets/_Project/Scripts/Gameplay/Player/Combat/PlayerAttack.SustainedBeam.cs": "cf186eb5e80782e269bb39d4f90ec6407bee83461d99bb8a2701044284f39a99",
+    "Assets/_Project/Scripts/Gameplay/Player/Combat/PlayerAttack.cs": "6b9dfcd84ad3ff18646559cb3379eb6340b7b6f0737e415bac4ba843f93fbc53",
+    "Tools/ItemBaselineUnity/MutantEyeFieldChecks.cs": "a4465b3501342d08f6997bd7c3bf3f0f3f3a06dce51593c45f02902de3dcdcd9",
+    "Tools/ItemBaselineUnity/MutantEyeItemChecks.cs": "5de54d937534424faa4e8fb5571a56558a76a99f8f0beb6c7dc3d7638d202430"
+  },
+  "outputSHA256": {
+    "1366x768/inventory.png": "96386386ae29355e0937580c6da78959710664730e82c0368e5da5ade2222712",
+    "1366x768/selection.png": "67c53c14b99f556afa293d48333d9cf5faa49211ad602ab3fc3b3e7e8314d263",
+    "1920x1080/inventory.png": "e940f09788bf2ee71a27a23e41aeb03eb20db903828e63cf7244b060153c4a12",
+    "1920x1080/selection.png": "477f26811ccb9c5f32698aabee54079f10c8e6631c064c612f9d971c7d88329b",
+    "baseline.mp4": "6ae0e282478ec23d10c874b5d354e55bc40b5e752001e8186d73e4c1c8303a05",
+    "beam-guidance.gif": "406eb00abf8a4437d05d8f502b1d9082fdf76cc38ca9d0d23a9da6a266412115",
+    "beam.mp4": "7dde0bcd756ef6169d1cefeb183ff77d1483e71276466dee4c46bd6502e9c7da",
+    "card.png": "11872ae2e53562908ff34062d255dc684d899d52a7ab8d5c31791d0029255590",
+    "cores.mp4": "b594dc69c57d6cd8b06caf40ffae55ff0eaf82975c785243adfe670fcf080114",
+    "eye.mp4": "d73e0eb4899a7f5e64b7e25648895f9b627fc6fd54dd75ef8ad27fe51af0db99",
+    "guided.mp4": "437e6de34f1102ff1d7a2c56b079ef17be033ad9548f316353ed34ba51a27c1a",
+    "shots.gif": "6b9a1c13a42c6990db5d3b7e6265b75751aa18ecfcb1bea8dd57a5075cb288a5"
+  },
+  "consoleErrors": []
+}

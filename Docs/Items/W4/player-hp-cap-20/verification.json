@@ -1,0 +1,153 @@
+{
+  "status": "PASS",
+  "dateKST": "2026-11-28",
+  "unity": "6000.3.9f1",
+  "playerCap": 20,
+  "hpPerHeart": 2,
+  "visualReview": "pending",
+  "dedicatedAssertions": 262,
+  "slotRestores": 16,
+  "measurements": {
+    "1366x768": [
+      {
+        "name": "starting",
+        "current": 10,
+        "maximum": 10,
+        "hearts": 5,
+        "x": 13,
+        "y": 13,
+        "width": 177,
+        "height": 28
+      },
+      {
+        "name": "grown",
+        "current": 13,
+        "maximum": 20,
+        "hearts": 10,
+        "x": 13,
+        "y": 13,
+        "width": 287,
+        "height": 28
+      },
+      {
+        "name": "critical",
+        "current": 1,
+        "maximum": 19,
+        "hearts": 10,
+        "x": 13,
+        "y": 13,
+        "width": 287,
+        "height": 28
+      },
+      {
+        "name": "large-save",
+        "current": 19,
+        "maximum": 20,
+        "hearts": 10,
+        "x": 13,
+        "y": 13,
+        "width": 287,
+        "height": 28
+      }
+    ],
+    "1920x1080": [
+      {
+        "name": "starting",
+        "current": 10,
+        "maximum": 10,
+        "hearts": 5,
+        "x": 18,
+        "y": 18,
+        "width": 249,
+        "height": 40
+      },
+      {
+        "name": "grown",
+        "current": 13,
+        "maximum": 20,
+        "hearts": 10,
+        "x": 18,
+        "y": 18,
+        "width": 404,
+        "height": 40
+      },
+      {
+        "name": "critical",
+        "current": 1,
+        "maximum": 19,
+        "hearts": 10,
+        "x": 18,
+        "y": 18,
+        "width": 404,
+        "height": 40
+      },
+      {
+        "name": "large-save",
+        "current": 19,
+        "maximum": 20,
+        "hearts": 10,
+        "x": 18,
+        "y": 18,
+        "width": 404,
+        "height": 40
+      }
+    ]
+  },
+  "regressionAssertions": {
+    "contract": 2284,
+    "pressure059": 1186,
+    "growth061": 2560,
+    "nerve062": 6000,
+    "heart064": 2414,
+    "regen067": 4228,
+    "repeatable": 2814,
+    "gamble": 5293,
+    "health": 1312,
+    "shield": 1055,
+    "hub-runtime": 27,
+    "description": 456,
+    "reflection": 576
+  },
+  "assetChecks": 206,
+  "mathChecks": 6216,
+  "parserChecks": 57,
+  "sourceSHA256": {
+    "Assets/_Project/Art/Generated/FinalBoss/FinalBossPlayerFallback.prefab": "03fbf1157d050493a4c5d865aabf3184fb887657fde5c7a4fbe2f017b18d1304",
+    "Assets/_Project/Scenes/Hub.unity": "23a2051f9496b6fde236f4bc76ffc56cf03a835bb1aa50932a2bc6c3362b87f7",
+    "Assets/_Project/Scripts/Core/Bootstrap/ItemGameplayBindings.cs": "fd8c92642573cb35abbe7c0ea7dbe9dfa18935907819333eb9d8ea6c9aff0f26",
+    "Assets/_Project/Scripts/Core/Contracts/SaveModels.cs": "b6c2bfa4104c98e9113398cf188e27ca8bbe94bd6bec26b00c4beac6dd682dfe",
+    "Assets/_Project/Scripts/Core/Contracts/StatRecipientContracts.cs": "e7e21410a4520e03345b4aa82ee89fb0dc4674cd5c36fd075332d818f85c6929",
+    "Assets/_Project/Scripts/Core/Stats/CharacterStats.cs": "2e15374c8e8cff7bdf56e1ed3a5eb6cb94f674f7d27974a091385433fde60fb3",
+    "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemTimedModifiers.cs": "3e2c3f8bbf051c92cd851f4de62cf352168873f11a289e6b272cf967bce62650",
+    "Assets/_Project/Scripts/Gameplay/Items/Execution/PlayerStatItemEffects.cs": "d996c47da5dddd41c27eef5aeb021cb482d1819a33015604935af20f6bb885d6",
+    "Assets/_Project/Scripts/Gameplay/Items/ItemDefinition.cs": "766847174a66970dae113bb0cb44258d4e644d4c8ee67f09dcadd34376068d03",
+    "Assets/_Project/Scripts/Gameplay/Items/ItemDescriptionReadModel.cs": "33b6b9f0a291b22807b7c794bb27906edd4cc160d351df6c0dfa3e3c3384e7f5",
+    "Assets/_Project/Scripts/Gameplay/Items/ItemInventoryBindings.cs": "facc89b8503cc76b20b75c7ae40679fe5127ae1fd8c8f7ea3c72daad5d55e423",
+    "Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.Contexts.cs": "dec4331544b71e81216280ceb322f497217d65684cc628fca6ddf6770e6adf99",
+    "Assets/_Project/Scripts/Gameplay/Items/PlayerItemManager.cs": "06c5009b3847684f0f4cfd7604b68ab1b2c86134bf95869318860d4dc4e3d890",
+    "Assets/_Project/Scripts/Gameplay/Items/PlayerStatItemCatalog.cs": "54609d175d765e94831d9e88fb1076877ec122e477e191d455869763230eb7e7",
+    "Assets/_Project/Scripts/Gameplay/Items/Runtime/ItemEffectRuntime.cs": "34fed249a788f155fa86581da6dae669883d8fcbb3c9dd1f5848276aba5004d9",
+    "Assets/_Project/Scripts/Gameplay/Player/Progression/LevelUpChoiceService.cs": "79e31a6c6ec7c0af0682f13308a431140afcaeb2e249b298c60c42e1551f5214",
+    "Assets/_Project/Scripts/Gameplay/Player/Progression/LevelUpManager.cs": "28a38ec9e0074d36d90738bc149227c70624badd3086d436a7f27c4b75f650d2",
+    "Assets/_Project/Scripts/Gameplay/Player/Runtime/PlayerStats.cs": "2fcfcc954c2fe6a25e5178c38e143b6f43a5bf6a21d2dafb740bed4021feb332",
+    "Assets/_Project/Scripts/UI/HUD/PlayerHeartUI.cs": "9f9e28e9d5377b2cd8356dd5e5873cfe44a9dd5ae0ae93572c3bc2a12215ff57",
+    "Assets/_Project/Scripts/UI/LevelUp/LevelUpHealthCardView.cs": "e2708b4183dc73fe1b8cc1948f5b1c848dcaec4a69d68b7cab2bfb84359ef24f",
+    "Assets/_Project/Scripts/UI/LevelUp/LevelUpUI.cs": "ddb77c8d8a7d5fda2707e7f3913cb1080314bd5ef168ac23f6baede18b749521",
+    "Tools/ItemBaselineUnity/BioGambleItemChecks.cs": "8d557001f14104c84f96ad8b61a94c08fcaf6417247c19778111c86e787786dd",
+    "Tools/ItemBaselineUnity/BloodPressureItemChecks.cs": "4951a751fa58a81872b0194cdfbdc5c328a3f76467c608e1c01b084c0996e40f",
+    "Tools/ItemBaselineUnity/CompactHudFieldChecks.cs": "14a75bd372bc546c13e8e92f358e3c0b08b2d86aace69a593e8af377605d6ab9",
+    "Tools/ItemBaselineUnity/HealthHeartUnitChecks.cs": "6a3d542417cefd72528cca50ca85b779dce9b366c869f1da70c606112b6933d6",
+    "Tools/ItemBaselineUnity/PlayerHealthCapChecks.cs": "4d05b6c78a6d0f0e7a857248937dea91c428d1f363aba58d6a9463bf50eee93f",
+    "Tools/ItemBaselineUnity/RepeatableStatItemChecks.cs": "e1e947e5d7812149847742eaaa81c926cf94984eaa759b09a1a675c084b87429"
+  },
+  "artifactsSHA256": {
+    "before-1366x768.png": "057c93de2232dbeda234d06bb63d831bacac2320efd8fc210fa7b18f120f7434",
+    "comparison.png": "405493c75bfd470237295340ad380c55625c4b190034e972dbdc0df4d8969232",
+    "1366x768/grown.png": "dc8f68c7aa508a129af18cb614ebcff27197b9df1fc53ce5aed78ccc53cea2d3",
+    "1366x768/starting.png": "5c76d7ac0034239c3454c42384f2eb70f5a4aad892016966b3929a0550fb9f41",
+    "1366x768/critical.png": "97a9d2f46692411eacca44d02b8584e69429fbf3c3099efa915b9407a23326f3",
+    "1920x1080/grown.png": "e8caa63203629bb279ab51606db407b0ceadb07b9881363d6995625cb0daec96",
+    "1920x1080/starting.png": "33e496d65f175c2a226c59a2b363780ef14e0892d53378fc3b87752dc8af47cb",
+    "1920x1080/critical.png": "209d69947e89d59f3e1bd88555ab4f26927412929263779c2a10143aaa277796"
+  }
+}

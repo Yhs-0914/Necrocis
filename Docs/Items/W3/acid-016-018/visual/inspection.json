@@ -1,0 +1,52 @@
+{
+  "dateKST": "2026-11-17",
+  "status": "REVIEWED_RENDERED_FIXTURE",
+  "reviewer": "assistant direct image inspection",
+  "viewed": [
+    {
+      "file": "tier1-spawn.png",
+      "sha256": "f09d0834515e5a2fbdb4d8b1fe5643c582681877b00eb40bb5931d135cc02c51"
+    },
+    {
+      "file": "tier2-spawn.png",
+      "sha256": "2e6a7f7fc5e7eac24ca485a612870e9e69672c1e3fb0978d1453ffef1b3333d0"
+    },
+    {
+      "file": "tier3-spawn.png",
+      "sha256": "864e25fd654bb011fb088c460d428a8f766feaa43a6eb5b16e564a41a7c0ce3a"
+    },
+    {
+      "file": "overlap.png",
+      "sha256": "2c6f8183794d0ce774b16036da6ea284b891bea7f649d348338acc8576084ff4"
+    },
+    {
+      "file": "after-remove.png",
+      "sha256": "c6ff1948eae1437a36d4a397900fd7dd71278a0507d7a2562eb8e0f7fa7e0a2e"
+    },
+    {
+      "file": "item-icons.png",
+      "sha256": "4dc6089f927ab73d554effea28e51daf6142ad366e28bc69f30be0c10ed5becd"
+    },
+    {
+      "file": "tier2-tick.png",
+      "sha256": "4ba9f07c209d884b2c2c08227c4c49490789a0a3d0640fdd27e215befbf29f88"
+    },
+    {
+      "file": "tier3-expired.png",
+      "sha256": "c6ff1948eae1437a36d4a397900fd7dd71278a0507d7a2562eb8e0f7fa7e0a2e"
+    },
+    {
+      "file": "refreshed-past-original-expiry.png",
+      "sha256": "5761c38bb5e416cb69f8e3ca0aa0697ca4a2e4cfaffb58f69acecf7675366478"
+    }
+  ],
+  "observations": [
+    "Three different world radii are shown by fixed circular boundaries on the ground.",
+    "Two overlapping fields are visible independently.",
+    "Natural expiry and removal views contain no field or range boundary.",
+    "Refreshed field remains visible after its original expiry and fades toward the renewed deadline.",
+    "All three icons use the checked Notion originals;017 now matches the family palette."
+  ],
+  "naturalEncounterVisualApproval": false,
+  "userArtApproval": false
+}

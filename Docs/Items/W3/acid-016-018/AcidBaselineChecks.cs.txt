@@ -1,0 +1,320 @@
+// Actual input, time, combat, lifecycle and rendered checks in a marked disposable project only.
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using Necrocis;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
+using UnityEngine.SceneManagement;
+
+namespace NecrocisEditor
+{
+    public static class AcidBaselineChecks
+    {
+        private const BindingFlags Private = BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public;
+        [Serializable] private sealed class Marker { public string sourceRoot, projectRoot; }
+        [Serializable] private sealed class Hit { public double time; public float damage; public string effect; }
+        [Serializable] private sealed class Case { public string name; public int hits, frame; public double time; public float[] damage; }
+        [Serializable] private sealed class Report
+        {
+            public string status = "RUNNING", failure, projectRoot, saveRoot, graphicsDevice;
+            public string scope = "Read-only pre-change acid measurements: overlapping half damage, removal, refresh lifetime and in-place restore. Measurements do not approve current behavior.";
+            public int menuFrame, hubFrame, finalFrame;
+            public List<string> checks = new List<string>(), consoleErrors = new List<string>(), captures = new List<string>();
+            public List<Case> cases = new List<Case>();
+            public List<AcidObservation> acid = new List<AcidObservation>();
+        }
+        [Serializable] private sealed class AcidObservation { public string name; public float hp, remainderA, remainderB, sinceSpawn, sinceRefresh; public int hits, areas; public bool active, sameNextTick; }
+        private sealed class Probe : IEnemyDamageGate
+        {
+            public readonly List<Hit> hits = new List<Hit>();
+            public Action onHit;
+            public DamageBlockReason EvaluateDamage(EnemyController target, float damage, HealthDeltaPreview preview)
+            {
+                hits.Add(new Hit { time = Time.timeAsDouble, damage = damage, effect = preview.Source.EffectId });
+                var callback = onHit; onHit = null; callback?.Invoke();
+                return DamageBlockReason.None;
+            }
+        }
+        private sealed class Target : IDisposable
+        {
+            public EnemyController enemy;
+            public readonly Probe probe = new Probe();
+            private readonly IDisposable lease;
+            public Target(Vector3 point)
+            {
+                var go = new GameObject("SustainedBeamTarget"); go.transform.position = point;
+                enemy = go.AddComponent<EnemyController>();
+                enemy.Configure(null, new EnemySpawnRuleConfig { name = "Beam fixture", maxHealth = 50000, expReward = 0, moveSpeed = 0, attackDamage = 0 }, point, point);
+                lease = enemy.BindDamageGate(probe);
+            }
+            public void Dispose() { lease.Dispose(); if (enemy != null) { enemy.gameObject.SetActive(false); UnityEngine.Object.Destroy(enemy.gameObject); } }
+        }
+        private static Report report;
+        private static string reportPath, saveRoot, captureDir;
+        private static bool active, finishing, previousOptionsEnabled;
+        private static bool? previousFocus;
+        private static EnterPlayModeOptions previousOptions;
+        private static double deadline, beginAt;
+        private static int phase, frame, hubFrame, routineFrame;
+        private static float oldCaptureDelta;
+        private static IEnumerator routine;
+        private static AcidBaselineFrameDriver frameDriver;
+        private static double caseDeadline;
+        private static Keyboard keyboard;
+        private static InputSettings originalInputSettings, fixtureInputSettings;
+        private static PlayerController player;
+        private static PlayerStats stats;
+        private static PlayerItemManager inventory;
+        private static PlayerItemCombatEffects effects;
+        private static PlayerAttack attack;
+        private static Transform muzzle;
+        private static Target near, far;
+        private static readonly Vector3 Origin = new Vector3(3000, 20, 3000);
+        private static readonly string[] Ids = { "luminous_tissue", "beam_organ", "focusing_organ" };
+        private static readonly HashSet<string> voidLaunches = new HashSet<string>();
+        private static readonly Dictionary<string, float> splitLaunches = new Dictionary<string, float>();
+        private static Camera captureCamera;
+        private static RenderTexture captureTarget;
+
+        public static void Run()
+        {
+            string root = Path.GetFullPath(Path.GetDirectoryName(Application.dataPath));
+            string markerPath = Path.Combine(root, ".w0-isolated-project.json");
+            if (!Application.isBatchMode || !File.Exists(markerPath)) throw new InvalidOperationException("Marked isolated batch project required.");
+            var marker = JsonUtility.FromJson<Marker>(File.ReadAllText(markerPath));
+            if (Path.GetFullPath(marker.projectRoot) != root || Path.GetFullPath(marker.sourceRoot) == root) throw new InvalidOperationException("Invalid isolate marker.");
+            reportPath = Path.GetFullPath(Argument("-acidBaselineReport") ?? "output/sustained-beam.json");
+            foreach (string folder in new[] { "Assets", "Packages", "ProjectSettings" })
+                if (reportPath.StartsWith(Path.Combine(root, folder) + Path.DirectorySeparatorChar, StringComparison.Ordinal)) throw new InvalidOperationException("Report must be outside game files.");
+            Directory.CreateDirectory(Path.GetDirectoryName(reportPath));
+            captureDir = Argument("-sustainedVisualDir");
+            if (captureDir != null) Directory.CreateDirectory(captureDir);
+            saveRoot = Path.Combine(root, "tmp", "sustained-saves-" + Guid.NewGuid().ToString("N")); Directory.CreateDirectory(saveRoot);
+            PlayerSettings.companyName = "NecrocisSustainedChecks"; PlayerSettings.productName = "Beam_" + Guid.NewGuid().ToString("N");
+            report = new Report { projectRoot = root, saveRoot = saveRoot, graphicsDevice = SystemInfo.graphicsDeviceType.ToString() };
+            active = true; finishing = false; phase = 0; routineFrame = -1;
+            previousOptionsEnabled = EditorSettings.enterPlayModeOptionsEnabled; previousOptions = EditorSettings.enterPlayModeOptions;
+            EditorSettings.enterPlayModeOptionsEnabled = true; EditorSettings.enterPlayModeOptions = EnterPlayModeOptions.DisableDomainReload;
+            previousFocus = GameplayFocusOwner.TestFocusOverride; GameplayFocusOwner.TestFocusOverride = true;
+            SaveService.UseStorageRootForTests(saveRoot); Application.runInBackground = true;
+            oldCaptureDelta = Time.captureDeltaTime;
+            EditorApplication.update += Tick; EditorApplication.playModeStateChanged += PlayState; Application.logMessageReceived += Log;
+            deadline = EditorApplication.timeSinceStartup + 300;
+            EditorSceneManager.OpenScene("Assets/_Project/Scenes/MainMenu.unity", OpenSceneMode.Single); beginAt = EditorApplication.timeSinceStartup + 2;
+        }
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        private static void IsolateStorage() { if (active) SaveService.UseStorageRootForTests(saveRoot); }
+        private static void Tick()
+        {
+            if (!active || finishing) return;
+            try
+            {
+                if (EditorApplication.timeSinceStartup > deadline) throw new TimeoutException("Sustained beam checks timed out.");
+                if (EditorApplication.isCompiling) return;
+                if (!EditorApplication.isPlaying)
+                {
+                    if (!EditorApplication.isPlayingOrWillChangePlaymode && phase == 0 && EditorApplication.timeSinceStartup >= beginAt) EditorApplication.isPlaying = true;
+                    return;
+                }
+                if (phase == 0) { frame = Time.frameCount; phase = 1; return; }
+                if (phase == 1)
+                {
+                    if (Time.frameCount < frame + 5) return;
+                    var menu = UnityEngine.Object.FindFirstObjectByType<MainMenuController>(); if (menu == null || menu.NewGameButton == null || menu.NormalDifficultyButton == null) return;
+                    report.menuFrame = Time.frameCount; menu.NewGameButton.onClick.Invoke(); menu.NormalDifficultyButton.onClick.Invoke(); phase = 2; return;
+                }
+                if (phase == 2) { if (SceneManager.GetActiveScene().name != "Hub") return; hubFrame = Time.frameCount; phase = 3; return; }
+                if (phase == 3)
+                {
+                    if (Time.frameCount < hubFrame + 30) return;
+                    report.hubFrame = hubFrame; Setup(); routine = Cases(); phase = 4;
+                    frameDriver = new GameObject("AcidBaselineFrameDriver").AddComponent<AcidBaselineFrameDriver>();
+                    frameDriver.Advance = AdvanceRoutine;
+                }
+
+            }
+            catch (Exception error) { Stop(error.ToString()); }
+        }
+        private static void AdvanceRoutine()
+        {
+            if (!active || finishing || phase != 4) return;
+            try
+            {
+                if (Time.frameCount == routineFrame) return;
+                routineFrame = Time.frameCount;
+                foreach (var p in UnityEngine.Object.FindObjectsByType<Projectile>(FindObjectsSortMode.None))
+                {
+                    if (Get<Projectile.SpawnKind>(p, "spawnKind") == Projectile.SpawnKind.VoidCellChild)
+                        voidLaunches.Add(p.GetInstanceID() + ":" + Get<uint>(p, "launchGeneration"));
+                    if (Get<Projectile.SpawnKind>(p, "spawnKind") == Projectile.SpawnKind.SplitChild)
+                        splitLaunches[p.GetInstanceID() + ":" + Get<uint>(p, "launchGeneration")] = Get<float>(p, "damage");
+                }
+                if (!routine.MoveNext()) Stop(null);
+                else if (Time.timeAsDouble > caseDeadline) throw new TimeoutException("Case clock expired: W=" + InputManager.Instance.RangedAttackAction.IsPressed() + " readable=" + InputManager.Instance.Gameplay.CanReadGameplay + " active=" + Get<bool>(attack, "sustainedBeamActive") + " release=" + Get<bool>(attack, "sustainedNeedsRelease") + " facing=" + player.GetLogicalFacingDirection() + " position=" + player.transform.position + " near=" + near.enemy.transform.position + " hits=" + near.probe.hits.Count + " lines=" + Lines().Count + " time=" + Time.timeAsDouble + " lastAttack=" + Get<float>(attack, "lastAttackTime"));
+            }
+            catch (Exception error) { Stop(error.ToString()); }
+        }
+        private static void Setup()
+        {
+            player = PlayerController.Instance; Check(player != null, "actual Hub player exists");
+            stats = player.GetComponent<PlayerStats>(); inventory = player.GetComponent<PlayerItemManager>();
+            effects = player.GetComponent<PlayerItemCombatEffects>(); attack = player.GetComponent<PlayerAttack>();
+            var reward = SaveService.FindWorldReward(CampaignRewardRules.StarterRewardId); var ui = player.GetComponent<PlayerItemInventoryUI>();
+            if (!reward.collected)
+            {
+                if (!ui.IsOpen) Invoke(ui, "TryOpenStartingReward");
+                Invoke(ui, "SelectReward", Get<List<string>>(ui, "rewardOptions").First(inventory.CanAcquireItem));
+            }
+            Check(reward.collected && !ui.IsOpen && Time.timeScale > 0, "real starter selection resumes gameplay");
+            originalInputSettings = InputSystem.settings;
+            fixtureInputSettings = UnityEngine.Object.Instantiate(originalInputSettings);
+            fixtureInputSettings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
+            fixtureInputSettings.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
+            InputSystem.settings = fixtureInputSettings;
+            keyboard = InputSystem.AddDevice<Keyboard>("SustainedBeamFixture");
+            Time.captureDeltaTime = 1f / 60f;
+            player.transform.position = Origin;
+            var body = player.GetComponent<Rigidbody>(); if (body != null) { body.isKinematic = false; body.constraints = RigidbodyConstraints.FreezeAll; }
+            muzzle = new GameObject("SustainedBeamMuzzle").transform; muzzle.position = Origin;
+            ConfigureAttack();
+            near = new Target(Origin + Vector3.forward * 3); far = new Target(Origin + Vector3.forward * 7);
+            Physics.SyncTransforms();
+        }
+        private static void ConfigureAttack()
+        {
+            Set(attack, "firePoint", muzzle); Set(attack, "projectileRange", 10f); Set(attack, "attackCooldown", .75f);
+            Set(attack, "projectileSpawnOffset", 0f); Set(attack, "projectileSpawnHeight", 0f); Set(attack, "projectileSpawnExtraHeight", 0f); Set(attack, "beamHeightOffset", .75f);
+            Set(attack, "rangedTargetMask", (LayerMask)(~0)); Set(player, "lastMoveDirection", Vector3.forward);
+            stats.RuntimeStats.SetBaseStat(CharacterStatType.AttackPower, 100); stats.RuntimeStats.SetBaseStat(CharacterStatType.AttackSpeed, 1);
+            stats.RuntimeStats.SetCurrentHealth(stats.MaxHealth); Set(effects, "cellProliferationChance", 0f);
+            Equal(100, PlayerCombatCalculator.GetBasicAttackDamage(stats), "controlled base damage100");
+        }
+        private static IEnumerable<AcidPuddle> Puddles() => UnityEngine.Object.FindObjectsByType<AcidPuddle>(FindObjectsSortMode.None).Where(p => p.gameObject.activeInHierarchy);
+        private static void ClearAcid() { foreach(var p in Puddles().ToArray()) RuntimePool.Release(p.gameObject); }
+        private static IEnumerator Cases()
+        {
+            Reset("acidic_rupture"); ClearAcid(); far.enemy.gameObject.SetActive(false);
+            Vector3 at=near.enemy.transform.position;
+            var a=AcidPuddle.Spawn(at+Vector3.left*1.1f,.5f,4,2,1);
+            var b=AcidPuddle.Spawn(at+Vector3.right*1.1f,.5f,4,2,1);
+            Check(a!=null && b!=null && a!=b,"baseline has two independently overlapping areas");
+            while(near.probe.hits.Count<2)yield return null;
+            report.acid.Add(new AcidObservation{name="two-first-half-damage-ticks",hp=near.enemy.Stats.CurrentHealth,hits=near.probe.hits.Count,areas=Puddles().Count(),remainderA=near.enemy.Stats.DamageRemainder(Get<HealthEffectSource>(a,"damageSource")),remainderB=near.enemy.Stats.DamageRemainder(Get<HealthEffectSource>(b,"damageSource"))});
+            inventory.RemoveItem("acidic_rupture");yield return null;
+            report.acid.Add(new AcidObservation{name="after-acid-item-removal",hp=near.enemy.Stats.CurrentHealth,hits=near.probe.hits.Count,areas=Puddles().Count()});
+            ClearAcid();Reset("acidic_rupture");caseDeadline=Time.timeAsDouble+8;
+            a=AcidPuddle.Spawn(at,.5f,4,2,1);float born=Time.time,firstTick=Get<float>(a,"nextTickTime");
+            while(Time.time<born+.95f)yield return null;
+            float refreshed=Time.time;var refreshedArea=AcidPuddle.Spawn(at,.5f,4,2,1);
+            report.acid.Add(new AcidObservation{name="refresh-before-first-tick",active=refreshedArea==a,sameNextTick=firstTick==Get<float>(a,"nextTickTime"),sinceSpawn=Time.time-born});
+            while(a.gameObject.activeInHierarchy)yield return null;
+            report.acid.Add(new AcidObservation{name="expiry-after-refresh",sinceSpawn=Time.time-born,sinceRefresh=Time.time-refreshed,hits=near.probe.hits.Count,hp=near.enemy.Stats.CurrentHealth});
+            Reset("acidic_rupture");a=AcidPuddle.Spawn(at,.5f,4,2,1);
+            Check(SaveService.TrySaveActiveRun(out string error),"baseline save while area exists: "+error);
+            SaveService.UseStorageRootForTests(saveRoot);
+            Check(SaveService.TryContinue(GameDifficulty.Normal,out error),"baseline continue: "+error);
+            Check(SaveService.TryRestorePendingSession(out var biome,out error),"baseline in-place restore: "+error);
+            report.acid.Add(new AcidObservation{name="after-session-restore",areas=Puddles().Count(),active=a.gameObject.activeInHierarchy});
+            ClearAcid();yield return null;
+        }
+        private static void Reset(params string[] ids)
+        {
+            caseDeadline = Time.timeAsDouble + 5;
+            splitLaunches.Clear();
+            attack.StopAllCoroutines(); Invoke(attack, "StopSustainedBeam", false); inventory.ClearAllItems();
+            foreach (var p in UnityEngine.Object.FindObjectsByType<Projectile>(FindObjectsSortMode.None)) p.gameObject.SetActive(false);
+            Set(attack, "lastAttackTime", float.NegativeInfinity); Set(attack, "lastBasicAttackEventTime", double.NegativeInfinity);
+            Set(attack, "sustainedNeedsRelease", false); ConfigureAttack();
+            near.probe.hits.Clear(); far.probe.hits.Clear();
+            Set(effects, "voidCellChance", .2f); Set(effects, "overheatPerStackAttackSpeedBonus", .06f); Set(effects, "overheatMaxStacks", 10);
+            foreach (string id in ids) Acquire(id); Physics.SyncTransforms();
+        }
+        private static List<Component> Lines() => ((IEnumerable)Get<object>(attack, "sustainedVisuals")).Cast<Component>().ToList();
+        private static void SetKeys(params Key[] keys) => InputSystem.QueueStateEvent(keyboard, new KeyboardState(keys));
+        private static void Record(string name) => report.cases.Add(new Case { name = name, hits = near.probe.hits.Count, damage = near.probe.hits.Select(x => x.damage).ToArray(), time = Time.timeAsDouble, frame = Time.frameCount });
+        private static void Capture(string name)
+        {
+            if (captureDir == null) return;
+            Check(SystemInfo.graphicsDeviceType != GraphicsDeviceType.Null, "graphics available for " + name);
+            if (captureCamera == null)
+            {
+                captureCamera = new GameObject("SustainedCaptureCamera").AddComponent<Camera>(); captureCamera.enabled = false;
+                captureCamera.orthographic = true; captureCamera.orthographicSize = 12; captureCamera.clearFlags = CameraClearFlags.SolidColor;
+                captureCamera.backgroundColor = new Color(.06f, .07f, .09f); captureCamera.cullingMask = 1 << 31;
+                captureCamera.transform.position = Origin + new Vector3(0, 24, 0); captureCamera.transform.rotation = Quaternion.Euler(90, 0, 0);
+                captureTarget = new RenderTexture(960, 720, 24); captureTarget.Create();
+                var sprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Project/Art/Images/enemy/B세포 IDLE (1).png");
+                Check(sprite != null, "render fixture uses an existing game enemy sprite");
+                foreach (var target in new[] { near, far })
+                {
+                    var visual = new GameObject("BeamTargetSprite"); visual.transform.SetParent(target.enemy.transform, false);
+                    visual.transform.localPosition = new Vector3(0, .6f, 0); visual.transform.rotation = Quaternion.Euler(90, 0, 0);
+                    var sr = visual.AddComponent<SpriteRenderer>(); sr.sprite = sprite; sr.sortingOrder = 100; visual.layer = 31;
+                }
+            }
+            foreach (var visual in Lines())
+            {
+                visual.gameObject.layer = 31;
+                var line = visual.GetComponent<LineRenderer>();
+                Equal(2f * effects.BeamRadius, line.startWidth, name + " visible width matches hit diameter");
+                Check(line.enabled && !visual.GetComponent<RuntimePoolAutoReturn>().enabled, name + " maintained line does not auto-expire between pulses");
+            }
+            RenderPipeline.SubmitRenderRequest(captureCamera, new UniversalRenderPipeline.SingleCameraRequest { destination = captureTarget });
+            var prior = RenderTexture.active; var tex = new Texture2D(960, 720, TextureFormat.RGBA32, false);
+            try
+            {
+                RenderTexture.active = captureTarget; tex.ReadPixels(new Rect(0, 0, 960, 720), 0, 0); tex.Apply();
+                var pixels = tex.GetPixels32(); var bg = pixels[0];
+                int foreground = pixels.Count(c => Math.Abs(c.r - bg.r) + Math.Abs(c.g - bg.g) + Math.Abs(c.b - bg.b) > 12);
+                Check(foreground > 50, name + " contains rendered scene foreground");
+                string file = Path.Combine(captureDir, name + ".png"); File.WriteAllBytes(file, tex.EncodeToPNG()); report.captures.Add(file);
+            }
+            finally { RenderTexture.active = prior; UnityEngine.Object.Destroy(tex); }
+        }
+        private static T Get<T>(object o, string name) => (T)o.GetType().GetField(name, Private).GetValue(o);
+        private static void Set(object o, string name, object value) => o.GetType().GetField(name, Private).SetValue(o, value);
+        private static void Invoke(object o, string name, params object[] args) => o.GetType().GetMethod(name, Private).Invoke(o, args);
+        private static void Acquire(string id) => Check(inventory.TryAcquireItem(id, out var reason), "acquire " + id + " " + reason);
+        private static void Equal(float expected, float actual, string label) => Check(Math.Abs(expected - actual) < .0001f, label + " expected=" + expected + " actual=" + actual);
+        private static void Check(bool value, string label) { if (!value) throw new InvalidOperationException(label); report.checks.Add(label); }
+        private static string Argument(string name) { var args = Environment.GetCommandLineArgs(); int i = Array.IndexOf(args, name); return i >= 0 && i + 1 < args.Length ? args[i + 1] : null; }
+        private static void Log(string message, string stack, LogType type) { if (type == LogType.Error || type == LogType.Exception || type == LogType.Assert) report.consoleErrors.Add(type + ": " + message + "\n" + stack); }
+        private static void Stop(string error)
+        {
+            if (finishing) return; finishing = true; report.failure = error; report.finalFrame = Time.frameCount;
+            if (frameDriver != null) { frameDriver.Advance = null; UnityEngine.Object.Destroy(frameDriver.gameObject); }
+            Time.timeScale = 1; Time.captureDeltaTime = oldCaptureDelta;
+            if (keyboard != null) { InputSystem.RemoveDevice(keyboard); keyboard = null; }
+            if (originalInputSettings != null) InputSystem.settings = originalInputSettings;
+            if (fixtureInputSettings != null) UnityEngine.Object.Destroy(fixtureInputSettings);
+            near?.Dispose(); far?.Dispose(); if (attack != null) { attack.StopAllCoroutines(); Invoke(attack, "StopSustainedBeam", false); }
+            if (captureCamera != null) UnityEngine.Object.Destroy(captureCamera.gameObject);
+            if (captureTarget != null) { captureTarget.Release(); UnityEngine.Object.Destroy(captureTarget); }
+            if (EditorApplication.isPlaying) EditorApplication.isPlaying = false; else Finish();
+        }
+        private static void PlayState(PlayModeStateChange state) { if (finishing && state == PlayModeStateChange.EnteredEditMode) Finish(); }
+        private static void Finish()
+        {
+            active = false; EditorApplication.update -= Tick; EditorApplication.playModeStateChanged -= PlayState; Application.logMessageReceived -= Log;
+            EditorSettings.enterPlayModeOptionsEnabled = previousOptionsEnabled; EditorSettings.enterPlayModeOptions = previousOptions; GameplayFocusOwner.TestFocusOverride = previousFocus;
+            report.status = report.failure == null && report.consoleErrors.Count == 0 ? "MEASURED" : "FAIL";
+            File.WriteAllText(reportPath, JsonUtility.ToJson(report, true)); SaveService.ResetStaticStateForTests(); EditorApplication.Exit(report.status == "MEASURED" ? 0 : 1);
+        }
+    }
+    [DefaultExecutionOrder(30000)]
+    public sealed class AcidBaselineFrameDriver : MonoBehaviour
+    {
+        public Action Advance;
+        private void LateUpdate() => Advance?.Invoke();
+    }
+
+}

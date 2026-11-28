@@ -1,0 +1,1 @@
+PASS: 206/206 serialized asset assertions, including all 24 region orders.

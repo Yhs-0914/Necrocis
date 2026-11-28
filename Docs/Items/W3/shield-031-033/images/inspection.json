@@ -1,0 +1,31 @@
+{
+  "status": "REVIEWED",
+  "renderer": "Metal/URP",
+  "comparison": {
+    "tier1EmptyMatchesUnshielded": true,
+    "tier1RechargedMatchesFull": true,
+    "tier1PartialChargeDistinct": true,
+    "tier2EmptyMatchesUnshielded": true,
+    "tier2RechargedMatchesFull": true,
+    "tier2PartialChargeDistinct": true,
+    "tier3EmptyMatchesUnshielded": true,
+    "tier3RechargedMatchesFull": true,
+    "tier3PartialChargeDistinct": true
+  },
+  "captures": {
+    "before.png": "932620f18d448792a2e48cd50c71bec4ce3a748881b7d2f5ed3a69f604aaaff1",
+    "tier1-full.png": "5a3b57bf9ec3ad91419bfe597dcafd63b3b32cd71bcfb7b37dfe2c3dbd240e62",
+    "tier1-half.png": "5373942c4b276bee334a1941bdfebe0282b2fd5f259cdce071999bb25d044ed9",
+    "tier1-empty.png": "932620f18d448792a2e48cd50c71bec4ce3a748881b7d2f5ed3a69f604aaaff1",
+    "tier1-recharged.png": "5a3b57bf9ec3ad91419bfe597dcafd63b3b32cd71bcfb7b37dfe2c3dbd240e62",
+    "tier2-full.png": "5a3b57bf9ec3ad91419bfe597dcafd63b3b32cd71bcfb7b37dfe2c3dbd240e62",
+    "tier2-half.png": "5373942c4b276bee334a1941bdfebe0282b2fd5f259cdce071999bb25d044ed9",
+    "tier2-empty.png": "932620f18d448792a2e48cd50c71bec4ce3a748881b7d2f5ed3a69f604aaaff1",
+    "tier2-recharged.png": "5a3b57bf9ec3ad91419bfe597dcafd63b3b32cd71bcfb7b37dfe2c3dbd240e62",
+    "tier3-full.png": "5a3b57bf9ec3ad91419bfe597dcafd63b3b32cd71bcfb7b37dfe2c3dbd240e62",
+    "tier3-half.png": "5373942c4b276bee334a1941bdfebe0282b2fd5f259cdce071999bb25d044ed9",
+    "tier3-empty.png": "932620f18d448792a2e48cd50c71bec4ce3a748881b7d2f5ed3a69f604aaaff1",
+    "tier3-recharged.png": "5a3b57bf9ec3ad91419bfe597dcafd63b3b32cd71bcfb7b37dfe2c3dbd240e62",
+    "item-icons.png": "b060a73ff3ccaabbf360f61fee428a3d20ec5b35e418d3bd00f7845247c193ac"
+  }
+}

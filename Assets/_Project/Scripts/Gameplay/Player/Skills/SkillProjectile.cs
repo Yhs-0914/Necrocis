@@ -4,6 +4,9 @@ using UnityEngine;
 
 namespace Necrocis
 {
+    public delegate void DirectSkillHitHandler(EnemyController target, uint generation, float damage,
+        Vector3 position, DamageResult result);
+
     [System.Serializable]
     public struct SkillProjectileDebuff
     {
@@ -57,6 +60,8 @@ namespace Necrocis
         private Collider[] hitBuffer = new Collider[HitBufferSize];
         private readonly HashSet<long> hitEnemyIds = new HashSet<long>();
         private Action<EnemyController, Vector3> onEnemyHit;
+        private DirectSkillHitHandler onDirectPlayerHit;
+        private bool needsPriorPoison;
         private int propAttackToken;
 
         public void Launch(
@@ -68,7 +73,9 @@ namespace Necrocis
             bool shouldDisableOnHit,
             SkillProjectileDebuff debuff,
             Action<EnemyController, Vector3> onEnemyHit = null,
-            HealthEffectSource? source = null)
+            HealthEffectSource? source = null,
+            DirectSkillHitHandler onDirectPlayerHit = null,
+            bool needsPriorPoison = false)
         {
             unchecked { launchGeneration++; }
             moveDirection = direction.sqrMagnitude > 0.0001f ? direction.normalized : Vector3.forward;
@@ -82,6 +89,8 @@ namespace Necrocis
             disableOnHit = shouldDisableOnHit;
             this.debuff = debuff;
             this.onEnemyHit = onEnemyHit;
+            this.onDirectPlayerHit = onDirectPlayerHit;
+            this.needsPriorPoison = needsPriorPoison;
             hitCollider = GetComponent<Collider>();
             propAttackToken = ResidueRubble.NextAttackToken();
             despawnTime = Time.time + lifeTime;
@@ -222,9 +231,13 @@ namespace Necrocis
             bool terminates = disableOnHit || IsBossTarget(enemy);
             if (terminates) hasImpacted = true; // Reserve this hit before invoking damage and skill callbacks.
             var hitLife = new EnemyHitLife(enemy);
+            Vector3 directHitPosition = new Vector3(transform.position.x, enemy.transform.position.y, transform.position.z);
             try
             {
-                enemy.TakeDamage(damage, damageSource);
+                bool allowCallback = !needsPriorPoison || (enemy.StatusEffects != null && enemy.StatusEffects.IsPoisoned);
+                var directHit = enemy.TryTakeDamage(damage, damageSource);
+                if (!IsCurrentFlight(generation)) return HitResult.Terminated;
+                onDirectPlayerHit?.Invoke(enemy, hitLife.Generation, damage, directHitPosition, directHit);
                 if (!IsCurrentFlight(generation)) return HitResult.Terminated;
                 EnemyStatusEffectController status = hitLife.IsCurrent ? EnsureStatusController(enemy) : null;
                 if (!IsCurrentFlight(generation)) return HitResult.Terminated;
@@ -246,7 +259,7 @@ namespace Necrocis
                     if (!IsCurrentFlight(generation)) return HitResult.Terminated;
                 }
 
-                if (hitLife.HasNotRespawned) onEnemyHit?.Invoke(enemy, transform.position);
+                if (allowCallback && hitLife.HasNotRespawned) onEnemyHit?.Invoke(enemy, transform.position);
                 if (!IsCurrentFlight(generation)) return HitResult.Terminated;
                 SpawnHitEffect(transform.position);
                 if (!IsCurrentFlight(generation)) return HitResult.Terminated;
@@ -370,6 +383,7 @@ namespace Necrocis
             hasImpacted = true;
             initialized = false;
             onEnemyHit = null;
+            onDirectPlayerHit = null;
             hitEnemyIds.Clear();
         }
     }

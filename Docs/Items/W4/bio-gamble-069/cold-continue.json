@@ -1,0 +1,25 @@
+{
+    "status": "PASS",
+    "failure": "",
+    "unityVersion": "6000.3.9f1",
+    "projectRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+    "saveRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first/tmp/gambleContinue-saves-759560154f714fdf922b491047d510f3",
+    "menuFrame": 6,
+    "hubFrame": 4292,
+    "finalFrame": 4322,
+    "checks": [
+        "actual MainMenu scene is active",
+        "prior process Normal slot available",
+        "Intestine advances at least 30 frames",
+        "exactly one active player",
+        "Normal session restoration completed",
+        "loading screen released and restored panel owns input",
+        "069 restored from first process",
+        "active and queued choice on saved terrain",
+        "same five stats in the same order after main-menu Continue and biome travel",
+        "restored panel accepts a real selection",
+        "next earned choice presented exactly once"
+    ],
+    "consoleErrors": [],
+    "captures": []
+}

@@ -1,0 +1,55 @@
+{
+  "status": "REVIEWED_RENDERED_FIXTURE",
+  "reviewer": "assistant image inspection",
+  "reviewedImages": [
+    "poison-before",
+    "poison-after",
+    "bleed-after",
+    "slow-after",
+    "combined-acid-after",
+    "combined-acid-cleared"
+  ],
+  "observations": [
+    "Poison visibly green",
+    "Bleed visibly red",
+    "Slow visibly blue",
+    "Combined case shows acid puddle and dominant blue overlay",
+    "Cleared image returns to original sprite appearance"
+  ],
+  "limitations": [
+    "Combined overlay makes poison and bleed hard to distinguish",
+    "Controlled camera/layer/pose; not full encounter or tier-art approval",
+    "Dedicated execution VFX and distinct tier attack art stillpending"
+  ],
+  "cases": [
+    {
+      "name": "poison",
+      "before": "a7b1c88392608e0eb04cb12acd3b824f7edffba8bf0984b14737f4577be1fefe",
+      "after": "64d83a1d962376dd5baa55c5405644dd2fe236ee622c3df88079eb33bacbb370",
+      "cleared": "a7b1c88392608e0eb04cb12acd3b824f7edffba8bf0984b14737f4577be1fefe",
+      "restoresExactPixels": true
+    },
+    {
+      "name": "bleed",
+      "before": "a7b1c88392608e0eb04cb12acd3b824f7edffba8bf0984b14737f4577be1fefe",
+      "after": "cbdbb96e5a1499f5fb7b433ea0b371e0f9101a469865387da4d8931e2f6c50f1",
+      "cleared": "a7b1c88392608e0eb04cb12acd3b824f7edffba8bf0984b14737f4577be1fefe",
+      "restoresExactPixels": true
+    },
+    {
+      "name": "slow",
+      "before": "a7b1c88392608e0eb04cb12acd3b824f7edffba8bf0984b14737f4577be1fefe",
+      "after": "8dcccb3b78a332eda0037847b55a26f86796bf151e52a14fc312a93cd051137a",
+      "cleared": "a7b1c88392608e0eb04cb12acd3b824f7edffba8bf0984b14737f4577be1fefe",
+      "restoresExactPixels": true
+    },
+    {
+      "name": "combined-acid",
+      "before": "a7b1c88392608e0eb04cb12acd3b824f7edffba8bf0984b14737f4577be1fefe",
+      "after": "62461fe8800c446f5b72574543eb101f0b60bd922fadf941c51b73b8f113eaf2",
+      "cleared": "a7b1c88392608e0eb04cb12acd3b824f7edffba8bf0984b14737f4577be1fefe",
+      "restoresExactPixels": true
+    }
+  ],
+  "humanUserApproval": false
+}

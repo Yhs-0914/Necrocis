@@ -36,10 +36,7 @@ namespace Necrocis
             float multiplier = GetExpMultiplier();                     // 레벨 구간별 경험치 배율
             int actualExp = Mathf.RoundToInt(baseAmount * multiplier); // 실제 획득 경험치
 
-            currentExp += actualExp;
-            OnExpGained?.Invoke(actualExp);
-
-            CheckLevelUp();
+            CreditExperience(actualExp);
         }
 
         // 이전 호출부 호환용: 전역 기본 처치 경험치를 지급합니다.
@@ -67,10 +64,16 @@ namespace Necrocis
             if (currentLevel >= Config.MaxLevel) return;
             if (enemyKillExp <= 0) return;
 
-            currentExp += enemyKillExp;
-            OnExpGained?.Invoke(enemyKillExp);
+            CreditExperience(enemyKillExp);
+        }
 
-            if (!IsWaitingForJobSelection()) CheckLevelUp();
+        private static void CreditExperience(int amount)
+        {
+            currentExp += amount;
+            // Save callbacks from the XP HUD must see thresholds and unspent choices together.
+            AdvanceEarnedLevels();
+            OnExpGained?.Invoke(amount);
+            ProcessNextPendingLevelUp();
         }
 
         private static float GetExpMultiplier()
@@ -78,10 +81,15 @@ namespace Necrocis
             return Config.GetExpGainMultiplier(currentLevel, currentJob);
         }
 
+        private static bool statChoiceOpen, jobChoiceDispatched, restoreChoicePresentation;
+        private static List<LevelUpRewardType> openStatChoices;
+        private static List<LevelUpStatChoice> openLegacyChoices;
+        internal static event Action ChoicePresentationReset;
+        internal static bool HasOpenStatChoice => statChoiceOpen && !IsWaitingForJobSelection();
         private static int pendingLevelUps; // 대기 중인 레벨업 수 (한번에 여러 레벨 오를 때)
 
         // 레벨업 가능 여부 확인 (한번에 여러 레벨 오를 수 있으므로 while 사용)
-        private static void CheckLevelUp(bool notify = true)
+        private static void AdvanceEarnedLevels()
         {
             EnsureExpRequirementInitialized();
             while (currentExp >= expRequired && currentLevel < Config.MaxLevel && !IsWaitingForJobSelection())
@@ -92,37 +100,42 @@ namespace Necrocis
                 pendingLevelUps++;
             }
 
-            if (notify && pendingLevelUps > 0)
-            {
-                pendingLevelUps--;
-                if (IsWaitingForJobSelection())
-                    OnJobSelect?.Invoke();
-                else
-                {
-                    AudioManager.Instance?.PlaySFX("LevelUp"); // [Sound] 레벨업
-                    OnLevelUp?.Invoke();
-                }
-            }
         }
 
-        public static bool HasPendingLevelUp()
-        {
-            return pendingLevelUps > 0;
-        }
+        public static bool HasPendingLevelUp() => pendingLevelUps > 0;
 
         public static void ProcessNextPendingLevelUp()
         {
-            if (pendingLevelUps > 0)
+            if (pendingLevelUps <= 0) return;
+            if (IsWaitingForJobSelection())
             {
+                if (jobChoiceDispatched) return;
+                jobChoiceDispatched = true;
                 pendingLevelUps--;
-                if (IsWaitingForJobSelection())
-                    OnJobSelect?.Invoke();
-                else
-                {
-                    AudioManager.Instance?.PlaySFX("LevelUp");
-                    OnLevelUp?.Invoke();
-                }
+                OnJobSelect?.Invoke();
+                return;
             }
+            // A second reward in the same frame queues behind the choice already on screen.
+            if (statChoiceOpen) return;
+            restoreChoicePresentation = false;
+            pendingLevelUps--;
+            statChoiceOpen = true;
+            AudioManager.Instance?.PlaySFX("LevelUp");
+            OnLevelUp?.Invoke();
+        }
+
+        internal static void ResumeChoicePresentation()
+        {
+            if (!restoreChoicePresentation || IsWaitingForJobSelection()) return;
+            restoreChoicePresentation = false;
+            if (statChoiceOpen) OnLevelUp?.Invoke();
+            else ProcessNextPendingLevelUp();
+        }
+
+        internal static List<LevelUpRewardType> GetStatChoices(Func<List<LevelUpRewardType>> build)
+        {
+            if (!statChoiceOpen) return build();
+            return openStatChoices ??= build();
         }
 
         private static void CalculateExpRequired()
@@ -138,13 +151,8 @@ namespace Necrocis
             if (currentLevel >= Config.MaxLevel) return;
             currentLevel++;
             CalculateExpRequired();
-            if (IsWaitingForJobSelection())
-                OnJobSelect?.Invoke();
-            else
-            {
-                AudioManager.Instance?.PlaySFX("LevelUp");
-                OnLevelUp?.Invoke();
-            }
+            pendingLevelUps++;
+            ProcessNextPendingLevelUp();
         }
 
         public static int GetCurrentLevel() => currentLevel;
@@ -187,10 +195,11 @@ namespace Necrocis
 
         public static List<LevelUpStatChoice> GetRandomChoices()
         {
-            if (currentLevel >= Config.JobBasedChoiceStartLevel && currentJob != JobType.None)
-                return GetJobBasedChoices();
-
-            return GetRandomFourChoices();
+            if (statChoiceOpen && openLegacyChoices != null) return new List<LevelUpStatChoice>(openLegacyChoices);
+            var offers = currentLevel >= Config.JobBasedChoiceStartLevel && currentJob != JobType.None
+                ? GetJobBasedChoices() : GetRandomFourChoices();
+            if (statChoiceOpen) openLegacyChoices = new List<LevelUpStatChoice>(offers);
+            return offers;
         }
 
         private static List<LevelUpStatChoice> GetRandomFourChoices()
@@ -281,7 +290,13 @@ namespace Necrocis
             }
         }
 
-        public static void RecordSelection(LevelUpStatChoice choice) => selectionHistory.Add(choice);
+        public static void RecordSelection(LevelUpStatChoice choice)
+        {
+            selectionHistory.Add(choice);
+            statChoiceOpen = false;
+            openStatChoices = null;
+            openLegacyChoices = null;
+        }
         public static void RecordResolvedModifier(
             CharacterStatType statType,
             float value,
@@ -295,6 +310,21 @@ namespace Necrocis
             });
         }
 
+        internal static void TrimCapacityGrants(CharacterStats stats, float excess)
+        {
+            float removed = 0;
+            for (int i = resolvedModifiers.Count - 1; i >= 0 && removed < excess; i--)
+            {
+                var modifier = resolvedModifiers[i];
+                if (modifier.statType != CharacterStatType.MaxHealth || modifier.mode != CharacterStatModifierMode.Flat || modifier.value <= 0f) continue;
+                float trim = Mathf.Min(excess - removed, modifier.value);
+                modifier.value -= trim;
+                removed += trim;
+            }
+            if (removed > 0f)
+                stats.AddModifier(CharacterStatType.MaxHealth, -removed, CharacterStatModifierMode.Flat, RestoredModifierSource);
+        }
+
         public static void CaptureProgress(PlayerProgressSaveData target)
         {
             if (target == null)
@@ -305,6 +335,12 @@ namespace Necrocis
             target.level = Mathf.Clamp(currentLevel, 1, Config.MaxLevel);
             target.experience = Mathf.Max(0, currentExp);
             target.job = currentJob;
+            // An unchosen job is already recoverable from level and job; count only the remaining stat choices.
+            bool unpresentedJob = IsWaitingForJobSelection() && !jobChoiceDispatched && pendingLevelUps > 0;
+            target.pendingLevelUpChoices = pendingLevelUps - (unpresentedJob ? 1 : 0);
+            target.hasOpenLevelUpChoice = statChoiceOpen;
+            target.openStatChoices = statChoiceOpen && openStatChoices != null ? new List<LevelUpRewardType>(openStatChoices) : null;
+            target.openLegacyChoices = statChoiceOpen && openLegacyChoices != null ? new List<LevelUpStatChoice>(openLegacyChoices) : null;
             target.selectionHistory = new List<LevelUpStatChoice>(selectionHistory);
             target.levelUpModifiers = new List<SavedStatModifierData>(resolvedModifiers.Count);
             for (int i = 0; i < resolvedModifiers.Count; i++)
@@ -326,7 +362,17 @@ namespace Necrocis
             currentJob = source.job;
             currentLevel = Mathf.Clamp(source.level, 1, Config.MaxLevel);
             currentExp = Mathf.Max(0, source.experience);
-            pendingLevelUps = 0;
+            statChoiceOpen = source.hasOpenLevelUpChoice && currentLevel > 1;
+            pendingLevelUps = Mathf.Clamp(source.pendingLevelUpChoices, 0, Math.Max(0, currentLevel - 1 - (statChoiceOpen ? 1 : 0)));
+            jobChoiceDispatched = IsWaitingForJobSelection();
+            openStatChoices = statChoiceOpen && source.openStatChoices?.Count == 5
+                && source.openStatChoices.Distinct().Count() == 5 && source.openStatChoices.All(choice => Enum.IsDefined(typeof(LevelUpRewardType), choice))
+                ? new List<LevelUpRewardType>(source.openStatChoices) : null;
+            openLegacyChoices = statChoiceOpen && source.openLegacyChoices?.Count == 4
+                && source.openLegacyChoices.Distinct().Count() == 4 && source.openLegacyChoices.All(choice => Enum.IsDefined(typeof(LevelUpStatChoice), choice))
+                ? new List<LevelUpStatChoice>(source.openLegacyChoices) : null;
+            restoreChoicePresentation = statChoiceOpen || pendingLevelUps > 0;
+            ChoicePresentationReset?.Invoke();
             CalculateExpRequired();
             if (currentLevel < Config.MaxLevel)
             {
@@ -384,9 +430,10 @@ namespace Necrocis
             }
 
             currentJob = job;
+            jobChoiceDispatched = false;
             AudioManager.Instance?.PlaySFX("JobSelect");
             OnJobChanged?.Invoke(currentJob);
-            CheckLevelUp(false);
+            AdvanceEarnedLevels();
         }
         public static void ResetSelectionHistory() => selectionHistory.Clear();
         public static JobType GetCurrentJob() => currentJob;

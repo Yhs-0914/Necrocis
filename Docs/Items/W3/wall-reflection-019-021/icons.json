@@ -1,0 +1,20 @@
+[
+  {
+    "number": 19,
+    "id": "elastic_vessel",
+    "asset": "Assets/Resources/ItemIcons/elastic_vessel.png",
+    "sha256": "b498094ff3c85b3e6754084a445214015bb265e7bed615834496dffd44cbb7bf"
+  },
+  {
+    "number": 20,
+    "id": "vascular_reflection",
+    "asset": "Assets/_Project/Art/Images/Item/Icon/vascular_reflection.png",
+    "sha256": "147085f0dedfe41050773fb5cc7cf99390a57c839ea96c7a73f7dc4539b96d2f"
+  },
+  {
+    "number": 21,
+    "id": "layered_vessel",
+    "asset": "Assets/Resources/ItemIcons/layered_vessel.png",
+    "sha256": "ff3b4be8c1a26d1dd586003268cd3fbdb8e452d309d75b455c6e30fbc6d60124"
+  }
+]

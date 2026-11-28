@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using Necrocis;
-using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem.UI;
@@ -23,16 +22,6 @@ public class LevelUpStackChoiceUI : MonoBehaviour
     private static readonly Color32 PositiveValueColor = new Color32(143, 227, 136, 255);
     private static readonly Color32 ZeroValueColor = new Color32(193, 183, 183, 255);
     private static readonly Color32 NegativeValueColor = new Color32(255, 119, 119, 255);
-
-    private enum StackStatType
-    {
-        AttackPower,
-        AttackRange,
-        AttackSpeed,
-        Magic,
-        MoveSpeed,
-        MaxHealth
-    }
 
     [Header("References")]
     [SerializeField] private GameObject levelUpCanvas;
@@ -59,12 +48,13 @@ public class LevelUpStackChoiceUI : MonoBehaviour
     [SerializeField] private Sprite attackSpeedSprite;
     [SerializeField] private Sprite magicSprite;
     [SerializeField] private Sprite moveSpeedSprite;
-    [SerializeField] private Sprite maxHealthSprite;
+    [UnityEngine.Serialization.FormerlySerializedAs("healthCardFrame")]
+    [SerializeField] private Sprite cardFrame;
 
-    private readonly List<StackStatType> currentChoices = new List<StackStatType>(VisibleChoiceCount);
+    private readonly List<LevelUpRewardType> currentChoices = new List<LevelUpRewardType>(VisibleChoiceCount);
     private readonly Dictionary<Button, UnityEngine.Events.UnityAction> boundButtonActions = new Dictionary<Button, UnityEngine.Events.UnityAction>();
-    private readonly TMP_Text[] statValueTexts = new TMP_Text[VisibleChoiceCount];
-    private readonly TMP_Text[] statRangeTexts = new TMP_Text[VisibleChoiceCount];
+    private readonly Text[] statValueTexts = new Text[VisibleChoiceCount];
+    private readonly Text[] statRangeTexts = new Text[VisibleChoiceCount];
     private readonly Image[] statValueBadges = new Image[VisibleChoiceCount];
 
     private Canvas levelUpCanvasRoot;
@@ -73,6 +63,8 @@ public class LevelUpStackChoiceUI : MonoBehaviour
     private Vector3 authoredUIScale = Vector3.one;
     private bool selectionInProgress;
     private int selectionSerial;
+    private readonly LevelUpCardFace[] cardFaces = new LevelUpCardFace[VisibleChoiceCount];
+    private Sprite heartIcon;
 
     private void Awake()
     {
@@ -96,24 +88,36 @@ public class LevelUpStackChoiceUI : MonoBehaviour
     private void OnEnable()
     {
         LevelUpManager.OnLevelUp += ShowLevelUpChoices;
+        LevelUpManager.ChoicePresentationReset += ResetChoicePresentation;
         SceneManager.sceneLoaded += HandleSceneLoaded;
     }
 
     private void OnDisable()
     {
         LevelUpManager.OnLevelUp -= ShowLevelUpChoices;
+        LevelUpManager.ChoicePresentationReset -= ResetChoicePresentation;
         SceneManager.sceneLoaded -= HandleSceneLoaded;
         UnbindButtons();
         HideUI();
     }
 
-    private void HandleSceneLoaded(Scene _, LoadSceneMode __)
+    private void ResetChoicePresentation()
+    {
+        StopAllCoroutines();
+        selectionInProgress = false;
+        HideUI();
+    }
+
+    private void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         RefreshUIContext();
+        if (scene.name != SceneLoader.SCENE_MAIN_MENU && !SaveService.IsRestorePending && LevelUpManager.HasOpenStatChoice)
+            ShowLevelUpChoices();
     }
 
     private void Update()
     {
+        if (!SaveService.IsRestorePending) LevelUpManager.ResumeChoicePresentation();
         if (stackChoicePanel == null || !stackChoicePanel.activeInHierarchy || selectionInProgress || inputScope?.CanInteract != true)
         {
             return;
@@ -143,12 +147,18 @@ public class LevelUpStackChoiceUI : MonoBehaviour
         }
 
         currentChoices.Clear();
-        currentChoices.AddRange(LevelUpChoiceService.BuildChoices().Select(type=>(StackStatType)System.Enum.Parse(typeof(StackStatType),type.ToString())));
+        currentChoices.AddRange(LevelUpManager.GetStatChoices(LevelUpChoiceService.BuildChoices));
         selectionInProgress = false;
         EnsureStatValueUI();
 
         LevelProgressionConfig config = LevelUpManager.Config;
         bool hasBioGamble = HasBioGamble(config);
+        if (cardFrame == null) cardFrame = Resources.Load<Sprite>("UI/Inventory/inventory_card");
+        if (heartIcon == null)
+        {
+            var hud = Object.FindFirstObjectByType<PlayerHeartUI>();
+            if (hud != null) heartIcon = hud.FullHeartSprite;
+        }
 
         for (int i = 0; i < statButtons.Length; i++)
         {
@@ -177,18 +187,18 @@ public class LevelUpStackChoiceUI : MonoBehaviour
                 continue;
             }
 
-            Sprite sprite = GetSprite(currentChoices[i]);
-            if (sprite != null)
-            {
-                image.sprite = sprite;
-            }
+            image.sprite = cardFrame;
             image.preserveAspect = true;
-
+            if (cardFaces[i] == null) cardFaces[i] = LevelUpCardFace.Create(button.transform);
+            cardFaces[i].Show(currentChoices[i], heartIcon, GetStatArtwork(currentChoices[i]));
             UpdateStatValueDisplay(i, currentChoices[i], config, hasBioGamble);
         }
 
         ShowUI();
     }
+
+    private static bool IsHealthReward(LevelUpRewardType type) =>
+        type == LevelUpRewardType.MaxHealth || type == LevelUpRewardType.RestoreHealth;
 
     private void SelectChoice(int index)
     {
@@ -209,14 +219,20 @@ public class LevelUpStackChoiceUI : MonoBehaviour
             return;
         }
 
+        var recipient = GrowthChoiceBindings.ResolveRecipient?.Invoke();
+        if (!LevelUpManager.HasOpenStatChoice || recipient == null || !recipient.IsAvailable) return;
         PlayStatSelectionSfx(currentChoices[index]);
         selectionInProgress = true;
         SetButtonsInteractable(false);
 
-        int? bioGambleResult = ApplyStat(currentChoices[index]);
-        LevelUpChoiceService.RecordSelection(ToCharacterStatType(currentChoices[index]));
+        int? bioGambleResult = null;
+        recipient.CommitGrowthChoice(() =>
+        {
+            bioGambleResult = ApplyStat(currentChoices[index], recipient);
+            LevelUpChoiceService.RecordSelection(currentChoices[index]);
+        });
 
-        if (bioGambleResult.HasValue)
+        if (bioGambleResult.HasValue && !IsHealthReward(currentChoices[index]))
         {
             ShowBioGambleResult(index, bioGambleResult.Value);
             StartCoroutine(CompleteBioGambleSelectionAfterReveal());
@@ -253,32 +269,27 @@ public class LevelUpStackChoiceUI : MonoBehaviour
         selectionInProgress = false;
     }
 
-    private int? ApplyStat(StackStatType statType)
+    private int? ApplyStat(LevelUpRewardType statType, IPlayerGrowthRecipient recipient)
     {
-        IPlayerGrowthRecipient recipient = GrowthChoiceBindings.ResolveRecipient?.Invoke();
-        if (recipient == null || !recipient.IsAvailable)
-        {
-            Debug.LogWarning("[LevelUpStackChoiceUI] PlayerStats instance not found.");
-            return null;
-        }
         string source = $"LevelUpStackChoiceUI_{statType}_{selectionSerial++}";
         bool ownsBioGamble = GrowthChoiceBindings.OwnsBioGamble?.Invoke(recipient) ?? false;
-        return LevelUpChoiceService.ApplyChoiceTo(recipient,ownsBioGamble,LevelUpManager.Config,ToCharacterStatType(statType),source,LevelUpManager.RecordResolvedModifier);
+        return LevelUpChoiceService.ApplyRewardTo(recipient,ownsBioGamble,LevelUpManager.Config,statType,source,LevelUpManager.RecordResolvedModifier);
     }
 
     private static bool HasBioGamble(LevelProgressionConfig config)
         => config != null && config.bioGambleEnabled && (GrowthChoiceBindings.AnyPlayerOwnsBioGamble?.Invoke() ?? false);
 
-    private static void PlayStatSelectionSfx(StackStatType statType)
+    private static void PlayStatSelectionSfx(LevelUpRewardType statType)
     {
         string soundKey = statType switch
         {
-            StackStatType.AttackPower => "StatAttackPowerSelect",
-            StackStatType.AttackRange => "StatAttackRangeSelect",
-            StackStatType.AttackSpeed => "StatAttackRangeSelect",
-            StackStatType.Magic => "StatMagicSelect",
-            StackStatType.MoveSpeed => "StatMoveSpeedSelect",
-            StackStatType.MaxHealth => "StatHealthSelect",
+            LevelUpRewardType.AttackPower => "StatAttackPowerSelect",
+            LevelUpRewardType.AttackRange => "StatAttackRangeSelect",
+            LevelUpRewardType.AttackSpeed => "StatAttackRangeSelect",
+            LevelUpRewardType.Magic => "StatMagicSelect",
+            LevelUpRewardType.MoveSpeed => "StatMoveSpeedSelect",
+            LevelUpRewardType.MaxHealth => "StatHealthSelect",
+            LevelUpRewardType.RestoreHealth => "StatHealthSelect",
             _ => "UISelect"
         };
 
@@ -337,96 +348,80 @@ public class LevelUpStackChoiceUI : MonoBehaviour
             badgeOutline.effectDistance = new Vector2(1f, -1f);
             badgeOutline.useGraphicAlpha = true;
 
-            TMP_Text valueText = FindOrCreateBadgeText(
-                badgeRect,
-                "Value",
-                new Vector2(0f, 0.30f),
-                Vector2.one,
-                22f,
-                12f);
-            TMP_Text rangeText = FindOrCreateBadgeText(
-                badgeRect,
-                "Range",
-                Vector2.zero,
-                new Vector2(1f, 0.40f),
-                8f,
-                5f);
-
-            badgeObject.transform.SetAsLastSibling();
             statValueBadges[i] = badgeImage;
-            statValueTexts[i] = valueText;
-            statRangeTexts[i] = rangeText;
+            statValueTexts[i] = BadgeText(badgeRect, "Value", 18, 12);
+            statRangeTexts[i] = BadgeText(badgeRect, "Range", 8, 5);
+            badgeObject.transform.SetAsLastSibling();
         }
     }
 
-    private static TMP_Text FindOrCreateBadgeText(
-        RectTransform parent,
-        string childName,
-        Vector2 anchorMin,
-        Vector2 anchorMax,
-        float maxFontSize,
-        float minFontSize)
+    private static Text BadgeText(RectTransform badge, string name, int size, int minimum)
     {
-        Transform existing = parent.Find(childName);
-        GameObject textObject;
-        if (existing != null)
+        var region = badge.Find(name) as RectTransform;
+        if (region == null)
         {
-            textObject = existing.gameObject;
+            region = (RectTransform)new GameObject(name, typeof(RectTransform)).transform;
+            region.gameObject.layer = badge.gameObject.layer;
+            region.SetParent(badge, false);
         }
         else
         {
-            textObject = new GameObject(childName, typeof(RectTransform), typeof(TextMeshProUGUI));
-            textObject.layer = parent.gameObject.layer;
-            textObject.transform.SetParent(parent, false);
+            var existing = region.GetComponentInChildren<Text>(true);
+            if (existing != null) return existing;
+            var obsolete = region.GetComponent<Graphic>();
+            if (obsolete != null) obsolete.enabled = false;
         }
+        return LevelUpCardFace.CreateText(region, size, minimum);
+    }
 
-        RectTransform rect = textObject.GetComponent<RectTransform>();
-        rect.anchorMin = anchorMin;
-        rect.anchorMax = anchorMax;
-        rect.anchoredPosition = Vector2.zero;
-        rect.sizeDelta = Vector2.zero;
-        rect.localScale = Vector3.one;
-
-        TMP_Text text = textObject.GetComponent<TMP_Text>();
-        text.alignment = TextAlignmentOptions.Center;
-        text.fontStyle = FontStyles.Bold;
-        text.enableAutoSizing = true;
-        text.fontSizeMin = minFontSize;
-        text.fontSizeMax = maxFontSize;
-        text.textWrappingMode = TextWrappingModes.NoWrap;
-        text.overflowMode = TextOverflowModes.Overflow;
-        text.raycastTarget = false;
-        text.outlineColor = new Color32(30, 13, 18, 255);
-        text.outlineWidth = 0.18f;
-        return text;
+    private static void SetBadgeLayout(Text value, Text range, bool twoLines)
+    {
+        var main = (RectTransform)value.transform.parent;
+        var sub = (RectTransform)range.transform.parent;
+        main.anchorMin = new Vector2(.025f, twoLines ? .32f : 0f);
+        main.anchorMax = new Vector2(.975f, 1f);
+        main.offsetMin = main.offsetMax = Vector2.zero;
+        sub.anchorMin = new Vector2(.02f, 0f);
+        sub.anchorMax = new Vector2(.98f, .32f);
+        sub.offsetMin = sub.offsetMax = Vector2.zero;
+        sub.gameObject.SetActive(twoLines);
     }
 
     private void UpdateStatValueDisplay(
         int index,
-        StackStatType statType,
+        LevelUpRewardType statType,
         LevelProgressionConfig config,
         bool hasBioGamble)
     {
-        if (!TryGetStatValueUI(index, out Image badge, out TMP_Text valueText, out TMP_Text rangeText))
+        if (!TryGetStatValueUI(index, out Image badge, out Text valueText, out Text rangeText))
         {
             return;
         }
 
+        // The same button may show a health reward now and a numeric stat next time.
+        bool healthReward = IsHealthReward(statType);
+        bool showValue = !healthReward || hasBioGamble;
+        badge.gameObject.SetActive(showValue);
+        if (!showValue)
+        {
+            valueText.text = rangeText.text = string.Empty;
+            return;
+        }
+
+        SetBadgeLayout(valueText, rangeText, hasBioGamble && !healthReward);
         if (hasBioGamble)
         {
-            int minDelta = config.bioGambleMinDelta;
-            int maxDelta = Mathf.Max(minDelta, config.bioGambleMaxDelta);
             badge.color = BioGambleBadgeColor;
             valueText.text = "?";
             valueText.color = UnknownValueColor;
-            rangeText.text = "x1 / x2 (30%)";
+            rangeText.text = healthReward ? string.Empty : "x0 / x1 / x2";
             rangeText.color = NormalValueColor;
             return;
         }
 
         float displayedValue = 1f;
         bool isPercent = false;
-        CharacterStatType characterStatType = ToCharacterStatType(statType);
+        CharacterStatType characterStatType = (CharacterStatType)statType;
         if (config != null && config.TryGetLevelUpStatValue(characterStatType, out LevelUpStatValueConfig valueConfig))
         {
             displayedValue = valueConfig.value;
@@ -441,12 +436,13 @@ public class LevelUpStackChoiceUI : MonoBehaviour
 
     private void ShowBioGambleResult(int selectedIndex, int result)
     {
-        if (!TryGetStatValueUI(selectedIndex, out Image badge, out TMP_Text valueText, out TMP_Text rangeText))
+        if (!TryGetStatValueUI(selectedIndex, out Image badge, out Text valueText, out Text rangeText))
         {
             return;
         }
 
         badge.color = BioGambleBadgeColor;
+        SetBadgeLayout(valueText, rangeText, false);
         valueText.text = $"x{result}";
         valueText.color = result > 0
             ? PositiveValueColor
@@ -456,7 +452,7 @@ public class LevelUpStackChoiceUI : MonoBehaviour
         rangeText.text = string.Empty;
     }
 
-    private bool TryGetStatValueUI(int index, out Image badge, out TMP_Text valueText, out TMP_Text rangeText)
+    private bool TryGetStatValueUI(int index, out Image badge, out Text valueText, out Text rangeText)
     {
         badge = null;
         valueText = null;
@@ -866,16 +862,15 @@ public class LevelUpStackChoiceUI : MonoBehaviour
         }
     }
 
-    private Sprite GetSprite(StackStatType statType)
+    private Sprite GetStatArtwork(LevelUpRewardType statType)
     {
         return statType switch
         {
-            StackStatType.AttackPower => attackPowerSprite,
-            StackStatType.AttackRange => attackRangeSprite,
-            StackStatType.AttackSpeed => attackSpeedSprite,
-            StackStatType.Magic => magicSprite,
-            StackStatType.MoveSpeed => moveSpeedSprite,
-            StackStatType.MaxHealth => maxHealthSprite,
+            LevelUpRewardType.AttackPower => attackPowerSprite,
+            LevelUpRewardType.AttackRange => attackRangeSprite,
+            LevelUpRewardType.AttackSpeed => attackSpeedSprite,
+            LevelUpRewardType.Magic => magicSprite,
+            LevelUpRewardType.MoveSpeed => moveSpeedSprite,
             _ => null
         };
     }
@@ -937,17 +932,4 @@ public class LevelUpStackChoiceUI : MonoBehaviour
         return null;
     }
 
-    private static CharacterStatType ToCharacterStatType(StackStatType statType)
-    {
-        return statType switch
-        {
-            StackStatType.AttackPower => CharacterStatType.AttackPower,
-            StackStatType.AttackRange => CharacterStatType.AttackRange,
-            StackStatType.AttackSpeed => CharacterStatType.AttackSpeed,
-            StackStatType.Magic => CharacterStatType.Magic,
-            StackStatType.MoveSpeed => CharacterStatType.MoveSpeed,
-            StackStatType.MaxHealth => CharacterStatType.MaxHealth,
-            _ => CharacterStatType.MaxHealth
-        };
-    }
 }

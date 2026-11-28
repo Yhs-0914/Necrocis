@@ -1,0 +1,4434 @@
+{
+    "status": "PASS",
+    "failure": "",
+    "unityVersion": "6000.3.9f1",
+    "projectRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+    "saveRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first/tmp/heartField-saves-c5c6e01590a34361a893a9f40fb47914",
+    "menuFrame": 6,
+    "hubFrame": 252,
+    "finalFrame": 282,
+    "checks": [
+        "actual MainMenu scene is active",
+        "fresh isolated save has no continue slot",
+        "New Game opens difficulty selection",
+        "Hub advances at least 30 frames",
+        "exactly one active player",
+        "Normal session restoration completed",
+        "open 064 reward",
+        "selected actual heart reward",
+        "four Q and four W hits on the same terrain BCell: 8",
+        "native hit and HP at stage 0 actual Q 10",
+        "actual target hit damage after HP change expected=10 actual=10",
+        "native hit and HP at stage 0 actual W 10",
+        "actual target hit damage after HP change expected=10 actual=10",
+        "native hit and HP at stage 1 actual Q 5",
+        "actual target hit damage after HP change expected=11.5 actual=11.5",
+        "native hit and HP at stage 1 actual W 5",
+        "actual target hit damage after HP change expected=11.5 actual=11.5",
+        "native hit and HP at stage 2 actual Q 1",
+        "actual target hit damage after HP change expected=12.7 actual=12.7",
+        "native hit and HP at stage 2 actual W 1",
+        "actual target hit damage after HP change expected=12.7 actual=12.7",
+        "native hit and HP at stage 3 actual Q 3",
+        "actual target hit damage after HP change expected=12.1 actual=12.1",
+        "native hit and HP at stage 3 actual W 3",
+        "actual target hit damage after HP change expected=12.1 actual=12.1",
+        "separate Q and W ledgers each settled 46 HP expected=92 actual=92",
+        "native player height"
+    ],
+    "consoleErrors": [],
+    "captures": [],
+    "entryHeightAboveTerrain": -1.999962329864502,
+    "hudX": 21,
+    "hudY": 21,
+    "hudWidth": 489,
+    "hudHeight": 102,
+    "frames": [
+        {
+            "frame": 0,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 1000.0,
+            "damage": 10.0,
+            "seconds": 0.01666666753590107,
+            "hearts": "22222"
+        },
+        {
+            "frame": 1,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 1000.0,
+            "damage": 10.0,
+            "seconds": 0.03333333507180214,
+            "hearts": "22222"
+        },
+        {
+            "frame": 2,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 1000.0,
+            "damage": 10.0,
+            "seconds": 0.05000000074505806,
+            "hearts": "22222"
+        },
+        {
+            "frame": 3,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 1000.0,
+            "damage": 10.0,
+            "seconds": 0.06666667014360428,
+            "hearts": "22222"
+        },
+        {
+            "frame": 4,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 1000.0,
+            "damage": 10.0,
+            "seconds": 0.0833333358168602,
+            "hearts": "22222"
+        },
+        {
+            "frame": 5,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 1000.0,
+            "damage": 10.0,
+            "seconds": 0.10000000149011612,
+            "hearts": "22222"
+        },
+        {
+            "frame": 6,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 1000.0,
+            "damage": 10.0,
+            "seconds": 0.11666666716337204,
+            "hearts": "22222"
+        },
+        {
+            "frame": 7,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 1000.0,
+            "damage": 10.0,
+            "seconds": 0.13333334028720857,
+            "hearts": "22222"
+        },
+        {
+            "frame": 8,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 1000.0,
+            "damage": 10.0,
+            "seconds": 0.15000000596046449,
+            "hearts": "22222"
+        },
+        {
+            "frame": 9,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 1000.0,
+            "damage": 10.0,
+            "seconds": 0.1666666716337204,
+            "hearts": "22222"
+        },
+        {
+            "frame": 10,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 1000.0,
+            "damage": 10.0,
+            "seconds": 0.18333333730697633,
+            "hearts": "22222"
+        },
+        {
+            "frame": 11,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 1000.0,
+            "damage": 10.0,
+            "seconds": 0.20000000298023225,
+            "hearts": "22222"
+        },
+        {
+            "frame": 12,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 1000.0,
+            "damage": 10.0,
+            "seconds": 0.21666666865348817,
+            "hearts": "22222"
+        },
+        {
+            "frame": 13,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 1000.0,
+            "damage": 10.0,
+            "seconds": 0.23333333432674409,
+            "hearts": "22222"
+        },
+        {
+            "frame": 14,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 1000.0,
+            "damage": 10.0,
+            "seconds": 0.25,
+            "hearts": "22222"
+        },
+        {
+            "frame": 15,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 1000.0,
+            "damage": 10.0,
+            "seconds": 0.2666666805744171,
+            "hearts": "22222"
+        },
+        {
+            "frame": 16,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 1000.0,
+            "damage": 10.0,
+            "seconds": 0.28333333134651186,
+            "hearts": "22222"
+        },
+        {
+            "frame": 17,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 1000.0,
+            "damage": 10.0,
+            "seconds": 0.30000001192092898,
+            "hearts": "22222"
+        },
+        {
+            "frame": 18,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 1000.0,
+            "damage": 10.0,
+            "seconds": 0.3166666626930237,
+            "hearts": "22222"
+        },
+        {
+            "frame": 19,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 1000.0,
+            "damage": 10.0,
+            "seconds": 0.3333333432674408,
+            "hearts": "22222"
+        },
+        {
+            "frame": 20,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 1000.0,
+            "damage": 10.0,
+            "seconds": 0.3499999940395355,
+            "hearts": "22222"
+        },
+        {
+            "frame": 21,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 1000.0,
+            "damage": 10.0,
+            "seconds": 0.36666667461395266,
+            "hearts": "22222"
+        },
+        {
+            "frame": 22,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 1000.0,
+            "damage": 10.0,
+            "seconds": 0.38333332538604739,
+            "hearts": "22222"
+        },
+        {
+            "frame": 23,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 1000.0,
+            "damage": 10.0,
+            "seconds": 0.4000000059604645,
+            "hearts": "22222"
+        },
+        {
+            "frame": 24,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 1000.0,
+            "damage": 10.0,
+            "seconds": 0.4166666567325592,
+            "hearts": "22222"
+        },
+        {
+            "frame": 25,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 1000.0,
+            "damage": 10.0,
+            "seconds": 0.4333333373069763,
+            "hearts": "22222"
+        },
+        {
+            "frame": 26,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 1000.0,
+            "damage": 10.0,
+            "seconds": 0.44999998807907107,
+            "hearts": "22222"
+        },
+        {
+            "frame": 27,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 1000.0,
+            "damage": 10.0,
+            "seconds": 0.46666666865348818,
+            "hearts": "22222"
+        },
+        {
+            "frame": 28,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 1000.0,
+            "damage": 10.0,
+            "seconds": 0.4833333194255829,
+            "hearts": "22222"
+        },
+        {
+            "frame": 29,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 1000.0,
+            "damage": 10.0,
+            "seconds": 0.5,
+            "hearts": "22222"
+        },
+        {
+            "frame": 30,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 1000.0,
+            "damage": 10.0,
+            "seconds": 0.5166666507720947,
+            "hearts": "22222"
+        },
+        {
+            "frame": 31,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 1000.0,
+            "damage": 10.0,
+            "seconds": 0.5333333611488342,
+            "hearts": "22222"
+        },
+        {
+            "frame": 32,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 1000.0,
+            "damage": 10.0,
+            "seconds": 0.550000011920929,
+            "hearts": "22222"
+        },
+        {
+            "frame": 33,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 1000.0,
+            "damage": 10.0,
+            "seconds": 0.5666666626930237,
+            "hearts": "22222"
+        },
+        {
+            "frame": 34,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 1000.0,
+            "damage": 10.0,
+            "seconds": 0.5833333134651184,
+            "hearts": "22222"
+        },
+        {
+            "frame": 35,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 1000.0,
+            "damage": 10.0,
+            "seconds": 0.6000000238418579,
+            "hearts": "22222"
+        },
+        {
+            "frame": 36,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 1000.0,
+            "damage": 10.0,
+            "seconds": 0.6166666746139526,
+            "hearts": "22222"
+        },
+        {
+            "frame": 37,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 1000.0,
+            "damage": 10.0,
+            "seconds": 0.6333333253860474,
+            "hearts": "22222"
+        },
+        {
+            "frame": 38,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 990.0,
+            "damage": 10.0,
+            "seconds": 0.6499999761581421,
+            "hearts": "22222"
+        },
+        {
+            "frame": 39,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 990.0,
+            "damage": 10.0,
+            "seconds": 0.6666666865348816,
+            "hearts": "22222"
+        },
+        {
+            "frame": 40,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 990.0,
+            "damage": 10.0,
+            "seconds": 0.6833333373069763,
+            "hearts": "22222"
+        },
+        {
+            "frame": 41,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 990.0,
+            "damage": 10.0,
+            "seconds": 0.699999988079071,
+            "hearts": "22222"
+        },
+        {
+            "frame": 42,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 990.0,
+            "damage": 10.0,
+            "seconds": 0.7166666388511658,
+            "hearts": "22222"
+        },
+        {
+            "frame": 43,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 990.0,
+            "damage": 10.0,
+            "seconds": 0.7333333492279053,
+            "hearts": "22222"
+        },
+        {
+            "frame": 44,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 990.0,
+            "damage": 10.0,
+            "seconds": 0.75,
+            "hearts": "22222"
+        },
+        {
+            "frame": 45,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 990.0,
+            "damage": 10.0,
+            "seconds": 0.7666666507720947,
+            "hearts": "22222"
+        },
+        {
+            "frame": 46,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 990.0,
+            "damage": 10.0,
+            "seconds": 0.7833333611488342,
+            "hearts": "22222"
+        },
+        {
+            "frame": 47,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 990.0,
+            "damage": 10.0,
+            "seconds": 0.800000011920929,
+            "hearts": "22222"
+        },
+        {
+            "frame": 48,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 990.0,
+            "damage": 10.0,
+            "seconds": 0.8166666626930237,
+            "hearts": "22222"
+        },
+        {
+            "frame": 49,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 990.0,
+            "damage": 10.0,
+            "seconds": 0.8333333134651184,
+            "hearts": "22222"
+        },
+        {
+            "frame": 50,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 990.0,
+            "damage": 10.0,
+            "seconds": 0.8500000238418579,
+            "hearts": "22222"
+        },
+        {
+            "frame": 51,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 990.0,
+            "damage": 10.0,
+            "seconds": 0.8666666746139526,
+            "hearts": "22222"
+        },
+        {
+            "frame": 52,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 990.0,
+            "damage": 10.0,
+            "seconds": 0.8833333253860474,
+            "hearts": "22222"
+        },
+        {
+            "frame": 53,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 990.0,
+            "damage": 10.0,
+            "seconds": 0.8999999761581421,
+            "hearts": "22222"
+        },
+        {
+            "frame": 54,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 990.0,
+            "damage": 10.0,
+            "seconds": 0.9166666865348816,
+            "hearts": "22222"
+        },
+        {
+            "frame": 55,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 990.0,
+            "damage": 10.0,
+            "seconds": 0.9333333373069763,
+            "hearts": "22222"
+        },
+        {
+            "frame": 56,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 990.0,
+            "damage": 10.0,
+            "seconds": 0.949999988079071,
+            "hearts": "22222"
+        },
+        {
+            "frame": 57,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 990.0,
+            "damage": 10.0,
+            "seconds": 0.9666666388511658,
+            "hearts": "22222"
+        },
+        {
+            "frame": 58,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 990.0,
+            "damage": 10.0,
+            "seconds": 0.9833333492279053,
+            "hearts": "22222"
+        },
+        {
+            "frame": 59,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 990.0,
+            "damage": 10.0,
+            "seconds": 1.0,
+            "hearts": "22222"
+        },
+        {
+            "frame": 60,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 990.0,
+            "damage": 10.0,
+            "seconds": 1.0166666507720948,
+            "hearts": "22222"
+        },
+        {
+            "frame": 61,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 990.0,
+            "damage": 10.0,
+            "seconds": 1.0333333015441895,
+            "hearts": "22222"
+        },
+        {
+            "frame": 62,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 990.0,
+            "damage": 10.0,
+            "seconds": 1.0499999523162842,
+            "hearts": "22222"
+        },
+        {
+            "frame": 63,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 990.0,
+            "damage": 10.0,
+            "seconds": 1.0666667222976685,
+            "hearts": "22222"
+        },
+        {
+            "frame": 64,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 990.0,
+            "damage": 10.0,
+            "seconds": 1.0833333730697632,
+            "hearts": "22222"
+        },
+        {
+            "frame": 65,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 990.0,
+            "damage": 10.0,
+            "seconds": 1.100000023841858,
+            "hearts": "22222"
+        },
+        {
+            "frame": 66,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 990.0,
+            "damage": 10.0,
+            "seconds": 1.1166666746139527,
+            "hearts": "22222"
+        },
+        {
+            "frame": 67,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 990.0,
+            "damage": 10.0,
+            "seconds": 1.1333333253860474,
+            "hearts": "22222"
+        },
+        {
+            "frame": 68,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 990.0,
+            "damage": 10.0,
+            "seconds": 1.149999976158142,
+            "hearts": "22222"
+        },
+        {
+            "frame": 69,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 990.0,
+            "damage": 10.0,
+            "seconds": 1.1666666269302369,
+            "hearts": "22222"
+        },
+        {
+            "frame": 70,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 990.0,
+            "damage": 10.0,
+            "seconds": 1.1833332777023316,
+            "hearts": "22222"
+        },
+        {
+            "frame": 71,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 990.0,
+            "damage": 10.0,
+            "seconds": 1.2000000476837159,
+            "hearts": "22222"
+        },
+        {
+            "frame": 72,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 990.0,
+            "damage": 10.0,
+            "seconds": 1.2166666984558106,
+            "hearts": "22222"
+        },
+        {
+            "frame": 73,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 990.0,
+            "damage": 10.0,
+            "seconds": 1.2333333492279053,
+            "hearts": "22222"
+        },
+        {
+            "frame": 74,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 990.0,
+            "damage": 10.0,
+            "seconds": 1.25,
+            "hearts": "22222"
+        },
+        {
+            "frame": 75,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 990.0,
+            "damage": 10.0,
+            "seconds": 1.2666666507720948,
+            "hearts": "22222"
+        },
+        {
+            "frame": 76,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 990.0,
+            "damage": 10.0,
+            "seconds": 1.2833333015441895,
+            "hearts": "22222"
+        },
+        {
+            "frame": 77,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 990.0,
+            "damage": 10.0,
+            "seconds": 1.2999999523162842,
+            "hearts": "22222"
+        },
+        {
+            "frame": 78,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 990.0,
+            "damage": 10.0,
+            "seconds": 1.3166667222976685,
+            "hearts": "22222"
+        },
+        {
+            "frame": 79,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 990.0,
+            "damage": 10.0,
+            "seconds": 1.3333333730697632,
+            "hearts": "22222"
+        },
+        {
+            "frame": 80,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 990.0,
+            "damage": 10.0,
+            "seconds": 1.350000023841858,
+            "hearts": "22222"
+        },
+        {
+            "frame": 81,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 990.0,
+            "damage": 10.0,
+            "seconds": 1.3666666746139527,
+            "hearts": "22222"
+        },
+        {
+            "frame": 82,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 10.0,
+            "seconds": 1.3833333253860474,
+            "hearts": "22222"
+        },
+        {
+            "frame": 83,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 10.0,
+            "seconds": 1.399999976158142,
+            "hearts": "22222"
+        },
+        {
+            "frame": 84,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 10.0,
+            "seconds": 1.4166666269302369,
+            "hearts": "22222"
+        },
+        {
+            "frame": 85,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 10.0,
+            "seconds": 1.4333332777023316,
+            "hearts": "22222"
+        },
+        {
+            "frame": 86,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 10.0,
+            "seconds": 1.4500000476837159,
+            "hearts": "22222"
+        },
+        {
+            "frame": 87,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 10.0,
+            "seconds": 1.4666666984558106,
+            "hearts": "22222"
+        },
+        {
+            "frame": 88,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 10.0,
+            "seconds": 1.4833333492279053,
+            "hearts": "22222"
+        },
+        {
+            "frame": 89,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 10.0,
+            "seconds": 1.5,
+            "hearts": "22222"
+        },
+        {
+            "frame": 90,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 10.0,
+            "seconds": 1.5166666507720948,
+            "hearts": "22222"
+        },
+        {
+            "frame": 91,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 10.0,
+            "seconds": 1.5333333015441895,
+            "hearts": "22222"
+        },
+        {
+            "frame": 92,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 10.0,
+            "seconds": 1.5499999523162842,
+            "hearts": "22222"
+        },
+        {
+            "frame": 93,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 10.0,
+            "seconds": 1.5666667222976685,
+            "hearts": "22222"
+        },
+        {
+            "frame": 94,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 10.0,
+            "seconds": 1.5833333730697632,
+            "hearts": "22222"
+        },
+        {
+            "frame": 95,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 10.0,
+            "seconds": 1.600000023841858,
+            "hearts": "22222"
+        },
+        {
+            "frame": 96,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 10.0,
+            "seconds": 1.6166666746139527,
+            "hearts": "22222"
+        },
+        {
+            "frame": 97,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 10.0,
+            "seconds": 1.6333333253860474,
+            "hearts": "22222"
+        },
+        {
+            "frame": 98,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 10.0,
+            "seconds": 1.649999976158142,
+            "hearts": "22222"
+        },
+        {
+            "frame": 99,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 10.0,
+            "seconds": 1.6666666269302369,
+            "hearts": "22222"
+        },
+        {
+            "frame": 100,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 10.0,
+            "seconds": 1.6833332777023316,
+            "hearts": "22222"
+        },
+        {
+            "frame": 101,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 10.0,
+            "seconds": 1.7000000476837159,
+            "hearts": "22222"
+        },
+        {
+            "frame": 102,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 10.0,
+            "seconds": 1.7166666984558106,
+            "hearts": "22222"
+        },
+        {
+            "frame": 103,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 10.0,
+            "seconds": 1.7333333492279053,
+            "hearts": "22222"
+        },
+        {
+            "frame": 104,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 10.0,
+            "seconds": 1.75,
+            "hearts": "22222"
+        },
+        {
+            "frame": 105,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 10.0,
+            "seconds": 1.7666666507720948,
+            "hearts": "22222"
+        },
+        {
+            "frame": 106,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 10.0,
+            "seconds": 1.7833333015441895,
+            "hearts": "22222"
+        },
+        {
+            "frame": 107,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 10.0,
+            "seconds": 1.7999999523162842,
+            "hearts": "22222"
+        },
+        {
+            "frame": 108,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 10.0,
+            "seconds": 1.8166667222976685,
+            "hearts": "22222"
+        },
+        {
+            "frame": 109,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 10.0,
+            "seconds": 1.8333333730697632,
+            "hearts": "22222"
+        },
+        {
+            "frame": 110,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 10.0,
+            "seconds": 1.850000023841858,
+            "hearts": "22222"
+        },
+        {
+            "frame": 111,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 10.0,
+            "seconds": 1.8666666746139527,
+            "hearts": "22222"
+        },
+        {
+            "frame": 112,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 10.0,
+            "seconds": 1.8833333253860474,
+            "hearts": "22222"
+        },
+        {
+            "frame": 113,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 10.0,
+            "seconds": 1.899999976158142,
+            "hearts": "22222"
+        },
+        {
+            "frame": 114,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 10.0,
+            "seconds": 1.9166666269302369,
+            "hearts": "22222"
+        },
+        {
+            "frame": 115,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 10.0,
+            "seconds": 1.9333332777023316,
+            "hearts": "22222"
+        },
+        {
+            "frame": 116,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 10.0,
+            "seconds": 1.9500000476837159,
+            "hearts": "22222"
+        },
+        {
+            "frame": 117,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 10.0,
+            "seconds": 1.9666666984558106,
+            "hearts": "22222"
+        },
+        {
+            "frame": 118,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 10.0,
+            "seconds": 1.9833333492279053,
+            "hearts": "22222"
+        },
+        {
+            "frame": 119,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 10.0,
+            "seconds": 2.0,
+            "hearts": "22222"
+        },
+        {
+            "frame": 120,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 10.0,
+            "seconds": 2.0166666507720949,
+            "hearts": "22222"
+        },
+        {
+            "frame": 121,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 10.0,
+            "seconds": 2.0333333015441896,
+            "hearts": "22222"
+        },
+        {
+            "frame": 122,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 10.0,
+            "seconds": 2.049999952316284,
+            "hearts": "22222"
+        },
+        {
+            "frame": 123,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 10.0,
+            "seconds": 2.066666603088379,
+            "hearts": "22222"
+        },
+        {
+            "frame": 124,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 10.0,
+            "seconds": 2.0833332538604738,
+            "hearts": "22222"
+        },
+        {
+            "frame": 125,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 10.0,
+            "seconds": 2.0999999046325685,
+            "hearts": "22222"
+        },
+        {
+            "frame": 126,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 10.0,
+            "seconds": 2.116666555404663,
+            "hearts": "22222"
+        },
+        {
+            "frame": 127,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 10.0,
+            "seconds": 2.133333444595337,
+            "hearts": "22222"
+        },
+        {
+            "frame": 128,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 10.0,
+            "seconds": 2.1500000953674318,
+            "hearts": "22222"
+        },
+        {
+            "frame": 129,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 10.0,
+            "seconds": 2.1666667461395265,
+            "hearts": "22222"
+        },
+        {
+            "frame": 130,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 10.0,
+            "seconds": 2.183333396911621,
+            "hearts": "22222"
+        },
+        {
+            "frame": 131,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 10.0,
+            "seconds": 2.200000047683716,
+            "hearts": "22222"
+        },
+        {
+            "frame": 132,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 10.0,
+            "seconds": 2.2166666984558107,
+            "hearts": "22222"
+        },
+        {
+            "frame": 133,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 10.0,
+            "seconds": 2.2333333492279054,
+            "hearts": "22222"
+        },
+        {
+            "frame": 134,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 10.0,
+            "seconds": 2.25,
+            "hearts": "22222"
+        },
+        {
+            "frame": 135,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 10.0,
+            "seconds": 2.2666666507720949,
+            "hearts": "22222"
+        },
+        {
+            "frame": 136,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 10.0,
+            "seconds": 2.2833333015441896,
+            "hearts": "22222"
+        },
+        {
+            "frame": 137,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 10.0,
+            "seconds": 2.299999952316284,
+            "hearts": "22222"
+        },
+        {
+            "frame": 138,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 10.0,
+            "seconds": 2.316666603088379,
+            "hearts": "22222"
+        },
+        {
+            "frame": 139,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 10.0,
+            "seconds": 2.3333332538604738,
+            "hearts": "22222"
+        },
+        {
+            "frame": 140,
+            "hp": 10,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 10.0,
+            "seconds": 2.3499999046325685,
+            "hearts": "22222"
+        },
+        {
+            "frame": 141,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 11.5,
+            "seconds": 2.366666555404663,
+            "hearts": "22100"
+        },
+        {
+            "frame": 142,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 11.5,
+            "seconds": 2.383333444595337,
+            "hearts": "22100"
+        },
+        {
+            "frame": 143,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 11.5,
+            "seconds": 2.4000000953674318,
+            "hearts": "22100"
+        },
+        {
+            "frame": 144,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 11.5,
+            "seconds": 2.4166667461395265,
+            "hearts": "22100"
+        },
+        {
+            "frame": 145,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 11.5,
+            "seconds": 2.433333396911621,
+            "hearts": "22100"
+        },
+        {
+            "frame": 146,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 11.5,
+            "seconds": 2.450000047683716,
+            "hearts": "22100"
+        },
+        {
+            "frame": 147,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 11.5,
+            "seconds": 2.4666666984558107,
+            "hearts": "22100"
+        },
+        {
+            "frame": 148,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 11.5,
+            "seconds": 2.4833333492279054,
+            "hearts": "22100"
+        },
+        {
+            "frame": 149,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 11.5,
+            "seconds": 2.5,
+            "hearts": "22100"
+        },
+        {
+            "frame": 150,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 11.5,
+            "seconds": 2.5166666507720949,
+            "hearts": "22100"
+        },
+        {
+            "frame": 151,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 11.5,
+            "seconds": 2.5333333015441896,
+            "hearts": "22100"
+        },
+        {
+            "frame": 152,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 11.5,
+            "seconds": 2.549999952316284,
+            "hearts": "22100"
+        },
+        {
+            "frame": 153,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 11.5,
+            "seconds": 2.566666603088379,
+            "hearts": "22100"
+        },
+        {
+            "frame": 154,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 11.5,
+            "seconds": 2.5833332538604738,
+            "hearts": "22100"
+        },
+        {
+            "frame": 155,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 11.5,
+            "seconds": 2.5999999046325685,
+            "hearts": "22100"
+        },
+        {
+            "frame": 156,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 11.5,
+            "seconds": 2.616666555404663,
+            "hearts": "22100"
+        },
+        {
+            "frame": 157,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 980.0,
+            "damage": 11.5,
+            "seconds": 2.633333444595337,
+            "hearts": "22100"
+        },
+        {
+            "frame": 158,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 969.0,
+            "damage": 11.5,
+            "seconds": 2.6500000953674318,
+            "hearts": "22100"
+        },
+        {
+            "frame": 159,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 969.0,
+            "damage": 11.5,
+            "seconds": 2.6666667461395265,
+            "hearts": "22100"
+        },
+        {
+            "frame": 160,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 969.0,
+            "damage": 11.5,
+            "seconds": 2.683333396911621,
+            "hearts": "22100"
+        },
+        {
+            "frame": 161,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 969.0,
+            "damage": 11.5,
+            "seconds": 2.700000047683716,
+            "hearts": "22100"
+        },
+        {
+            "frame": 162,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 969.0,
+            "damage": 11.5,
+            "seconds": 2.7166666984558107,
+            "hearts": "22100"
+        },
+        {
+            "frame": 163,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 969.0,
+            "damage": 11.5,
+            "seconds": 2.7333333492279054,
+            "hearts": "22100"
+        },
+        {
+            "frame": 164,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 969.0,
+            "damage": 11.5,
+            "seconds": 2.75,
+            "hearts": "22100"
+        },
+        {
+            "frame": 165,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 969.0,
+            "damage": 11.5,
+            "seconds": 2.7666666507720949,
+            "hearts": "22100"
+        },
+        {
+            "frame": 166,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 969.0,
+            "damage": 11.5,
+            "seconds": 2.7833333015441896,
+            "hearts": "22100"
+        },
+        {
+            "frame": 167,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 969.0,
+            "damage": 11.5,
+            "seconds": 2.799999952316284,
+            "hearts": "22100"
+        },
+        {
+            "frame": 168,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 969.0,
+            "damage": 11.5,
+            "seconds": 2.816666603088379,
+            "hearts": "22100"
+        },
+        {
+            "frame": 169,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 969.0,
+            "damage": 11.5,
+            "seconds": 2.8333332538604738,
+            "hearts": "22100"
+        },
+        {
+            "frame": 170,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 969.0,
+            "damage": 11.5,
+            "seconds": 2.8499999046325685,
+            "hearts": "22100"
+        },
+        {
+            "frame": 171,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 969.0,
+            "damage": 11.5,
+            "seconds": 2.866666555404663,
+            "hearts": "22100"
+        },
+        {
+            "frame": 172,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 969.0,
+            "damage": 11.5,
+            "seconds": 2.883333444595337,
+            "hearts": "22100"
+        },
+        {
+            "frame": 173,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 969.0,
+            "damage": 11.5,
+            "seconds": 2.9000000953674318,
+            "hearts": "22100"
+        },
+        {
+            "frame": 174,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 969.0,
+            "damage": 11.5,
+            "seconds": 2.9166667461395265,
+            "hearts": "22100"
+        },
+        {
+            "frame": 175,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 969.0,
+            "damage": 11.5,
+            "seconds": 2.933333396911621,
+            "hearts": "22100"
+        },
+        {
+            "frame": 176,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 969.0,
+            "damage": 11.5,
+            "seconds": 2.950000047683716,
+            "hearts": "22100"
+        },
+        {
+            "frame": 177,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 969.0,
+            "damage": 11.5,
+            "seconds": 2.9666666984558107,
+            "hearts": "22100"
+        },
+        {
+            "frame": 178,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 969.0,
+            "damage": 11.5,
+            "seconds": 2.9833333492279054,
+            "hearts": "22100"
+        },
+        {
+            "frame": 179,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 969.0,
+            "damage": 11.5,
+            "seconds": 3.0,
+            "hearts": "22100"
+        },
+        {
+            "frame": 180,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 969.0,
+            "damage": 11.5,
+            "seconds": 3.0166666507720949,
+            "hearts": "22100"
+        },
+        {
+            "frame": 181,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 969.0,
+            "damage": 11.5,
+            "seconds": 3.0333333015441896,
+            "hearts": "22100"
+        },
+        {
+            "frame": 182,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 969.0,
+            "damage": 11.5,
+            "seconds": 3.049999952316284,
+            "hearts": "22100"
+        },
+        {
+            "frame": 183,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 969.0,
+            "damage": 11.5,
+            "seconds": 3.066666603088379,
+            "hearts": "22100"
+        },
+        {
+            "frame": 184,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 969.0,
+            "damage": 11.5,
+            "seconds": 3.0833332538604738,
+            "hearts": "22100"
+        },
+        {
+            "frame": 185,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 969.0,
+            "damage": 11.5,
+            "seconds": 3.0999999046325685,
+            "hearts": "22100"
+        },
+        {
+            "frame": 186,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 969.0,
+            "damage": 11.5,
+            "seconds": 3.116666555404663,
+            "hearts": "22100"
+        },
+        {
+            "frame": 187,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 969.0,
+            "damage": 11.5,
+            "seconds": 3.133333444595337,
+            "hearts": "22100"
+        },
+        {
+            "frame": 188,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 969.0,
+            "damage": 11.5,
+            "seconds": 3.1500000953674318,
+            "hearts": "22100"
+        },
+        {
+            "frame": 189,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 969.0,
+            "damage": 11.5,
+            "seconds": 3.1666667461395265,
+            "hearts": "22100"
+        },
+        {
+            "frame": 190,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 969.0,
+            "damage": 11.5,
+            "seconds": 3.183333396911621,
+            "hearts": "22100"
+        },
+        {
+            "frame": 191,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 969.0,
+            "damage": 11.5,
+            "seconds": 3.200000047683716,
+            "hearts": "22100"
+        },
+        {
+            "frame": 192,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 969.0,
+            "damage": 11.5,
+            "seconds": 3.2166666984558107,
+            "hearts": "22100"
+        },
+        {
+            "frame": 193,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 969.0,
+            "damage": 11.5,
+            "seconds": 3.2333333492279054,
+            "hearts": "22100"
+        },
+        {
+            "frame": 194,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 969.0,
+            "damage": 11.5,
+            "seconds": 3.25,
+            "hearts": "22100"
+        },
+        {
+            "frame": 195,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 969.0,
+            "damage": 11.5,
+            "seconds": 3.2666666507720949,
+            "hearts": "22100"
+        },
+        {
+            "frame": 196,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 969.0,
+            "damage": 11.5,
+            "seconds": 3.2833333015441896,
+            "hearts": "22100"
+        },
+        {
+            "frame": 197,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 969.0,
+            "damage": 11.5,
+            "seconds": 3.299999952316284,
+            "hearts": "22100"
+        },
+        {
+            "frame": 198,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 969.0,
+            "damage": 11.5,
+            "seconds": 3.316666603088379,
+            "hearts": "22100"
+        },
+        {
+            "frame": 199,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 969.0,
+            "damage": 11.5,
+            "seconds": 3.3333332538604738,
+            "hearts": "22100"
+        },
+        {
+            "frame": 200,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 969.0,
+            "damage": 11.5,
+            "seconds": 3.3499999046325685,
+            "hearts": "22100"
+        },
+        {
+            "frame": 201,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 969.0,
+            "damage": 11.5,
+            "seconds": 3.366666555404663,
+            "hearts": "22100"
+        },
+        {
+            "frame": 202,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 11.5,
+            "seconds": 3.383333444595337,
+            "hearts": "22100"
+        },
+        {
+            "frame": 203,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 11.5,
+            "seconds": 3.4000000953674318,
+            "hearts": "22100"
+        },
+        {
+            "frame": 204,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 11.5,
+            "seconds": 3.4166667461395265,
+            "hearts": "22100"
+        },
+        {
+            "frame": 205,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 11.5,
+            "seconds": 3.433333396911621,
+            "hearts": "22100"
+        },
+        {
+            "frame": 206,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 11.5,
+            "seconds": 3.450000047683716,
+            "hearts": "22100"
+        },
+        {
+            "frame": 207,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 11.5,
+            "seconds": 3.4666666984558107,
+            "hearts": "22100"
+        },
+        {
+            "frame": 208,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 11.5,
+            "seconds": 3.4833333492279054,
+            "hearts": "22100"
+        },
+        {
+            "frame": 209,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 11.5,
+            "seconds": 3.5,
+            "hearts": "22100"
+        },
+        {
+            "frame": 210,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 11.5,
+            "seconds": 3.5166666507720949,
+            "hearts": "22100"
+        },
+        {
+            "frame": 211,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 11.5,
+            "seconds": 3.5333333015441896,
+            "hearts": "22100"
+        },
+        {
+            "frame": 212,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 11.5,
+            "seconds": 3.549999952316284,
+            "hearts": "22100"
+        },
+        {
+            "frame": 213,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 11.5,
+            "seconds": 3.566666603088379,
+            "hearts": "22100"
+        },
+        {
+            "frame": 214,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 11.5,
+            "seconds": 3.5833332538604738,
+            "hearts": "22100"
+        },
+        {
+            "frame": 215,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 11.5,
+            "seconds": 3.5999999046325685,
+            "hearts": "22100"
+        },
+        {
+            "frame": 216,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 11.5,
+            "seconds": 3.616666555404663,
+            "hearts": "22100"
+        },
+        {
+            "frame": 217,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 11.5,
+            "seconds": 3.633333444595337,
+            "hearts": "22100"
+        },
+        {
+            "frame": 218,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 11.5,
+            "seconds": 3.6500000953674318,
+            "hearts": "22100"
+        },
+        {
+            "frame": 219,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 11.5,
+            "seconds": 3.6666667461395265,
+            "hearts": "22100"
+        },
+        {
+            "frame": 220,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 11.5,
+            "seconds": 3.683333396911621,
+            "hearts": "22100"
+        },
+        {
+            "frame": 221,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 11.5,
+            "seconds": 3.700000047683716,
+            "hearts": "22100"
+        },
+        {
+            "frame": 222,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 11.5,
+            "seconds": 3.7166666984558107,
+            "hearts": "22100"
+        },
+        {
+            "frame": 223,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 11.5,
+            "seconds": 3.7333333492279054,
+            "hearts": "22100"
+        },
+        {
+            "frame": 224,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 11.5,
+            "seconds": 3.75,
+            "hearts": "22100"
+        },
+        {
+            "frame": 225,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 11.5,
+            "seconds": 3.7666666507720949,
+            "hearts": "22100"
+        },
+        {
+            "frame": 226,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 11.5,
+            "seconds": 3.7833333015441896,
+            "hearts": "22100"
+        },
+        {
+            "frame": 227,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 11.5,
+            "seconds": 3.799999952316284,
+            "hearts": "22100"
+        },
+        {
+            "frame": 228,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 11.5,
+            "seconds": 3.816666603088379,
+            "hearts": "22100"
+        },
+        {
+            "frame": 229,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 11.5,
+            "seconds": 3.8333332538604738,
+            "hearts": "22100"
+        },
+        {
+            "frame": 230,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 11.5,
+            "seconds": 3.8499999046325685,
+            "hearts": "22100"
+        },
+        {
+            "frame": 231,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 11.5,
+            "seconds": 3.866666555404663,
+            "hearts": "22100"
+        },
+        {
+            "frame": 232,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 11.5,
+            "seconds": 3.883333444595337,
+            "hearts": "22100"
+        },
+        {
+            "frame": 233,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 11.5,
+            "seconds": 3.9000000953674318,
+            "hearts": "22100"
+        },
+        {
+            "frame": 234,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 11.5,
+            "seconds": 3.9166667461395265,
+            "hearts": "22100"
+        },
+        {
+            "frame": 235,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 11.5,
+            "seconds": 3.933333396911621,
+            "hearts": "22100"
+        },
+        {
+            "frame": 236,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 11.5,
+            "seconds": 3.950000047683716,
+            "hearts": "22100"
+        },
+        {
+            "frame": 237,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 11.5,
+            "seconds": 3.9666666984558107,
+            "hearts": "22100"
+        },
+        {
+            "frame": 238,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 11.5,
+            "seconds": 3.9833333492279054,
+            "hearts": "22100"
+        },
+        {
+            "frame": 239,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 11.5,
+            "seconds": 4.0,
+            "hearts": "22100"
+        },
+        {
+            "frame": 240,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 11.5,
+            "seconds": 4.016666889190674,
+            "hearts": "22100"
+        },
+        {
+            "frame": 241,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 11.5,
+            "seconds": 4.0333333015441898,
+            "hearts": "22100"
+        },
+        {
+            "frame": 242,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 11.5,
+            "seconds": 4.050000190734863,
+            "hearts": "22100"
+        },
+        {
+            "frame": 243,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 11.5,
+            "seconds": 4.066666603088379,
+            "hearts": "22100"
+        },
+        {
+            "frame": 244,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 11.5,
+            "seconds": 4.083333492279053,
+            "hearts": "22100"
+        },
+        {
+            "frame": 245,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 11.5,
+            "seconds": 4.099999904632568,
+            "hearts": "22100"
+        },
+        {
+            "frame": 246,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 11.5,
+            "seconds": 4.116666793823242,
+            "hearts": "22100"
+        },
+        {
+            "frame": 247,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 11.5,
+            "seconds": 4.133333206176758,
+            "hearts": "22100"
+        },
+        {
+            "frame": 248,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 11.5,
+            "seconds": 4.150000095367432,
+            "hearts": "22100"
+        },
+        {
+            "frame": 249,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 11.5,
+            "seconds": 4.166666507720947,
+            "hearts": "22100"
+        },
+        {
+            "frame": 250,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 11.5,
+            "seconds": 4.183333396911621,
+            "hearts": "22100"
+        },
+        {
+            "frame": 251,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 11.5,
+            "seconds": 4.199999809265137,
+            "hearts": "22100"
+        },
+        {
+            "frame": 252,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 11.5,
+            "seconds": 4.2166666984558109,
+            "hearts": "22100"
+        },
+        {
+            "frame": 253,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 11.5,
+            "seconds": 4.233333110809326,
+            "hearts": "22100"
+        },
+        {
+            "frame": 254,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 11.5,
+            "seconds": 4.25,
+            "hearts": "22100"
+        },
+        {
+            "frame": 255,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 11.5,
+            "seconds": 4.266666889190674,
+            "hearts": "22100"
+        },
+        {
+            "frame": 256,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 11.5,
+            "seconds": 4.2833333015441898,
+            "hearts": "22100"
+        },
+        {
+            "frame": 257,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 11.5,
+            "seconds": 4.300000190734863,
+            "hearts": "22100"
+        },
+        {
+            "frame": 258,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 11.5,
+            "seconds": 4.316666603088379,
+            "hearts": "22100"
+        },
+        {
+            "frame": 259,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 11.5,
+            "seconds": 4.333333492279053,
+            "hearts": "22100"
+        },
+        {
+            "frame": 260,
+            "hp": 5,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 11.5,
+            "seconds": 4.349999904632568,
+            "hearts": "22100"
+        },
+        {
+            "frame": 261,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 12.699999809265137,
+            "seconds": 4.366666793823242,
+            "hearts": "10000"
+        },
+        {
+            "frame": 262,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 12.699999809265137,
+            "seconds": 4.383333206176758,
+            "hearts": "10000"
+        },
+        {
+            "frame": 263,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 12.699999809265137,
+            "seconds": 4.400000095367432,
+            "hearts": "10000"
+        },
+        {
+            "frame": 264,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 12.699999809265137,
+            "seconds": 4.416666507720947,
+            "hearts": "10000"
+        },
+        {
+            "frame": 265,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 12.699999809265137,
+            "seconds": 4.433333396911621,
+            "hearts": "10000"
+        },
+        {
+            "frame": 266,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 12.699999809265137,
+            "seconds": 4.449999809265137,
+            "hearts": "10000"
+        },
+        {
+            "frame": 267,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 12.699999809265137,
+            "seconds": 4.4666666984558109,
+            "hearts": "10000"
+        },
+        {
+            "frame": 268,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 12.699999809265137,
+            "seconds": 4.483333110809326,
+            "hearts": "10000"
+        },
+        {
+            "frame": 269,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 12.699999809265137,
+            "seconds": 4.5,
+            "hearts": "10000"
+        },
+        {
+            "frame": 270,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 12.699999809265137,
+            "seconds": 4.516666889190674,
+            "hearts": "10000"
+        },
+        {
+            "frame": 271,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 12.699999809265137,
+            "seconds": 4.5333333015441898,
+            "hearts": "10000"
+        },
+        {
+            "frame": 272,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 12.699999809265137,
+            "seconds": 4.550000190734863,
+            "hearts": "10000"
+        },
+        {
+            "frame": 273,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 12.699999809265137,
+            "seconds": 4.566666603088379,
+            "hearts": "10000"
+        },
+        {
+            "frame": 274,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 12.699999809265137,
+            "seconds": 4.583333492279053,
+            "hearts": "10000"
+        },
+        {
+            "frame": 275,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 12.699999809265137,
+            "seconds": 4.599999904632568,
+            "hearts": "10000"
+        },
+        {
+            "frame": 276,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 12.699999809265137,
+            "seconds": 4.616666793823242,
+            "hearts": "10000"
+        },
+        {
+            "frame": 277,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 958.0,
+            "damage": 12.699999809265137,
+            "seconds": 4.633333206176758,
+            "hearts": "10000"
+        },
+        {
+            "frame": 278,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 945.0,
+            "damage": 12.699999809265137,
+            "seconds": 4.650000095367432,
+            "hearts": "10000"
+        },
+        {
+            "frame": 279,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 945.0,
+            "damage": 12.699999809265137,
+            "seconds": 4.666666507720947,
+            "hearts": "10000"
+        },
+        {
+            "frame": 280,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 945.0,
+            "damage": 12.699999809265137,
+            "seconds": 4.683333396911621,
+            "hearts": "10000"
+        },
+        {
+            "frame": 281,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 945.0,
+            "damage": 12.699999809265137,
+            "seconds": 4.699999809265137,
+            "hearts": "10000"
+        },
+        {
+            "frame": 282,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 945.0,
+            "damage": 12.699999809265137,
+            "seconds": 4.7166666984558109,
+            "hearts": "10000"
+        },
+        {
+            "frame": 283,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 945.0,
+            "damage": 12.699999809265137,
+            "seconds": 4.733333110809326,
+            "hearts": "10000"
+        },
+        {
+            "frame": 284,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 945.0,
+            "damage": 12.699999809265137,
+            "seconds": 4.75,
+            "hearts": "10000"
+        },
+        {
+            "frame": 285,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 945.0,
+            "damage": 12.699999809265137,
+            "seconds": 4.766666889190674,
+            "hearts": "10000"
+        },
+        {
+            "frame": 286,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 945.0,
+            "damage": 12.699999809265137,
+            "seconds": 4.7833333015441898,
+            "hearts": "10000"
+        },
+        {
+            "frame": 287,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 945.0,
+            "damage": 12.699999809265137,
+            "seconds": 4.800000190734863,
+            "hearts": "10000"
+        },
+        {
+            "frame": 288,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 945.0,
+            "damage": 12.699999809265137,
+            "seconds": 4.816666603088379,
+            "hearts": "10000"
+        },
+        {
+            "frame": 289,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 945.0,
+            "damage": 12.699999809265137,
+            "seconds": 4.833333492279053,
+            "hearts": "10000"
+        },
+        {
+            "frame": 290,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 945.0,
+            "damage": 12.699999809265137,
+            "seconds": 4.849999904632568,
+            "hearts": "10000"
+        },
+        {
+            "frame": 291,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 945.0,
+            "damage": 12.699999809265137,
+            "seconds": 4.866666793823242,
+            "hearts": "10000"
+        },
+        {
+            "frame": 292,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 945.0,
+            "damage": 12.699999809265137,
+            "seconds": 4.883333206176758,
+            "hearts": "10000"
+        },
+        {
+            "frame": 293,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 945.0,
+            "damage": 12.699999809265137,
+            "seconds": 4.900000095367432,
+            "hearts": "10000"
+        },
+        {
+            "frame": 294,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 945.0,
+            "damage": 12.699999809265137,
+            "seconds": 4.916666507720947,
+            "hearts": "10000"
+        },
+        {
+            "frame": 295,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 945.0,
+            "damage": 12.699999809265137,
+            "seconds": 4.933333396911621,
+            "hearts": "10000"
+        },
+        {
+            "frame": 296,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 945.0,
+            "damage": 12.699999809265137,
+            "seconds": 4.949999809265137,
+            "hearts": "10000"
+        },
+        {
+            "frame": 297,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 945.0,
+            "damage": 12.699999809265137,
+            "seconds": 4.9666666984558109,
+            "hearts": "10000"
+        },
+        {
+            "frame": 298,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 945.0,
+            "damage": 12.699999809265137,
+            "seconds": 4.983333110809326,
+            "hearts": "10000"
+        },
+        {
+            "frame": 299,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 945.0,
+            "damage": 12.699999809265137,
+            "seconds": 5.0,
+            "hearts": "10000"
+        },
+        {
+            "frame": 300,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 945.0,
+            "damage": 12.699999809265137,
+            "seconds": 5.016666889190674,
+            "hearts": "10000"
+        },
+        {
+            "frame": 301,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 945.0,
+            "damage": 12.699999809265137,
+            "seconds": 5.0333333015441898,
+            "hearts": "10000"
+        },
+        {
+            "frame": 302,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 945.0,
+            "damage": 12.699999809265137,
+            "seconds": 5.050000190734863,
+            "hearts": "10000"
+        },
+        {
+            "frame": 303,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 945.0,
+            "damage": 12.699999809265137,
+            "seconds": 5.066666603088379,
+            "hearts": "10000"
+        },
+        {
+            "frame": 304,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 945.0,
+            "damage": 12.699999809265137,
+            "seconds": 5.083333492279053,
+            "hearts": "10000"
+        },
+        {
+            "frame": 305,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 945.0,
+            "damage": 12.699999809265137,
+            "seconds": 5.099999904632568,
+            "hearts": "10000"
+        },
+        {
+            "frame": 306,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 945.0,
+            "damage": 12.699999809265137,
+            "seconds": 5.116666793823242,
+            "hearts": "10000"
+        },
+        {
+            "frame": 307,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 945.0,
+            "damage": 12.699999809265137,
+            "seconds": 5.133333206176758,
+            "hearts": "10000"
+        },
+        {
+            "frame": 308,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 945.0,
+            "damage": 12.699999809265137,
+            "seconds": 5.150000095367432,
+            "hearts": "10000"
+        },
+        {
+            "frame": 309,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 945.0,
+            "damage": 12.699999809265137,
+            "seconds": 5.166666507720947,
+            "hearts": "10000"
+        },
+        {
+            "frame": 310,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 945.0,
+            "damage": 12.699999809265137,
+            "seconds": 5.183333396911621,
+            "hearts": "10000"
+        },
+        {
+            "frame": 311,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 945.0,
+            "damage": 12.699999809265137,
+            "seconds": 5.199999809265137,
+            "hearts": "10000"
+        },
+        {
+            "frame": 312,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 945.0,
+            "damage": 12.699999809265137,
+            "seconds": 5.2166666984558109,
+            "hearts": "10000"
+        },
+        {
+            "frame": 313,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 945.0,
+            "damage": 12.699999809265137,
+            "seconds": 5.233333110809326,
+            "hearts": "10000"
+        },
+        {
+            "frame": 314,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 945.0,
+            "damage": 12.699999809265137,
+            "seconds": 5.25,
+            "hearts": "10000"
+        },
+        {
+            "frame": 315,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 945.0,
+            "damage": 12.699999809265137,
+            "seconds": 5.266666889190674,
+            "hearts": "10000"
+        },
+        {
+            "frame": 316,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 945.0,
+            "damage": 12.699999809265137,
+            "seconds": 5.2833333015441898,
+            "hearts": "10000"
+        },
+        {
+            "frame": 317,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 945.0,
+            "damage": 12.699999809265137,
+            "seconds": 5.300000190734863,
+            "hearts": "10000"
+        },
+        {
+            "frame": 318,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 945.0,
+            "damage": 12.699999809265137,
+            "seconds": 5.316666603088379,
+            "hearts": "10000"
+        },
+        {
+            "frame": 319,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 945.0,
+            "damage": 12.699999809265137,
+            "seconds": 5.333333492279053,
+            "hearts": "10000"
+        },
+        {
+            "frame": 320,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 945.0,
+            "damage": 12.699999809265137,
+            "seconds": 5.349999904632568,
+            "hearts": "10000"
+        },
+        {
+            "frame": 321,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 945.0,
+            "damage": 12.699999809265137,
+            "seconds": 5.366666793823242,
+            "hearts": "10000"
+        },
+        {
+            "frame": 322,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.699999809265137,
+            "seconds": 5.383333206176758,
+            "hearts": "10000"
+        },
+        {
+            "frame": 323,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.699999809265137,
+            "seconds": 5.400000095367432,
+            "hearts": "10000"
+        },
+        {
+            "frame": 324,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.699999809265137,
+            "seconds": 5.416666507720947,
+            "hearts": "10000"
+        },
+        {
+            "frame": 325,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.699999809265137,
+            "seconds": 5.433333396911621,
+            "hearts": "10000"
+        },
+        {
+            "frame": 326,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.699999809265137,
+            "seconds": 5.449999809265137,
+            "hearts": "10000"
+        },
+        {
+            "frame": 327,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.699999809265137,
+            "seconds": 5.4666666984558109,
+            "hearts": "10000"
+        },
+        {
+            "frame": 328,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.699999809265137,
+            "seconds": 5.483333110809326,
+            "hearts": "10000"
+        },
+        {
+            "frame": 329,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.699999809265137,
+            "seconds": 5.5,
+            "hearts": "10000"
+        },
+        {
+            "frame": 330,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.699999809265137,
+            "seconds": 5.516666889190674,
+            "hearts": "10000"
+        },
+        {
+            "frame": 331,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.699999809265137,
+            "seconds": 5.5333333015441898,
+            "hearts": "10000"
+        },
+        {
+            "frame": 332,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.699999809265137,
+            "seconds": 5.550000190734863,
+            "hearts": "10000"
+        },
+        {
+            "frame": 333,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.699999809265137,
+            "seconds": 5.566666603088379,
+            "hearts": "10000"
+        },
+        {
+            "frame": 334,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.699999809265137,
+            "seconds": 5.583333492279053,
+            "hearts": "10000"
+        },
+        {
+            "frame": 335,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.699999809265137,
+            "seconds": 5.599999904632568,
+            "hearts": "10000"
+        },
+        {
+            "frame": 336,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.699999809265137,
+            "seconds": 5.616666793823242,
+            "hearts": "10000"
+        },
+        {
+            "frame": 337,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.699999809265137,
+            "seconds": 5.633333206176758,
+            "hearts": "10000"
+        },
+        {
+            "frame": 338,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.699999809265137,
+            "seconds": 5.650000095367432,
+            "hearts": "10000"
+        },
+        {
+            "frame": 339,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.699999809265137,
+            "seconds": 5.666666507720947,
+            "hearts": "10000"
+        },
+        {
+            "frame": 340,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.699999809265137,
+            "seconds": 5.683333396911621,
+            "hearts": "10000"
+        },
+        {
+            "frame": 341,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.699999809265137,
+            "seconds": 5.699999809265137,
+            "hearts": "10000"
+        },
+        {
+            "frame": 342,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.699999809265137,
+            "seconds": 5.7166666984558109,
+            "hearts": "10000"
+        },
+        {
+            "frame": 343,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.699999809265137,
+            "seconds": 5.733333110809326,
+            "hearts": "10000"
+        },
+        {
+            "frame": 344,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.699999809265137,
+            "seconds": 5.75,
+            "hearts": "10000"
+        },
+        {
+            "frame": 345,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.699999809265137,
+            "seconds": 5.766666889190674,
+            "hearts": "10000"
+        },
+        {
+            "frame": 346,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.699999809265137,
+            "seconds": 5.7833333015441898,
+            "hearts": "10000"
+        },
+        {
+            "frame": 347,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.699999809265137,
+            "seconds": 5.800000190734863,
+            "hearts": "10000"
+        },
+        {
+            "frame": 348,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.699999809265137,
+            "seconds": 5.816666603088379,
+            "hearts": "10000"
+        },
+        {
+            "frame": 349,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.699999809265137,
+            "seconds": 5.833333492279053,
+            "hearts": "10000"
+        },
+        {
+            "frame": 350,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.699999809265137,
+            "seconds": 5.849999904632568,
+            "hearts": "10000"
+        },
+        {
+            "frame": 351,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.699999809265137,
+            "seconds": 5.866666793823242,
+            "hearts": "10000"
+        },
+        {
+            "frame": 352,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.699999809265137,
+            "seconds": 5.883333206176758,
+            "hearts": "10000"
+        },
+        {
+            "frame": 353,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.699999809265137,
+            "seconds": 5.900000095367432,
+            "hearts": "10000"
+        },
+        {
+            "frame": 354,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.699999809265137,
+            "seconds": 5.916666507720947,
+            "hearts": "10000"
+        },
+        {
+            "frame": 355,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.699999809265137,
+            "seconds": 5.933333396911621,
+            "hearts": "10000"
+        },
+        {
+            "frame": 356,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.699999809265137,
+            "seconds": 5.949999809265137,
+            "hearts": "10000"
+        },
+        {
+            "frame": 357,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.699999809265137,
+            "seconds": 5.9666666984558109,
+            "hearts": "10000"
+        },
+        {
+            "frame": 358,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.699999809265137,
+            "seconds": 5.983333110809326,
+            "hearts": "10000"
+        },
+        {
+            "frame": 359,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.699999809265137,
+            "seconds": 6.0,
+            "hearts": "10000"
+        },
+        {
+            "frame": 360,
+            "hp": 1,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.699999809265137,
+            "seconds": 6.016666889190674,
+            "hearts": "10000"
+        },
+        {
+            "frame": 361,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.100000381469727,
+            "seconds": 6.0333333015441898,
+            "hearts": "21000"
+        },
+        {
+            "frame": 362,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.100000381469727,
+            "seconds": 6.050000190734863,
+            "hearts": "21000"
+        },
+        {
+            "frame": 363,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.100000381469727,
+            "seconds": 6.066666603088379,
+            "hearts": "21000"
+        },
+        {
+            "frame": 364,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.100000381469727,
+            "seconds": 6.083333492279053,
+            "hearts": "21000"
+        },
+        {
+            "frame": 365,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.100000381469727,
+            "seconds": 6.099999904632568,
+            "hearts": "21000"
+        },
+        {
+            "frame": 366,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.100000381469727,
+            "seconds": 6.116666793823242,
+            "hearts": "21000"
+        },
+        {
+            "frame": 367,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.100000381469727,
+            "seconds": 6.133333206176758,
+            "hearts": "21000"
+        },
+        {
+            "frame": 368,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.100000381469727,
+            "seconds": 6.150000095367432,
+            "hearts": "21000"
+        },
+        {
+            "frame": 369,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.100000381469727,
+            "seconds": 6.166666507720947,
+            "hearts": "21000"
+        },
+        {
+            "frame": 370,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.100000381469727,
+            "seconds": 6.183333396911621,
+            "hearts": "21000"
+        },
+        {
+            "frame": 371,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.100000381469727,
+            "seconds": 6.199999809265137,
+            "hearts": "21000"
+        },
+        {
+            "frame": 372,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.100000381469727,
+            "seconds": 6.2166666984558109,
+            "hearts": "21000"
+        },
+        {
+            "frame": 373,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.100000381469727,
+            "seconds": 6.233333110809326,
+            "hearts": "21000"
+        },
+        {
+            "frame": 374,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.100000381469727,
+            "seconds": 6.25,
+            "hearts": "21000"
+        },
+        {
+            "frame": 375,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.100000381469727,
+            "seconds": 6.266666889190674,
+            "hearts": "21000"
+        },
+        {
+            "frame": 376,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.100000381469727,
+            "seconds": 6.2833333015441898,
+            "hearts": "21000"
+        },
+        {
+            "frame": 377,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.100000381469727,
+            "seconds": 6.300000190734863,
+            "hearts": "21000"
+        },
+        {
+            "frame": 378,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.100000381469727,
+            "seconds": 6.316666603088379,
+            "hearts": "21000"
+        },
+        {
+            "frame": 379,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.100000381469727,
+            "seconds": 6.333333492279053,
+            "hearts": "21000"
+        },
+        {
+            "frame": 380,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.100000381469727,
+            "seconds": 6.349999904632568,
+            "hearts": "21000"
+        },
+        {
+            "frame": 381,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.100000381469727,
+            "seconds": 6.366666793823242,
+            "hearts": "21000"
+        },
+        {
+            "frame": 382,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.100000381469727,
+            "seconds": 6.383333206176758,
+            "hearts": "21000"
+        },
+        {
+            "frame": 383,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.100000381469727,
+            "seconds": 6.400000095367432,
+            "hearts": "21000"
+        },
+        {
+            "frame": 384,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.100000381469727,
+            "seconds": 6.416666507720947,
+            "hearts": "21000"
+        },
+        {
+            "frame": 385,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.100000381469727,
+            "seconds": 6.433333396911621,
+            "hearts": "21000"
+        },
+        {
+            "frame": 386,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.100000381469727,
+            "seconds": 6.449999809265137,
+            "hearts": "21000"
+        },
+        {
+            "frame": 387,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.100000381469727,
+            "seconds": 6.4666666984558109,
+            "hearts": "21000"
+        },
+        {
+            "frame": 388,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.100000381469727,
+            "seconds": 6.483333110809326,
+            "hearts": "21000"
+        },
+        {
+            "frame": 389,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.100000381469727,
+            "seconds": 6.5,
+            "hearts": "21000"
+        },
+        {
+            "frame": 390,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.100000381469727,
+            "seconds": 6.516666889190674,
+            "hearts": "21000"
+        },
+        {
+            "frame": 391,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.100000381469727,
+            "seconds": 6.5333333015441898,
+            "hearts": "21000"
+        },
+        {
+            "frame": 392,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.100000381469727,
+            "seconds": 6.550000190734863,
+            "hearts": "21000"
+        },
+        {
+            "frame": 393,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.100000381469727,
+            "seconds": 6.566666603088379,
+            "hearts": "21000"
+        },
+        {
+            "frame": 394,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.100000381469727,
+            "seconds": 6.583333492279053,
+            "hearts": "21000"
+        },
+        {
+            "frame": 395,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.100000381469727,
+            "seconds": 6.599999904632568,
+            "hearts": "21000"
+        },
+        {
+            "frame": 396,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.100000381469727,
+            "seconds": 6.616666793823242,
+            "hearts": "21000"
+        },
+        {
+            "frame": 397,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 932.0,
+            "damage": 12.100000381469727,
+            "seconds": 6.633333206176758,
+            "hearts": "21000"
+        },
+        {
+            "frame": 398,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 920.0,
+            "damage": 12.100000381469727,
+            "seconds": 6.650000095367432,
+            "hearts": "21000"
+        },
+        {
+            "frame": 399,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 920.0,
+            "damage": 12.100000381469727,
+            "seconds": 6.666666507720947,
+            "hearts": "21000"
+        },
+        {
+            "frame": 400,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 920.0,
+            "damage": 12.100000381469727,
+            "seconds": 6.683333396911621,
+            "hearts": "21000"
+        },
+        {
+            "frame": 401,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 920.0,
+            "damage": 12.100000381469727,
+            "seconds": 6.699999809265137,
+            "hearts": "21000"
+        },
+        {
+            "frame": 402,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 920.0,
+            "damage": 12.100000381469727,
+            "seconds": 6.7166666984558109,
+            "hearts": "21000"
+        },
+        {
+            "frame": 403,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 920.0,
+            "damage": 12.100000381469727,
+            "seconds": 6.733333110809326,
+            "hearts": "21000"
+        },
+        {
+            "frame": 404,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 920.0,
+            "damage": 12.100000381469727,
+            "seconds": 6.75,
+            "hearts": "21000"
+        },
+        {
+            "frame": 405,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 920.0,
+            "damage": 12.100000381469727,
+            "seconds": 6.766666889190674,
+            "hearts": "21000"
+        },
+        {
+            "frame": 406,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 920.0,
+            "damage": 12.100000381469727,
+            "seconds": 6.7833333015441898,
+            "hearts": "21000"
+        },
+        {
+            "frame": 407,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 920.0,
+            "damage": 12.100000381469727,
+            "seconds": 6.800000190734863,
+            "hearts": "21000"
+        },
+        {
+            "frame": 408,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 920.0,
+            "damage": 12.100000381469727,
+            "seconds": 6.816666603088379,
+            "hearts": "21000"
+        },
+        {
+            "frame": 409,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 920.0,
+            "damage": 12.100000381469727,
+            "seconds": 6.833333492279053,
+            "hearts": "21000"
+        },
+        {
+            "frame": 410,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 920.0,
+            "damage": 12.100000381469727,
+            "seconds": 6.849999904632568,
+            "hearts": "21000"
+        },
+        {
+            "frame": 411,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 920.0,
+            "damage": 12.100000381469727,
+            "seconds": 6.866666793823242,
+            "hearts": "21000"
+        },
+        {
+            "frame": 412,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 920.0,
+            "damage": 12.100000381469727,
+            "seconds": 6.883333206176758,
+            "hearts": "21000"
+        },
+        {
+            "frame": 413,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 920.0,
+            "damage": 12.100000381469727,
+            "seconds": 6.900000095367432,
+            "hearts": "21000"
+        },
+        {
+            "frame": 414,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 920.0,
+            "damage": 12.100000381469727,
+            "seconds": 6.916666507720947,
+            "hearts": "21000"
+        },
+        {
+            "frame": 415,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 920.0,
+            "damage": 12.100000381469727,
+            "seconds": 6.933333396911621,
+            "hearts": "21000"
+        },
+        {
+            "frame": 416,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 920.0,
+            "damage": 12.100000381469727,
+            "seconds": 6.949999809265137,
+            "hearts": "21000"
+        },
+        {
+            "frame": 417,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 920.0,
+            "damage": 12.100000381469727,
+            "seconds": 6.9666666984558109,
+            "hearts": "21000"
+        },
+        {
+            "frame": 418,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 920.0,
+            "damage": 12.100000381469727,
+            "seconds": 6.983333110809326,
+            "hearts": "21000"
+        },
+        {
+            "frame": 419,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 920.0,
+            "damage": 12.100000381469727,
+            "seconds": 7.0,
+            "hearts": "21000"
+        },
+        {
+            "frame": 420,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 920.0,
+            "damage": 12.100000381469727,
+            "seconds": 7.016666889190674,
+            "hearts": "21000"
+        },
+        {
+            "frame": 421,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 920.0,
+            "damage": 12.100000381469727,
+            "seconds": 7.0333333015441898,
+            "hearts": "21000"
+        },
+        {
+            "frame": 422,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 920.0,
+            "damage": 12.100000381469727,
+            "seconds": 7.050000190734863,
+            "hearts": "21000"
+        },
+        {
+            "frame": 423,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 920.0,
+            "damage": 12.100000381469727,
+            "seconds": 7.066666603088379,
+            "hearts": "21000"
+        },
+        {
+            "frame": 424,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 920.0,
+            "damage": 12.100000381469727,
+            "seconds": 7.083333492279053,
+            "hearts": "21000"
+        },
+        {
+            "frame": 425,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 920.0,
+            "damage": 12.100000381469727,
+            "seconds": 7.099999904632568,
+            "hearts": "21000"
+        },
+        {
+            "frame": 426,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 920.0,
+            "damage": 12.100000381469727,
+            "seconds": 7.116666793823242,
+            "hearts": "21000"
+        },
+        {
+            "frame": 427,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 920.0,
+            "damage": 12.100000381469727,
+            "seconds": 7.133333206176758,
+            "hearts": "21000"
+        },
+        {
+            "frame": 428,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 920.0,
+            "damage": 12.100000381469727,
+            "seconds": 7.150000095367432,
+            "hearts": "21000"
+        },
+        {
+            "frame": 429,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 920.0,
+            "damage": 12.100000381469727,
+            "seconds": 7.166666507720947,
+            "hearts": "21000"
+        },
+        {
+            "frame": 430,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 920.0,
+            "damage": 12.100000381469727,
+            "seconds": 7.183333396911621,
+            "hearts": "21000"
+        },
+        {
+            "frame": 431,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 920.0,
+            "damage": 12.100000381469727,
+            "seconds": 7.199999809265137,
+            "hearts": "21000"
+        },
+        {
+            "frame": 432,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 920.0,
+            "damage": 12.100000381469727,
+            "seconds": 7.2166666984558109,
+            "hearts": "21000"
+        },
+        {
+            "frame": 433,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 920.0,
+            "damage": 12.100000381469727,
+            "seconds": 7.233333110809326,
+            "hearts": "21000"
+        },
+        {
+            "frame": 434,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 920.0,
+            "damage": 12.100000381469727,
+            "seconds": 7.25,
+            "hearts": "21000"
+        },
+        {
+            "frame": 435,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 920.0,
+            "damage": 12.100000381469727,
+            "seconds": 7.266666889190674,
+            "hearts": "21000"
+        },
+        {
+            "frame": 436,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 920.0,
+            "damage": 12.100000381469727,
+            "seconds": 7.2833333015441898,
+            "hearts": "21000"
+        },
+        {
+            "frame": 437,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 920.0,
+            "damage": 12.100000381469727,
+            "seconds": 7.300000190734863,
+            "hearts": "21000"
+        },
+        {
+            "frame": 438,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 920.0,
+            "damage": 12.100000381469727,
+            "seconds": 7.316666603088379,
+            "hearts": "21000"
+        },
+        {
+            "frame": 439,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 920.0,
+            "damage": 12.100000381469727,
+            "seconds": 7.333333492279053,
+            "hearts": "21000"
+        },
+        {
+            "frame": 440,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 920.0,
+            "damage": 12.100000381469727,
+            "seconds": 7.349999904632568,
+            "hearts": "21000"
+        },
+        {
+            "frame": 441,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 920.0,
+            "damage": 12.100000381469727,
+            "seconds": 7.366666793823242,
+            "hearts": "21000"
+        },
+        {
+            "frame": 442,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 908.0,
+            "damage": 12.100000381469727,
+            "seconds": 7.383333206176758,
+            "hearts": "21000"
+        },
+        {
+            "frame": 443,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 908.0,
+            "damage": 12.100000381469727,
+            "seconds": 7.400000095367432,
+            "hearts": "21000"
+        },
+        {
+            "frame": 444,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 908.0,
+            "damage": 12.100000381469727,
+            "seconds": 7.416666507720947,
+            "hearts": "21000"
+        },
+        {
+            "frame": 445,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 908.0,
+            "damage": 12.100000381469727,
+            "seconds": 7.433333396911621,
+            "hearts": "21000"
+        },
+        {
+            "frame": 446,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 908.0,
+            "damage": 12.100000381469727,
+            "seconds": 7.449999809265137,
+            "hearts": "21000"
+        },
+        {
+            "frame": 447,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 908.0,
+            "damage": 12.100000381469727,
+            "seconds": 7.4666666984558109,
+            "hearts": "21000"
+        },
+        {
+            "frame": 448,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 908.0,
+            "damage": 12.100000381469727,
+            "seconds": 7.483333110809326,
+            "hearts": "21000"
+        },
+        {
+            "frame": 449,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 908.0,
+            "damage": 12.100000381469727,
+            "seconds": 7.5,
+            "hearts": "21000"
+        },
+        {
+            "frame": 450,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 908.0,
+            "damage": 12.100000381469727,
+            "seconds": 7.516666889190674,
+            "hearts": "21000"
+        },
+        {
+            "frame": 451,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 908.0,
+            "damage": 12.100000381469727,
+            "seconds": 7.5333333015441898,
+            "hearts": "21000"
+        },
+        {
+            "frame": 452,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 908.0,
+            "damage": 12.100000381469727,
+            "seconds": 7.550000190734863,
+            "hearts": "21000"
+        },
+        {
+            "frame": 453,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 908.0,
+            "damage": 12.100000381469727,
+            "seconds": 7.566666603088379,
+            "hearts": "21000"
+        },
+        {
+            "frame": 454,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 908.0,
+            "damage": 12.100000381469727,
+            "seconds": 7.583333492279053,
+            "hearts": "21000"
+        },
+        {
+            "frame": 455,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 908.0,
+            "damage": 12.100000381469727,
+            "seconds": 7.599999904632568,
+            "hearts": "21000"
+        },
+        {
+            "frame": 456,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 908.0,
+            "damage": 12.100000381469727,
+            "seconds": 7.616666793823242,
+            "hearts": "21000"
+        },
+        {
+            "frame": 457,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 908.0,
+            "damage": 12.100000381469727,
+            "seconds": 7.633333206176758,
+            "hearts": "21000"
+        },
+        {
+            "frame": 458,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 908.0,
+            "damage": 12.100000381469727,
+            "seconds": 7.650000095367432,
+            "hearts": "21000"
+        },
+        {
+            "frame": 459,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 908.0,
+            "damage": 12.100000381469727,
+            "seconds": 7.666666507720947,
+            "hearts": "21000"
+        },
+        {
+            "frame": 460,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 908.0,
+            "damage": 12.100000381469727,
+            "seconds": 7.683333396911621,
+            "hearts": "21000"
+        },
+        {
+            "frame": 461,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 908.0,
+            "damage": 12.100000381469727,
+            "seconds": 7.699999809265137,
+            "hearts": "21000"
+        },
+        {
+            "frame": 462,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 908.0,
+            "damage": 12.100000381469727,
+            "seconds": 7.7166666984558109,
+            "hearts": "21000"
+        },
+        {
+            "frame": 463,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 908.0,
+            "damage": 12.100000381469727,
+            "seconds": 7.733333110809326,
+            "hearts": "21000"
+        },
+        {
+            "frame": 464,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 908.0,
+            "damage": 12.100000381469727,
+            "seconds": 7.75,
+            "hearts": "21000"
+        },
+        {
+            "frame": 465,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 908.0,
+            "damage": 12.100000381469727,
+            "seconds": 7.766666889190674,
+            "hearts": "21000"
+        },
+        {
+            "frame": 466,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 908.0,
+            "damage": 12.100000381469727,
+            "seconds": 7.7833333015441898,
+            "hearts": "21000"
+        },
+        {
+            "frame": 467,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 908.0,
+            "damage": 12.100000381469727,
+            "seconds": 7.800000190734863,
+            "hearts": "21000"
+        },
+        {
+            "frame": 468,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 908.0,
+            "damage": 12.100000381469727,
+            "seconds": 7.816666603088379,
+            "hearts": "21000"
+        },
+        {
+            "frame": 469,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 908.0,
+            "damage": 12.100000381469727,
+            "seconds": 7.833333492279053,
+            "hearts": "21000"
+        },
+        {
+            "frame": 470,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 908.0,
+            "damage": 12.100000381469727,
+            "seconds": 7.849999904632568,
+            "hearts": "21000"
+        },
+        {
+            "frame": 471,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 908.0,
+            "damage": 12.100000381469727,
+            "seconds": 7.866666793823242,
+            "hearts": "21000"
+        },
+        {
+            "frame": 472,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 908.0,
+            "damage": 12.100000381469727,
+            "seconds": 7.883333206176758,
+            "hearts": "21000"
+        },
+        {
+            "frame": 473,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 908.0,
+            "damage": 12.100000381469727,
+            "seconds": 7.900000095367432,
+            "hearts": "21000"
+        },
+        {
+            "frame": 474,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 908.0,
+            "damage": 12.100000381469727,
+            "seconds": 7.916666507720947,
+            "hearts": "21000"
+        },
+        {
+            "frame": 475,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 908.0,
+            "damage": 12.100000381469727,
+            "seconds": 7.933333396911621,
+            "hearts": "21000"
+        },
+        {
+            "frame": 476,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 908.0,
+            "damage": 12.100000381469727,
+            "seconds": 7.949999809265137,
+            "hearts": "21000"
+        },
+        {
+            "frame": 477,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 908.0,
+            "damage": 12.100000381469727,
+            "seconds": 7.9666666984558109,
+            "hearts": "21000"
+        },
+        {
+            "frame": 478,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 908.0,
+            "damage": 12.100000381469727,
+            "seconds": 7.983333110809326,
+            "hearts": "21000"
+        },
+        {
+            "frame": 479,
+            "hp": 3,
+            "maximum": 10,
+            "targetHealth": 908.0,
+            "damage": 12.100000381469727,
+            "seconds": 8.0,
+            "hearts": "21000"
+        }
+    ],
+    "hits": [
+        {
+            "attack": "Q",
+            "frame": 38,
+            "hp": 10,
+            "maximum": 10,
+            "damage": 10.0,
+            "hpLost": 10.0
+        },
+        {
+            "attack": "W",
+            "frame": 82,
+            "hp": 10,
+            "maximum": 10,
+            "damage": 10.0,
+            "hpLost": 10.0
+        },
+        {
+            "attack": "Q",
+            "frame": 158,
+            "hp": 5,
+            "maximum": 10,
+            "damage": 11.5,
+            "hpLost": 11.0
+        },
+        {
+            "attack": "W",
+            "frame": 202,
+            "hp": 5,
+            "maximum": 10,
+            "damage": 11.5,
+            "hpLost": 11.0
+        },
+        {
+            "attack": "Q",
+            "frame": 278,
+            "hp": 1,
+            "maximum": 10,
+            "damage": 12.699999809265137,
+            "hpLost": 13.0
+        },
+        {
+            "attack": "W",
+            "frame": 322,
+            "hp": 1,
+            "maximum": 10,
+            "damage": 12.699999809265137,
+            "hpLost": 13.0
+        },
+        {
+            "attack": "Q",
+            "frame": 398,
+            "hp": 3,
+            "maximum": 10,
+            "damage": 12.100000381469727,
+            "hpLost": 12.0
+        },
+        {
+            "attack": "W",
+            "frame": 442,
+            "hp": 3,
+            "maximum": 10,
+            "damage": 12.100000381469727,
+            "hpLost": 12.0
+        }
+    ]
+}

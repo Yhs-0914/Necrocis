@@ -1,0 +1,23 @@
+{
+  "scope": "Onlynew010/012;existing011Spritepreserved",
+  "icons": [
+    {
+      "id": "luminous_tissue",
+      "source": "/Users/kjh/local_dev/Necrocis/audit/2026-11-10/item-catalog/redesign-B-2026-11-11/icons/luminous_tissue.png",
+      "target": "Assets/Resources/ItemIcons/luminous_tissue.png",
+      "sha256": "c29cfdcae4f5435c9edef21168b1e75a122fe7025a3b132b52bd826ce422c6e7",
+      "width": 1312,
+      "height": 1199,
+      "importMaxSize": 512
+    },
+    {
+      "id": "focusing_organ",
+      "source": "/Users/kjh/local_dev/Necrocis/audit/2026-11-10/item-catalog/redesign-B-2026-11-11/icons/focusing_organ.png",
+      "target": "Assets/Resources/ItemIcons/focusing_organ.png",
+      "sha256": "487693461235d40af5c26243f080f5949bc0596ddd46c11c038a177ed4e73903",
+      "width": 1312,
+      "height": 1199,
+      "importMaxSize": 512
+    }
+  ]
+}

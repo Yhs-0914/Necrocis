@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "assertions": 6216,
+  "passed": 6216,
+  "failed": 0,
+  "failures": [],
+  "inputFile": "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/beam-010-012/harness/validation_inputs.json",
+  "scope": "Actual source-linked C# math, reward/progression rules and DTOs; engine lifecycle/physics/UI/Unity serialization are not exercised."
+}

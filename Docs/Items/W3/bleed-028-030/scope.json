@@ -1,0 +1,148 @@
+{
+  "baseline": 3223,
+  "changed": [
+    {
+      "file": "Assets/_Project/Art/Images/Item/Icon/hemorrhage_organ.png",
+      "before": "986b8e742c9a90e1067d7629dea7bafcbffc6e626d45aed9111e86903252bf76",
+      "after": "747ee9ee43e469b9f4b3ea939fcf5d5345206657ffd210a09d4e7d6a92fe769b"
+    },
+    {
+      "file": "Assets/_Project/Editor/ItemBalanceReviewChecks.cs",
+      "before": "bc901a4b37e6da855bc6e88053de145cd5844cc78049e517dc15d9823683a912",
+      "after": "b036e726bcb05a8f9e4d0ede726328b39d062ba52bd3c7eaecc3e6369432dba5"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Enemies/Spawning/EnemyRuntimeSnapshot.cs",
+      "before": "08a950979905ca24c56057ec855526954fa3891a80b4eaeacf43d74f6cf6bfe9",
+      "after": "c31b1c0c3da42024b6287b878677e03abd6c0fa23f6566e0531a22c90897466a"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Enemies/StatusEffects/EnemyStatusEffectController.Slow.cs",
+      "before": "21df542b4114ca3ddca3f0c07613c54a5339d05c332e6858cec5c58102388519",
+      "after": "a82a99114e1d16f10f53202b716f2260f41cc2ada48acad016152c2ce60c0986"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Enemies/StatusEffects/EnemyStatusEffectController.cs",
+      "before": "45701e9262237c1b1145e14c1fb264d9a0c0b89c802719ce4d0a5e0e26674623",
+      "after": "93f4ffe4f5f72ef9e0d68bd3efe3fa31ad6a627c0ec2f4c52a1e5b5e2df15678"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Enemies/StatusEffects/EnemyStatusSuspension.cs",
+      "before": "31f067d54f519ce80861447b2b2d50b973862ddf5c32dffa246a17c1672fb9f7",
+      "after": "c886a0c0e5f402095d5fa4bd25a62154069d571083235af3e52c6db18e5322e1"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/Execution/IItemOwnershipView.cs",
+      "before": "829e4cbebe6ecff9d831ea0f7a43a9d8f0b76193db31d201b2768baebd984049",
+      "after": "00799400d303deab7d1f08940c0e5841cb337249a1beb6c66b768469a86c91b1"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemAttackEffects.cs",
+      "before": "aadbc1c4b73e2507cf63162a7ae62afc033866709e979c08459c3590bfc52785",
+      "after": "56ab963deb7eef3e663b893562db97f7f7dbc9344248e9d766c56db44b4fb0df"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemCombatSettings.cs",
+      "before": "2563178e6c54b256ff14c7f7caf203ca7e513cf678155bb3e15527e85b42e599",
+      "after": "b82368019c0e259c21b67a7ca979087203591c04ebd74f0c47674b528d2f5730"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemOwnershipTransitions.cs",
+      "before": "328022d3b64d1a4569e8cc1ee1fdcb9b83b77424af6f7602d67535232702ae7e",
+      "after": "aec3bbdfce17a8a8a7c5083ecc2146d04206ed950000b624d44be3497cdad56d"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/ItemDefinition.cs",
+      "before": "03daa4fd0a49122950f8b492064ca467ca838b2c6a68883c24c3e16c693937c3",
+      "after": "f9f24d5260e4a69ddceb0b96dba997a1081f28b55bac5d0cf3973494ab02dac9"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/ItemDescriptionReadModel.cs",
+      "before": "071bd8447b1a39111baed6d43a5b29b52995587a8ec13203aa10fe069b7dc82f",
+      "after": "bb4ce008760f316c966efc4fd627128722a9118220591641b5d5862538eab1da"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/ItemDescriptionValues.cs",
+      "before": "a322013eb1d16aa4cbec77e6a89f83f2a452f8b8e7cb26f7a2427e6d04893052",
+      "after": "887b6987247bf9a543cb7055c5c7351bd7d1ab606a135704214d20a1e6e1f142"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/ItemTierCatalog.cs",
+      "before": "23678bd9e71a4297181fa4a4bc6c196f6923650e0318abdf1b5720f61cce2e0d",
+      "after": "dbf205a58724d8035665c28b10b32b759584c0e3f35527523b45496fe67b51a7"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.Descriptions.cs",
+      "before": "bb5f8666fea04e9c541089027a4d6ab37a9fccd229dffc4806cf01a36da0d260",
+      "after": "3e692306c816d6f2e44f8c94878f53617dc07c7e8fb906a587861a5e441f597b"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.HealthSources.cs",
+      "before": "60efe2fbd985d56f620523bbb2ebc0fd5c888b95bf9b508fdeeda67a8c2d8747",
+      "after": "00f25cb93df3cb34221e81593cb2980af3e5e8d444a2bd5b24302503a61201d6"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.cs",
+      "before": "06271378c10f458b511f8dae5b994d3af92e398c17a05d096e2003aa13ca38e0",
+      "after": "d3d968018fa9dd927437116bbfc1d57683833e7a825da5c8f251115799a69fb8"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/PoisonItemCatalog.cs",
+      "before": "6c170657b0b50c0834c646a6fbff897ff0415e1fee8e5f56756c95f5864d0f1f",
+      "after": "1e8d361b7ec59ec96e37615431351fb873d8ce5848cffcd3ef1f27c319e74f3e"
+    }
+  ],
+  "added": [
+    {
+      "file": "Assets/Resources/ItemIcons/ruptured_capillary.png",
+      "sha256": "0c74d576c8f838374f0c95e3a98d836b79fb8c0f1ec6d62c8a468edfec4f4249"
+    },
+    {
+      "file": "Assets/Resources/ItemIcons/ruptured_capillary.png.meta",
+      "sha256": "1a95c624512de2c25b210429a736bc980e7588ffb305f6c7af88b1190352b531"
+    },
+    {
+      "file": "Assets/Resources/ItemIcons/spurting_vessel.png",
+      "sha256": "3cdffa816a4580bf15578cbbd59cf69ff5257cf2555047026b8d23a7a4a77edb"
+    },
+    {
+      "file": "Assets/Resources/ItemIcons/spurting_vessel.png.meta",
+      "sha256": "469a7a2b1b5eceecf8fb9bc1ae904e9831716b2b524c5ffba8911c5c5379fdc6"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Enemies/StatusEffects/EnemyStatusEffectController.PeriodicDamage.cs",
+      "sha256": "800116adf67558fec07bea153e42b0d1580977808d79d83289d706256faaf5d6"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Enemies/StatusEffects/EnemyStatusEffectController.PeriodicDamage.cs.meta",
+      "sha256": "c33b35e1c34c13b4c745e9aa18a7036f5d4012200a72ec39b68bc6956b6b9292"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/BleedItemCatalog.cs",
+      "sha256": "9d87060bf2fa5aa8fe953371f697785cc8bf2012f66290c92cb29bb9c849345d"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/BleedItemCatalog.cs.meta",
+      "sha256": "073647a343be16bcf18d96cbbe66af404ac9073ce6ff16e4033996cedb61f1f7"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/Execution/PeriodicItemEffects.cs",
+      "sha256": "f4cd941c6f6bc275b0e2592d58e35df11cb640a4c0b75f09a2bbfb9c2ec8020a"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/Execution/PeriodicItemEffects.cs.meta",
+      "sha256": "c387167d552fd7fad4918008c91aaafb55b9c86e5dc23b7017266a76bddbcea2"
+    }
+  ],
+  "missing": [
+    "Assets/_Project/Scripts/Gameplay/Enemies/StatusEffects/EnemyStatusEffectController.Poison.cs",
+    "Assets/_Project/Scripts/Gameplay/Enemies/StatusEffects/EnemyStatusEffectController.Poison.cs.meta",
+    "Assets/_Project/Scripts/Gameplay/Items/Execution/PoisonItemEffects.cs",
+    "Assets/_Project/Scripts/Gameplay/Items/Execution/PoisonItemEffects.cs.meta"
+  ],
+  "renamed": {
+    "PoisonItemEffects.cs": "PeriodicItemEffects.cs",
+    "EnemyStatusEffectController.Poison.cs": "EnemyStatusEffectController.PeriodicDamage.cs"
+  },
+  "testedAssetsMatch": true
+}

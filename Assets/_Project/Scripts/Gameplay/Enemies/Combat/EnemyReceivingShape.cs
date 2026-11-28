@@ -123,6 +123,38 @@ namespace Necrocis
             return false;
         }
         public static bool IntersectsSphere(EnemyController enemy,Vector3 center,float radius)=>IntersectsCapsule(enemy,center,center,radius);
+        // The physics cast supplies entry into the broad collider. For animated enemies
+        // use the first actual receiving region reached by the traveling vertical capsule.
+        internal static bool TryGetSweptContact(EnemyController enemy, Vector3 center, float halfHeight,
+            Vector3 heading, float length, float radius, int mask, ref float distance)
+        {
+            var shape = enemy.GetComponent<EnemyReceivingShape>();
+            if (shape == null || !shape.HasCustom) return true;
+            Vector2 start = PlanarHitGeometry.Flat(center), direction = PlanarHitGeometry.Flat(heading);
+            float nearest = float.PositiveInfinity;
+            int count = shape.ShapeCount;
+            for (int i = 0; i < count; i++)
+            {
+                if (!shape.IsEnabled(i, mask)) continue;
+                Bounds bounds = shape.GetBounds(i);
+                float dy = Mathf.Max(0, bounds.min.y - center.y - halfHeight, center.y - halfHeight - bounds.max.y);
+                float allowed = radius * radius - dy * dy;
+                if (allowed < 0) continue;
+                float lo = 0, hi = Mathf.Min(length, nearest);
+                if (PlanarHitGeometry.PointRectDistanceSquared(start, bounds) <= allowed) { nearest = 0; break; }
+                if (PlanarHitGeometry.SegmentRectDistanceSquared(start, start + direction * hi, bounds) > allowed) continue;
+                for (int n = 0; n < 24 && hi - lo > .000005f; n++)
+                {
+                    float mid = (lo + hi) * .5f;
+                    if (PlanarHitGeometry.SegmentRectDistanceSquared(start, start + direction * mid, bounds) <= allowed) hi = mid;
+                    else lo = mid;
+                }
+                nearest = hi;
+            }
+            if (float.IsInfinity(nearest)) return false;
+            distance = Mathf.Max(distance, nearest);
+            return true;
+        }
         public static bool IntersectsBeam(EnemyController enemy,Collider candidate,Vector3 from,Vector3 to,float radius,float halfHeight)
         {
             var shape=enemy.GetComponent<EnemyReceivingShape>();int count=shape!=null && shape.HasCustom?shape.ShapeCount:1;

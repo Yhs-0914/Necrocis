@@ -1,0 +1,343 @@
+{
+  "dateKST": "2026-11-17",
+  "status": "PASS",
+  "errors": [],
+  "scope": "016-018 acid family and explicitly approved shared one-family-per-offer correction; no next family",
+  "contract": {
+    "dateKST": "2026-11-17",
+    "scope": [
+      16,
+      17,
+      18
+    ],
+    "radii": [
+      1.5,
+      2,
+      2.5
+    ],
+    "maxPuddles": [
+      1,
+      2,
+      2
+    ],
+    "duration": 4,
+    "tickInterval": 1,
+    "tickDamage": 0.5,
+    "allowedOrigins": [
+      "direct Q/W/E/R",
+      "split child"
+    ],
+    "excludedOrigins": [
+      "item explosions",
+      "void child",
+      "automatic item attacks",
+      "DOT and reflection"
+    ],
+    "overlap": "each field deals .5; same item acquisition shares fractional damage accumulation",
+    "refresh": "preserve pending tick, refresh full4second lifetime",
+    "capacity": "keep existing fields; refresh first nearby field; do not evict on distant hit at capacity",
+    "ownership": "clear old fields and their source state on replacement/removal/restore; active fields are not saved",
+    "lookup": "current acid ownership at impact; no new projectile-wide acid snapshot",
+    "nextFamilyStarted": false,
+    "userDecisions": {
+      "radii": [
+        1.5,
+        2,
+        2.5
+      ],
+      "allowedOrigins": [
+        "direct Q/W/E/R",
+        "split child"
+      ],
+      "overlap": "each field deals .5",
+      "oneFamilyPerOfferScreen": true
+    },
+    "pendingDecision": null,
+    "fractionalAccounting": "Implementation correction: same acquisition shares fractional damage until acquisition/lifetime retirement.",
+    "rewardPolicy": "Each draw contains at most one stage per family; valid saved offers remain stable; older duplicate-family drafts retain highest eligible stage and refill other slots.",
+    "publication": "016 and018 enabled after initial combat/lifecycle/render checks and shared-reward validation"
+  },
+  "catalogCount": 76,
+  "unchangedExistingCatalogRows": 73,
+  "publishedIds": [
+    "acid_leak",
+    "acidic_rupture",
+    "acid_cyst"
+  ],
+  "saveSchema": 2,
+  "inventorySlots": "unlimited",
+  "tests": {
+    "acid": 17023,
+    "sustained": 126,
+    "beam-combat": 4642,
+    "beam-tiers": 10312,
+    "piercing-combat": 874,
+    "split-combat": 1900,
+    "split-tiers": 41988,
+    "piercing-tiers": 1398,
+    "repeatable": 2818,
+    "reflection": 576,
+    "health": 1156,
+    "hub": 27,
+    "description": 332,
+    "items": 121,
+    "math": 6216,
+    "assets": 206,
+    "node": 51,
+    "visual": 17051
+  },
+  "acquisitionOrders": 30,
+  "mixedSaveOrders": 6,
+  "combatCombinations": 384,
+  "directSkillCases": 6,
+  "temporalCases": 11,
+  "rewardBefore": [
+    "binding_mucus",
+    "dilute_mucus",
+    "piercing_mucus"
+  ],
+  "rewardAfter": [
+    "binding_mucus"
+  ],
+  "compileErrors": 0,
+  "managedExceptions": 0,
+  "collectedConsoleErrors": 0,
+  "acceptedHeadlessRuns": 16,
+  "evidence": {
+    "acid": "final/acid.json",
+    "sustained": "final/sustained.json",
+    "beam-combat": "final/beam-combat.json",
+    "beam-tiers": "final-rest/beam-tiers.json",
+    "piercing-combat": "final-rest/piercing-combat.json",
+    "split-combat": "final-rest/split-combat.json",
+    "split-tiers": "final-rest/split-tiers.json",
+    "split-pool": "final-rest/split-pool.json",
+    "piercing-tiers": "final-rest/piercing-tiers.json",
+    "items": "final-rest/items-checks.txt",
+    "repeatable": "final-rest/repeatable.json",
+    "reflection": "final-rest/reflection.json",
+    "health": "final-rest/health.json",
+    "hub": "final-rest/hub-runtime.json",
+    "description": "final-rest/description.json",
+    "campaign": "final-rest/campaign-checks.txt"
+  },
+  "visual": {
+    "device": "Metal",
+    "captures": 14,
+    "review": "REVIEWED_RENDERED_FIXTURE",
+    "naturalEncounterVisualApproval": false
+  },
+  "production": {
+    "baselineFiles": 3185,
+    "unchangedFiles": 3165,
+    "changed": [
+      {
+        "file": "Assets/_Project/Art/Images/Item/Icon/acidic_rupture.png",
+        "before": "d8dd5e1be7b741fc839730abbbf18d3a94f03d209a2bab10c9ad8fddfbfbe097",
+        "after": "3b8ba781e579bcd4505ef0bddb7dae035673216c0cac26684aafd64f6a46af02"
+      },
+      {
+        "file": "Assets/_Project/Editor/ItemBalanceReviewChecks.cs",
+        "before": "a5598ee522ded9ff8230f5f89d76f5c40c61bda9bc71d421516f29a623d141d0",
+        "after": "ecaad57b0721e6e4c386d8949c4b87c57a3b1ca1a0b110b72510f81349f974d9"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Core/Balance/CampaignRewardRules.cs",
+        "before": "9e8e2cac93c792175ec5f32cc165b624eefe131a11514d89e9cf98a756901e4e",
+        "after": "65432c4f2440392b46f9805e9fe1c21ff38253bf5743a8dd82e25993bac4a4f7"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Core/Save/SessionSaveAdapter.cs",
+        "before": "a3fd86f1a92852a4bbdd032adb710e4cec2cf559560288056a0c511af21612bf",
+        "after": "5426c16485979495f5e85530c328ee04275443a80309dce2f5a3bd238e32a353"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Items/AcidPuddle.cs",
+        "before": "b4733462f19d5c168f53b5e2cb35941258f1d65650340ca94ecf543cc22a8f1f",
+        "after": "116c72dbd9d47983913adaeb50fcfc0c56440da0b83818cea66cdb57555af67c"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Items/Execution/IItemOwnershipView.cs",
+        "before": "6cf631bd8c09cab1ff10c13addea45eebed0f244886a2021200579746b5a20ae",
+        "after": "7da3280ea888a67c2d8c4b1b2f525da140c86aec41f57b736406355843a2672b"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemAttackEffects.cs",
+        "before": "da1422fbcc4d82efd6f757785424457e1598556009f46635f4c98a24b72376cd",
+        "after": "7fe98540480a44b242a0663a54c6b580968d1f9c1d168e6ec529aa109c5cdb7e"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemOwnershipTransitions.cs",
+        "before": "0258cd7cbee1d09630d56a5db8e8db373aa201e437a92e8bd0c178b7fe3a965c",
+        "after": "8a393a2c8c927baf4a542179848c7bac332e3fa6aa405126e78968a25fc63d3c"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Items/ItemDefinition.cs",
+        "before": "6e423042fbffb87be18ec45872a1cb1addd4c54328cb1692b2b24014e59f73c6",
+        "after": "8a86d3894e88df1e87e621012e2ab26870ca7753e45c4cefbb219ca0dbc648f8"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Items/ItemDescriptionReadModel.cs",
+        "before": "131a31b7ad6e4f1cad9eecd5a467493759eda8bc122d89220ccf8d4b5b7f3317",
+        "after": "11f60e55af36eb7053c741ae5f2159ae25dfc1a970b2dbf4c5a422c2afcad48f"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Items/ItemTierCatalog.cs",
+        "before": "330e84d29fa9b4a1bd239ebee4e0eb53f5333d5c0f6eb40506c1baa32c107546",
+        "after": "c214803e7d151f6c7d1e00d46188e1a6e08b5696cddb5527d69372f71a660db7"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.HealthSources.cs",
+        "before": "e70ece2c1d84915445dfcb29830cd26185234401a3125f9b8114b1ba69fa1ff1",
+        "after": "aeec0912247e57d7bccbd964fff6ef45cefcb534e0ae42088303cfd25dd969b4"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.cs",
+        "before": "6a421ab899daf17fbedaf6576e322562d9089685e865a3523f4f044a164b56fe",
+        "after": "f32facf07184a9a3eb720d074df3b60b80fe23dabfe056736e531720106b1800"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Player/Combat/BasicAttackItemEffects.cs",
+        "before": "2889f6340b4bb8d3a29bff9d5d1d2b2be5af831838411231bc1418d5868672ef",
+        "after": "df88f8c13b1f851b9d0b85b71b6b77ae6bdab2824ce13114c163752122a392de"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Player/Combat/Projectile.cs",
+        "before": "390068cab6f64190bfeb5b5ae79f0b7d47a3dca5732b96a3da1878d3c60d9d3a",
+        "after": "0489a4e37b47a2a466cabc740bcc0c53d01adadfa67e3b48aab8e2c56ea13fab"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Player/Skills/Execution/ArcherSkillExecution.cs",
+        "before": "9b92a937a8423f2b09c5528ba69b27c1f6f32df9bc2107845544863f3a66cb94",
+        "after": "ae2a3849e118a2f7ef6c30b3574fbce6500abc493807ac022713f05406cc7e31"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Player/Skills/Execution/MageSkillExecution.cs",
+        "before": "fc4e8342c98b273196ccb1e15eb3241c74f67797c3fe8029a7ae2987abdf3386",
+        "after": "7af464cd917ea35c151496f4c7a0689862ff137e7b0d9b81777985183f1e421d"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Player/Skills/Execution/WarriorSkillExecution.cs",
+        "before": "cae7cd90dd26d35d636aa3b3586e814a88e2110c713db3e7fd13d2433d5cb52e",
+        "after": "bbd416a487511d59367f9c1fed1b1f87faa4ab915a45a89570ab812023e46c49"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Player/Skills/Runtime/SkillProjectilesAndEffects.cs",
+        "before": "bfcc963b4b5df4ddbe2f8b9fa923384860f41e5e96d94153824880b2f753e8e3",
+        "after": "65a3a8f02c8d0c4300f671a7f8fc53483e079ce44d1f1fa619a7b3916e1fb121"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Player/Skills/SkillProjectile.cs",
+        "before": "1b0dce1c29b314eb6dbba3e991b46f8cfe292e78620a5344496a36c77acec3a4",
+        "after": "c46126870ccbc1942124f887d3adc823963c431230235a3a6aa632b81aec0a7d"
+      }
+    ],
+    "added": [
+      {
+        "file": "Assets/Resources/ItemIcons/acid_cyst.png",
+        "sha256": "a79aef13053d14c4571dbcff2d05687a11a15eee3fc0edf166ae85f468ee8bb3"
+      },
+      {
+        "file": "Assets/Resources/ItemIcons/acid_cyst.png.meta",
+        "sha256": "b16664420753b7d25b783304d38e0336ecaed454f14ea8fb7f7d00be25455054"
+      },
+      {
+        "file": "Assets/Resources/ItemIcons/acid_leak.png",
+        "sha256": "acb6b7b424033e9b54bd15c1e947127843893aede923dc248c2a7c61c5958015"
+      },
+      {
+        "file": "Assets/Resources/ItemIcons/acid_leak.png.meta",
+        "sha256": "f594e555eabb0fc17eeed736287fb4c1e1a4063622ed2ac334a68730095c42ee"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Items/AcidItemCatalog.cs",
+        "sha256": "ec6fe7a813fee5d6c6b4ebe83858d50304f48a7f1209895d31ab1193bdb270c3"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Items/AcidItemCatalog.cs.meta",
+        "sha256": "3d3e2232aef5e97a3e0918e444215f015b365c8295444ed8ed22cd34b6dd2a55"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Items/Execution/AcidItemEffects.cs",
+        "sha256": "d0c30df99bd1929f1e9b22cb5439ab9cdb2265cd5832887ca835b3cc5a7b21a9"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Items/Execution/AcidItemEffects.cs.meta",
+        "sha256": "5cd464cbc7a9850ae6b3f016a66571255bdd66606b6657b502dfdcc4eeb775d7"
+      }
+    ],
+    "testedAssets": 3165,
+    "allTestedAssetsMatch": true,
+    "scenePrefabAndSaveSchemaUnchanged": true,
+    "existing017IconGuidPreserved": true
+  },
+  "knownLimits": [
+    "Existing unspecified overheat radius remains Hub2.5 versus code4.",
+    "Controlled collision/time/render fixtures do not replace natural encounter balance and readability play evaluation."
+  ],
+  "review": {
+    "kind": "source/runtime/rendered self-review",
+    "status": "PASS"
+  },
+  "toolHashes": {
+    "AcidItemChecks.cs": "6cfdc7b96c1eb8aa238fbc2215494fa53a5e99116b69e71202a6f2723ddd3698",
+    "BeamTierChecks.cs": "00483f0f347010b29d1cc3fbc974bb42cc6c37499c529785c66254a82f025eda",
+    "SplitTierChecks.cs": "1b0adbed08fc3cb5e1e9ac6213599ab725df773b687e0c0960aacdad0dec13b0",
+    "PiercingTierChecks.cs": "012fbc359babbd3cf52a47d091981458d7d17965b6d9e6ddddc541b84be477b0",
+    "SplitCombatChecks.cs": "eb966f0c37cd5990d84e1afb09077d64b72a60be5cee6162364771e021eedc07",
+    "RepeatableStatItemChecks.cs": "5d9b6b62ee934de84f8305f1950b660092f6f0cd968c1f871c09c0f466ce29bd",
+    "ItemBaselineW0Checks.cs": "e63006ab5983236e930d0033ffe9cfc54becc05aece00e4ef4ec84b7036ef02d"
+  },
+  "localLinksChecked": 112,
+  "files": {
+    "RESULTS.md": "03a08d3d2a8b6beca558341ce6825ab34bd7fba6a16afbb87e6700f394f04c1d",
+    "DESIGN.md": "02f451b65803fbd2d1d9bc09e1f2597a8ed6ce333c939d09f9b9c733e30212de",
+    "PRECHECK.md": "c01f0d57874665550cb23cf2fa1c7dd7c61d8df6393677ab8935c4f15d214bcc",
+    "../../IMPLEMENTATION_DIRECTION_2026-11-15.md": "86ae7aec89a482b165d7ce43367efacfef8adb6ab4dd89164e7d595b446f7279",
+    "../../ITEM_CODE_STRUCTURE_AND_ROLLOUT_2026-11-15.md": "2e7e7f7d758129cba7c30640b5da9d411a946688e44ff9d1c71e6bc0d229f76c",
+    "../../ITEM_INTERACTION_DESIGN_2026-11-15.md": "e6b38cd89985dccfc0241c30d46826da7976ec8ec428304152cc15b72b27eff7",
+    "../../ITEM_REVIEW_2026-11-15.md": "14a2122b0d000c805d46157b9b4ad100bf23415fb1c8ba4db019cec7db58db08",
+    "../../ATTACK_VISUAL_PLAN_2026-11-16.md": "4f9763a7c5c0de8527d3250fc72eca83b423b64b4086d2fc9afdad02e0c5684d",
+    "final/acid.json": "0b57b6c7060f9a207c8adad4d48b0a1aadde0c55d0b4368a293d76d64569e223",
+    "final/sustained.json": "12dd2fd06b89989e7e7864523d6cdd2ab60f445e8b8bb1d909609b151bb81603",
+    "final/beam-combat.json": "4f1aba92125094e4d864ab3027b209fb5f7fa0ec7d0276dbfccf4d01fc3ac882",
+    "final-rest/beam-tiers.json": "a304c335e0f97418b295e7834ba78015ff01f5d091708a5e699a5b656c7ca9ab",
+    "final-rest/piercing-combat.json": "359379566fc7aaea2bd1b90dabbb908d57a633aa6222a1c5b021749694164686",
+    "final-rest/split-combat.json": "1b6f9f4db386e49a1e1beb079c0872ddfa69442b42b91f18ca53a6264f10cf6d",
+    "final-rest/split-tiers.json": "4c0eda07b42f1936dc18bf8516be57b838db414538be88d7a3eb253444c1b1bc",
+    "final-rest/split-pool.json": "971f06049a3bb39d717473134437c026c0c3bd05ef7d23d0b3768c917be9dce8",
+    "final-rest/piercing-tiers.json": "0a16a1b4ff44d36c305be840fcc44621fc8139a4ad944903fae4e1cae0f05f1e",
+    "final-rest/items-checks.txt": "2fa4fe2b5730543bf036796f518427f72975436816da630de6a932ff705aa6f7",
+    "final-rest/repeatable.json": "e6067fa2df5c927a1f523b1d3fdc5db5322a0b9d53ae44fa3c207f00535eaf47",
+    "final-rest/reflection.json": "30be7fe59b624d7f8222a67abe0bc790b77d5c828864b5e89f15bfb5f224c3cd",
+    "final-rest/health.json": "1e793fc42209b2ceaf0f2e7d23735b05dbfea7d92a35f57bab58d1d7ad7c8c0f",
+    "final-rest/hub-runtime.json": "465838cfe59a5fc131a5d161eed5e5cb9d4a608c88ea2e84c85506b94992eb17",
+    "final-rest/description.json": "24d24ed1c8e6f5aa39e47f7288e0ffc9b5f9bcb0f6c1e38856cf1ac02d73581e",
+    "final-rest/campaign-checks.txt": "50497251611768c5dc1ebc13d599d57146eb5fb0e554e71250027089c9ff55ab",
+    "approved-contract.json": "ba5d28796d0a8a885e301baa8bdac5e5a18bf5966590f1e749b13055fb92838f",
+    "description-map.json": "9b99c1354ee462a6ed24dc89abae29cf9790b9eb59866b6bf1d260d0bc8cb7e4",
+    "icon-import.json": "00180350f68b8c64991a65ed16c9c89183072ae467cd76f90dbc0b5f215f57dd",
+    "accepted-unity-runs.json": "336b540cf9a78a80476d6d0cf72e06cea04547338ef298f2f5a451cb7a2c3305",
+    "supplemental-checks.json": "46080ac14035edabd292e7546b961e5b3618a9b661fc975bdd8dfbd6ee33c151",
+    "math-assets/math_checks.json": "16b31d626ec5e39bfce2d289b6bda8100cc2e79d2c0303af059c8fc7dd8ecbd6",
+    "math-assets/asset_checks.json": "28cd2d409c182926503411469fa115c69240fee45cd9ce7a633b4d3b9e6857da",
+    "node-tests.log": "4f87e403782133daf04be71a1ab6268b2dc1ada589979dadd026659385535642",
+    "visual/visual.json": "fbba2b8bc2682f538d91fd452de4f368c6445d7cfc67e8caeefe77c919e5da2f",
+    "visual/inspection.json": "40d566b2f215a33cc934ce567bc8d72aee69da380f060d63d00cb25623c842f3",
+    "visual/tier1-spawn.png": "f09d0834515e5a2fbdb4d8b1fe5643c582681877b00eb40bb5931d135cc02c51",
+    "visual/tier1-tick.png": "d763737dc189d07d639abe2b9aa6dce7198e4c3b1f1497158f67cb497138d080",
+    "visual/tier1-expired.png": "c6ff1948eae1437a36d4a397900fd7dd71278a0507d7a2562eb8e0f7fa7e0a2e",
+    "visual/tier2-spawn.png": "2e6a7f7fc5e7eac24ca485a612870e9e69672c1e3fb0978d1453ffef1b3333d0",
+    "visual/tier2-tick.png": "4ba9f07c209d884b2c2c08227c4c49490789a0a3d0640fdd27e215befbf29f88",
+    "visual/tier2-expired.png": "c6ff1948eae1437a36d4a397900fd7dd71278a0507d7a2562eb8e0f7fa7e0a2e",
+    "visual/tier3-spawn.png": "864e25fd654bb011fb088c460d428a8f766feaa43a6eb5b16e564a41a7c0ce3a",
+    "visual/tier3-tick.png": "b051e8e4009bb4ae9a9a67e46cfa360d58de36f1a252afdad8b35da2cf0f12b4",
+    "visual/tier3-expired.png": "c6ff1948eae1437a36d4a397900fd7dd71278a0507d7a2562eb8e0f7fa7e0a2e",
+    "visual/overlap.png": "2c6f8183794d0ce774b16036da6ea284b891bea7f649d348338acc8576084ff4",
+    "visual/refreshed-past-original-expiry.png": "5761c38bb5e416cb69f8e3ca0aa0697ca4a2e4cfaffb58f69acecf7675366478",
+    "visual/before-remove.png": "6e8031db8d7d63c229279b056492f70cddb44787a04cd00ffe8ca347480358ad",
+    "visual/after-remove.png": "c6ff1948eae1437a36d4a397900fd7dd71278a0507d7a2562eb8e0f7fa7e0a2e",
+    "visual/item-icons.png": "4dc6089f927ab73d554effea28e51daf6142ad366e28bc69f30be0c10ed5becd",
+    "../../../../Tools/ItemBaselineUnity/README.md": "0690592e188520ea3e328b49c459cdd5d5c1bfc79d1414eff4e21797d7c06a3c"
+  }
+}

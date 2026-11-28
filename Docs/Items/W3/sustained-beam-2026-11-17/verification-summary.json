@@ -1,0 +1,196 @@
+{
+  "dateKST": "2026-11-17",
+  "status": "PASS",
+  "errors": [],
+  "scope": "User-approved sustained beam010-012;007-009 unchanged;013-015 wording clarifies approved per-period split only. No next family.",
+  "contract": {
+    "dateKST": "2026-11-17",
+    "scope": [
+      "010 luminous_tissue",
+      "011 beam_organ",
+      "012 focusing_organ"
+    ],
+    "input": "hold W, follow existing facing/aim; release stops channel",
+    "damageRatios": [
+      0.2,
+      0.25,
+      0.3
+    ],
+    "damageInterval": "current ordinary W interval /3, with existing attack-speed and cooldown modifiers",
+    "maxDirectTargets": "all valid enemies in each beam line",
+    "split": "once per damage period per beam line; no child resplit",
+    "targetOrder": "existing physics query order for all three tiers",
+    "basicAttackTriggers": "overheated_organ, void_cell, rupture_muscle keep ordinary W cadence",
+    "proliferation": "roll each beam damage period at existing chance and ratio; each reservation executes once",
+    "reservedValues": "preserve prior reserved damage/beam/split profile and execution-time count/backshot/homing",
+    "conversions": "pierce +10/20/30%, reflux +20%, wall reflection +15% additive",
+    "unapprovedPreviousProposal": "60/80/95% at ordinary W cadence was not adopted"
+  },
+  "catalogCount": 74,
+  "unchangedCatalogRows": 68,
+  "changedDescriptions": [
+    "beam_organ",
+    "focusing_organ",
+    "luminous_tissue",
+    "radial_tissue",
+    "split_fragment",
+    "split_tissue"
+  ],
+  "saveSchemaUnchanged": 2,
+  "unlimitedSlotsRetained": true,
+  "tests": {
+    "sustainedAssertions": 126,
+    "beamCombatAssertions": 4642,
+    "beamTierAssertions": 8556,
+    "splitCombatAssertions": 1900,
+    "splitTierAssertions": 35576,
+    "piercingCombatAssertions": 874,
+    "piercingTierAssertions": 1194,
+    "repeatableAssertions": 2818,
+    "reflectionAssertions": 576,
+    "healthAssertions": 1156,
+    "descriptionAssertions": 332,
+    "mathAssertions": 6216,
+    "assetAssertions": 206,
+    "nodeAuditTests": 46,
+    "acceptedHeadlessRuns": 15,
+    "visualAssertions": 157,
+    "compileErrors": 0,
+    "managedExceptions": 0,
+    "collectedConsoleErrors": 0
+  },
+  "evidence": {
+    "sustained": "final-frame-driver/sustained.json",
+    "beam-combat": "first-regression/beam-combat.json",
+    "beam-tiers": "first-regression/beam-tiers.json",
+    "piercing-combat": "first-regression/piercing-combat.json",
+    "split-combat": "remaining-regression-2/split-combat.json",
+    "split-tiers": "final-descriptions/split-tiers.json",
+    "split-pool": "remaining-regression-2/split-pool.json",
+    "piercing-tiers": "remaining-regression-2/piercing-tiers.json",
+    "items": "remaining-regression-2/items-checks.txt",
+    "repeatable": "remaining-regression-2/repeatable.json",
+    "reflection": "remaining-regression-2/reflection.json",
+    "health": "remaining-regression-2/health.json",
+    "hub": "final-descriptions/hub-runtime.json",
+    "description": "final-descriptions/description.json",
+    "campaign": "remaining-regression-2/campaign-checks.txt"
+  },
+  "visual": {
+    "graphicsDevice": "Metal",
+    "captures": 8,
+    "manualInspection": "REVIEWED_RENDERED_FIXTURE",
+    "userArtApproval": false,
+    "fullEncounterVisualApproval": false
+  },
+  "production": {
+    "baselineFiles": 3183,
+    "unchangedFiles": 3177,
+    "changed": [
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Items/BeamItemCatalog.cs",
+        "before": "05cba12c461f684b56c13a6ec0d2374b0a7cb8cab32d31602c278b63dd1fac16",
+        "after": "313fbfc7884cc31633da5d17dcad06b9210716e0375d966cc2df35d15dff1c31"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemAttackEffects.cs",
+        "before": "da2af0282c650815c8b3016b54dc367a9ceafeab6994e132c116c67e080d9bdd",
+        "after": "da1422fbcc4d82efd6f757785424457e1598556009f46635f4c98a24b72376cd"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Items/SplitItemCatalog.cs",
+        "before": "b622aff8093d7d13daf1874188ce6f341733e5687eaca96d77e415b0fadb93bc",
+        "after": "e871ce3faaa9439816d83df5af3dd9bfebd693def603e5e8b0ea2943c9d1be18"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Player/Combat/BasicAttackItemEffects.cs",
+        "before": "e41982cd3b84feeeb1335c489f3714afab75f149d55ab85856f0c1e6d33b8a03",
+        "after": "2889f6340b4bb8d3a29bff9d5d1d2b2be5af831838411231bc1418d5868672ef"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Player/Combat/PlayerAttack.ReadModel.cs",
+        "before": "50bde988e7596f8138942146e288bd15723b9329dfa0c9a5796f55a54070e099",
+        "after": "f242a8adf4c65a0adc3c0c904eea65863f173e4ac9e6a3b5e1f22fed0041d5ea"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Player/Combat/PlayerAttack.cs",
+        "before": "98331e36080bad4c3eefee032db7925faad1f1d5d0907fbcb2fbfc0d358ff8a7",
+        "after": "ebeb1b95cff3086e8c4771b9e14fbdf9d8e61aa9d987bc043a7374c57680c511"
+      }
+    ],
+    "added": [
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Player/Combat/PlayerAttack.SustainedBeam.cs",
+        "sha256": "26b5149208b7ea423674925fac9cf59db5cc5ad8fc23ffe6118fa0ac1f997af1"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Player/Combat/PlayerAttack.SustainedBeam.cs.meta",
+        "sha256": "55b410eaced39b220d837e9decb0593398a9dcf9fd4e1c8514582dc2390effd9"
+      }
+    ],
+    "testedAssets": 3157,
+    "allTestedAssetsMatch": true,
+    "scenesPrefabsTexturesAndSaveSchemaUnchanged": true
+  },
+  "knownLimits": [
+    "Existing unspecified overheat radius discrepancy remains: Hub2.5 vs code4.",
+    "Direct damage cadence and combinations are verified in controlled fixtures; sustained fight balance and natural encounter readability still need play evaluation.",
+    "Per-frame overdue-work budget64 retains remaining periods while channel is live; extreme attack-speed real-time throughput is not guaranteed."
+  ],
+  "review": {
+    "kind": "source/runtime/rendered self-review",
+    "status": "PASS"
+  },
+  "toolHashes": {
+    "BeamTierChecks.cs": "d644f9b8bbcae0e608f6b0780c04c0eab2aa39861ccd8554337d48652edbf285",
+    "BeamCombatChecks.cs": "ed585b0cb070cf5f06562285c05bf6c98db6d0d1d3ea63b7811419dc2018683e",
+    "PiercingCombatChecks.cs": "590e3dc7d7a0cf584eae5b0fe1594f9a70e9614285137d43669ab506a7abe2ea",
+    "SplitCombatChecks.cs": "e32657532bb8a22b7d68caabea06abc9f15b8586d65fa40a025d340be463d55e",
+    "SplitTierChecks.cs": "988800274e1f40b028b869f35cecd76c9ea69d3f07784c93fe689871957d4512",
+    "SustainedBeamChecks.cs": "6e5c690794832d003a98d0db82d8f6f262f58afc7d0ac11cde0199db4e460383"
+  },
+  "localDocumentLinksChecked": 114,
+  "files": {
+    "RESULTS.md": "292bcda0866debab456a229d7d8ec0d7b96b7728a77a0b6e6a66dda36e83f9bc",
+    "DESIGN.md": "33528e1c360561e8ba3eeed1c9af84e170bdaf49dcf6f8f3c478d4733460e028",
+    "../../IMPLEMENTATION_DIRECTION_2026-11-15.md": "ad7e4ac15ea10a0530d77236c2c42cf37f61497f8662e5fdc6e76113514a4dbc",
+    "../../ITEM_CODE_STRUCTURE_AND_ROLLOUT_2026-11-15.md": "9a343b4ab6844ad3fd2e1f0c7fb7ff5a8b96a25ced4520f28c057f794294e934",
+    "../../ITEM_INTERACTION_DESIGN_2026-11-15.md": "5ebd64640fd794466a62a1dd4050e7ac9e9dc4a57aea29b33e491937660a0735",
+    "../../ITEM_REVIEW_2026-11-15.md": "5ceeeecfdca50d857c5364055387c92c57f14a9a89883bcfe75336eb5b202738",
+    "../../ATTACK_VISUAL_PLAN_2026-11-16.md": "aefb0bee76c19212074b1c54a802b1cefae681552d010ca2a8db4168766b5acc",
+    "../../../../Tools/ItemBaselineUnity/README.md": "a7752eb97441ec5ea438ed7ceecebd28f0d579962e1324a9f45470795d81e6f4",
+    "final-frame-driver/sustained.json": "616487c1e1cf6bbeaa99b152d739785525171798313e06627c27665280619601",
+    "first-regression/beam-combat.json": "35bd1fe3c1fa287009be76308b0018f92a14879b7f9a0d625568c8f5c0a0db86",
+    "first-regression/beam-tiers.json": "f5c0523fb6174bb6eb21e53374d3fe06d374b372270008867287e8f9fef52344",
+    "first-regression/piercing-combat.json": "a395051d9d4779857c121a9418044675075e4fe1a378af4a981c885de28a96f5",
+    "remaining-regression-2/split-combat.json": "9d0724194afa102ed6cfe338214bab5a575371c8c4436e211da7d6d1487ef80d",
+    "final-descriptions/split-tiers.json": "896c4d16fa1e4dfa82d1e8137e157485c1524354c776296fba8321e150d8a2e1",
+    "remaining-regression-2/split-pool.json": "971f06049a3bb39d717473134437c026c0c3bd05ef7d23d0b3768c917be9dce8",
+    "remaining-regression-2/piercing-tiers.json": "e72601bc34624e988a3de1ea71b9ef2e84515d2272e74a8cbe2defe98f4367fa",
+    "remaining-regression-2/items-checks.txt": "1df25d93e11d97084f63073b2ece30658c977352f6ea018fbaaf9c8f0002772f",
+    "remaining-regression-2/repeatable.json": "71a29f050d89efae578131438a81286d08af679be37fdfccd46c90bee4a8fdd9",
+    "remaining-regression-2/reflection.json": "4c97c660fa0c49e79a6b22bf0e6ddc3c945a628c8efce76a012cfa0261d51e0d",
+    "remaining-regression-2/health.json": "a249cc93d874ea0b8280aa9be40670174a6922ce9c7fc19ff944a63ba9a2ec5b",
+    "final-descriptions/hub-runtime.json": "3989d4cc2e23f46d985b8eee7fa49645ea6fb7d4f8007290b85f16bb0b336c9a",
+    "final-descriptions/description.json": "9036e148303d8bd47dca5c2d76b8ba33758e037fffccdf280a28df62aeb84064",
+    "remaining-regression-2/campaign-checks.txt": "50497251611768c5dc1ebc13d599d57146eb5fb0e554e71250027089c9ff55ab",
+    "approved-contract.json": "35d5622b340e05cc9135213e67d3ab0382748a09b6fda0459eaefa0df13a6ed9",
+    "balance-proposal.json": "a6af74092b2ca530fd57758c9458ff8d519689a862e13de05aa6e57454a1795f",
+    "description-map.json": "c0a178a83b7cd36526af65b68e27927e40e4f713c344e1639fb16868192bd942",
+    "accepted-unity-runs.json": "ec9aa9146a5ceb6eea1227a2d806838766462a3fea5e91f83000fbdf52a7a2d6",
+    "supplemental-checks.json": "f1e48bda01374becab1cb44234a84a2f86df1da2d9f38de94993411539a2b3ab",
+    "math-assets/math_checks.json": "b81261dfefade3c911e999312b7c4942b4d4451b52803aa8d52a35580ab620c7",
+    "math-assets/asset_checks.json": "28cd2d409c182926503411469fa115c69240fee45cd9ce7a633b4d3b9e6857da",
+    "node-tests.log": "a96758794598822a19853a8d2aa6239f70fa293800b794fdfa0d256e784675be",
+    "visual/visual.json": "1b3bf5e58b9a1356a3dd1b01e51335a9ee52350854e6806e0a10e45a00bdfdb3",
+    "visual/inspection.json": "628e04eed62549ca2dd33340b000f7269bd5024152d64c400e0a8827d8e67205",
+    "visual/tier1-held.png": "59f3b957f305d8361314dc4e36b3f7ba8f81663f944b3083510c944eb4449262",
+    "visual/tier1-released.png": "7bb563d199ac29cacc48d749fcd899507b4a98826e6545633c38d30ff90498dc",
+    "visual/tier2-held.png": "6fbc7460ee602dc961d980a7ec43b43ebbeb4433fe277622de788ad589e52435",
+    "visual/tier2-released.png": "7bb563d199ac29cacc48d749fcd899507b4a98826e6545633c38d30ff90498dc",
+    "visual/tier3-held.png": "e2ba3cfbdb4ab6a8e29eaee42a6119b5f588094bbc6319729f76bc2ee47ca7be",
+    "visual/tier3-released.png": "7bb563d199ac29cacc48d749fcd899507b4a98826e6545633c38d30ff90498dc",
+    "visual/turned.png": "5e8707c7258cf91fe26559dfd6cc96fd82468db529ba70aa813d12e3dc05b706",
+    "visual/multi-back.png": "da0d9c0f840464cb385b3a3ee01911aa9232b2a26b47c40fb5be8edbf766a85c"
+  }
+}

@@ -1,0 +1,66 @@
+{
+    "status": "PASS",
+    "failure": "",
+    "unityVersion": "6000.3.9f1",
+    "projectRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+    "saveRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first/tmp/ruptureProbe-saves-83d730bdd4134e9eb20f6bfea91b545c",
+    "menuFrame": 6,
+    "hubFrame": 4108,
+    "finalFrame": 4138,
+    "checks": [
+        "actual MainMenu scene is active",
+        "fresh isolated save has no continue slot",
+        "New Game opens difficulty selection",
+        "Hub advances at least 30 frames",
+        "exactly one active player",
+        "Normal session restoration completed",
+        "acquire rupture_muscle None",
+        "save Normal slot ",
+        "read Normal slot "
+    ],
+    "consoleErrors": [],
+    "captures": [],
+    "hit": [
+        10.0,
+        10.0,
+        11.0,
+        11.0,
+        12.0,
+        12.0,
+        13.0,
+        13.0
+    ],
+    "next": [
+        10.0,
+        11.0,
+        11.0,
+        12.0,
+        12.0,
+        13.0,
+        13.0,
+        13.0
+    ],
+    "moveBeforeUpdate": [
+        10.0,
+        10.0,
+        9.850000381469727,
+        9.850000381469727,
+        9.699999809265137,
+        9.699999809265137,
+        9.550000190734864,
+        9.550000190734864
+    ],
+    "moveAfterUpdate": [
+        10.0,
+        9.850000381469727,
+        9.850000381469727,
+        9.699999809265137,
+        9.699999809265137,
+        9.550000190734864,
+        9.550000190734864,
+        9.550000190734864
+    ],
+    "beforeSave": 3.0,
+    "afterRestore": 0.0,
+    "description": "공격 2회마다 기본 공격 피해 +1·이동속도 -0.15 (최대 3중첩)"
+}

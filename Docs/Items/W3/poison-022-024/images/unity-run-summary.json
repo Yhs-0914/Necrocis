@@ -1,0 +1,32 @@
+{
+  "source": "/Users/kjh/local_dev/Necrocis-item-plan",
+  "isolatedProject": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+  "editor": "/Applications/Unity/Hub/Editor/6000.3.9f1/Unity.app/Contents/MacOS/Unity",
+  "published": false,
+  "checks": [
+    {
+      "name": "poison",
+      "method": "NecrocisEditor.PoisonItemChecks.Run",
+      "args": [
+        "-batchmode",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.PoisonItemChecks.Run",
+        "-poisonReport",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/poison-022-024/images/poison.json",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/poison-022-024/images/unity-poison.log"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "stderr": "",
+      "compileErrors": [],
+      "managedExceptions": [],
+      "engineErrorLines": [
+        "[Licensing::Module] Error: Access token is unavailable; failed to update"
+      ]
+    }
+  ]
+}

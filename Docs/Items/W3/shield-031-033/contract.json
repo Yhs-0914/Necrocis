@@ -1,0 +1,28 @@
+{
+  "tiers": [
+    {
+      "number": 31,
+      "id": "clot_membrane",
+      "capacity": 1,
+      "rechargeSeconds": 28
+    },
+    {
+      "number": 32,
+      "id": "platelet_membrane",
+      "capacity": 1,
+      "rechargeSeconds": 20
+    },
+    {
+      "number": 33,
+      "id": "aggregated_platelets",
+      "capacity": 2,
+      "rechargeSeconds": 20
+    }
+  ],
+  "firstAcquisition": "Full immediately",
+  "recharge": "Only complete depletion starts the scaled-time deadline. Partial balances and hits while empty do not restart it.",
+  "hitPriority": "Recharge due first; invulnerability blocks incoming hits, otherwise incoming multipliers including 25% exoskeleton, then shield, source-specific HP settlement, then reflect 75% of actual HP loss.",
+  "upgrade": "Settle a due recharge using the outgoing stage first. Carry remaining balance unchanged. While empty carry min(previous wait, new period).",
+  "save": "Existing per-item shield and remaining game seconds fields; select highest tier and its row; restore before acquisition observers.",
+  "visual": "Original Notion icons, shared outline material and membrane sprite. Fade with remaining fraction, hide both on depletion/removal, reuse renderers on recharge."
+}

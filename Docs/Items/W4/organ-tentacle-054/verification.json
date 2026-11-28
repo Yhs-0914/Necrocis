@@ -1,0 +1,251 @@
+{
+  "status": "PASS",
+  "dateKST": "2026-11-26",
+  "unity": "6000.3.9f1",
+  "itemNumber": 54,
+  "id": "organ_tentacle",
+  "dedicatedAssertions": 919,
+  "fieldAssertions": 60,
+  "acquisitionOrders": 74,
+  "normalSlotRestores": 7,
+  "secondsRemainingAtSave": [
+    0.7666666507720947,
+    0.7666666507720947,
+    0.7666666507720947,
+    0.7666666507720947,
+    0.7666666507720947
+  ],
+  "secondsUntilRestoredFirstStrike": [
+    0.7666666666666668,
+    0.7666666666666666,
+    0.7666666666666666,
+    0.7666666666666666,
+    0.7666666666666666
+  ],
+  "field": [
+    {
+      "name": "nearest",
+      "distances": [
+        4.0,
+        2.7856833934783936,
+        1.9235361814498901
+      ],
+      "recipientOrder": [
+        2,
+        1,
+        2,
+        1,
+        2,
+        1
+      ],
+      "strikeTimes": [
+        1.2000000000000002,
+        2.4000000000000004,
+        3.5999999999999996
+      ]
+    },
+    {
+      "name": "tie",
+      "distances": [
+        3.0,
+        3.0,
+        3.0
+      ],
+      "recipientOrder": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "strikeTimes": [
+        1.1999999999999993,
+        2.3999999999999986,
+        3.599999999999998
+      ]
+    }
+  ],
+  "cardLayout": {
+    "1366x768": {
+      "lines": 2,
+      "minimumSideMargin": 80.1806640625
+    },
+    "1920x1080": {
+      "lines": 2,
+      "minimumSideMargin": 77.0
+    }
+  },
+  "regressionChecks": {
+    "sustained": 126,
+    "wall": 1505,
+    "eye053": 3751,
+    "hub-runtime": 27,
+    "description": 336,
+    "overheat052": 542,
+    "homing": 251,
+    "items": 122
+  },
+  "staticNumericDifferences": 0,
+  "hubDefaultDifferences": 0,
+  "fallbackDefaultDifferences": 0,
+  "balanceMath": 6216,
+  "assetAssertions": 206,
+  "parserAssertions": 57,
+  "sourceSHA256": {
+    "Assets/Resources/ItemEffects/organ_tentacle_effect.png": "55f4216f11437bf2be63721cd89249dc457d328e0d7dc932fde864498ca75146",
+    "Assets/_Project/Art/Generated/FinalBoss/FinalBossPlayerFallback.prefab": "36cb68e290073c289ea07e8064c9896e8f25a2c3b422476c01040080b3e5703a",
+    "Assets/_Project/Art/Images/Item/Icon/organ_tentacle.png": "d6b2ad6415de4f1ecb000228e3252ba7da5969b0cae804cbfc38bbc6b9db7957",
+    "Assets/_Project/Scenes/Hub.unity": "8d849ba7406a6c27b56e4988c981df5df471cc0419c521b38830829801f1fbb9",
+    "Assets/_Project/Scripts/Core/Contracts/SaveModels.cs": "4228feb70e98cff6b40e8a934f473da7afed818059e71b97bd38ab6efa508f4b",
+    "Assets/_Project/Scripts/Gameplay/Items/Execution/HomingTargeting.cs": "d009edf0c16e64960183be63b69c7de826edfabaafb68a8fe9b561306430ad75",
+    "Assets/_Project/Scripts/Gameplay/Items/Execution/IItemCombatHost.cs": "a1f8187aef053a3f89ac19beabea0dd38893ccf3b769eeaffd1876edd0a02427",
+    "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemAttackEffects.OrganTentacle.cs": "7444720f80a629ceecbbfcdcb4d09e27bf4b0fabefbf05e2dae2c9a22d294566",
+    "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemAttackEffects.OrganTentacle.cs.meta": "32a2c2eaaa7184385d4c5a624548fb1d9254256c627e18da717951ade8ad01d9",
+    "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemAttackEffects.cs": "e6966846fa61f66cd381a1ea51da330d0923f1454951f7498f8921522a7a5977",
+    "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemOwnershipTransitions.cs": "8669c9c1bd166b2a1052ce85ac53d6579eec184a07201a0b75f2e3bb4474664d",
+    "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemTimedModifiers.cs": "9243dd38a9884662782d3541ebe5d45a87bc505564fb55f252588ef7375058e6",
+    "Assets/_Project/Scripts/Gameplay/Items/ItemDefinition.cs": "1e8581a758775903d0ea0fe0dbac9c7deaec6b9b65a79a6ab7a5a20d48728a70",
+    "Assets/_Project/Scripts/Gameplay/Items/ItemDescriptionReadModel.cs": "eab249ef8815fde85b78506d99a3652e887a0cbf4ea27ea75e354cd8e9128d09",
+    "Assets/_Project/Scripts/Gameplay/Items/ItemDescriptionValues.cs": "c9b6699760c76a3f2859eb001f56e9b5431a9f9b0ed4cab29f62bbe5c274047d",
+    "Assets/_Project/Scripts/Gameplay/Items/OrganTentacleClock.cs": "4338ec9569a5d4e3f45608bf2d6cd2ed691002e93c3e173b50e89d595bb64b57",
+    "Assets/_Project/Scripts/Gameplay/Items/OrganTentacleClock.cs.meta": "712e71cb1310ba6f233764292571c7233a421950c24b4386964d3f593448c699",
+    "Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.Descriptions.cs": "45a78e9b9e944bd9e14d33570d6015277349253afa477018f2a847fe71e6f91b",
+    "Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.HealthSources.cs": "67047645f71544bd0bc2224d5e78106cb7389d791dac8eedd9dc951c60e493a7",
+    "Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.Runtime.cs": "c9a743c1318a1c696f081078f3cf99ffabf7549930bbdbb36986dff155ffb774",
+    "Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.cs": "5ffa943c9608f1463737bcdada2fe54a0d5f913c04fd16126c5ff0acc08b5f8e",
+    "Tools/ItemBaselineUnity/OrganTentacleFieldChecks.cs": "ab556b63cf829ba250b38ee446dbd4a8c1f13d04ad6cc01fcf036194626c99d3",
+    "Tools/ItemBaselineUnity/OrganTentacleItemChecks.cs": "263395bcb4c224048c63f92528b4a6b4b2ca9ef888914543602adfa5f9943f06",
+    "Assets/_Project/Scripts/Gameplay/Effects/OrganTentacleStrikeVisual.cs": "2b7d4b9ae35b0be0bb32889fc68cf78bd94584555ee5f39270f733caf802c60c",
+    "Assets/_Project/Scripts/Gameplay/Effects/OrganTentacleStrikeVisual.cs.meta": "0b7ea6a6b336e9b5119401b563a3cbc18b9fea6613da6107491d2f80da952be0"
+  },
+  "artifactsSHA256": {
+    "1366x768/inventory.png": "c30c514a3ec098dbd5f4a8e5f78447369ca9f7aa461d132e7e561320cae1c532",
+    "1366x768/selection.png": "4d3f40724be7d48fe654f69826646eceea2efd20c1f26b9e0bddabed17970203",
+    "1920x1080/inventory.png": "52dc713c43d1e568d31bde4661728cc447be372c4aa7f8259e3eccd28c13ba06",
+    "1920x1080/selection.png": "c5f6b5c95c24e91d283b129fabfbe8c4f3acfbd197cf679d658b174288460437",
+    "card.png": "854ae9567a606a8466a36dbbae5c95b91a2ae9133bdcc1d20d3886cdfe8c4736",
+    "ground-rise.gif": "6e93b40e04201f1cd21f5fc0c49a2aaebfb04012546f6d660c1a8d4fe3e03951",
+    "nearest.gif": "0ddf1a6e2bde3217bd4378d8d3c84957efcf0c93874a6ad6e49202a951de4d40",
+    "nearest.mp4": "48c781052bbb8e0afaf5957056c7f8e50f78f576b4f8783c3bce84605a13cd06",
+    "tie.gif": "fff1e85577545cca2ae321812ba89f08e1e2a9c0696686e35e55a39d6dc5fabe",
+    "tie.mp4": "81f5b614a33885315922ccb0e772bc333732bfdff88dbd09b5d84535d41a94d2"
+  },
+  "consoleErrors": [],
+  "groundStrikeVisual": {
+    "riseSeconds": 0.11,
+    "holdSeconds": 0.045,
+    "withdrawSeconds": 0.18,
+    "sameFrameDamageAndEmergence": true,
+    "immutableWorldAnchor": true,
+    "raisedTestFloorMetres": 1.5,
+    "trials": {
+      "nearest": [
+        {
+          "hitSeconds": 1.2,
+          "firstVisibleSeconds": 1.2,
+          "peakHeight": 1.8611053228378296,
+          "fixedGroundOrigins": [
+            {
+              "x": 145.89999389648438,
+              "y": 0.5,
+              "z": 24.010053634643555
+            },
+            {
+              "x": 149.39999389648438,
+              "y": 0.5,
+              "z": 21.3100528717041
+            }
+          ]
+        },
+        {
+          "hitSeconds": 2.4,
+          "firstVisibleSeconds": 2.4,
+          "peakHeight": 1.8167933225631714,
+          "fixedGroundOrigins": [
+            {
+              "x": 145.89999389648438,
+              "y": 0.5,
+              "z": 24.033620834350586
+            },
+            {
+              "x": 149.39999389648438,
+              "y": 0.5,
+              "z": 21.333620071411133
+            }
+          ]
+        },
+        {
+          "hitSeconds": 3.6,
+          "firstVisibleSeconds": 3.6,
+          "peakHeight": 1.7724812030792236,
+          "fixedGroundOrigins": [
+            {
+              "x": 145.89999389648438,
+              "y": 0.5,
+              "z": 24.057191848754883
+            },
+            {
+              "x": 149.39999389648438,
+              "y": 0.5,
+              "z": 21.35719108581543
+            }
+          ]
+        }
+      ],
+      "tie": [
+        {
+          "hitSeconds": 1.2,
+          "firstVisibleSeconds": 1.2,
+          "peakHeight": 1.8611053228378296,
+          "fixedGroundOrigins": [
+            {
+              "x": 145.5,
+              "y": 0.5,
+              "z": 23.010053634643555
+            },
+            {
+              "x": 151.5,
+              "y": 0.5,
+              "z": 23.010053634643555
+            }
+          ]
+        },
+        {
+          "hitSeconds": 2.4,
+          "firstVisibleSeconds": 2.4,
+          "peakHeight": 1.8167933225631714,
+          "fixedGroundOrigins": [
+            {
+              "x": 145.5,
+              "y": 0.5,
+              "z": 23.033620834350586
+            },
+            {
+              "x": 151.5,
+              "y": 0.5,
+              "z": 23.033620834350586
+            }
+          ]
+        },
+        {
+          "hitSeconds": 3.6,
+          "firstVisibleSeconds": 3.6,
+          "peakHeight": 1.7724812030792236,
+          "fixedGroundOrigins": [
+            {
+              "x": 145.5,
+              "y": 0.5,
+              "z": 23.057191848754883
+            },
+            {
+              "x": 151.5,
+              "y": 0.5,
+              "z": 23.057191848754883
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

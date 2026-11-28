@@ -10,7 +10,12 @@ namespace Necrocis
         InvalidItemId,
         NotFoundInCatalog,
         DuplicateNotAllowed,
-        SlotsFull
+        SlotsFull,
+        StatRecipientUnavailable,
+        ConflictingStatImplementation,
+        HigherOrEqualFamilyTierOwned,
+        ConflictingFamilyImplementation,
+        ItemChangeInProgress
     }
 
     [DisallowMultipleComponent]
@@ -40,6 +45,7 @@ namespace Necrocis
             public string ItemId => itemId;
             public string DisplayName => displayName;
             public string Description => readDescription?.Invoke(this) ?? description;
+            public string CardDescription => ItemDescriptionReadModel.ForCard(itemId, Description);
             internal string RawDescription => description;
             public ItemDescriptionMode DescriptionMode { get => descriptionMode; set => descriptionMode = value; }
             internal void BindDescription(Func<PlayerItemEntry, string> resolver) => readDescription = resolver;
@@ -107,9 +113,11 @@ namespace Necrocis
             [SerializeField] private Sprite icon;
             [SerializeField] private PlayerItemBase implementation;
 
+            internal float GrantedCapacity { get; set; }
             public string ItemId => itemId;
             public string DisplayName => displayName;
             public string Description => definition != null ? definition.Description : description;
+            public string CardDescription => ItemDescriptionReadModel.ForCard(itemId, Description);
             public PlayerItemCategory Category => category;
             public Sprite Icon => icon;
             public PlayerItemBase Implementation => implementation;
@@ -151,13 +159,13 @@ namespace Necrocis
 
         [Header("Template")]
         [SerializeField] private bool autoPopulateBasicProjectileItems = true;
-        [SerializeField] private bool enablePickupNotification = true;
 
         private readonly List<AcquiredPlayerItem> acquiredItems = new List<AcquiredPlayerItem>();
         private readonly Dictionary<string, PlayerItemEntry> entryMap = new Dictionary<string, PlayerItemEntry>(StringComparer.OrdinalIgnoreCase);
         private IItemStatRecipient playerStats;
         private IItemEffectLifecycle combatEffects;
         private bool isRestoringSavedItems;
+        private bool isChangingItems;
         public bool SplitRegenerationUsedForRun { get; set; }
 
         public event Action<PlayerItemManager, AcquiredPlayerItem> ItemAcquired;
@@ -169,7 +177,15 @@ namespace Necrocis
         public IReadOnlyList<PlayerItemEntry> ItemEntries => itemEntries;
         public IReadOnlyList<AcquiredPlayerItem> AcquiredItems => acquiredItems;
         public bool IsRestoringSavedItems => isRestoringSavedItems;
-        public bool PickupNotificationsEnabled => enablePickupNotification;
+        private SavedItemStateData restoringItemState;
+
+        internal SavedItemStateData TakeRestoringItemState(string id)
+        {
+            var state = restoringItemState;
+            if (state == null || !string.Equals(state.itemId, id, StringComparison.OrdinalIgnoreCase)) return null;
+            restoringItemState = null;
+            return state;
+        }
 
         private void Awake()
         {
@@ -414,6 +430,12 @@ namespace Necrocis
                 return;
             }
 
+            if (ItemDefinitions.TryGet(entry.ItemId, out var definition))
+            {
+                entry.AssignIconIfMissing(Resources.Load<Sprite>("ItemIcons/" + definition.ItemId));
+                if (entry.HasIcon) return;
+            }
+
             switch (entry.ItemId)
             {
                 case PlayerItemIds.BeamOrganId:
@@ -557,6 +579,12 @@ namespace Necrocis
         {
             failureReason = PlayerItemAcquireFailureReason.None;
 
+            if (isChangingItems)
+            {
+                failureReason = PlayerItemAcquireFailureReason.ItemChangeInProgress;
+                return false;
+            }
+
             if (string.IsNullOrWhiteSpace(itemId))
             {
                 failureReason = PlayerItemAcquireFailureReason.InvalidItemId;
@@ -575,64 +603,140 @@ namespace Necrocis
                 return false;
             }
 
-            if (!allowDuplicateItems && !PlayerStatItemCatalog.IsRepeatable(itemId) && ContainsItem(itemId))
+            if (!TryPlanAcquisition(entry, out int replacementIndex, out failureReason)) return false;
+
+            if (!ValidateStatItemApplication(entry, out var statDefinition, out failureReason))
             {
-                failureReason = PlayerItemAcquireFailureReason.DuplicateNotAllowed;
                 return false;
+            }
+
+            if (replacementIndex >= 0)
+            {
+                CommitTierUpgrade(replacementIndex, entry, statDefinition);
+                return true;
             }
 
             AcquiredPlayerItem acquiredItem = new AcquiredPlayerItem(entry);
             acquiredItems.Add(acquiredItem);
-            ApplyStatItem(acquiredItem);
-
-            if (acquiredItem.Implementation != null)
-            {
-                ItemInventoryBindings.ApplyImplementation(acquiredItem.Implementation,playerStats);
-            }
+            ApplyItemEffect(acquiredItem, statDefinition);
 
             EnsureCombatEffectsForInventoryChange();
             ItemAcquired?.Invoke(this, acquiredItem);
-            if (!isRestoringSavedItems) SaveService.RecordItemChoice(itemId);
-            Debug.Log($"[PlayerItemManager] 아이템 획득: {acquiredItem.DisplayName} ({acquiredItem.ItemId}) [보유 {acquiredItems.Count}개]");
+            RecordAcquisition(acquiredItem);
             return true;
         }
 
-        public bool CanAcquireItem(string itemId) => entryMap.ContainsKey(itemId ?? string.Empty)
-            && (allowDuplicateItems || PlayerStatItemCatalog.IsRepeatable(itemId) || !ContainsItem(itemId));
-
-        private void ApplyStatItem(AcquiredPlayerItem item)
+        private void RecordAcquisition(AcquiredPlayerItem item)
         {
-            if (playerStats == null || !PlayerStatItemCatalog.TryGet(item.ItemId, out var definition)) return;
-            playerStats.ApplyPlayerItemStatModifiers(new[] { new PlayerItemStatModifierData
-                { statType = (PlayerItemStatType)Enum.Parse(typeof(PlayerItemStatType), definition.Stat.ToString()), value = definition.Amount, mode = definition.Mode } }, item);
-            if (!isRestoringSavedItems && definition.Stat == CharacterStatType.MaxHealth)
-                ItemInventoryBindings.Heal?.Invoke(playerStats, definition.Amount);
+            if (isRestoringSavedItems) return;
+            SaveService.RecordItemChoice(item.ItemId);
+            Debug.Log($"[PlayerItemManager] 아이템 획득: {item.DisplayName} ({item.ItemId}) [보유 {acquiredItems.Count}개]");
         }
 
-        public bool TryReplaceItem(string previousItemId, string incomingItemId)
+        public bool CanAcquireItem(string itemId)
         {
-            if (string.IsNullOrEmpty(incomingItemId) || !entryMap.TryGetValue(incomingItemId, out var entry)
-                || ContainsItem(incomingItemId)) return false;
-            int index = acquiredItems.FindIndex(item => string.Equals(item.ItemId, previousItemId, StringComparison.OrdinalIgnoreCase));
-            if (index < 0) return false;
-            var previous = acquiredItems[index];
-            if (previous.Implementation != null) ItemInventoryBindings.RemoveImplementation(previous.Implementation, playerStats);
-            playerStats?.RemoveModifiersFromSource(previous);
-            var replacement = new AcquiredPlayerItem(entry);
-            acquiredItems[index] = replacement;
-            ApplyStatItem(replacement);
-            if (replacement.Implementation != null) ItemInventoryBindings.ApplyImplementation(replacement.Implementation, playerStats);
-            EnsureCombatEffectsForInventoryChange();
-            // Both notifications observe the completed inventory, never a temporary empty slot.
-            ItemRemoved?.Invoke(this, previous);
-            ItemAcquired?.Invoke(this, replacement);
-            SaveService.RecordItemChoice(incomingItemId);
+            return !isChangingItems && entryMap.TryGetValue(itemId ?? string.Empty, out var entry)
+                && TryPlanAcquisition(entry, out _, out _)
+                && ValidateStatItemApplication(entry, out _, out _);
+        }
+
+        private bool TryPlanAcquisition(PlayerItemEntry entry, out int replacementIndex,
+            out PlayerItemAcquireFailureReason failureReason)
+        {
+            replacementIndex = -1;
+            failureReason = PlayerItemAcquireFailureReason.None;
+            if (ItemTierCatalog.TryGet(entry.ItemId, out var candidate))
+            {
+                if (entry.Implementation != null)
+                {
+                    failureReason = PlayerItemAcquireFailureReason.ConflictingFamilyImplementation;
+                    return false;
+                }
+                int ownedIndex = FindHighestFamilyIndex(candidate.FamilyId, out var owned);
+                if (!ItemTierCatalog.IsHigher(candidate, owned))
+                {
+                    failureReason = PlayerItemAcquireFailureReason.HigherOrEqualFamilyTierOwned;
+                    return false;
+                }
+                replacementIndex = ownedIndex;
+                return true;
+            }
+            if (!allowDuplicateItems && !PlayerStatItemCatalog.IsRepeatable(entry.ItemId) && ContainsItem(entry.ItemId))
+            {
+                failureReason = PlayerItemAcquireFailureReason.DuplicateNotAllowed;
+                return false;
+            }
             return true;
+        }
+
+        private int FindHighestFamilyIndex(string familyId, out ITieredItemDefinition highest)
+        {
+            highest = null;
+            int index = -1;
+            for (int i = 0; i < acquiredItems.Count; i++)
+            {
+                if (!ItemTierCatalog.TryGet(acquiredItems[i].ItemId, out var candidate)
+                    || !string.Equals(candidate.FamilyId, familyId, StringComparison.OrdinalIgnoreCase)
+                    || !ItemTierCatalog.IsHigher(candidate, highest)) continue;
+                highest = candidate;
+                index = i;
+            }
+            return index;
+        }
+
+        private bool ValidateStatItemApplication(PlayerItemEntry entry,
+            out PlayerStatItemCatalog.Definition definition, out PlayerItemAcquireFailureReason failureReason)
+        {
+            failureReason = PlayerItemAcquireFailureReason.None;
+            if (!PlayerStatItemCatalog.TryGet(entry.ItemId, out definition)) return true;
+            failureReason = PlayerStatItemEffects.Validate(definition, entry.Implementation, playerStats, isRestoringSavedItems);
+            return failureReason == PlayerItemAcquireFailureReason.None;
+        }
+
+        private void ApplyItemEffect(AcquiredPlayerItem item, PlayerStatItemCatalog.Definition statDefinition)
+        {
+            if (statDefinition != null)
+            {
+                PlayerStatItemEffects.Apply(statDefinition, playerStats, item, isRestoringSavedItems, restoringItemState);
+            }
+            else if (item.Implementation != null)
+            {
+                ItemInventoryBindings.ApplyImplementation(item.Implementation, playerStats);
+            }
+        }
+
+        private void RemoveItemStatModifiers(AcquiredPlayerItem item)
+        {
+            if (PlayerStatItemCatalog.IsRepeatable(item.ItemId))
+                PlayerStatItemEffects.Remove(playerStats, item);
+            else
+                playerStats?.RemoveModifiersFromSource(item);
+        }
+
+        private void CommitTierUpgrade(int index, PlayerItemEntry entry, PlayerStatItemCatalog.Definition statDefinition)
+        {
+            isChangingItems = true;
+            try
+            {
+                var previous = acquiredItems[index];
+                if (previous.Implementation != null) ItemInventoryBindings.RemoveImplementation(previous.Implementation, playerStats);
+                RemoveItemStatModifiers(previous);
+                combatEffects?.RetireItemHealthSources(previous.ItemId);
+                var replacement = new AcquiredPlayerItem(entry);
+                acquiredItems[index] = replacement;
+                ApplyItemEffect(replacement, statDefinition);
+                EnsureCombatEffectsForInventoryChange();
+                // Both notifications observe the completed inventory. Nested mutations are rejected during this transition.
+                ItemRemoved?.Invoke(this, previous);
+                ItemAcquired?.Invoke(this, replacement);
+                RecordAcquisition(replacement);
+            }
+            finally { isChangingItems = false; }
         }
 
         public bool RemoveItem(string itemId)
         {
-            if (string.IsNullOrWhiteSpace(itemId))
+            if (isChangingItems || string.IsNullOrWhiteSpace(itemId))
             {
                 return false;
             }
@@ -651,9 +755,10 @@ namespace Necrocis
                 }
 
                 acquiredItems.RemoveAt(i);
-                playerStats?.RemoveModifiersFromSource(acquiredItem);
+                RemoveItemStatModifiers(acquiredItem);
                 combatEffects?.RetireItemHealthSources(acquiredItem.ItemId);
                 ItemRemoved?.Invoke(this, acquiredItem);
+                ItemInventoryBindings.NormalizeCapacity?.Invoke(this);
                 return true;
             }
 
@@ -662,7 +767,7 @@ namespace Necrocis
 
         public void ClearAllItems()
         {
-            if (acquiredItems.Count == 0)
+            if (isChangingItems || acquiredItems.Count == 0)
             {
                 return;
             }
@@ -671,7 +776,7 @@ namespace Necrocis
             for (int i = acquiredItems.Count - 1; i >= 0; i--)
             {
                 AcquiredPlayerItem acquiredItem = acquiredItems[i];
-                playerStats?.RemoveModifiersFromSource(acquiredItem);
+                RemoveItemStatModifiers(acquiredItem);
                 if (acquiredItem.Implementation != null)
                 {
                     ItemInventoryBindings.RemoveImplementation(acquiredItem.Implementation,playerStats);
@@ -685,6 +790,21 @@ namespace Necrocis
                 combatEffects?.RetireItemHealthSources(removedItems[i].ItemId);
                 ItemRemoved?.Invoke(this, removedItems[i]);
             }
+            if (!isRestoringSavedItems) ItemInventoryBindings.NormalizeCapacity?.Invoke(this);
+        }
+
+        internal float TrimCapacityGrants(CharacterStats stats, float excess)
+        {
+            for (int i = acquiredItems.Count - 1; i >= 0 && excess > 0f; i--)
+            {
+                var item = acquiredItems[i];
+                float removed = Mathf.Min(item.GrantedCapacity, excess);
+                if (removed <= 0f) continue;
+                item.GrantedCapacity -= removed;
+                stats.SetSourceModifier(CharacterStatType.MaxHealth, item.GrantedCapacity, CharacterStatModifierMode.Flat, item);
+                excess -= removed;
+            }
+            return excess;
         }
 
         public List<SavedItemStateData> CaptureSavedItems()
@@ -700,6 +820,11 @@ namespace Necrocis
                 }
 
                 SavedItemStateData state = new SavedItemStateData { itemId = item.ItemId };
+                if (PlayerStatItemCatalog.TryGet(item.ItemId, out var stat) && stat.Stat == CharacterStatType.MaxHealth)
+                {
+                    state.hasRecordedCapacity = true;
+                    state.recordedCapacity = item.GrantedCapacity;
+                }
                 combatEffects?.CapturePersistentItemState(state);
                 result.Add(state);
             }
@@ -709,21 +834,24 @@ namespace Necrocis
 
         public void RestoreSavedItems(IReadOnlyList<SavedItemStateData> savedItems)
         {
+            if (isChangingItems) return;
+            IReadOnlyList<SavedItemStateData> normalized = NormalizeTieredSavedItems(savedItems);
             SplitRegenerationUsedForRun = false;
             isRestoringSavedItems = true;
             try
             {
                 ClearAllItems();
-                if (savedItems != null)
+                if (normalized != null)
                 {
-                    for (int i = 0; i < savedItems.Count; i++)
+                    for (int i = 0; i < normalized.Count; i++)
                     {
-                        SavedItemStateData state = savedItems[i];
+                        SavedItemStateData state = normalized[i];
                         if (state == null || string.IsNullOrWhiteSpace(state.itemId))
                         {
                             continue;
                         }
 
+                        restoringItemState = state;
                         if (!TryAcquireItem(state.itemId, out PlayerItemAcquireFailureReason failureReason))
                         {
                             Debug.LogWarning(
@@ -732,12 +860,39 @@ namespace Necrocis
                     }
                 }
 
-                GetComponent<IItemEffectLifecycle>()?.RestorePersistentItemStates(savedItems);
+                GetComponent<IItemEffectLifecycle>()?.RestorePersistentItemStates(normalized);
+                ItemInventoryBindings.NormalizeCapacity?.Invoke(this);
             }
             finally
             {
+                restoringItemState = null;
                 isRestoringSavedItems = false;
             }
+        }
+
+        private static IReadOnlyList<SavedItemStateData> NormalizeTieredSavedItems(IReadOnlyList<SavedItemStateData> savedItems)
+        {
+            if (savedItems == null) return null;
+            var highestByFamily = new Dictionary<string, ITieredItemDefinition>(StringComparer.OrdinalIgnoreCase);
+            var selectedIndices = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+            for (int i = 0; i < savedItems.Count; i++)
+            {
+                if (savedItems[i] == null || !ItemTierCatalog.TryGet(savedItems[i].itemId, out var candidate)) continue;
+                highestByFamily.TryGetValue(candidate.FamilyId, out var highest);
+                if (!ItemTierCatalog.IsHigher(candidate, highest)) continue;
+                highestByFamily[candidate.FamilyId] = candidate;
+                selectedIndices[candidate.FamilyId] = i;
+            }
+            if (selectedIndices.Count == 0) return savedItems;
+            var result = new List<SavedItemStateData>(savedItems.Count);
+            for (int i = 0; i < savedItems.Count; i++)
+            {
+                var state = savedItems[i];
+                if (state != null && ItemTierCatalog.TryGet(state.itemId, out var definition)
+                    && i != selectedIndices[definition.FamilyId]) continue;
+                result.Add(state);
+            }
+            return result;
         }
 
         public bool ContainsItem(string itemId)

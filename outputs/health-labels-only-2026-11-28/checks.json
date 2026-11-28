@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "unity": "6000.3.9f1",
+  "healthCardText": [
+    "증가",
+    "회복"
+  ],
+  "nativeUIAssertions": {
+    "1366x768": 345,
+    "1920x1080": 345
+  },
+  "gambleRegressionAssertions": 5293,
+  "capRegressionAssertions": 261,
+  "screenSHA256": {
+    "1366x768/pair-full.png": "ef049ef548a390b7908988f47419c444f4269886a40195d13d6619d743102a1f",
+    "1366x768/pair-gamble.png": "ef049ef548a390b7908988f47419c444f4269886a40195d13d6619d743102a1f",
+    "1366x768/pair-normal-screen.png": "fc27b58121e4710eaf00ad6c1a0ef05cba4cef57279ea2b530bce3e99f10cf5e",
+    "1366x768/pair-normal.png": "ef049ef548a390b7908988f47419c444f4269886a40195d13d6619d743102a1f",
+    "1920x1080/pair-full.png": "06f558641ef2aaabfcb4ab2ac61e147f7b1078e4db9dfb877d9e557fae51bd99",
+    "1920x1080/pair-gamble.png": "06f558641ef2aaabfcb4ab2ac61e147f7b1078e4db9dfb877d9e557fae51bd99",
+    "1920x1080/pair-normal-screen.png": "d0476d7f809c8073df811abaa22927df1f44cafb9a076d2c307b913a86563c7e",
+    "1920x1080/pair-normal.png": "06f558641ef2aaabfcb4ab2ac61e147f7b1078e4db9dfb877d9e557fae51bd99"
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "status": "PASS",
+  "dateKST": "2026-11-27",
+  "itemNumber": 65,
+  "id": "decay_organ",
+  "unity": "6000.3.9f1",
+  "dedicatedAssertions": 9322,
+  "fieldAssertions": 23,
+  "sixItemOrders": 720,
+  "normalSlotRestores": 33,
+  "hubRestores": 32,
+  "fieldRestores": 1,
+  "thresholds": [
+    "90 combat seconds: Q/W 10.5",
+    "180 combat seconds: Q/W 11.0",
+    "270 combat seconds: Q/W 11.5",
+    "360 combat seconds: Q/W 12.0",
+    "450 combat seconds: Q/W 12.5",
+    "540 combat seconds: Q/W 13.0"
+  ],
+  "scheduledBeam": [
+    2.5,
+    2.625,
+    2.625
+  ],
+  "outsideElapsedBeforeAndAfterSave": [
+    88.26666666666667,
+    88.26666666666667
+  ],
+  "fieldHits": [
+    {
+      "attack": "Q",
+      "frame": 9,
+      "elapsed": 86.16666666666667,
+      "damage": 10.0,
+      "hpLost": 10.0
+    },
+    {
+      "attack": "W",
+      "frame": 45,
+      "elapsed": 86.76666666666667,
+      "damage": 10.0,
+      "hpLost": 10.0
+    },
+    {
+      "attack": "Q",
+      "frame": 377,
+      "elapsed": 89.58333333333333,
+      "damage": 10.0,
+      "hpLost": 10.0
+    },
+    {
+      "attack": "W",
+      "frame": 383,
+      "elapsed": 89.68333333333334,
+      "damage": 10.0,
+      "hpLost": 10.0
+    },
+    {
+      "attack": "Q",
+      "frame": 454,
+      "elapsed": 90.86666666666667,
+      "damage": 10.5,
+      "hpLost": 10.0
+    },
+    {
+      "attack": "W",
+      "frame": 491,
+      "elapsed": 91.48333333333333,
+      "damage": 10.5,
+      "hpLost": 10.0
+    },
+    {
+      "attack": "Q",
+      "frame": 540,
+      "elapsed": 540.0,
+      "damage": 13.0,
+      "hpLost": 13.0
+    },
+    {
+      "attack": "W",
+      "frame": 586,
+      "elapsed": 540.0,
+      "damage": 13.0,
+      "hpLost": 13.0
+    }
+  ],
+  "cardLayout": {
+    "1920x1080": {
+      "lines": 2,
+      "minimumSideMargin": 74.99996948242188,
+      "checks": 47
+    },
+    "1366x768": {
+      "lines": 2,
+      "minimumSideMargin": 75.9630126953125,
+      "checks": 47
+    }
+  },
+  "approvedNumericFields": 79,
+  "codeHubFallbackDifferences": 0,
+  "assetChecks": 206,
+  "balanceMathChecks": 6216,
+  "parserChecks": 57,
+  "regressionAssertions": {
+    "sustained": 126,
+    "health": 1156,
+    "piercing-combat": 850,
+    "shield": 1055,
+    "repeat050": 872,
+    "hub-runtime": 27,
+    "core057": 740,
+    "description": 431,
+    "pressure059": 1186,
+    "rampage055": 715,
+    "split-combat": 1900,
+    "heart064": 2414,
+    "contract063": 2284,
+    "overheat052": 542,
+    "reflection": 576,
+    "recovery": 510,
+    "beam-combat": 4642,
+    "itemReview": 131
+  },
+  "sourceSHA256": {
+    "Assets/_Project/Art/Generated/FinalBoss/FinalBossPlayerFallback.prefab": "a86893915faa1e765688fc6a3971a80ac9e44b23daf92af2101780e3406b460c",
+    "Assets/_Project/Art/Images/Item/Icon/decay_organ.png": "c9f37898dfaa6b7f0ca16aebbcd2c6d0a85c357a094b76ebc09e515ebb53e043",
+    "Assets/_Project/Editor/ItemBalanceReviewChecks.cs": "5cd698fb38274ec834f31259d07eb1a60ed1c1c292bc3f49ebbc791750b31f37",
+    "Assets/_Project/Scenes/Hub.unity": "3093dd794a01eaf394eab4aa19796c84f390b782785cd3fed138d9b346965074",
+    "Assets/_Project/Scripts/Core/Contracts/SaveModels.cs": "4ded463a992e9761b4d3cceaf057b6bb2184ea1cae6bc5dd1261801f275b9375",
+    "Assets/_Project/Scripts/Gameplay/Items/DecayOrganRuntime.cs": "a68385d1abfb029362ec21b78f479d003d20a3e484ca3762604c949a30990f7d",
+    "Assets/_Project/Scripts/Gameplay/Items/DecayOrganRuntime.cs.meta": "58ab9f29142a019383ca1c2d0cf40790781ca5ec7d3c0aa59b3a870a21fcd8c3",
+    "Assets/_Project/Scripts/Gameplay/Items/Execution/IItemCombatHost.cs": "c233d30a8d3a70819775ef3839f085fb4d335429c9116fc3da15c643275896a7",
+    "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemAttackEffects.cs": "c833d41f126a25568846df4b61746ca7ca3b09d3728e6bc60371b8a7670b2b43",
+    "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemOwnershipTransitions.cs": "cebd8438c8d299579bc1250bfe3054d12435ef76969e7ad911019a9346972e3a",
+    "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemTimedModifiers.cs": "5c8753344c1c25f64e8861755ee1c4ea3a05b53384cecb8cbd17c74348d525b6",
+    "Assets/_Project/Scripts/Gameplay/Items/ItemDefinition.cs": "d6896487ab7066d43b87be749eb1a1ad20fc8aee3f8fdc39d139f640ed3d73e7",
+    "Assets/_Project/Scripts/Gameplay/Items/ItemDescriptionReadModel.cs": "9872a6200c7dc327aed259bb7224b92c7e7e9bc4d85bbe2fa0d9fb0116a4409f",
+    "Assets/_Project/Scripts/Gameplay/Items/ItemDescriptionValues.cs": "189ab8a4a7421634c341c3ab63a1b738e8331fbc818c60eb595cafeeb25ab6b8",
+    "Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.Descriptions.cs": "62eff32ffc5f783ff387eab0930224e946e25d95c4d5b4c9f419c915ab188891",
+    "Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.HealthSources.cs": "1c6eb40b306b1ab42614913a07d306f779b0d3ca2ef5f07a2bae812205e38473",
+    "Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.Runtime.cs": "eb820d621aa7c3a4ed7316eef79b45fafcd746c70779da74604fae4e349906b2",
+    "Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.cs": "e33638746f603e7beca0be90b86e83add254738d0e9a3b2180cfa2114d112b4c",
+    "Assets/_Project/Scripts/Gameplay/Items/Runtime/ItemEffectRuntime.cs": "72cbf118f20d5fa248f694ba831daf0d568295e204b2c780eccb1963afcc9baf",
+    "Assets/_Project/Scripts/Gameplay/Player/Combat/BasicAttackItemEffects.cs": "0aeed1314f34fdb7cce9a2896957d8a09e50d01f90a3b7de81790c0372f980ca",
+    "Assets/_Project/Scripts/Gameplay/Player/Combat/PlayerAttack.cs": "bb9b48c5e1fab182dfc0204c599b965c3ab21e171d3cae0524580afc9b77aeaa",
+    "Tools/ItemBaselineUnity/DecayOrganFieldChecks.cs": "f9dc37f44cc0cac93dc646b1d4348be9b0bab5b0a14cb932987793967d7eed30",
+    "Tools/ItemBaselineUnity/DecayOrganItemChecks.cs": "8a8f07346dcf56088c67ce7af6fd98cece62e5e5812c67dbf257bb5fdd4b770a"
+  },
+  "artifactsSHA256": {
+    "1366x768/inventory.png": "a01acfe3a2ce2db1d34477e9f243a19795f3ca58baff20ec4e42e59c01378076",
+    "1366x768/selection.png": "cddedf5f4472c1342fe2eea5fd6164c63ec7895266241ea1b661be03d591a1c7",
+    "1920x1080/inventory.png": "c9ac9fdae284d5a271489459f481d78df017d600ad9d642af18c9e3b88a9cadb",
+    "1920x1080/selection.png": "b6243aae48997c3f9313e4ed57b645ec4732e9e000a2e3db91826426a1acf90f",
+    "card.png": "fb00d64f7e074c16180dc59c10c389ee5c69f38fc2c9a88b5455c6ae9607ba6b",
+    "decay.gif": "fbf636cc343ce772f5e2cf00a240fccbe25726784b8618c3e1486d7c9dbb7fc3",
+    "field.mp4": "6727a5688ef6daeaca38e133edf647cd6c01a11b87c5f0dfbaf181b955c224a7"
+  },
+  "consoleErrors": []
+}

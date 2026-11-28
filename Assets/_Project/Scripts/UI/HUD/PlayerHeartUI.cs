@@ -33,14 +33,12 @@ namespace Necrocis
         [SerializeField] private string heartContainerName = "HeartContainer";
         [SerializeField] private int canvasSortingOrder = 60;
         [SerializeField] private Vector2 canvasReferenceResolution = new Vector2(1920f, 1080f);
-        [SerializeField] private Vector2 anchoredPosition = new Vector2(24f, -24f);
-        [SerializeField] private Vector2 heartSize = new Vector2(32f, 32f);
-        [SerializeField] private float spacing = 4f;
+        [SerializeField] private Vector2 anchoredPosition = new Vector2(18f, -18f);
+        [SerializeField] private Vector2 heartSize = new Vector2(38f, 38f);
+        [SerializeField] private float spacing = -4f;
 
         [Header("Heart Mapping")]
         [SerializeField] private int healthPerHeart = 2;
-        [Tooltip("Hearts per row. Total heart count always follows maximum HP; zero uses one row.")]
-        [SerializeField] private int maxVisibleHearts = 12;
         [SerializeField] private Color emptyHeartTint = new Color(1f, 1f, 1f, 0.35f);
 
         private static GameObject persistentCanvas;
@@ -48,9 +46,7 @@ namespace Necrocis
 
         private RectTransform boundLayoutContainer;
         private bool subscribed;
-        private int cachedHeartCount = -1;
-        private Vector2 cachedAppliedHeartSize = new Vector2(-1f, -1f);
-        private Vector2 cachedAppliedAnchorPos = new Vector2(float.MinValue, float.MinValue);
+        private const float GroupGap = 5f;
 
         private void Awake()
         {
@@ -69,13 +65,7 @@ namespace Necrocis
 
         private void OnValidate()
         {
-            if (heartContainer == null)
-            {
-                return;
-            }
-
-            ApplyContainerLayoutSettings();
-            ApplyHeartSizeToExisting(force: true);
+            if (Application.isPlaying && heartContainer != null && healthDisplay != null) RefreshNow();
         }
 
         private void OnDisable()
@@ -224,18 +214,6 @@ namespace Necrocis
             heartContainer.anchoredPosition = anchoredPosition;
             heartContainer.localScale = Vector3.one;
 
-            HorizontalLayoutGroup layout = containerObject.AddComponent<HorizontalLayoutGroup>();
-            layout.childAlignment = TextAnchor.UpperLeft;
-            layout.spacing = spacing;
-            layout.childControlWidth = true;
-            layout.childControlHeight = true;
-            layout.childForceExpandWidth = false;
-            layout.childForceExpandHeight = false;
-
-            ContentSizeFitter fitter = containerObject.AddComponent<ContentSizeFitter>();
-            fitter.horizontalFit = ContentSizeFitter.FitMode.PreferredSize;
-            fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
-
             ApplyContainerLayoutSettings();
         }
 
@@ -256,159 +234,81 @@ namespace Necrocis
             DontDestroyOnLoad(persistentCanvas);
         }
 
-        private void RefreshHearts(float currentHealth, float maxHealth)
+        private void RefreshHearts(float current, float maximum)
         {
             if (heartContainer == null) return;
-            SynchronizeContainerIdentity();
-            if (maxHealth <= 0f) { EnsureHeartImageCount(0); ApplyContainerLayoutSettings(); return; }
-
-            int valuePerHeart = Mathf.Max(1, healthPerHeart);
-            int maxHealthUnits = Mathf.Max(0, Mathf.RoundToInt(maxHealth));
-            int currentHealthUnits = Mathf.Clamp(Mathf.RoundToInt(currentHealth), 0, maxHealthUnits);
-            int totalHearts = Mathf.Max(1, (maxHealthUnits + valuePerHeart - 1) / valuePerHeart);
-            EnsureHeartImageCount(totalHearts);
-            ApplyContainerLayoutSettings();
-            ApplyHeartSizeToExisting(force: false);
-
-            int filledUnits = Mathf.Clamp(currentHealthUnits, 0, totalHearts * valuePerHeart);
-
-            for (int i = 0; i < totalHearts; i++)
+            EnsureStrip();
+            int max = Mathf.Clamp(Mathf.RoundToInt(maximum), 0, PlayerHealthRules.MaximumHP);
+            int hp = Mathf.Clamp(Mathf.RoundToInt(current), 0, max);
+            int perHeart = Mathf.Max(1, healthPerHeart);
+            int count = (max + perHeart - 1) / perHeart;
+            while (heartImages.Count > count)
             {
-                int units = Mathf.Clamp(filledUnits - (i * valuePerHeart), 0, valuePerHeart);
-                ApplyHeartState(heartImages[i], ToHeartSpriteUnits(units, valuePerHeart));
+                int last = heartImages.Count - 1;
+                var image = heartImages[last];
+                heartImages.RemoveAt(last);
+                image.gameObject.SetActive(false);
+                Destroy(image.gameObject);
             }
-        }
-
-        private void EnsureHeartImageCount(int count)
-        {
-            if (count == cachedHeartCount && heartImages.Count == count)
+            while (heartImages.Count < count)
             {
-                return;
-            }
-
-            for (int i = heartContainer.childCount - 1; i >= 0; i--)
-            {
-                Destroy(heartContainer.GetChild(i).gameObject);
-            }
-
-            heartImages.Clear();
-            for (int i = 0; i < count; i++)
-            {
-                GameObject heartObject = new GameObject($"Heart_{i + 1}", typeof(RectTransform), typeof(Image), typeof(LayoutElement));
-                heartObject.transform.SetParent(heartContainer, false);
-
-                RectTransform rect = heartObject.GetComponent<RectTransform>();
-                rect.sizeDelta = heartSize;
-                rect.localScale = Vector3.one;
-
-                LayoutElement layout = heartObject.GetComponent<LayoutElement>();
-                layout.minWidth = heartSize.x;
-                layout.minHeight = heartSize.y;
-                layout.preferredWidth = heartSize.x;
-                layout.preferredHeight = heartSize.y;
-                layout.flexibleWidth = 0f;
-                layout.flexibleHeight = 0f;
-
-                Image image = heartObject.GetComponent<Image>();
+                var obj = new GameObject($"Heart_{heartImages.Count + 1}", typeof(RectTransform), typeof(Image));
+                obj.transform.SetParent(heartContainer, false);
+                var image = obj.GetComponent<Image>();
+                image.raycastTarget = false;
                 image.preserveAspect = true;
                 heartImages.Add(image);
             }
 
-            cachedHeartCount = count;
-            cachedAppliedHeartSize = new Vector2(-1f, -1f);
-            LayoutRebuilder.ForceRebuildLayoutImmediate(heartContainer);
+            ApplyContainerLayoutSettings();
+            for (int i = 0; i < count; i++)
+                ApplyHeartState(heartImages[i], ToHeartSpriteUnits(Mathf.Clamp(hp - i * perHeart, 0, perHeart), perHeart));
         }
 
-        private void SynchronizeContainerIdentity()
+        private void EnsureStrip()
         {
-            if(boundLayoutContainer==heartContainer)return;
-            boundLayoutContainer=heartContainer;heartImages.Clear();cachedHeartCount=-1;
-            cachedAppliedHeartSize=new Vector2(-1f,-1f);
-            cachedAppliedAnchorPos=new Vector2(float.MinValue,float.MinValue);
+            if (boundLayoutContainer == heartContainer) return;
+            boundLayoutContainer = heartContainer;
+            heartImages.Clear();
+            // A persistent HUD canvas can be rebound to a newly loaded player.
+            for (int i = heartContainer.childCount - 1; i >= 0; i--)
+            {
+                var child = heartContainer.GetChild(i);
+                if (!child.name.StartsWith("Heart_", System.StringComparison.Ordinal) && child.name != "HealthAmount") continue;
+                child.gameObject.SetActive(false);
+                Destroy(child.gameObject);
+            }
+            var layout = heartContainer.GetComponent<HorizontalLayoutGroup>();
+            if (layout != null) layout.enabled = false;
+            var fitter = heartContainer.GetComponent<ContentSizeFitter>();
+            if (fitter != null) fitter.enabled = false;
+            var oldBackdrop = heartContainer.GetComponent<Image>();
+            if (oldBackdrop != null)
+            {
+                oldBackdrop.enabled = false;
+                Destroy(oldBackdrop);
+            }
         }
 
         private void ApplyContainerLayoutSettings()
         {
-            if (heartContainer == null)
-            {
-                return;
-            }
-
-            if(Application.isPlaying)SynchronizeContainerIdentity();
-            if (cachedAppliedAnchorPos != anchoredPosition)
-            {
-                heartContainer.anchoredPosition = anchoredPosition;
-                cachedAppliedAnchorPos = anchoredPosition;
-            }
-
-            if (!Application.isPlaying)
-            {
-                var authoredLayout=heartContainer.GetComponent<HorizontalLayoutGroup>();
-                if(authoredLayout!=null)authoredLayout.spacing=spacing;
-                return;
-            }
-
-            // Layout is explicit so existing authored single-row containers migrate without
-            // two LayoutGroups competing during Unity's deferred component destruction.
-            var oldLayout=heartContainer.GetComponent<HorizontalLayoutGroup>();
-            if(oldLayout!=null){oldLayout.enabled=false;Destroy(oldLayout);}
-            var fitter=heartContainer.GetComponent<ContentSizeFitter>();if(fitter!=null)fitter.enabled=false;
-            int columns=maxVisibleHearts>0?maxVisibleHearts:Mathf.Max(1,heartImages.Count);
-            int usedColumns=Mathf.Min(columns,heartImages.Count);
-            int rows=(heartImages.Count+columns-1)/columns;
-            var size=new Vector2(Mathf.Max(1f,heartSize.x),Mathf.Max(1f,heartSize.y));
-            heartContainer.sizeDelta=new Vector2(usedColumns*size.x+Mathf.Max(0,usedColumns-1)*spacing,rows*size.y+Mathf.Max(0,rows-1)*spacing);
-            for(int i=0;i<heartImages.Count;i++)
-            {
-                var rect=heartImages[i].rectTransform;rect.anchorMin=rect.anchorMax=rect.pivot=new Vector2(0f,1f);
-                rect.anchoredPosition=new Vector2(i%columns*(size.x+spacing),-(i/columns)*(size.y+spacing));
-            }
-        }
-
-        private void ApplyHeartSizeToExisting(bool force)
-        {
-            if (heartContainer == null || heartImages.Count == 0)
-            {
-                return;
-            }
-
-            Vector2 clampedSize = new Vector2(
-                Mathf.Max(1f, heartSize.x),
-                Mathf.Max(1f, heartSize.y));
-
-            if (!force && cachedAppliedHeartSize == clampedSize)
-            {
-                return;
-            }
-
+            if (heartContainer == null) return;
+            var topLeft = new Vector2(0f, 1f);
+            heartContainer.anchorMin = heartContainer.anchorMax = heartContainer.pivot = topLeft;
+            heartContainer.anchoredPosition = anchoredPosition;
+            if (boundLayoutContainer != heartContainer) return;
+            float x = 0f;
             for (int i = 0; i < heartImages.Count; i++)
             {
-                Image image = heartImages[i];
-                if (image == null)
-                {
-                    continue;
-                }
-
-                RectTransform rect = image.rectTransform;
-                rect.sizeDelta = clampedSize;
-                rect.localScale = Vector3.one;
-
-                LayoutElement layout = image.GetComponent<LayoutElement>();
-                if (layout == null)
-                {
-                    layout = image.gameObject.AddComponent<LayoutElement>();
-                }
-
-                layout.minWidth = clampedSize.x;
-                layout.minHeight = clampedSize.y;
-                layout.preferredWidth = clampedSize.x;
-                layout.preferredHeight = clampedSize.y;
-                layout.flexibleWidth = 0f;
-                layout.flexibleHeight = 0f;
+                if (i > 0) x += spacing;
+                if (i == 5) x += GroupGap;
+                var rect = heartImages[i].rectTransform;
+                rect.anchorMin = rect.anchorMax = rect.pivot = topLeft;
+                rect.sizeDelta = heartSize;
+                rect.anchoredPosition = new Vector2(x, 0f);
+                x += heartSize.x;
             }
-
-            cachedAppliedHeartSize = clampedSize;
-            LayoutRebuilder.ForceRebuildLayoutImmediate(heartContainer);
+            heartContainer.sizeDelta = new Vector2(x, heartImages.Count > 0 ? heartSize.y : 0f);
         }
 
         private void ApplyHeartState(Image image, int units)

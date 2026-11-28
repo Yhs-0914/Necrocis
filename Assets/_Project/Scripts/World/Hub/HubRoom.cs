@@ -289,6 +289,24 @@ namespace Necrocis
             return mapRenderer.IsWalkableWorld(worldPos);
         }
 
+        internal bool HasProjectilePath(Vector3 from, Vector3 to, float radius)
+        {
+            if (mapRenderer == null) return false;
+            var margin = new Vector3(radius, 0, radius);
+            var min = mapRenderer.WorldToGrid(Vector3.Min(from, to) - margin);
+            var max = mapRenderer.WorldToGrid(Vector3.Max(from, to) + margin);
+            var size = new Vector3(mapRenderer.TileSize, 1f, mapRenderer.TileSize);
+            for (int z = min.y; z <= max.y; z++)
+            for (int x = min.x; x <= max.x; x++)
+            {
+                if (mapRenderer.IsWalkable(x, z)) continue;
+                var tile = new Bounds(mapRenderer.GridToWorld(x, z), size);
+                if (CombatHitGeometry.SegmentRectDistanceSquared(CombatHitGeometry.Flat(from), CombatHitGeometry.Flat(to), tile)
+                    <= radius * radius) return false;
+            }
+            return true;
+        }
+
         /// <summary>
         /// 포털 가져오기
         /// </summary>

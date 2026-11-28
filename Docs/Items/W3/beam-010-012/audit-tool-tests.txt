@@ -1,0 +1,47 @@
+✔ comment lexer preserves strings and source line count (1.103875ms)
+✔ separate attributes retain actual declaration line, not Header line (0.14875ms)
+✔ numeric literals include exponent/sign but never execute expressions (0.157208ms)
+✔ unsupported initializer is fatal rather than silently skipped (0.056792ms)
+✔ empty or duplicate fields are rejected (0.084583ms)
+✔ script GUID must exist exactly once and be valid (0.139583ms)
+✔ component selection uses script GUID and component class, not class-name text (0.147209ms)
+✔ direct serialized difference, explicit default equality, missing candidate are distinguished (0.237625ms)
+✔ malformed or duplicate YAML values cannot turn into clean comparison (0.119917ms)
+✔ Unity quoted strings decode unicode,hex,wrapped lines,escaped slash correctly (0.204083ms)
+✔ catalog parser retains exact text and repeatability metadata (0.821708ms)
+✔ catalog partial parse and duplicate IDs are fatal (0.126208ms)
+✔ optional piercing catalog records tier inputs but never fabricates generated descriptions (1.11475ms)
+✔ piercing catalog input remains optional only for definitions without that dependency (0.18475ms)
+✔ piercing reward defaults come from the matching constructor only (0.565334ms)
+✔ unsupported piercing inputs cannot disappear from a partial parse (0.38225ms)
+✔ duplicate family tiers and cross-catalog IDs fail rather than shadowing existing entries (0.169208ms)
+✔ generated piercing descriptions retain unavailable evidence through Awake inference (0.170875ms)
+✔ beam fourth source captures damage and explicit unbounded target constant without making text (0.406042ms)
+✔ beam source is required only when the definitions declare that dependency (0.15525ms)
+✔ beam reward default is read from its matching constructor, not another method (0.581166ms)
+✔ beam computed or partial constructor inputs fail instead of being evaluated or skipped (0.526333ms)
+✔ beam tier and item duplicates cannot shadow earlier catalogs (0.319667ms)
+✔ separate catalogs cannot silently register overlapping stages under one family ID (0.119708ms)
+✔ both generated families retain unavailable text through combined Awake inference (0.153125ms)
+✔ serialized manager entry boundaries do not consume following root fields (0.687ms)
+✔ serialized field-looking text in strings is not a declaration (0.0795ms)
+✔ unknown serialized entries stop incomplete Awake inference rather than disappearing (0.086875ms)
+✔ Awake inference preserves serialized identity/name/order and adds only missing templates (0.062458ms)
+✔ W1 typed constructor captures inputs without pretending to execute Description (0.073416ms)
+✔ W1 explicit mode and disabled rewards preserve false rather than defaulting true (0.075166ms)
+✔ omitted W1 arguments use observed constructor defaults, never guessed booleans (0.112084ms)
+✔ unrelated method defaults cannot fill omitted W1 constructor arguments (0.062917ms)
+✔ legacy and generated definitions retain source order and distinct evidence (0.094084ms)
+✔ W1 malformed flags, unknown arguments, and computed inputs are not silently skipped (0.313667ms)
+✔ duplicate IDs across old and new constructor shapes are rejected (0.071375ms)
+✔ generated null descriptions are unavailable, not equal or unequal text (0.067291ms)
+✔ Awake inference carries generated-description availability for both stored and appended entries (0.065208ms)
+✔ Markdown exposes generated text gaps rather than rendering them as empty or false mismatches (0.168209ms)
+ℹ tests 39
+ℹ suites 0
+ℹ pass 39
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 81.004958

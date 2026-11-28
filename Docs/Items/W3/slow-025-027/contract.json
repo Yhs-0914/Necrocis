@@ -1,0 +1,35 @@
+{
+  "tiers": [
+    {
+      "number": 25,
+      "id": "cooling_nerve",
+      "name": "냉각 신경",
+      "duration": 2,
+      "slowPercent": 15
+    },
+    {
+      "number": 26,
+      "id": "freezing_nerve",
+      "name": "빙결 신경",
+      "duration": 2,
+      "slowPercent": 30
+    },
+    {
+      "number": 27,
+      "id": "frost_ganglion",
+      "name": "서리 신경절",
+      "duration": 3,
+      "slowPercent": 30
+    }
+  ],
+  "allowed": [
+    "accepted, unblocked Q/W/E/R direct hit",
+    "accepted, unblocked split child hit"
+  ],
+  "subIntegerDamageEligible": true,
+  "ownerAt": "eligible impact",
+  "intensity": "Strongest active source, multiply its remaining-speed factor against already modified movement speed",
+  "time": "Each source has its own scaled expiry. Rehit refreshes the same acquisition. Removing or replacing an item retires its own slow immediately.",
+  "poison": "Independent sources, duration and tick schedule",
+  "enemyRestriction": "Existing enemy movement through the MoveSpeed stat. Forced and pattern-specific displacement keep their existing behavior."
+}

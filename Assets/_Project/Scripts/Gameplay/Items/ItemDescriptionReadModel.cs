@@ -14,12 +14,29 @@ namespace Necrocis
             if (mode == ItemDescriptionMode.Custom || mode == ItemDescriptionMode.Legacy
                 && !string.Equals(raw, definition.LegacyDescription, StringComparison.Ordinal)) return raw ?? string.Empty;
             if (string.Equals(id, PlayerItemIds.BioGambleId, StringComparison.OrdinalIgnoreCase))
-                return gambleEnabled ? "기본 성장량 보장, 30% 확률로 성장량 2배"
+                return gambleEnabled ? definition.LegacyDescription
                     : "현재 생체 도박 효과 비활성";
             return effectDescription?.Invoke(id) ?? definition.LegacyDescription;
         }
+        internal static string ForCard(string id, string description)
+        {
+            if (ItemDefinitions.TryGet(id, out var item) && description == item.LegacyDescription)
+                return item.CardDescription;
+            return description ?? string.Empty;
+        }
+
         internal static string DescribeEffect(string id, ItemDescriptionValues values)
         {
+            if (PiercingItemCatalog.TryGet(id, out var piercing)) return piercing.Description;
+            if (BeamItemCatalog.TryGet(id, out var beam)) return beam.Description;
+            if (SplitItemCatalog.TryGet(id, out var split)) return split.Description;
+            if (BleedItemCatalog.TryGet(id, out var bleed)) return bleed.Description;
+            if (ShieldItemCatalog.TryGet(id, out var shield)) return shield.Description;
+            if (RecoveryItemCatalog.TryGet(id, out var recovery)) return recovery.Description;
+            if (SlowItemCatalog.TryGet(id, out var slow)) return slow.Description;
+            if (PoisonItemCatalog.TryGet(id, out var poison)) return poison.Description;
+            if (WallReflectionCatalog.TryGet(id, out var wall)) return wall.Description;
+            if (AcidItemCatalog.TryGet(id, out var acid)) return acid.Description;
             string approved = ItemDefinitions.TryGet(id, out var definition) ? definition.LegacyDescription : null;
             switch(id?.ToLowerInvariant())
             {
@@ -28,39 +45,31 @@ namespace Necrocis
                 case PlayerItemIds.HomingCellId: return approved;
                 case PlayerItemIds.HypertrophyCellId: return approved;
                 case PlayerItemIds.RefluxOrganId: return approved;
-                case PlayerItemIds.PiercingMucusId: return approved;
-                case PlayerItemIds.LaryngealNerveId: return $"뒤쪽으로 {P(Mathf.Max(.05f,values.backShotDamageMultiplier))}% 피해의 추가 투사체 발사";
-                case PlayerItemIds.BeamOrganId: return approved;
-                case PlayerItemIds.SplitTissueId: return approved;
-                case PlayerItemIds.ExplosiveBloodCellId: return $"원거리 피해가 {P(Mathf.Clamp(values.explosiveBloodCellRangedDamageMultiplier,.05f,1f))}%가 되고 반경 {F(Mathf.Max(.2f,values.explosionRadius))}의 범위 폭발 공격으로 변경";
+                case PlayerItemIds.LaryngealNerveId: return $"W 공격 시 시선 반대로 1발을 추가 발사한다. 후방 피해는 다중탄 분산 전 기본탄 또는 광선 한 줄 피해의 {P(Mathf.Max(.05f,values.backShotDamageMultiplier))}%. 유도 광선에서는 정면 광선 중앙축의 반대로 발사한다.";
+                case PlayerItemIds.ExplosiveBloodCellId: return $"W 직격 피해가 {P(Mathf.Clamp(values.explosiveBloodCellRangedDamageMultiplier,.05f,1f))}%가 된다. 직격한 적마다 반경 {F(Mathf.Max(.2f,values.explosionRadius))}m에서 주변 적에게 같은 기준 피해를 준다. 직접 맞은 적은 자기 폭발 피해를 받지 않는다.";
                 case PlayerItemIds.AcidicRuptureId: return approved;
-                case PlayerItemIds.CellProliferationId: return $"{P(Mathf.Clamp01(values.cellProliferationChance))}% 확률로 {P(Mathf.Max(.05f,values.cellProliferationDamageMultiplier))}% 피해의 공격이 한 번 더 발동";
+                case PlayerItemIds.CellProliferationId: return $"일반 W는 발사 묶음마다, 유지형 광선은 피해 주기마다 시작할 때 {P(Mathf.Clamp01(values.cellProliferationChance))}% 확률로 한 번 추첨한다. 성공하면 0.5초 뒤 원래 기준 피해의 {P(Mathf.Max(.05f,values.cellProliferationDamageMultiplier))}%로 한 번 더 공격한다. 추가 공격은 다시 증식하지 않는다.";
                 case PlayerItemIds.PulseBulletId: return approved;
                 case PlayerItemIds.VascularReflectionId: return approved;
-                case PlayerItemIds.ToxicMucosaId: if(values.poisonDuration<=0f || values.poisonTickInterval<=0f) return "중독 효과 비활성"; return $"적중 시 {F(Mathf.Max(0f,values.poisonDuration))}초간 {F(Mathf.Max(.05f,values.poisonTickInterval))}초마다 적중 피해의 {P(Mathf.Max(0f,values.poisonTickDamageRatio))}% 중독 피해 (최소 0.05)";
-                case PlayerItemIds.FreezingNerveId: return $"공격 적중 시 {F(Mathf.Max(0f,values.freezeDuration))}초간 적 이동속도 {P(Mathf.Clamp01(values.freezeSlowRatio))}% 감소";
-                case PlayerItemIds.HemorrhageOrganId: if(values.bleedDuration<=0f || values.bleedTickInterval<=0f) return "출혈 효과 비활성"; return $"적중 시 {F(Mathf.Max(0f,values.bleedDuration))}초간 {F(Mathf.Max(.05f,values.bleedTickInterval))}초마다 적중 피해의 {P(Mathf.Max(0f,values.bleedTickDamageRatio))}% 출혈 피해 (최소 0.05)";
                 case PlayerItemIds.OverheatedOrganId: return approved;
-                case PlayerItemIds.MutantEyeId: return $"발사 방향이 좌우 {F(Mathf.Max(0f,values.mutantEyeAccuracyPenaltyAngle))}도 내에서 무작위 변화, 기본 공격 피해 +{F(Mathf.Max(0f,values.mutantEyeFlatDamageBonus))}";
-                case PlayerItemIds.OrganTentacleId: return $"주변 적 최대 {F(Mathf.Max(1,values.organTentacleMaxTargets))}명을 {F(Mathf.Max(.15f,values.organTentacleAutoAttackInterval))}초마다 공격력의 {P(Mathf.Max(.05f,values.organTentacleAutoAttackDamageMultiplier))}% 피해로 공격 (최소 0.1), 기본 공격 피해 {P(1f-Mathf.Clamp(values.organTentacleBaseAttackPenaltyMultiplier,.2f,1f))}% 감소";
-                case PlayerItemIds.RampageBloodFlowId: return approved;
-                case PlayerItemIds.MuscleSpasmId: return approved;
-                case PlayerItemIds.UnstableCoreId: return $"기본 공격 피해 {P(Mathf.Max(0f,values.unstableCoreMinAttackRatio))}~{P(Mathf.Max(Mathf.Max(0f,values.unstableCoreMinAttackRatio),values.unstableCoreMaxAttackRatio))}% (재추첨 간격 {F(Mathf.Max(.1f,values.unstableCoreRerollInterval))}초)";
-                case PlayerItemIds.BioResonanceId: return $"{F(Mathf.Max(.1f,values.bioResonanceStackWindow))}초 내 같은 적 연속 공격 시 피해 +{P(Mathf.Max(0f,values.bioResonanceStackDamageBonus))}% (최대 +{P(Mathf.Max(0f,values.bioResonanceStackDamageBonus)*Mathf.Max(1,values.bioResonanceMaxStacks))}%)";
-                case PlayerItemIds.BloodPressureBurstId: return $"기본 공격속도 +{P(Mathf.Max(0f,values.bloodPressureBaseAttackSpeedAdd))}%, 잃은 체력 10%마다 +{P(Mathf.Max(0f,values.bloodPressurePerTenPercentMissingAdd))}% (최대 +{P(Mathf.Max(0f,values.bloodPressureBaseAttackSpeedAdd)+Mathf.Max(0f,values.bloodPressurePerTenPercentMissingAdd)*10f)}%)";
-                case PlayerItemIds.VoidCellId: return $"공격 시 {P(Mathf.Clamp01(values.voidCellChance))}% 확률로 적 주변에서 {P(Mathf.Max(.05f,values.voidCellDamageMultiplier))}% 피해의 추가 탄환 생성";
-                case PlayerItemIds.ForbiddenGrowthId: return $"최대 체력 -{F(Mathf.Max(0f,values.forbiddenGrowthMaxHealthPenalty))}, 공격력 +{F(Mathf.Max(0f,values.forbiddenGrowthFlatAttackBonus))}";
-                case PlayerItemIds.OverclockNerveId: return $"최대 체력 -{F(Mathf.Max(0f,values.overclockNerveMaxHealthPenalty))}, 이동속도 +{F(Mathf.Max(0f,values.overclockNerveFlatMoveSpeedBonus))}";
-                case PlayerItemIds.BloodContractId: return approved;
-                case PlayerItemIds.HyperplasiaHeartId: return $"잃은 체력에 비례해 기본 공격 피해 증가 (최대 +{F(Mathf.Max(0f,values.hyperplasiaMissingHealthAttackBonusMax))})";
-                case PlayerItemIds.DecayOrganId: return approved;
-                case PlayerItemIds.RuptureMuscleId: return $"공격 2회마다 기본 공격 피해 +{F(Mathf.Max(0f,values.ruptureMuscleAttackBonusPerStack))}·이동속도 -{F(Mathf.Max(0f,values.ruptureMuscleMovePenaltyPerStack))} (최대 {F(Mathf.Max(1f,values.ruptureMuscleMaxStacks))}중첩)";
-                case PlayerItemIds.ImperfectRegenerationId: return $"최대 체력 -{F(Mathf.Max(0f,values.imperfectRegenMaxHealthPenalty))}, 피격 {F(Mathf.Max(.1f,values.imperfectRegenDelay))}초 후 체력 +{F(Mathf.Max(0f,values.imperfectRegenHealPerTrigger))} 회복 ({F(Mathf.Max(0f,values.imperfectRegenCooldownDuration))}초 쿨타임)";
-                case PlayerItemIds.SeveranceReflexId: return $"피격 후 {F(Mathf.Max(.1f,values.severanceReflexDuration))}초간 기본 공격 피해 +{F(Mathf.Max(0f,values.severanceReflexFlatAttackBonus))}";
+                case PlayerItemIds.MutantEyeId: return $"Q·W 기본 공격 피해 +{F(Mathf.Max(0f,values.mutantEyeFlatDamageBonus))}. W 정면 발사축이 묶음마다 좌우 최대 {F(Mathf.Max(0f,values.mutantEyeAccuracyPenaltyAngle))}도 흔들린 뒤 다중탄이 퍼진다. 유지형 광선은 피해 주기마다 판정하며 유도 표적이 있으면 정확히 조준한다.";
+                case PlayerItemIds.OrganTentacleId: return DescribeOrganTentacle(values);
+                case PlayerItemIds.RampageBloodFlowId: return $"실제로 걸은 시간 {F(values.rampageMoveSecondsPerBonus)}초마다 Q·W 기본 피해 +{F(values.rampageAttackBonusPerStack)}(최대 {values.rampageMaxAttackBonus}중첩, +{F(values.rampageAttackBonusPerStack * values.rampageMaxAttackBonus)}). 걷지 않는 시간이 {F(values.rampageIdleSecondsPerDecay)}초 이어질 때마다 1중첩 감소한다. 걷던 시간은 보존하며 대시·강제 이동은 정지로 센다.";
+                case PlayerItemIds.MuscleSpasmId: return $"Q 기본 공격의 검격과 수평 적중 범위가 {F(Mathf.Max(1f, values.muscleSpasmMeleeRangeMultiplier))}배가 되고 Q 공격속도가 {P(1f - Mathf.Clamp(values.muscleSpasmAttackSpeedMultiplier, .25f, 1f))}% 감소한다. W와 직업 스킬은 그대로다.";
+                case PlayerItemIds.UnstableCoreId: return $"획득 즉시 Q·W 기본 공격 피해 배율을 {P(values.unstableCoreMinAttackRatio)}~{P(values.unstableCoreMaxAttackRatio)}%에서 균등 추첨한다. 게임 시간 {F(values.unstableCoreRerollInterval)}초마다 새 배율을 쓰며, 이미 발사·예약된 공격은 원래 피해를 유지한다.";
+                case PlayerItemIds.BioResonanceId: return $"같은 적을 {F(values.bioResonanceStackWindow)}초 안에 다시 맞힐 때마다 피해 +{P(values.bioResonanceStackDamageBonus)}%(최대 +{P(values.bioResonanceStackDamageBonus * values.bioResonanceMaxStacks)}%). 공격의 첫 유효 적중이 대상을 정한다. 부가 타격은 현재 대상에서만 공명을 쌓는다.";
+                case PlayerItemIds.BloodPressureBurstId: return $"현재 HP가 최대 HP의 {values.bloodPressureLowHealthPercent}% 이하이면 기본 공격속도 +{P(values.bloodPressureLowSpeedBonus)}%, {values.bloodPressureCriticalHealthPercent}% 이하이면 총 +{P(values.bloodPressureCriticalSpeedBonus)}%. Q·W와 유지형 광선의 다음 공격 가능 시각에 반영한다.";
+                case PlayerItemIds.VoidCellId: return $"Q·W 기본 공격마다 {P(values.voidCellChance)}% 확률로 보이는 적 주변에 추가 탄환 1발을 생성한다. 피해는 다중탄·광선 분산 전 기본 공격 피해의 {P(values.voidCellDamageMultiplier)}%다. 유지형 광선은 일반 W 간격마다 추첨한다.";
+                case PlayerItemIds.ForbiddenGrowthId: return $"최대 HP -{F(Mathf.Max(0f,values.forbiddenGrowthMaxHealthPenalty))}(최소 1), 공격력 +{F(Mathf.Max(0f,values.forbiddenGrowthFlatAttackBonus))}. 현재 HP가 새 최대치를 넘으면 그만큼만 줄어든다.";
+                case PlayerItemIds.OverclockNerveId: return $"최대 HP -{F(Mathf.Max(0f,values.overclockNerveMaxHealthPenalty))}(최소 1), 이동속도 +{F(Mathf.Max(0f,values.overclockNerveFlatMoveSpeedBonus))}. 이동속도 보너스는 일반 걷기에 적용된다.";
+                case PlayerItemIds.BloodContractId: return $"적 {values.bloodContractKillsPerHeal}명 처치마다 최대 HP +{F(values.bloodContractHealthGainAmount)}(상한 20), 실제 증가분만큼 현재 HP 회복(최대 {values.bloodContractMaxHealthGainCount}회). 계약 중 방어 후 피해가 남은 피격 {values.bloodContractHitsPerPenalty}회마다 그 타격에 피해 {values.bloodContractExtraDamage} 추가. {values.bloodContractKillsPerHeal * values.bloodContractMaxHealthGainCount}킬 달성 즉시 해제.";
+                case PlayerItemIds.HyperplasiaHeartId: return $"잃은 HP 비율 × {F(Mathf.Max(0f,values.hyperplasiaMissingHealthAttackBonusMax))}만큼 Q·W 기본 피해가 증가한다. 공격을 시작할 때의 현재·최대 HP로 계산한다.";
+                case PlayerItemIds.DecayOrganId: return $"누적 전투 시간 {F(values.decayOrganSecondsPerAttackBonus)}초마다 Q·W 기본 피해 +{F(values.decayOrganAttackBonusPerStack)}(최대 +{F(values.decayOrganMaxAttackBonus * values.decayOrganAttackBonusPerStack)}). 전투를 벗어나면 남은 시간이 보존된다.";
+                case PlayerItemIds.RuptureMuscleId: return $"Q·W 기본 공격 2회마다 다음 기본 공격 피해 +{F(values.ruptureMuscleAttackBonusPerStack)}, 이동속도 -{F(values.ruptureMuscleMovePenaltyPerStack)}(최대 {values.ruptureMuscleMaxStacks}중첩). 마지막 기본 공격 후 {F(values.ruptureMuscleDecayDelay)}초마다 1중첩 감소한다. 다중탄은 한 묶음, 유지형 광선은 일반 W 주기마다 1회로 센다.";
+                case PlayerItemIds.ImperfectRegenerationId: return $"최대 HP -{F(values.imperfectRegenMaxHealthPenalty)}(최소 1). 피격으로 HP가 줄면 {F(values.imperfectRegenDelay)}초 뒤 HP {F(values.imperfectRegenHealPerTrigger)} 회복. 연속 피격은 예약을 갱신하지 않으며, 회복 예정 시각부터 {F(values.imperfectRegenCooldownDuration)}초 동안 다시 발동하지 않는다.";
+                case PlayerItemIds.SeveranceReflexId: return $"피격으로 HP가 줄면 {F(values.severanceReflexDuration)}초간 Q·W 기본 피해 +{F(values.severanceReflexFlatAttackBonus)}. 다시 맞으면 지속시간만 갱신된다.";
                 case PlayerItemIds.ExoskeletonId: return $"받는 피해 {P(Mathf.Clamp01(values.exoskeletonDamageReductionRatio))}% 감소, 이동속도 -{F(Mathf.Max(0f,values.exoskeletonMoveSpeedPenalty))}";
-                case PlayerItemIds.PlateletMembraneId: return $"보호막 소모 후 {F(Mathf.Max(.1f,values.plateletMembraneInterval))}초마다 피해 {F(Mathf.Max(0f,values.plateletMembraneShieldAmount))}을 막는 보호막 생성";
-                case PlayerItemIds.RecoveryFactorId: return $"{F(Mathf.Max(.1f,values.recoveryFactorInterval))}초마다 체력 +{F(Mathf.Max(0f,values.recoveryFactorHealAmount))} 회복";
-                case PlayerItemIds.ReflectiveSkinId: return $"보호막 흡수 후 남은 피격 피해의 {P(Mathf.Max(0f,values.reflectiveSkinDamageRatio))}%를 공격자에게 반사";
+                case PlayerItemIds.ReflectiveSkinId: return $"피격 시 실제로 감소한 체력의 {P(Mathf.Max(0f,values.reflectiveSkinDamageRatio))}%를 공격자에게 반사";
                 case PlayerItemIds.BioBarrierId: return $"정지 {F(Mathf.Max(.1f,values.bioBarrierIdleSecondsPerStep))}초마다 받는 피해 {P(Mathf.Max(0f,values.bioBarrierReductionPerStep))}% 감소 (최대 {P(Mathf.Clamp01(values.bioBarrierMaxReduction))}%)";
                 case PlayerItemIds.SplitRegenerationId: return approved;
                 case PlayerItemIds.InfectedHostId: return $"일반 적 처치 시 {P(Mathf.Clamp01(values.infectedHostChance))}% 확률로 {F(Mathf.Max(.1f,values.infectedHostLifetime))}초간 공격력의 {P(Mathf.Max(.05f,values.infectedHostDamageMultiplier))}% 피해를 주는 아군 생성 (최대 {F(Mathf.Max(1,values.infectedHostMaxAllies))}명)";
@@ -72,10 +81,10 @@ namespace Necrocis
                 case PlayerItemIds.InfectionTransferenceId: return approved;
                 case PlayerItemIds.MacrophageId: return $"적 처치 시 {F(Mathf.Max(.1f,values.macrophageDuration))}초간 공격력 +{F(Mathf.Max(0f,values.macrophageAttackBonusPerStack))} (최대 {F(Mathf.Max(1,values.macrophageMaxStacks))}중첩)";
                 case PlayerItemIds.GluttonousOrganId: return $"적 처치 시 {F(Mathf.Max(.1f,values.gluttonousOrganDuration))}초간 이동속도 +{F(Mathf.Max(0f,values.gluttonousOrganMoveBonusPerStack))} (최대 {F(Mathf.Max(1,values.gluttonousOrganMaxStacks))}중첩)";
-                case PlayerItemIds.HeartSniperId: return $"체력 {P(Mathf.Clamp01(values.heartSniperHealthThreshold))}% 이상인 적에게 직접 공격 피해 {P(Mathf.Max(0f,values.heartSniperDamageBonusRatio))}% 증가";
+                case PlayerItemIds.HeartSniperId: return $"체력 {P(Mathf.Clamp01(values.heartSniperHealthThreshold))}% 이상인 적에게 직접 공격 피해 {P(Mathf.Max(0f,values.heartSniperDamageBonusRatio))}% 증가 (분열탄 포함)";
                 case PlayerItemIds.BloodflowAccelerationId: return $"반경 {F(Mathf.Max(.1f,values.bloodflowAccelerationRadius))} 내 보스·엘리트 근처에서 기본 공격속도 {P(Mathf.Max(0f,values.bloodflowAccelerationAttackSpeedBonus))}% 증가";
                 case PlayerItemIds.FocusedNerveId: return $"반경 {F(Mathf.Max(.1f,values.focusedNerveRadius))} 내 적 1명 이하일 때 기본 공격 피해 +{F(Mathf.Max(0f,values.focusedNerveHighAttackBonus))}, 2~3명일 때 +{F(Mathf.Max(0f,values.focusedNerveLowAttackBonus))}";
-                case PlayerItemIds.ExecutionInstinctId: return $"체력 {P(Mathf.Clamp01(values.executionInstinctHealthThreshold))}% 이하인 적을 {P(Mathf.Clamp01(values.executionInstinctChance))}% 확률로 처형 (처형 제한 대상은 피해 {F(Mathf.Max(1f,values.executionInstinctBossDamageMultiplier))}배)";
+                case PlayerItemIds.ExecutionInstinctId: return $"체력 {P(Mathf.Clamp01(values.executionInstinctHealthThreshold))}% 미만인 적을 {P(Mathf.Clamp01(values.executionInstinctChance))}% 확률로 처형 (처형 제한 대상은 피해 {F(Mathf.Max(1f,values.executionInstinctBossDamageMultiplier))}배)";
                 case PlayerItemIds.BerserkCellId: return $"보스 접근 시 {F(Mathf.Max(.1f,values.berserkCellDuration))}초간 공격력 +{F(Mathf.Max(0f,values.berserkCellAttackBonus))}, 이동속도 +{F(Mathf.Max(0f,values.berserkCellMoveBonus))}, 기본 공격속도 +{P(Mathf.Max(0f,values.berserkCellAttackSpeedBonus))}%";
                 case PlayerItemIds.UnstableCellId: return approved;
                 case PlayerItemIds.GrotesqueGrowthId: return $"{F(Mathf.Max(.1f,values.grotesqueGrowthInterval))}초마다 소형화·이동속도 +{F(Mathf.Max(0f,values.grotesqueGrowthSmallMoveBonus))} 또는 대형화·공격력 +{F(Mathf.Max(0f,values.grotesqueGrowthLargeAttackBonus))}·이동속도 -{F(Mathf.Max(0f,values.grotesqueGrowthLargeMovePenalty))}";
@@ -85,6 +94,13 @@ namespace Necrocis
                 default: return null;
             }
         }
+        private static string DescribeOrganTentacle(ItemDescriptionValues values)
+        {
+            string attack = $"{F(values.organTentacleAutoAttackInterval)}초마다 반경 {F(values.organTentacleAutoAttackRadius)}m 안에서 벽에 가리지 않은 가까운 적 최대 {values.organTentacleMaxTargets}명에게 공격력의 {P(values.organTentacleAutoAttackDamageMultiplier)}% 피해를 준다(최소 0.1). 같은 거리에서는 먼저 생성된 적을 우선한다.";
+            float penalty = 1f - Mathf.Clamp(values.organTentacleBaseAttackPenaltyMultiplier, .2f, 1f);
+            return penalty > 0f ? attack + $" 기본 공격 피해 {P(penalty)}% 감소." : attack;
+        }
+
         private static string F(float value) => value.ToString("0.##", CultureInfo.InvariantCulture);
         private static string P(float ratio) => F(ratio * 100f);
         private static string Signed(int value) => value > 0 ? "+" + value.ToString(CultureInfo.InvariantCulture) : value.ToString(CultureInfo.InvariantCulture);

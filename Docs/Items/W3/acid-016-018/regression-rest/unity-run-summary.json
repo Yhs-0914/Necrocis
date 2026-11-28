@@ -1,0 +1,141 @@
+{
+  "source": "/Users/kjh/local_dev/Necrocis-item-plan",
+  "isolatedProject": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+  "editor": "/Applications/Unity/Hub/Editor/6000.3.9f1/Unity.app/Contents/MacOS/Unity",
+  "published": false,
+  "checks": [
+    {
+      "name": "split-combat",
+      "method": "NecrocisEditor.SplitCombatChecks.Run",
+      "args": [
+        "-batchmode",
+        "-nographics",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.SplitCombatChecks.Run",
+        "-w0Report",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/acid-016-018/regression-rest",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/acid-016-018/regression-rest/unity-split-combat.log",
+        "-splitCombatReport",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/acid-016-018/regression-rest/split-combat.json"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "stderr": "",
+      "compileErrors": [],
+      "managedExceptions": [],
+      "engineErrorLines": [
+        "[Licensing::Module] Error: Access token is unavailable; failed to update"
+      ]
+    },
+    {
+      "name": "split-tiers",
+      "method": "NecrocisEditor.SplitTierChecks.Run",
+      "args": [
+        "-batchmode",
+        "-nographics",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.SplitTierChecks.Run",
+        "-w0Report",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/acid-016-018/regression-rest",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/acid-016-018/regression-rest/unity-split-tiers.log",
+        "-splitTierReport",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/acid-016-018/regression-rest/split-tiers.json"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "stderr": "",
+      "compileErrors": [],
+      "managedExceptions": [],
+      "engineErrorLines": [
+        "[Licensing::Module] Error: Access token is unavailable; failed to update"
+      ]
+    },
+    {
+      "name": "split-pool",
+      "method": "NecrocisEditor.SplitPoolCapacityChecks.Run",
+      "args": [
+        "-batchmode",
+        "-nographics",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.SplitPoolCapacityChecks.Run",
+        "-w0Report",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/acid-016-018/regression-rest",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/acid-016-018/regression-rest/unity-split-pool.log",
+        "-splitPoolReport",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/acid-016-018/regression-rest/split-pool.json"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "stderr": "",
+      "compileErrors": [],
+      "managedExceptions": [],
+      "engineErrorLines": [
+        "[Licensing::Module] Error: Access token is unavailable; failed to update"
+      ]
+    },
+    {
+      "name": "piercing-tiers",
+      "method": "NecrocisEditor.PiercingTierChecks.Run",
+      "args": [
+        "-batchmode",
+        "-nographics",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.PiercingTierChecks.Run",
+        "-w0Report",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/acid-016-018/regression-rest",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/acid-016-018/regression-rest/unity-piercing-tiers.log",
+        "-piercingReport",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/acid-016-018/regression-rest/piercing-tiers.json"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "stderr": "",
+      "compileErrors": [],
+      "managedExceptions": [],
+      "engineErrorLines": [
+        "[Licensing::Module] Error: Access token is unavailable; failed to update"
+      ]
+    },
+    {
+      "name": "items",
+      "method": "NecrocisEditor.ItemBaselineW0Checks.RunExistingItemChecks",
+      "args": [
+        "-batchmode",
+        "-nographics",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.ItemBaselineW0Checks.RunExistingItemChecks",
+        "-w0Report",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/acid-016-018/regression-rest",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/acid-016-018/regression-rest/unity-items.log"
+      ],
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": false,
+      "stderr": "",
+      "compileErrors": [],
+      "managedExceptions": [],
+      "engineErrorLines": [
+        "[Licensing::Module] Error: Access token is unavailable; failed to update"
+      ]
+    }
+  ]
+}

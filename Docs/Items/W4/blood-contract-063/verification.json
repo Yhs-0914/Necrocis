@@ -1,0 +1,105 @@
+{
+  "status": "PASS",
+  "dateKST": "2026-11-27",
+  "unity": "6000.3.9f1",
+  "itemNumber": 63,
+  "id": "blood_contract",
+  "dedicatedAssertions": 2284,
+  "fieldAssertions": 101,
+  "fourItemPermutations": 24,
+  "normalDiskRestores": 75,
+  "floorMilestones": [
+    "19 kills, rewards=0, HP=1/1",
+    "20 kills, rewards=1, HP=2/2",
+    "40 kills, rewards=2, HP=3/3",
+    "60 kills, rewards=3, HP=4/4",
+    "79 kills, rewards=3, HP=4/4",
+    "80 kills, rewards=4, HP=5/5",
+    "81 kills, rewards=4, HP=5/5"
+  ],
+  "creditedNestedDefeatsBeforeAndAfter": [
+    1,
+    2
+  ],
+  "fieldHitsBeforeCompletion": [
+    1.0,
+    1.0,
+    1.0,
+    2.0
+  ],
+  "fieldHitsAfterCompletion": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "fieldKills": [
+    "20th kill from W, HP=12/17",
+    "80th kill from W, HP=10/20"
+  ],
+  "cardLayout": {
+    "1920x1080": {
+      "lines": 2,
+      "minimumSideMargin": 56.0,
+      "assertions": 47
+    },
+    "1366x768": {
+      "lines": 2,
+      "minimumSideMargin": 60.49798583984375,
+      "assertions": 47
+    }
+  },
+  "approvedNumericFields": 78,
+  "codeHubFallbackDifferences": 0,
+  "assetChecks": 206,
+  "balanceMathChecks": 6216,
+  "parserChecks": 57,
+  "regressionAssertions": {
+    "sustained": 126,
+    "growth061": 2560,
+    "health": 1156,
+    "piercing-combat": 850,
+    "shield": 1055,
+    "hub-runtime": 27,
+    "nerve062": 6000,
+    "description": 426,
+    "pressure059": 1186,
+    "repeatable": 2814,
+    "split-combat": 1900,
+    "overheat052": 542,
+    "reflection": 576,
+    "recovery": 510,
+    "beam-combat": 4642,
+    "itemReview": 132
+  },
+  "sourceSHA256": {
+    "Assets/_Project/Art/Generated/FinalBoss/FinalBossPlayerFallback.prefab": "3be4ad1d294ebaa3679975e155e16857c2fd0bc1b74c59f8c3284d79937a142f",
+    "Assets/_Project/Art/Images/Item/Icon/blood_contract.png": "36c105ad6347c5f5877ca0c0c4092ecb445a293be7041dd4bc51f6c1d6edc876",
+    "Assets/_Project/Editor/ItemBalanceReviewChecks.cs": "6c252ede7c23d8ff2365152d11687c9d97eb5eb9a3ded1c45967458ec84dbeee",
+    "Assets/_Project/Scenes/Hub.unity": "82ad0066240961bdf1c9cba4afcf8f5f3f461c9e2abf5c6d505cc5d03f108c7f",
+    "Assets/_Project/Scripts/Core/Contracts/SaveModels.cs": "a34f02789d4f0cdc8b575ebd5be0c2de0bd55efbe03dbdfbb33f5e98f9b4af51",
+    "Assets/_Project/Scripts/Core/Stats/CharacterStats.cs": "2024449c42be7801f147dcf3ff29cfb14ab852f976b249ebca66a5970ce12540",
+    "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemCombatSettings.cs": "8eacf26dfb76aca3f8839e4d32cbffccb4c3da887d830f5c70f970a6e6b67d0e",
+    "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemTimedModifiers.cs": "c90c25dbea8e06cbeca768041f2f50ea65f30ba420407cb636ff7a04df4b7438",
+    "Assets/_Project/Scripts/Gameplay/Items/ItemDefinition.cs": "0110e6b4cf3ce9fd5add53aa07fe4fa54c4fbb5859e91dff27e1c38493f27556",
+    "Assets/_Project/Scripts/Gameplay/Items/ItemDescriptionReadModel.cs": "e63593694da83d51234ecbaa5ecada4dc1eb3ab45326112af01c0f0fa2efdc0b",
+    "Assets/_Project/Scripts/Gameplay/Items/ItemDescriptionValues.cs": "5de5d37ba21fc67a58c4ef295ed19db8ef01bfd4de324e21dc40be60aff6078f",
+    "Assets/_Project/Scripts/Gameplay/Items/ItemKillEffects.cs": "b3641e29c798dcf16c8eec22a5995b846810af515a1d0a2f71f9ba28429612fc",
+    "Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.Contexts.cs": "2822e52a756b251c54873dd43d5765b6fc820084a8ccf7c27fb98a290aad5bf0",
+    "Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.Descriptions.cs": "6caf8c1df93604e2b0801ddfd93641d7f7286648748bfd00001421f5a339d77a",
+    "Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.cs": "f3c00502b5f0c11b3d20bfff48e2cc47cdfa10b08347b21e9cb05e32c1652c05",
+    "Assets/_Project/Scripts/Gameplay/Items/Runtime/ItemEffectRuntime.cs": "1879642e33293b57de085dfaa76f7415e60ef3b482aab7b18ae26f7ed14c19e3",
+    "Tools/ItemBaselineUnity/BloodContractFieldChecks.cs": "dec585225d770557079b04df7c2c2fcbbe39c3147ed70fa506d27b1903c18d26",
+    "Tools/ItemBaselineUnity/BloodContractItemChecks.cs": "94405d7373494e98c62212e17c96a99ca21f6c9ffae5a9e8328deeb4b89f9b81"
+  },
+  "artifactsSHA256": {
+    "1366x768/inventory.png": "028e31fba4bb676cf122f52fb56d9b4db552f702d0b949d61929533532c59e9c",
+    "1366x768/selection.png": "62b14799a568ef911233edbc5ab757d1ec1212a170c3d2776e5519169fc6cea3",
+    "1920x1080/inventory.png": "0e7b653416a0911146f5dc6e187943d12950bb12d9025547c1b09862929b19d3",
+    "1920x1080/selection.png": "1b06efc46067a878d8c7049639ae247680eef4bfb6beff1f3144584fb21e2910",
+    "card.png": "0c9cead7ab2dfdbc535282221a258d89984b2676254c7962f055f5994501b758",
+    "contract.gif": "6f7632dab34213d584cfcefdecc9df60cf0985efb01078dafdb3cd82f00db1c4",
+    "field.mp4": "23733b6e9123695da0ddb92f140e928e781eec5f46615682be3388d57a832b70"
+  },
+  "consoleErrors": []
+}

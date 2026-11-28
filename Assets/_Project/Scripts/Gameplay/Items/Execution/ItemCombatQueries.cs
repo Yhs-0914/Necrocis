@@ -164,7 +164,8 @@ namespace Necrocis
                 return false;
             }
 
-            return stats.CurrentHealth / stats.MaxHealth >= ratio;
+            // Round the intermediate ratio to the serialized float threshold's precision.
+            return (float)(stats.CurrentHealth / stats.MaxHealth) >= ratio;
         }
 
         public bool IsEnemyBelowHealthRatio(EnemyController enemy, float ratio)
@@ -175,7 +176,8 @@ namespace Necrocis
                 return false;
             }
 
-            return stats.CurrentHealth / stats.MaxHealth <= ratio;
+            // Execution Instinct is described as "below", excluding the exact threshold.
+            return (float)(stats.CurrentHealth / stats.MaxHealth) < ratio;
         }
 
         public float GetEnemyCurrentHealth(EnemyController enemy)

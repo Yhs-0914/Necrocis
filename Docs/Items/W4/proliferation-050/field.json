@@ -1,0 +1,1579 @@
+{
+    "status": "PASS",
+    "failure": "",
+    "unityVersion": "6000.3.9f1",
+    "projectRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+    "saveRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first/tmp/proliferationField-saves-48d51f4d39534eba90f582bcde3a508c",
+    "menuFrame": 6,
+    "hubFrame": 332,
+    "finalFrame": 362,
+    "checks": [
+        "actual MainMenu scene is active",
+        "fresh isolated save has no continue slot",
+        "New Game opens difficulty selection",
+        "Hub advances at least 30 frames",
+        "exactly one active player",
+        "Normal session restoration completed",
+        "native chance during filming expected=0.25 actual=0.25",
+        "native player height expected=-1.999944 actual=-1.99989",
+        "native target height expected=0 actual=0",
+        "correct real W/held-pulse count",
+        "actual source-tagged original damage",
+        "extra hits use 70%",
+        "baseline no extra attack",
+        "actual final target HP expected=40 actual=40",
+        "recorded ordinary RNG success for basic",
+        "acquire cell_proliferation None",
+        "native chance during filming expected=0.25 actual=0.25",
+        "native player height expected=-1.999944 actual=-1.99989",
+        "native target height expected=0 actual=0",
+        "correct real W/held-pulse count",
+        "actual source-tagged original damage",
+        "extra hits use 70%",
+        "actual direct hit separation 0.5",
+        "extra attack is visible",
+        "actual final target HP expected=68 actual=68",
+        "recorded ordinary RNG success for repeat",
+        "acquire cell_proliferation None",
+        "acquire beam_organ None",
+        "native chance during filming expected=0.25 actual=0.25",
+        "native player height expected=-1.999944 actual=-1.99989",
+        "native target height expected=0 actual=0",
+        "correct real W/held-pulse count",
+        "actual source-tagged original damage",
+        "extra hits use 70%",
+        "actual direct hit separation 0.5",
+        "extra attack is visible",
+        "actual final target HP expected=17 actual=17",
+        "recorded ordinary RNG success for beam",
+        "acquire cell_proliferation None",
+        "acquire beam_organ None",
+        "native chance during filming expected=0.25 actual=0.25",
+        "native player height expected=-1.999944 actual=-1.99989",
+        "native target height expected=0 actual=0",
+        "correct real W/held-pulse count",
+        "actual source-tagged original damage",
+        "extra hits use 70%",
+        "actual final target HP expected=74 actual=74",
+        "channel holds dedicated directional pose across damage pulses",
+        "channel released to idle",
+        "recorded ordinary RNG success for channel"
+    ],
+    "consoleErrors": [],
+    "captures": [],
+    "entryHeightAboveTerrain": -1.9999442100524903,
+    "trials": [
+        {
+            "name": "basic",
+            "attempts": 1,
+            "originalHits": 1,
+            "extraHits": 0,
+            "firstHit": 6.3500023171768709,
+            "extraHit": 0.0,
+            "playerPosition": {
+                "x": 154.5,
+                "y": -1.999889612197876,
+                "z": 17.500001907348634
+            },
+            "targetPosition": {
+                "x": 159.0,
+                "y": 0.0,
+                "z": 17.5
+            },
+            "frames": [
+                {
+                    "loss": 0.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_1"
+                },
+                {
+                    "loss": 0.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_1"
+                },
+                {
+                    "loss": 0.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_1"
+                },
+                {
+                    "loss": 0.0,
+                    "originalShot": true,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 원거리 우측_0"
+                },
+                {
+                    "loss": 0.0,
+                    "originalShot": true,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 원거리 우측_1"
+                },
+                {
+                    "loss": 0.0,
+                    "originalShot": true,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 원거리 우측_2"
+                },
+                {
+                    "loss": 0.0,
+                    "originalShot": true,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 원거리 우측_4"
+                },
+                {
+                    "loss": 0.0,
+                    "originalShot": true,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 원거리 우측_5"
+                },
+                {
+                    "loss": 0.0,
+                    "originalShot": true,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 원거리 우측_6"
+                },
+                {
+                    "loss": 0.0,
+                    "originalShot": true,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_0"
+                },
+                {
+                    "loss": 40.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_0"
+                },
+                {
+                    "loss": 40.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_0"
+                },
+                {
+                    "loss": 40.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_0"
+                },
+                {
+                    "loss": 40.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_0"
+                },
+                {
+                    "loss": 40.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_0"
+                },
+                {
+                    "loss": 40.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_0"
+                },
+                {
+                    "loss": 40.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_0"
+                },
+                {
+                    "loss": 40.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_1"
+                },
+                {
+                    "loss": 40.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_1"
+                },
+                {
+                    "loss": 40.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_1"
+                },
+                {
+                    "loss": 40.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_1"
+                },
+                {
+                    "loss": 40.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_1"
+                },
+                {
+                    "loss": 40.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_1"
+                },
+                {
+                    "loss": 40.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_1"
+                },
+                {
+                    "loss": 40.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_2"
+                },
+                {
+                    "loss": 40.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_2"
+                },
+                {
+                    "loss": 40.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_2"
+                },
+                {
+                    "loss": 40.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_2"
+                },
+                {
+                    "loss": 40.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_2"
+                },
+                {
+                    "loss": 40.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_2"
+                },
+                {
+                    "loss": 40.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_2"
+                },
+                {
+                    "loss": 40.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_2"
+                },
+                {
+                    "loss": 40.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_3"
+                },
+                {
+                    "loss": 40.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_3"
+                },
+                {
+                    "loss": 40.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_3"
+                },
+                {
+                    "loss": 40.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_3"
+                }
+            ]
+        },
+        {
+            "name": "repeat",
+            "attempts": 1,
+            "originalHits": 1,
+            "extraHits": 1,
+            "firstHit": 10.416668983843538,
+            "extraHit": 10.916668983843538,
+            "playerPosition": {
+                "x": 154.5,
+                "y": -1.999889850616455,
+                "z": 17.500001907348634
+            },
+            "targetPosition": {
+                "x": 159.0,
+                "y": 0.0,
+                "z": 17.5
+            },
+            "frames": [
+                {
+                    "loss": 0.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_0"
+                },
+                {
+                    "loss": 0.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_0"
+                },
+                {
+                    "loss": 0.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_0"
+                },
+                {
+                    "loss": 0.0,
+                    "originalShot": true,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 원거리 우측_0"
+                },
+                {
+                    "loss": 0.0,
+                    "originalShot": true,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 원거리 우측_1"
+                },
+                {
+                    "loss": 0.0,
+                    "originalShot": true,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 원거리 우측_2"
+                },
+                {
+                    "loss": 0.0,
+                    "originalShot": true,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 원거리 우측_4"
+                },
+                {
+                    "loss": 0.0,
+                    "originalShot": true,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 원거리 우측_5"
+                },
+                {
+                    "loss": 0.0,
+                    "originalShot": true,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 원거리 우측_6"
+                },
+                {
+                    "loss": 0.0,
+                    "originalShot": true,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_0"
+                },
+                {
+                    "loss": 40.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_0"
+                },
+                {
+                    "loss": 40.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_0"
+                },
+                {
+                    "loss": 40.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_0"
+                },
+                {
+                    "loss": 40.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_0"
+                },
+                {
+                    "loss": 40.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_0"
+                },
+                {
+                    "loss": 40.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_0"
+                },
+                {
+                    "loss": 40.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_0"
+                },
+                {
+                    "loss": 40.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_1"
+                },
+                {
+                    "loss": 40.0,
+                    "originalShot": false,
+                    "extraShot": true,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_1"
+                },
+                {
+                    "loss": 40.0,
+                    "originalShot": false,
+                    "extraShot": true,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_1"
+                },
+                {
+                    "loss": 40.0,
+                    "originalShot": false,
+                    "extraShot": true,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_1"
+                },
+                {
+                    "loss": 40.0,
+                    "originalShot": false,
+                    "extraShot": true,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_1"
+                },
+                {
+                    "loss": 40.0,
+                    "originalShot": false,
+                    "extraShot": true,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_1"
+                },
+                {
+                    "loss": 40.0,
+                    "originalShot": false,
+                    "extraShot": true,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_1"
+                },
+                {
+                    "loss": 40.0,
+                    "originalShot": false,
+                    "extraShot": true,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_2"
+                },
+                {
+                    "loss": 68.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_2"
+                },
+                {
+                    "loss": 68.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_2"
+                },
+                {
+                    "loss": 68.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_2"
+                },
+                {
+                    "loss": 68.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_2"
+                },
+                {
+                    "loss": 68.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_2"
+                },
+                {
+                    "loss": 68.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_2"
+                },
+                {
+                    "loss": 68.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_2"
+                },
+                {
+                    "loss": 68.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_3"
+                },
+                {
+                    "loss": 68.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_3"
+                },
+                {
+                    "loss": 68.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_3"
+                },
+                {
+                    "loss": 68.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_3"
+                }
+            ]
+        },
+        {
+            "name": "beam",
+            "attempts": 1,
+            "originalHits": 1,
+            "extraHits": 1,
+            "firstHit": 14.25000231717687,
+            "extraHit": 14.75000231717687,
+            "playerPosition": {
+                "x": 154.5,
+                "y": -1.999889850616455,
+                "z": 17.500001907348634
+            },
+            "targetPosition": {
+                "x": 159.0,
+                "y": 0.0,
+                "z": 17.5
+            },
+            "frames": [
+                {
+                    "loss": 0.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_0"
+                },
+                {
+                    "loss": 0.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_0"
+                },
+                {
+                    "loss": 0.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_0"
+                },
+                {
+                    "loss": 10.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": true,
+                    "extraBeam": false,
+                    "pose": "Channel_Right_1"
+                },
+                {
+                    "loss": 10.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": true,
+                    "extraBeam": false,
+                    "pose": "Channel_Right_1"
+                },
+                {
+                    "loss": 10.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": true,
+                    "extraBeam": false,
+                    "pose": "Channel_Right_2"
+                },
+                {
+                    "loss": 10.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": true,
+                    "extraBeam": false,
+                    "pose": "Channel_Right_3"
+                },
+                {
+                    "loss": 10.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "Channel_Right_4"
+                },
+                {
+                    "loss": 10.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "Channel_Right_4"
+                },
+                {
+                    "loss": 10.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "Channel_Right_4"
+                },
+                {
+                    "loss": 10.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_0"
+                },
+                {
+                    "loss": 10.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_0"
+                },
+                {
+                    "loss": 10.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_0"
+                },
+                {
+                    "loss": 10.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_0"
+                },
+                {
+                    "loss": 10.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_0"
+                },
+                {
+                    "loss": 10.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_0"
+                },
+                {
+                    "loss": 10.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_0"
+                },
+                {
+                    "loss": 10.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_0"
+                },
+                {
+                    "loss": 17.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": true,
+                    "pose": "기본 IDEL_1"
+                },
+                {
+                    "loss": 17.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": true,
+                    "pose": "기본 IDEL_1"
+                },
+                {
+                    "loss": 17.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": true,
+                    "pose": "기본 IDEL_1"
+                },
+                {
+                    "loss": 17.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_1"
+                },
+                {
+                    "loss": 17.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_1"
+                },
+                {
+                    "loss": 17.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_1"
+                },
+                {
+                    "loss": 17.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_1"
+                },
+                {
+                    "loss": 17.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_2"
+                },
+                {
+                    "loss": 17.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_2"
+                },
+                {
+                    "loss": 17.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_2"
+                },
+                {
+                    "loss": 17.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_2"
+                },
+                {
+                    "loss": 17.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_2"
+                },
+                {
+                    "loss": 17.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_2"
+                },
+                {
+                    "loss": 17.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_2"
+                },
+                {
+                    "loss": 17.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_2"
+                },
+                {
+                    "loss": 17.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_3"
+                },
+                {
+                    "loss": 17.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_3"
+                },
+                {
+                    "loss": 17.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_3"
+                }
+            ]
+        },
+        {
+            "name": "channel",
+            "attempts": 1,
+            "originalHits": 6,
+            "extraHits": 2,
+            "firstHit": 18.316668983843539,
+            "extraHit": 18.816668983843539,
+            "playerPosition": {
+                "x": 154.5,
+                "y": -1.999889612197876,
+                "z": 17.500001907348634
+            },
+            "targetPosition": {
+                "x": 159.0,
+                "y": 0.0,
+                "z": 17.5
+            },
+            "frames": [
+                {
+                    "loss": 0.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_4"
+                },
+                {
+                    "loss": 0.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_0"
+                },
+                {
+                    "loss": 0.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_0"
+                },
+                {
+                    "loss": 10.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": true,
+                    "extraBeam": false,
+                    "pose": "Channel_Right_1"
+                },
+                {
+                    "loss": 10.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": true,
+                    "extraBeam": false,
+                    "pose": "Channel_Right_1"
+                },
+                {
+                    "loss": 10.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": true,
+                    "extraBeam": false,
+                    "pose": "Channel_Right_2"
+                },
+                {
+                    "loss": 10.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": true,
+                    "extraBeam": false,
+                    "pose": "Channel_Right_3"
+                },
+                {
+                    "loss": 10.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": true,
+                    "extraBeam": false,
+                    "pose": "Channel_Right_3"
+                },
+                {
+                    "loss": 10.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": true,
+                    "extraBeam": false,
+                    "pose": "Channel_Right_3"
+                },
+                {
+                    "loss": 10.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": true,
+                    "extraBeam": false,
+                    "pose": "Channel_Right_3"
+                },
+                {
+                    "loss": 10.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": true,
+                    "extraBeam": false,
+                    "pose": "Channel_Right_3"
+                },
+                {
+                    "loss": 20.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": true,
+                    "extraBeam": false,
+                    "pose": "Channel_Right_3"
+                },
+                {
+                    "loss": 20.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": true,
+                    "extraBeam": false,
+                    "pose": "Channel_Right_3"
+                },
+                {
+                    "loss": 20.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": true,
+                    "extraBeam": false,
+                    "pose": "Channel_Right_3"
+                },
+                {
+                    "loss": 20.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": true,
+                    "extraBeam": false,
+                    "pose": "Channel_Right_3"
+                },
+                {
+                    "loss": 20.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": true,
+                    "extraBeam": false,
+                    "pose": "Channel_Right_3"
+                },
+                {
+                    "loss": 20.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": true,
+                    "extraBeam": false,
+                    "pose": "Channel_Right_3"
+                },
+                {
+                    "loss": 20.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": true,
+                    "extraBeam": false,
+                    "pose": "Channel_Right_3"
+                },
+                {
+                    "loss": 37.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": true,
+                    "extraBeam": true,
+                    "pose": "Channel_Right_3"
+                },
+                {
+                    "loss": 37.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": true,
+                    "extraBeam": true,
+                    "pose": "Channel_Right_3"
+                },
+                {
+                    "loss": 37.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": true,
+                    "extraBeam": true,
+                    "pose": "Channel_Right_3"
+                },
+                {
+                    "loss": 37.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": true,
+                    "extraBeam": false,
+                    "pose": "Channel_Right_3"
+                },
+                {
+                    "loss": 37.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": true,
+                    "extraBeam": false,
+                    "pose": "Channel_Right_3"
+                },
+                {
+                    "loss": 37.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": true,
+                    "extraBeam": false,
+                    "pose": "Channel_Right_3"
+                },
+                {
+                    "loss": 37.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": true,
+                    "extraBeam": false,
+                    "pose": "Channel_Right_3"
+                },
+                {
+                    "loss": 37.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": true,
+                    "extraBeam": false,
+                    "pose": "Channel_Right_3"
+                },
+                {
+                    "loss": 47.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": true,
+                    "extraBeam": false,
+                    "pose": "Channel_Right_3"
+                },
+                {
+                    "loss": 47.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": true,
+                    "extraBeam": false,
+                    "pose": "Channel_Right_3"
+                },
+                {
+                    "loss": 47.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": true,
+                    "extraBeam": false,
+                    "pose": "Channel_Right_3"
+                },
+                {
+                    "loss": 47.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": true,
+                    "extraBeam": false,
+                    "pose": "Channel_Right_3"
+                },
+                {
+                    "loss": 47.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": true,
+                    "extraBeam": false,
+                    "pose": "Channel_Right_3"
+                },
+                {
+                    "loss": 47.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": true,
+                    "extraBeam": false,
+                    "pose": "Channel_Right_3"
+                },
+                {
+                    "loss": 47.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": true,
+                    "extraBeam": false,
+                    "pose": "Channel_Right_3"
+                },
+                {
+                    "loss": 64.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": true,
+                    "extraBeam": true,
+                    "pose": "Channel_Right_3"
+                },
+                {
+                    "loss": 64.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": true,
+                    "extraBeam": true,
+                    "pose": "Channel_Right_3"
+                },
+                {
+                    "loss": 64.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": true,
+                    "extraBeam": true,
+                    "pose": "Channel_Right_3"
+                },
+                {
+                    "loss": 64.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": true,
+                    "extraBeam": false,
+                    "pose": "Channel_Right_3"
+                },
+                {
+                    "loss": 64.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": true,
+                    "extraBeam": false,
+                    "pose": "Channel_Right_3"
+                },
+                {
+                    "loss": 64.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": true,
+                    "extraBeam": false,
+                    "pose": "Channel_Right_3"
+                },
+                {
+                    "loss": 64.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": true,
+                    "extraBeam": false,
+                    "pose": "Channel_Right_3"
+                },
+                {
+                    "loss": 64.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": true,
+                    "extraBeam": false,
+                    "pose": "Channel_Right_3"
+                },
+                {
+                    "loss": 74.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": true,
+                    "extraBeam": false,
+                    "pose": "Channel_Right_3"
+                },
+                {
+                    "loss": 74.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "Channel_Right_4"
+                },
+                {
+                    "loss": 74.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "Channel_Right_4"
+                },
+                {
+                    "loss": 74.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "Channel_Right_4"
+                },
+                {
+                    "loss": 74.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_0"
+                },
+                {
+                    "loss": 74.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_0"
+                },
+                {
+                    "loss": 74.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_0"
+                },
+                {
+                    "loss": 74.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_0"
+                },
+                {
+                    "loss": 74.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_0"
+                },
+                {
+                    "loss": 74.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_0"
+                },
+                {
+                    "loss": 74.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_0"
+                },
+                {
+                    "loss": 74.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_0"
+                },
+                {
+                    "loss": 74.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_1"
+                },
+                {
+                    "loss": 74.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_1"
+                },
+                {
+                    "loss": 74.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_1"
+                },
+                {
+                    "loss": 74.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_1"
+                },
+                {
+                    "loss": 74.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_1"
+                },
+                {
+                    "loss": 74.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_1"
+                },
+                {
+                    "loss": 74.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_1"
+                },
+                {
+                    "loss": 74.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_2"
+                },
+                {
+                    "loss": 74.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_2"
+                },
+                {
+                    "loss": 74.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_2"
+                },
+                {
+                    "loss": 74.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_2"
+                },
+                {
+                    "loss": 74.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_2"
+                },
+                {
+                    "loss": 74.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_2"
+                },
+                {
+                    "loss": 74.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_2"
+                },
+                {
+                    "loss": 74.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_2"
+                },
+                {
+                    "loss": 74.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_3"
+                },
+                {
+                    "loss": 74.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_3"
+                },
+                {
+                    "loss": 74.0,
+                    "originalShot": false,
+                    "extraShot": false,
+                    "channel": false,
+                    "extraBeam": false,
+                    "pose": "기본 IDEL_3"
+                }
+            ]
+        }
+    ]
+}

@@ -23,12 +23,13 @@ namespace Necrocis
         Cooldown = SkillCooldownReduction
     }
 
-    // 모디파이어 적용 방식 (적용 순서: Flat → PercentAdd → PercentMultiply)
+    // 모디파이어 적용 방식 (적용 순서: Flat → PercentAdd → PercentMultiply → 하한 → FlatAfterMinimum)
     public enum CharacterStatModifierMode
     {
         Flat,             // 고정값 덧셈 (예: +10)
         PercentAdd,       // 기본값 기준 퍼센트 합산 (예: +10%, +5% → 총 +15%)
-        PercentMultiply   // 최종값에 곱셈 (예: ×1.1)
+        PercentMultiply,  // 최종값에 곱셈 (예: ×1.1)
+        FlatAfterMinimum  // Fixed bonus granted after the stat floor and percentage modifiers.
     }
 
     // 스탯 기본값을 저장하는 구조체 (초기화 시 사용)
@@ -74,13 +75,16 @@ namespace Necrocis
         public float Value { get; }                  // 수치
         public CharacterStatModifierMode Mode { get; } // 적용 방식
         public object Source { get; }                // 출처 (아이템, 레벨업 등)
+        public float MinimumFinalValue { get; }
 
         public CharacterStatModifier(
             CharacterStatType statType,
             float value,
             CharacterStatModifierMode mode = CharacterStatModifierMode.Flat,
-            object source = null)
+            object source = null,
+            float minimumFinalValue = 0f)
         {
+            MinimumFinalValue = minimumFinalValue;
             StatType = statType;
             Value = value;
             Mode = mode;
@@ -110,12 +114,14 @@ namespace Necrocis
         public float CurrentValue { get; }       // 현재 HP
         public float PreviousMaxValue { get; }   // 이전 최대HP
         public float MaxValue { get; }           // 현재 최대HP
+        public bool IsHealthCost { get; }
         public float NormalizedCurrent => MaxValue <= 0f ? 0f : CurrentValue / MaxValue; // 0~1 정규화 HP
 
-        public CharacterHealthChangedEventArgs(float previousValue, float currentValue, float previousMaxValue, float maxValue)
+        public CharacterHealthChangedEventArgs(float previousValue, float currentValue, float previousMaxValue, float maxValue, bool isHealthCost = false)
         {
             PreviousValue = previousValue;
             CurrentValue = currentValue;
+            IsHealthCost = isHealthCost;
             PreviousMaxValue = previousMaxValue;
             MaxValue = maxValue;
         }
@@ -136,8 +142,26 @@ namespace Necrocis
         private float currentHealth; // 현재 HP (최대HP와 별도 관리)
         private readonly HealthDeltaAccumulator healthDeltas = new HealthDeltaAccumulator();
 
+        // Sent before general HP listeners so a save from an HP callback includes the hit response.
+        public event Action NonlethalDamageTaken;
         public event Action<CharacterStats, CharacterStatChangedEventArgs> StatChanged;   // 스탯 변경 이벤트
         public event Action<CharacterStats, CharacterHealthChangedEventArgs> HealthChanged; // HP 변경 이벤트
+
+        private float maximumHealthLimit = float.PositiveInfinity;
+
+        // Only the player installs a limit. Enemy and boss stat owners stay independent.
+        public void SetMaximumHealthLimit(float limit)
+        {
+            if (limit == maximumHealthLimit) return;
+            float oldHealth = currentHealth, oldMax = MaxHealth;
+            maximumHealthLimit = limit;
+            if (baseStatValues.TryGetValue(CharacterStatType.MaxHealth, out float hp))
+                baseStatValues[CharacterStatType.MaxHealth] = Mathf.Min(hp, limit);
+            RecalculateAllStats(clampHealthBeforeEvents: true);
+            NotifyHealthChanged(oldHealth, oldMax, false);
+        }
+
+        public float ExcessMaximumHealth => Mathf.Max(0f, EvaluateStat(CharacterStatType.MaxHealth, ignoreLimit: true) - maximumHealthLimit);
 
         public float MaxHealth => ToHealthUnits(GetValue(CharacterStatType.MaxHealth));
         public float MoveSpeed => GetValue(CharacterStatType.MoveSpeed);
@@ -167,7 +191,7 @@ namespace Necrocis
             {
                 foreach (CharacterStatValue stat in baseStats)
                 {
-                    baseStatValues[stat.statType] = stat.value;
+                    baseStatValues[stat.statType] = stat.statType == CharacterStatType.MaxHealth ? Mathf.Min(stat.value, maximumHealthLimit) : stat.value;
                 }
             }
 
@@ -196,7 +220,7 @@ namespace Necrocis
             float previousCurrentHealth = currentHealth;
             float previousMaxHealth = MaxHealth;
 
-            baseStatValues[statType] = value;
+            baseStatValues[statType] = statType == CharacterStatType.MaxHealth ? Mathf.Min(value, maximumHealthLimit) : value;
             RecalculateAllStats();
 
             if (statType == CharacterStatType.MaxHealth)
@@ -253,6 +277,37 @@ namespace Necrocis
             object source = null)
         {
             AddModifier(new CharacterStatModifier(statType, value, mode, source));
+        }
+
+        // Commit a linked pair before notifying health or stat listeners.
+        public void AddModifierPair(CharacterStatModifier first, CharacterStatModifier second)
+        {
+            float previousHealth = currentHealth;
+            float previousMax = MaxHealth;
+            modifiers.Add(first);
+            modifiers.Add(second);
+            RecalculateAllStats(clampHealthBeforeEvents: true);
+            NotifyHealthChanged(previousHealth, previousMax, false);
+        }
+
+        // Replace one source's contribution to a single stat in one recalculation.
+        // Subscribers must never observe an unmodified speed between two slow strengths.
+        public void SetSourceModifier(CharacterStatType type, float value, CharacterStatModifierMode mode, object source)
+        {
+            if (source == null) throw new ArgumentNullException(nameof(source));
+            var oldHealth = currentHealth;
+            var oldMax = MaxHealth;
+            bool changed = false;
+            for (int i = modifiers.Count - 1; i >= 0; i--)
+            {
+                if (modifiers[i].StatType != type || !Equals(modifiers[i].Source, source)) continue;
+                modifiers.RemoveAt(i);
+                changed = true;
+            }
+            if (value != 0f) modifiers.Add(new CharacterStatModifier(type, value, mode, source));
+            else if (!changed) return;
+            RecalculateAllStats();
+            ClampHealthAfterStatRefresh(oldHealth, oldMax);
         }
 
         // 특정 출처(아이템/버프)의 모든 모디파이어 제거
@@ -319,15 +374,35 @@ namespace Necrocis
         public HealthDeltaPreview PreviewDamage(float damage, HealthEffectSource source)
             => healthDeltas.PreviewDamage(damage, source);
 
+        public HealthDeltaPreview PreviewPreciseDamage(double damage, HealthEffectSource source)
+            => healthDeltas.PreviewPreciseDamage(damage, source);
+
         // A revival replaces the lethal outcome without publishing an intermediate HP-zero event.
-        public bool TryApplyDamage(HealthDeltaPreview preview, out float applied, float? revivalHealth = null)
+        public bool TryApplyDamage(HealthDeltaPreview preview, out float applied, float? revivalHealth = null, bool isHealthCost = false)
         {
+            if (!TryCommitDamage(preview, out applied, out float previous, revivalHealth)) return false;
+            PublishDamageChange(previous, isHealthCost, revivalHealth.HasValue);
+            return true;
+        }
+
+        // Enemy hits commit their on-hit state after the HP ledger accepts the hit and before HP listeners run.
+        public bool TryApplyDamageWithEffect<T>(HealthDeltaPreview preview, out float applied, T effect)
+            where T : struct, IAcceptedDamageEffect
+        {
+            if (!TryCommitDamage(preview, out applied, out float previous)) return false;
+            effect.OnDamageCommitted();
+            PublishDamageChange(previous);
+            return true;
+        }
+
+        private bool TryCommitDamage(HealthDeltaPreview preview, out float applied, out float previousCurrentHealth, float? revivalHealth = null)
+        {
+            previousCurrentHealth = ToHealthUnits(currentHealth);
             applied = 0f;
             if (preview.Healing || IsDead || MaxHealth <= 0f) return false;
             if (revivalHealth.HasValue && (float.IsNaN(revivalHealth.Value) || float.IsInfinity(revivalHealth.Value)
                 || revivalHealth.Value <= 0f)) throw new ArgumentOutOfRangeException(nameof(revivalHealth));
             if (!healthDeltas.TryCommit(preview)) return false;
-            float previousCurrentHealth = ToHealthUnits(currentHealth);
             if (revivalHealth.HasValue)
             {
                 healthDeltas.BeginLifetime();
@@ -335,8 +410,14 @@ namespace Necrocis
             }
             else currentHealth = Mathf.Max(0f, previousCurrentHealth - preview.WholeUnits);
             applied = Mathf.Max(0f, previousCurrentHealth - currentHealth);
-            NotifyHealthChanged(previousCurrentHealth, MaxHealth, false);
             return true;
+        }
+
+        private void PublishDamageChange(float previous, bool isHealthCost = false, bool revived = false)
+        {
+            if (!isHealthCost && !revived && currentHealth > 0 && currentHealth < previous)
+                NonlethalDamageTaken?.Invoke();
+            NotifyHealthChanged(previous, MaxHealth, false, isHealthCost);
         }
 
         // HP 회복 (최대HP 초과 불가, 실제 회복량 반환)
@@ -346,6 +427,26 @@ namespace Necrocis
         }
 
         public float RestoreHealth(float amount, HealthEffectSource source)
+        {
+            float previousHealth = currentHealth;
+            float applied = ApplyHealing(amount, source);
+            if (applied > 0f) NotifyHealthChanged(previousHealth, MaxHealth, false);
+            return applied;
+        }
+
+        public float GrantMaxHealthAndHeal(float gain, object modifierSource, HealthEffectSource healingSource)
+        {
+            if (gain <= 0f || IsDead) return 0f;
+            float previousHealth = currentHealth, previousMaximum = MaxHealth;
+            modifiers.Add(new CharacterStatModifier(CharacterStatType.MaxHealth, gain, CharacterStatModifierMode.FlatAfterMinimum, modifierSource));
+            var changes = CalculateStatChanges();
+            float applied = ApplyHealing(Mathf.Max(0f, MaxHealth - previousMaximum), healingSource);
+            PublishStatChanges(changes);
+            NotifyHealthChanged(previousHealth, previousMaximum, false);
+            return applied;
+        }
+
+        private float ApplyHealing(float amount, HealthEffectSource source)
         {
             if (amount <= 0f || MaxHealth <= 0f)
             {
@@ -361,9 +462,7 @@ namespace Necrocis
             if (!healthDeltas.TryCommit(preview)) return 0f;
             float previousCurrentHealth = ToHealthUnits(currentHealth);
             currentHealth = Mathf.Min(MaxHealth, previousCurrentHealth + preview.WholeUnits);
-            float applied = Mathf.Max(0f, currentHealth - previousCurrentHealth);
-            NotifyHealthChanged(previousCurrentHealth, MaxHealth, false);
-            return applied;
+            return Mathf.Max(0f, currentHealth - previousCurrentHealth);
         }
 
         public sealed class RuntimeSnapshot
@@ -470,7 +569,7 @@ namespace Necrocis
         }
 
         // HP 변경 이벤트 발행 (force=true면 값 변화 없어도 강제 발행)
-        private void NotifyHealthChanged(float previousCurrentHealth, float previousMaxHealth, bool force)
+        private void NotifyHealthChanged(float previousCurrentHealth, float previousMaxHealth, bool force, bool isHealthCost = false)
         {
             float currentMaxHealth = MaxHealth;
             if (currentHealth >= currentMaxHealth) healthDeltas.ClearHealing();
@@ -482,13 +581,21 @@ namespace Necrocis
             }
 
             healthDeltas.InvalidatePreviews();
+            if (growthNotifications != null) return;
             HealthChanged?.Invoke(
                 this,
-                new CharacterHealthChangedEventArgs(previousCurrentHealth, currentHealth, previousMaxHealth, currentMaxHealth));
+                new CharacterHealthChangedEventArgs(previousCurrentHealth, currentHealth, previousMaxHealth, currentMaxHealth, isHealthCost));
         }
 
         // 모든 스탯을 기본값 + 모디파이어로 재계산하고, 변경된 스탯에 대해 이벤트 발행
-        private void RecalculateAllStats()
+        private void RecalculateAllStats(bool clampHealthBeforeEvents = false)
+        {
+            var changes = CalculateStatChanges();
+            if (clampHealthBeforeEvents) currentHealth = ClampHealthUnits(currentHealth);
+            PublishStatChanges(changes);
+        }
+
+        private List<CharacterStatChangedEventArgs> CalculateStatChanges()
         {
             // Complete the operation's values before publishing synchronous callbacks.
             // Locals also keep nested modifier changes from mutating this event iteration.
@@ -508,12 +615,39 @@ namespace Necrocis
             foreach(var pair in previous)
                 if(!finalStatValues.ContainsKey(pair.Key) && !Mathf.Approximately(pair.Value,0f))
                     changes.Add(new CharacterStatChangedEventArgs(pair.Key,pair.Value,0f));
-            foreach(var change in changes) StatChanged?.Invoke(this,change);
+            return changes;
+        }
+
+        private List<CharacterStatChangedEventArgs> growthNotifications;
+
+        // A save triggered by a stat/HP listener sees the selected outcome, the granted values
+        // and any accompanying HP heal after the same choice has been consumed.
+        public void CommitGrowthChoice(Action resolve)
+        {
+            if (growthNotifications != null) { resolve(); return; }
+            float oldHealth = currentHealth, oldMaximum = MaxHealth;
+            var changes = new List<CharacterStatChangedEventArgs>();
+            growthNotifications = changes;
+            try { resolve(); }
+            finally
+            {
+                growthNotifications = null;
+                PublishStatChanges(changes);
+                NotifyHealthChanged(oldHealth, oldMaximum, false);
+            }
+        }
+
+        private void PublishStatChanges(List<CharacterStatChangedEventArgs> changes)
+        {
+            if (growthNotifications != null) { growthNotifications.AddRange(changes); return; }
+            foreach (var change in changes) StatChanged?.Invoke(this, change);
         }
 
         // 단일 스탯의 최종값 계산: 기본값 → Flat 합산 → PercentAdd 합산 → PercentMultiply 곱셈
-        private float EvaluateStat(CharacterStatType statType)
+        private float EvaluateStat(CharacterStatType statType, bool ignoreLimit = false)
         {
+            float minimumFinalValue = 0f;
+            float afterMinimum = 0f;
             float value = GetBaseValue(statType);    // 1단계: 기본값
             float additivePercent = 0f;              // PercentAdd 합계 (여러 개가 합산됨)
             float multiplicativePercent = 1f;        // PercentMultiply 누적곱
@@ -526,8 +660,12 @@ namespace Necrocis
                     continue;
                 }
 
+                minimumFinalValue = Mathf.Max(minimumFinalValue, modifier.MinimumFinalValue);
                 switch (modifier.Mode)
                 {
+                    case CharacterStatModifierMode.FlatAfterMinimum:
+                        afterMinimum += modifier.Value;
+                        break;
                     case CharacterStatModifierMode.Flat:          // 2단계: 고정값 합산
                         value += modifier.Value;
                         break;
@@ -542,7 +680,9 @@ namespace Necrocis
 
             value *= 1f + additivePercent;    // PercentAdd 적용 (예: 기본100, +10% → 110)
             value *= multiplicativePercent;  // PercentMultiply 적용 (예: 110 × 1.2 → 132)
-            return Mathf.Max(0f, value);     // 음수 방지
+            float floored = Mathf.Max(minimumFinalValue, value);
+            float total = Mathf.Max(minimumFinalValue, floored + afterMinimum);
+            return statType == CharacterStatType.MaxHealth && !ignoreLimit ? Mathf.Min(maximumHealthLimit, total) : total;
         }
     }
 }

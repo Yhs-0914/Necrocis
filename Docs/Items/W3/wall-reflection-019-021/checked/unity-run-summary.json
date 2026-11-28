@@ -1,0 +1,32 @@
+{
+  "source": "/Users/kjh/local_dev/Necrocis-item-plan",
+  "isolatedProject": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+  "editor": "/Applications/Unity/Hub/Editor/6000.3.9f1/Unity.app/Contents/MacOS/Unity",
+  "published": false,
+  "checks": [
+    {
+      "name": "wall",
+      "method": "NecrocisEditor.WallReflectionChecks.Run",
+      "args": [
+        "-batchmode",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.WallReflectionChecks.Run",
+        "-wallReport",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/wall-reflection-019-021/checked/wall.json",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/wall-reflection-019-021/checked/unity-wall.log"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "stderr": "",
+      "compileErrors": [],
+      "managedExceptions": [],
+      "engineErrorLines": [
+        "[Licensing::Module] Error: Access token is unavailable; failed to update"
+      ]
+    }
+  ]
+}

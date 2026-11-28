@@ -111,6 +111,7 @@ namespace Necrocis
             }
             SpriteYSort sorting = bossVisual.GetComponent<SpriteYSort>();
             if (sorting != null) sorting.SetUpdateMode(SpriteYSort.UpdateMode.Continuous);
+            damageTarget.LogicalLife?.BeginCombatPhase();
             IsActive = true;
             detaching = true;
             StartCoroutine(Detach());

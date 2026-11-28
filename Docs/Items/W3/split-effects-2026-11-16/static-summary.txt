@@ -1,0 +1,80 @@
+{
+  "status": "DIFFERENCES_FOUND",
+  "catalogCount": 74,
+  "specialCount": 66,
+  "repeatableCount": 8,
+  "descriptionCoverage": {
+    "literalDescriptionsObserved": 57,
+    "generatedDescriptionsNotObserved": 17,
+    "runtimeTextValidated": false
+  },
+  "repeatableRewardFlags": {
+    "enabled": 8,
+    "disabled": 0,
+    "notObserved": 0
+  },
+  "piercingFamily": {
+    "tiers": 3,
+    "enabled": 3,
+    "disabled": 0
+  },
+  "beamFamily": {
+    "tiers": 3,
+    "enabled": 3,
+    "disabled": 0
+  },
+  "splitFamily": {
+    "tiers": 3,
+    "enabled": 3,
+    "disabled": 0
+  },
+  "numericDefaults": 188,
+  "serializedComponents": 2,
+  "managerComponents": 2,
+  "managerTextComparisons": [
+    {
+      "file": "Assets/_Project/Art/Generated/FinalBoss/FinalBossPlayerFallback.prefab",
+      "serializedEntries": 60,
+      "staticAfterAwake": 74,
+      "literalTextDifferences": 52,
+      "literalComparisonsUnavailable": 3,
+      "inferredDescriptionsNotObserved": 17
+    },
+    {
+      "file": "Assets/_Project/Scenes/Hub.unity",
+      "serializedEntries": 60,
+      "staticAfterAwake": 74,
+      "literalTextDifferences": 52,
+      "literalComparisonsUnavailable": 3,
+      "inferredDescriptionsNotObserved": 17
+    }
+  ],
+  "filesScanned": 222,
+  "binaryAssets": 0,
+  "numericDifferenceCount": 1,
+  "componentComparisons": {
+    "Assets/_Project/Art/Generated/FinalBoss/FinalBossPlayerFallback.prefab": {
+      "fields": 188,
+      "differences": 0,
+      "missingDirectValues": 7
+    },
+    "Assets/_Project/Scenes/Hub.unity": {
+      "fields": 188,
+      "differences": 1,
+      "missingDirectValues": 5
+    }
+  },
+  "notionItems": 160,
+  "maintainedItems": 122,
+  "maintainedRegistered": 66,
+  "maintainedNotRegistered": 56,
+  "mainOnly": [
+    "elongated_fiber",
+    "active_fiber"
+  ],
+  "unresolvedPrefabOverrides": 0,
+  "outputs": [
+    "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/split-effects-2026-11-16/static-baseline.json",
+    "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/split-effects-2026-11-16/static-baseline.md"
+  ]
+}

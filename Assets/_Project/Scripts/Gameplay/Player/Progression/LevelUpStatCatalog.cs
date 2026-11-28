@@ -12,6 +12,7 @@ namespace Necrocis
     /// </summary>
     public class LevelUpStatEffect
     {
+        public float healing;
         public Dictionary<CharacterStatType, float> flatStats = new Dictionary<CharacterStatType, float>();
         public Dictionary<CharacterStatType, float> percentStats = new Dictionary<CharacterStatType, float>();
     }

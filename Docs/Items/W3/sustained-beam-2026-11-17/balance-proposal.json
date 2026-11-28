@@ -1,0 +1,48 @@
+{
+  "dateKST": "2026-11-17",
+  "status": "USER_APPROVED_RUNTIME_VERIFIED",
+  "conditions": "Base W damage100, speed1, difficulty/cooldown multiplier1, one line, one target, sustained long-run direct damage; excludes hit effects and start/end count.",
+  "normal": {
+    "damage": 100,
+    "interval": 0.75,
+    "dps": 133.33333333333334
+  },
+  "beam": [
+    {
+      "number": 10,
+      "damageRatio": 0.2,
+      "damage": 20,
+      "interval": 0.25,
+      "dps": 80,
+      "relativeNormalDps": 0.6
+    },
+    {
+      "number": 11,
+      "damageRatio": 0.25,
+      "damage": 25,
+      "interval": 0.25,
+      "dps": 100,
+      "relativeNormalDps": 0.75
+    },
+    {
+      "number": 12,
+      "damageRatio": 0.3,
+      "damage": 30,
+      "interval": 0.25,
+      "dps": 120,
+      "relativeNormalDps": 0.9
+    }
+  ],
+  "executionThreeEligibleIndependentAttempts": 0.725375,
+  "userConfirmed": {
+    "heldBeam": true,
+    "splitPerDamagePeriodPerLine": true,
+    "beam010PhysicsQueryOrder": true,
+    "damageIntervalAndRatios": true,
+    "basicAttackTriggersKeepOrdinaryCadence": true,
+    "proliferationPerDamagePeriod": true
+  },
+  "unconfirmed": [],
+  "gameTestsRun": true,
+  "evidence": "RESULTS.md"
+}

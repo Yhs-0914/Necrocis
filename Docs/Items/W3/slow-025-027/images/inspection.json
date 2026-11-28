@@ -1,0 +1,77 @@
+{
+  "status": "REVIEWED",
+  "graphics": "Metal/URP",
+  "checks": {
+    "tier1RevertsToBefore": true,
+    "tier2RevertsToBefore": true,
+    "tier3RevertsToBefore": true,
+    "weakDistinctFromStrong": true,
+    "sameThirtyPercentAppearance": true,
+    "remainingWeakMatches15": true,
+    "bothOrdersRenderIdentically": true,
+    "removingSlowChangesCombinedImage": true
+  },
+  "captures": [
+    {
+      "file": "tier1-before.png",
+      "sha256": "d3300e632729d6e3901171145a1f1f64a014dd1042968167ca45653b7d3b7300"
+    },
+    {
+      "file": "tier1-slow.png",
+      "sha256": "7973817ce63eb4a2573b9732623e16687f343189d56c6b4dd5a1de168d88fd2e"
+    },
+    {
+      "file": "tier1-clear.png",
+      "sha256": "d3300e632729d6e3901171145a1f1f64a014dd1042968167ca45653b7d3b7300"
+    },
+    {
+      "file": "tier2-before.png",
+      "sha256": "d3300e632729d6e3901171145a1f1f64a014dd1042968167ca45653b7d3b7300"
+    },
+    {
+      "file": "tier2-slow.png",
+      "sha256": "bd8d6c238934cc07898600f871307862a0d88a8c84504e6ce563d48d5243028e"
+    },
+    {
+      "file": "tier2-clear.png",
+      "sha256": "d3300e632729d6e3901171145a1f1f64a014dd1042968167ca45653b7d3b7300"
+    },
+    {
+      "file": "tier3-before.png",
+      "sha256": "d3300e632729d6e3901171145a1f1f64a014dd1042968167ca45653b7d3b7300"
+    },
+    {
+      "file": "tier3-slow.png",
+      "sha256": "bd8d6c238934cc07898600f871307862a0d88a8c84504e6ce563d48d5243028e"
+    },
+    {
+      "file": "tier3-clear.png",
+      "sha256": "d3300e632729d6e3901171145a1f1f64a014dd1042968167ca45653b7d3b7300"
+    },
+    {
+      "file": "strong-over-weak.png",
+      "sha256": "bd8d6c238934cc07898600f871307862a0d88a8c84504e6ce563d48d5243028e"
+    },
+    {
+      "file": "remaining-weak.png",
+      "sha256": "7973817ce63eb4a2573b9732623e16687f343189d56c6b4dd5a1de168d88fd2e"
+    },
+    {
+      "file": "poison-then-slow.png",
+      "sha256": "2289e42a0290f110fd964ce30652fac64457531eaf9032afc845e0fefdbe9e9c"
+    },
+    {
+      "file": "remaining-poison.png",
+      "sha256": "c9e9448dcde94cbf8ede35b70cff1873d02e7a73f270b8c2c5d5fd73a41b2b9a"
+    },
+    {
+      "file": "slow-then-poison.png",
+      "sha256": "2289e42a0290f110fd964ce30652fac64457531eaf9032afc845e0fefdbe9e9c"
+    },
+    {
+      "file": "item-icons.png",
+      "sha256": "8b228d272c97e8178311cb81f64e140b1a91dffabe1c2d30bc485a7624fe7a72"
+    }
+  ],
+  "scope": "Controlled B-cell pose, motion disabled for comparison. Tier and status presentation, not a natural encounter."
+}

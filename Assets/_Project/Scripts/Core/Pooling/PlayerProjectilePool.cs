@@ -114,10 +114,7 @@ namespace Necrocis
 
             for (int i = 0; i < amountToPool; i++)
             {
-                GameObject obj = Instantiate(objectToPool, transform);
-                obj.name = $"{objectToPool.name}_Pooled_{i}";
-                obj.SetActive(false);
-                pooledObjects.Add(obj);
+                CreatePooledObject();
             }
 
             initialized = true;
@@ -126,8 +123,27 @@ namespace Necrocis
             return true;
         }
 
-        // 비활성화된 오브젝트를 찾아 반환 (없으면 null)
-        // 사용 후 SetActive(false)로 반환하면 재사용 가능
+        // Prepare enough inactive slots for a burst before borrowing its projectiles.
+        public bool EnsureInactiveCapacity(int requiredCount)
+        {
+            if (requiredCount < 0) throw new System.ArgumentOutOfRangeException(nameof(requiredCount));
+            if (!initialized && !InitializePool()) return false;
+            pooledObjects.RemoveAll(pooled => pooled == null);
+            int missing = requiredCount - InactiveCount;
+            for (int i = 0; i < missing; i++) CreatePooledObject();
+            return true;
+        }
+
+        private GameObject CreatePooledObject()
+        {
+            GameObject obj = Instantiate(objectToPool, transform);
+            obj.name = $"{objectToPool.name}_Pooled_{pooledObjects.Count}";
+            obj.SetActive(false);
+            pooledObjects.Add(obj);
+            return obj;
+        }
+
+        // The configured count is a warm-up size, not a gameplay limit. Returned objects are reused first.
         public GameObject GetPooledObject()
         {
             if (!initialized && !InitializePool())
@@ -139,12 +155,6 @@ namespace Necrocis
             if (pooledObjects == null)
             {
                 Debug.LogWarning("[PlayerProjectilePool] pooledObjects is null.");
-                return null;
-            }
-
-            if (pooledObjects.Count == 0)
-            {
-                Debug.LogWarning("[PlayerProjectilePool] pooledObjects is empty.");
                 return null;
             }
 
@@ -165,8 +175,7 @@ namespace Necrocis
                 }
             }
 
-            Debug.LogWarning("[PlayerProjectilePool] no inactive pooled projectile available.");
-            return null; // 모든 오브젝트가 사용 중
+            return CreatePooledObject();
         }
 
         public string GetDebugStatus()
@@ -195,7 +204,7 @@ namespace Necrocis
 
             if (InactiveCount <= 0)
             {
-                return "no inactive pooled projectile available";
+                return "pool is ready; the next borrow will expand capacity";
             }
 
             return "pool is ready";

@@ -1,0 +1,118 @@
+{
+  "dateKST": "2026-11-19",
+  "status": "PASS",
+  "scope": "Poison022–024",
+  "contract": {
+    "dateKST": "2026-11-19",
+    "tiers": [
+      {
+        "id": "dilute_mucosa",
+        "number": 22,
+        "duration": 2,
+        "hitPercent": 15
+      },
+      {
+        "id": "toxic_mucosa",
+        "number": 23,
+        "duration": 4,
+        "hitPercent": 15
+      },
+      {
+        "id": "concentrated_mucosa",
+        "number": 24,
+        "duration": 4,
+        "hitPercent": 22
+      }
+    ],
+    "intervalSeconds": 1,
+    "allowed": [
+      "player Q/W/E/R primary hits",
+      "split child hits"
+    ],
+    "directDamage": "Require accepted unblocked direct hit, including sub-HP hits. Nominal hit after attacking modifiers; receiving vulnerability is applied once when each tick hits. No minimum poison damage.",
+    "sources": "Independent damage, expiry, clock and fractional remainder per source. Same acquisition retains strongest intensity and refreshes duration.",
+    "archerR": "Use poisoned state immediately before arrow damage to decide conditional virus explosion.",
+    "exactDeadline": "At an exact tie the due period uses the old strength; the following period uses the refreshed strength."
+  },
+  "catalogCount": 80,
+  "headlessAssertions": 6001,
+  "graphicAssertions": 6032,
+  "projectileCases": 162,
+  "beamCases": 162,
+  "acquisitionOrders": 366,
+  "mixedSaveOrders": 6,
+  "realSessionRestores": 3,
+  "skillCases": 6,
+  "timing": [
+    "dilute_mucosa first tick +1.000s after 54 refreshes; ticks=2",
+    "toxic_mucosa first tick +1.000s after 54 refreshes; ticks=4",
+    "concentrated_mucosa first tick +1.000s after 54 refreshes; ticks=4",
+    "held W: 18 direct hits, first poison +1.000s",
+    "exact deadline: previous strength 3, new strength 6, observed this tick 3"
+  ],
+  "headlessRuns": 18,
+  "compileErrors": 0,
+  "managedExceptions": 0,
+  "collectedConsoleErrors": 0,
+  "knownHubDifference": [
+    {
+      "field": "overheatExplosionRadius",
+      "codeDefault": 4,
+      "hubRuntime": 2.5,
+      "fallbackAsset": 4
+    }
+  ],
+  "checks": {
+    "acid.json": 17023,
+    "beam-combat.json": 4642,
+    "beam-tiers.json": 10312,
+    "description.json": 332,
+    "health.json": 1156,
+    "hub-runtime.json": 27,
+    "piercing-combat.json": 874,
+    "piercing-tiers.json": 1398,
+    "poison.json": 6001,
+    "reflection.json": 576,
+    "repeatable.json": 2818,
+    "split-combat.json": 1900,
+    "split-pool.json": "PASS",
+    "split-tiers.json": 41988,
+    "sustained.json": 126,
+    "wall.json": 1505
+  },
+  "captures": 14,
+  "fullEncounterPlaytest": false,
+  "links": 111,
+  "files": {
+    "RESULTS.md": "ca6c31bb39fb684bc7cb1caa3150e6f0d99f9016293e6709f298b722a8a737a8",
+    "../../IMPLEMENTATION_DIRECTION_2026-11-15.md": "7cf37e07ebb02e48c43cf74f0f9b627f17fc898f806eca529ddd4e86150469e4",
+    "../../ITEM_INTERACTION_DESIGN_2026-11-15.md": "3913258d91790ad2a812df796a746ab810d01a09bf016fb871931742549dad57",
+    "../../ITEM_CODE_STRUCTURE_AND_ROLLOUT_2026-11-15.md": "b1a2f3ea3940abc127c47adab05164cd1078e01aaa5ff4c234329a90cb6b4850",
+    "../../ITEM_REVIEW_2026-11-15.md": "89d5a05f8f3d4532e297de8b533809bdbdce88ff453c0e09bca3e76530d09e65",
+    "../../ATTACK_VISUAL_PLAN_2026-11-16.md": "745f8fcc808502de89a31553ab8d2f12115a3b9cde04240bab8b2cdcee806072",
+    "contract.json": "b979919e2ecaf4937ab0a9e53af0413432932b49a389aabfe36dc66f58eea046",
+    "baseline.json": "2a300be6817190f5c56650e47a8dd9241f9d9c3e7d054b755e71207030aea41b",
+    "scope.json": "117639124811088bee0bc929f77f71eb9f9e10b73ea1dc3b86a277bfef3bb878",
+    "icons.json": "6ac7a793342cc8c7953f0e0eaff2000ad74217ea6bb670cc7dd00153b3224730",
+    "final/poison.json": "58de50b272cb07767d3b7c3e1acd6cd973fbc8daf1b846a08f175ca535862619",
+    "images/poison.json": "6053add125020e4543e08d7d7ef7f49fb1f70907ebf92c5981e59d5345f16262",
+    "images/inspection.json": "401508f2970524d0a2121523f544ee4d1162cf63013308880df1993f0922b00b",
+    "supplemental.json": "3bef75e748bc4a90ca553eee92ee6a470190596777ff9894ce78f5297cd3e306",
+    "final/unity-run-summary.json": "bfc5ac50d39e4f03f7f5889310401e0dabdac9988877f3c63566e6e03f3c6a57",
+    "images/unity-run-summary.json": "3495fb47fa024e4ffed99dbf69adc3208965d1992854cb72d951717fc70e2141",
+    "images/tier1-before.png": "af8d8b88425b180ff6fb3579e27cb615c990d5dda2fda5fd25a6f8db6c9e7e5c",
+    "images/tier1-active.png": "a62bd9d74be2f62ad44f34671a393f0678b0fb80c934c09e1fba22d1a50b2a06",
+    "images/tier1-tick.png": "cbdb97978919880071cc23dc60f8a534471e6e3137d9c2c5f11c19b918bf68ef",
+    "images/tier1-clear.png": "af8d8b88425b180ff6fb3579e27cb615c990d5dda2fda5fd25a6f8db6c9e7e5c",
+    "images/tier2-before.png": "af8d8b88425b180ff6fb3579e27cb615c990d5dda2fda5fd25a6f8db6c9e7e5c",
+    "images/tier2-active.png": "a62bd9d74be2f62ad44f34671a393f0678b0fb80c934c09e1fba22d1a50b2a06",
+    "images/tier2-tick.png": "cbdb97978919880071cc23dc60f8a534471e6e3137d9c2c5f11c19b918bf68ef",
+    "images/skill-after-item-removal.png": "a62bd9d74be2f62ad44f34671a393f0678b0fb80c934c09e1fba22d1a50b2a06",
+    "images/tier2-clear.png": "af8d8b88425b180ff6fb3579e27cb615c990d5dda2fda5fd25a6f8db6c9e7e5c",
+    "images/tier3-before.png": "af8d8b88425b180ff6fb3579e27cb615c990d5dda2fda5fd25a6f8db6c9e7e5c",
+    "images/tier3-active.png": "a62bd9d74be2f62ad44f34671a393f0678b0fb80c934c09e1fba22d1a50b2a06",
+    "images/tier3-tick.png": "fe1fd8f023ec03aff1718381a5c135c4eb208a7926f82dd667997696d61e7725",
+    "images/tier3-clear.png": "af8d8b88425b180ff6fb3579e27cb615c990d5dda2fda5fd25a6f8db6c9e7e5c",
+    "images/item-icons.png": "bb37aff2b0495a5ee0779a128628f758d8eedfcb89da7804c191dbb3298e3b83"
+  }
+}

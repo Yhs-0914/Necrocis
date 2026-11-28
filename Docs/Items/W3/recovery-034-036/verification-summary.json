@@ -1,0 +1,78 @@
+{
+  "dateKST": "2026-11-23",
+  "status": "PASS",
+  "unity": "6000.3.9f1",
+  "scope": "034–036 combat recovery",
+  "catalogCount": 88,
+  "tiers": [
+    {
+      "number": 34,
+      "seconds": 60,
+      "healHP": 1
+    },
+    {
+      "number": 35,
+      "seconds": 45,
+      "healHP": 1
+    },
+    {
+      "number": 36,
+      "seconds": 32,
+      "healHP": 1
+    }
+  ],
+  "combatGate": "Existing live enemy within horizontal 14 m and engaged or combat interaction in last 5 scaled seconds; living player, positive time scale.",
+  "fullHealth": "Consume due cycle.",
+  "simultaneousHit": "Settle the due heal first. At full HP skip the heal and begin the next interval, then apply incoming damage.",
+  "stageTransfer": "min(previous remaining combat seconds, incoming stage interval)",
+  "graphicsPlayModeAssertions": 516,
+  "orderPermutations": 6,
+  "legacySaveOrderPermutations": 6,
+  "diskRestores": 6,
+  "sameTimeHitCases": 12,
+  "healthUI": [
+    4,
+    5,
+    6
+  ],
+  "consoleErrors": [],
+  "captures": [
+    "card-34.png",
+    "hp4.png",
+    "hp5.png",
+    "hp6.png",
+    "card-35.png",
+    "card-36.png"
+  ],
+  "icons": [
+    {
+      "number": 34,
+      "asset": "Assets/Resources/ItemIcons/regeneration_fragment.png",
+      "notionLocal": "/Users/kjh/local_dev/Necrocis/audit/2026-11-10/item-catalog/redesign-B-2026-11-11/icons/regeneration_fragment.png",
+      "sha256": "e03c7d0de042762bd92b489c0e14424369ad164d3a8ce899ad8677130572304a"
+    },
+    {
+      "number": 35,
+      "asset": "Assets/_Project/Art/Images/Item/Icon/recovery_factor.png",
+      "notionLocal": "/Users/kjh/local_dev/Necrocis/audit/2026-11-10/item-catalog/redesign-B-2026-11-11/icons/recovery_factor.png",
+      "sha256": "41ab0ede1322b7166d7e8ff44e21c4c52c60bd90400545fc8234192122f1c58e"
+    },
+    {
+      "number": 36,
+      "asset": "Assets/Resources/ItemIcons/regenerative_marrow.png",
+      "notionLocal": "/Users/kjh/local_dev/Necrocis/audit/2026-11-10/item-catalog/redesign-B-2026-11-11/icons/regenerative_marrow.png",
+      "sha256": "f84a51bcfad4dad578cad3fe23630e5d77f12d24ef3ffbb119a9ed82e717d9bd"
+    }
+  ],
+  "regressions": {
+    "descriptions": 332,
+    "shield": 1055,
+    "hearts": 1156,
+    "balance": 6216,
+    "asset_checks": 206,
+    "itemReview": 121
+  },
+  "staticParserTests": 56,
+  "knownUnrelatedStaticDifference": "overheatExplosionRadius: code 4 / Hub 2.5 (previous W0 finding)",
+  "fullCampaignPlaytest": false
+}

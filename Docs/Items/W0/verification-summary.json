@@ -1,0 +1,82 @@
+{
+  "dateKST": "2026-11-15",
+  "baseCommit": "9da7988430a83ae477a92ce78c7f4df9440e278a",
+  "status": "INSPECTION_COMPLETED_BASELINE_REVIEW_REQUIRED",
+  "w0": {
+    "inspectionToolsRepaired": true,
+    "baselineMeasured": true,
+    "adoptedValueCount": 0,
+    "unresolvedNumericFields": 60,
+    "baselineAccepted": false,
+    "w1Started": false
+  },
+  "validation": {
+    "dotnetBuild": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "mathAssertions": {
+      "passed": 6216,
+      "total": 6216
+    },
+    "assetAssertions": {
+      "passed": 197,
+      "total": 206,
+      "failed": 9
+    },
+    "assetNegativeCases": 2,
+    "nodeAuditTests": 16,
+    "UnityCampaignAssertions": 433,
+    "UnityItemAssertions": 120,
+    "UnityHubAssertions": 27,
+    "UnityCompileErrors": 0,
+    "finalManagedExceptions": 0,
+    "editorEngineErrorLines": [
+      {
+        "run": "campaign",
+        "message": "[Licensing::Module] Error: Access token is unavailable; failed to update"
+      },
+      {
+        "run": "items",
+        "message": "[Licensing::Module] Error: Access token is unavailable; failed to update"
+      },
+      {
+        "run": "hub",
+        "message": "[Licensing::Module] Error: Access token is unavailable; failed to update"
+      }
+    ],
+    "runtimeNumericComparisons": 376,
+    "staticRuntimeMismatches": 0,
+    "headless": true,
+    "visualQa": false
+  },
+  "sourcePreservation": {
+    "baseCommit": "9da7988430a83ae477a92ce78c7f4df9440e278a",
+    "protectedFiles": 3158,
+    "changes": [],
+    "gameSourceAndAssetsUnchanged": true
+  },
+  "documentationChecks": {
+    "passed": true,
+    "failures": [],
+    "localLinksChecked": 99
+  },
+  "toolHashes": {
+    "Tools/BalanceChecks/BalanceChecks.csproj": "b72ca143445f12dc4bcf539f28fb16b287b16cd0e7f9153cd8bc88dd4e19dc4f",
+    "Tools/BalanceChecks/EngineShim.cs": "2c193993ca08dc317eac46f2a4e4253bd6fec5cd1ffbfb4cad14961f376209be",
+    "Tools/BalanceChecks/Program.cs": "f9a7e71554244fa1e57152561ce837576ac804a38b73c8b5b0f47ce92bd897c0",
+    "Tools/BalanceChecks/validate_assets.py": "39652aa5ddc68cce8728341728848d39c960a9d4302d7be5b10adde80019c9ae",
+    "Tools/BalanceChecks/test_validate_assets.py": "d584bfe93694eb128c9a673911f20fe3cbbef60046ce87fb2a181d6cf5c0c46a",
+    "Tools/ItemBaselineChecks/audit.mjs": "d240b32f90852dce9bfec43e51032deeb26b6591070c365cb79a6c64eba8b0b4",
+    "Tools/ItemBaselineChecks/audit.test.mjs": "8c0e60e86bd25bb7444e585ba9b63547fc91148e529d2cfd6999fccaa5831a79",
+    "Tools/ItemBaselineUnity/ItemBaselineW0Checks.cs": "e4aa2615e96120fdec677ae40a174ccffc215f1e5a5b3f30332dfb4356484096",
+    "Tools/ItemBaselineUnity/run.mjs": "6d5db3a634cbd573f8f9ca1d15a14ea60d7a5a84d90f7cd59a068c0e32b51f29"
+  },
+  "evidence": {
+    "results": "RESULTS.md",
+    "static": "static-baseline.json",
+    "runtime": "final-unity/hub-runtime.json",
+    "commands": "final-unity/unity-run-summary.json",
+    "decisions": "value-decisions.json"
+  }
+}

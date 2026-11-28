@@ -1,0 +1,86 @@
+{
+  "status": "PASS",
+  "dateKST": "2026-11-28",
+  "nativeUnity": "6000.3.9f1",
+  "resolutions": {
+    "1366x768": {
+      "healthChecks": 601,
+      "allOfferChecks": 128,
+      "questionMarkCenters": [
+        {
+          "mode": "gamble",
+          "reward": "RestoreHealth",
+          "badgeY": 370.26885986328125,
+          "glyphY": 370.0,
+          "dy": -0.26885986328125,
+          "dx": 0.0994873046875
+        },
+        {
+          "mode": "gamble",
+          "reward": "MaxHealth",
+          "badgeY": 370.26885986328125,
+          "glyphY": 370.0,
+          "dy": -0.26885986328125,
+          "dx": -0.0723876953125
+        },
+        {
+          "mode": "gamble",
+          "reward": "MaxHealth",
+          "badgeY": 370.26885986328125,
+          "glyphY": 370.0,
+          "dy": -0.26885986328125,
+          "dx": 0.0994873046875
+        }
+      ]
+    },
+    "1920x1080": {
+      "healthChecks": 601,
+      "allOfferChecks": 128,
+      "questionMarkCenters": [
+        {
+          "mode": "gamble",
+          "reward": "RestoreHealth",
+          "badgeY": 520.7000122070312,
+          "glyphY": 521.0,
+          "dy": 0.29998779296875,
+          "dx": -6.103515625e-05
+        },
+        {
+          "mode": "gamble",
+          "reward": "MaxHealth",
+          "badgeY": 520.7000122070312,
+          "glyphY": 521.0,
+          "dy": 0.29998779296875,
+          "dx": -0.000244140625
+        },
+        {
+          "mode": "gamble",
+          "reward": "MaxHealth",
+          "badgeY": 520.7000122070312,
+          "glyphY": 521.0,
+          "dy": 0.29998779296875,
+          "dx": -6.103515625e-05
+        }
+      ]
+    }
+  },
+  "sourceHashes": {
+    "Assets/_Project/Scripts/UI/LevelUp/LevelUpUI.cs": "ce3327b538181c550f8c8279dc5af370bf73da4daa3c27094c9f64369b083153",
+    "Assets/_Project/Scripts/UI/LevelUp/LevelUpStackChoiceUI.cs": "554e655d7afc788f65b61f12964fcac84925f1e494314922b1f0c22f545d0264"
+  },
+  "artifacts": {
+    "1366x768/base-all.png": "10ce498d03ef39722ed15a88376605a3591875cc9b92de4b97df893909887e60",
+    "1366x768/gamble-all.png": "b01d4c9f03d6383f38a324e1ba69d4c5800dc9db384bb6a86f378b7d939af206",
+    "1366x768/pair-gamble-screen.png": "ae2358ceaf91266410769df994edaa5dcfa78e08b062632e77f66b1b6c2a4cd6",
+    "1366x768/pair-gamble.png": "ed13cffe9505be7882004a668318ef270314b8ca25d44a349f2888032aafc4f4",
+    "1366x768/pair-normal-screen.png": "5a544cc1d1791b861dbddabac600339f8f6f2892085d7fd43c841e0d5f5c8309",
+    "1366x768/pair-normal.png": "f4285c1d37519cad7af7c10a49ab1d4f819b8e96a2857456f054f4e7c000b302",
+    "1920x1080/base-all.png": "2d7fca51380b2f1316d74d7a98c922d96a083e17d48f7bfcd0b090bda7fccb6e",
+    "1920x1080/gamble-all.png": "02dcc5c29ac04ecbc3965d09e1bf9083812c0276be4c8815065dfd574ea40202",
+    "1920x1080/pair-gamble-screen.png": "cb5a85ccb22b45b930b7428449d6e8dfc56360e73d1307cfca6d2e208c0fc5a0",
+    "1920x1080/pair-gamble.png": "21986ad523bde38525808f776bc79b4a078f6f175ba247c748f32be078edfbd7",
+    "1920x1080/pair-normal-screen.png": "d956b42801bb29c317d96281f9979d63bb5098a77ff792020d1f6e306caede96",
+    "1920x1080/pair-normal.png": "c8fb0ea6fecf754553134b44d071ab830f94d3598f9506d7fb2f2d7ae9a7198f",
+    "comparison.png": "fb9e53c97e89bb1e18e653f5acdc156691cedd587e16e946f7a0fe98953c2363"
+  }
+}

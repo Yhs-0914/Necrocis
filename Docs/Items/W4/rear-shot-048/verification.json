@@ -1,0 +1,73 @@
+{
+  "status": "PASS",
+  "dateKST": "2026-11-26",
+  "unity": "6000.3.9f1",
+  "itemNumber": 48,
+  "id": "laryngeal_nerve",
+  "acquisitionOrders": 41,
+  "normalSlotRestores": 9,
+  "dedicatedAssertions": 474,
+  "regressionAssertions": {
+    "wall": 1505,
+    "sustained": 126,
+    "beam-combat": 4642,
+    "piercing-combat": 850,
+    "split-combat": 1900,
+    "description": 332,
+    "retired047": 271,
+    "cores": 15145,
+    "homing": 251,
+    "size": 613
+  },
+  "terrainPlayerOffset": -1.9999454021453857,
+  "field": [
+    {
+      "loadout": "baseline",
+      "frontHpLost": 20.0,
+      "rearHpLost": 0.0,
+      "frontOutwardMetres": 3.0,
+      "rearOutwardMetres": 0.0
+    },
+    {
+      "loadout": "rear",
+      "frontHpLost": 20.0,
+      "rearHpLost": 15.0,
+      "frontOutwardMetres": 3.0,
+      "rearOutwardMetres": 2.5
+    }
+  ],
+  "UI": {
+    "1920x1080": {
+      "lines": 2,
+      "minSideMarginInCardUnits": 103.0
+    },
+    "1366x768": {
+      "lines": 2,
+      "minSideMarginInCardUnits": 103.49
+    }
+  },
+  "iconSHA256": "3a1d6997e7b06f6baecc77e647fb07e0914364f310f136ba4f37e4661e239c5d",
+  "sourceSHA256": {
+    "Assets/_Project/Scripts/Gameplay/Player/Combat/PlayerAttack.cs": "a2051a34ef46283ea48197ae9d086eecbee742b211a3ba9427ec782211198892",
+    "Assets/_Project/Scripts/Gameplay/Player/Combat/PlayerAttack.SustainedBeam.cs": "b005d8a8fa81d8ceb244dfb04a5d323f3d5a150b25715e27ed304642ee4fee9e",
+    "Assets/_Project/Scripts/Gameplay/Player/Combat/Projectile.cs": "2f263a3796e9f512bc3e8ca7259f346ce8c48e9cd1bce27cf96c86942e0ef4f8",
+    "Assets/_Project/Scripts/Core/Save/SessionSaveAdapter.cs": "f6e7ca927de54b57a0c2e68f8f9f4e70f824c99a9822d913c053d4304697f339",
+    "Assets/_Project/Scripts/Gameplay/Items/ItemDefinition.cs": "d4ed8128f740b3688fb7b835bcfe055a83f13f898c734c68fe0b9a0eb7701181",
+    "Assets/_Project/Scripts/Gameplay/Items/ItemDescriptionReadModel.cs": "5e5f3fa7e4026ff656a975cba7de020e8df6626492d229ee70b55371dd045699",
+    "Assets/_Project/Scenes/Hub.unity": "9d8239a35b3b4a4adb14edbd97438118c90113061dbcb861987a7936a7fab25c",
+    "Assets/_Project/Art/Generated/FinalBoss/FinalBossPlayerFallback.prefab": "c7df1607db2f2b3ee430d9c6f8391b88de70eccf62d3bb4da4c2da50189fe099",
+    "Assets/_Project/Art/Images/Item/Icon/laryngeal_nerve.png": "3a1d6997e7b06f6baecc77e647fb07e0914364f310f136ba4f37e4661e239c5d"
+  },
+  "outputSHA256": {
+    "card.png": "de5814159860ad35a217631874741befbac858387b0f9b0d361cfd42fbdcceb4",
+    "rear.mp4": "356cc1bbc35cd78e591275fe0f6b24684d8c4e4b19a8833b4ce160b51dfc35bc",
+    "baseline.mp4": "7dff3d70490e47fb795f593abb91bb719f0e8b89964e1028ae5a5ea9378857a3",
+    "comparison.gif": "9908705811c110f9e27ff9c3c4461ed44b3669e45cc1db263a11a46157cdf873",
+    "1366x768/selection.png": "bb0624609a7bd993812c63a35b7e813013e485b42a19aed0a99ed9a2c32df9a6",
+    "1366x768/inventory.png": "54c30f94b69c6206d3a014a1185d068bc7fdc3012d8f6e5daed07c650766113b",
+    "1920x1080/selection.png": "b189038d448f30bbf0c5a96301afe3a411b6efa01b51853e3248e775b839c192",
+    "1920x1080/inventory.png": "edb7e131f9de093926436f0e61208c0532c08f2be92a162ec045bf2a9e7579e5"
+  },
+  "balanceAssertions": 6216,
+  "consoleErrors": []
+}

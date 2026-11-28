@@ -1,0 +1,796 @@
+{
+    "status": "PASS",
+    "failure": "",
+    "unityVersion": "6000.3.9f1",
+    "projectRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+    "saveRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first/tmp/cardSources-saves-3ff3e09dda5b4901b57f8a06eb5d4869",
+    "menuFrame": 6,
+    "hubFrame": 4808,
+    "finalFrame": 4838,
+    "checks": [
+        "actual MainMenu scene is active",
+        "fresh isolated save has no continue slot",
+        "New Game opens difficulty selection",
+        "Hub advances at least 30 frames",
+        "exactly one active player",
+        "Normal session restoration completed",
+        "reward and owned cards share sprite double_core",
+        "reward and owned cards share sprite triple_core",
+        "reward and owned cards share sprite homing_cell",
+        "reward and owned cards share sprite hypertrophy_cell",
+        "reward and owned cards share sprite reflux_organ",
+        "reward and owned cards share sprite piercing_mucus",
+        "reward and owned cards share sprite laryngeal_nerve",
+        "reward and owned cards share sprite beam_organ",
+        "reward and owned cards share sprite split_tissue",
+        "reward and owned cards share sprite explosive_blood_cell",
+        "reward and owned cards share sprite acidic_rupture",
+        "reward and owned cards share sprite cell_proliferation",
+        "reward and owned cards share sprite pulse_bullet",
+        "reward and owned cards share sprite vascular_reflection",
+        "reward and owned cards share sprite toxic_mucosa",
+        "reward and owned cards share sprite freezing_nerve",
+        "reward and owned cards share sprite hemorrhage_organ",
+        "reward and owned cards share sprite overheated_organ",
+        "reward and owned cards share sprite mutant_eye",
+        "reward and owned cards share sprite organ_tentacle",
+        "reward and owned cards share sprite rampage_bloodflow",
+        "reward and owned cards share sprite muscle_spasm",
+        "reward and owned cards share sprite unstable_core",
+        "reward and owned cards share sprite bio_resonance",
+        "reward and owned cards share sprite blood_pressure_burst",
+        "reward and owned cards share sprite void_cell",
+        "reward and owned cards share sprite forbidden_growth",
+        "reward and owned cards share sprite overclock_nerve",
+        "reward and owned cards share sprite blood_contract",
+        "reward and owned cards share sprite hyperplasia_heart",
+        "reward and owned cards share sprite decay_organ",
+        "reward and owned cards share sprite rupture_muscle",
+        "reward and owned cards share sprite imperfect_regeneration",
+        "reward and owned cards share sprite severance_reflex",
+        "reward and owned cards share sprite bio_gamble",
+        "reward and owned cards share sprite exoskeleton",
+        "reward and owned cards share sprite platelet_membrane",
+        "reward and owned cards share sprite recovery_factor",
+        "reward and owned cards share sprite reflective_skin",
+        "reward and owned cards share sprite bio_barrier",
+        "reward and owned cards share sprite split_regeneration",
+        "reward and owned cards share sprite infected_host",
+        "reward and owned cards share sprite spore_colony",
+        "reward and owned cards share sprite blood_drone",
+        "reward and owned cards share sprite guardian_organ",
+        "reward and owned cards share sprite tentacle_colony",
+        "reward and owned cards share sprite electric_neural_network",
+        "reward and owned cards share sprite infection_transference",
+        "reward and owned cards share sprite macrophage",
+        "reward and owned cards share sprite gluttonous_organ",
+        "reward and owned cards share sprite heart_sniper",
+        "reward and owned cards share sprite bloodflow_acceleration",
+        "reward and owned cards share sprite focused_nerve",
+        "reward and owned cards share sprite execution_instinct",
+        "reward and owned cards share sprite berserk_cell",
+        "reward and owned cards share sprite unstable_cell",
+        "reward and owned cards share sprite grotesque_growth",
+        "reward and owned cards share sprite mutation_rampage",
+        "reward and owned cards share sprite parasitic_bomb",
+        "reward and owned cards share sprite frenzy_hormone",
+        "reward and owned cards share sprite dilute_mucus",
+        "reward and owned cards share sprite binding_mucus",
+        "reward and owned cards share sprite luminous_tissue",
+        "reward and owned cards share sprite focusing_organ",
+        "reward and owned cards share sprite split_fragment",
+        "reward and owned cards share sprite radial_tissue",
+        "reward and owned cards share sprite ruptured_capillary",
+        "reward and owned cards share sprite spurting_vessel",
+        "reward and owned cards share sprite clot_membrane",
+        "reward and owned cards share sprite aggregated_platelets",
+        "reward and owned cards share sprite cooling_nerve",
+        "reward and owned cards share sprite frost_ganglion",
+        "reward and owned cards share sprite dilute_mucosa",
+        "reward and owned cards share sprite concentrated_mucosa",
+        "reward and owned cards share sprite elastic_vessel",
+        "reward and owned cards share sprite layered_vessel",
+        "reward and owned cards share sprite acid_leak",
+        "reward and owned cards share sprite acid_cyst",
+        "reward and owned cards share sprite dense_muscle",
+        "reward and owned cards share sprite hardened_muscle",
+        "reward and owned cards share sprite vital_cell",
+        "reward and owned cards share sprite vital_organ",
+        "reward and owned cards share sprite swift_cell",
+        "reward and owned cards share sprite elastic_fiber",
+        "reward and owned cards share sprite elongated_fiber",
+        "reward and owned cards share sprite active_fiber"
+    ],
+    "consoleErrors": [],
+    "captures": [],
+    "cards": [
+        {
+            "id": "double_core",
+            "displayName": "이중핵",
+            "icon": "double_core",
+            "assetPath": "Assets/_Project/Art/Images/Item/Icon/double_core.png",
+            "guid": "0fdf7b5b219f4ad1982fc647c05a9b8a",
+            "localFileId": 21300000
+        },
+        {
+            "id": "triple_core",
+            "displayName": "삼중핵",
+            "icon": "triple_core",
+            "assetPath": "Assets/_Project/Art/Images/Item/Icon/triple_core.png",
+            "guid": "5dd1a4e6e42049c2a47562b7c4f40f2a",
+            "localFileId": 21300000
+        },
+        {
+            "id": "homing_cell",
+            "displayName": "유도 세포",
+            "icon": "homing_cell",
+            "assetPath": "Assets/_Project/Art/Images/Item/Icon/homing_cell.png",
+            "guid": "81d1d7f20f304bb0be0a9cf202b92d1a",
+            "localFileId": 21300000
+        },
+        {
+            "id": "hypertrophy_cell",
+            "displayName": "비대 세포",
+            "icon": "hypertrophy_cell",
+            "assetPath": "Assets/_Project/Art/Images/Item/Icon/hypertrophy_cell.png",
+            "guid": "c4f57f7fd6eb454f8d5d6f18f5bc5b2d",
+            "localFileId": 21300000
+        },
+        {
+            "id": "reflux_organ",
+            "displayName": "역류 장기",
+            "icon": "reflux_organ",
+            "assetPath": "Assets/_Project/Art/Images/Item/Icon/reflux_organ.png",
+            "guid": "9a7e0131c7664cdb94ca5f2cf389a101",
+            "localFileId": 21300000
+        },
+        {
+            "id": "piercing_mucus",
+            "displayName": "관통 점액",
+            "icon": "piercing_mucus",
+            "assetPath": "Assets/_Project/Art/Images/Item/Icon/piercing_mucus.png",
+            "guid": "b6629a0e59624c9a8df06efecc705d51",
+            "localFileId": 21300000
+        },
+        {
+            "id": "laryngeal_nerve",
+            "displayName": "후두 신경",
+            "icon": "laryngeal_nerve",
+            "assetPath": "Assets/_Project/Art/Images/Item/Icon/laryngeal_nerve.png",
+            "guid": "7c24bb9d53fa45fda66af0e0bde10276",
+            "localFileId": 21300000
+        },
+        {
+            "id": "beam_organ",
+            "displayName": "광선 기관",
+            "icon": "beam_organ",
+            "assetPath": "Assets/_Project/Art/Images/Item/Icon/beam_organ.png",
+            "guid": "0a725d4bc1ca43be955108ef3f6b412c",
+            "localFileId": 21300000
+        },
+        {
+            "id": "split_tissue",
+            "displayName": "분열 조직",
+            "icon": "split_tissue",
+            "assetPath": "Assets/_Project/Art/Images/Item/Icon/split_tissue.png",
+            "guid": "f22457e2296c4e5bb8a989d08d3fe3a4",
+            "localFileId": 21300000
+        },
+        {
+            "id": "explosive_blood_cell",
+            "displayName": "폭발 혈구",
+            "icon": "explosive_blood_cell",
+            "assetPath": "Assets/_Project/Art/Images/Item/Icon/explosive_blood_cell.png",
+            "guid": "2c49df8a280c4f168256c5b1f1b28011",
+            "localFileId": 21300000
+        },
+        {
+            "id": "acidic_rupture",
+            "displayName": "산성 파열",
+            "icon": "acidic_rupture",
+            "assetPath": "Assets/_Project/Art/Images/Item/Icon/acidic_rupture.png",
+            "guid": "4bb260e9caea4c50a97fc2e6f9af41de",
+            "localFileId": 21300000
+        },
+        {
+            "id": "cell_proliferation",
+            "displayName": "세포 증식",
+            "icon": "cell_proliferation",
+            "assetPath": "Assets/_Project/Art/Images/Item/Icon/cell_proliferation.png",
+            "guid": "93a5bb1467774edb80e4cc9f0f9586f7",
+            "localFileId": 21300000
+        },
+        {
+            "id": "pulse_bullet",
+            "displayName": "맥동 탄환",
+            "icon": "pulse_bullet",
+            "assetPath": "Assets/_Project/Art/Images/Item/Icon/pulse_bullet.png",
+            "guid": "65c749a76f734243b63c76d5d1d43c62",
+            "localFileId": 21300000
+        },
+        {
+            "id": "vascular_reflection",
+            "displayName": "혈관 반사",
+            "icon": "vascular_reflection",
+            "assetPath": "Assets/_Project/Art/Images/Item/Icon/vascular_reflection.png",
+            "guid": "e8a3d94111ab4dd2b70352572c158a16",
+            "localFileId": 21300000
+        },
+        {
+            "id": "toxic_mucosa",
+            "displayName": "독성 점막",
+            "icon": "toxic_mucosa",
+            "assetPath": "Assets/_Project/Art/Images/Item/Icon/toxic_mucosa.png",
+            "guid": "9986fc82441c47119bb568655973acd9",
+            "localFileId": 21300000
+        },
+        {
+            "id": "freezing_nerve",
+            "displayName": "빙결 신경",
+            "icon": "freezing_nerve",
+            "assetPath": "Assets/_Project/Art/Images/Item/Icon/freezing_nerve.png",
+            "guid": "2dae7275370f4782bbefcadb7758e704",
+            "localFileId": 21300000
+        },
+        {
+            "id": "hemorrhage_organ",
+            "displayName": "출혈 기관",
+            "icon": "hemorrhage_organ",
+            "assetPath": "Assets/_Project/Art/Images/Item/Icon/hemorrhage_organ.png",
+            "guid": "48f6cc999e9a45039fc8eceffc54f26a",
+            "localFileId": 21300000
+        },
+        {
+            "id": "overheated_organ",
+            "displayName": "과열 기관",
+            "icon": "overheated_organ",
+            "assetPath": "Assets/_Project/Art/Images/Item/Icon/overheated_organ.png",
+            "guid": "a2eef1bb211a4210ab5619137abc7952",
+            "localFileId": 21300000
+        },
+        {
+            "id": "mutant_eye",
+            "displayName": "돌연변이 안구",
+            "icon": "mutant_eye",
+            "assetPath": "Assets/_Project/Art/Images/Item/Icon/mutant_eye.png",
+            "guid": "02864ace75954328bb1c8ad1c7e6d6c7",
+            "localFileId": 21300000
+        },
+        {
+            "id": "organ_tentacle",
+            "displayName": "장기 촉수",
+            "icon": "organ_tentacle",
+            "assetPath": "Assets/_Project/Art/Images/Item/Icon/organ_tentacle.png",
+            "guid": "30ea581a77ed4f50b423105a66d8f601",
+            "localFileId": 21300000
+        },
+        {
+            "id": "rampage_bloodflow",
+            "displayName": "폭주 혈류",
+            "icon": "rampage_bloodflow",
+            "assetPath": "Assets/_Project/Art/Images/Item/Icon/rampage_bloodflow.png",
+            "guid": "ac6f186a235348a0bfbfdfde74c06175",
+            "localFileId": 21300000
+        },
+        {
+            "id": "muscle_spasm",
+            "displayName": "근육 경련",
+            "icon": "muscle_spasm",
+            "assetPath": "Assets/_Project/Art/Images/Item/Icon/muscle_spasm.png",
+            "guid": "da1db62dc85d4ff8b3718e999489bbae",
+            "localFileId": 21300000
+        },
+        {
+            "id": "unstable_core",
+            "displayName": "불안정 핵",
+            "icon": "unstable_core",
+            "assetPath": "Assets/_Project/Art/Images/Item/Icon/unstable_core.png",
+            "guid": "0238764490da4eb7b6b4775811a9ca1f",
+            "localFileId": 21300000
+        },
+        {
+            "id": "bio_resonance",
+            "displayName": "생체 공명",
+            "icon": "bio_resonance",
+            "assetPath": "Assets/_Project/Art/Images/Item/Icon/bio_resonance.png",
+            "guid": "08005822b1914de0bee328b21739e6af",
+            "localFileId": 21300000
+        },
+        {
+            "id": "blood_pressure_burst",
+            "displayName": "혈압 폭발",
+            "icon": "blood_pressure_burst",
+            "assetPath": "Assets/_Project/Art/Images/Item/Icon/blood_pressure_burst.png",
+            "guid": "bf1c77e0f1a348268cc2ef88efd45fe6",
+            "localFileId": 21300000
+        },
+        {
+            "id": "void_cell",
+            "displayName": "공허 세포",
+            "icon": "void_cell",
+            "assetPath": "Assets/_Project/Art/Images/Item/Icon/void_cell.png",
+            "guid": "44b4c21f87dc4d1980ec7aa03b0977b4",
+            "localFileId": 21300000
+        },
+        {
+            "id": "forbidden_growth",
+            "displayName": "금단 성장",
+            "icon": "forbidden_growth",
+            "assetPath": "Assets/_Project/Art/Images/Item/Icon/forbidden_growth.png",
+            "guid": "a0bf5a6d28c64823b020d59972591ee2",
+            "localFileId": 21300000
+        },
+        {
+            "id": "overclock_nerve",
+            "displayName": "과속 신경",
+            "icon": "overclock_nerve",
+            "assetPath": "Assets/_Project/Art/Images/Item/Icon/overclock_nerve.png",
+            "guid": "d4b0d7a6e8b94e12a5b9c77fa6d42430",
+            "localFileId": 21300000
+        },
+        {
+            "id": "blood_contract",
+            "displayName": "피의 계약",
+            "icon": "blood_contract",
+            "assetPath": "Assets/_Project/Art/Images/Item/Icon/blood_contract.png",
+            "guid": "7e0fe0ed2b824d7d9fdc4f25b49b77bd",
+            "localFileId": 21300000
+        },
+        {
+            "id": "hyperplasia_heart",
+            "displayName": "과증식 심장",
+            "icon": "hyperplasia_heart",
+            "assetPath": "Assets/_Project/Art/Images/Item/Icon/hyperplasia_heart.png",
+            "guid": "e9365419c64b46c9aa094fe60ef9d0ce",
+            "localFileId": 21300000
+        },
+        {
+            "id": "decay_organ",
+            "displayName": "부패 장기",
+            "icon": "decay_organ",
+            "assetPath": "Assets/_Project/Art/Images/Item/Icon/decay_organ.png",
+            "guid": "9b3e06a4a4c74590918318573745d224",
+            "localFileId": 21300000
+        },
+        {
+            "id": "rupture_muscle",
+            "displayName": "파열 근육",
+            "icon": "rupture_muscle",
+            "assetPath": "Assets/_Project/Art/Images/Item/Icon/rupture_muscle.png",
+            "guid": "64519f00218d4dc5945148c55ee65576",
+            "localFileId": 21300000
+        },
+        {
+            "id": "imperfect_regeneration",
+            "displayName": "불완전 재생",
+            "icon": "imperfect_regeneration",
+            "assetPath": "Assets/_Project/Art/Images/Item/Icon/imperfect_regeneration.png",
+            "guid": "b8585326984a471c81e363552ede00cc",
+            "localFileId": 21300000
+        },
+        {
+            "id": "severance_reflex",
+            "displayName": "절단 반사",
+            "icon": "severance_reflex",
+            "assetPath": "Assets/_Project/Art/Images/Item/Icon/severance_reflex.png",
+            "guid": "edba15146bde460caf3d26ebb02fdcb4",
+            "localFileId": 21300000
+        },
+        {
+            "id": "bio_gamble",
+            "displayName": "생체 도박",
+            "icon": "bio_gamble",
+            "assetPath": "Assets/_Project/Art/Images/Item/Icon/bio_gamble.png",
+            "guid": "3975e26e5a454500bb016c167ad152e7",
+            "localFileId": 21300000
+        },
+        {
+            "id": "exoskeleton",
+            "displayName": "외골격",
+            "icon": "exoskeleton",
+            "assetPath": "Assets/_Project/Art/Images/Item/Icon/exoskeleton.png",
+            "guid": "1c06e224706e4e41ae9ffc85e79707bc",
+            "localFileId": 21300000
+        },
+        {
+            "id": "platelet_membrane",
+            "displayName": "혈소판 막",
+            "icon": "platelet_membrane",
+            "assetPath": "Assets/_Project/Art/Images/Item/Icon/platelet_membrane.png",
+            "guid": "ac5d40ecd9bc4f81aeb5db68f9ff801b",
+            "localFileId": 21300000
+        },
+        {
+            "id": "recovery_factor",
+            "displayName": "회복 인자",
+            "icon": "recovery_factor",
+            "assetPath": "Assets/_Project/Art/Images/Item/Icon/recovery_factor.png",
+            "guid": "ea4f76c79d6e4826af2526d2eb2ab3fa",
+            "localFileId": 21300000
+        },
+        {
+            "id": "reflective_skin",
+            "displayName": "반사 피부",
+            "icon": "reflective_skin",
+            "assetPath": "Assets/_Project/Art/Images/Item/Icon/reflective_skin.png",
+            "guid": "515cafcd131d46d5b031bd4d409ee9b0",
+            "localFileId": 21300000
+        },
+        {
+            "id": "bio_barrier",
+            "displayName": "생체 장막",
+            "icon": "bio_barrier",
+            "assetPath": "Assets/_Project/Art/Images/Item/Icon/bio_barrier.png",
+            "guid": "bd715116c6d946a18bd57a4363532296",
+            "localFileId": 21300000
+        },
+        {
+            "id": "split_regeneration",
+            "displayName": "분열 재생",
+            "icon": "split_regeneration",
+            "assetPath": "Assets/_Project/Art/Images/Item/Icon/split_regeneration.png",
+            "guid": "b7e6394cf9d64f5aacfe52a31e639e7c",
+            "localFileId": 21300000
+        },
+        {
+            "id": "infected_host",
+            "displayName": "감염 숙주",
+            "icon": "infected_host",
+            "assetPath": "Assets/_Project/Art/Images/Item/Icon/infected_host.png",
+            "guid": "2b9e25cfeeef435eac4f4788c2beae32",
+            "localFileId": 21300000
+        },
+        {
+            "id": "spore_colony",
+            "displayName": "포자 군집",
+            "icon": "spore_colony",
+            "assetPath": "Assets/_Project/Art/Images/Item/Icon/spore_colony.png",
+            "guid": "1fd0bb7116fe498ba24b0558dc0b04c4",
+            "localFileId": 21300000
+        },
+        {
+            "id": "blood_drone",
+            "displayName": "혈액 드론",
+            "icon": "blood_drone",
+            "assetPath": "Assets/_Project/Art/Images/Item/Icon/blood_drone.png",
+            "guid": "1f4bbe17d34a41efbfeacca751dc798a",
+            "localFileId": 21300000
+        },
+        {
+            "id": "guardian_organ",
+            "displayName": "수호 장기",
+            "icon": "guardian_organ",
+            "assetPath": "Assets/_Project/Art/Images/Item/Icon/guardian_organ.png",
+            "guid": "1b6965b707da40f08ab8f6391cf9312f",
+            "localFileId": 21300000
+        },
+        {
+            "id": "tentacle_colony",
+            "displayName": "촉수 군체",
+            "icon": "tentacle_colony",
+            "assetPath": "Assets/_Project/Art/Images/Item/Icon/tentacle_colony.png",
+            "guid": "40925b61970b44f4bb0771f2324091c4",
+            "localFileId": 21300000
+        },
+        {
+            "id": "electric_neural_network",
+            "displayName": "전기 신경망",
+            "icon": "electric_neural_network",
+            "assetPath": "Assets/_Project/Art/Images/Item/Icon/electric_neural_network.png",
+            "guid": "79ccd4e44605424b904bacee6d233d5d",
+            "localFileId": 21300000
+        },
+        {
+            "id": "infection_transference",
+            "displayName": "감염 전이",
+            "icon": "infection_transference",
+            "assetPath": "Assets/_Project/Art/Images/Item/Icon/infection_transference.png",
+            "guid": "44c180ca917c49a9a6025e11944cb3a6",
+            "localFileId": 21300000
+        },
+        {
+            "id": "macrophage",
+            "displayName": "대식 세포",
+            "icon": "macrophage",
+            "assetPath": "Assets/_Project/Art/Images/Item/Icon/macrophage.png",
+            "guid": "9b0c2139036f4cd4a9bc0b31cfc7c1dc",
+            "localFileId": 21300000
+        },
+        {
+            "id": "gluttonous_organ",
+            "displayName": "폭식 장기",
+            "icon": "gluttonous_organ",
+            "assetPath": "Assets/_Project/Art/Images/Item/Icon/gluttonous_organ.png",
+            "guid": "235474cec8ea4c9b9b40cd93bfffbbc8",
+            "localFileId": 21300000
+        },
+        {
+            "id": "heart_sniper",
+            "displayName": "심장 저격",
+            "icon": "heart_sniper",
+            "assetPath": "Assets/_Project/Art/Images/Item/Icon/heart_sniper.png",
+            "guid": "ca1bb1b767904f3db5d0b69dcbf1fc7b",
+            "localFileId": 21300000
+        },
+        {
+            "id": "bloodflow_acceleration",
+            "displayName": "혈류 가속",
+            "icon": "bloodflow_acceleration",
+            "assetPath": "Assets/_Project/Art/Images/Item/Icon/bloodflow_acceleration.png",
+            "guid": "304747b797864b1fa1386ba975331c2d",
+            "localFileId": 21300000
+        },
+        {
+            "id": "focused_nerve",
+            "displayName": "집중 신경",
+            "icon": "focused_nerve",
+            "assetPath": "Assets/_Project/Art/Images/Item/Icon/focused_nerve.png",
+            "guid": "298d285e577e42a895bc20ba5738ceae",
+            "localFileId": 21300000
+        },
+        {
+            "id": "execution_instinct",
+            "displayName": "처형 본능",
+            "icon": "execution_instinct",
+            "assetPath": "Assets/_Project/Art/Images/Item/Icon/execution_instinct.png",
+            "guid": "486ccc7133284a47a64f0ad5e95cfa36",
+            "localFileId": 21300000
+        },
+        {
+            "id": "berserk_cell",
+            "displayName": "광폭 세포",
+            "icon": "berserk_cell",
+            "assetPath": "Assets/_Project/Art/Images/Item/Icon/berserk_cell.png",
+            "guid": "bb50b60bc68046478ebcc0893f470801",
+            "localFileId": 21300000
+        },
+        {
+            "id": "unstable_cell",
+            "displayName": "불안정 세포",
+            "icon": "unstable_cell",
+            "assetPath": "Assets/_Project/Art/Images/Item/Icon/unstable_cell.png",
+            "guid": "a1a40e325ce64e12a81f09b18f96cd98",
+            "localFileId": 21300000
+        },
+        {
+            "id": "grotesque_growth",
+            "displayName": "기괴 성장",
+            "icon": "grotesque_growth",
+            "assetPath": "Assets/_Project/Art/Images/Item/Icon/grotesque_growth.png",
+            "guid": "8758da4361e84648830e30f74074f09b",
+            "localFileId": 21300000
+        },
+        {
+            "id": "mutation_rampage",
+            "displayName": "돌연변이 폭주",
+            "icon": "mutation_rampage",
+            "assetPath": "Assets/_Project/Art/Images/Item/Icon/mutation_rampage.png",
+            "guid": "9d4c40e93e804cc585eeee9f04224548",
+            "localFileId": 21300000
+        },
+        {
+            "id": "parasitic_bomb",
+            "displayName": "기생 폭탄",
+            "icon": "parasitic_bomb",
+            "assetPath": "Assets/_Project/Art/Images/Item/Icon/parasitic_bomb.png",
+            "guid": "aeee8a2e20324ab69bb150c9b2e87f30",
+            "localFileId": 21300000
+        },
+        {
+            "id": "frenzy_hormone",
+            "displayName": "광란 호르몬",
+            "icon": "frenzy_hormone",
+            "assetPath": "Assets/_Project/Art/Images/Item/Icon/frenzy_hormone.png",
+            "guid": "ee0b8c6b690b4141934f6d2bbea51407",
+            "localFileId": 21300000
+        },
+        {
+            "id": "dilute_mucus",
+            "displayName": "묽은 점액",
+            "icon": "dilute_mucus",
+            "assetPath": "Assets/Resources/ItemIcons/dilute_mucus.png",
+            "guid": "f8509872b36f408885328f73378192a7",
+            "localFileId": 21300000
+        },
+        {
+            "id": "binding_mucus",
+            "displayName": "결속 점액",
+            "icon": "binding_mucus",
+            "assetPath": "Assets/Resources/ItemIcons/binding_mucus.png",
+            "guid": "dc62eb9695d042bdb1c360f1dd8407e6",
+            "localFileId": 21300000
+        },
+        {
+            "id": "luminous_tissue",
+            "displayName": "발광 조직",
+            "icon": "luminous_tissue",
+            "assetPath": "Assets/Resources/ItemIcons/luminous_tissue.png",
+            "guid": "5c3b25c65d2b4345a08fbdc056cce113",
+            "localFileId": 21300000
+        },
+        {
+            "id": "focusing_organ",
+            "displayName": "집광 기관",
+            "icon": "focusing_organ",
+            "assetPath": "Assets/Resources/ItemIcons/focusing_organ.png",
+            "guid": "066e28c16d9043d6be3eaa0d08a761f0",
+            "localFileId": 21300000
+        },
+        {
+            "id": "split_fragment",
+            "displayName": "갈라진 조직",
+            "icon": "split_fragment",
+            "assetPath": "Assets/Resources/ItemIcons/split_fragment.png",
+            "guid": "44229de481b846568b85fae3bd8c2ffc",
+            "localFileId": 21300000
+        },
+        {
+            "id": "radial_tissue",
+            "displayName": "방사 조직",
+            "icon": "radial_tissue",
+            "assetPath": "Assets/Resources/ItemIcons/radial_tissue.png",
+            "guid": "97fd444ef9cf42858bdc30c952b66754",
+            "localFileId": 21300000
+        },
+        {
+            "id": "ruptured_capillary",
+            "displayName": "파열 모세혈관",
+            "icon": "ruptured_capillary",
+            "assetPath": "Assets/Resources/ItemIcons/ruptured_capillary.png",
+            "guid": "957c5758115b44c8b6c07b204bc66263",
+            "localFileId": 21300000
+        },
+        {
+            "id": "spurting_vessel",
+            "displayName": "분출 혈관",
+            "icon": "spurting_vessel",
+            "assetPath": "Assets/Resources/ItemIcons/spurting_vessel.png",
+            "guid": "9f99e1074b704848a5c6be6c52ca18bb",
+            "localFileId": 21300000
+        },
+        {
+            "id": "clot_membrane",
+            "displayName": "응고막",
+            "icon": "clot_membrane",
+            "assetPath": "Assets/Resources/ItemIcons/clot_membrane.png",
+            "guid": "36e0564323f94c9da7ea3c83becc9d09",
+            "localFileId": 21300000
+        },
+        {
+            "id": "aggregated_platelets",
+            "displayName": "응집 혈소판",
+            "icon": "aggregated_platelets",
+            "assetPath": "Assets/Resources/ItemIcons/aggregated_platelets.png",
+            "guid": "cd00c1d39f0b4a7687385c38f1b60557",
+            "localFileId": 21300000
+        },
+        {
+            "id": "cooling_nerve",
+            "displayName": "냉각 신경",
+            "icon": "cooling_nerve",
+            "assetPath": "Assets/Resources/ItemIcons/cooling_nerve.png",
+            "guid": "21f4539cb5c3cf0445dd9d4ed0807a53",
+            "localFileId": 21300000
+        },
+        {
+            "id": "frost_ganglion",
+            "displayName": "서리 신경절",
+            "icon": "frost_ganglion",
+            "assetPath": "Assets/Resources/ItemIcons/frost_ganglion.png",
+            "guid": "88cc65a463d8ccad1e3fe0c14068203c",
+            "localFileId": 21300000
+        },
+        {
+            "id": "dilute_mucosa",
+            "displayName": "희석 점막",
+            "icon": "dilute_mucosa",
+            "assetPath": "Assets/Resources/ItemIcons/dilute_mucosa.png",
+            "guid": "52bfa07b6324febc3fa5c76665436bd9",
+            "localFileId": 21300000
+        },
+        {
+            "id": "concentrated_mucosa",
+            "displayName": "농축 점막",
+            "icon": "concentrated_mucosa",
+            "assetPath": "Assets/Resources/ItemIcons/concentrated_mucosa.png",
+            "guid": "d0cc55161de2ba1e5f29cb82cd6e01e8",
+            "localFileId": 21300000
+        },
+        {
+            "id": "elastic_vessel",
+            "displayName": "탄성 혈관",
+            "icon": "elastic_vessel",
+            "assetPath": "Assets/Resources/ItemIcons/elastic_vessel.png",
+            "guid": "7203c27f6d7ca6103ff89bab15b61529",
+            "localFileId": 21300000
+        },
+        {
+            "id": "layered_vessel",
+            "displayName": "겹벽 혈관",
+            "icon": "layered_vessel",
+            "assetPath": "Assets/Resources/ItemIcons/layered_vessel.png",
+            "guid": "d9a233eb9edbc6ad330d55d9f5dbdb71",
+            "localFileId": 21300000
+        },
+        {
+            "id": "acid_leak",
+            "displayName": "산성 누출",
+            "icon": "acid_leak",
+            "assetPath": "Assets/Resources/ItemIcons/acid_leak.png",
+            "guid": "b54473251cc78032bf57b86748710026",
+            "localFileId": 21300000
+        },
+        {
+            "id": "acid_cyst",
+            "displayName": "위산 낭종",
+            "icon": "acid_cyst",
+            "assetPath": "Assets/Resources/ItemIcons/acid_cyst.png",
+            "guid": "8f8ba0ca1315e575795a3618265d3bfc",
+            "localFileId": 21300000
+        },
+        {
+            "id": "dense_muscle",
+            "displayName": "응축 근육",
+            "icon": "dense_muscle",
+            "assetPath": "Assets/Resources/ItemIcons/dense_muscle.png",
+            "guid": "2ad19c78ff3145d1834200222aebe597",
+            "localFileId": 21300000
+        },
+        {
+            "id": "hardened_muscle",
+            "displayName": "경화 근육",
+            "icon": "hardened_muscle",
+            "assetPath": "Assets/Resources/ItemIcons/hardened_muscle.png",
+            "guid": "d9abb65484a14bbb9331e0dad515b021",
+            "localFileId": 21300000
+        },
+        {
+            "id": "vital_cell",
+            "displayName": "생명 세포",
+            "icon": "vital_cell",
+            "assetPath": "Assets/Resources/ItemIcons/vital_cell.png",
+            "guid": "3127764acb144d3b895f5d7d3bef8f3a",
+            "localFileId": 21300000
+        },
+        {
+            "id": "vital_organ",
+            "displayName": "생명 장기",
+            "icon": "vital_organ",
+            "assetPath": "Assets/Resources/ItemIcons/vital_organ.png",
+            "guid": "67235a54814d48b380378095e3be13a9",
+            "localFileId": 21300000
+        },
+        {
+            "id": "swift_cell",
+            "displayName": "신속 세포",
+            "icon": "swift_cell",
+            "assetPath": "Assets/Resources/ItemIcons/swift_cell.png",
+            "guid": "1494f82e0b27466f8a8decde43e26dad",
+            "localFileId": 21300000
+        },
+        {
+            "id": "elastic_fiber",
+            "displayName": "탄성 섬유",
+            "icon": "elastic_fiber",
+            "assetPath": "Assets/Resources/ItemIcons/elastic_fiber.png",
+            "guid": "7a7bb4dd0a354e64b0026f21f9f86baf",
+            "localFileId": 21300000
+        },
+        {
+            "id": "elongated_fiber",
+            "displayName": "신장 섬유",
+            "icon": "",
+            "assetPath": "",
+            "guid": "",
+            "localFileId": 0
+        },
+        {
+            "id": "active_fiber",
+            "displayName": "활성 섬유",
+            "icon": "",
+            "assetPath": "",
+            "guid": "",
+            "localFileId": 0
+        }
+    ]
+}

@@ -1,0 +1,208 @@
+{
+  "status": "PASS",
+  "dateKST": "2026-11-28",
+  "unity": "6000.3.9f1",
+  "naming": "HP before / after tracked as current and maximum separately",
+  "healthCases": [
+    {
+      "example": "standard",
+      "caption": "",
+      "hpBefore": 3.0,
+      "maxBefore": 10.0,
+      "hpAfter": 5.0,
+      "maxAfter": 12.0
+    },
+    {
+      "example": "069 x0",
+      "caption": "최대 HP +0\n현재 HP 0 회복",
+      "hpBefore": 3.0,
+      "maxBefore": 10.0,
+      "hpAfter": 3.0,
+      "maxAfter": 10.0
+    },
+    {
+      "example": "069 x1",
+      "caption": "최대 HP +2\n현재 HP 2 회복",
+      "hpBefore": 3.0,
+      "maxBefore": 10.0,
+      "hpAfter": 5.0,
+      "maxAfter": 12.0
+    },
+    {
+      "example": "069 x2",
+      "caption": "최대 HP +4\n현재 HP 4 회복",
+      "hpBefore": 3.0,
+      "maxBefore": 10.0,
+      "hpAfter": 7.0,
+      "maxAfter": 14.0
+    },
+    {
+      "example": "069 x0 floor",
+      "caption": "최대 HP +0\n현재 HP 0 회복",
+      "hpBefore": 1.0,
+      "maxBefore": 3.0,
+      "hpAfter": 1.0,
+      "maxAfter": 3.0
+    },
+    {
+      "example": "069 x1 floor",
+      "caption": "최대 HP +0\n현재 HP 2 회복",
+      "hpBefore": 1.0,
+      "maxBefore": 3.0,
+      "hpAfter": 3.0,
+      "maxAfter": 3.0
+    },
+    {
+      "example": "069 x2 floor",
+      "caption": "최대 HP +0\n현재 HP 2 회복",
+      "hpBefore": 1.0,
+      "maxBefore": 3.0,
+      "hpAfter": 3.0,
+      "maxAfter": 3.0
+    },
+    {
+      "example": "vital_cell",
+      "caption": "",
+      "hpBefore": 3.0,
+      "maxBefore": 10.0,
+      "hpAfter": 4.0,
+      "maxAfter": 11.0
+    },
+    {
+      "example": "vital_organ",
+      "caption": "",
+      "hpBefore": 3.0,
+      "maxBefore": 10.0,
+      "hpAfter": 5.0,
+      "maxAfter": 12.0
+    },
+    {
+      "example": "063 kill 20",
+      "caption": "",
+      "hpBefore": 3.0,
+      "maxBefore": 10.0,
+      "hpAfter": 4.0,
+      "maxAfter": 11.0
+    },
+    {
+      "example": "regeneration_fragment",
+      "caption": "",
+      "hpBefore": 3.0,
+      "maxBefore": 10.0,
+      "hpAfter": 4.0,
+      "maxAfter": 10.0
+    },
+    {
+      "example": "recovery_factor",
+      "caption": "",
+      "hpBefore": 3.0,
+      "maxBefore": 10.0,
+      "hpAfter": 4.0,
+      "maxAfter": 10.0
+    },
+    {
+      "example": "regenerative_marrow",
+      "caption": "",
+      "hpBefore": 3.0,
+      "maxBefore": 10.0,
+      "hpAfter": 4.0,
+      "maxAfter": 10.0
+    },
+    {
+      "example": "forbidden_growth",
+      "caption": "",
+      "hpBefore": 3.0,
+      "maxBefore": 10.0,
+      "hpAfter": 3.0,
+      "maxAfter": 8.0
+    },
+    {
+      "example": "forbidden_growth full",
+      "caption": "",
+      "hpBefore": 10.0,
+      "maxBefore": 10.0,
+      "hpAfter": 8.0,
+      "maxAfter": 8.0
+    },
+    {
+      "example": "overclock_nerve",
+      "caption": "",
+      "hpBefore": 3.0,
+      "maxBefore": 10.0,
+      "hpAfter": 3.0,
+      "maxAfter": 8.0
+    },
+    {
+      "example": "overclock_nerve full",
+      "caption": "",
+      "hpBefore": 10.0,
+      "maxBefore": 10.0,
+      "hpAfter": 8.0,
+      "maxAfter": 8.0
+    },
+    {
+      "example": "059 and 064",
+      "caption": "",
+      "hpBefore": 3.0,
+      "maxBefore": 10.0,
+      "hpAfter": 3.0,
+      "maxAfter": 10.0
+    },
+    {
+      "example": "052 cost",
+      "caption": "",
+      "hpBefore": 3.0,
+      "maxBefore": 10.0,
+      "hpAfter": 2.0,
+      "maxAfter": 10.0
+    },
+    {
+      "example": "067 acquire",
+      "caption": "",
+      "hpBefore": 3.0,
+      "maxBefore": 10.0,
+      "hpAfter": 3.0,
+      "maxAfter": 8.0
+    },
+    {
+      "example": "067 heal after hit",
+      "caption": "",
+      "hpBefore": 2.0,
+      "maxBefore": 8.0,
+      "hpAfter": 3.0,
+      "maxAfter": 8.0
+    }
+  ],
+  "resolutions": {
+    "1366x768": {
+      "healthAssertions": 107,
+      "itemCardAssertions": 101,
+      "smallestItemCardSideInset": 60.4979248046875
+    },
+    "1920x1080": {
+      "healthAssertions": 107,
+      "itemCardAssertions": 101,
+      "smallestItemCardSideInset": 56.0
+    }
+  },
+  "bioGambleRegressionAssertions": 5281,
+  "sourceSHA256": {
+    "Assets/_Project/Scripts/UI/LevelUp/LevelUpStackChoiceUI.cs": "a257f361a3ac0604c318d718470455160b6af0899fa834030dc832921159150e",
+    "Assets/_Project/Scripts/UI/LevelUp/LevelUpUI.cs": "5ea6ea00b4a9d0b13bdd0a4df491352f40ae677a1c8a05fb5a6163f76aa2f01c",
+    "Assets/_Project/Scripts/Core/Contracts/StatRecipientContracts.cs": "d357169baaf8db2715ad12294d1d291f435fd300e13f73897b264dc87c76543f",
+    "Assets/_Project/Scripts/Gameplay/Items/ItemDefinition.cs": "c0f47f5bcfefab67d912206e1c59f2a8b94e0d1d87c97b2d843d95d3b8b46b5e",
+    "Tools/ItemBaselineUnity/HealthChoiceDisplayChecks.cs": "d4b7d464f9814fec6300cdc393f50507331f3ca0a3543ab813540f6478218bd2"
+  },
+  "screensSHA256": {
+    "1366x768/blood-contract.png": "69ecb822a3825d38a588d2ea9009e234f4661592afac39036f0aed8907a41723",
+    "1366x768/hp-choice.png": "acd4f0179a7e0f524fec199f53814b760ccb4c2b4dfc3c34e68fceebf9efc66e",
+    "1366x768/hp-floor-screen.png": "4e6c447941f234e98c8e87555dbedbd8547506e4e3417f0d9b9504def7d079a0",
+    "1366x768/hp-floor.png": "2613988192e0f327ea7874e1b1f228c2f9bb33bf2c0f37d141409b2a639c4013",
+    "1366x768/hp-result.png": "a61ea7f848e0aa6a812fb1205a457820dc535fe2a70d620eff326f66bf9fc4c0",
+    "1920x1080/blood-contract.png": "3826bbf6315ff1e55976edec11fba4855529d620218e6ac464d8429ffdc799d5",
+    "1920x1080/hp-choice.png": "696050fae702b58a040d1356c484f492294495370756cbd9d7ccbe3d635bc52f",
+    "1920x1080/hp-floor-screen.png": "5bfb5736a783896c2960fe04a23e20118aef4f5409b0970f34a7017539c57e44",
+    "1920x1080/hp-floor.png": "112d2d674534712a713c36197ed073df23e548197ab9b41868d64ae265123c66",
+    "1920x1080/hp-result.png": "61941f9d30364eb6145360d68534fa090ec81548338232e1fa9a25f46d4f02a2"
+  }
+}

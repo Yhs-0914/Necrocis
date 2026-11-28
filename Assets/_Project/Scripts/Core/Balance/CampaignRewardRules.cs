@@ -21,17 +21,13 @@ namespace Necrocis
         // Draw from the entire catalog without job preferences or role quotas.
         public static List<string> ChooseStarterOffers(IEnumerable<string> catalog, IEnumerable<string> owned, int seed)
         {
-            var excluded = new HashSet<string>(owned ?? Array.Empty<string>(), StringComparer.OrdinalIgnoreCase);
-            var available = (catalog ?? Array.Empty<string>()).Where(id => !string.IsNullOrWhiteSpace(id)
-                    && (!excluded.Contains(id) || PlayerStatItemCatalog.IsRepeatable(id)))
-                .Distinct(StringComparer.OrdinalIgnoreCase).OrderBy(id => id, StringComparer.Ordinal).ToList();
+            var available = AvailableRewards(catalog, owned).OrderBy(id => id, StringComparer.Ordinal).ToList();
             var random = new Random(seed);
             var result = new List<string>(3);
             while (result.Count < 3 && available.Count > 0)
             {
                 int index = random.Next(available.Count);
-                result.Add(available[index]);
-                available.RemoveAt(index);
+                AddOffer(result, available, available[index]);
             }
             return result;
         }
@@ -44,15 +40,12 @@ namespace Necrocis
           "freezing_nerve", "overclock_nerve", "muscle_spasm", "gluttonous_organ", "tentacle_colony", "elastic_fiber",
           "elongated_fiber", "active_fiber" };
 
-        public static CampaignRewardRole Role(string id) => survival.Contains(id) ? CampaignRewardRole.Survival
-            : utility.Contains(id) ? CampaignRewardRole.Utility : CampaignRewardRole.Attack;
+        public static CampaignRewardRole Role(string id) => survival.Contains(id) || ShieldItemCatalog.TryGet(id, out _) || RecoveryItemCatalog.TryGet(id, out _) ? CampaignRewardRole.Survival
+            : utility.Contains(id) || PiercingItemCatalog.TryGet(id, out _) || WallReflectionCatalog.TryGet(id, out _) || SlowItemCatalog.TryGet(id, out _) ? CampaignRewardRole.Utility : CampaignRewardRole.Attack;
 
         public static List<string> ChooseOffers(IEnumerable<string> catalog, IEnumerable<string> owned, string preferred, int seed)
         {
-            var excluded = new HashSet<string>(owned ?? Array.Empty<string>(), StringComparer.OrdinalIgnoreCase);
-            var available = (catalog ?? Array.Empty<string>()).Where(id => !string.IsNullOrWhiteSpace(id)
-                    && (!excluded.Contains(id) || PlayerStatItemCatalog.IsRepeatable(id)))
-                .Distinct(StringComparer.OrdinalIgnoreCase).OrderBy(id => id, StringComparer.Ordinal).ToList();
+            var available = AvailableRewards(catalog, owned).OrderBy(id => id, StringComparer.Ordinal).ToList();
             var random = new Random(seed);
             var result = new List<string>(3);
             foreach (CampaignRewardRole role in Enum.GetValues(typeof(CampaignRewardRole)))
@@ -60,14 +53,12 @@ namespace Necrocis
                 var pool = available.Where(id => Role(id) == role).ToList();
                 if (pool.Count == 0) continue;
                 string choice = pool.Find(id => string.Equals(id, preferred, StringComparison.OrdinalIgnoreCase)) ?? pool[random.Next(pool.Count)];
-                result.Add(choice);
-                available.Remove(choice);
+                AddOffer(result, available, choice);
             }
             while (result.Count < 3 && available.Count > 0)
             {
                 int index = random.Next(available.Count);
-                result.Add(available[index]);
-                available.RemoveAt(index);
+                AddOffer(result, available, available[index]);
             }
             return result;
         }
@@ -76,15 +67,53 @@ namespace Necrocis
         public static List<string> RefreshOffers(IEnumerable<string> previous, IEnumerable<string> catalog,
             IEnumerable<string> owned, string preferred, int seed)
         {
-            var excluded = new HashSet<string>(owned ?? Array.Empty<string>(), StringComparer.OrdinalIgnoreCase);
-            var available = new HashSet<string>((catalog ?? Array.Empty<string>()).Where(id => !string.IsNullOrWhiteSpace(id)
-                && (!excluded.Contains(id) || PlayerStatItemCatalog.IsRepeatable(id))), StringComparer.OrdinalIgnoreCase);
-            var result = (previous ?? Array.Empty<string>()).Where(available.Contains)
+            var available = new HashSet<string>(AvailableRewards(catalog, owned), StringComparer.OrdinalIgnoreCase);
+            var saved = (previous ?? Array.Empty<string>()).Where(available.Contains)
                 .Distinct(StringComparer.OrdinalIgnoreCase).Take(3).ToList();
+            // Old saves could contain several stages of one family. Retain its strongest
+            // valid option; an already-valid three-family draft remains unchanged.
+            var savedHighest = ItemTierCatalog.FindHighestByFamily(saved);
+            var result = saved.Where(id => !ItemTierCatalog.TryGet(id, out var tier)
+                    || string.Equals(savedHighest[tier.FamilyId].Id, id, StringComparison.OrdinalIgnoreCase)).ToList();
             if (result.Count == 3) return result;
-            foreach (string id in ChooseOffers(available, Array.Empty<string>(), preferred, seed))
+            var remaining = available.Where(id => !ConflictsWithOffer(result, id)).ToList();
+            foreach (string id in ChooseOffers(remaining, Array.Empty<string>(), preferred, seed))
                 if (!result.Contains(id, StringComparer.OrdinalIgnoreCase) && result.Count < 3) result.Add(id);
             return result;
+        }
+
+        // Retired items remain valid inventory entries when continuing an older run.
+        public static bool IsRetiredReward(string id) =>
+            string.Equals(id, PlayerItemIds.RefluxOrganId, StringComparison.OrdinalIgnoreCase);
+
+        private static IEnumerable<string> AvailableRewards(IEnumerable<string> catalog, IEnumerable<string> owned)
+        {
+            var excluded = new HashSet<string>(owned ?? Array.Empty<string>(), StringComparer.OrdinalIgnoreCase);
+            var highestByFamily = ItemTierCatalog.FindHighestByFamily(excluded);
+            return (catalog ?? Array.Empty<string>()).Where(id => !string.IsNullOrWhiteSpace(id)
+                    && !IsRetiredReward(id)
+                    && PlayerStatItemCatalog.IsRewardCandidate(id)
+                    && ItemTierCatalog.IsRewardCandidate(id, highestByFamily)
+                    && (!excluded.Contains(id) || PlayerStatItemCatalog.IsRepeatable(id)))
+                .Distinct(StringComparer.OrdinalIgnoreCase);
+        }
+
+        private static bool ConflictsWithOffer(IReadOnlyList<string> selected, string candidate)
+        {
+            ItemTierCatalog.TryGet(candidate, out var tier);
+            foreach (string id in selected)
+            {
+                if (string.Equals(id, candidate, StringComparison.OrdinalIgnoreCase)) return true;
+                if (tier != null && ItemTierCatalog.TryGet(id, out var other)
+                    && string.Equals(tier.FamilyId, other.FamilyId, StringComparison.OrdinalIgnoreCase)) return true;
+            }
+            return false;
+        }
+
+        private static void AddOffer(List<string> selected, List<string> available, string choice)
+        {
+            selected.Add(choice);
+            available.RemoveAll(id => ConflictsWithOffer(selected, id));
         }
 
         public static bool RecoveryDue(int normalKills, int alreadyCreated) => alreadyCreated < RecoveriesPerRegion

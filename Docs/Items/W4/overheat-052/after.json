@@ -1,0 +1,28 @@
+{
+    "status": "PASS",
+    "failure": "",
+    "unityVersion": "6000.3.9f1",
+    "projectRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+    "saveRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first/tmp/heatBefore-saves-3f44e8d6212042eda839de281dc06ac1",
+    "menuFrame": 6,
+    "hubFrame": 4052,
+    "finalFrame": 4082,
+    "checks": [
+        "actual MainMenu scene is active",
+        "fresh isolated save has no continue slot",
+        "New Game opens difficulty selection",
+        "Hub advances at least 30 frames",
+        "exactly one active player",
+        "Normal session restoration completed",
+        "acquire overheated_organ None",
+        "save ",
+        "continue "
+    ],
+    "consoleErrors": [],
+    "captures": [],
+    "burst": 150.0,
+    "hpLost": 1.0,
+    "multiplierAtTwoSeconds": 1.0,
+    "restoredMultiplier": 0.943396270275116,
+    "stacksAfterBreak": 1
+}

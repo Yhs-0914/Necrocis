@@ -89,7 +89,7 @@ namespace Necrocis
             if (inventory == null) return false;
             PlayerItemManager.PlayerItemEntry entry = null;
             foreach (string id in reward.itemChoices ?? new List<string>())
-                if (inventory.TryGetItemEntry(id, out entry)) break;
+                if (!CampaignRewardRules.IsRetiredReward(id) && inventory.TryGetItemEntry(id, out entry)) break;
             if (entry == null)
             {
                 reward.itemChoices = CampaignRewardRules.ChooseOffers(inventory.ItemEntries.Where(item => item != null).Select(item => item.ItemId),

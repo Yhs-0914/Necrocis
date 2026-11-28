@@ -1,0 +1,144 @@
+{
+  "baseline": 3201,
+  "changed": [
+    {
+      "file": "Assets/_Project/Art/Images/Item/Icon/toxic_mucosa.png",
+      "before": "c72a9866120408cae1f6bd12d345f82868c768e5d91181af05a8e0d8ac575983",
+      "after": "204f41250ee8283328410cb9b4f49f8f71c809ad62477fd5989d97a8e8e17d0c"
+    },
+    {
+      "file": "Assets/_Project/Editor/ItemBalanceReviewChecks.cs",
+      "before": "5b24a81b9d841dca3c093a75fb09482a6d1f8da8110094ddae375ead8071a1ff",
+      "after": "b95dfce3685b8982ee404491401371f93867eae6d798b7a0180d6e5b5c3e0107"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Core/Save/SessionSaveAdapter.cs",
+      "before": "47c8a8a1827f67f8ae25b00fb3832a261975b7075010038c78a17de22f4c6f1a",
+      "after": "3c73f7ca81384869b8574c101adfc05d6465d0f44526a40b34096f93c6deca30"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Enemies/StatusEffects/EnemyStatusEffectController.cs",
+      "before": "4b5dd8b2d082364b5f60f56c4efd791f0ba7f2d6264225e8aca1ac4111354fea",
+      "after": "da6da891d3b1d0365419c93ee0334522ba0c78d3abc11d5d7d0cbc526cab7f08"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Enemies/StatusEffects/EnemyStatusSuspension.cs",
+      "before": "8bc4f5188534b4becbbffafaef036a39d98459e3ab2c314682634cddba20b097",
+      "after": "b4a9f5ab8e4771ecd0f251dc614907e335f865052aaf67208fd0296d5b2cf97d"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/Execution/IItemOwnershipView.cs",
+      "before": "52778f7e7b92c5f827e6f79395af5138a564e8a84a08845fdff2e9998a2be670",
+      "after": "6e2274c5abecb25b415d960500497c336acefb82dd6344a9c43b1cb1254b9c17"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemAttackEffects.cs",
+      "before": "2530d5de217d6e2a08073b46efa20c434a07c5ae94c2cfbac61528e89f71d660",
+      "after": "06d299d41ee698b88a137c29d961937d259d3e70ef40d8ee9e7a13da844d38b9"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemOwnershipTransitions.cs",
+      "before": "6c53e31b479d7a083ce60b610d3fffbe2958927a4dc94411b1e55c47bd0c67f5",
+      "after": "1779f7ef360c2ce9e230971c8fdf79b1a39fa33bdb6fc59e7f22a23dcb442451"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/ItemDefinition.cs",
+      "before": "640aaa10c8aab144db3a5f1934dbc56a4ea818b4589df2a5ca95ff1993b8d7fc",
+      "after": "0fbf3793178712b5ebfab8854f881322a67c12856dac8692c3efd07c49c06cb6"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/ItemDescriptionReadModel.cs",
+      "before": "a92828ee3eb923f23fea174b09ecdc5f997ce7c758203f9d47fec7efd91737a0",
+      "after": "e1576ef099f6a01f7a0551c26c3dbfd4d9af12c9e8024d05ca206541607ed6ca"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/ItemTierCatalog.cs",
+      "before": "3e96c41e8deb11c6c89b41f53b72b80df606fbba820b8a4edb4f39b00b2af153",
+      "after": "6b27befbf9ce36003524d834086ec38b90742e97b18a5f4e6aae83ddf7632c61"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.HealthSources.cs",
+      "before": "aeec0912247e57d7bccbd964fff6ef45cefcb534e0ae42088303cfd25dd969b4",
+      "after": "8a25ae7abffac4364c0a375d54c9aae4fe51415540855bc192cc30aa42a36367"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.cs",
+      "before": "bb983a64fb6153aade5fb3d9f80dd4ed651024b4997ec180dbe17866b616a8a4",
+      "after": "7f39154782b56eb1d889992e6dc07bd162c7f9b11670790a0479ad04d0298a52"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Player/Combat/BasicAttackItemEffects.cs",
+      "before": "df88f8c13b1f851b9d0b85b71b6b77ae6bdab2824ce13114c163752122a392de",
+      "after": "2fdc4feb571ba314afe53e02755151355b777c79ed96015b8cc92b70ba675899"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Player/Combat/PlayerAttack.cs",
+      "before": "ebeb1b95cff3086e8c4771b9e14fbdf9d8e61aa9d987bc043a7374c57680c511",
+      "after": "b3f5a68fcee73000abc00c3af5c7993c9e51f34dbfee1905ac7ff54a8a12a835"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Player/Combat/Projectile.cs",
+      "before": "78bcc17d51030351bb2f1bdab18fa319f883cb6bf2e99f5ff26d34247862f97f",
+      "after": "78f93d3ee5fa5a5b0381bfa7c79a1e991f9c549bc49d3fde6179d4401ceb5e28"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Player/Skills/Execution/ArcherSkillExecution.cs",
+      "before": "ae2a3849e118a2f7ef6c30b3574fbce6500abc493807ac022713f05406cc7e31",
+      "after": "935aafc723efd892e90272d5d01326a409e862c0e4bab10a8759bbbb21c463c9"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Player/Skills/Runtime/SkillProjectilesAndEffects.cs",
+      "before": "65a3a8f02c8d0c4300f671a7f8fc53483e079ce44d1f1fa619a7b3916e1fb121",
+      "after": "9bd9d60d8fd63657c769e79d13ff7b39998a5a5a627a6d8a90e7fd981ba74603"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Player/Skills/SkillProjectile.cs",
+      "before": "c46126870ccbc1942124f887d3adc823963c431230235a3a6aa632b81aec0a7d",
+      "after": "6e6e5b50c99ba665d528cecdc754161736b3e83671747718f8a22e12bdebdd55"
+    }
+  ],
+  "added": [
+    {
+      "file": "Assets/Resources/ItemIcons/concentrated_mucosa.png",
+      "sha256": "faad053eedcbaf567fa8fe541e796328c5a64ed3183946ffcc5c4277be64f689"
+    },
+    {
+      "file": "Assets/Resources/ItemIcons/concentrated_mucosa.png.meta",
+      "sha256": "6ec12f23efda3b8bd73ed4f5fcafdedb421138986475b4395a18d6dc5c5d54ca"
+    },
+    {
+      "file": "Assets/Resources/ItemIcons/dilute_mucosa.png",
+      "sha256": "28454f7db84dcd74dce7810e86e9b869e5dba71d1b16a4ece49a868c0cac461d"
+    },
+    {
+      "file": "Assets/Resources/ItemIcons/dilute_mucosa.png.meta",
+      "sha256": "ce189d674455eb4faef85bf41bb98919422f4eef96501d4a8e5b2556f2a00af2"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Enemies/StatusEffects/EnemyStatusEffectController.Poison.cs",
+      "sha256": "d80488358a1699fdd401a80d24a53c9026b668abeb9ffa122a868f526d5b0d5c"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Enemies/StatusEffects/EnemyStatusEffectController.Poison.cs.meta",
+      "sha256": "c33b35e1c34c13b4c745e9aa18a7036f5d4012200a72ec39b68bc6956b6b9292"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/Execution/PoisonItemEffects.cs",
+      "sha256": "25e11fc09e2934e5579a6ceb7d340fe404ff6570a4ee5fe27d81c84a2647acea"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/Execution/PoisonItemEffects.cs.meta",
+      "sha256": "c387167d552fd7fad4918008c91aaafb55b9c86e5dc23b7017266a76bddbcea2"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/PoisonItemCatalog.cs",
+      "sha256": "6c170657b0b50c0834c646a6fbff897ff0415e1fee8e5f56756c95f5864d0f1f"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/PoisonItemCatalog.cs.meta",
+      "sha256": "0077976db63a50865128796093c7373c2d7d7437dd27d5e86e323d2698436392"
+    }
+  ],
+  "missing": [],
+  "testedAssetsMatch": true
+}

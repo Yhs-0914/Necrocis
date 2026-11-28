@@ -9,6 +9,7 @@ namespace Necrocis
     {
         public static event System.Action OnPlayerDied;
         public event System.Action DeathPresentationRequested;
+        internal event System.Action<double> BeforeWalkingStep;
         internal static PlayerController ExistingInstance => instance;
         internal SpriteRenderer AuthoredSpriteRenderer => spriteRenderer;
 
@@ -375,7 +376,7 @@ namespace Necrocis
         /// </summary>
         private void UpdateAnimationState()
         {
-            if (isPlayingAttackAnim) return;
+            if (channelPose || isPlayingAttackAnim) return;
             Sprite[] newAnimation;
             float newFrameRate;
 
@@ -438,6 +439,7 @@ namespace Necrocis
         /// </summary>
         private void UpdateAnimation()
         {
+            if (channelPose && !isPlayingDeathAnimation) return;
             if (isPlayingAttackAnim && Time.time >= attackAnimEndTime)
             {
                 isPlayingAttackAnim = false;
@@ -473,8 +475,18 @@ namespace Necrocis
         /// <summary>
         /// ?대룞 泥섎━
         /// </summary>
+        // Sample the accepted ordinary step after PhysX has resolved contacts. Skill movement,
+        // dash and teleports never issue a walk observation.
+        private double walkStepTime = double.NegativeInfinity;
+        private double forcedStepTime = double.NegativeInfinity;
+        private Vector3 walkStepOrigin, walkStepDirection;
+        private Vector3 MotorPosition => characterController == null && rb != null ? rb.position : transform.position;
+        internal bool WalkedThisPhysicsStep => walkStepTime == Time.fixedTimeAsDouble && forcedStepTime != walkStepTime
+            && Vector3.Dot(MotorPosition - walkStepOrigin, walkStepDirection) > .00001f;
+
         private void Move()
         {
+            walkStepTime = double.NegativeInfinity;
             if (MovementExecutions.BlocksOrdinaryInput)
             {
                 movement = Vector3.zero;
@@ -505,8 +517,15 @@ namespace Necrocis
                 return;
             }
 
+            BeforeWalkingStep?.Invoke(Time.fixedTimeAsDouble);
             Vector3 moveVector = movement * MoveSpeed * Time.fixedDeltaTime;
+            walkStepOrigin = MotorPosition;
             bool moved = TryMoveWithHeight(moveVector);
+            if (moved)
+            {
+                walkStepTime = Time.fixedTimeAsDouble;
+                walkStepDirection = movement;
+            }
 
             if (!moved && rb != null)
             {
@@ -654,6 +673,7 @@ namespace Necrocis
                 movedAny = true;
             }
 
+            if (movedAny) forcedStepTime = Time.fixedTimeAsDouble;
             return movedAny;
         }
         // ApplyMove: 蹂寃??ы빆???고???媛앹껜??諛섏쁺?⑸땲??
@@ -690,6 +710,7 @@ namespace Necrocis
         public void SetBossDisplacementPosition(Vector3 position)
         {
             if (!IsBossDisplaced) return;
+            forcedStepTime = Time.fixedTimeAsDouble;
             transform.position = position;
             if (rb != null) rb.position = position;
         }
@@ -733,6 +754,7 @@ namespace Necrocis
         /// </summary>
         public void SpawnAt(Vector3 position)
         {
+            forcedStepTime = Time.fixedTimeAsDouble;
             transform.position = position;
 
             if (rb != null)
@@ -787,6 +809,7 @@ namespace Necrocis
 
         private void ResetRuntimeAfterDeath()
         {
+            EndBeamChannelPose(interrupted: true);
             MovementExecutions.CancelAll();
             IsBossDisplaced = false;
             deathHandled = false;
@@ -1110,6 +1133,7 @@ namespace Necrocis
 
         private void OnDisable()
         {
+            EndBeamChannelPose(interrupted: true);
             MovementExecutions.CancelAll();
             if (playerStatsEventsBound && playerStats != null) playerStats.HealthChanged -= HandlePlayerHealthChanged;
             playerStatsEventsBound = false;

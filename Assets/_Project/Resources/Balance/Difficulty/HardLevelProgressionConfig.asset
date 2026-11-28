@@ -48,31 +48,26 @@ MonoBehaviour:
     value: 1
   - statType: 7
     value: 0
+  levelUpHealAmount: 2
   levelUpStatValues:
   - statType: 2
     mode: 0
     value: 1
-    healWhenPositive: 0
   - statType: 5
     mode: 1
     value: 10
-    healWhenPositive: 0
   - statType: 4
     mode: 1
     value: 20
-    healWhenPositive: 0
   - statType: 6
     mode: 0
     value: 25
-    healWhenPositive: 0
   - statType: 1
     mode: 1
     value: 5
-    healWhenPositive: 0
   - statType: 0
     mode: 0
     value: 2
-    healWhenPositive: 1
   bioGambleEnabled: 1
-  bioGambleMinDelta: 1
+  bioGambleMinDelta: 0
   bioGambleMaxDelta: 2

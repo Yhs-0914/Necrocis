@@ -1,0 +1,82 @@
+{
+  "unity": "6000.3.9f1",
+  "gameView": [
+    1366,
+    768
+  ],
+  "scope": "Default forward W and multi-projectile volleys spawn from the actual sprite socket in world space. Repeated volleys follow the player using the firing pose offset. Rear shot retains its rearward offset and uses the corrected flight height. Beams retain their existing origin.",
+  "pixelMetric": "Projected projectile transform / sprite pivot versus authored muzzle at launch; positive vertical value is above the muzzle. Not an opaque silhouette centroid.",
+  "hubDirections": {
+    "Right": {
+      "beforeVerticalPx": 19.473,
+      "afterVerticalPx": -0.0003,
+      "afterDistancePx": 0.0011
+    },
+    "Down": {
+      "beforeVerticalPx": -15.826,
+      "afterVerticalPx": -0.0003,
+      "afterDistancePx": 0.0007
+    },
+    "Left": {
+      "beforeVerticalPx": 19.473,
+      "afterVerticalPx": -0.0003,
+      "afterDistancePx": 0.0009
+    },
+    "Up": {
+      "beforeVerticalPx": 30.196,
+      "afterVerticalPx": -0.0004,
+      "afterDistancePx": 0.0004
+    },
+    "UpRight": {
+      "beforeVerticalPx": 26.001,
+      "afterVerticalPx": -0.0002,
+      "afterDistancePx": 0.0008
+    },
+    "DownRight": {
+      "beforeVerticalPx": -5.487,
+      "afterVerticalPx": -0.0003,
+      "afterDistancePx": 0.0007
+    },
+    "DownLeft": {
+      "beforeVerticalPx": -5.487,
+      "afterVerticalPx": -0.0003,
+      "afterDistancePx": 0.0007
+    },
+    "UpLeft": {
+      "beforeVerticalPx": 26.001,
+      "afterVerticalPx": -0.0002,
+      "afterDistancePx": 0.0003
+    }
+  },
+  "intestineFirstRenderedFrames": {
+    "plain": {
+      "firstFrameShots": 1,
+      "spritePivotErrorAtFirstRenderPx": 0.00018310546875,
+      "acceptedHits": 1
+    },
+    "043": {
+      "firstFrameShots": 2,
+      "spritePivotErrorAtFirstRenderPx": 0.00018310546875,
+      "acceptedHits": 2
+    },
+    "044": {
+      "firstFrameShots": 3,
+      "spritePivotErrorAtFirstRenderPx": 0.00018310546875,
+      "acceptedHits": 2
+    },
+    "043-044": {
+      "firstFrameShots": 4,
+      "spritePivotErrorAtFirstRenderPx": 0.00018310546875,
+      "acceptedHits": 1
+    }
+  },
+  "matrixCases": 256,
+  "diskRestores": 10,
+  "assertionsBySuite": {
+    "checks": 254,
+    "cores": 15145,
+    "piercing-combat": 874,
+    "split-combat": 1900,
+    "wall": 1505
+  }
+}

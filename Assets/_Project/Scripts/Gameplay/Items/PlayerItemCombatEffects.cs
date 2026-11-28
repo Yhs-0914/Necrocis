@@ -70,7 +70,6 @@ namespace Necrocis
         public const string FrenzyHormoneId = PlayerItemIds.FrenzyHormoneId;
 
         private const string ParasiticBombVisualPoolName = "PlayerItem.ParasiticBombVisual";
-        private const string OverheatExplosionVisualPoolName = "PlayerItem.OverheatExplosionVisual";
         private const string SporeBurstVisualPoolName = "PlayerItem.SporeBurstVisual";
         private const string GuardianBlockVisualPoolName = "PlayerItem.GuardianBlockVisual";
         private const string TentacleBindVisualPoolName = "PlayerItem.TentacleBindVisual";
@@ -79,9 +78,6 @@ namespace Necrocis
         private const string GuardianOrganPoolName = "PlayerItem.GuardianOrgan";
         private const string BloodDroneProjectilePoolName = "PlayerItem.BloodDroneProjectile";
         private const string BioSummonPoolName = "PlayerItem.BioSummon";
-        private const string OverheatedOrganEffectPath = "ItemEffects/overheated_organ_effect";
-        private const string OrganTentacleEffectPath = "ItemEffects/organ_tentacle_effect";
-        private const string PlateletMembraneEffectPath = "ItemEffects/platelet_membrane_effect";
         private const string InfectedHostEffectPath = "ItemEffects/infected_host_effect";
         private const string SporeColonyEffectPath = "ItemEffects/spore_colony_effect";
         private const string BloodDroneEffectPath = "ItemEffects/blood_drone_effect";
@@ -105,8 +101,11 @@ namespace Necrocis
         [SerializeField] private float boomerangReturnDistance = 8f;
         [SerializeField] private float boomerangRepeatHitDamageMultiplier = 0.6f;
         [SerializeField, Min(1)] private int boomerangMaxHitsPerPass = 3;
+        [Tooltip("Legacy serialized value. Piercing tiers now read MaxTargets from PiercingItemCatalog.")]
         [SerializeField, Min(1)] private int piercingHitCount = 3;
+        [Tooltip("Legacy serialized value. Piercing tiers now read SubsequentDamageRatio from PiercingItemCatalog.")]
         [SerializeField] private float piercingSubsequentHitDamageMultiplier = 0.75f;
+        [Tooltip("Legacy serialized value. WallReflectionCatalog controls wall reflection counts.")]
         [SerializeField, Min(1)] private int reflectionBounceCount = 3;
 
         [Header("Projectile Scale")]
@@ -116,23 +115,39 @@ namespace Necrocis
         [SerializeField] private float pulseShrinkEndScale = 0.2f;
 
         [Header("On-Hit")]
+        [Tooltip("Legacy serialized value. Split tiers now read ChildDamageRatio from SplitItemCatalog.")]
         [SerializeField] private float splitDamageMultiplier = 0.35f;
+        [Tooltip("Legacy serialized value. Split child range uses SplitItemCatalog.ChildRangeRatio.")]
         [SerializeField] private float splitRangeMultiplier = 0.65f;
+        [Tooltip("Legacy serialized value. Split side angle uses SplitItemCatalog.SideAngleDegrees.")]
         [SerializeField] private float splitAngle = 90f;
         [SerializeField] private float explosionRadius = 2f;
         [SerializeField] private float explosionDamageMultiplier = 1f;
         [SerializeField] private float explosiveBloodCellRangedDamageMultiplier = 0.7f;
+        [Tooltip("Legacy serialized value. Acid stages read Duration from AcidItemCatalog.")]
         [SerializeField] private float acidDuration = 4f;
+        [Tooltip("Legacy serialized value. Acid stages read TickInterval from AcidItemCatalog.")]
         [SerializeField] private float acidTickInterval = 1f;
+        [Tooltip("Legacy serialized value. Acid stages read TickDamage from AcidItemCatalog.")]
         [SerializeField] private float acidTickDamage = 0.5f;
+        [Tooltip("Legacy serialized value. The poison tiers use PoisonItemCatalog.")]
         [SerializeField] private float poisonDuration = 4f;
+        [Tooltip("Legacy serialized value. The poison tiers use PoisonItemCatalog.")]
         [SerializeField] private float poisonTickInterval = 1f;
+        [Tooltip("Legacy serialized value. The poison tiers use PoisonItemCatalog.")]
         [SerializeField] private float poisonTickDamageRatio = 0.15f;
+        [Tooltip("Legacy serialized value. SlowItemCatalog defines enemy slows.")]
         [SerializeField] private float freezeSlowRatio = 0.3f;
+        [Tooltip("Legacy serialized value. SlowItemCatalog defines enemy slows.")]
         [SerializeField] private float freezeDuration = 2f;
+#pragma warning disable CS0414 // Unity and the baseline inspector read these legacy fields through serialization.
+        [Tooltip("Legacy serialized value. BleedItemCatalog defines active tiers.")]
         [SerializeField] private float bleedDuration = 3.2f;
+        [Tooltip("Legacy serialized value. BleedItemCatalog defines active tiers.")]
         [SerializeField] private float bleedTickInterval = 0.8f;
+        [Tooltip("Legacy serialized value. BleedItemCatalog defines active tiers.")]
         [SerializeField] private float bleedTickDamageRatio = 0.15f;
+#pragma warning restore CS0414
 
         [Header("Trigger Effects")]
         [SerializeField, Range(0f, 1f)] private float cellProliferationChance = 0.25f;
@@ -140,6 +155,7 @@ namespace Necrocis
 
         [Header("Beam")]
         [SerializeField] private float beamRadius = 0.8f;
+        [Tooltip("Legacy serialized value. Beam tiers now read DamageMultiplier from BeamItemCatalog.")]
         [SerializeField] private float beamDamageMultiplier = 0.8f;
         [SerializeField, Min(1)] private int beamHitBufferSize = 48;
 
@@ -147,8 +163,7 @@ namespace Necrocis
         [SerializeField] private int overheatMaxStacks = 10;
         [SerializeField] private float overheatStackWindow = 1.4f;
         [SerializeField] private float overheatPerStackAttackSpeedBonus = 0.06f;
-        [SerializeField] private float overheatDecayInterval = 5f;
-        [SerializeField] private float overheatExplosionRadius = 4f;
+        [SerializeField] private float overheatExplosionRadius = 2.5f;
         [SerializeField] private float overheatExplosionDamageMultiplier = 1.5f;
         [SerializeField] private float overheatExplosionSelfDamage = 1f;
         [SerializeField] private float mutantEyeAccuracyPenaltyAngle = 20f;
@@ -158,19 +173,21 @@ namespace Necrocis
         [SerializeField] private float organTentacleAutoAttackDamageMultiplier = 0.3f;
         [SerializeField] private int organTentacleMaxTargets = 2;
         [SerializeField] private float organTentacleBaseAttackPenaltyMultiplier = 1f;
-        [SerializeField] private float rampageMoveSecondsPerBonus = 6f;
+        [SerializeField] private float rampageMoveSecondsPerBonus = 8f;
         [SerializeField] private int rampageMaxAttackBonus = 3;
         [SerializeField] private float rampageIdleSecondsPerDecay = 4f;
         [SerializeField] private float muscleSpasmMeleeRangeMultiplier = 1.7f;
         [SerializeField] private float muscleSpasmAttackSpeedMultiplier = 0.8f;
-        [SerializeField] private float unstableCoreMinAttackRatio = 0.9f;
+        [SerializeField] private float unstableCoreMinAttackRatio = 0.7f;
         [SerializeField] private float unstableCoreMaxAttackRatio = 1.5f;
         [SerializeField] private float unstableCoreRerollInterval = 5f;
         [SerializeField] private float bioResonanceStackDamageBonus = 0.1f;
         [SerializeField] private int bioResonanceMaxStacks = 3;
         [SerializeField] private float bioResonanceStackWindow = 3f;
-        [SerializeField] private float bloodPressureBaseAttackSpeedAdd;
-        [SerializeField] private float bloodPressurePerTenPercentMissingAdd = 0.06f;
+        [SerializeField, Range(0, 100)] private int bloodPressureLowHealthPercent = 50;
+        [SerializeField, Min(0f)] private float bloodPressureLowSpeedBonus = .2f;
+        [SerializeField, Range(0, 100)] private int bloodPressureCriticalHealthPercent = 25;
+        [SerializeField, Min(0f)] private float bloodPressureCriticalSpeedBonus = .4f;
         [SerializeField] private float voidCellChance = 0.2f;
         [SerializeField] private float voidCellDamageMultiplier = 0.7f;
         [SerializeField] private float voidCellSpawnRadius = 2.2f;
@@ -178,7 +195,8 @@ namespace Necrocis
         [SerializeField] private float forbiddenGrowthFlatAttackBonus = 3f;
         [SerializeField] private float overclockNerveMaxHealthPenalty = 2f;
         [SerializeField] private float overclockNerveFlatMoveSpeedBonus = 2f;
-        [SerializeField] private float bloodContractIncomingDamageMultiplier = 1.25f;
+        [SerializeField, Min(1)] private int bloodContractHitsPerPenalty = 4;
+        [SerializeField, Min(1)] private int bloodContractExtraDamage = 1;
         [SerializeField, Min(1)] private int bloodContractKillsPerHeal = 20;
         [SerializeField] private float bloodContractHealthGainAmount = 1f;
         [SerializeField, Min(1)] private int bloodContractMaxHealthGainCount = 4;
@@ -193,14 +211,20 @@ namespace Necrocis
         [SerializeField] private float imperfectRegenDelay = 2f;
         [SerializeField] private float imperfectRegenHealPerTrigger = 1f;
         [SerializeField] private float imperfectRegenCooldownDuration = 15f;
-        [SerializeField] private float severanceReflexDuration = 5f;
+        [SerializeField] private float severanceReflexDuration = 3f;
         [SerializeField] private float severanceReflexFlatAttackBonus = 3f;
         [SerializeField] private float exoskeletonDamageReductionRatio = 0.25f;
         [SerializeField] private float exoskeletonMoveSpeedPenalty = 1.5f;
+#pragma warning disable CS0414 // Retain legacy scene fields for baseline inspectors.
+        [Tooltip("Legacy serialized value. See ShieldItemCatalog.")]
         [SerializeField] private float plateletMembraneInterval = 20f;
+        [Tooltip("Legacy serialized value. See ShieldItemCatalog.")]
         [SerializeField] private float plateletMembraneShieldAmount = 1f;
+        [Tooltip("Legacy serialized value. See RecoveryItemCatalog.")]
         [SerializeField] private float recoveryFactorInterval = 45f;
+        [Tooltip("Legacy serialized value. See RecoveryItemCatalog.")]
         [SerializeField] private float recoveryFactorHealAmount = 1f;
+#pragma warning restore CS0414
         [SerializeField] private float reflectiveSkinDamageRatio = 0.75f;
         [SerializeField] private float bioBarrierIdleSecondsPerStep = 0.5f;
         [SerializeField] private float bioBarrierReductionPerStep = 0.1f;
@@ -303,14 +327,7 @@ namespace Necrocis
         private PlayerController playerController;
         private PlayerStats playerStats;
         private SpriteRenderer unstableCoreOverlay;
-        private static readonly int OutlineColorId = Shader.PropertyToID("_OutlineColor");
-        private static readonly int OutlineSizeId = Shader.PropertyToID("_OutlineSize");
-        private static readonly int OutlineExpandId = Shader.PropertyToID("_OutlineExpand");
-        private Material plateletMembraneOutlineMaterial;
-        private SpriteRenderer plateletMembraneOutlineTarget;
-        private SpriteRenderer plateletMembraneOutlineRenderer;
-        private SpriteRenderer plateletMembraneEffectRenderer;
-        private bool plateletMembraneShaderWarningLogged;
+        private PlayerShieldVisual shieldVisual;
         private SpriteRenderer playerVisualSpriteRenderer;
         private readonly List<SpriteRenderer> playerSpriteRendererBuffer = new List<SpriteRenderer>();
         private bool subscribedHealthEvents;
@@ -376,10 +393,12 @@ namespace Necrocis
         public bool HasFrenzyHormone => Ownership.HasFrenzyHormone;
         public int BeamHitBufferSize => Attack.BeamHitBufferSize;
         public float BeamRadius => Attack.BeamRadius;
+        public float BeamRadiusForScale(float scale) => Attack.BeamRadiusForScale(scale);
         public float BeamDamageMultiplier => Attack.BeamDamageMultiplier;
+        public BeamAttackProfile CaptureBeamProfile() => Attack.CaptureBeamProfile();
         public float CellProliferationDamageMultiplier => Attack.CellProliferationDamageMultiplier;
 
-        [SerializeField] private float rampageAttackBonusPerStack = 0.75f;
+        [SerializeField] private float rampageAttackBonusPerStack = 0.25f;
 
         [SerializeField] private float decayOrganAttackBonusPerStack = 0.5f;
 
@@ -400,6 +419,7 @@ namespace Necrocis
 
         private void OnEnable()
         {
+            Timed.recoveryRuntime.ResumeAt(Time.timeAsDouble);
             if (!runtimeBound) return;
             if (itemManager == null)
             {
@@ -426,10 +446,22 @@ namespace Necrocis
             itemManager.ItemAcquired += Ownership.HandleItemAcquired;
             itemManager.ItemRemoved += Ownership.HandleItemRemoved;
             Ownership.RebuildItemCache();
+            if (Timed.decayRuntime.Owned) Timed.decayRuntime.Observe(Time.timeAsDouble, CombatDeadline());
         }
 
         private void OnDisable()
         {
+            timed?.decayRuntime.Observe(Time.timeAsDouble, double.NegativeInfinity);
+            TrackRampageWalking(false);
+            TrackRuptureMovement(false);
+            if (unstableCoreOverlay != null) unstableCoreOverlay.enabled = false;
+            attack?.Acid.Clear();
+            attack?.InvalidateSession();
+            OverheatBurstVisual.ClearFor(this);
+            ClearTentacleStrikes();
+            attack?.Poison.Clear();
+            attack?.Bleed.Clear();
+            attack?.Slow.Clear();
             unchecked { killState.electricChainLifetimeVersion++; }
             if (itemManager != null)
             {
@@ -440,7 +472,7 @@ namespace Necrocis
             TryUnsubscribeHealthEvents();
             ClearPlateletMembraneOutline();
             Ownership.ClearPersistentStatModifiers();
-            Attack.resonanceStatesByEnemyId.Clear();
+            Attack.resonance.Clear();
             if (!disablingForEmptyInventory)
             {
                 ClearBioCompanions();
@@ -476,28 +508,64 @@ namespace Necrocis
             Ownership.RebuildItemCache();
         }
 
-        private float lastCombatInteractionTime = float.NegativeInfinity;
-        public void NotifyCombatInteraction() => lastCombatInteractionTime = Time.time;
-        private bool IsInCombat()
+        private double lastCombatInteractionTime = double.NegativeInfinity;
+
+        public void NotifyCombatInteraction()
         {
-            if (playerStats == null || playerStats.IsDead || Time.timeScale <= 0f) return false;
+            double now = Time.timeAsDouble;
+            lastCombatInteractionTime = System.Math.Max(now, lastCombatInteractionTime);
+            if (isActiveAndEnabled && timed?.decayRuntime.Owned == true)
+                timed.decayRuntime.Observe(now, CombatDeadline());
+        }
+
+        private double CombatDeadline()
+        {
+            if (!isActiveAndEnabled || playerStats == null || playerStats.IsDead) return double.NegativeInfinity;
+            bool nearby = false;
             foreach (var enemy in EnemyController.ActiveEnemyControllers)
             {
                 if (enemy == null || enemy.IsDead) continue;
                 Vector3 delta = enemy.transform.position - transform.position;
                 delta.y = 0f;
-                if (delta.sqrMagnitude <= 196f && (enemy.IsEngagedWithPlayer || Time.time - lastCombatInteractionTime <= 5f)) return true;
+                if (delta.sqrMagnitude > 196f) continue;
+                if (enemy.IsEngagedWithPlayer) return double.PositiveInfinity;
+                nearby = true;
             }
-            return false;
+            return nearby ? lastCombatInteractionTime + 5d : double.NegativeInfinity;
+        }
+
+        private bool IsInCombat() => Time.timeScale > 0f && Time.timeAsDouble <= CombatDeadline();
+
+        void IBasicAttackItemEffects.SettleRecoveryBeforeAttack()
+        {
+            if (Ownership.HasBloodPressureBurst || Ownership.hasImperfectRegenItem) SyncCombatRecovery();
+        }
+
+        internal void SyncCombatRecovery()
+        {
+            if (!isActiveAndEnabled || timed == null) return;
+            if (timed.recoveryRuntime.Stage != null) AdvanceRecovery(IsInCombat());
+            if (Ownership.hasImperfectRegenItem) timed.UpdateImperfectRegenState();
+        }
+
+        private void AdvanceRecovery(bool inCombat)
+        {
+            var recovery = Timed.recoveryRuntime;
+            var stage = recovery.Stage;
+            int cycles = recovery.Advance(Time.timeAsDouble, inCombat);
+            for (int i = 0; i < cycles; i++)
+            {
+                if (recovery.Stage != stage || playerStats.IsDead || playerStats.CurrentHealth >= playerStats.MaxHealth) break;
+                playerStats.Heal(stage.HealAmount, GetItemHealthEffectSource(stage.Id, "heal"));
+            }
         }
 
         private void Update()
         {
-            if (!IsInCombat())
-            {
-                Timed.recoveryRuntime.Pause(Time.deltaTime);
-                Timed.decayRuntime.Pause(Time.deltaTime);
-            }
+            double now = Time.timeAsDouble;
+            double deadline = CombatDeadline();
+            Timed.decayRuntime.Observe(now, deadline);
+            AdvanceRecovery(Time.timeScale > 0f && now <= deadline);
             if (!Ownership.hasAnyCachedItems)
             {
                 return;
@@ -518,19 +586,9 @@ namespace Necrocis
                 Timed.UpdateMovementIntensity();
             }
 
-            if (Ownership.hasRampageBloodFlowItem)
-            {
-                Timed.UpdateRampageBloodFlowState();
-            }
-
-            if (Ownership.hasDecayOrganItem)
-            {
-                Timed.UpdateDecayOrganState();
-            }
-
             if (Ownership.hasRuptureMuscleItem)
             {
-                Timed.UpdateRuptureMuscleState();
+                Timed.SyncRuptureMovement(Time.timeAsDouble);
             }
 
             if (Ownership.hasImperfectRegenItem)
@@ -563,25 +621,21 @@ namespace Necrocis
                 Timed.UpdateMutationChaosItems();
             }
 
-            if (Ownership.hasDecayStateItems)
-            {
-                Attack.UpdateDecayStates();
-            }
-
             if (Ownership.hasPlateletMembraneItem)
             {
                 UpdatePlateletMembraneOutline();
             }
-
-            if (Ownership.hasUnstableCoreItem)
-            {
-                UpdateUnstableCoreOverlay();
-            }
         }
         private void UpdateDefensiveStates()
             => Timed.UpdateDefensiveStates();
-        public Vector3 ResolveBeamDirection(Vector3 direction, float range) => Attack.ResolveBeamDirection(direction, range);
-        public void ApplyBeamExplosion(Vector3 center, EnemyController primary, float sourceDamage) => Attack.ApplyBeamExplosion(center, primary, sourceDamage);
+        public Vector3 ResolveBeamDirection(Vector3 direction, float range) => ResolveBeamDirection(transform.position, direction, range);
+        public Vector3 ResolveBeamDirection(Vector3 origin, Vector3 direction, float range)
+            => TryGetGuidedBeamDirection(origin, direction, range, out var aim) ? aim : direction;
+        public bool TryGetGuidedBeamDirection(Vector3 origin, Vector3 direction, float range, out Vector3 aim)
+            => Attack.TryGetGuidedBeamDirection(origin, direction, range, out aim);
+        public ExplosionAttackProfile CaptureExplosionProfile(bool beam) => Attack.CaptureExplosionProfile(beam);
+        public void ApplyBeamExplosion(Vector3 center, EnemyController primary, float sourceDamage) =>
+            ItemExplosion.Apply(CaptureExplosionProfile(true), center, primary, sourceDamage, ~0, this);
 
         public int GetForwardProjectileCount()
             => Attack.GetForwardProjectileCount();
@@ -601,6 +655,9 @@ namespace Necrocis
             => Attack.GetPiercingHitCount();
         public float GetPiercingHitDamageMultiplier(int previousHitCount)
             => Attack.GetPiercingHitDamageMultiplier(previousHitCount);
+        public PiercingProjectileProfile CapturePiercingProfile()
+            => Attack.CapturePiercingProfile();
+        public SplitAttackProfile CaptureSplitProfile() => Attack.CaptureSplitProfile();
         public int GetReflectionBounceCount()
             => Attack.GetReflectionBounceCount();
         public float GetBoomerangReturnDistance()
@@ -637,27 +694,46 @@ namespace Necrocis
             => Attack.GetOutgoingBasicDamageMultiplier();
         public float GetOutgoingBasicDamageFlatBonus()
             => Attack.GetOutgoingBasicDamageFlatBonus();
+        public BasicAttackDamage CaptureBasicDamage(float baseDamage, out float flatBonus)
+            => CaptureBasicDamageAt(baseDamage, Time.timeAsDouble, out flatBonus);
+
+        public BasicAttackDamage CaptureBasicDamageAt(float baseDamage, double attackTime, out float flatBonus)
+        {
+            SettleImperfectRegeneration();
+            if (Timed.rupture.Owned) Timed.SyncRuptureMovement(Time.timeAsDouble);
+            if (Timed.decayRuntime.Owned) Timed.decayRuntime.Observe(Time.timeAsDouble, CombatDeadline());
+            return Attack.CaptureBasicDamage(baseDamage, attackTime, out flatBonus);
+        }
         public float GetMeleeRangeMultiplier()
             => Attack.GetMeleeRangeMultiplier();
         public float GetAccuracyPenaltyAngle()
             => Attack.GetAccuracyPenaltyAngle();
         public float RollUnstableCoreDamageMultiplier()
-            => Attack.RollUnstableCoreDamageMultiplier();
+            => GetUnstableCoreMultiplierAt(Time.timeAsDouble);
+        public float GetUnstableCoreMultiplierAt(double attackTime) => Timed.unstableCore.At(attackTime);
         public float RollUnstableCellProjectileSpeedMultiplier(out float damageMultiplier)
             => Attack.RollUnstableCellProjectileSpeedMultiplier(out damageMultiplier);
         public void NotifyBasicAttackPerformed(float attackDamage, LayerMask mask, float range, Vector3 forwardDirection)
-            => Attack.NotifyBasicAttackPerformed(attackDamage, mask, range, forwardDirection);
+            => Attack.NotifyBasicAttackPerformed(attackDamage, mask, range, forwardDirection, Time.timeAsDouble);
+        public void NotifyBasicAttackPerformedAt(float damage, LayerMask mask, float range, Vector3 direction, double attackTime)
+            => Attack.NotifyBasicAttackPerformed(damage, mask, range, direction, attackTime);
         public float GetIncomingDamageMultiplier()
             => Timed.GetIncomingDamageMultiplier();
-        public float ProcessIncomingDamage(float damageAmount, EnemyController sourceEnemy = null)
-            => Timed.ProcessIncomingDamage(damageAmount, sourceEnemy);
+        public float ProcessIncomingDamage(float damageAmount)
+            => Timed.ProcessIncomingDamage(damageAmount);
+        internal ItemDamageReflection CaptureDamageReflection()
+            => Timed.CaptureDamageReflection();
         public bool TryConsumeSplitRegeneration(float currentHealth, float maxHealth, out float reviveHealth)
             => Timed.TryConsumeSplitRegeneration(currentHealth, maxHealth, out reviveHealth);
 
         public void NotifyEnemyDefeatedByPlayer(EnemyController enemy, bool allowHostSpawn = true)
             => KillEffects.NotifyDefeated(enemy, allowHostSpawn);
         public float ApplyPerTargetDamageModifiers(EnemyController enemy, float damage)
-            => Attack.ApplyPerTargetDamageModifiers(enemy, damage);
+            => Attack.PrepareTargetHit(enemy, damage, true).Damage;
+        public ItemTargetHit PrepareTargetHit(EnemyController enemy, float damage, bool canSwitch)
+            => Attack.PrepareTargetHit(enemy, damage, canSwitch);
+        public ItemTargetHit PrepareBasicTargetHit(EnemyController enemy, BasicAttackDamage damage, bool canSwitch)
+            => Attack.PrepareTargetHit(enemy, damage, canSwitch);
         public void TryApplyPostDamageExecutionInstinct(EnemyController enemy, float appliedDamage, uint? expectedGeneration = null)
             => Attack.TryApplyPostDamageExecutionInstinct(enemy, appliedDamage, expectedGeneration);
         public bool HasItem(string itemId)
@@ -665,10 +741,34 @@ namespace Necrocis
         public void ApplyCommonOnHitEffects(
             EnemyController enemy,
             float hitDamage,
-            Vector3 hitPosition, uint? expectedGeneration = null)
-            => Attack.ApplyCommonOnHitEffects(enemy, hitDamage, hitPosition, expectedGeneration);
+            Vector3 hitPosition, uint? expectedGeneration = null, ItemHitOrigin origin = ItemHitOrigin.DirectAttack, DamageResult directHit = default)
+            => Attack.ApplyCommonOnHitEffects(enemy, hitDamage, hitPosition, expectedGeneration, origin, directHit);
+
+        public AcidPuddle ApplyAcidOnDirectSkillHit(Vector3 hitPosition) => Attack.Acid.Spawn(hitPosition);
+        internal void ApplyDirectSkillItemEffects(EnemyController target, uint generation, float damage, Vector3 position, DamageResult hit)
+        {
+            Attack.Acid.Spawn(position);
+            Attack.Poison.Apply(target, generation, damage, hit);
+            Attack.Slow.Apply(target, generation, hit);
+            Attack.Bleed.Apply(target, generation, damage, hit);
+        }
+        internal void ClearItemStatusesForRestore()
+        {
+            timed?.unstableCore.Clear();
+            attack?.resonance.Clear();
+            attack?.InvalidateSession();
+            OverheatBurstVisual.ClearFor(this);
+            ClearTentacleStrikes();
+            attack?.Poison.Clear();
+            attack?.Bleed.Clear();
+            attack?.Slow.Clear();
+        }
+        internal void ClearAcidPuddles() => attack?.Acid.Clear();
         public void SpawnSplitProjectiles(Vector3 origin, Vector3 forwardDirection, float damage, LayerMask mask, float range)
             => Attack.SpawnSplitProjectiles(origin, forwardDirection, damage, mask, range);
+        public void SpawnCapturedSplitProjectiles(Vector3 origin, Vector3 forwardDirection, float damage, LayerMask mask,
+            float range, SplitAttackProfile profile)
+            => Attack.SpawnCapturedSplitProjectiles(origin, forwardDirection, damage, mask, range, profile);
 
         public void TrySpawnMutantEyeSplitProjectiles(Vector3 origin, Vector3 forwardDirection, float damage, LayerMask mask, float range)
         {
@@ -702,7 +802,7 @@ namespace Necrocis
         public void CapturePersistentItemState(SavedItemStateData target)
             => Timed.CapturePersistentItemState(target);
         public void RestorePersistentItemStates(IReadOnlyList<SavedItemStateData> savedItems)
-            => Timed.RestorePersistentItemStates(savedItems);
+            => Timed.RestorePersistentItemStates(savedItems, itemManager != null && itemManager.IsRestoringSavedItems);
         private bool HasCachedItem(string itemId)
             => Ownership.HasCachedItem(itemId);
         private void RefreshItemRuntimeFlags()
@@ -813,6 +913,14 @@ namespace Necrocis
                 1100,
                 0.22f,
                 TextureSpriteCache.LoadResourceSprite(ParasiticBombEffectPath));
+        }
+
+        private readonly List<OrganTentacleStrikeVisual> tentacleStrikes = new List<OrganTentacleStrikeVisual>(2);
+
+        private void ClearTentacleStrikes()
+        {
+            for (int i = tentacleStrikes.Count - 1; i >= 0; i--)
+                RuntimePool.Release(tentacleStrikes[i].gameObject);
         }
 
         private void SpawnLineVisual(
@@ -1040,20 +1148,54 @@ namespace Necrocis
             => Timed.GetMovementAnchorPosition();
         private void UpdateMovementIntensity()
             => Timed.UpdateMovementIntensity();
-        private void UpdateRampageBloodFlowState()
-            => Timed.UpdateRampageBloodFlowState();
+        private Coroutine rampageSteps;
+        private static readonly WaitForFixedUpdate AfterMovement = new WaitForFixedUpdate();
+
+        private PlayerController ruptureMovementOwner;
+        void IItemCombatHost.TrackRuptureMovement(bool owned) => TrackRuptureMovement(owned);
+        private void TrackRuptureMovement(bool owned)
+        {
+            var next = owned && isActiveAndEnabled ? playerController : null;
+            if (ReferenceEquals(next, ruptureMovementOwner)) return;
+            if (ruptureMovementOwner != null) ruptureMovementOwner.BeforeWalkingStep -= Timed.SyncRuptureMovement;
+            ruptureMovementOwner = next;
+            if (next != null) next.BeforeWalkingStep += Timed.SyncRuptureMovement;
+        }
+
+        void IItemCombatHost.TrackRampageWalking(bool owned) => TrackRampageWalking(owned);
+        private void TrackRampageWalking(bool owned)
+        {
+            if (owned && isActiveAndEnabled && rampageSteps == null)
+                rampageSteps = StartCoroutine(ObserveRampageWalking());
+            else if (!owned && rampageSteps != null)
+            {
+                StopCoroutine(rampageSteps);
+                rampageSteps = null;
+            }
+        }
+
+        private System.Collections.IEnumerator ObserveRampageWalking()
+        {
+            double lastStep = Time.fixedTimeAsDouble;
+            while (true)
+            {
+                yield return AfterMovement;
+                double now = Time.fixedTimeAsDouble;
+                if (now <= lastStep) continue;
+                lastStep = now;
+                if (playerController == null || playerController.IsDead || Time.timeScale <= 0) continue;
+                // FixedUpdate movement and the collision solver have finished; Update attacks read this step.
+                Timed.rampage.Advance(playerController.WalkedThisPhysicsStep, Time.fixedDeltaTime,
+                    rampageMoveSecondsPerBonus, rampageIdleSecondsPerDecay, rampageMaxAttackBonus);
+            }
+        }
         private void UpdateTentacleAutoAttack()
             => Attack.UpdateTentacleAutoAttack();
-        private void UpdateDecayStates()
-            => Attack.UpdateDecayStates();
-        private void UpdateDecayOrganState()
-            => Timed.UpdateDecayOrganState();
-        private void UpdateRuptureMuscleState()
-            => Timed.UpdateRuptureMuscleState();
-        private void UpdateImperfectRegenState()
-            => Timed.UpdateImperfectRegenState();
-        private void ApplyRuptureMovePenalty(float penalty)
-            => Timed.ApplyRuptureMovePenalty(penalty);
+        internal void SettleImperfectRegeneration()
+        {
+            if (isActiveAndEnabled && timed != null && Ownership.hasImperfectRegenItem)
+                timed.UpdateImperfectRegenState();
+        }
         private void SyncPersistentStatModifiers()
             => Timed.SyncPersistentStatModifiers();
         private void SetSimpleModifierState(
@@ -1062,13 +1204,6 @@ namespace Necrocis
             object source,
             CharacterStatModifier modifier)
             => Timed.SetSimpleModifierState(shouldApply, ref appliedFlag, source, modifier);
-        private void SetSimpleModifierState(
-            bool shouldApply,
-            ref bool appliedFlag,
-            object source,
-            CharacterStatModifier firstModifier,
-            CharacterStatModifier secondModifier)
-            => Timed.SetSimpleModifierState(shouldApply, ref appliedFlag, source, firstModifier, secondModifier);
         private void ClearPersistentStatModifiers()
             => Ownership.ClearPersistentStatModifiers();
 
@@ -1079,6 +1214,7 @@ namespace Necrocis
                 return;
             }
 
+            playerStats.RuntimeStats.NonlethalDamageTaken += Timed.OnNonlethalDamageTaken;
             playerStats.HealthChanged += Timed.HandlePlayerHealthChanged;
             subscribedHealthEvents = true;
         }
@@ -1090,6 +1226,7 @@ namespace Necrocis
                 return;
             }
 
+            playerStats.RuntimeStats.NonlethalDamageTaken -= Timed.OnNonlethalDamageTaken;
             playerStats.HealthChanged -= Timed.HandlePlayerHealthChanged;
             subscribedHealthEvents = false;
         }
@@ -1097,23 +1234,14 @@ namespace Necrocis
             => Timed.HandlePlayerHealthChanged(_, args);
         private void TriggerOverheatExplosion(float attackDamage)
             => Attack.TriggerOverheatExplosion(attackDamage);
-        private void SpawnVoidCellProjectile(float attackDamage, LayerMask mask, float range, Vector3 fallbackDirection)
-            => Attack.SpawnVoidCellProjectile(attackDamage, mask, range, fallbackDirection);
-        private EnemyController FindRandomEnemyWithinRadius(float radius)
-            => Attack.FindRandomEnemyWithinRadius(radius);
+
+        private void LateUpdate()
+        {
+            if (Ownership.hasUnstableCoreItem) UpdateUnstableCoreOverlay();
+        }
 
         private void UpdateUnstableCoreOverlay()
         {
-            if (!Ownership.hasUnstableCoreItem)
-            {
-                if (unstableCoreOverlay != null)
-                {
-                    unstableCoreOverlay.enabled = false;
-                }
-
-                return;
-            }
-
             EnsureUnstableCoreOverlay();
             if (unstableCoreOverlay == null)
             {
@@ -1135,7 +1263,7 @@ namespace Necrocis
                 unstableCoreOverlay.sortingOrder = playerVisualSpriteRenderer.sortingOrder + 2;
             }
 
-            float multiplier = Attack.RollUnstableCoreDamageMultiplier();
+            float multiplier = GetUnstableCoreMultiplierAt(Time.timeAsDouble);
             float minMultiplier = Mathf.Max(0f, unstableCoreMinAttackRatio);
             float maxMultiplier = Mathf.Max(minMultiplier, unstableCoreMaxAttackRatio);
             float lowToHigh = Mathf.InverseLerp(
@@ -1150,186 +1278,21 @@ namespace Necrocis
 
         private void UpdatePlateletMembraneOutline()
         {
-            if (!Ownership.hasPlateletMembraneItem || Timed.shieldRuntime.Shield <= 0f)
+            var shield = Timed.shieldRuntime;
+            if (!isActiveAndEnabled || shield.Shield <= 0f)
             {
                 ClearPlateletMembraneOutline();
                 return;
             }
-
-            EnsurePlateletMembraneOutlineMaterial();
-
-            if (playerVisualSpriteRenderer == null)
-            {
-                playerVisualSpriteRenderer = FindPlayerSpriteRenderer();
-            }
-
-            if (playerVisualSpriteRenderer == null)
-            {
-                ClearPlateletMembraneOutline();
-                return;
-            }
-
-            if (plateletMembraneOutlineTarget != playerVisualSpriteRenderer)
-            {
-                ClearPlateletMembraneOutline();
-                CleanupPlateletMembraneLegacyVisuals(playerVisualSpriteRenderer.transform);
-                plateletMembraneOutlineTarget = playerVisualSpriteRenderer;
-            }
-
-            if (plateletMembraneOutlineMaterial != null)
-            {
-                plateletMembraneOutlineMaterial.SetColor(OutlineColorId, new Color(0.72f, 0.74f, 0.76f, 1f));
-                plateletMembraneOutlineMaterial.SetFloat(OutlineSizeId, 1.25f);
-                plateletMembraneOutlineMaterial.SetFloat(OutlineExpandId, 0f);
-                EnsurePlateletMembraneOutlineRenderer(playerVisualSpriteRenderer);
-                if (plateletMembraneOutlineRenderer != null)
-                {
-                    plateletMembraneOutlineRenderer.sprite = playerVisualSpriteRenderer.sprite;
-                    plateletMembraneOutlineRenderer.flipX = playerVisualSpriteRenderer.flipX;
-                    plateletMembraneOutlineRenderer.flipY = playerVisualSpriteRenderer.flipY;
-                    plateletMembraneOutlineRenderer.color = Color.white;
-                    plateletMembraneOutlineRenderer.sortingLayerID = playerVisualSpriteRenderer.sortingLayerID;
-                    plateletMembraneOutlineRenderer.sortingOrder = playerVisualSpriteRenderer.sortingOrder - 1;
-                    plateletMembraneOutlineRenderer.sharedMaterial = plateletMembraneOutlineMaterial;
-                    plateletMembraneOutlineRenderer.enabled = true;
-                }
-            }
-
-            EnsurePlateletMembraneEffectRenderer(playerVisualSpriteRenderer);
-            if (plateletMembraneEffectRenderer != null)
-            {
-                Sprite membraneSprite = plateletMembraneEffectRenderer.sprite;
-                float targetWorldSize = Mathf.Max(
-                    playerVisualSpriteRenderer.bounds.size.x,
-                    playerVisualSpriteRenderer.bounds.size.y) * 1.35f;
-                Vector3 parentScale = playerVisualSpriteRenderer.transform.lossyScale;
-                float parentUniformScale = Mathf.Max(
-                    0.0001f,
-                    Mathf.Max(Mathf.Abs(parentScale.x), Mathf.Abs(parentScale.y)));
-                float worldScale = TextureSpriteCache.GetUniformScaleForWorldSize(membraneSprite, targetWorldSize);
-                plateletMembraneEffectRenderer.transform.localScale = Vector3.one * (worldScale / parentUniformScale);
-                plateletMembraneEffectRenderer.sortingLayerID = playerVisualSpriteRenderer.sortingLayerID;
-                plateletMembraneEffectRenderer.sortingOrder = playerVisualSpriteRenderer.sortingOrder + 2;
-                plateletMembraneEffectRenderer.color = Color.white;
-                plateletMembraneEffectRenderer.enabled = true;
-            }
-        }
-
-        private void EnsurePlateletMembraneOutlineMaterial()
-        {
-            if (plateletMembraneOutlineMaterial != null)
-            {
-                return;
-            }
-
-            Material template = Resources.Load<Material>("ItemEffects/PlateletMembraneOutline");
-            if (template == null || template.shader == null)
-            {
-                if (!plateletMembraneShaderWarningLogged)
-                {
-                    Debug.LogWarning("[PlayerItemCombatEffects] PlateletMembraneOutline material resource not found.");
-                    plateletMembraneShaderWarningLogged = true;
-                }
-
-                return;
-            }
-
-            plateletMembraneOutlineMaterial = new Material(template)
-            {
-                name = "Runtime_PlateletMembraneOutline"
-            };
+            var body = FindPlayerSpriteRenderer();
+            if (body == null || body.sprite == null) { ClearPlateletMembraneOutline(); return; }
+            if (shieldVisual == null) shieldVisual = PlayerShieldVisual.Create(body);
+            shieldVisual.Show(body, shield.Shield / shield.Stage.Capacity, Time.time);
         }
 
         private void ClearPlateletMembraneOutline()
         {
-            if (plateletMembraneOutlineRenderer != null)
-            {
-                plateletMembraneOutlineRenderer.enabled = false;
-            }
-
-            if (plateletMembraneEffectRenderer != null)
-            {
-                plateletMembraneEffectRenderer.enabled = false;
-            }
-
-            plateletMembraneOutlineRenderer = null;
-            plateletMembraneEffectRenderer = null;
-            plateletMembraneOutlineTarget = null;
-        }
-
-        private void EnsurePlateletMembraneOutlineRenderer(SpriteRenderer sourceRenderer)
-        {
-            if (sourceRenderer == null)
-            {
-                return;
-            }
-
-            if (plateletMembraneOutlineRenderer != null)
-            {
-                return;
-            }
-
-            Transform existing = sourceRenderer.transform.Find("PlateletMembraneOutline");
-            plateletMembraneOutlineRenderer = existing != null ? existing.GetComponent<SpriteRenderer>() : null;
-            if (plateletMembraneOutlineRenderer == null)
-            {
-                GameObject outlineObject = new GameObject("PlateletMembraneOutline");
-                outlineObject.transform.SetParent(sourceRenderer.transform, false);
-                outlineObject.transform.localPosition = Vector3.zero;
-                outlineObject.transform.localRotation = Quaternion.identity;
-                outlineObject.transform.localScale = Vector3.one;
-                plateletMembraneOutlineRenderer = outlineObject.AddComponent<SpriteRenderer>();
-            }
-
-            plateletMembraneOutlineRenderer.enabled = false;
-        }
-
-        private void EnsurePlateletMembraneEffectRenderer(SpriteRenderer sourceRenderer)
-        {
-            if (sourceRenderer == null || plateletMembraneEffectRenderer != null)
-            {
-                return;
-            }
-
-            Transform existing = sourceRenderer.transform.Find("PlateletMembraneVisual");
-            plateletMembraneEffectRenderer = existing != null ? existing.GetComponent<SpriteRenderer>() : null;
-            if (plateletMembraneEffectRenderer == null)
-            {
-                GameObject effectObject = new GameObject("PlateletMembraneVisual");
-                effectObject.transform.SetParent(sourceRenderer.transform, false);
-                effectObject.transform.localPosition = Vector3.zero;
-                effectObject.transform.localRotation = Quaternion.identity;
-                plateletMembraneEffectRenderer = effectObject.AddComponent<SpriteRenderer>();
-            }
-
-            plateletMembraneEffectRenderer.sprite = TextureSpriteCache.LoadResourceSprite(PlateletMembraneEffectPath);
-            plateletMembraneEffectRenderer.enabled = plateletMembraneEffectRenderer.sprite != null;
-        }
-
-        private static void CleanupPlateletMembraneLegacyVisuals(Transform sourceTransform)
-        {
-            if (sourceTransform == null)
-            {
-                return;
-            }
-
-            for (int i = sourceTransform.childCount - 1; i >= 0; i--)
-            {
-                Transform child = sourceTransform.GetChild(i);
-                if (child == null)
-                {
-                    continue;
-                }
-
-                string childName = child.name;
-                if (childName == "PlateletMembraneOverlay"
-                    || childName == "PlateletMembraneOutline"
-                    || childName == "PlateletMembraneVisual"
-                    || childName.StartsWith("PlateletMembraneOutline_"))
-                {
-                    Destroy(child.gameObject);
-                }
-            }
+            if (shieldVisual != null) shieldVisual.Hide();
         }
 
         private void EnsureUnstableCoreOverlay()
@@ -1400,16 +1363,10 @@ namespace Necrocis
 
         private void SpawnOverheatExplosionVisual()
         {
-            Vector3 center = GetPlayerVisualCenter();
-            SpawnPooledCircleVisual(
-                OverheatExplosionVisualPoolName,
-                "OverheatExplosionFx",
-                center,
-                Mathf.Max(0.2f, overheatExplosionRadius * 2f),
-                Color.white,
-                5300,
-                0.2f,
-                TextureSpriteCache.LoadResourceSprite(OverheatedOrganEffectPath));
+            var center = transform.position;
+            var biome = BiomeManager.Active;
+            center.y = (biome != null ? biome.GetGroundHeight(center) : GetPlayerVisualCenter().y) + .08f;
+            OverheatBurstVisual.Play(this, center, Mathf.Max(.1f, overheatExplosionRadius));
         }
 
         private Vector3 GetPlayerVisualCenter()

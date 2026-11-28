@@ -1,0 +1,38 @@
+{
+  "scope": "Ordinary W and normal multishot projectiles. Damage and projectile colliders keep their existing origin. Living recipients show the body flash, including accepted fractional contact. Original death and derived-effect presentation kept.",
+  "directionalPoses": 59,
+  "directions": 8,
+  "fixtureAssertions": 214,
+  "coreCombinationCases": 256,
+  "diskRestores": 10,
+  "recording": {
+    "plain": {
+      "maxShots": 1,
+      "maxSocketErrorInScreenPixels": 0.0,
+      "muzzleFrames": 6,
+      "enemyBodyFlashed": true,
+      "nonlethalHitBursts": 0
+    },
+    "043": {
+      "maxShots": 2,
+      "maxSocketErrorInScreenPixels": 0.0,
+      "muzzleFrames": 6,
+      "enemyBodyFlashed": true,
+      "nonlethalHitBursts": 0
+    },
+    "044": {
+      "maxShots": 3,
+      "maxSocketErrorInScreenPixels": 0.0,
+      "muzzleFrames": 6,
+      "enemyBodyFlashed": true,
+      "nonlethalHitBursts": 0
+    },
+    "043-044": {
+      "maxShots": 4,
+      "maxSocketErrorInScreenPixels": 0.0,
+      "muzzleFrames": 6,
+      "enemyBodyFlashed": true,
+      "nonlethalHitBursts": 0
+    }
+  }
+}

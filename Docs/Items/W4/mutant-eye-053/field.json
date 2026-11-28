@@ -1,0 +1,3547 @@
+{
+    "status": "PASS",
+    "failure": "",
+    "unityVersion": "6000.3.9f1",
+    "projectRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+    "saveRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first/tmp/eyeField-saves-e4559c61fad0466f8739ae2023545d96",
+    "menuFrame": 6,
+    "hubFrame": 305,
+    "finalFrame": 335,
+    "checks": [
+        "actual MainMenu scene is active",
+        "fresh isolated save has no continue slot",
+        "New Game opens difficulty selection",
+        "Hub advances at least 30 frames",
+        "exactly one active player",
+        "Normal session restoration completed",
+        "native player height expected=-1.999948 actual=-1.999893",
+        "native target height expected=0 actual=0",
+        "campaign BCell has terrain",
+        "one native W and expected front count 3",
+        "one native W and expected front count 35",
+        "one native W and expected front count 67",
+        "one native W and expected front count 99",
+        "four W volleys",
+        "contact damage matches the volley",
+        "four unmodified straight hits",
+        "acquire mutant_eye None",
+        "native player height expected=-1.999948 actual=-1.999893",
+        "native target height expected=0 actual=0",
+        "campaign BCell has terrain",
+        "one native W and expected front count 3",
+        "one native W and expected front count 35",
+        "one native W and expected front count 67",
+        "one native W and expected front count 99",
+        "four W volleys",
+        "contact damage matches the volley",
+        "eye both hits and misses",
+        "acquire mutant_eye None",
+        "acquire double_core None",
+        "acquire triple_core None",
+        "native player height expected=-1.999948 actual=-1.999893",
+        "native target height expected=0 actual=0",
+        "campaign BCell has terrain",
+        "one native W and expected front count 3",
+        "one native W and expected front count 35",
+        "one native W and expected front count 67",
+        "one native W and expected front count 99",
+        "four W volleys",
+        "contact damage matches the volley",
+        "multi-shot actually hits",
+        "acquire mutant_eye None",
+        "acquire beam_organ None",
+        "native player height expected=-1.999948 actual=-1.999893",
+        "native target height expected=0 actual=0",
+        "campaign BCell has terrain",
+        "native held W pulses",
+        "contact damage matches the volley",
+        "acquire mutant_eye None",
+        "acquire beam_organ None",
+        "acquire homing_cell None",
+        "native player height expected=-1.999948 actual=-1.999893",
+        "native target height expected=0 actual=0",
+        "campaign BCell has terrain",
+        "native held W pulses",
+        "every guided pulse contacts the BCell",
+        "target overrides aim scatter",
+        "contact damage matches the volley"
+    ],
+    "consoleErrors": [],
+    "captures": [],
+    "entryHeightAboveTerrain": -1.9999475479125977,
+    "trials": [
+        {
+            "name": "baseline",
+            "mouth": {
+                "x": 150.72000122070313,
+                "y": 0.5708105564117432,
+                "z": 21.57071304321289
+            },
+            "target": {
+                "x": 157.4199981689453,
+                "y": 0.0,
+                "z": 21.57071304321289
+            },
+            "angles": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            "hitDamage": [
+                10.0,
+                10.0,
+                10.0,
+                10.0
+            ],
+            "frames": [
+                {
+                    "shot": 0,
+                    "angle": 0.0,
+                    "hpLost": 0.0
+                },
+                {
+                    "shot": 0,
+                    "angle": 0.0,
+                    "hpLost": 0.0
+                },
+                {
+                    "shot": 0,
+                    "angle": 0.0,
+                    "hpLost": 0.0
+                },
+                {
+                    "shot": 1,
+                    "angle": 0.0,
+                    "hpLost": 0.0
+                },
+                {
+                    "shot": 1,
+                    "angle": 0.0,
+                    "hpLost": 0.0
+                },
+                {
+                    "shot": 1,
+                    "angle": 0.0,
+                    "hpLost": 0.0
+                },
+                {
+                    "shot": 1,
+                    "angle": 0.0,
+                    "hpLost": 0.0
+                },
+                {
+                    "shot": 1,
+                    "angle": 0.0,
+                    "hpLost": 0.0
+                },
+                {
+                    "shot": 1,
+                    "angle": 0.0,
+                    "hpLost": 0.0
+                },
+                {
+                    "shot": 1,
+                    "angle": 0.0,
+                    "hpLost": 0.0
+                },
+                {
+                    "shot": 1,
+                    "angle": 0.0,
+                    "hpLost": 0.0
+                },
+                {
+                    "shot": 1,
+                    "angle": 0.0,
+                    "hpLost": 0.0
+                },
+                {
+                    "shot": 1,
+                    "angle": 0.0,
+                    "hpLost": 0.0
+                },
+                {
+                    "shot": 1,
+                    "angle": 0.0,
+                    "hpLost": 0.0
+                },
+                {
+                    "shot": 1,
+                    "angle": 0.0,
+                    "hpLost": 0.0
+                },
+                {
+                    "shot": 1,
+                    "angle": 0.0,
+                    "hpLost": 10.0
+                },
+                {
+                    "shot": 1,
+                    "angle": 0.0,
+                    "hpLost": 10.0
+                },
+                {
+                    "shot": 1,
+                    "angle": 0.0,
+                    "hpLost": 10.0
+                },
+                {
+                    "shot": 1,
+                    "angle": 0.0,
+                    "hpLost": 10.0
+                },
+                {
+                    "shot": 1,
+                    "angle": 0.0,
+                    "hpLost": 10.0
+                },
+                {
+                    "shot": 1,
+                    "angle": 0.0,
+                    "hpLost": 10.0
+                },
+                {
+                    "shot": 1,
+                    "angle": 0.0,
+                    "hpLost": 10.0
+                },
+                {
+                    "shot": 1,
+                    "angle": 0.0,
+                    "hpLost": 10.0
+                },
+                {
+                    "shot": 1,
+                    "angle": 0.0,
+                    "hpLost": 10.0
+                },
+                {
+                    "shot": 1,
+                    "angle": 0.0,
+                    "hpLost": 10.0
+                },
+                {
+                    "shot": 1,
+                    "angle": 0.0,
+                    "hpLost": 10.0
+                },
+                {
+                    "shot": 1,
+                    "angle": 0.0,
+                    "hpLost": 10.0
+                },
+                {
+                    "shot": 1,
+                    "angle": 0.0,
+                    "hpLost": 10.0
+                },
+                {
+                    "shot": 1,
+                    "angle": 0.0,
+                    "hpLost": 10.0
+                },
+                {
+                    "shot": 1,
+                    "angle": 0.0,
+                    "hpLost": 10.0
+                },
+                {
+                    "shot": 1,
+                    "angle": 0.0,
+                    "hpLost": 10.0
+                },
+                {
+                    "shot": 1,
+                    "angle": 0.0,
+                    "hpLost": 10.0
+                },
+                {
+                    "shot": 1,
+                    "angle": 0.0,
+                    "hpLost": 10.0
+                },
+                {
+                    "shot": 1,
+                    "angle": 0.0,
+                    "hpLost": 10.0
+                },
+                {
+                    "shot": 1,
+                    "angle": 0.0,
+                    "hpLost": 10.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 0.0,
+                    "hpLost": 10.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 0.0,
+                    "hpLost": 10.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 0.0,
+                    "hpLost": 10.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 0.0,
+                    "hpLost": 10.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 0.0,
+                    "hpLost": 10.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 0.0,
+                    "hpLost": 10.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 0.0,
+                    "hpLost": 10.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 0.0,
+                    "hpLost": 10.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 0.0,
+                    "hpLost": 10.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 0.0,
+                    "hpLost": 10.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 0.0,
+                    "hpLost": 10.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 0.0,
+                    "hpLost": 10.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 0.0,
+                    "hpLost": 20.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 0.0,
+                    "hpLost": 20.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 0.0,
+                    "hpLost": 20.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 0.0,
+                    "hpLost": 20.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 0.0,
+                    "hpLost": 20.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 0.0,
+                    "hpLost": 20.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 0.0,
+                    "hpLost": 20.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 0.0,
+                    "hpLost": 20.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 0.0,
+                    "hpLost": 20.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 0.0,
+                    "hpLost": 20.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 0.0,
+                    "hpLost": 20.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 0.0,
+                    "hpLost": 20.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 0.0,
+                    "hpLost": 20.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 0.0,
+                    "hpLost": 20.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 0.0,
+                    "hpLost": 20.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 0.0,
+                    "hpLost": 20.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 0.0,
+                    "hpLost": 20.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 0.0,
+                    "hpLost": 20.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 0.0,
+                    "hpLost": 20.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 0.0,
+                    "hpLost": 20.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 0.0,
+                    "hpLost": 20.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 0.0,
+                    "hpLost": 20.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 0.0,
+                    "hpLost": 20.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 0.0,
+                    "hpLost": 20.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 0.0,
+                    "hpLost": 20.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 0.0,
+                    "hpLost": 20.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 0.0,
+                    "hpLost": 20.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 0.0,
+                    "hpLost": 20.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 0.0,
+                    "hpLost": 20.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 0.0,
+                    "hpLost": 20.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 0.0,
+                    "hpLost": 20.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 0.0,
+                    "hpLost": 20.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 0.0,
+                    "hpLost": 30.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 0.0,
+                    "hpLost": 30.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 0.0,
+                    "hpLost": 30.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 0.0,
+                    "hpLost": 30.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 0.0,
+                    "hpLost": 30.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 0.0,
+                    "hpLost": 30.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 0.0,
+                    "hpLost": 30.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 0.0,
+                    "hpLost": 30.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 0.0,
+                    "hpLost": 30.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 0.0,
+                    "hpLost": 30.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 0.0,
+                    "hpLost": 30.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 0.0,
+                    "hpLost": 30.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 0.0,
+                    "hpLost": 30.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 0.0,
+                    "hpLost": 30.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 0.0,
+                    "hpLost": 30.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 0.0,
+                    "hpLost": 30.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 0.0,
+                    "hpLost": 30.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 0.0,
+                    "hpLost": 30.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 0.0,
+                    "hpLost": 30.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 0.0,
+                    "hpLost": 30.0
+                },
+                {
+                    "shot": 4,
+                    "angle": 0.0,
+                    "hpLost": 30.0
+                },
+                {
+                    "shot": 4,
+                    "angle": 0.0,
+                    "hpLost": 30.0
+                },
+                {
+                    "shot": 4,
+                    "angle": 0.0,
+                    "hpLost": 30.0
+                },
+                {
+                    "shot": 4,
+                    "angle": 0.0,
+                    "hpLost": 30.0
+                },
+                {
+                    "shot": 4,
+                    "angle": 0.0,
+                    "hpLost": 30.0
+                },
+                {
+                    "shot": 4,
+                    "angle": 0.0,
+                    "hpLost": 30.0
+                },
+                {
+                    "shot": 4,
+                    "angle": 0.0,
+                    "hpLost": 30.0
+                },
+                {
+                    "shot": 4,
+                    "angle": 0.0,
+                    "hpLost": 30.0
+                },
+                {
+                    "shot": 4,
+                    "angle": 0.0,
+                    "hpLost": 30.0
+                },
+                {
+                    "shot": 4,
+                    "angle": 0.0,
+                    "hpLost": 30.0
+                },
+                {
+                    "shot": 4,
+                    "angle": 0.0,
+                    "hpLost": 30.0
+                },
+                {
+                    "shot": 4,
+                    "angle": 0.0,
+                    "hpLost": 30.0
+                },
+                {
+                    "shot": 4,
+                    "angle": 0.0,
+                    "hpLost": 40.0
+                },
+                {
+                    "shot": 4,
+                    "angle": 0.0,
+                    "hpLost": 40.0
+                },
+                {
+                    "shot": 4,
+                    "angle": 0.0,
+                    "hpLost": 40.0
+                },
+                {
+                    "shot": 4,
+                    "angle": 0.0,
+                    "hpLost": 40.0
+                },
+                {
+                    "shot": 4,
+                    "angle": 0.0,
+                    "hpLost": 40.0
+                },
+                {
+                    "shot": 4,
+                    "angle": 0.0,
+                    "hpLost": 40.0
+                },
+                {
+                    "shot": 4,
+                    "angle": 0.0,
+                    "hpLost": 40.0
+                },
+                {
+                    "shot": 4,
+                    "angle": 0.0,
+                    "hpLost": 40.0
+                },
+                {
+                    "shot": 4,
+                    "angle": 0.0,
+                    "hpLost": 40.0
+                },
+                {
+                    "shot": 4,
+                    "angle": 0.0,
+                    "hpLost": 40.0
+                },
+                {
+                    "shot": 4,
+                    "angle": 0.0,
+                    "hpLost": 40.0
+                },
+                {
+                    "shot": 4,
+                    "angle": 0.0,
+                    "hpLost": 40.0
+                },
+                {
+                    "shot": 4,
+                    "angle": 0.0,
+                    "hpLost": 40.0
+                },
+                {
+                    "shot": 4,
+                    "angle": 0.0,
+                    "hpLost": 40.0
+                },
+                {
+                    "shot": 4,
+                    "angle": 0.0,
+                    "hpLost": 40.0
+                },
+                {
+                    "shot": 4,
+                    "angle": 0.0,
+                    "hpLost": 40.0
+                },
+                {
+                    "shot": 4,
+                    "angle": 0.0,
+                    "hpLost": 40.0
+                },
+                {
+                    "shot": 4,
+                    "angle": 0.0,
+                    "hpLost": 40.0
+                },
+                {
+                    "shot": 4,
+                    "angle": 0.0,
+                    "hpLost": 40.0
+                },
+                {
+                    "shot": 4,
+                    "angle": 0.0,
+                    "hpLost": 40.0
+                },
+                {
+                    "shot": 4,
+                    "angle": 0.0,
+                    "hpLost": 40.0
+                }
+            ]
+        },
+        {
+            "name": "eye",
+            "mouth": {
+                "x": 150.72000122070313,
+                "y": 0.5708105564117432,
+                "z": 21.57071304321289
+            },
+            "target": {
+                "x": 157.4199981689453,
+                "y": 0.0,
+                "z": 21.57071304321289
+            },
+            "angles": [
+                -8.707863807678223,
+                1.8333368301391602,
+                15.71716022491455,
+                -11.688873291015625
+            ],
+            "hitDamage": [
+                12.5,
+                12.5
+            ],
+            "frames": [
+                {
+                    "shot": 0,
+                    "angle": 0.0,
+                    "hpLost": 0.0
+                },
+                {
+                    "shot": 0,
+                    "angle": 0.0,
+                    "hpLost": 0.0
+                },
+                {
+                    "shot": 0,
+                    "angle": 0.0,
+                    "hpLost": 0.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707863807678223,
+                    "hpLost": 0.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707863807678223,
+                    "hpLost": 0.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707863807678223,
+                    "hpLost": 0.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707863807678223,
+                    "hpLost": 0.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707863807678223,
+                    "hpLost": 0.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707863807678223,
+                    "hpLost": 0.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707863807678223,
+                    "hpLost": 0.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707863807678223,
+                    "hpLost": 0.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707863807678223,
+                    "hpLost": 0.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707863807678223,
+                    "hpLost": 0.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707863807678223,
+                    "hpLost": 0.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707863807678223,
+                    "hpLost": 0.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707863807678223,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707863807678223,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707863807678223,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707863807678223,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707863807678223,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707863807678223,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707863807678223,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707863807678223,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707863807678223,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707863807678223,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707863807678223,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707863807678223,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707863807678223,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707863807678223,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707863807678223,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707863807678223,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707863807678223,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707863807678223,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707863807678223,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707863807678223,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 1.8333368301391602,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 1.8333368301391602,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 1.8333368301391602,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 1.8333368301391602,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 1.8333368301391602,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 1.8333368301391602,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 1.8333368301391602,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 1.8333368301391602,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 1.8333368301391602,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 1.8333368301391602,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 1.8333368301391602,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 1.8333368301391602,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 1.8333368301391602,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 1.8333368301391602,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 1.8333368301391602,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 1.8333368301391602,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 1.8333368301391602,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 1.8333368301391602,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 1.8333368301391602,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 1.8333368301391602,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 1.8333368301391602,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 1.8333368301391602,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 1.8333368301391602,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 1.8333368301391602,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 1.8333368301391602,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 1.8333368301391602,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 1.8333368301391602,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 1.8333368301391602,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 1.8333368301391602,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 1.8333368301391602,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 1.8333368301391602,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 1.8333368301391602,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 15.71716022491455,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 15.71716022491455,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 15.71716022491455,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 15.71716022491455,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 15.71716022491455,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 15.71716022491455,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 15.71716022491455,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 15.71716022491455,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 15.71716022491455,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 15.71716022491455,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 15.71716022491455,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 15.71716022491455,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 15.71716022491455,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 15.71716022491455,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 15.71716022491455,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 15.71716022491455,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 15.71716022491455,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 15.71716022491455,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 15.71716022491455,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 15.71716022491455,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 15.71716022491455,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 15.71716022491455,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 15.71716022491455,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 15.71716022491455,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 15.71716022491455,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 15.71716022491455,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 15.71716022491455,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 15.71716022491455,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 15.71716022491455,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 15.71716022491455,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 15.71716022491455,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 15.71716022491455,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -11.688873291015625,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -11.688873291015625,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -11.688873291015625,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -11.688873291015625,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -11.688873291015625,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -11.688873291015625,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -11.688873291015625,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -11.688873291015625,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -11.688873291015625,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -11.688873291015625,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -11.688873291015625,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -11.688873291015625,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -11.688873291015625,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -11.688873291015625,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -11.688873291015625,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -11.688873291015625,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -11.688873291015625,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -11.688873291015625,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -11.688873291015625,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -11.688873291015625,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -11.688873291015625,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -11.688873291015625,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -11.688873291015625,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -11.688873291015625,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -11.688873291015625,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -11.688873291015625,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -11.688873291015625,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -11.688873291015625,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -11.688873291015625,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -11.688873291015625,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -11.688873291015625,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -11.688873291015625,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -11.688873291015625,
+                    "hpLost": 25.0
+                }
+            ]
+        },
+        {
+            "name": "cores",
+            "mouth": {
+                "x": 150.72000122070313,
+                "y": 0.5708105564117432,
+                "z": 21.57071304321289
+            },
+            "target": {
+                "x": 157.4199981689453,
+                "y": 0.0,
+                "z": 21.57071304321289
+            },
+            "angles": [
+                -8.707859992980957,
+                1.8334150314331055,
+                15.717159271240235,
+                -11.688878059387207
+            ],
+            "hitDamage": [
+                6.25,
+                6.25,
+                6.25,
+                6.25,
+                6.25,
+                6.25,
+                6.25
+            ],
+            "frames": [
+                {
+                    "shot": 0,
+                    "angle": 0.0,
+                    "hpLost": 0.0
+                },
+                {
+                    "shot": 0,
+                    "angle": 0.0,
+                    "hpLost": 0.0
+                },
+                {
+                    "shot": 0,
+                    "angle": 0.0,
+                    "hpLost": 0.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707859992980957,
+                    "hpLost": 0.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707859992980957,
+                    "hpLost": 0.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707859992980957,
+                    "hpLost": 0.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707859992980957,
+                    "hpLost": 0.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707859992980957,
+                    "hpLost": 0.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707859992980957,
+                    "hpLost": 0.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707859992980957,
+                    "hpLost": 0.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707859992980957,
+                    "hpLost": 0.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707859992980957,
+                    "hpLost": 0.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707859992980957,
+                    "hpLost": 0.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707859992980957,
+                    "hpLost": 0.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707859992980957,
+                    "hpLost": 0.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707859992980957,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707859992980957,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707859992980957,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707859992980957,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707859992980957,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707859992980957,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707859992980957,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707859992980957,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707859992980957,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707859992980957,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707859992980957,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707859992980957,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707859992980957,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707859992980957,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707859992980957,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707859992980957,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707859992980957,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707859992980957,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707859992980957,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707859992980957,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 1.8334150314331055,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 1.8334150314331055,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 1.8334150314331055,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 1.8334150314331055,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 1.8334150314331055,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 1.8334150314331055,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 1.8334150314331055,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 1.8334150314331055,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 1.8334150314331055,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 1.8334150314331055,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 1.8334150314331055,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 1.8334150314331055,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 1.8334150314331055,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 1.8334150314331055,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 1.8334150314331055,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 1.8334150314331055,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 1.8334150314331055,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 1.8334150314331055,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 1.8334150314331055,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 1.8334150314331055,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 1.8334150314331055,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 1.8334150314331055,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 1.8334150314331055,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 1.8334150314331055,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 1.8334150314331055,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 1.8334150314331055,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 1.8334150314331055,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 1.8334150314331055,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 1.8334150314331055,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 1.8334150314331055,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 1.8334150314331055,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 2,
+                    "angle": 1.8334150314331055,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 15.717159271240235,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 15.717159271240235,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 15.717159271240235,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 15.717159271240235,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 15.717159271240235,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 15.717159271240235,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 15.717159271240235,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 15.717159271240235,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 15.717159271240235,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 15.717159271240235,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 15.717159271240235,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 15.717159271240235,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 15.717159271240235,
+                    "hpLost": 31.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 15.717159271240235,
+                    "hpLost": 31.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 15.717159271240235,
+                    "hpLost": 31.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 15.717159271240235,
+                    "hpLost": 31.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 15.717159271240235,
+                    "hpLost": 31.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 15.717159271240235,
+                    "hpLost": 31.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 15.717159271240235,
+                    "hpLost": 31.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 15.717159271240235,
+                    "hpLost": 31.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 15.717159271240235,
+                    "hpLost": 31.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 15.717159271240235,
+                    "hpLost": 31.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 15.717159271240235,
+                    "hpLost": 31.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 15.717159271240235,
+                    "hpLost": 31.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 15.717159271240235,
+                    "hpLost": 31.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 15.717159271240235,
+                    "hpLost": 31.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 15.717159271240235,
+                    "hpLost": 31.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 15.717159271240235,
+                    "hpLost": 31.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 15.717159271240235,
+                    "hpLost": 31.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 15.717159271240235,
+                    "hpLost": 31.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 15.717159271240235,
+                    "hpLost": 31.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 15.717159271240235,
+                    "hpLost": 31.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -11.688878059387207,
+                    "hpLost": 31.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -11.688878059387207,
+                    "hpLost": 31.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -11.688878059387207,
+                    "hpLost": 31.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -11.688878059387207,
+                    "hpLost": 31.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -11.688878059387207,
+                    "hpLost": 31.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -11.688878059387207,
+                    "hpLost": 31.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -11.688878059387207,
+                    "hpLost": 31.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -11.688878059387207,
+                    "hpLost": 31.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -11.688878059387207,
+                    "hpLost": 31.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -11.688878059387207,
+                    "hpLost": 31.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -11.688878059387207,
+                    "hpLost": 31.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -11.688878059387207,
+                    "hpLost": 31.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -11.688878059387207,
+                    "hpLost": 43.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -11.688878059387207,
+                    "hpLost": 43.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -11.688878059387207,
+                    "hpLost": 43.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -11.688878059387207,
+                    "hpLost": 43.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -11.688878059387207,
+                    "hpLost": 43.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -11.688878059387207,
+                    "hpLost": 43.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -11.688878059387207,
+                    "hpLost": 43.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -11.688878059387207,
+                    "hpLost": 43.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -11.688878059387207,
+                    "hpLost": 43.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -11.688878059387207,
+                    "hpLost": 43.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -11.688878059387207,
+                    "hpLost": 43.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -11.688878059387207,
+                    "hpLost": 43.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -11.688878059387207,
+                    "hpLost": 43.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -11.688878059387207,
+                    "hpLost": 43.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -11.688878059387207,
+                    "hpLost": 43.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -11.688878059387207,
+                    "hpLost": 43.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -11.688878059387207,
+                    "hpLost": 43.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -11.688878059387207,
+                    "hpLost": 43.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -11.688878059387207,
+                    "hpLost": 43.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -11.688878059387207,
+                    "hpLost": 43.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -11.688878059387207,
+                    "hpLost": 43.0
+                }
+            ]
+        },
+        {
+            "name": "beam",
+            "mouth": {
+                "x": 150.72000122070313,
+                "y": 0.5708105564117432,
+                "z": 21.57071304321289
+            },
+            "target": {
+                "x": 156.87208557128907,
+                "y": 0.0,
+                "z": 23.570415496826173
+            },
+            "angles": [
+                -8.707841873168946,
+                -8.694612503051758,
+                12.516068458557129,
+                5.661746978759766,
+                -15.044037818908692,
+                17.16815948486328,
+                16.94660186767578,
+                17.849931716918947,
+                1.8049355745315552,
+                2.6156890392303469,
+                -4.965660095214844,
+                -12.064817428588868,
+                1.0579543113708497,
+                -16.120939254760743,
+                16.86914825439453,
+                13.612566947937012
+            ],
+            "hitDamage": [
+                3.125,
+                3.125,
+                3.125,
+                3.125,
+                3.125
+            ],
+            "frames": [
+                {
+                    "shot": 0,
+                    "angle": 0.0,
+                    "hpLost": 0.0
+                },
+                {
+                    "shot": 0,
+                    "angle": 0.0,
+                    "hpLost": 0.0
+                },
+                {
+                    "shot": 0,
+                    "angle": 0.0,
+                    "hpLost": 0.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707841873168946,
+                    "hpLost": 3.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707841873168946,
+                    "hpLost": 3.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707841873168946,
+                    "hpLost": 3.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707841873168946,
+                    "hpLost": 3.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707841873168946,
+                    "hpLost": 3.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707841873168946,
+                    "hpLost": 3.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707841873168946,
+                    "hpLost": 3.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -8.707841873168946,
+                    "hpLost": 3.0
+                },
+                {
+                    "shot": 2,
+                    "angle": -8.694612503051758,
+                    "hpLost": 6.0
+                },
+                {
+                    "shot": 2,
+                    "angle": -8.694612503051758,
+                    "hpLost": 6.0
+                },
+                {
+                    "shot": 2,
+                    "angle": -8.694612503051758,
+                    "hpLost": 6.0
+                },
+                {
+                    "shot": 2,
+                    "angle": -8.694612503051758,
+                    "hpLost": 6.0
+                },
+                {
+                    "shot": 2,
+                    "angle": -8.694612503051758,
+                    "hpLost": 6.0
+                },
+                {
+                    "shot": 2,
+                    "angle": -8.694612503051758,
+                    "hpLost": 6.0
+                },
+                {
+                    "shot": 2,
+                    "angle": -8.694612503051758,
+                    "hpLost": 6.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 12.516068458557129,
+                    "hpLost": 6.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 12.516068458557129,
+                    "hpLost": 6.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 12.516068458557129,
+                    "hpLost": 6.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 12.516068458557129,
+                    "hpLost": 6.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 12.516068458557129,
+                    "hpLost": 6.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 12.516068458557129,
+                    "hpLost": 6.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 12.516068458557129,
+                    "hpLost": 6.0
+                },
+                {
+                    "shot": 3,
+                    "angle": 12.516068458557129,
+                    "hpLost": 6.0
+                },
+                {
+                    "shot": 4,
+                    "angle": 5.661746978759766,
+                    "hpLost": 6.0
+                },
+                {
+                    "shot": 4,
+                    "angle": 5.661746978759766,
+                    "hpLost": 6.0
+                },
+                {
+                    "shot": 4,
+                    "angle": 5.661746978759766,
+                    "hpLost": 6.0
+                },
+                {
+                    "shot": 4,
+                    "angle": 5.661746978759766,
+                    "hpLost": 6.0
+                },
+                {
+                    "shot": 4,
+                    "angle": 5.661746978759766,
+                    "hpLost": 6.0
+                },
+                {
+                    "shot": 4,
+                    "angle": 5.661746978759766,
+                    "hpLost": 6.0
+                },
+                {
+                    "shot": 4,
+                    "angle": 5.661746978759766,
+                    "hpLost": 6.0
+                },
+                {
+                    "shot": 5,
+                    "angle": -15.044037818908692,
+                    "hpLost": 9.0
+                },
+                {
+                    "shot": 5,
+                    "angle": -15.044037818908692,
+                    "hpLost": 9.0
+                },
+                {
+                    "shot": 5,
+                    "angle": -15.044037818908692,
+                    "hpLost": 9.0
+                },
+                {
+                    "shot": 5,
+                    "angle": -15.044037818908692,
+                    "hpLost": 9.0
+                },
+                {
+                    "shot": 5,
+                    "angle": -15.044037818908692,
+                    "hpLost": 9.0
+                },
+                {
+                    "shot": 5,
+                    "angle": -15.044037818908692,
+                    "hpLost": 9.0
+                },
+                {
+                    "shot": 5,
+                    "angle": -15.044037818908692,
+                    "hpLost": 9.0
+                },
+                {
+                    "shot": 5,
+                    "angle": -15.044037818908692,
+                    "hpLost": 9.0
+                },
+                {
+                    "shot": 6,
+                    "angle": 17.16815948486328,
+                    "hpLost": 9.0
+                },
+                {
+                    "shot": 6,
+                    "angle": 17.16815948486328,
+                    "hpLost": 9.0
+                },
+                {
+                    "shot": 6,
+                    "angle": 17.16815948486328,
+                    "hpLost": 9.0
+                },
+                {
+                    "shot": 6,
+                    "angle": 17.16815948486328,
+                    "hpLost": 9.0
+                },
+                {
+                    "shot": 6,
+                    "angle": 17.16815948486328,
+                    "hpLost": 9.0
+                },
+                {
+                    "shot": 6,
+                    "angle": 17.16815948486328,
+                    "hpLost": 9.0
+                },
+                {
+                    "shot": 6,
+                    "angle": 17.16815948486328,
+                    "hpLost": 9.0
+                },
+                {
+                    "shot": 7,
+                    "angle": 16.94660186767578,
+                    "hpLost": 9.0
+                },
+                {
+                    "shot": 7,
+                    "angle": 16.94660186767578,
+                    "hpLost": 9.0
+                },
+                {
+                    "shot": 7,
+                    "angle": 16.94660186767578,
+                    "hpLost": 9.0
+                },
+                {
+                    "shot": 7,
+                    "angle": 16.94660186767578,
+                    "hpLost": 9.0
+                },
+                {
+                    "shot": 7,
+                    "angle": 16.94660186767578,
+                    "hpLost": 9.0
+                },
+                {
+                    "shot": 7,
+                    "angle": 16.94660186767578,
+                    "hpLost": 9.0
+                },
+                {
+                    "shot": 7,
+                    "angle": 16.94660186767578,
+                    "hpLost": 9.0
+                },
+                {
+                    "shot": 7,
+                    "angle": 16.94660186767578,
+                    "hpLost": 9.0
+                },
+                {
+                    "shot": 8,
+                    "angle": 17.849931716918947,
+                    "hpLost": 9.0
+                },
+                {
+                    "shot": 8,
+                    "angle": 17.849931716918947,
+                    "hpLost": 9.0
+                },
+                {
+                    "shot": 8,
+                    "angle": 17.849931716918947,
+                    "hpLost": 9.0
+                },
+                {
+                    "shot": 8,
+                    "angle": 17.849931716918947,
+                    "hpLost": 9.0
+                },
+                {
+                    "shot": 8,
+                    "angle": 17.849931716918947,
+                    "hpLost": 9.0
+                },
+                {
+                    "shot": 8,
+                    "angle": 17.849931716918947,
+                    "hpLost": 9.0
+                },
+                {
+                    "shot": 8,
+                    "angle": 17.849931716918947,
+                    "hpLost": 9.0
+                },
+                {
+                    "shot": 9,
+                    "angle": 1.8049355745315552,
+                    "hpLost": 9.0
+                },
+                {
+                    "shot": 9,
+                    "angle": 1.8049355745315552,
+                    "hpLost": 9.0
+                },
+                {
+                    "shot": 9,
+                    "angle": 1.8049355745315552,
+                    "hpLost": 9.0
+                },
+                {
+                    "shot": 9,
+                    "angle": 1.8049355745315552,
+                    "hpLost": 9.0
+                },
+                {
+                    "shot": 9,
+                    "angle": 1.8049355745315552,
+                    "hpLost": 9.0
+                },
+                {
+                    "shot": 9,
+                    "angle": 1.8049355745315552,
+                    "hpLost": 9.0
+                },
+                {
+                    "shot": 9,
+                    "angle": 1.8049355745315552,
+                    "hpLost": 9.0
+                },
+                {
+                    "shot": 9,
+                    "angle": 1.8049355745315552,
+                    "hpLost": 9.0
+                },
+                {
+                    "shot": 10,
+                    "angle": 2.6156890392303469,
+                    "hpLost": 9.0
+                },
+                {
+                    "shot": 10,
+                    "angle": 2.6156890392303469,
+                    "hpLost": 9.0
+                },
+                {
+                    "shot": 10,
+                    "angle": 2.6156890392303469,
+                    "hpLost": 9.0
+                },
+                {
+                    "shot": 10,
+                    "angle": 2.6156890392303469,
+                    "hpLost": 9.0
+                },
+                {
+                    "shot": 10,
+                    "angle": 2.6156890392303469,
+                    "hpLost": 9.0
+                },
+                {
+                    "shot": 10,
+                    "angle": 2.6156890392303469,
+                    "hpLost": 9.0
+                },
+                {
+                    "shot": 10,
+                    "angle": 2.6156890392303469,
+                    "hpLost": 9.0
+                },
+                {
+                    "shot": 11,
+                    "angle": -4.965660095214844,
+                    "hpLost": 9.0
+                },
+                {
+                    "shot": 11,
+                    "angle": -4.965660095214844,
+                    "hpLost": 9.0
+                },
+                {
+                    "shot": 11,
+                    "angle": -4.965660095214844,
+                    "hpLost": 9.0
+                },
+                {
+                    "shot": 11,
+                    "angle": -4.965660095214844,
+                    "hpLost": 9.0
+                },
+                {
+                    "shot": 11,
+                    "angle": -4.965660095214844,
+                    "hpLost": 9.0
+                },
+                {
+                    "shot": 11,
+                    "angle": -4.965660095214844,
+                    "hpLost": 9.0
+                },
+                {
+                    "shot": 11,
+                    "angle": -4.965660095214844,
+                    "hpLost": 9.0
+                },
+                {
+                    "shot": 11,
+                    "angle": -4.965660095214844,
+                    "hpLost": 9.0
+                },
+                {
+                    "shot": 12,
+                    "angle": -12.064817428588868,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 12,
+                    "angle": -12.064817428588868,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 12,
+                    "angle": -12.064817428588868,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 12,
+                    "angle": -12.064817428588868,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 12,
+                    "angle": -12.064817428588868,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 12,
+                    "angle": -12.064817428588868,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 12,
+                    "angle": -12.064817428588868,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 13,
+                    "angle": 1.0579543113708497,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 13,
+                    "angle": 1.0579543113708497,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 13,
+                    "angle": 1.0579543113708497,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 13,
+                    "angle": 1.0579543113708497,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 13,
+                    "angle": 1.0579543113708497,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 13,
+                    "angle": 1.0579543113708497,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 13,
+                    "angle": 1.0579543113708497,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 13,
+                    "angle": 1.0579543113708497,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 14,
+                    "angle": -16.120939254760743,
+                    "hpLost": 15.0
+                },
+                {
+                    "shot": 14,
+                    "angle": -16.120939254760743,
+                    "hpLost": 15.0
+                },
+                {
+                    "shot": 14,
+                    "angle": -16.120939254760743,
+                    "hpLost": 15.0
+                },
+                {
+                    "shot": 14,
+                    "angle": -16.120939254760743,
+                    "hpLost": 15.0
+                },
+                {
+                    "shot": 14,
+                    "angle": -16.120939254760743,
+                    "hpLost": 15.0
+                },
+                {
+                    "shot": 14,
+                    "angle": -16.120939254760743,
+                    "hpLost": 15.0
+                },
+                {
+                    "shot": 14,
+                    "angle": -16.120939254760743,
+                    "hpLost": 15.0
+                },
+                {
+                    "shot": 15,
+                    "angle": 16.86914825439453,
+                    "hpLost": 15.0
+                },
+                {
+                    "shot": 15,
+                    "angle": 16.86914825439453,
+                    "hpLost": 15.0
+                },
+                {
+                    "shot": 15,
+                    "angle": 16.86914825439453,
+                    "hpLost": 15.0
+                },
+                {
+                    "shot": 15,
+                    "angle": 16.86914825439453,
+                    "hpLost": 15.0
+                },
+                {
+                    "shot": 15,
+                    "angle": 16.86914825439453,
+                    "hpLost": 15.0
+                },
+                {
+                    "shot": 15,
+                    "angle": 16.86914825439453,
+                    "hpLost": 15.0
+                },
+                {
+                    "shot": 15,
+                    "angle": 16.86914825439453,
+                    "hpLost": 15.0
+                },
+                {
+                    "shot": 15,
+                    "angle": 16.86914825439453,
+                    "hpLost": 15.0
+                },
+                {
+                    "shot": 16,
+                    "angle": 13.612566947937012,
+                    "hpLost": 15.0
+                },
+                {
+                    "shot": 16,
+                    "angle": 13.612566947937012,
+                    "hpLost": 15.0
+                },
+                {
+                    "shot": 16,
+                    "angle": 13.612566947937012,
+                    "hpLost": 15.0
+                },
+                {
+                    "shot": 16,
+                    "angle": 13.612566947937012,
+                    "hpLost": 15.0
+                },
+                {
+                    "shot": 16,
+                    "angle": 13.612566947937012,
+                    "hpLost": 15.0
+                },
+                {
+                    "shot": 16,
+                    "angle": 13.612566947937012,
+                    "hpLost": 15.0
+                },
+                {
+                    "shot": 16,
+                    "angle": 13.612566947937012,
+                    "hpLost": 15.0
+                },
+                {
+                    "shot": 16,
+                    "angle": 13.612566947937012,
+                    "hpLost": 15.0
+                },
+                {
+                    "shot": 16,
+                    "angle": 13.612566947937012,
+                    "hpLost": 15.0
+                },
+                {
+                    "shot": 16,
+                    "angle": 13.612566947937012,
+                    "hpLost": 15.0
+                },
+                {
+                    "shot": 16,
+                    "angle": 13.612566947937012,
+                    "hpLost": 15.0
+                },
+                {
+                    "shot": 16,
+                    "angle": 13.612566947937012,
+                    "hpLost": 15.0
+                },
+                {
+                    "shot": 16,
+                    "angle": 13.612566947937012,
+                    "hpLost": 15.0
+                },
+                {
+                    "shot": 16,
+                    "angle": 13.612566947937012,
+                    "hpLost": 15.0
+                },
+                {
+                    "shot": 16,
+                    "angle": 13.612566947937012,
+                    "hpLost": 15.0
+                },
+                {
+                    "shot": 16,
+                    "angle": 13.612566947937012,
+                    "hpLost": 15.0
+                }
+            ]
+        },
+        {
+            "name": "guided",
+            "mouth": {
+                "x": 150.72000122070313,
+                "y": 0.5708105564117432,
+                "z": 21.57071304321289
+            },
+            "target": {
+                "x": 156.87208557128907,
+                "y": 0.0,
+                "z": 23.570415496826173
+            },
+            "angles": [
+                -17.999950408935548,
+                -17.999950408935548,
+                -17.999950408935548,
+                -17.999950408935548,
+                -17.999950408935548,
+                -17.999950408935548,
+                -17.999950408935548,
+                -17.999950408935548,
+                -17.999950408935548,
+                -17.999950408935548,
+                -17.999950408935548,
+                -17.999950408935548,
+                -17.999950408935548,
+                -17.999950408935548,
+                -17.999950408935548,
+                -17.999950408935548
+            ],
+            "hitDamage": [
+                3.125,
+                3.125,
+                3.125,
+                3.125,
+                3.125,
+                3.125,
+                3.125,
+                3.125,
+                3.125,
+                3.125,
+                3.125,
+                3.125,
+                3.125,
+                3.125,
+                3.125,
+                3.125
+            ],
+            "frames": [
+                {
+                    "shot": 0,
+                    "angle": 0.0,
+                    "hpLost": 0.0
+                },
+                {
+                    "shot": 0,
+                    "angle": 0.0,
+                    "hpLost": 0.0
+                },
+                {
+                    "shot": 0,
+                    "angle": 0.0,
+                    "hpLost": 0.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -17.999950408935548,
+                    "hpLost": 3.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -17.999950408935548,
+                    "hpLost": 3.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -17.999950408935548,
+                    "hpLost": 3.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -17.999950408935548,
+                    "hpLost": 3.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -17.999950408935548,
+                    "hpLost": 3.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -17.999950408935548,
+                    "hpLost": 3.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -17.999950408935548,
+                    "hpLost": 3.0
+                },
+                {
+                    "shot": 1,
+                    "angle": -17.999950408935548,
+                    "hpLost": 3.0
+                },
+                {
+                    "shot": 2,
+                    "angle": -17.999950408935548,
+                    "hpLost": 6.0
+                },
+                {
+                    "shot": 2,
+                    "angle": -17.999950408935548,
+                    "hpLost": 6.0
+                },
+                {
+                    "shot": 2,
+                    "angle": -17.999950408935548,
+                    "hpLost": 6.0
+                },
+                {
+                    "shot": 2,
+                    "angle": -17.999950408935548,
+                    "hpLost": 6.0
+                },
+                {
+                    "shot": 2,
+                    "angle": -17.999950408935548,
+                    "hpLost": 6.0
+                },
+                {
+                    "shot": 2,
+                    "angle": -17.999950408935548,
+                    "hpLost": 6.0
+                },
+                {
+                    "shot": 2,
+                    "angle": -17.999950408935548,
+                    "hpLost": 6.0
+                },
+                {
+                    "shot": 3,
+                    "angle": -17.999950408935548,
+                    "hpLost": 9.0
+                },
+                {
+                    "shot": 3,
+                    "angle": -17.999950408935548,
+                    "hpLost": 9.0
+                },
+                {
+                    "shot": 3,
+                    "angle": -17.999950408935548,
+                    "hpLost": 9.0
+                },
+                {
+                    "shot": 3,
+                    "angle": -17.999950408935548,
+                    "hpLost": 9.0
+                },
+                {
+                    "shot": 3,
+                    "angle": -17.999950408935548,
+                    "hpLost": 9.0
+                },
+                {
+                    "shot": 3,
+                    "angle": -17.999950408935548,
+                    "hpLost": 9.0
+                },
+                {
+                    "shot": 3,
+                    "angle": -17.999950408935548,
+                    "hpLost": 9.0
+                },
+                {
+                    "shot": 3,
+                    "angle": -17.999950408935548,
+                    "hpLost": 9.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -17.999950408935548,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -17.999950408935548,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -17.999950408935548,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -17.999950408935548,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -17.999950408935548,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -17.999950408935548,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 4,
+                    "angle": -17.999950408935548,
+                    "hpLost": 12.0
+                },
+                {
+                    "shot": 5,
+                    "angle": -17.999950408935548,
+                    "hpLost": 15.0
+                },
+                {
+                    "shot": 5,
+                    "angle": -17.999950408935548,
+                    "hpLost": 15.0
+                },
+                {
+                    "shot": 5,
+                    "angle": -17.999950408935548,
+                    "hpLost": 15.0
+                },
+                {
+                    "shot": 5,
+                    "angle": -17.999950408935548,
+                    "hpLost": 15.0
+                },
+                {
+                    "shot": 5,
+                    "angle": -17.999950408935548,
+                    "hpLost": 15.0
+                },
+                {
+                    "shot": 5,
+                    "angle": -17.999950408935548,
+                    "hpLost": 15.0
+                },
+                {
+                    "shot": 5,
+                    "angle": -17.999950408935548,
+                    "hpLost": 15.0
+                },
+                {
+                    "shot": 5,
+                    "angle": -17.999950408935548,
+                    "hpLost": 15.0
+                },
+                {
+                    "shot": 6,
+                    "angle": -17.999950408935548,
+                    "hpLost": 18.0
+                },
+                {
+                    "shot": 6,
+                    "angle": -17.999950408935548,
+                    "hpLost": 18.0
+                },
+                {
+                    "shot": 6,
+                    "angle": -17.999950408935548,
+                    "hpLost": 18.0
+                },
+                {
+                    "shot": 6,
+                    "angle": -17.999950408935548,
+                    "hpLost": 18.0
+                },
+                {
+                    "shot": 6,
+                    "angle": -17.999950408935548,
+                    "hpLost": 18.0
+                },
+                {
+                    "shot": 6,
+                    "angle": -17.999950408935548,
+                    "hpLost": 18.0
+                },
+                {
+                    "shot": 6,
+                    "angle": -17.999950408935548,
+                    "hpLost": 18.0
+                },
+                {
+                    "shot": 7,
+                    "angle": -17.999950408935548,
+                    "hpLost": 21.0
+                },
+                {
+                    "shot": 7,
+                    "angle": -17.999950408935548,
+                    "hpLost": 21.0
+                },
+                {
+                    "shot": 7,
+                    "angle": -17.999950408935548,
+                    "hpLost": 21.0
+                },
+                {
+                    "shot": 7,
+                    "angle": -17.999950408935548,
+                    "hpLost": 21.0
+                },
+                {
+                    "shot": 7,
+                    "angle": -17.999950408935548,
+                    "hpLost": 21.0
+                },
+                {
+                    "shot": 7,
+                    "angle": -17.999950408935548,
+                    "hpLost": 21.0
+                },
+                {
+                    "shot": 7,
+                    "angle": -17.999950408935548,
+                    "hpLost": 21.0
+                },
+                {
+                    "shot": 7,
+                    "angle": -17.999950408935548,
+                    "hpLost": 21.0
+                },
+                {
+                    "shot": 8,
+                    "angle": -17.999950408935548,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 8,
+                    "angle": -17.999950408935548,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 8,
+                    "angle": -17.999950408935548,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 8,
+                    "angle": -17.999950408935548,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 8,
+                    "angle": -17.999950408935548,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 8,
+                    "angle": -17.999950408935548,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 8,
+                    "angle": -17.999950408935548,
+                    "hpLost": 25.0
+                },
+                {
+                    "shot": 9,
+                    "angle": -17.999950408935548,
+                    "hpLost": 28.0
+                },
+                {
+                    "shot": 9,
+                    "angle": -17.999950408935548,
+                    "hpLost": 28.0
+                },
+                {
+                    "shot": 9,
+                    "angle": -17.999950408935548,
+                    "hpLost": 28.0
+                },
+                {
+                    "shot": 9,
+                    "angle": -17.999950408935548,
+                    "hpLost": 28.0
+                },
+                {
+                    "shot": 9,
+                    "angle": -17.999950408935548,
+                    "hpLost": 28.0
+                },
+                {
+                    "shot": 9,
+                    "angle": -17.999950408935548,
+                    "hpLost": 28.0
+                },
+                {
+                    "shot": 9,
+                    "angle": -17.999950408935548,
+                    "hpLost": 28.0
+                },
+                {
+                    "shot": 9,
+                    "angle": -17.999950408935548,
+                    "hpLost": 28.0
+                },
+                {
+                    "shot": 10,
+                    "angle": -17.999950408935548,
+                    "hpLost": 31.0
+                },
+                {
+                    "shot": 10,
+                    "angle": -17.999950408935548,
+                    "hpLost": 31.0
+                },
+                {
+                    "shot": 10,
+                    "angle": -17.999950408935548,
+                    "hpLost": 31.0
+                },
+                {
+                    "shot": 10,
+                    "angle": -17.999950408935548,
+                    "hpLost": 31.0
+                },
+                {
+                    "shot": 10,
+                    "angle": -17.999950408935548,
+                    "hpLost": 31.0
+                },
+                {
+                    "shot": 10,
+                    "angle": -17.999950408935548,
+                    "hpLost": 31.0
+                },
+                {
+                    "shot": 10,
+                    "angle": -17.999950408935548,
+                    "hpLost": 31.0
+                },
+                {
+                    "shot": 11,
+                    "angle": -17.999950408935548,
+                    "hpLost": 34.0
+                },
+                {
+                    "shot": 11,
+                    "angle": -17.999950408935548,
+                    "hpLost": 34.0
+                },
+                {
+                    "shot": 11,
+                    "angle": -17.999950408935548,
+                    "hpLost": 34.0
+                },
+                {
+                    "shot": 11,
+                    "angle": -17.999950408935548,
+                    "hpLost": 34.0
+                },
+                {
+                    "shot": 11,
+                    "angle": -17.999950408935548,
+                    "hpLost": 34.0
+                },
+                {
+                    "shot": 11,
+                    "angle": -17.999950408935548,
+                    "hpLost": 34.0
+                },
+                {
+                    "shot": 11,
+                    "angle": -17.999950408935548,
+                    "hpLost": 34.0
+                },
+                {
+                    "shot": 11,
+                    "angle": -17.999950408935548,
+                    "hpLost": 34.0
+                },
+                {
+                    "shot": 12,
+                    "angle": -17.999950408935548,
+                    "hpLost": 37.0
+                },
+                {
+                    "shot": 12,
+                    "angle": -17.999950408935548,
+                    "hpLost": 37.0
+                },
+                {
+                    "shot": 12,
+                    "angle": -17.999950408935548,
+                    "hpLost": 37.0
+                },
+                {
+                    "shot": 12,
+                    "angle": -17.999950408935548,
+                    "hpLost": 37.0
+                },
+                {
+                    "shot": 12,
+                    "angle": -17.999950408935548,
+                    "hpLost": 37.0
+                },
+                {
+                    "shot": 12,
+                    "angle": -17.999950408935548,
+                    "hpLost": 37.0
+                },
+                {
+                    "shot": 12,
+                    "angle": -17.999950408935548,
+                    "hpLost": 37.0
+                },
+                {
+                    "shot": 13,
+                    "angle": -17.999950408935548,
+                    "hpLost": 40.0
+                },
+                {
+                    "shot": 13,
+                    "angle": -17.999950408935548,
+                    "hpLost": 40.0
+                },
+                {
+                    "shot": 13,
+                    "angle": -17.999950408935548,
+                    "hpLost": 40.0
+                },
+                {
+                    "shot": 13,
+                    "angle": -17.999950408935548,
+                    "hpLost": 40.0
+                },
+                {
+                    "shot": 13,
+                    "angle": -17.999950408935548,
+                    "hpLost": 40.0
+                },
+                {
+                    "shot": 13,
+                    "angle": -17.999950408935548,
+                    "hpLost": 40.0
+                },
+                {
+                    "shot": 13,
+                    "angle": -17.999950408935548,
+                    "hpLost": 40.0
+                },
+                {
+                    "shot": 13,
+                    "angle": -17.999950408935548,
+                    "hpLost": 40.0
+                },
+                {
+                    "shot": 14,
+                    "angle": -17.999950408935548,
+                    "hpLost": 43.0
+                },
+                {
+                    "shot": 14,
+                    "angle": -17.999950408935548,
+                    "hpLost": 43.0
+                },
+                {
+                    "shot": 14,
+                    "angle": -17.999950408935548,
+                    "hpLost": 43.0
+                },
+                {
+                    "shot": 14,
+                    "angle": -17.999950408935548,
+                    "hpLost": 43.0
+                },
+                {
+                    "shot": 14,
+                    "angle": -17.999950408935548,
+                    "hpLost": 43.0
+                },
+                {
+                    "shot": 14,
+                    "angle": -17.999950408935548,
+                    "hpLost": 43.0
+                },
+                {
+                    "shot": 14,
+                    "angle": -17.999950408935548,
+                    "hpLost": 43.0
+                },
+                {
+                    "shot": 15,
+                    "angle": -17.999950408935548,
+                    "hpLost": 46.0
+                },
+                {
+                    "shot": 15,
+                    "angle": -17.999950408935548,
+                    "hpLost": 46.0
+                },
+                {
+                    "shot": 15,
+                    "angle": -17.999950408935548,
+                    "hpLost": 46.0
+                },
+                {
+                    "shot": 15,
+                    "angle": -17.999950408935548,
+                    "hpLost": 46.0
+                },
+                {
+                    "shot": 15,
+                    "angle": -17.999950408935548,
+                    "hpLost": 46.0
+                },
+                {
+                    "shot": 15,
+                    "angle": -17.999950408935548,
+                    "hpLost": 46.0
+                },
+                {
+                    "shot": 15,
+                    "angle": -17.999950408935548,
+                    "hpLost": 46.0
+                },
+                {
+                    "shot": 15,
+                    "angle": -17.999950408935548,
+                    "hpLost": 46.0
+                },
+                {
+                    "shot": 16,
+                    "angle": -17.999950408935548,
+                    "hpLost": 50.0
+                },
+                {
+                    "shot": 16,
+                    "angle": -17.999950408935548,
+                    "hpLost": 50.0
+                },
+                {
+                    "shot": 16,
+                    "angle": -17.999950408935548,
+                    "hpLost": 50.0
+                },
+                {
+                    "shot": 16,
+                    "angle": -17.999950408935548,
+                    "hpLost": 50.0
+                },
+                {
+                    "shot": 16,
+                    "angle": -17.999950408935548,
+                    "hpLost": 50.0
+                },
+                {
+                    "shot": 16,
+                    "angle": -17.999950408935548,
+                    "hpLost": 50.0
+                },
+                {
+                    "shot": 16,
+                    "angle": -17.999950408935548,
+                    "hpLost": 50.0
+                },
+                {
+                    "shot": 16,
+                    "angle": -17.999950408935548,
+                    "hpLost": 50.0
+                },
+                {
+                    "shot": 16,
+                    "angle": -17.999950408935548,
+                    "hpLost": 50.0
+                },
+                {
+                    "shot": 16,
+                    "angle": -17.999950408935548,
+                    "hpLost": 50.0
+                },
+                {
+                    "shot": 16,
+                    "angle": -17.999950408935548,
+                    "hpLost": 50.0
+                },
+                {
+                    "shot": 16,
+                    "angle": -17.999950408935548,
+                    "hpLost": 50.0
+                },
+                {
+                    "shot": 16,
+                    "angle": -17.999950408935548,
+                    "hpLost": 50.0
+                },
+                {
+                    "shot": 16,
+                    "angle": -17.999950408935548,
+                    "hpLost": 50.0
+                },
+                {
+                    "shot": 16,
+                    "angle": -17.999950408935548,
+                    "hpLost": 50.0
+                },
+                {
+                    "shot": 16,
+                    "angle": -17.999950408935548,
+                    "hpLost": 50.0
+                }
+            ]
+        }
+    ]
+}

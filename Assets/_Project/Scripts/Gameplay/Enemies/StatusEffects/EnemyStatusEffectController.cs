@@ -1,4 +1,3 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -7,12 +6,6 @@ namespace Necrocis
     [DisallowMultipleComponent]
     public partial class EnemyStatusEffectController : MonoBehaviour
     {
-        private struct MoveSpeedSlow
-        {
-            public float ratio;
-            public float endTime;
-        }
-
         [SerializeField] private bool enableDebugLogs;
 
         private EnemyController enemy;
@@ -21,39 +14,10 @@ namespace Necrocis
         private float vulnerabilityEndTime;
         private float damageTakenIncreaseRatio;
 
-        private HealthEffectSource poisonSource;
-        private bool hasPoisonSource;
-        private Coroutine poisonCoroutine;
-        private float poisonEndTime;
-        private float poisonTickInterval;
-        private float poisonTickDamage;
-        private WaitForSeconds poisonWaitInstruction;
-        private float poisonWaitDuration = -1f;
-        private float poisonNextTickTime;
-        private bool poisonWaitPending;
-
-        private HealthEffectSource bleedSource;
-        private bool hasBleedSource;
-        private Coroutine bleedCoroutine;
-        private float bleedEndTime;
-        private float bleedTickInterval;
-        private float bleedTickDamage;
-        private WaitForSeconds bleedWaitInstruction;
-        private float bleedWaitDuration = -1f;
-        private float bleedNextTickTime;
-        private bool bleedWaitPending;
-        private float slowNextRefreshTime, appliedSlowRatio;
-        private bool resumeWaitersReserved, slowReappliedBeforeResume;
-
-        private float freezeVisualEndTime;
-        private readonly List<MoveSpeedSlow> moveSpeedSlows = new List<MoveSpeedSlow>();
-        private Coroutine slowRoutine;
+        private bool resumeWaitersReserved;
         private EnemyStatusVisualOverlay statusVisualOverlay;
 
         public bool IsStunned => Time.time < stunEndTime;
-        public bool IsPoisoned => Time.time < poisonEndTime;
-        public bool IsBleeding => Time.time < bleedEndTime;
-        public bool IsFrozenVisualActive => Time.time < freezeVisualEndTime;
 
         public void Initialize(EnemyController owner)
         {
@@ -62,50 +26,20 @@ namespace Necrocis
 
         public void ResetEffects()
         {
-            resumeWaitersReserved = slowReappliedBeforeResume = false;
-            EndPoisonSource();
-            EndBleedSource();
-            poisonWaitPending=bleedWaitPending=false;
-            poisonNextTickTime=bleedNextTickTime=slowNextRefreshTime=appliedSlowRatio=0f;
+            resumeWaitersReserved = false;
+            ResetSlowClock();
+            ResetDot(poison);
+            ResetDot(bleed);
             stunEndTime = 0f;
             vulnerabilityEndTime = 0f;
             damageTakenIncreaseRatio = 0f;
-
-            poisonEndTime = 0f;
-            poisonTickInterval = 0f;
-            poisonTickDamage = 0f;
-
-            bleedEndTime = 0f;
-            bleedTickInterval = 0f;
-            bleedTickDamage = 0f;
-
-            freezeVisualEndTime = 0f;
-            moveSpeedSlows.Clear();
-
-            if (poisonCoroutine != null)
-            {
-                StopCoroutine(poisonCoroutine);
-                poisonCoroutine = null;
-            }
-
-            if (bleedCoroutine != null)
-            {
-                StopCoroutine(bleedCoroutine);
-                bleedCoroutine = null;
-            }
-
-            if (slowRoutine != null)
-            {
-                StopCoroutine(slowRoutine);
-                slowRoutine = null;
-            }
 
             if (enemy != null && enemy.Stats != null)
             {
                 enemy.Stats.RemoveModifiersFromSource(this);
             }
 
-            statusVisualOverlay?.Refresh(false, false, false);
+            RefreshStatusVisuals();
         }
 
         public float GetIncomingDamageMultiplier()
@@ -160,255 +94,10 @@ namespace Necrocis
             }
         }
 
-        public void ApplyBleed(float duration, float tickInterval, float tickDamage)
-            => ApplyBleed(duration, tickInterval, tickDamage, enemy != null
-                ? enemy.GetHealthEffectSource("legacy-bleed") : HealthEffectSource.ForOwner(this, "legacy-bleed"));
-
-        public void ApplyBleed(float duration, float tickInterval, float tickDamage, HealthEffectSource source)
-        {
-            if (duration <= 0f || tickInterval <= 0f || tickDamage <= 0f)
-            {
-                return;
-            }
-
-            if (hasBleedSource && Time.time < bleedEndTime
-                && tickDamage / tickInterval < bleedTickDamage / Mathf.Max(0.05f, bleedTickInterval))
-            {
-                bleedEndTime = Mathf.Max(bleedEndTime, Time.time + duration);
-                RefreshStatusVisuals();
-                return;
-            }
-
-            if (hasBleedSource && (bleedSource != source || Time.time >= bleedEndTime)) EndBleedSource();
-            bleedSource = source;
-            hasBleedSource = true;
-            bleedTickInterval = tickInterval;
-            bleedTickDamage = tickDamage;
-            bleedEndTime = Mathf.Max(bleedEndTime, Time.time + duration);
-
-            if (bleedCoroutine == null && !resumeWaitersReserved)
-            {
-                bleedCoroutine = StartCoroutine(BleedRoutine());
-            }
-
-            RefreshStatusVisuals();
-
-            if (enableDebugLogs)
-            {
-                Debug.Log($"[EnemyStatus] Bleed applied to {EnemyName} | {duration:0.#}s / {tickDamage:0.#}dmg per {tickInterval:0.#}s");
-            }
-        }
-
-        public void ApplyPoison(float duration, float tickInterval, float tickDamage)
-            => ApplyPoison(duration, tickInterval, tickDamage, enemy != null
-                ? enemy.GetHealthEffectSource("legacy-poison") : HealthEffectSource.ForOwner(this, "legacy-poison"));
-
-        public void ApplyPoison(float duration, float tickInterval, float tickDamage, HealthEffectSource source)
-        {
-            if (duration <= 0f || tickInterval <= 0f || tickDamage <= 0f)
-            {
-                return;
-            }
-
-            if (hasPoisonSource && Time.time < poisonEndTime
-                && tickDamage / tickInterval < poisonTickDamage / Mathf.Max(0.05f, poisonTickInterval))
-            {
-                poisonEndTime = Mathf.Max(poisonEndTime, Time.time + duration);
-                RefreshStatusVisuals();
-                return;
-            }
-
-            if (hasPoisonSource && (poisonSource != source || Time.time >= poisonEndTime)) EndPoisonSource();
-            poisonSource = source;
-            hasPoisonSource = true;
-            poisonTickInterval = tickInterval;
-            poisonTickDamage = tickDamage;
-            poisonEndTime = Mathf.Max(poisonEndTime, Time.time + duration);
-
-            if (poisonCoroutine == null && !resumeWaitersReserved)
-            {
-                poisonCoroutine = StartCoroutine(PoisonRoutine());
-            }
-
-            RefreshStatusVisuals();
-
-            if (enableDebugLogs)
-            {
-                Debug.Log($"Poison applied to {EnemyName} for {duration:0.##}s");
-            }
-        }
-
-        public void ApplyMoveSpeedSlow(float slowRatio, float duration)
-        {
-            if (slowRatio <= 0f || duration <= 0f || enemy == null || enemy.Stats == null)
-            {
-                return;
-            }
-
-            moveSpeedSlows.Add(new MoveSpeedSlow
-            {
-                ratio = Mathf.Clamp01(slowRatio),
-                endTime = Time.time + duration
-            });
-            freezeVisualEndTime = Mathf.Max(freezeVisualEndTime, Time.time + duration);
-
-            RefreshMoveSpeedSlow();
-
-            // A new slow can expire before the effect for which the current wait was scheduled.
-            // Restart only the expiry waiter; poison and bleed keep their tick schedules.
-            if (slowRoutine != null)
-            {
-                StopCoroutine(slowRoutine);
-            }
-            if (resumeWaitersReserved) slowReappliedBeforeResume = true;
-            else slowRoutine = StartCoroutine(SlowRoutine());
-
-            RefreshStatusVisuals();
-
-            if (enableDebugLogs)
-            {
-                Debug.Log($"[EnemyStatus] Slow applied to {EnemyName} for {duration:0.##}s ({slowRatio * 100f:0.#}%)");
-            }
-        }
-
-        private IEnumerator PoisonRoutine()
-        {
-            uint generation = enemy != null ? enemy.SpawnGeneration : 0;
-            while (Time.time < poisonEndTime)
-            {
-                float interval = Mathf.Max(0.05f, poisonTickInterval);
-                if (poisonWaitInstruction == null || !Mathf.Approximately(poisonWaitDuration, interval))
-                {
-                    poisonWaitDuration = interval;
-                    poisonWaitInstruction = new WaitForSeconds(interval);
-                }
-                poisonNextTickTime=Time.time+interval;poisonWaitPending=true;
-                yield return poisonWaitInstruction;
-                poisonWaitPending=false;
-
-                if (enemy == null || enemy.SpawnGeneration != generation || enemy.IsDead)
-                {
-                    break;
-                }
-
-                enemy.TakeDamage(poisonTickDamage, poisonSource);
-                if (enemy == null || enemy.SpawnGeneration != generation) yield break;
-            }
-
-            if (enemy != null && enemy.SpawnGeneration != generation) yield break;
-            EndPoisonSource();
-            poisonCoroutine = null;
-            poisonEndTime = 0f;
-            RefreshStatusVisuals();
-        }
-
-        private IEnumerator BleedRoutine()
-        {
-            uint generation = enemy != null ? enemy.SpawnGeneration : 0;
-            while (Time.time < bleedEndTime)
-            {
-                float interval = Mathf.Max(0.05f, bleedTickInterval);
-                if (bleedWaitInstruction == null || !Mathf.Approximately(bleedWaitDuration, interval))
-                {
-                    bleedWaitDuration = interval;
-                    bleedWaitInstruction = new WaitForSeconds(interval);
-                }
-                bleedNextTickTime=Time.time+interval;bleedWaitPending=true;
-                yield return bleedWaitInstruction;
-                bleedWaitPending=false;
-
-                if (enemy == null || enemy.SpawnGeneration != generation || enemy.IsDead)
-                {
-                    break;
-                }
-
-                enemy.TakeDamage(bleedTickDamage, bleedSource);
-                if (enemy == null || enemy.SpawnGeneration != generation) yield break;
-            }
-
-            if (enemy != null && enemy.SpawnGeneration != generation) yield break;
-            EndBleedSource();
-            bleedCoroutine = null;
-            bleedEndTime = 0f;
-            RefreshStatusVisuals();
-        }
-
-        private void EndPoisonSource()
-        {
-            if (hasPoisonSource && enemy != null && enemy.Stats != null) enemy.Stats.RemoveHealthEffectSource(poisonSource);
-            hasPoisonSource = false;
-            poisonSource = default;
-        }
-
-        private void EndBleedSource()
-        {
-            if (hasBleedSource && enemy != null && enemy.Stats != null) enemy.Stats.RemoveHealthEffectSource(bleedSource);
-            hasBleedSource = false;
-            bleedSource = default;
-        }
-
-        private IEnumerator SlowRoutine()
-        {
-            while (moveSpeedSlows.Count > 0)
-            {
-                float nextEndTime = float.PositiveInfinity;
-                for (int i = 0; i < moveSpeedSlows.Count; i++)
-                {
-                    nextEndTime = Mathf.Min(nextEndTime, moveSpeedSlows[i].endTime);
-                }
-
-                float waitTime = Mathf.Max(0.02f, nextEndTime - Time.time);
-                slowNextRefreshTime=Time.time+waitTime;
-                yield return new WaitForSeconds(waitTime);
-                RefreshMoveSpeedSlow();
-                RefreshStatusVisuals();
-            }
-
-            slowRoutine = null;
-            freezeVisualEndTime = 0f;
-            RefreshStatusVisuals();
-        }
-
-        private void RefreshMoveSpeedSlow()
-        {
-            float now = Time.time;
-            for (int i = moveSpeedSlows.Count - 1; i >= 0; i--)
-            {
-                if (moveSpeedSlows[i].endTime <= now)
-                {
-                    moveSpeedSlows.RemoveAt(i);
-                }
-            }
-
-            if (enemy == null || enemy.Stats == null)
-            {
-                return;
-            }
-
-            appliedSlowRatio=0f;
-            enemy.Stats.RemoveModifiersFromSource(this);
-
-            float strongestSlow = 0f;
-            for (int i = 0; i < moveSpeedSlows.Count; i++)
-            {
-                strongestSlow = Mathf.Max(strongestSlow, moveSpeedSlows[i].ratio);
-            }
-
-            appliedSlowRatio=strongestSlow;
-            if (strongestSlow > 0f)
-            {
-                enemy.Stats.AddModifier(
-                    CharacterStatType.MoveSpeed,
-                    -strongestSlow,
-                    CharacterStatModifierMode.PercentAdd,
-                    this);
-            }
-        }
-
         private void RefreshStatusVisuals()
         {
             bool poisoned = IsPoisoned;
-            bool frozen = IsFrozenVisualActive;
+            bool frozen = IsSlowed;
             bool bleeding = IsBleeding;
             if (!poisoned && !frozen && !bleeding && statusVisualOverlay == null)
             {
@@ -447,13 +136,25 @@ namespace Necrocis
     public class EnemyStatusVisualOverlay : MonoBehaviour
     {
         private static readonly Color PoisonColor = new Color(0.22f, 0.95f, 0.3f, 0.56f);
-        private static readonly Color FreezeColor = new Color(0.62f, 0.86f, 1f, 1f);
         private static readonly Color BleedColor = new Color(1f, 0.12f, 0.16f, 0.56f);
 
         private EnemyController owner;
         private SpriteRenderer sourceRenderer;
         private SpriteRenderer poisonOverlay;
-        private SpriteRenderer freezeOverlay;
+        private float lastPoisonPulse = float.NegativeInfinity;
+
+        private float lastBleedPulse = float.NegativeInfinity;
+        private LineRenderer bleedMark;
+        private static readonly Vector2[] DropShape = {
+            new Vector2(0, .66f), new Vector2(.36f, -.03f), new Vector2(.23f, -.34f),
+            new Vector2(-.23f, -.34f), new Vector2(-.36f, -.03f)
+        };
+        private bool showBleedMark;
+        private Transform artRoot;
+        private EnemyColdWake coldWake;
+
+        internal void PulseBleed() => lastBleedPulse = Time.time;
+        internal void PulsePoison() => lastPoisonPulse = Time.time;
         private SpriteRenderer bleedOverlay;
 
         public void Initialize(EnemyController enemy)
@@ -477,77 +178,119 @@ namespace Necrocis
                 poisonOverlay = CreateOverlayRenderer("PoisonOverlay", PoisonColor, 0.01f);
             }
 
-            if (frozen && freezeOverlay == null)
-            {
-                freezeOverlay = CreateOverlayRenderer("FreezeOverlay", FreezeColor, 0.1f);
-            }
+            if (frozen && coldWake == null) coldWake = new EnemyColdWake(transform);
+            if (!frozen) coldWake?.Clear();
 
             if (bleeding && bleedOverlay == null)
             {
                 bleedOverlay = CreateOverlayRenderer("BleedOverlay", BleedColor, 0.03f);
+                // Closed teardrop beside the sprite remains readable when body tints overlap.
+                var mark = new GameObject("BleedMark");
+                mark.transform.SetParent(transform, false);
+                mark.layer = sourceRenderer.gameObject.layer;
+                bleedMark = mark.AddComponent<LineRenderer>();
+                bleedMark.useWorldSpace = true;
+                bleedMark.alignment = LineAlignment.View;
+                bleedMark.loop = true;
+                bleedMark.positionCount = DropShape.Length;
+                bleedMark.sharedMaterial = TextureSpriteCache.GetSpriteMaterial();
             }
 
+            showBleedMark = bleeding;
+            if (!poisoned) lastPoisonPulse = float.NegativeInfinity;
             if (poisonOverlay != null) poisonOverlay.enabled = poisoned;
-            if (freezeOverlay != null) freezeOverlay.enabled = frozen;
-            if (bleedOverlay != null) bleedOverlay.enabled = bleeding;
+            if (!bleeding) lastBleedPulse = float.NegativeInfinity;
+            if (bleedOverlay != null)
+            {
+                bleedOverlay.enabled = bleeding && !poisoned;
+                bleedMark.enabled = bleeding;
+            }
             enabled = poisoned || frozen || bleeding;
         }
 
         private void LateUpdate()
         {
-            if (sourceRenderer == null)
+            ResolveSourceRenderer();
+            if (sourceRenderer == null || sourceRenderer.sprite == null || !sourceRenderer.gameObject.activeInHierarchy)
             {
-                ResolveSourceRenderer();
+                if (artRoot != null) artRoot.gameObject.SetActive(false);
+                if (bleedMark != null) bleedMark.enabled = false;
+                coldWake?.Clear();
                 return;
             }
+            SyncAnchor();
+            if (coldWake != null && owner.StatusEffects.IsSlowed)
+                coldWake.Update(sourceRenderer, owner.StatusEffects.ActiveSlowRatio);
 
-            if (poisonOverlay != null && poisonOverlay.enabled) SyncOverlay(poisonOverlay);
-            if (freezeOverlay != null && freezeOverlay.enabled) SyncOverlay(freezeOverlay);
-            if (bleedOverlay != null && bleedOverlay.enabled) SyncOverlay(bleedOverlay);
+            if (poisonOverlay != null && poisonOverlay.enabled)
+            {
+                SyncOverlay(poisonOverlay);
+                float pulse = Mathf.Clamp01(1f - (Time.time - lastPoisonPulse) / .16f);
+                poisonOverlay.color = Color.Lerp(PoisonColor, new Color(.65f, 1f, .25f, .82f), pulse);
+            }
+            if (showBleedMark)
+            {
+                if (bleedOverlay.enabled) SyncOverlay(bleedOverlay);
+                float pulse = Mathf.Clamp01(1f - (Time.time - lastBleedPulse) / .16f);
+                bleedOverlay.color = Color.Lerp(BleedColor, new Color(1f, .42f, .42f, .78f), pulse);
+                var sprite = sourceRenderer.sprite;
+                bleedMark.enabled = sprite != null;
+                if (sprite != null)
+                {
+                    var bounds = EnemyStatusSpriteBounds.Get(sprite);
+                    var body = sourceRenderer.transform;
+                    var size = Vector3.Scale(bounds.size, body.lossyScale);
+                    float height = Mathf.Clamp(Mathf.Min(Mathf.Abs(size.x), Mathf.Abs(size.y)) * .18f, .10f, .72f);
+                    float right = sourceRenderer.flipX ? -bounds.min.x : bounds.max.x;
+                    var edge = body.TransformPoint(new Vector3(right, sourceRenderer.flipY ? -bounds.center.y : bounds.center.y, 0));
+                    Vector3 center = edge + body.right * (height * .57f);
+                    for (int i = 0; i < DropShape.Length; i++)
+                        bleedMark.SetPosition(i, center + height * (body.right * DropShape[i].x + body.up * DropShape[i].y));
+                    bleedMark.widthMultiplier = height * .14f;
+                    bleedMark.startColor = bleedMark.endColor = Color.Lerp(new Color(1f, .23f, .28f), Color.white, pulse);
+                    bleedMark.sortingLayerID = sourceRenderer.sortingLayerID;
+                    bleedMark.sortingOrder = sourceRenderer.sortingOrder + 3;
+                }
+            }
         }
 
         private void OnDisable()
         {
             if (poisonOverlay != null) poisonOverlay.enabled = false;
-            if (freezeOverlay != null) freezeOverlay.enabled = false;
+            coldWake?.Clear();
             if (bleedOverlay != null) bleedOverlay.enabled = false;
+            if (bleedMark != null) bleedMark.enabled = false;
         }
 
         private void ResolveSourceRenderer()
         {
-            if (sourceRenderer != null)
+            if (owner == null) owner = GetComponent<EnemyController>();
+            sourceRenderer = owner != null ? owner.StatusBody : null;
+            if (sourceRenderer == null) return;
+            if (artRoot == null)
             {
-                return;
+                artRoot = new GameObject("StatusArtwork").transform;
+                artRoot.SetParent(transform, false);
             }
+        }
 
-            if (owner == null)
-            {
-                owner = GetComponent<EnemyController>();
-            }
-
-            if (owner == null)
-            {
-                return;
-            }
-
-            SpriteRenderer[] renderers = owner.GetComponentsInChildren<SpriteRenderer>(true);
-            for (int i = 0; i < renderers.Length; i++)
-            {
-                SpriteRenderer candidate = renderers[i];
-                if (candidate == null || candidate.gameObject.name.Contains("Overlay"))
-                {
-                    continue;
-                }
-
-                sourceRenderer = candidate;
-                break;
-            }
+        // The receiving collider may be on a pooled proxy and the animated body on another
+        // GameObject. Keep FX owned by the recipient while following the actual displayed pose.
+        private void SyncAnchor()
+        {
+            if (!artRoot.gameObject.activeSelf) artRoot.gameObject.SetActive(true);
+            Transform body = sourceRenderer.transform;
+            artRoot.SetPositionAndRotation(body.position, body.rotation);
+            Vector3 parentScale = transform.lossyScale, scale = body.lossyScale;
+            artRoot.localScale = new Vector3(scale.x / Mathf.Max(.0001f, Mathf.Abs(parentScale.x)),
+                scale.y / Mathf.Max(.0001f, Mathf.Abs(parentScale.y)), scale.z / Mathf.Max(.0001f, Mathf.Abs(parentScale.z)));
         }
 
         private SpriteRenderer CreateOverlayRenderer(string name, Color color, float scaleOffset)
         {
             GameObject overlayObject = new GameObject(name);
-            overlayObject.transform.SetParent(sourceRenderer.transform, false);
+            overlayObject.layer = sourceRenderer.gameObject.layer;
+            overlayObject.transform.SetParent(artRoot, false);
             overlayObject.transform.localPosition = Vector3.zero;
             overlayObject.transform.localRotation = Quaternion.identity;
             overlayObject.transform.localScale = Vector3.one;
@@ -568,10 +311,39 @@ namespace Necrocis
                 return;
             }
 
-            overlay.sprite = sourceRenderer.sprite;
+            overlay.sprite = sourceRenderer.enabled ? sourceRenderer.sprite : null;
+            overlay.flipY = sourceRenderer.flipY;
             overlay.flipX = sourceRenderer.flipX;
             overlay.sortingLayerID = sourceRenderer.sortingLayerID;
             overlay.sortingOrder = sourceRenderer.sortingOrder + 1;
         }
     }
+
+    // Imported sprites can have generous transparent margins. Cache the drawn outline once
+    // per animation frame so status marks sit next to the artwork rather than its cell.
+    internal static class EnemyStatusSpriteBounds
+    {
+        private static readonly Dictionary<Sprite, Bounds> Cache = new Dictionary<Sprite, Bounds>();
+        private static readonly List<Vector2> Outline = new List<Vector2>();
+
+        internal static Bounds Get(Sprite sprite)
+        {
+            if (Cache.TryGetValue(sprite, out var bounds)) return bounds;
+            Vector2 min = new Vector2(float.PositiveInfinity, float.PositiveInfinity);
+            Vector2 max = new Vector2(float.NegativeInfinity, float.NegativeInfinity);
+            for (int i = 0; i < sprite.GetPhysicsShapeCount(); i++)
+            {
+                sprite.GetPhysicsShape(i, Outline);
+                foreach (var point in Outline) { min = Vector2.Min(min, point); max = Vector2.Max(max, point); }
+                Outline.Clear();
+            }
+            if (min.x > max.x)
+                foreach (var point in sprite.vertices) { min = Vector2.Min(min, point); max = Vector2.Max(max, point); }
+            bounds = sprite.bounds;
+            if (max.x > min.x && max.y > min.y) bounds.SetMinMax(min, max);
+            Cache.Add(sprite, bounds);
+            return bounds;
+        }
+    }
+
 }

@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "item": "reflux_organ",
+  "unity": "6000.3.9f1",
+  "policy": "Exclude from all new reward choices. Preserve owned items and their effects in existing saves. Refill saved unclaimed retired choices.",
+  "starterAndPreferredDropSeeds": 32,
+  "coverage": [
+    "retired item cannot occupy the last slot, including legacy casing",
+    "piercing stage still offered dilute_mucus",
+    "piercing stage still offered piercing_mucus",
+    "piercing stage still offered binding_mucus",
+    "old box restored from disk",
+    "old choices kept and retired slot refilled",
+    "replacement persists on disk",
+    "UI rejects retired-only offer",
+    "UI excludes retired card",
+    "retired card cannot be claimed",
+    "old flight retired on restore",
+    "old flight retired on restore",
+    "old flight retired on restore",
+    "old flight retired on restore"
+  ],
+  "normalInventoryRestoreCases": 4,
+  "playModeAssertions": 271,
+  "cardChecks": {
+    "rewards": 87,
+    "inventory": 88,
+    "resolution": [
+      1366,
+      768
+    ],
+    "retiredItemInRewardCards": false
+  },
+  "balanceAssertions": 6216,
+  "planned": {
+    "active": 121,
+    "confirmedKeep": 120,
+    "redesign": 1,
+    "excluded": 39
+  },
+  "consoleErrors": []
+}

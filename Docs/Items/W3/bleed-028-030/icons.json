@@ -1,0 +1,23 @@
+[
+  {
+    "number": 28,
+    "id": "ruptured_capillary",
+    "source": "/Users/kjh/local_dev/Necrocis/audit/2026-11-10/item-catalog/redesign-B-2026-11-11/icons/ruptured_capillary.png",
+    "sha256": "0c74d576c8f838374f0c95e3a98d836b79fb8c0f1ec6d62c8a468edfec4f4249",
+    "asset": "Assets/Resources/ItemIcons/ruptured_capillary.png"
+  },
+  {
+    "number": 29,
+    "id": "hemorrhage_organ",
+    "source": "/Users/kjh/local_dev/Necrocis/audit/2026-11-10/item-catalog/redesign-B-2026-11-11/icons/hemorrhage_organ.png",
+    "sha256": "747ee9ee43e469b9f4b3ea939fcf5d5345206657ffd210a09d4e7d6a92fe769b",
+    "asset": "Assets/_Project/Art/Images/Item/Icon/hemorrhage_organ.png"
+  },
+  {
+    "number": 30,
+    "id": "spurting_vessel",
+    "source": "/Users/kjh/local_dev/Necrocis/audit/2026-11-10/item-catalog/redesign-B-2026-11-11/icons/spurting_vessel.png",
+    "sha256": "3cdffa816a4580bf15578cbbd59cf69ff5257cf2555047026b8d23a7a4a77edb",
+    "asset": "Assets/Resources/ItemIcons/spurting_vessel.png"
+  }
+]

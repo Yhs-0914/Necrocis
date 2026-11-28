@@ -1,0 +1,95 @@
+{
+  "dateKST": "2026-11-16",
+  "status": "PASS",
+  "scope": "W1 eight existing repeatable stat items; W2 and other categories not started",
+  "errors": [],
+  "valuesDescriptionsIdsAndModifierOrderPreserved": true,
+  "inventorySlots": "Unlimited",
+  "schemaVersion": 2,
+  "catalogCount": 68,
+  "integrity": "change-integrity.json",
+  "runtime": {
+    "status": "PASS",
+    "assertions": 2818,
+    "consoleErrors": [],
+    "singleItemCases": 8,
+    "unorderedPairs": 28,
+    "orderSequences": 56,
+    "fullSessionRestores": 2,
+    "publicationGateEntryPoints": 3,
+    "successfulStatReplacements": 1,
+    "saveEntries": 24,
+    "headless": true,
+    "report": "repeatable-stat-checks-final.json",
+    "compileErrors": [],
+    "managedExceptions": [],
+    "engineErrorLines": [
+      "[Licensing::Module] Error: Access token is unavailable; failed to update"
+    ]
+  },
+  "regression": {
+    "campaign": 433,
+    "items": 120,
+    "hub": 27,
+    "descriptionAndHPBoundary": 332,
+    "sourceLinkedMath": 6216,
+    "assets": 206,
+    "nodeAuditTests": 26,
+    "compileErrors": [],
+    "managedExceptions": [],
+    "orchestratorStatus": "REVIEW_REQUIRED",
+    "engineErrorLines": [
+      {
+        "run": "campaign",
+        "lines": [
+          "[Licensing::Module] Error: Access token is unavailable; failed to update"
+        ]
+      },
+      {
+        "run": "items",
+        "lines": [
+          "[Licensing::Module] Error: Access token is unavailable; failed to update"
+        ]
+      },
+      {
+        "run": "hub",
+        "lines": [
+          "[Licensing::Module] Error: Access token is unavailable; failed to update"
+        ]
+      },
+      {
+        "run": "description",
+        "lines": [
+          "[Licensing::Module] Error: Access token is unavailable; failed to update"
+        ]
+      },
+      {
+        "run": "repeatable-stats",
+        "lines": [
+          "[Licensing::Module] Error: Access token is unavailable; failed to update"
+        ]
+      }
+    ],
+    "evidence": "unity-first/unity-run-summary.json"
+  },
+  "knownUnchangedLimitations": [
+    "Overheat radius has no numeric description: Hub 2.5 versus code 4 retained",
+    "Other-category interaction policies E02-E07 not resolved by W1",
+    "Headless execution does not validate visual layout or icon legibility",
+    "Reward exhaustion remains owned-ID based; seen-once policy not adopted"
+  ],
+  "localDocumentLinksChecked": 70,
+  "files": {
+    "repeatable-stat-checks-final.json": "f12d45579dbe6a7dd7845e56be2dde0b7f2693912a77b5930e69a1b0bc25431d",
+    "change-integrity.json": "b7f76c27518eebe6bfecaa9e382c5fe0379cdb89fe00a0326d53247325270b27",
+    "../IMPLEMENTATION_DIRECTION_2026-11-15.md": "3bde7e69f7a3e27351c3a4e391815b7e694e90b7be3ce0f1c829e51f9e4716ec",
+    "../ITEM_CODE_STRUCTURE_AND_ROLLOUT_2026-11-15.md": "6fc323e413db74d587c4e8d119d8b08efcfa289dc098b84dcbec278acc79fdc6",
+    "../ITEM_REVIEW_2026-11-15.md": "91c0a89e16cc506c46f608c0c9e35705f328316913559c10e4a63b910fdf0367",
+    "../ITEM_INTERACTION_DESIGN_2026-11-15.md": "fe0be7bf851f637e34672a70ff0e6be6543d502c01b7cd55a9e9d49b271ca479",
+    "RESULTS.md": "2cb47b26b321010608256c01541722bd58b3f7bc5c9621552b725000ee1152f2",
+    "../../../Tools/ItemBaselineUnity/README.md": "2bd07c3824cd4471a7ec9c91f1f3902808dd6d3d4c21e29d35a45eb9d334662f",
+    "../../../Tools/ItemBaselineChecks/README.md": "ac87c8c4f4d5324fd7baa537a3bdd630540ad657d2b493c44bec6164eed93dfd",
+    "../../../Tools/ItemBaselineUnity/RepeatableStatItemChecks.cs": "8b9f1b97dfeac1ef6d60063a73d6c6c13eb9e02f34793a66385fbfbe5be1be06"
+  },
+  "independentReview": "PASS: production changes, current eight-item semantics, final runtime evidence and report scope reviewed; no outstanding findings."
+}

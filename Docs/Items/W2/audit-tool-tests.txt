@@ -1,0 +1,40 @@
+✔ comment lexer preserves strings and source line count (1.059542ms)
+✔ separate attributes retain actual declaration line, not Header line (0.156833ms)
+✔ numeric literals include exponent/sign but never execute expressions (0.168917ms)
+✔ unsupported initializer is fatal rather than silently skipped (0.056875ms)
+✔ empty or duplicate fields are rejected (0.076792ms)
+✔ script GUID must exist exactly once and be valid (0.12725ms)
+✔ component selection uses script GUID and component class, not class-name text (0.136875ms)
+✔ direct serialized difference, explicit default equality, missing candidate are distinguished (0.222459ms)
+✔ malformed or duplicate YAML values cannot turn into clean comparison (0.112667ms)
+✔ Unity quoted strings decode unicode,hex,wrapped lines,escaped slash correctly (0.199209ms)
+✔ catalog parser retains exact text and repeatability metadata (0.743209ms)
+✔ catalog partial parse and duplicate IDs are fatal (0.123417ms)
+✔ optional piercing catalog records tier inputs but never fabricates generated descriptions (1.057125ms)
+✔ piercing catalog input remains optional only for definitions without that dependency (0.178583ms)
+✔ piercing reward defaults come from the matching constructor only (0.295125ms)
+✔ unsupported piercing inputs cannot disappear from a partial parse (0.89725ms)
+✔ duplicate family tiers and cross-catalog IDs fail rather than shadowing existing entries (0.204917ms)
+✔ generated piercing descriptions retain unavailable evidence through Awake inference (0.185792ms)
+✔ serialized manager entry boundaries do not consume following root fields (0.290875ms)
+✔ serialized field-looking text in strings is not a declaration (0.060334ms)
+✔ unknown serialized entries stop incomplete Awake inference rather than disappearing (0.068125ms)
+✔ Awake inference preserves serialized identity/name/order and adds only missing templates (0.050333ms)
+✔ W1 typed constructor captures inputs without pretending to execute Description (0.050709ms)
+✔ W1 explicit mode and disabled rewards preserve false rather than defaulting true (0.03275ms)
+✔ omitted W1 arguments use observed constructor defaults, never guessed booleans (0.091917ms)
+✔ unrelated method defaults cannot fill omitted W1 constructor arguments (0.045125ms)
+✔ legacy and generated definitions retain source order and distinct evidence (0.069542ms)
+✔ W1 malformed flags, unknown arguments, and computed inputs are not silently skipped (0.672375ms)
+✔ duplicate IDs across old and new constructor shapes are rejected (0.074958ms)
+✔ generated null descriptions are unavailable, not equal or unequal text (0.051167ms)
+✔ Awake inference carries generated-description availability for both stored and appended entries (0.074042ms)
+✔ Markdown exposes generated text gaps rather than rendering them as empty or false mismatches (0.160708ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 32
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 86.360875

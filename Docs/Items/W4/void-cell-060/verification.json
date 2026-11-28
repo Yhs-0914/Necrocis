@@ -1,0 +1,105 @@
+{
+  "status": "PASS",
+  "dateKST": "2026-11-27",
+  "itemNumber": 60,
+  "id": "void_cell",
+  "unity": "6000.3.9f1",
+  "dedicatedAssertions": 645,
+  "fieldAssertions": 15,
+  "acquisitionOrders": 34,
+  "normalSlotRestores": 8,
+  "configuredChance": 0.2,
+  "rollMatches": 20000,
+  "observedProcs": 4047,
+  "damageRatio": 0.7,
+  "combinedChannel": {
+    "basicDraws": 3,
+    "primaryBeamContacts": 28,
+    "reservedBeamContacts": 20,
+    "splitChildren": 56,
+    "procSeconds": [
+      0.01666666666666705,
+      0.7666666666666666,
+      1.5166666666666666
+    ]
+  },
+  "priority": [
+    "W: acquired during 052; no child",
+    "Q: acquired during 052; no child",
+    "W: removed during 052; child fired",
+    "Q: removed during 052; child fired"
+  ],
+  "field": {
+    "WAndQAttacks": 21,
+    "children": 3,
+    "damage": [
+      7.0,
+      7.0,
+      7.0
+    ],
+    "seconds": 15.733333587646484
+  },
+  "cardLayout": {
+    "1920x1080": {
+      "lines": 2,
+      "minimumSideMargin": 87.0,
+      "checks": 46
+    },
+    "1366x768": {
+      "lines": 2,
+      "minimumSideMargin": 88.02194213867188,
+      "checks": 46
+    }
+  },
+  "regressionAssertions": {
+    "proliferation050": 872,
+    "sustained": 126,
+    "health": 1156,
+    "piercing-combat": 850,
+    "shield": 1055,
+    "hub-runtime": 27,
+    "description": 401,
+    "pressure059": 1186,
+    "spasm056": 1347,
+    "split-combat": 1900,
+    "overheat052": 542,
+    "reflection": 576,
+    "beam-combat": 4642,
+    "resonance058": 527,
+    "itemReview": 122
+  },
+  "approvedNumericFields": 73,
+  "codeHubFallbackNumericDifferences": 0,
+  "assetChecks": 206,
+  "balanceMathChecks": 6216,
+  "parserChecks": 57,
+  "sourceSHA256": {
+    "Assets/_Project/Art/Generated/FinalBoss/FinalBossPlayerFallback.prefab": "e3a0b06e00fc28c3b49e3d69ac8e60ad6578c226b8018067903594857688df8f",
+    "Assets/_Project/Art/Images/Item/Icon/void_cell.png": "aa4e5d3de9fd02af7f5fda014d81d7a4a1085ef9ccc7f28adbb2e49837afaa36",
+    "Assets/_Project/Scenes/Hub.unity": "90d9e5b0ebf3733db63b9f4bca49c41a37b4516a473e62806b0178685197b7a4",
+    "Assets/_Project/Scripts/Core/Bootstrap/PlayerWorldAdapters.cs": "e74148cfa55f9e9155e7f577b4b09d6e250aa4c23f9a4332bafe8b3db0d30296",
+    "Assets/_Project/Scripts/Core/Contracts/PlayerWorldBindings.cs": "7d92472cd2214afa73e5a5bf40bd66893134b99c4567807eb87194277d4cbc48",
+    "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemAttackEffects.cs": "28ff95942709a9f71b44456771ed00b76fe21d4008ac7b8ee4d5658f8b8dd173",
+    "Assets/_Project/Scripts/Gameplay/Items/Execution/VoidCellTargeting.cs": "8c562cdcac7635ea79563ceca5473e13ad294121eac03ec14892ec8e88a3444d",
+    "Assets/_Project/Scripts/Gameplay/Items/Execution/VoidCellTargeting.cs.meta": "89c3d3dbfb861b442a009e283870d18557c10212ac925ec92c395affe14b2ae8",
+    "Assets/_Project/Scripts/Gameplay/Items/ItemDefinition.cs": "7ae46fae058a162126a033bce7f91112acfd892e16b0d6cacfd64aba3b16b479",
+    "Assets/_Project/Scripts/Gameplay/Items/ItemDescriptionReadModel.cs": "94d40d9feee10b4382646026c1aa9da8490fa87db6be9eb0ba62d0e8e3714df4",
+    "Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.cs": "4e86f7ca9fe4bd5bd73057dff9c4d279d71061a0a560812b5e122eeec21032b6",
+    "Assets/_Project/Scripts/World/Biomes/Runtime/EnemyProjectileWorldQueries.cs": "67a3141cec9ff0ba85584ebb16499bcd2b209aeb27f28d3ad58de62ba3d40e28",
+    "Assets/_Project/Scripts/World/Hub/HubRoom.cs": "937e3575902b4d2b8c3b87d50ce5f9b524c017d1b983ef3ddb87d8ea943130d5",
+    "Tools/ItemBaselineUnity/SplitCombatChecks.cs": "5bc6f10dd4d447965c85754c5b5b7ff26890e191371b25b479b7af01d8427678",
+    "Tools/ItemBaselineUnity/SustainedBeamChecks.cs": "a039c45b70f5769b270ece5169cee443a2e7f0182f6b9e94c0442425057d100a",
+    "Tools/ItemBaselineUnity/VoidCellFieldChecks.cs": "ea233956d99f066ae51b5b55ecdc0a9530885d5e16aeeb315469efeeebcd258b",
+    "Tools/ItemBaselineUnity/VoidCellItemChecks.cs": "116251c80bef8910bbd1f974a392a4b9225ff7abca7b4e272d16ec2455fa25b8"
+  },
+  "artifactsSHA256": {
+    "1366x768/inventory.png": "84390afa840d096b054e6d2944c6f4e4e3c157113e39133f2f03eda2e12bc2c3",
+    "1366x768/selection.png": "1cf88df7f73ca82c209b968d6216eb4f9cf1fc1bd56f844e32d543d6f66fbd11",
+    "1920x1080/inventory.png": "1c3bc54d635821f24fc3d6c6ac36b2b1fd213ce661768d7501df4a99d3520ca0",
+    "1920x1080/selection.png": "14c172928ac8b7e4599f0a54657391801eb85690db31b1085ec4a7da10213577",
+    "card.png": "7ec4f7f61edebd6c393f06029af957883611b2d4677fecb6550de8d9a31a01d8",
+    "field.mp4": "9388c56d168dd75da3339bf8d025ffcd3302faeeca16a3bf70a406a687955c3b",
+    "void-cell.gif": "ed46a3968d348d71272a247eadff3696ff8b27afd695058344b064c4fcee3d8c"
+  },
+  "consoleErrors": []
+}

@@ -1,0 +1,9 @@
+  복원할 프로젝트를 확인하는 중...
+  복원할 모든 프로젝트가 최신 상태입니다.
+  BalanceChecks -> /Users/kjh/local_dev/Necrocis-item-plan/Tools/BalanceChecks/bin/Debug/net10.0/BalanceChecks.dll
+
+빌드했습니다.
+    경고 0개
+    오류 0개
+
+경과 시간: 00:00:01.39

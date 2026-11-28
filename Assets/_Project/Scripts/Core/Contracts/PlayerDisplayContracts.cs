@@ -41,7 +41,6 @@ namespace Necrocis
         int MaxItemSlots {get;}
         bool IsRestoringSavedItems {get;}
         IReadOnlyList<IInventoryItemView> AcquiredItems {get;}
-        bool RemoveItem(string itemId);
         event Action<IInventoryItemView> ItemAcquired;
         event Action<IInventoryItemView> ItemRemoved;
     }

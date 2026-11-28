@@ -1,0 +1,91 @@
+{
+    "status": "MEASURED",
+    "failure": "",
+    "projectRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+    "saveRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first/tmp/sustained-saves-31e8f6a632b540d69b8f4040d29ad859",
+    "graphicsDevice": "Null",
+    "scope": "Read-only pre-change acid measurements: overlapping half damage, removal, refresh lifetime and in-place restore. Measurements do not approve current behavior.",
+    "menuFrame": 6,
+    "hubFrame": 4901,
+    "finalFrame": 5235,
+    "checks": [
+        "actual Hub player exists",
+        "real starter selection resumes gameplay",
+        "controlled base damage100 expected=100 actual=100",
+        "controlled base damage100 expected=100 actual=100",
+        "acquire acidic_rupture None",
+        "baseline has two independently overlapping areas",
+        "controlled base damage100 expected=100 actual=100",
+        "acquire acidic_rupture None",
+        "controlled base damage100 expected=100 actual=100",
+        "acquire acidic_rupture None",
+        "baseline save while area exists: ",
+        "baseline continue: ",
+        "baseline in-place restore: "
+    ],
+    "consoleErrors": [],
+    "captures": [],
+    "cases": [],
+    "acid": [
+        {
+            "name": "two-first-half-damage-ticks",
+            "hp": 50000.0,
+            "remainderA": 0.5,
+            "remainderB": 0.5,
+            "sinceSpawn": 0.0,
+            "sinceRefresh": 0.0,
+            "hits": 2,
+            "areas": 2,
+            "active": false,
+            "sameNextTick": false
+        },
+        {
+            "name": "after-acid-item-removal",
+            "hp": 50000.0,
+            "remainderA": 0.0,
+            "remainderB": 0.0,
+            "sinceSpawn": 0.0,
+            "sinceRefresh": 0.0,
+            "hits": 2,
+            "areas": 2,
+            "active": false,
+            "sameNextTick": false
+        },
+        {
+            "name": "refresh-before-first-tick",
+            "hp": 0.0,
+            "remainderA": 0.0,
+            "remainderB": 0.0,
+            "sinceSpawn": 0.9500000476837158,
+            "sinceRefresh": 0.0,
+            "hits": 0,
+            "areas": 0,
+            "active": true,
+            "sameNextTick": true
+        },
+        {
+            "name": "expiry-after-refresh",
+            "hp": 49998.0,
+            "remainderA": 0.0,
+            "remainderB": 0.0,
+            "sinceSpawn": 4.016666889190674,
+            "sinceRefresh": 3.066666841506958,
+            "hits": 4,
+            "areas": 0,
+            "active": false,
+            "sameNextTick": false
+        },
+        {
+            "name": "after-session-restore",
+            "hp": 0.0,
+            "remainderA": 0.0,
+            "remainderB": 0.0,
+            "sinceSpawn": 0.0,
+            "sinceRefresh": 0.0,
+            "hits": 0,
+            "areas": 1,
+            "active": true,
+            "sameNextTick": false
+        }
+    ]
+}

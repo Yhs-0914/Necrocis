@@ -245,13 +245,24 @@ namespace Necrocis
         public void TakeDamage(float damage, HealthEffectSource source) => TryTakeDamage(damage, source);
         public DamageResult TryTakeDamage(float damage, HealthEffectSource source) => ApplyIncomingDamage(damage, true, source);
 
-        private DamageResult ApplyIncomingDamage(float damage, bool fromPlayer, HealthEffectSource source, bool allowHostSpawn = true)
+        internal DamageResult TakeBasicProjectileDamage(float damage, HealthEffectSource source)
+            => ApplyIncomingDamage(damage, true, source, bodyFlashOnly: true);
+
+        internal DamageResult TakeItemHit(ItemTargetHit hit, HealthEffectSource source, bool bodyFlashOnly = false)
+            => ApplyIncomingDamage(hit.Damage, true, source, bodyFlashOnly: bodyFlashOnly, itemHit: hit);
+
+        private DamageResult ApplyIncomingDamage(float damage, bool fromPlayer, HealthEffectSource source,
+            bool allowHostSpawn = true, bool bodyFlashOnly = false, ItemTargetHit itemHit = default)
         {
             if (IsDead || IsRetiringLifetime || stats == null || damage <= 0f) return DamageResult.Invalid;
             uint expectedGeneration = SpawnGeneration;
-            float finalDamage = fromPlayer ? EnemyCombatCalculator.GetIncomingDamage(damage, statusEffectController) : damage;
+            BasicAttackDamage incoming = itemHit.Amount.Precise ? itemHit.Amount : (BasicAttackDamage)damage;
+            var settled = fromPlayer ? EnemyCombatCalculator.GetIncomingDamage(incoming, statusEffectController) : incoming;
+            float finalDamage = settled.Value;
             if (finalDamage <= 0f) return DamageResult.Invalid;
-            HealthDeltaPreview preview = stats.PreviewDamage(finalDamage, source);
+            HealthDeltaPreview preview = settled.Precise
+                ? stats.PreviewPreciseDamage(settled.LedgerAmount, source)
+                : stats.PreviewDamage(finalDamage, source);
             DamageBlockReason block = damageGate != null ? damageGate.EvaluateDamage(this, finalDamage, preview) : DamageBlockReason.None;
             if (SpawnGeneration != expectedGeneration || !gameObject.activeInHierarchy) return DamageResult.Invalid;
             if (block != DamageBlockReason.None)
@@ -265,7 +276,7 @@ namespace Necrocis
                 return blocked;
             }
             float previousHealth = stats.CurrentHealth;
-            if (!stats.TryApplyDamage(preview, out float appliedDamage)) return DamageResult.Invalid;
+            if (!stats.TryApplyDamageWithEffect(preview, out float appliedDamage, itemHit)) return DamageResult.Invalid;
             if (SpawnGeneration != expectedGeneration || !gameObject.activeInHierarchy)
                 return new DamageResult(true, appliedDamage);
             var result = new DamageResult(true, appliedDamage);
@@ -293,7 +304,9 @@ namespace Necrocis
                 if (appliedDamage > 0f) DamageTaken?.Invoke(this, appliedDamage);
                 if (SpawnGeneration != expectedGeneration || !gameObject.activeInHierarchy) return result;
             }
-            if (appliedDamage > 0f) CombatVfx.PlayEnemyHit(this, appliedDamage, stats.IsDead);
+            // An accepted fractional W hit still flashes the body while its HP remainder accumulates.
+            if (appliedDamage > 0f || bodyFlashOnly)
+                CombatVfx.PlayEnemyHit(this, appliedDamage, stats.IsDead, bodyFlashOnly);
             if (fromPlayer && logDamageToConsole && config != null && !config.isElite)
             {
                 string enemyName = string.IsNullOrWhiteSpace(config.name) ? gameObject.name : config.name;

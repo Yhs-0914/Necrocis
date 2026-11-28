@@ -1,0 +1,373 @@
+{
+  "dateKST": "2026-11-16",
+  "status": "PASS",
+  "errors": [],
+  "scope": "W3split013-015only;nextfamilyuntouched",
+  "userContract": {
+    "dateKST": "2026-11-16",
+    "scope": [
+      "013 split_fragment",
+      "014 split_tissue",
+      "015 radial_tissue"
+    ],
+    "childDamageRatios": [
+      0.2,
+      0.35,
+      0.45
+    ],
+    "childrenPerTrigger": 2,
+    "sideAngleDegrees": 90,
+    "childRangeRatio": 0.65,
+    "userDecisions": {
+      "frequency": "Once per normal projectile lifetime or beam line; no reset on boomerang return",
+      "damageBasis": "Parent nominal damage after pierce/reflux, before target-specific player-item modifiers; not actual HP loss",
+      "childPolicy": "Split-origin children apply damage only: no resplit, own explosion, player-item conditional bonus, execution, poison, bleed, slow or acid on-hit",
+      "snapshot": "Freeze split presence, tier, ratio and source at projectile launch or beam reservation",
+      "beamOrdering": "Preserve current physics-query order for beams011/012;010 retains nearest-one rule"
+    },
+    "preserved": {
+      "childTrajectory": "Existing single-hit/no piercing/reflux/homing/wall-bounce behavior",
+      "rangeBasis": "Normal parent remaining range; beam full passed range",
+      "voidCell": "Distinct appended VoidCellChild tag preserves old conditional/on-hit behavior",
+      "killAndEnemyRules": "Existing Enemy.TakeDamage defense/defeat/XP/general kill-reaction path retained",
+      "beamReservation": "Previous lifecycle cancellation and LIVE count/back/aim rules retained"
+    },
+    "capacityFix": "Pool count10 is warm-up, not gameplay cap; reuse inactive first, grow only required missing slots; prepare two free slots before split pair; not transactional pair reservation"
+  },
+  "enabledSplitIds": [
+    "split_fragment",
+    "split_tissue",
+    "radial_tissue"
+  ],
+  "catalogCount": 74,
+  "unchangedExistingCatalogRows": 71,
+  "existing014IdentityAndRatioPreserved": true,
+  "approved014DescriptionClarified": true,
+  "saveSchema": 2,
+  "inventorySlots": "Unlimited",
+  "tests": {
+    "splitTierAssertions": 35576,
+    "tierScenarioGroups": 24,
+    "acquisitionOrders": 6,
+    "crossFamilyOrders": 54,
+    "mixedSaveOrders": 216,
+    "rewardConfigurations": 64,
+    "fullSessionRestores": 2,
+    "saveInventoryCount": 27,
+    "cardBindings": 3,
+    "splitCombatAssertions": 1750,
+    "combatScenarioGroups": 65,
+    "childObservationRecords": 82,
+    "projectileOrders": 6,
+    "boomerangOrders": 6,
+    "beamOrders": 18,
+    "childPolicyCases": 4,
+    "basisCases": 6,
+    "flightCases": 4,
+    "poolCases": 7,
+    "realDelayedCases": 6,
+    "beamTierAssertions": 8556,
+    "beamCombatAssertions": 3968,
+    "piercingTierAssertions": 1194,
+    "piercingCombatAssertions": 874,
+    "repeatableAssertions": 2818,
+    "reflectionAssertions": 576,
+    "healthUIAssertions": 1156,
+    "descriptionAssertions": 332,
+    "hubAssertions": 27,
+    "itemAssertions": 120,
+    "campaignAssertions": 433,
+    "mathAssertions": 6216,
+    "assetAssertions": 206,
+    "nodeAuditTests": 46,
+    "compileErrors": 0,
+    "managedExceptions": 0,
+    "consoleErrors": 0
+  },
+  "poolFix": {
+    "before": {
+      "status": "FAIL",
+      "failure": "System.InvalidOperationException: Four live parents require eight children; actual children=6\n  at NecrocisEditor.SplitPoolCapacityChecks.Run () [0x001d4] in /Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first/Assets/_Project/Editor/W0/SplitPoolCapacityChecks.cs:52 ",
+      "parents": 4,
+      "children": 6,
+      "finalPoolCount": 10,
+      "capacityApiPresent": false
+    },
+    "after": {
+      "status": "PASS",
+      "failure": "",
+      "parents": 4,
+      "children": 8,
+      "finalPoolCount": 12,
+      "capacityApiPresent": true
+    },
+    "actualGameplay": [
+      {
+        "label": "fourparents-eightchildren",
+        "before": 10,
+        "after": 12,
+        "activeParents": 4,
+        "activeChildren": 8,
+        "activeVoidChildren": 0
+      },
+      {
+        "label": "available-slots-0",
+        "before": 12,
+        "after": 14,
+        "activeParents": 12,
+        "activeChildren": 2,
+        "activeVoidChildren": 0
+      },
+      {
+        "label": "available-slots-1",
+        "before": 14,
+        "after": 15,
+        "activeParents": 13,
+        "activeChildren": 2,
+        "activeVoidChildren": 0
+      },
+      {
+        "label": "available-slots-2",
+        "before": 15,
+        "after": 15,
+        "activeParents": 13,
+        "activeChildren": 2,
+        "activeVoidChildren": 0
+      },
+      {
+        "label": "full-pool-actual-W-and-split",
+        "before": 15,
+        "after": 18,
+        "activeParents": 16,
+        "activeChildren": 2,
+        "activeVoidChildren": 0
+      },
+      {
+        "label": "full-pool-actual-void",
+        "before": 18,
+        "after": 19,
+        "activeParents": 18,
+        "activeChildren": 0,
+        "activeVoidChildren": 1
+      }
+    ],
+    "policy": "Reuseinactivefirst,growmissingdemand;initial10notgameplaycap;notatomicpairreservation"
+  },
+  "reentryFix": "Same-flightrecursivehitsrejectedbeforemutation; firsthitdata captured; newflightgeneration stillvalid",
+  "production": {
+    "baselineFiles": 3177,
+    "unchangedBaselineFiles": 3165,
+    "changed": [
+      {
+        "file": "Assets/_Project/Editor/ItemBalanceReviewChecks.cs",
+        "before": "ae2883f551e1b2b8d8333d1fd1b42799748683b4e9c417c58e1ec327dc999d3f",
+        "after": "a5598ee522ded9ff8230f5f89d76f5c40c61bda9bc71d421516f29a623d141d0"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Core/Pooling/PlayerProjectilePool.cs",
+        "before": "6b29c4bcc34083502b1d6532623b06edb27ea9c49dc9bb7aec862462cb6bd0bb",
+        "after": "7b94971012e745957a025da71d7f9334f228110de0ec061b70e2770ebab96c59"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Items/Execution/IItemOwnershipView.cs",
+        "before": "d0d67aaa0517fd3191b6c6b3929a3188802ebc7132adbc0858aaf4c5da785fdc",
+        "after": "6cf631bd8c09cab1ff10c13addea45eebed0f244886a2021200579746b5a20ae"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemAttackEffects.cs",
+        "before": "04aa5f6969bf22c8124f9fa9d14734b2f1ad81f673d344b5ade5f64730b2425d",
+        "after": "da2af0282c650815c8b3016b54dc367a9ceafeab6994e132c116c67e080d9bdd"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemOwnershipTransitions.cs",
+        "before": "7f5189f0e1c90745e7051eea3c62de09491705b1cb0d6aebcb8c3e458d544256",
+        "after": "0258cd7cbee1d09630d56a5db8e8db373aa201e437a92e8bd0c178b7fe3a965c"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Items/ItemDefinition.cs",
+        "before": "f8cdb4705cbfb4be749a9a899bd50722b26e6a0c140ba91c66e77a48e93f19ac",
+        "after": "2f736bd1fec6f318abe63c6ea617f66b54794f9f0af44025a327a59fcefde451"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Items/ItemDescriptionReadModel.cs",
+        "before": "2b754bc2055d8a0a7869c2b818113f8ee127f8551f27c745155adb6d46d281ff",
+        "after": "8265e4fcf253f1132552614dd57e8e17232d7bdf4ed86c9e344735f9f2a1e3c5"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Items/ItemTierCatalog.cs",
+        "before": "e1150550d14663912957844fc6cbe21e05dbaf3ba8cd388cec7d2150dc75eacc",
+        "after": "330e84d29fa9b4a1bd239ebee4e0eb53f5333d5c0f6eb40506c1baa32c107546"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.cs",
+        "before": "7272885b43b0abe43cbdfcbe986fe02188d664eab5374b7009f96ccd2d0542f9",
+        "after": "6a421ab899daf17fbedaf6576e322562d9089685e865a3523f4f044a164b56fe"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Player/Combat/BasicAttackItemEffects.cs",
+        "before": "cdc17e13d4de0b99ba5946b45f240e95be19bbaf8ad42d11de7a0a76ffdc60be",
+        "after": "e41982cd3b84feeeb1335c489f3714afab75f149d55ab85856f0c1e6d33b8a03"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Player/Combat/PlayerAttack.cs",
+        "before": "409745e0dd09fefd706a740ac8d5a86bb087e737c71b95edd85df7130bb31ee4",
+        "after": "98331e36080bad4c3eefee032db7925faad1f1d5d0907fbcb2fbfc0d358ff8a7"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Player/Combat/Projectile.cs",
+        "before": "7ebe82c26230e35ce0d8a7a119674fadf1d782fe0b6e9bf1328b2b5a7d36f4c6",
+        "after": "b397a25969417f5b7788682558a3f44b1df6b5350607cc4184b02070573123f0"
+      }
+    ],
+    "added": [
+      {
+        "file": "Assets/Resources/ItemIcons/radial_tissue.png",
+        "sha256": "7917a94d9b1532cf37366ddd2b585fb2298d2aaa243542ef7537b263a0423a88"
+      },
+      {
+        "file": "Assets/Resources/ItemIcons/radial_tissue.png.meta",
+        "sha256": "17df5ba2f7d830ea59acd95f0dfb38ef4abd9eda62f5cfe528664866c330377a"
+      },
+      {
+        "file": "Assets/Resources/ItemIcons/split_fragment.png",
+        "sha256": "85e9d7679b1e1ec4df91f6756d995acd3c3b4f7c2c8ef1d278ac72c4bf95a537"
+      },
+      {
+        "file": "Assets/Resources/ItemIcons/split_fragment.png.meta",
+        "sha256": "f7bafbbfb8a548802af50d48338a71f598763b122c6ad0c1dcea05bb3b9e0bf2"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Items/SplitItemCatalog.cs",
+        "sha256": "1226c3f6ce4f07b796508bf467586ed47d84042851ceb4ee8a31205192f8b7df"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Items/SplitItemCatalog.cs.meta",
+        "sha256": "220616d0f62c08ffb3624c5810fba9a5d1fdbad2a3b77332565ed47b20745dd7"
+      }
+    ],
+    "allTestedAssetsMatch": true,
+    "scenesPrefabsExistingArtAndSaveSchemaUnchanged": true
+  },
+  "iconBindings": [
+    "Assets/Resources/ItemIcons/split_fragment.png",
+    "Assets/_Project/Art/Images/Item/Icon/split_tissue.png",
+    "Assets/Resources/ItemIcons/radial_tissue.png"
+  ],
+  "headless": true,
+  "visualQA": false,
+  "engineErrorLines": [
+    {
+      "run": "split-tiers",
+      "message": "[Licensing::Module] Error: Access token is unavailable; failed to update"
+    },
+    {
+      "run": "split-combat",
+      "message": "[Licensing::Module] Error: Access token is unavailable; failed to update"
+    },
+    {
+      "run": "split-pool",
+      "message": "[Licensing::Module] Error: Access token is unavailable; failed to update"
+    },
+    {
+      "run": "beam-tiers",
+      "message": "[Licensing::Module] Error: Access token is unavailable; failed to update"
+    },
+    {
+      "run": "beam-combat",
+      "message": "[Licensing::Module] Error: Access token is unavailable; failed to update"
+    },
+    {
+      "run": "piercing-tiers",
+      "message": "[Licensing::Module] Error: Access token is unavailable; failed to update"
+    },
+    {
+      "run": "piercing-combat",
+      "message": "[Licensing::Module] Error: Access token is unavailable; failed to update"
+    },
+    {
+      "run": "items",
+      "message": "[Licensing::Module] Error: Access token is unavailable; failed to update"
+    },
+    {
+      "run": "repeatable",
+      "message": "[Licensing::Module] Error: Access token is unavailable; failed to update"
+    },
+    {
+      "run": "reflection",
+      "message": "[Licensing::Module] Error: Access token is unavailable; failed to update"
+    },
+    {
+      "run": "health",
+      "message": "[Licensing::Module] Error: Access token is unavailable; failed to update"
+    },
+    {
+      "run": "hub",
+      "message": "[Licensing::Module] Error: Access token is unavailable; failed to update"
+    },
+    {
+      "run": "description",
+      "message": "[Licensing::Module] Error: Access token is unavailable; failed to update"
+    },
+    {
+      "run": "campaign",
+      "message": "[Licensing::Module] Error: Access token is unavailable; failed to update"
+    }
+  ],
+  "knownLimits": [
+    "Controlledcontacts/stats/chance/times;notnaturalflightorvisualQA",
+    "Delayedchildobservationtemporarilycontrolsprimarycollider;gamehasnoparent-targetexclusion",
+    "Enemydefense/defeat/XP/generalkillreactionsretained",
+    "Void/explosionotherderivedpoliciesunchangedoutsideapprovedsplitchildscope",
+    "Oldoverheatcode4/Hub2.5differenceunchanged"
+  ],
+  "independentReview": "PASS: three-familytier/snapshot/childpolicy/reentryreview andactualresult audit; nooutstandingmaterialfindings",
+  "toolHashes": {
+    "SplitTierChecks.cs": {
+      "source": "0f4982bd074955792663aee309359650fe57485da0c7fe4b9dfb3d13e2d4dbfd",
+      "tested": "0f4982bd074955792663aee309359650fe57485da0c7fe4b9dfb3d13e2d4dbfd"
+    },
+    "SplitCombatChecks.cs": {
+      "source": "6c0310e4f222c37a756da1b4e0c6339a24367fe277269be639079eca1be625e1",
+      "tested": "6c0310e4f222c37a756da1b4e0c6339a24367fe277269be639079eca1be625e1"
+    },
+    "SplitPoolCapacityChecks.cs": {
+      "source": "c531033c0075fcfc40efeb884920a2571db31b4fe8c4f4fecd8c2cf96f5cf2e6",
+      "tested": "c531033c0075fcfc40efeb884920a2571db31b4fe8c4f4fecd8c2cf96f5cf2e6"
+    }
+  },
+  "localDocumentLinksChecked": 90,
+  "files": {
+    "RESULTS.md": "08140dfbe43564477343dc30b5ed13f6fd1825db2c17935fe501ebba3882d44f",
+    "../../IMPLEMENTATION_DIRECTION_2026-11-15.md": "e38fbc03f4a073451c3d4bb20f87c3bb83a68e42c400ac4038cbef725f56a1cd",
+    "../../ITEM_CODE_STRUCTURE_AND_ROLLOUT_2026-11-15.md": "083d58c6d9ad6d66e4809cd1d68f329d6efb51ecba31c14879c40d232d4bb428",
+    "../../ITEM_REVIEW_2026-11-15.md": "710ffa8d95e6ea12f8a67141fa21ffdb1e59b02e5efda37e9b7536b3c241acf3",
+    "../../ITEM_INTERACTION_DESIGN_2026-11-15.md": "e5981c3454ec635ee9774dc939ab55dc9a9a1fd705302363b376bfe5ef2bf441",
+    "../../../../Tools/ItemBaselineUnity/README.md": "e4e610b006f17d54fb6bc70c290d5a775a4485a3c926e13114c8c30c4cd99c49",
+    "../../../../Tools/ItemBaselineChecks/README.md": "f6512b54ff664a95eb94bdff1abc0c7d55b974593c4018a00ff1f684d2ff0241",
+    "final/beam-combat.json": "3eef5344da391ac5cf3a7b9e47b6dbc4086736a01eac9374eb527717e59319b1",
+    "final/beam-tiers.json": "fce57f9c3c9968e2fbe241930d89d78af38222ff560e90882860b45d3d6b9ff7",
+    "final/campaign-checks.txt": "50497251611768c5dc1ebc13d599d57146eb5fb0e554e71250027089c9ff55ab",
+    "final/description.json": "c00e461b637968f10691f864836b253e79ef118ba0d01b8282fe8c8fd0333a19",
+    "final/health.json": "e214763aed1d142a9a53538934eaf8ff0e938af97391f5470cb1adfcb05306d1",
+    "final/hub-runtime.json": "82707d2f5ddd15c0c496a28876ff20271ec2ee2fe2fd4814dd0c3355ca351bcb",
+    "final/items-checks.txt": "4df2c045df2513c038ea68a08d9d091fe4e3b3a176afa20ac9c98379cc03ecb5",
+    "final/piercing-combat.json": "f309bb6cb4d48e60dcf0799ecafeab53d2196e3cc965e5ed75784687f621addc",
+    "final/piercing-tiers.json": "75ce3986798ff075c174b49f4c0ccc521ce72e2e815656f0ca3782a8c5b44b2d",
+    "final/reflection.json": "8e0ffa8ae440eb28965027a1bcd3c891482574e44b515314cee1437a2248822f",
+    "final/repeatable.json": "0bbf7c54251f6a918c2cf4d00715733fa700f1fac5ea8bccf0fd08e331878500",
+    "final/split-combat.json": "fef381af02645cf7242ba6140608dd46218132892124251600717215b0982be5",
+    "final/split-pool.json": "971f06049a3bb39d717473134437c026c0c3bd05ef7d23d0b3768c917be9dce8",
+    "final/split-tiers.json": "ba801cf95d35254407d134ddc530c4d768765ef8e5f10e290b689ba4d2743144",
+    "final/unity-run-summary.json": "d3984f54dea4b90b2f94c4115c92d9ffb0c250a3ab6c3009bc3d843952c09714",
+    "approved-contract.json": "c58b87c5879e338abcc4456e9591f6127fa4220f14c2aeab8ea217c724964825",
+    "description-map.json": "86b38e929297d4cbcf778caa1a3068c40fec67abd029f7d1f3fdfabe4359eae6",
+    "icon-import.json": "09cbafd3f08d724f3fcef7c3f9503c3899407e1b7d92fe09e3e43b3cd95dec9d",
+    "pool-before/result.json": "6ced431442e77adcdc383665c0dc6b9894653fc31dc075023aa20b1c337eea65",
+    "pool-before/baseline-assets-verified.json": "dee5a8f8f55d1fa26a0fb54dae7f28bd55fc466e73cec368e393532186c8925e",
+    "harness/math_checks.json": "6a003be2b5e484297443a76000620600308a3519b0a64f9169feeb33d36f70e5",
+    "harness/asset_checks.json": "28cd2d409c182926503411469fa115c69240fee45cd9ce7a633b4d3b9e6857da",
+    "static-baseline.json": "79cf070757f692e5620c5115bb65186362c9da0f1a1cade41f64fffdad34695f",
+    "dotnet-build.txt": "6a6679116c4a369fa72911cc7cb0b08d97b112ab5dbb0ba8092956cd692cec81",
+    "audit-tool-tests.txt": "a53714c4a3d076050685ef1e2a4201a475a11328473eef3b4436302c83aa42ae"
+  }
+}

@@ -1,0 +1,5238 @@
+{
+    "status": "PASS",
+    "failure": "",
+    "unityVersion": "6000.3.9f1",
+    "projectRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+    "saveRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first/tmp/decayField-saves-485a3e20b034454786d2d15f213c8eed",
+    "menuFrame": 6,
+    "hubFrame": 338,
+    "finalFrame": 368,
+    "checks": [
+        "actual MainMenu scene is active",
+        "fresh isolated save has no continue slot",
+        "New Game opens difficulty selection",
+        "Hub advances at least 30 frames",
+        "exactly one active player",
+        "Normal session restoration completed",
+        "open 065 reward",
+        "selected actual 065 reward",
+        "save outside combat in biome ",
+        "actual biome continue ",
+        "offline and out-of-combat time did not advance",
+        "all eight real key presses hit same BCell: Q,W,Q,W,Q,W,Q,W",
+        "actual Q/W damage 0 expected=10 actual=10",
+        "actual Q/W damage 1 expected=10 actual=10",
+        "actual Q/W damage 2 expected=10 actual=10",
+        "actual Q/W damage 3 expected=10 actual=10",
+        "actual Q/W damage 4 expected=10.5 actual=10.5",
+        "actual Q/W damage 5 expected=10.5 actual=10.5",
+        "actual Q/W damage 6 expected=13 actual=13",
+        "actual Q/W damage 7 expected=13 actual=13",
+        "outside radius no progress through save and continue",
+        "still in combat after reaching cap",
+        "native player height"
+    ],
+    "consoleErrors": [],
+    "captures": [],
+    "entryHeightAboveTerrain": -1.999955654144287,
+    "preRoll": 86.0,
+    "firstCap": 540.0,
+    "savedOutside": 88.26666666666667,
+    "restoredOutside": 88.26666666666667,
+    "frames": [
+        {
+            "frame": 0,
+            "elapsed": 86.01666666666667,
+            "seconds": 0.01666666666666572,
+            "distance": 1.6015678644180298,
+            "targetHealth": 1000.0,
+            "combat": true
+        },
+        {
+            "frame": 1,
+            "elapsed": 86.03333333333333,
+            "seconds": 0.03333333333333144,
+            "distance": 1.6015678644180298,
+            "targetHealth": 1000.0,
+            "combat": true
+        },
+        {
+            "frame": 2,
+            "elapsed": 86.05,
+            "seconds": 0.04999999999999716,
+            "distance": 1.6015678644180298,
+            "targetHealth": 1000.0,
+            "combat": true
+        },
+        {
+            "frame": 3,
+            "elapsed": 86.06666666666668,
+            "seconds": 0.06666666666667709,
+            "distance": 1.6015678644180298,
+            "targetHealth": 1000.0,
+            "combat": true
+        },
+        {
+            "frame": 4,
+            "elapsed": 86.08333333333334,
+            "seconds": 0.08333333333334281,
+            "distance": 1.6015678644180298,
+            "targetHealth": 1000.0,
+            "combat": true
+        },
+        {
+            "frame": 5,
+            "elapsed": 86.10000000000001,
+            "seconds": 0.10000000000000853,
+            "distance": 1.6015678644180298,
+            "targetHealth": 1000.0,
+            "combat": true
+        },
+        {
+            "frame": 6,
+            "elapsed": 86.11666666666668,
+            "seconds": 0.11666666666667425,
+            "distance": 1.6015678644180298,
+            "targetHealth": 1000.0,
+            "combat": true
+        },
+        {
+            "frame": 7,
+            "elapsed": 86.13333333333334,
+            "seconds": 0.13333333333333997,
+            "distance": 1.6015678644180298,
+            "targetHealth": 1000.0,
+            "combat": true
+        },
+        {
+            "frame": 8,
+            "elapsed": 86.15,
+            "seconds": 0.15000000000000569,
+            "distance": 1.6015678644180298,
+            "targetHealth": 1000.0,
+            "combat": true
+        },
+        {
+            "frame": 9,
+            "elapsed": 86.16666666666667,
+            "seconds": 0.1666666666666714,
+            "distance": 1.6015678644180298,
+            "targetHealth": 990.0,
+            "combat": true
+        },
+        {
+            "frame": 10,
+            "elapsed": 86.18333333333334,
+            "seconds": 0.18333333333333713,
+            "distance": 1.6015678644180298,
+            "targetHealth": 990.0,
+            "combat": true
+        },
+        {
+            "frame": 11,
+            "elapsed": 86.2,
+            "seconds": 0.20000000000000285,
+            "distance": 1.6015678644180298,
+            "targetHealth": 990.0,
+            "combat": true
+        },
+        {
+            "frame": 12,
+            "elapsed": 86.21666666666667,
+            "seconds": 0.21666666666666857,
+            "distance": 1.6015678644180298,
+            "targetHealth": 990.0,
+            "combat": true
+        },
+        {
+            "frame": 13,
+            "elapsed": 86.23333333333334,
+            "seconds": 0.23333333333333429,
+            "distance": 1.6015678644180298,
+            "targetHealth": 990.0,
+            "combat": true
+        },
+        {
+            "frame": 14,
+            "elapsed": 86.25,
+            "seconds": 0.25,
+            "distance": 1.6015678644180298,
+            "targetHealth": 990.0,
+            "combat": true
+        },
+        {
+            "frame": 15,
+            "elapsed": 86.26666666666667,
+            "seconds": 0.2666666666666657,
+            "distance": 1.6015678644180298,
+            "targetHealth": 990.0,
+            "combat": true
+        },
+        {
+            "frame": 16,
+            "elapsed": 86.28333333333333,
+            "seconds": 0.28333333333333146,
+            "distance": 1.6015678644180298,
+            "targetHealth": 990.0,
+            "combat": true
+        },
+        {
+            "frame": 17,
+            "elapsed": 86.3,
+            "seconds": 0.29999999999999718,
+            "distance": 1.6015678644180298,
+            "targetHealth": 990.0,
+            "combat": true
+        },
+        {
+            "frame": 18,
+            "elapsed": 86.31666666666668,
+            "seconds": 0.3166666666666771,
+            "distance": 1.6015678644180298,
+            "targetHealth": 990.0,
+            "combat": true
+        },
+        {
+            "frame": 19,
+            "elapsed": 86.33333333333334,
+            "seconds": 0.3333333333333428,
+            "distance": 1.6015678644180298,
+            "targetHealth": 990.0,
+            "combat": true
+        },
+        {
+            "frame": 20,
+            "elapsed": 86.35000000000001,
+            "seconds": 0.3500000000000085,
+            "distance": 1.6015678644180298,
+            "targetHealth": 990.0,
+            "combat": true
+        },
+        {
+            "frame": 21,
+            "elapsed": 86.36666666666668,
+            "seconds": 0.36666666666667427,
+            "distance": 1.6015678644180298,
+            "targetHealth": 990.0,
+            "combat": true
+        },
+        {
+            "frame": 22,
+            "elapsed": 86.38333333333334,
+            "seconds": 0.38333333333333999,
+            "distance": 1.6015678644180298,
+            "targetHealth": 990.0,
+            "combat": true
+        },
+        {
+            "frame": 23,
+            "elapsed": 86.4,
+            "seconds": 0.4000000000000057,
+            "distance": 1.6015678644180298,
+            "targetHealth": 990.0,
+            "combat": true
+        },
+        {
+            "frame": 24,
+            "elapsed": 86.41666666666667,
+            "seconds": 0.4166666666666714,
+            "distance": 1.6015678644180298,
+            "targetHealth": 990.0,
+            "combat": true
+        },
+        {
+            "frame": 25,
+            "elapsed": 86.43333333333334,
+            "seconds": 0.4333333333333371,
+            "distance": 1.6015678644180298,
+            "targetHealth": 990.0,
+            "combat": true
+        },
+        {
+            "frame": 26,
+            "elapsed": 86.45,
+            "seconds": 0.45000000000000286,
+            "distance": 1.6015678644180298,
+            "targetHealth": 990.0,
+            "combat": true
+        },
+        {
+            "frame": 27,
+            "elapsed": 86.46666666666667,
+            "seconds": 0.46666666666666858,
+            "distance": 1.6015678644180298,
+            "targetHealth": 990.0,
+            "combat": true
+        },
+        {
+            "frame": 28,
+            "elapsed": 86.48333333333334,
+            "seconds": 0.4833333333333343,
+            "distance": 1.6015678644180298,
+            "targetHealth": 990.0,
+            "combat": true
+        },
+        {
+            "frame": 29,
+            "elapsed": 86.5,
+            "seconds": 0.5,
+            "distance": 1.6015678644180298,
+            "targetHealth": 990.0,
+            "combat": true
+        },
+        {
+            "frame": 30,
+            "elapsed": 86.51666666666667,
+            "seconds": 0.5166666666666657,
+            "distance": 1.6015678644180298,
+            "targetHealth": 990.0,
+            "combat": true
+        },
+        {
+            "frame": 31,
+            "elapsed": 86.53333333333333,
+            "seconds": 0.5333333333333314,
+            "distance": 1.6015678644180298,
+            "targetHealth": 990.0,
+            "combat": true
+        },
+        {
+            "frame": 32,
+            "elapsed": 86.55,
+            "seconds": 0.5499999999999972,
+            "distance": 1.6015678644180298,
+            "targetHealth": 990.0,
+            "combat": true
+        },
+        {
+            "frame": 33,
+            "elapsed": 86.56666666666668,
+            "seconds": 0.5666666666666771,
+            "distance": 1.6015678644180298,
+            "targetHealth": 990.0,
+            "combat": true
+        },
+        {
+            "frame": 34,
+            "elapsed": 86.58333333333334,
+            "seconds": 0.5833333333333428,
+            "distance": 1.6015678644180298,
+            "targetHealth": 990.0,
+            "combat": true
+        },
+        {
+            "frame": 35,
+            "elapsed": 86.60000000000001,
+            "seconds": 0.6000000000000085,
+            "distance": 1.6015678644180298,
+            "targetHealth": 990.0,
+            "combat": true
+        },
+        {
+            "frame": 36,
+            "elapsed": 86.61666666666668,
+            "seconds": 0.6166666666666743,
+            "distance": 1.6015678644180298,
+            "targetHealth": 990.0,
+            "combat": true
+        },
+        {
+            "frame": 37,
+            "elapsed": 86.63333333333334,
+            "seconds": 0.63333333333334,
+            "distance": 1.6015678644180298,
+            "targetHealth": 990.0,
+            "combat": true
+        },
+        {
+            "frame": 38,
+            "elapsed": 86.65,
+            "seconds": 0.6500000000000057,
+            "distance": 1.6015678644180298,
+            "targetHealth": 990.0,
+            "combat": true
+        },
+        {
+            "frame": 39,
+            "elapsed": 86.66666666666667,
+            "seconds": 0.6666666666666714,
+            "distance": 1.6015678644180298,
+            "targetHealth": 990.0,
+            "combat": true
+        },
+        {
+            "frame": 40,
+            "elapsed": 86.68333333333334,
+            "seconds": 0.6833333333333371,
+            "distance": 1.6015678644180298,
+            "targetHealth": 990.0,
+            "combat": true
+        },
+        {
+            "frame": 41,
+            "elapsed": 86.7,
+            "seconds": 0.7000000000000028,
+            "distance": 1.6015678644180298,
+            "targetHealth": 990.0,
+            "combat": true
+        },
+        {
+            "frame": 42,
+            "elapsed": 86.71666666666667,
+            "seconds": 0.7166666666666686,
+            "distance": 1.6015678644180298,
+            "targetHealth": 990.0,
+            "combat": true
+        },
+        {
+            "frame": 43,
+            "elapsed": 86.73333333333334,
+            "seconds": 0.7333333333333343,
+            "distance": 1.6015678644180298,
+            "targetHealth": 990.0,
+            "combat": true
+        },
+        {
+            "frame": 44,
+            "elapsed": 86.75,
+            "seconds": 0.75,
+            "distance": 1.6015678644180298,
+            "targetHealth": 990.0,
+            "combat": true
+        },
+        {
+            "frame": 45,
+            "elapsed": 86.76666666666667,
+            "seconds": 0.7666666666666657,
+            "distance": 1.6015678644180298,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 46,
+            "elapsed": 86.78333333333333,
+            "seconds": 0.7833333333333314,
+            "distance": 1.6015678644180298,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 47,
+            "elapsed": 86.8,
+            "seconds": 0.7999999999999972,
+            "distance": 1.6015678644180298,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 48,
+            "elapsed": 86.81666666666668,
+            "seconds": 0.8166666666666771,
+            "distance": 1.6015678644180298,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 49,
+            "elapsed": 86.83333333333334,
+            "seconds": 0.8333333333333428,
+            "distance": 1.6015678644180298,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 50,
+            "elapsed": 86.85000000000001,
+            "seconds": 0.8500000000000085,
+            "distance": 1.6015678644180298,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 51,
+            "elapsed": 86.86666666666668,
+            "seconds": 0.8666666666666743,
+            "distance": 1.6015678644180298,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 52,
+            "elapsed": 86.88333333333334,
+            "seconds": 0.88333333333334,
+            "distance": 1.6015678644180298,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 53,
+            "elapsed": 86.9,
+            "seconds": 0.9000000000000057,
+            "distance": 1.6015678644180298,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 54,
+            "elapsed": 86.91666666666667,
+            "seconds": 0.9166666666666714,
+            "distance": 1.6015678644180298,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 55,
+            "elapsed": 86.93333333333334,
+            "seconds": 0.9333333333333371,
+            "distance": 1.6015678644180298,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 56,
+            "elapsed": 86.95,
+            "seconds": 0.9500000000000028,
+            "distance": 1.6015678644180298,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 57,
+            "elapsed": 86.96666666666667,
+            "seconds": 0.9666666666666686,
+            "distance": 1.6015678644180298,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 58,
+            "elapsed": 86.98333333333334,
+            "seconds": 0.9833333333333343,
+            "distance": 1.6015678644180298,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 59,
+            "elapsed": 87.0,
+            "seconds": 1.0,
+            "distance": 1.6015678644180298,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 60,
+            "elapsed": 87.01666666666667,
+            "seconds": 1.0166666666666658,
+            "distance": 1.6015678644180298,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 61,
+            "elapsed": 87.03333333333333,
+            "seconds": 1.0333333333333315,
+            "distance": 1.768092393875122,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 62,
+            "elapsed": 87.05,
+            "seconds": 1.0499999999999972,
+            "distance": 1.9346423149108887,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 63,
+            "elapsed": 87.06666666666668,
+            "seconds": 1.066666666666677,
+            "distance": 2.1012115478515627,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 64,
+            "elapsed": 87.08333333333334,
+            "seconds": 1.0833333333333429,
+            "distance": 2.2677958011627199,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 65,
+            "elapsed": 87.10000000000001,
+            "seconds": 1.1000000000000086,
+            "distance": 2.434391975402832,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 66,
+            "elapsed": 87.11666666666668,
+            "seconds": 1.1166666666666743,
+            "distance": 2.6009979248046877,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 67,
+            "elapsed": 87.13333333333334,
+            "seconds": 1.13333333333334,
+            "distance": 2.7676117420196535,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 68,
+            "elapsed": 87.15,
+            "seconds": 1.1500000000000057,
+            "distance": 2.934232234954834,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 69,
+            "elapsed": 87.16666666666667,
+            "seconds": 1.1666666666666715,
+            "distance": 3.100858211517334,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 70,
+            "elapsed": 87.18333333333334,
+            "seconds": 1.1833333333333372,
+            "distance": 3.267488956451416,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 71,
+            "elapsed": 87.2,
+            "seconds": 1.2000000000000029,
+            "distance": 3.4341235160827638,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 72,
+            "elapsed": 87.21666666666667,
+            "seconds": 1.2166666666666686,
+            "distance": 3.6007614135742189,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 73,
+            "elapsed": 87.23333333333334,
+            "seconds": 1.2333333333333343,
+            "distance": 3.7674026489257814,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 74,
+            "elapsed": 87.25,
+            "seconds": 1.25,
+            "distance": 3.9340462684631349,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 75,
+            "elapsed": 87.26666666666667,
+            "seconds": 1.2666666666666658,
+            "distance": 4.100692272186279,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 76,
+            "elapsed": 87.28333333333333,
+            "seconds": 1.2833333333333315,
+            "distance": 4.267340183258057,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 77,
+            "elapsed": 87.3,
+            "seconds": 1.2999999999999972,
+            "distance": 4.433990001678467,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 78,
+            "elapsed": 87.31666666666668,
+            "seconds": 1.316666666666677,
+            "distance": 4.600641250610352,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 79,
+            "elapsed": 87.33333333333334,
+            "seconds": 1.3333333333333429,
+            "distance": 4.767293930053711,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 80,
+            "elapsed": 87.35000000000001,
+            "seconds": 1.3500000000000086,
+            "distance": 4.933948040008545,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 81,
+            "elapsed": 87.36666666666668,
+            "seconds": 1.3666666666666743,
+            "distance": 5.100603103637695,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 82,
+            "elapsed": 87.38333333333334,
+            "seconds": 1.38333333333334,
+            "distance": 5.267259120941162,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 83,
+            "elapsed": 87.4,
+            "seconds": 1.4000000000000057,
+            "distance": 5.4339165687561039,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 84,
+            "elapsed": 87.41666666666667,
+            "seconds": 1.4166666666666715,
+            "distance": 5.600574493408203,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 85,
+            "elapsed": 87.43333333333334,
+            "seconds": 1.4333333333333372,
+            "distance": 5.767233371734619,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 86,
+            "elapsed": 87.45,
+            "seconds": 1.4500000000000029,
+            "distance": 5.933893203735352,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 87,
+            "elapsed": 87.46666666666667,
+            "seconds": 1.4666666666666686,
+            "distance": 6.100553035736084,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 88,
+            "elapsed": 87.48333333333334,
+            "seconds": 1.4833333333333343,
+            "distance": 6.267214298248291,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 89,
+            "elapsed": 87.5,
+            "seconds": 1.5,
+            "distance": 6.433875560760498,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 90,
+            "elapsed": 87.51666666666667,
+            "seconds": 1.5166666666666658,
+            "distance": 6.600537300109863,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 91,
+            "elapsed": 87.53333333333333,
+            "seconds": 1.5333333333333315,
+            "distance": 6.767199993133545,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 92,
+            "elapsed": 87.55,
+            "seconds": 1.5499999999999972,
+            "distance": 6.933862686157227,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 93,
+            "elapsed": 87.56666666666668,
+            "seconds": 1.566666666666677,
+            "distance": 7.100525856018066,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 94,
+            "elapsed": 87.58333333333334,
+            "seconds": 1.5833333333333429,
+            "distance": 7.2671895027160648,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 95,
+            "elapsed": 87.60000000000001,
+            "seconds": 1.6000000000000086,
+            "distance": 7.433853626251221,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 96,
+            "elapsed": 87.61666666666668,
+            "seconds": 1.6166666666666743,
+            "distance": 7.600518226623535,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 97,
+            "elapsed": 87.63333333333334,
+            "seconds": 1.63333333333334,
+            "distance": 7.76718282699585,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 98,
+            "elapsed": 87.65,
+            "seconds": 1.6500000000000057,
+            "distance": 7.933847904205322,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 99,
+            "elapsed": 87.66666666666667,
+            "seconds": 1.6666666666666715,
+            "distance": 8.100513458251954,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 100,
+            "elapsed": 87.68333333333334,
+            "seconds": 1.6833333333333372,
+            "distance": 8.267178535461426,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 101,
+            "elapsed": 87.7,
+            "seconds": 1.7000000000000029,
+            "distance": 8.433844566345215,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 102,
+            "elapsed": 87.71666666666667,
+            "seconds": 1.7166666666666686,
+            "distance": 8.600510597229004,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 103,
+            "elapsed": 87.73333333333334,
+            "seconds": 1.7333333333333343,
+            "distance": 8.767176628112793,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 104,
+            "elapsed": 87.75,
+            "seconds": 1.75,
+            "distance": 8.933842658996582,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 105,
+            "elapsed": 87.76666666666667,
+            "seconds": 1.7666666666666658,
+            "distance": 9.100509643554688,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 106,
+            "elapsed": 87.78333333333333,
+            "seconds": 1.7833333333333315,
+            "distance": 9.267176628112793,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 107,
+            "elapsed": 87.8,
+            "seconds": 1.7999999999999972,
+            "distance": 9.433843612670899,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 108,
+            "elapsed": 87.81666666666668,
+            "seconds": 1.816666666666677,
+            "distance": 9.600510597229004,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 109,
+            "elapsed": 87.83333333333334,
+            "seconds": 1.8333333333333429,
+            "distance": 9.76717758178711,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 110,
+            "elapsed": 87.85000000000001,
+            "seconds": 1.8500000000000086,
+            "distance": 9.933845520019532,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 111,
+            "elapsed": 87.86666666666668,
+            "seconds": 1.8666666666666743,
+            "distance": 10.100513458251954,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 112,
+            "elapsed": 87.88333333333334,
+            "seconds": 1.88333333333334,
+            "distance": 10.267180442810059,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 113,
+            "elapsed": 87.9,
+            "seconds": 1.9000000000000057,
+            "distance": 10.43384838104248,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 114,
+            "elapsed": 87.91666666666667,
+            "seconds": 1.9166666666666715,
+            "distance": 10.600516319274903,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 115,
+            "elapsed": 87.93333333333334,
+            "seconds": 1.9333333333333372,
+            "distance": 10.767184257507325,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 116,
+            "elapsed": 87.95,
+            "seconds": 1.9500000000000029,
+            "distance": 10.933853149414063,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 117,
+            "elapsed": 87.96666666666667,
+            "seconds": 1.9666666666666686,
+            "distance": 11.100521087646485,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 118,
+            "elapsed": 87.98333333333334,
+            "seconds": 1.9833333333333343,
+            "distance": 11.267189979553223,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 119,
+            "elapsed": 88.0,
+            "seconds": 2.0,
+            "distance": 11.433857917785645,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 120,
+            "elapsed": 88.01666666666667,
+            "seconds": 2.0166666666666659,
+            "distance": 11.600526809692383,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 121,
+            "elapsed": 88.03333333333333,
+            "seconds": 2.0333333333333316,
+            "distance": 11.767195701599121,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 122,
+            "elapsed": 88.05,
+            "seconds": 2.049999999999997,
+            "distance": 11.93386459350586,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 123,
+            "elapsed": 88.06666666666668,
+            "seconds": 2.066666666666677,
+            "distance": 12.100533485412598,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 124,
+            "elapsed": 88.08333333333334,
+            "seconds": 2.083333333333343,
+            "distance": 12.267202377319336,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 125,
+            "elapsed": 88.10000000000001,
+            "seconds": 2.1000000000000087,
+            "distance": 12.433871269226075,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 126,
+            "elapsed": 88.11666666666668,
+            "seconds": 2.1166666666666744,
+            "distance": 12.600540161132813,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 127,
+            "elapsed": 88.13333333333334,
+            "seconds": 2.13333333333334,
+            "distance": 12.76720905303955,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 128,
+            "elapsed": 88.15,
+            "seconds": 2.1500000000000059,
+            "distance": 12.933878898620606,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 129,
+            "elapsed": 88.16666666666667,
+            "seconds": 2.1666666666666716,
+            "distance": 13.100547790527344,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 130,
+            "elapsed": 88.18333333333334,
+            "seconds": 2.183333333333337,
+            "distance": 13.267217636108399,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 131,
+            "elapsed": 88.2,
+            "seconds": 2.200000000000003,
+            "distance": 13.433886528015137,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 132,
+            "elapsed": 88.21666666666667,
+            "seconds": 2.2166666666666687,
+            "distance": 13.600556373596192,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 133,
+            "elapsed": 88.23333333333334,
+            "seconds": 2.2333333333333345,
+            "distance": 13.76722526550293,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 134,
+            "elapsed": 88.25,
+            "seconds": 2.25,
+            "distance": 13.933895111083985,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 135,
+            "elapsed": 88.26666666666667,
+            "seconds": 2.2666666666666659,
+            "distance": 14.100564956665039,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 136,
+            "elapsed": 88.26666666666667,
+            "seconds": 2.2833333333333316,
+            "distance": 14.267234802246094,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 137,
+            "elapsed": 88.26666666666667,
+            "seconds": 2.299999999999997,
+            "distance": 14.433904647827149,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 138,
+            "elapsed": 88.26666666666667,
+            "seconds": 2.316666666666677,
+            "distance": 14.600574493408204,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 139,
+            "elapsed": 88.26666666666667,
+            "seconds": 2.333333333333343,
+            "distance": 14.767244338989258,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 140,
+            "elapsed": 88.26666666666667,
+            "seconds": 2.3500000000000087,
+            "distance": 14.933914184570313,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 141,
+            "elapsed": 88.26666666666667,
+            "seconds": 2.3666666666666744,
+            "distance": 15.100584030151368,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 142,
+            "elapsed": 88.26666666666667,
+            "seconds": 2.38333333333334,
+            "distance": 15.267253875732422,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 143,
+            "elapsed": 88.26666666666667,
+            "seconds": 2.4000000000000059,
+            "distance": 15.433923721313477,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 144,
+            "elapsed": 88.26666666666667,
+            "seconds": 2.4166666666666716,
+            "distance": 15.600593566894532,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 145,
+            "elapsed": 88.26666666666667,
+            "seconds": 2.433333333333337,
+            "distance": 15.767263412475586,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 146,
+            "elapsed": 88.26666666666667,
+            "seconds": 2.450000000000003,
+            "distance": 15.933934211730957,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 147,
+            "elapsed": 88.26666666666667,
+            "seconds": 2.4666666666666687,
+            "distance": 16.100603103637697,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 148,
+            "elapsed": 88.26666666666667,
+            "seconds": 2.4833333333333345,
+            "distance": 16.267274856567384,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 149,
+            "elapsed": 88.26666666666667,
+            "seconds": 2.5,
+            "distance": 16.433944702148439,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 150,
+            "elapsed": 88.26666666666667,
+            "seconds": 2.5166666666666659,
+            "distance": 16.600614547729493,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 151,
+            "elapsed": 88.26666666666667,
+            "seconds": 2.5333333333333316,
+            "distance": 16.767284393310548,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 152,
+            "elapsed": 88.26666666666667,
+            "seconds": 2.549999999999997,
+            "distance": 16.9339542388916,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 153,
+            "elapsed": 88.26666666666667,
+            "seconds": 2.566666666666677,
+            "distance": 17.10062599182129,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 154,
+            "elapsed": 88.26666666666667,
+            "seconds": 2.583333333333343,
+            "distance": 17.267295837402345,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 155,
+            "elapsed": 88.26666666666667,
+            "seconds": 2.6000000000000087,
+            "distance": 17.4339656829834,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 156,
+            "elapsed": 88.26666666666667,
+            "seconds": 2.6166666666666744,
+            "distance": 17.600635528564454,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 157,
+            "elapsed": 88.26666666666667,
+            "seconds": 2.63333333333334,
+            "distance": 17.76730728149414,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 158,
+            "elapsed": 88.26666666666667,
+            "seconds": 2.6500000000000059,
+            "distance": 17.933977127075197,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 159,
+            "elapsed": 88.26666666666667,
+            "seconds": 2.6666666666666716,
+            "distance": 18.10064697265625,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 160,
+            "elapsed": 88.26666666666667,
+            "seconds": 2.683333333333337,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 161,
+            "elapsed": 88.26666666666667,
+            "seconds": 2.700000000000003,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 162,
+            "elapsed": 88.26666666666667,
+            "seconds": 2.7166666666666687,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 163,
+            "elapsed": 88.26666666666667,
+            "seconds": 2.7333333333333345,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 164,
+            "elapsed": 88.26666666666667,
+            "seconds": 2.75,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 165,
+            "elapsed": 88.26666666666667,
+            "seconds": 2.7666666666666659,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 166,
+            "elapsed": 88.26666666666667,
+            "seconds": 2.7833333333333316,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 167,
+            "elapsed": 88.26666666666667,
+            "seconds": 2.799999999999997,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 168,
+            "elapsed": 88.26666666666667,
+            "seconds": 2.816666666666677,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 169,
+            "elapsed": 88.26666666666667,
+            "seconds": 2.833333333333343,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 170,
+            "elapsed": 88.26666666666667,
+            "seconds": 2.8500000000000087,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 171,
+            "elapsed": 88.26666666666667,
+            "seconds": 2.8666666666666744,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 172,
+            "elapsed": 88.26666666666667,
+            "seconds": 2.88333333333334,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 173,
+            "elapsed": 88.26666666666667,
+            "seconds": 2.9000000000000059,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 174,
+            "elapsed": 88.26666666666667,
+            "seconds": 2.9166666666666716,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 175,
+            "elapsed": 88.26666666666667,
+            "seconds": 2.933333333333337,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 176,
+            "elapsed": 88.26666666666667,
+            "seconds": 2.950000000000003,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 177,
+            "elapsed": 88.26666666666667,
+            "seconds": 2.9666666666666687,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 178,
+            "elapsed": 88.26666666666667,
+            "seconds": 2.9833333333333345,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 179,
+            "elapsed": 88.26666666666667,
+            "seconds": 3.0,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 180,
+            "elapsed": 88.26666666666667,
+            "seconds": 3.0166666666666659,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 181,
+            "elapsed": 88.26666666666667,
+            "seconds": 3.0333333333333316,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 182,
+            "elapsed": 88.26666666666667,
+            "seconds": 3.049999999999997,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 183,
+            "elapsed": 88.26666666666667,
+            "seconds": 3.066666666666677,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 184,
+            "elapsed": 88.26666666666667,
+            "seconds": 3.083333333333343,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 185,
+            "elapsed": 88.26666666666667,
+            "seconds": 3.1000000000000087,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 186,
+            "elapsed": 88.26666666666667,
+            "seconds": 3.1166666666666744,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 187,
+            "elapsed": 88.26666666666667,
+            "seconds": 3.13333333333334,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 188,
+            "elapsed": 88.26666666666667,
+            "seconds": 3.1500000000000059,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 189,
+            "elapsed": 88.26666666666667,
+            "seconds": 3.1666666666666716,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 190,
+            "elapsed": 88.26666666666667,
+            "seconds": 3.183333333333337,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 191,
+            "elapsed": 88.26666666666667,
+            "seconds": 3.200000000000003,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 192,
+            "elapsed": 88.26666666666667,
+            "seconds": 3.2166666666666687,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 193,
+            "elapsed": 88.26666666666667,
+            "seconds": 3.2333333333333345,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 194,
+            "elapsed": 88.26666666666667,
+            "seconds": 3.25,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 195,
+            "elapsed": 88.26666666666667,
+            "seconds": 3.2666666666666659,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 196,
+            "elapsed": 88.26666666666667,
+            "seconds": 3.2833333333333316,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 197,
+            "elapsed": 88.26666666666667,
+            "seconds": 3.299999999999997,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 198,
+            "elapsed": 88.26666666666667,
+            "seconds": 3.316666666666677,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 199,
+            "elapsed": 88.26666666666667,
+            "seconds": 3.333333333333343,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 200,
+            "elapsed": 88.26666666666667,
+            "seconds": 3.3500000000000087,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 201,
+            "elapsed": 88.26666666666667,
+            "seconds": 3.3666666666666744,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 202,
+            "elapsed": 88.26666666666667,
+            "seconds": 3.38333333333334,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 203,
+            "elapsed": 88.26666666666667,
+            "seconds": 3.4000000000000059,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 204,
+            "elapsed": 88.26666666666667,
+            "seconds": 3.4166666666666716,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 205,
+            "elapsed": 88.26666666666667,
+            "seconds": 3.433333333333337,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 206,
+            "elapsed": 88.26666666666667,
+            "seconds": 3.450000000000003,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 207,
+            "elapsed": 88.26666666666667,
+            "seconds": 3.4666666666666687,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 208,
+            "elapsed": 88.26666666666667,
+            "seconds": 3.4833333333333345,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 209,
+            "elapsed": 88.26666666666667,
+            "seconds": 3.5,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 210,
+            "elapsed": 88.26666666666667,
+            "seconds": 3.5166666666666659,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 211,
+            "elapsed": 88.26666666666667,
+            "seconds": 3.5333333333333316,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 212,
+            "elapsed": 88.26666666666667,
+            "seconds": 3.549999999999997,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 213,
+            "elapsed": 88.26666666666667,
+            "seconds": 3.566666666666677,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 214,
+            "elapsed": 88.26666666666667,
+            "seconds": 3.583333333333343,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 215,
+            "elapsed": 88.26666666666667,
+            "seconds": 3.6000000000000087,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 216,
+            "elapsed": 88.26666666666667,
+            "seconds": 3.6166666666666744,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 217,
+            "elapsed": 88.26666666666667,
+            "seconds": 3.63333333333334,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 218,
+            "elapsed": 88.26666666666667,
+            "seconds": 3.6500000000000059,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 219,
+            "elapsed": 88.26666666666667,
+            "seconds": 3.6666666666666716,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 220,
+            "elapsed": 88.26666666666667,
+            "seconds": 3.683333333333337,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 221,
+            "elapsed": 88.26666666666667,
+            "seconds": 3.700000000000003,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 222,
+            "elapsed": 88.26666666666667,
+            "seconds": 3.7166666666666687,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 223,
+            "elapsed": 88.26666666666667,
+            "seconds": 3.7333333333333345,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 224,
+            "elapsed": 88.26666666666667,
+            "seconds": 3.75,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 225,
+            "elapsed": 88.26666666666667,
+            "seconds": 3.7666666666666659,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 226,
+            "elapsed": 88.26666666666667,
+            "seconds": 3.7833333333333316,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 227,
+            "elapsed": 88.26666666666667,
+            "seconds": 3.799999999999997,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 228,
+            "elapsed": 88.26666666666667,
+            "seconds": 3.816666666666677,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 229,
+            "elapsed": 88.26666666666667,
+            "seconds": 3.833333333333343,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 230,
+            "elapsed": 88.26666666666667,
+            "seconds": 3.8500000000000087,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 231,
+            "elapsed": 88.26666666666667,
+            "seconds": 3.8666666666666744,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 232,
+            "elapsed": 88.26666666666667,
+            "seconds": 3.88333333333334,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 233,
+            "elapsed": 88.26666666666667,
+            "seconds": 3.9000000000000059,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 234,
+            "elapsed": 88.26666666666667,
+            "seconds": 3.9166666666666716,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 235,
+            "elapsed": 88.26666666666667,
+            "seconds": 3.933333333333337,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 236,
+            "elapsed": 88.26666666666667,
+            "seconds": 3.950000000000003,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 237,
+            "elapsed": 88.26666666666667,
+            "seconds": 3.9666666666666687,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 238,
+            "elapsed": 88.26666666666667,
+            "seconds": 3.9833333333333345,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 239,
+            "elapsed": 88.26666666666667,
+            "seconds": 4.0,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 240,
+            "elapsed": 88.26666666666667,
+            "seconds": 4.016666666666666,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 241,
+            "elapsed": 88.26666666666667,
+            "seconds": 4.033333333333331,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 242,
+            "elapsed": 88.26666666666667,
+            "seconds": 4.049999999999997,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 243,
+            "elapsed": 88.26666666666667,
+            "seconds": 4.066666666666677,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 244,
+            "elapsed": 88.26666666666667,
+            "seconds": 4.083333333333343,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 245,
+            "elapsed": 88.26666666666667,
+            "seconds": 4.1000000000000089,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 246,
+            "elapsed": 88.26666666666667,
+            "seconds": 4.116666666666674,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 247,
+            "elapsed": 88.26666666666667,
+            "seconds": 4.13333333333334,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 248,
+            "elapsed": 88.26666666666667,
+            "seconds": 4.150000000000006,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 249,
+            "elapsed": 88.26666666666667,
+            "seconds": 4.166666666666671,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 250,
+            "elapsed": 88.26666666666667,
+            "seconds": 4.183333333333337,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 251,
+            "elapsed": 88.26666666666667,
+            "seconds": 4.200000000000003,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 252,
+            "elapsed": 88.26666666666667,
+            "seconds": 4.216666666666669,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 253,
+            "elapsed": 88.26666666666667,
+            "seconds": 4.233333333333334,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 254,
+            "elapsed": 88.26666666666667,
+            "seconds": 4.25,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 255,
+            "elapsed": 88.26666666666667,
+            "seconds": 4.266666666666666,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 256,
+            "elapsed": 88.26666666666667,
+            "seconds": 4.283333333333331,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 257,
+            "elapsed": 88.26666666666667,
+            "seconds": 4.299999999999997,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 258,
+            "elapsed": 88.26666666666667,
+            "seconds": 4.316666666666677,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 259,
+            "elapsed": 88.26666666666667,
+            "seconds": 4.333333333333343,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 260,
+            "elapsed": 88.26666666666667,
+            "seconds": 4.3500000000000089,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 261,
+            "elapsed": 88.26666666666667,
+            "seconds": 4.366666666666674,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 262,
+            "elapsed": 88.26666666666667,
+            "seconds": 4.38333333333334,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 263,
+            "elapsed": 88.26666666666667,
+            "seconds": 4.400000000000006,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 264,
+            "elapsed": 88.26666666666667,
+            "seconds": 4.416666666666671,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 265,
+            "elapsed": 88.26666666666667,
+            "seconds": 4.433333333333337,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 266,
+            "elapsed": 88.26666666666667,
+            "seconds": 4.450000000000003,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 267,
+            "elapsed": 88.26666666666667,
+            "seconds": 4.466666666666669,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 268,
+            "elapsed": 88.26666666666667,
+            "seconds": 4.483333333333334,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 269,
+            "elapsed": 88.26666666666667,
+            "seconds": 4.5,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 270,
+            "elapsed": 88.26666666666667,
+            "seconds": 4.516666666666666,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 271,
+            "elapsed": 88.26666666666667,
+            "seconds": 4.533333333333331,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 272,
+            "elapsed": 88.26666666666667,
+            "seconds": 4.549999999999997,
+            "distance": 18.267318725585939,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 273,
+            "elapsed": 88.26666666666667,
+            "seconds": 4.566666666666677,
+            "distance": 18.10064697265625,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 274,
+            "elapsed": 88.26666666666667,
+            "seconds": 4.583333333333343,
+            "distance": 17.933977127075197,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 275,
+            "elapsed": 88.26666666666667,
+            "seconds": 4.6000000000000089,
+            "distance": 17.76730728149414,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 276,
+            "elapsed": 88.26666666666667,
+            "seconds": 4.616666666666674,
+            "distance": 17.600635528564454,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 277,
+            "elapsed": 88.26666666666667,
+            "seconds": 4.63333333333334,
+            "distance": 17.4339656829834,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 278,
+            "elapsed": 88.26666666666667,
+            "seconds": 4.650000000000006,
+            "distance": 17.267295837402345,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 279,
+            "elapsed": 88.26666666666667,
+            "seconds": 4.666666666666671,
+            "distance": 17.10062599182129,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 280,
+            "elapsed": 88.26666666666667,
+            "seconds": 4.683333333333337,
+            "distance": 16.9339542388916,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 281,
+            "elapsed": 88.26666666666667,
+            "seconds": 4.700000000000003,
+            "distance": 16.767284393310548,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 282,
+            "elapsed": 88.26666666666667,
+            "seconds": 4.716666666666669,
+            "distance": 16.600614547729493,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 283,
+            "elapsed": 88.26666666666667,
+            "seconds": 4.733333333333334,
+            "distance": 16.433944702148439,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 284,
+            "elapsed": 88.26666666666667,
+            "seconds": 4.75,
+            "distance": 16.267274856567384,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 285,
+            "elapsed": 88.26666666666667,
+            "seconds": 4.766666666666666,
+            "distance": 16.100603103637697,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 286,
+            "elapsed": 88.26666666666667,
+            "seconds": 4.783333333333331,
+            "distance": 15.933934211730957,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 287,
+            "elapsed": 88.26666666666667,
+            "seconds": 4.799999999999997,
+            "distance": 15.767263412475586,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 288,
+            "elapsed": 88.26666666666667,
+            "seconds": 4.816666666666677,
+            "distance": 15.600593566894532,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 289,
+            "elapsed": 88.26666666666667,
+            "seconds": 4.833333333333343,
+            "distance": 15.433923721313477,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 290,
+            "elapsed": 88.26666666666667,
+            "seconds": 4.8500000000000089,
+            "distance": 15.267253875732422,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 291,
+            "elapsed": 88.26666666666667,
+            "seconds": 4.866666666666674,
+            "distance": 15.100584030151368,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 292,
+            "elapsed": 88.26666666666667,
+            "seconds": 4.88333333333334,
+            "distance": 14.933914184570313,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 293,
+            "elapsed": 88.26666666666667,
+            "seconds": 4.900000000000006,
+            "distance": 14.767244338989258,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 294,
+            "elapsed": 88.26666666666667,
+            "seconds": 4.916666666666671,
+            "distance": 14.600574493408204,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 295,
+            "elapsed": 88.26666666666667,
+            "seconds": 4.933333333333337,
+            "distance": 14.433904647827149,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 296,
+            "elapsed": 88.26666666666667,
+            "seconds": 4.950000000000003,
+            "distance": 14.267234802246094,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 297,
+            "elapsed": 88.26666666666667,
+            "seconds": 4.966666666666669,
+            "distance": 14.100564956665039,
+            "targetHealth": 980.0,
+            "combat": false
+        },
+        {
+            "frame": 298,
+            "elapsed": 88.26666666666667,
+            "seconds": 4.983333333333334,
+            "distance": 13.933895111083985,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 299,
+            "elapsed": 88.28333333333333,
+            "seconds": 5.0,
+            "distance": 13.76722526550293,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 300,
+            "elapsed": 88.3,
+            "seconds": 5.016666666666666,
+            "distance": 13.600556373596192,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 301,
+            "elapsed": 88.31666666666666,
+            "seconds": 5.033333333333331,
+            "distance": 13.433886528015137,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 302,
+            "elapsed": 88.33333333333333,
+            "seconds": 5.049999999999997,
+            "distance": 13.267217636108399,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 303,
+            "elapsed": 88.35000000000001,
+            "seconds": 5.066666666666677,
+            "distance": 13.100547790527344,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 304,
+            "elapsed": 88.36666666666668,
+            "seconds": 5.083333333333343,
+            "distance": 12.933878898620606,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 305,
+            "elapsed": 88.38333333333334,
+            "seconds": 5.1000000000000089,
+            "distance": 12.76720905303955,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 306,
+            "elapsed": 88.4,
+            "seconds": 5.116666666666674,
+            "distance": 12.600540161132813,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 307,
+            "elapsed": 88.41666666666667,
+            "seconds": 5.13333333333334,
+            "distance": 12.433871269226075,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 308,
+            "elapsed": 88.43333333333334,
+            "seconds": 5.150000000000006,
+            "distance": 12.267202377319336,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 309,
+            "elapsed": 88.45,
+            "seconds": 5.166666666666671,
+            "distance": 12.100533485412598,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 310,
+            "elapsed": 88.46666666666667,
+            "seconds": 5.183333333333337,
+            "distance": 11.93386459350586,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 311,
+            "elapsed": 88.48333333333334,
+            "seconds": 5.200000000000003,
+            "distance": 11.767195701599121,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 312,
+            "elapsed": 88.5,
+            "seconds": 5.216666666666669,
+            "distance": 11.600526809692383,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 313,
+            "elapsed": 88.51666666666667,
+            "seconds": 5.233333333333334,
+            "distance": 11.433857917785645,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 314,
+            "elapsed": 88.53333333333333,
+            "seconds": 5.25,
+            "distance": 11.267189979553223,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 315,
+            "elapsed": 88.55,
+            "seconds": 5.266666666666666,
+            "distance": 11.100521087646485,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 316,
+            "elapsed": 88.56666666666666,
+            "seconds": 5.283333333333331,
+            "distance": 10.933853149414063,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 317,
+            "elapsed": 88.58333333333333,
+            "seconds": 5.299999999999997,
+            "distance": 10.767184257507325,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 318,
+            "elapsed": 88.60000000000001,
+            "seconds": 5.316666666666677,
+            "distance": 10.600516319274903,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 319,
+            "elapsed": 88.61666666666668,
+            "seconds": 5.333333333333343,
+            "distance": 10.43384838104248,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 320,
+            "elapsed": 88.63333333333334,
+            "seconds": 5.3500000000000089,
+            "distance": 10.267180442810059,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 321,
+            "elapsed": 88.65,
+            "seconds": 5.366666666666674,
+            "distance": 10.100513458251954,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 322,
+            "elapsed": 88.66666666666667,
+            "seconds": 5.38333333333334,
+            "distance": 9.933845520019532,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 323,
+            "elapsed": 88.68333333333334,
+            "seconds": 5.400000000000006,
+            "distance": 9.76717758178711,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 324,
+            "elapsed": 88.7,
+            "seconds": 5.416666666666671,
+            "distance": 9.600510597229004,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 325,
+            "elapsed": 88.71666666666667,
+            "seconds": 5.433333333333337,
+            "distance": 9.433843612670899,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 326,
+            "elapsed": 88.73333333333334,
+            "seconds": 5.450000000000003,
+            "distance": 9.267176628112793,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 327,
+            "elapsed": 88.75,
+            "seconds": 5.466666666666669,
+            "distance": 9.100509643554688,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 328,
+            "elapsed": 88.76666666666667,
+            "seconds": 5.483333333333334,
+            "distance": 8.933842658996582,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 329,
+            "elapsed": 88.78333333333333,
+            "seconds": 5.5,
+            "distance": 8.767176628112793,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 330,
+            "elapsed": 88.8,
+            "seconds": 5.516666666666666,
+            "distance": 8.600510597229004,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 331,
+            "elapsed": 88.81666666666666,
+            "seconds": 5.533333333333331,
+            "distance": 8.433844566345215,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 332,
+            "elapsed": 88.83333333333333,
+            "seconds": 5.549999999999997,
+            "distance": 8.267178535461426,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 333,
+            "elapsed": 88.85000000000001,
+            "seconds": 5.566666666666677,
+            "distance": 8.100513458251954,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 334,
+            "elapsed": 88.86666666666668,
+            "seconds": 5.583333333333343,
+            "distance": 7.933847904205322,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 335,
+            "elapsed": 88.88333333333334,
+            "seconds": 5.6000000000000089,
+            "distance": 7.76718282699585,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 336,
+            "elapsed": 88.9,
+            "seconds": 5.616666666666674,
+            "distance": 7.600518226623535,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 337,
+            "elapsed": 88.91666666666667,
+            "seconds": 5.63333333333334,
+            "distance": 7.433853626251221,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 338,
+            "elapsed": 88.93333333333334,
+            "seconds": 5.650000000000006,
+            "distance": 7.2671895027160648,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 339,
+            "elapsed": 88.95,
+            "seconds": 5.666666666666671,
+            "distance": 7.100525856018066,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 340,
+            "elapsed": 88.96666666666667,
+            "seconds": 5.683333333333337,
+            "distance": 6.933862686157227,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 341,
+            "elapsed": 88.98333333333334,
+            "seconds": 5.700000000000003,
+            "distance": 6.767199993133545,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 342,
+            "elapsed": 89.0,
+            "seconds": 5.716666666666669,
+            "distance": 6.600537300109863,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 343,
+            "elapsed": 89.01666666666667,
+            "seconds": 5.733333333333334,
+            "distance": 6.433875560760498,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 344,
+            "elapsed": 89.03333333333333,
+            "seconds": 5.75,
+            "distance": 6.267214298248291,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 345,
+            "elapsed": 89.05,
+            "seconds": 5.766666666666666,
+            "distance": 6.100553035736084,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 346,
+            "elapsed": 89.06666666666666,
+            "seconds": 5.783333333333331,
+            "distance": 5.933893203735352,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 347,
+            "elapsed": 89.08333333333333,
+            "seconds": 5.799999999999997,
+            "distance": 5.767233371734619,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 348,
+            "elapsed": 89.10000000000001,
+            "seconds": 5.816666666666677,
+            "distance": 5.600574493408203,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 349,
+            "elapsed": 89.11666666666668,
+            "seconds": 5.833333333333343,
+            "distance": 5.4339165687561039,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 350,
+            "elapsed": 89.13333333333334,
+            "seconds": 5.8500000000000089,
+            "distance": 5.267259120941162,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 351,
+            "elapsed": 89.15,
+            "seconds": 5.866666666666674,
+            "distance": 5.100603103637695,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 352,
+            "elapsed": 89.16666666666667,
+            "seconds": 5.88333333333334,
+            "distance": 4.933948040008545,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 353,
+            "elapsed": 89.18333333333334,
+            "seconds": 5.900000000000006,
+            "distance": 4.767293930053711,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 354,
+            "elapsed": 89.2,
+            "seconds": 5.916666666666671,
+            "distance": 4.600641250610352,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 355,
+            "elapsed": 89.21666666666667,
+            "seconds": 5.933333333333337,
+            "distance": 4.433990001678467,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 356,
+            "elapsed": 89.23333333333334,
+            "seconds": 5.950000000000003,
+            "distance": 4.267340183258057,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 357,
+            "elapsed": 89.25,
+            "seconds": 5.966666666666669,
+            "distance": 4.100692272186279,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 358,
+            "elapsed": 89.26666666666667,
+            "seconds": 5.983333333333334,
+            "distance": 3.9340462684631349,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 359,
+            "elapsed": 89.28333333333333,
+            "seconds": 6.0,
+            "distance": 3.7674026489257814,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 360,
+            "elapsed": 89.3,
+            "seconds": 6.016666666666666,
+            "distance": 3.6007614135742189,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 361,
+            "elapsed": 89.31666666666666,
+            "seconds": 6.033333333333331,
+            "distance": 3.4341235160827638,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 362,
+            "elapsed": 89.33333333333333,
+            "seconds": 6.049999999999997,
+            "distance": 3.267488956451416,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 363,
+            "elapsed": 89.35000000000001,
+            "seconds": 6.066666666666677,
+            "distance": 3.100858211517334,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 364,
+            "elapsed": 89.36666666666668,
+            "seconds": 6.083333333333343,
+            "distance": 2.934232234954834,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 365,
+            "elapsed": 89.38333333333334,
+            "seconds": 6.1000000000000089,
+            "distance": 2.7676117420196535,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 366,
+            "elapsed": 89.4,
+            "seconds": 6.116666666666674,
+            "distance": 2.6009979248046877,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 367,
+            "elapsed": 89.41666666666667,
+            "seconds": 6.13333333333334,
+            "distance": 2.434391975402832,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 368,
+            "elapsed": 89.43333333333334,
+            "seconds": 6.150000000000006,
+            "distance": 2.2677958011627199,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 369,
+            "elapsed": 89.45,
+            "seconds": 6.166666666666671,
+            "distance": 2.1012115478515627,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 370,
+            "elapsed": 89.46666666666667,
+            "seconds": 6.183333333333337,
+            "distance": 1.9346423149108887,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 371,
+            "elapsed": 89.48333333333334,
+            "seconds": 6.200000000000003,
+            "distance": 1.768092393875122,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 372,
+            "elapsed": 89.5,
+            "seconds": 6.216666666666669,
+            "distance": 1.6015678644180298,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 373,
+            "elapsed": 89.51666666666667,
+            "seconds": 6.233333333333334,
+            "distance": 1.6015678644180298,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 374,
+            "elapsed": 89.53333333333333,
+            "seconds": 6.25,
+            "distance": 1.6015678644180298,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 375,
+            "elapsed": 89.55,
+            "seconds": 6.266666666666666,
+            "distance": 1.6015678644180298,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 376,
+            "elapsed": 89.56666666666666,
+            "seconds": 6.283333333333331,
+            "distance": 1.6015678644180298,
+            "targetHealth": 980.0,
+            "combat": true
+        },
+        {
+            "frame": 377,
+            "elapsed": 89.58333333333333,
+            "seconds": 6.299999999999997,
+            "distance": 1.6015678644180298,
+            "targetHealth": 970.0,
+            "combat": true
+        },
+        {
+            "frame": 378,
+            "elapsed": 89.60000000000001,
+            "seconds": 6.316666666666677,
+            "distance": 1.6015678644180298,
+            "targetHealth": 970.0,
+            "combat": true
+        },
+        {
+            "frame": 379,
+            "elapsed": 89.61666666666668,
+            "seconds": 6.333333333333343,
+            "distance": 1.6015678644180298,
+            "targetHealth": 970.0,
+            "combat": true
+        },
+        {
+            "frame": 380,
+            "elapsed": 89.63333333333334,
+            "seconds": 6.3500000000000089,
+            "distance": 1.6015678644180298,
+            "targetHealth": 970.0,
+            "combat": true
+        },
+        {
+            "frame": 381,
+            "elapsed": 89.65,
+            "seconds": 6.366666666666674,
+            "distance": 1.6015678644180298,
+            "targetHealth": 970.0,
+            "combat": true
+        },
+        {
+            "frame": 382,
+            "elapsed": 89.66666666666667,
+            "seconds": 6.38333333333334,
+            "distance": 1.6015678644180298,
+            "targetHealth": 970.0,
+            "combat": true
+        },
+        {
+            "frame": 383,
+            "elapsed": 89.68333333333334,
+            "seconds": 6.400000000000006,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 384,
+            "elapsed": 89.7,
+            "seconds": 6.416666666666671,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 385,
+            "elapsed": 89.71666666666667,
+            "seconds": 6.433333333333337,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 386,
+            "elapsed": 89.73333333333334,
+            "seconds": 6.450000000000003,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 387,
+            "elapsed": 89.75,
+            "seconds": 6.466666666666669,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 388,
+            "elapsed": 89.76666666666667,
+            "seconds": 6.483333333333334,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 389,
+            "elapsed": 89.78333333333333,
+            "seconds": 6.5,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 390,
+            "elapsed": 89.8,
+            "seconds": 6.516666666666666,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 391,
+            "elapsed": 89.81666666666666,
+            "seconds": 6.533333333333331,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 392,
+            "elapsed": 89.83333333333333,
+            "seconds": 6.549999999999997,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 393,
+            "elapsed": 89.85000000000001,
+            "seconds": 6.566666666666677,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 394,
+            "elapsed": 89.86666666666668,
+            "seconds": 6.583333333333343,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 395,
+            "elapsed": 89.88333333333334,
+            "seconds": 6.6000000000000089,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 396,
+            "elapsed": 89.9,
+            "seconds": 6.616666666666674,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 397,
+            "elapsed": 89.91666666666667,
+            "seconds": 6.63333333333334,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 398,
+            "elapsed": 89.93333333333334,
+            "seconds": 6.650000000000006,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 399,
+            "elapsed": 89.95,
+            "seconds": 6.666666666666671,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 400,
+            "elapsed": 89.96666666666667,
+            "seconds": 6.683333333333337,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 401,
+            "elapsed": 89.98333333333334,
+            "seconds": 6.700000000000003,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 402,
+            "elapsed": 90.0,
+            "seconds": 6.716666666666669,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 403,
+            "elapsed": 90.01666666666667,
+            "seconds": 6.733333333333334,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 404,
+            "elapsed": 90.03333333333333,
+            "seconds": 6.75,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 405,
+            "elapsed": 90.05,
+            "seconds": 6.766666666666666,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 406,
+            "elapsed": 90.06666666666666,
+            "seconds": 6.783333333333331,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 407,
+            "elapsed": 90.08333333333333,
+            "seconds": 6.799999999999997,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 408,
+            "elapsed": 90.10000000000001,
+            "seconds": 6.816666666666677,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 409,
+            "elapsed": 90.11666666666668,
+            "seconds": 6.833333333333343,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 410,
+            "elapsed": 90.13333333333334,
+            "seconds": 6.8500000000000089,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 411,
+            "elapsed": 90.15,
+            "seconds": 6.866666666666674,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 412,
+            "elapsed": 90.16666666666667,
+            "seconds": 6.88333333333334,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 413,
+            "elapsed": 90.18333333333334,
+            "seconds": 6.900000000000006,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 414,
+            "elapsed": 90.2,
+            "seconds": 6.916666666666671,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 415,
+            "elapsed": 90.21666666666667,
+            "seconds": 6.933333333333337,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 416,
+            "elapsed": 90.23333333333334,
+            "seconds": 6.950000000000003,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 417,
+            "elapsed": 90.25,
+            "seconds": 6.966666666666669,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 418,
+            "elapsed": 90.26666666666667,
+            "seconds": 6.983333333333334,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 419,
+            "elapsed": 90.28333333333333,
+            "seconds": 7.0,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 420,
+            "elapsed": 90.3,
+            "seconds": 7.016666666666666,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 421,
+            "elapsed": 90.31666666666666,
+            "seconds": 7.033333333333331,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 422,
+            "elapsed": 90.33333333333333,
+            "seconds": 7.049999999999997,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 423,
+            "elapsed": 90.35000000000001,
+            "seconds": 7.066666666666677,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 424,
+            "elapsed": 90.36666666666668,
+            "seconds": 7.083333333333343,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 425,
+            "elapsed": 90.38333333333334,
+            "seconds": 7.1000000000000089,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 426,
+            "elapsed": 90.4,
+            "seconds": 7.116666666666674,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 427,
+            "elapsed": 90.41666666666667,
+            "seconds": 7.13333333333334,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 428,
+            "elapsed": 90.43333333333334,
+            "seconds": 7.150000000000006,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 429,
+            "elapsed": 90.45,
+            "seconds": 7.166666666666671,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 430,
+            "elapsed": 90.46666666666667,
+            "seconds": 7.183333333333337,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 431,
+            "elapsed": 90.48333333333334,
+            "seconds": 7.200000000000003,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 432,
+            "elapsed": 90.5,
+            "seconds": 7.216666666666669,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 433,
+            "elapsed": 90.51666666666667,
+            "seconds": 7.233333333333334,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 434,
+            "elapsed": 90.53333333333333,
+            "seconds": 7.25,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 435,
+            "elapsed": 90.55,
+            "seconds": 7.266666666666666,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 436,
+            "elapsed": 90.56666666666666,
+            "seconds": 7.283333333333331,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 437,
+            "elapsed": 90.58333333333333,
+            "seconds": 7.299999999999997,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 438,
+            "elapsed": 90.60000000000001,
+            "seconds": 7.316666666666677,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 439,
+            "elapsed": 90.61666666666668,
+            "seconds": 7.333333333333343,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 440,
+            "elapsed": 90.63333333333334,
+            "seconds": 7.3500000000000089,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 441,
+            "elapsed": 90.65,
+            "seconds": 7.366666666666674,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 442,
+            "elapsed": 90.66666666666667,
+            "seconds": 7.38333333333334,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 443,
+            "elapsed": 90.68333333333334,
+            "seconds": 7.400000000000006,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 444,
+            "elapsed": 90.7,
+            "seconds": 7.416666666666671,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 445,
+            "elapsed": 90.71666666666667,
+            "seconds": 7.433333333333337,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 446,
+            "elapsed": 90.73333333333334,
+            "seconds": 7.450000000000003,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 447,
+            "elapsed": 90.75,
+            "seconds": 7.466666666666669,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 448,
+            "elapsed": 90.76666666666667,
+            "seconds": 7.483333333333334,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 449,
+            "elapsed": 90.78333333333333,
+            "seconds": 7.5,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 450,
+            "elapsed": 90.8,
+            "seconds": 7.516666666666666,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 451,
+            "elapsed": 90.81666666666666,
+            "seconds": 7.533333333333331,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 452,
+            "elapsed": 90.83333333333333,
+            "seconds": 7.549999999999997,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 453,
+            "elapsed": 90.85000000000001,
+            "seconds": 7.566666666666677,
+            "distance": 1.6015678644180298,
+            "targetHealth": 960.0,
+            "combat": true
+        },
+        {
+            "frame": 454,
+            "elapsed": 90.86666666666668,
+            "seconds": 7.583333333333343,
+            "distance": 1.6015678644180298,
+            "targetHealth": 950.0,
+            "combat": true
+        },
+        {
+            "frame": 455,
+            "elapsed": 90.88333333333334,
+            "seconds": 7.6000000000000089,
+            "distance": 1.6015678644180298,
+            "targetHealth": 950.0,
+            "combat": true
+        },
+        {
+            "frame": 456,
+            "elapsed": 90.9,
+            "seconds": 7.616666666666674,
+            "distance": 1.6015678644180298,
+            "targetHealth": 950.0,
+            "combat": true
+        },
+        {
+            "frame": 457,
+            "elapsed": 90.91666666666667,
+            "seconds": 7.63333333333334,
+            "distance": 1.6015678644180298,
+            "targetHealth": 950.0,
+            "combat": true
+        },
+        {
+            "frame": 458,
+            "elapsed": 90.93333333333334,
+            "seconds": 7.650000000000006,
+            "distance": 1.6015678644180298,
+            "targetHealth": 950.0,
+            "combat": true
+        },
+        {
+            "frame": 459,
+            "elapsed": 90.95,
+            "seconds": 7.666666666666671,
+            "distance": 1.6015678644180298,
+            "targetHealth": 950.0,
+            "combat": true
+        },
+        {
+            "frame": 460,
+            "elapsed": 90.96666666666667,
+            "seconds": 7.683333333333337,
+            "distance": 1.6015678644180298,
+            "targetHealth": 950.0,
+            "combat": true
+        },
+        {
+            "frame": 461,
+            "elapsed": 90.98333333333334,
+            "seconds": 7.700000000000003,
+            "distance": 1.6015678644180298,
+            "targetHealth": 950.0,
+            "combat": true
+        },
+        {
+            "frame": 462,
+            "elapsed": 91.0,
+            "seconds": 7.716666666666669,
+            "distance": 1.6015678644180298,
+            "targetHealth": 950.0,
+            "combat": true
+        },
+        {
+            "frame": 463,
+            "elapsed": 91.01666666666667,
+            "seconds": 7.733333333333334,
+            "distance": 1.6015678644180298,
+            "targetHealth": 950.0,
+            "combat": true
+        },
+        {
+            "frame": 464,
+            "elapsed": 91.03333333333333,
+            "seconds": 7.75,
+            "distance": 1.6015678644180298,
+            "targetHealth": 950.0,
+            "combat": true
+        },
+        {
+            "frame": 465,
+            "elapsed": 91.05,
+            "seconds": 7.766666666666666,
+            "distance": 1.6015678644180298,
+            "targetHealth": 950.0,
+            "combat": true
+        },
+        {
+            "frame": 466,
+            "elapsed": 91.06666666666666,
+            "seconds": 7.783333333333331,
+            "distance": 1.6015678644180298,
+            "targetHealth": 950.0,
+            "combat": true
+        },
+        {
+            "frame": 467,
+            "elapsed": 91.08333333333333,
+            "seconds": 7.799999999999997,
+            "distance": 1.6015678644180298,
+            "targetHealth": 950.0,
+            "combat": true
+        },
+        {
+            "frame": 468,
+            "elapsed": 91.10000000000001,
+            "seconds": 7.816666666666677,
+            "distance": 1.6015678644180298,
+            "targetHealth": 950.0,
+            "combat": true
+        },
+        {
+            "frame": 469,
+            "elapsed": 91.11666666666668,
+            "seconds": 7.833333333333343,
+            "distance": 1.6015678644180298,
+            "targetHealth": 950.0,
+            "combat": true
+        },
+        {
+            "frame": 470,
+            "elapsed": 91.13333333333334,
+            "seconds": 7.8500000000000089,
+            "distance": 1.6015678644180298,
+            "targetHealth": 950.0,
+            "combat": true
+        },
+        {
+            "frame": 471,
+            "elapsed": 91.15,
+            "seconds": 7.866666666666674,
+            "distance": 1.6015678644180298,
+            "targetHealth": 950.0,
+            "combat": true
+        },
+        {
+            "frame": 472,
+            "elapsed": 91.16666666666667,
+            "seconds": 7.88333333333334,
+            "distance": 1.6015678644180298,
+            "targetHealth": 950.0,
+            "combat": true
+        },
+        {
+            "frame": 473,
+            "elapsed": 91.18333333333334,
+            "seconds": 7.900000000000006,
+            "distance": 1.6015678644180298,
+            "targetHealth": 950.0,
+            "combat": true
+        },
+        {
+            "frame": 474,
+            "elapsed": 91.2,
+            "seconds": 7.916666666666671,
+            "distance": 1.6015678644180298,
+            "targetHealth": 950.0,
+            "combat": true
+        },
+        {
+            "frame": 475,
+            "elapsed": 91.21666666666667,
+            "seconds": 7.933333333333337,
+            "distance": 1.6015678644180298,
+            "targetHealth": 950.0,
+            "combat": true
+        },
+        {
+            "frame": 476,
+            "elapsed": 91.23333333333334,
+            "seconds": 7.950000000000003,
+            "distance": 1.6015678644180298,
+            "targetHealth": 950.0,
+            "combat": true
+        },
+        {
+            "frame": 477,
+            "elapsed": 91.25,
+            "seconds": 7.966666666666669,
+            "distance": 1.6015678644180298,
+            "targetHealth": 950.0,
+            "combat": true
+        },
+        {
+            "frame": 478,
+            "elapsed": 91.26666666666667,
+            "seconds": 7.983333333333334,
+            "distance": 1.6015678644180298,
+            "targetHealth": 950.0,
+            "combat": true
+        },
+        {
+            "frame": 479,
+            "elapsed": 91.28333333333333,
+            "seconds": 8.0,
+            "distance": 1.6015678644180298,
+            "targetHealth": 950.0,
+            "combat": true
+        },
+        {
+            "frame": 480,
+            "elapsed": 91.3,
+            "seconds": 8.016666666666666,
+            "distance": 1.6015678644180298,
+            "targetHealth": 950.0,
+            "combat": true
+        },
+        {
+            "frame": 481,
+            "elapsed": 91.31666666666666,
+            "seconds": 8.033333333333332,
+            "distance": 1.6015678644180298,
+            "targetHealth": 950.0,
+            "combat": true
+        },
+        {
+            "frame": 482,
+            "elapsed": 91.33333333333333,
+            "seconds": 8.049999999999998,
+            "distance": 1.6015678644180298,
+            "targetHealth": 950.0,
+            "combat": true
+        },
+        {
+            "frame": 483,
+            "elapsed": 91.35000000000001,
+            "seconds": 8.066666666666677,
+            "distance": 1.6015678644180298,
+            "targetHealth": 950.0,
+            "combat": true
+        },
+        {
+            "frame": 484,
+            "elapsed": 91.36666666666668,
+            "seconds": 8.083333333333343,
+            "distance": 1.6015678644180298,
+            "targetHealth": 950.0,
+            "combat": true
+        },
+        {
+            "frame": 485,
+            "elapsed": 91.38333333333334,
+            "seconds": 8.100000000000009,
+            "distance": 1.6015678644180298,
+            "targetHealth": 950.0,
+            "combat": true
+        },
+        {
+            "frame": 486,
+            "elapsed": 91.4,
+            "seconds": 8.116666666666675,
+            "distance": 1.6015678644180298,
+            "targetHealth": 950.0,
+            "combat": true
+        },
+        {
+            "frame": 487,
+            "elapsed": 91.41666666666667,
+            "seconds": 8.13333333333334,
+            "distance": 1.6015678644180298,
+            "targetHealth": 950.0,
+            "combat": true
+        },
+        {
+            "frame": 488,
+            "elapsed": 91.43333333333334,
+            "seconds": 8.150000000000006,
+            "distance": 1.6015678644180298,
+            "targetHealth": 950.0,
+            "combat": true
+        },
+        {
+            "frame": 489,
+            "elapsed": 91.45,
+            "seconds": 8.166666666666672,
+            "distance": 1.6015678644180298,
+            "targetHealth": 950.0,
+            "combat": true
+        },
+        {
+            "frame": 490,
+            "elapsed": 91.46666666666667,
+            "seconds": 8.183333333333338,
+            "distance": 1.6015678644180298,
+            "targetHealth": 950.0,
+            "combat": true
+        },
+        {
+            "frame": 491,
+            "elapsed": 91.48333333333334,
+            "seconds": 8.200000000000003,
+            "distance": 1.6015678644180298,
+            "targetHealth": 940.0,
+            "combat": true
+        },
+        {
+            "frame": 492,
+            "elapsed": 91.5,
+            "seconds": 8.216666666666669,
+            "distance": 1.6015678644180298,
+            "targetHealth": 940.0,
+            "combat": true
+        },
+        {
+            "frame": 493,
+            "elapsed": 91.51666666666667,
+            "seconds": 8.233333333333335,
+            "distance": 1.6015678644180298,
+            "targetHealth": 940.0,
+            "combat": true
+        },
+        {
+            "frame": 494,
+            "elapsed": 91.53333333333333,
+            "seconds": 8.25,
+            "distance": 1.6015678644180298,
+            "targetHealth": 940.0,
+            "combat": true
+        },
+        {
+            "frame": 495,
+            "elapsed": 91.55,
+            "seconds": 8.266666666666666,
+            "distance": 1.6015678644180298,
+            "targetHealth": 940.0,
+            "combat": true
+        },
+        {
+            "frame": 496,
+            "elapsed": 91.56666666666666,
+            "seconds": 8.283333333333332,
+            "distance": 1.6015678644180298,
+            "targetHealth": 940.0,
+            "combat": true
+        },
+        {
+            "frame": 497,
+            "elapsed": 91.58333333333333,
+            "seconds": 8.299999999999998,
+            "distance": 1.6015678644180298,
+            "targetHealth": 940.0,
+            "combat": true
+        },
+        {
+            "frame": 498,
+            "elapsed": 91.60000000000001,
+            "seconds": 8.316666666666677,
+            "distance": 1.6015678644180298,
+            "targetHealth": 940.0,
+            "combat": true
+        },
+        {
+            "frame": 499,
+            "elapsed": 91.61666666666668,
+            "seconds": 8.333333333333343,
+            "distance": 1.6015678644180298,
+            "targetHealth": 940.0,
+            "combat": true
+        },
+        {
+            "frame": 500,
+            "elapsed": 91.63333333333334,
+            "seconds": 8.350000000000009,
+            "distance": 1.6015678644180298,
+            "targetHealth": 940.0,
+            "combat": true
+        },
+        {
+            "frame": 501,
+            "elapsed": 91.65,
+            "seconds": 8.366666666666675,
+            "distance": 1.6015678644180298,
+            "targetHealth": 940.0,
+            "combat": true
+        },
+        {
+            "frame": 502,
+            "elapsed": 91.66666666666667,
+            "seconds": 8.38333333333334,
+            "distance": 1.6015678644180298,
+            "targetHealth": 940.0,
+            "combat": true
+        },
+        {
+            "frame": 503,
+            "elapsed": 91.68333333333334,
+            "seconds": 8.400000000000006,
+            "distance": 1.6015678644180298,
+            "targetHealth": 940.0,
+            "combat": true
+        },
+        {
+            "frame": 504,
+            "elapsed": 91.7,
+            "seconds": 8.416666666666672,
+            "distance": 1.6015678644180298,
+            "targetHealth": 940.0,
+            "combat": true
+        },
+        {
+            "frame": 505,
+            "elapsed": 91.71666666666667,
+            "seconds": 8.433333333333338,
+            "distance": 1.6015678644180298,
+            "targetHealth": 940.0,
+            "combat": true
+        },
+        {
+            "frame": 506,
+            "elapsed": 91.73333333333334,
+            "seconds": 8.450000000000003,
+            "distance": 1.6015678644180298,
+            "targetHealth": 940.0,
+            "combat": true
+        },
+        {
+            "frame": 507,
+            "elapsed": 91.75,
+            "seconds": 8.466666666666669,
+            "distance": 1.6015678644180298,
+            "targetHealth": 940.0,
+            "combat": true
+        },
+        {
+            "frame": 508,
+            "elapsed": 91.76666666666667,
+            "seconds": 8.483333333333335,
+            "distance": 1.6015678644180298,
+            "targetHealth": 940.0,
+            "combat": true
+        },
+        {
+            "frame": 509,
+            "elapsed": 91.78333333333333,
+            "seconds": 8.5,
+            "distance": 1.6015678644180298,
+            "targetHealth": 940.0,
+            "combat": true
+        },
+        {
+            "frame": 510,
+            "elapsed": 91.8,
+            "seconds": 8.516666666666666,
+            "distance": 1.6015678644180298,
+            "targetHealth": 940.0,
+            "combat": true
+        },
+        {
+            "frame": 511,
+            "elapsed": 91.81666666666666,
+            "seconds": 8.533333333333332,
+            "distance": 1.6015678644180298,
+            "targetHealth": 940.0,
+            "combat": true
+        },
+        {
+            "frame": 512,
+            "elapsed": 91.83333333333333,
+            "seconds": 8.549999999999998,
+            "distance": 1.6015678644180298,
+            "targetHealth": 940.0,
+            "combat": true
+        },
+        {
+            "frame": 513,
+            "elapsed": 91.85000000000001,
+            "seconds": 8.566666666666677,
+            "distance": 1.6015678644180298,
+            "targetHealth": 940.0,
+            "combat": true
+        },
+        {
+            "frame": 514,
+            "elapsed": 91.86666666666668,
+            "seconds": 8.583333333333343,
+            "distance": 1.6015678644180298,
+            "targetHealth": 940.0,
+            "combat": true
+        },
+        {
+            "frame": 515,
+            "elapsed": 91.88333333333334,
+            "seconds": 8.600000000000009,
+            "distance": 1.6015678644180298,
+            "targetHealth": 940.0,
+            "combat": true
+        },
+        {
+            "frame": 516,
+            "elapsed": 91.9,
+            "seconds": 8.616666666666675,
+            "distance": 1.6015678644180298,
+            "targetHealth": 940.0,
+            "combat": true
+        },
+        {
+            "frame": 517,
+            "elapsed": 91.91666666666667,
+            "seconds": 8.63333333333334,
+            "distance": 1.6015678644180298,
+            "targetHealth": 940.0,
+            "combat": true
+        },
+        {
+            "frame": 518,
+            "elapsed": 91.93333333333334,
+            "seconds": 8.650000000000006,
+            "distance": 1.6015678644180298,
+            "targetHealth": 940.0,
+            "combat": true
+        },
+        {
+            "frame": 519,
+            "elapsed": 91.95,
+            "seconds": 8.666666666666672,
+            "distance": 1.6015678644180298,
+            "targetHealth": 940.0,
+            "combat": true
+        },
+        {
+            "frame": 520,
+            "elapsed": 91.96666666666667,
+            "seconds": 8.683333333333338,
+            "distance": 1.6015678644180298,
+            "targetHealth": 940.0,
+            "combat": true
+        },
+        {
+            "frame": 521,
+            "elapsed": 91.98333333333334,
+            "seconds": 8.700000000000003,
+            "distance": 1.6015678644180298,
+            "targetHealth": 940.0,
+            "combat": true
+        },
+        {
+            "frame": 522,
+            "elapsed": 540.0,
+            "seconds": 456.9666666666667,
+            "distance": 1.6015678644180298,
+            "targetHealth": 940.0,
+            "combat": true
+        },
+        {
+            "frame": 523,
+            "elapsed": 540.0,
+            "seconds": 456.98333333333337,
+            "distance": 1.6015678644180298,
+            "targetHealth": 940.0,
+            "combat": true
+        },
+        {
+            "frame": 524,
+            "elapsed": 540.0,
+            "seconds": 457.0,
+            "distance": 1.6015678644180298,
+            "targetHealth": 940.0,
+            "combat": true
+        },
+        {
+            "frame": 525,
+            "elapsed": 540.0,
+            "seconds": 457.01666666666667,
+            "distance": 1.6015678644180298,
+            "targetHealth": 940.0,
+            "combat": true
+        },
+        {
+            "frame": 526,
+            "elapsed": 540.0,
+            "seconds": 457.0333333333333,
+            "distance": 1.6015678644180298,
+            "targetHealth": 940.0,
+            "combat": true
+        },
+        {
+            "frame": 527,
+            "elapsed": 540.0,
+            "seconds": 457.04999999999998,
+            "distance": 1.6015678644180298,
+            "targetHealth": 940.0,
+            "combat": true
+        },
+        {
+            "frame": 528,
+            "elapsed": 540.0,
+            "seconds": 457.0666666666666,
+            "distance": 1.6015678644180298,
+            "targetHealth": 940.0,
+            "combat": true
+        },
+        {
+            "frame": 529,
+            "elapsed": 540.0,
+            "seconds": 457.08333333333339,
+            "distance": 1.6015678644180298,
+            "targetHealth": 940.0,
+            "combat": true
+        },
+        {
+            "frame": 530,
+            "elapsed": 540.0,
+            "seconds": 457.1,
+            "distance": 1.6015678644180298,
+            "targetHealth": 940.0,
+            "combat": true
+        },
+        {
+            "frame": 531,
+            "elapsed": 540.0,
+            "seconds": 457.1166666666667,
+            "distance": 1.6015678644180298,
+            "targetHealth": 940.0,
+            "combat": true
+        },
+        {
+            "frame": 532,
+            "elapsed": 540.0,
+            "seconds": 457.1333333333333,
+            "distance": 1.6015678644180298,
+            "targetHealth": 940.0,
+            "combat": true
+        },
+        {
+            "frame": 533,
+            "elapsed": 540.0,
+            "seconds": 457.15,
+            "distance": 1.6015678644180298,
+            "targetHealth": 940.0,
+            "combat": true
+        },
+        {
+            "frame": 534,
+            "elapsed": 540.0,
+            "seconds": 457.16666666666665,
+            "distance": 1.6015678644180298,
+            "targetHealth": 940.0,
+            "combat": true
+        },
+        {
+            "frame": 535,
+            "elapsed": 540.0,
+            "seconds": 457.1833333333333,
+            "distance": 1.6015678644180298,
+            "targetHealth": 940.0,
+            "combat": true
+        },
+        {
+            "frame": 536,
+            "elapsed": 540.0,
+            "seconds": 457.19999999999996,
+            "distance": 1.6015678644180298,
+            "targetHealth": 940.0,
+            "combat": true
+        },
+        {
+            "frame": 537,
+            "elapsed": 540.0,
+            "seconds": 457.2166666666667,
+            "distance": 1.6015678644180298,
+            "targetHealth": 940.0,
+            "combat": true
+        },
+        {
+            "frame": 538,
+            "elapsed": 540.0,
+            "seconds": 457.23333333333337,
+            "distance": 1.6015678644180298,
+            "targetHealth": 940.0,
+            "combat": true
+        },
+        {
+            "frame": 539,
+            "elapsed": 540.0,
+            "seconds": 457.25,
+            "distance": 1.6015678644180298,
+            "targetHealth": 940.0,
+            "combat": true
+        },
+        {
+            "frame": 540,
+            "elapsed": 540.0,
+            "seconds": 457.26666666666667,
+            "distance": 1.6015678644180298,
+            "targetHealth": 927.0,
+            "combat": true
+        },
+        {
+            "frame": 541,
+            "elapsed": 540.0,
+            "seconds": 457.2833333333333,
+            "distance": 1.6015678644180298,
+            "targetHealth": 927.0,
+            "combat": true
+        },
+        {
+            "frame": 542,
+            "elapsed": 540.0,
+            "seconds": 457.29999999999998,
+            "distance": 1.6015678644180298,
+            "targetHealth": 927.0,
+            "combat": true
+        },
+        {
+            "frame": 543,
+            "elapsed": 540.0,
+            "seconds": 457.3166666666666,
+            "distance": 1.6015678644180298,
+            "targetHealth": 927.0,
+            "combat": true
+        },
+        {
+            "frame": 544,
+            "elapsed": 540.0,
+            "seconds": 457.33333333333339,
+            "distance": 1.6015678644180298,
+            "targetHealth": 927.0,
+            "combat": true
+        },
+        {
+            "frame": 545,
+            "elapsed": 540.0,
+            "seconds": 457.35,
+            "distance": 1.6015678644180298,
+            "targetHealth": 927.0,
+            "combat": true
+        },
+        {
+            "frame": 546,
+            "elapsed": 540.0,
+            "seconds": 457.3666666666667,
+            "distance": 1.6015678644180298,
+            "targetHealth": 927.0,
+            "combat": true
+        },
+        {
+            "frame": 547,
+            "elapsed": 540.0,
+            "seconds": 457.3833333333333,
+            "distance": 1.6015678644180298,
+            "targetHealth": 927.0,
+            "combat": true
+        },
+        {
+            "frame": 548,
+            "elapsed": 540.0,
+            "seconds": 457.4,
+            "distance": 1.6015678644180298,
+            "targetHealth": 927.0,
+            "combat": true
+        },
+        {
+            "frame": 549,
+            "elapsed": 540.0,
+            "seconds": 457.41666666666665,
+            "distance": 1.6015678644180298,
+            "targetHealth": 927.0,
+            "combat": true
+        },
+        {
+            "frame": 550,
+            "elapsed": 540.0,
+            "seconds": 457.4333333333333,
+            "distance": 1.6015678644180298,
+            "targetHealth": 927.0,
+            "combat": true
+        },
+        {
+            "frame": 551,
+            "elapsed": 540.0,
+            "seconds": 457.44999999999996,
+            "distance": 1.6015678644180298,
+            "targetHealth": 927.0,
+            "combat": true
+        },
+        {
+            "frame": 552,
+            "elapsed": 540.0,
+            "seconds": 457.4666666666667,
+            "distance": 1.6015678644180298,
+            "targetHealth": 927.0,
+            "combat": true
+        },
+        {
+            "frame": 553,
+            "elapsed": 540.0,
+            "seconds": 457.48333333333337,
+            "distance": 1.6015678644180298,
+            "targetHealth": 927.0,
+            "combat": true
+        },
+        {
+            "frame": 554,
+            "elapsed": 540.0,
+            "seconds": 457.5,
+            "distance": 1.6015678644180298,
+            "targetHealth": 927.0,
+            "combat": true
+        },
+        {
+            "frame": 555,
+            "elapsed": 540.0,
+            "seconds": 457.51666666666667,
+            "distance": 1.6015678644180298,
+            "targetHealth": 927.0,
+            "combat": true
+        },
+        {
+            "frame": 556,
+            "elapsed": 540.0,
+            "seconds": 457.5333333333333,
+            "distance": 1.6015678644180298,
+            "targetHealth": 927.0,
+            "combat": true
+        },
+        {
+            "frame": 557,
+            "elapsed": 540.0,
+            "seconds": 457.54999999999998,
+            "distance": 1.6015678644180298,
+            "targetHealth": 927.0,
+            "combat": true
+        },
+        {
+            "frame": 558,
+            "elapsed": 540.0,
+            "seconds": 457.5666666666666,
+            "distance": 1.6015678644180298,
+            "targetHealth": 927.0,
+            "combat": true
+        },
+        {
+            "frame": 559,
+            "elapsed": 540.0,
+            "seconds": 457.58333333333339,
+            "distance": 1.6015678644180298,
+            "targetHealth": 927.0,
+            "combat": true
+        },
+        {
+            "frame": 560,
+            "elapsed": 540.0,
+            "seconds": 457.6,
+            "distance": 1.6015678644180298,
+            "targetHealth": 927.0,
+            "combat": true
+        },
+        {
+            "frame": 561,
+            "elapsed": 540.0,
+            "seconds": 457.6166666666667,
+            "distance": 1.6015678644180298,
+            "targetHealth": 927.0,
+            "combat": true
+        },
+        {
+            "frame": 562,
+            "elapsed": 540.0,
+            "seconds": 457.6333333333333,
+            "distance": 1.6015678644180298,
+            "targetHealth": 927.0,
+            "combat": true
+        },
+        {
+            "frame": 563,
+            "elapsed": 540.0,
+            "seconds": 457.65,
+            "distance": 1.6015678644180298,
+            "targetHealth": 927.0,
+            "combat": true
+        },
+        {
+            "frame": 564,
+            "elapsed": 540.0,
+            "seconds": 457.66666666666665,
+            "distance": 1.6015678644180298,
+            "targetHealth": 927.0,
+            "combat": true
+        },
+        {
+            "frame": 565,
+            "elapsed": 540.0,
+            "seconds": 457.6833333333333,
+            "distance": 1.6015678644180298,
+            "targetHealth": 927.0,
+            "combat": true
+        },
+        {
+            "frame": 566,
+            "elapsed": 540.0,
+            "seconds": 457.69999999999996,
+            "distance": 1.6015678644180298,
+            "targetHealth": 927.0,
+            "combat": true
+        },
+        {
+            "frame": 567,
+            "elapsed": 540.0,
+            "seconds": 457.7166666666667,
+            "distance": 1.6015678644180298,
+            "targetHealth": 927.0,
+            "combat": true
+        },
+        {
+            "frame": 568,
+            "elapsed": 540.0,
+            "seconds": 457.73333333333337,
+            "distance": 1.6015678644180298,
+            "targetHealth": 927.0,
+            "combat": true
+        },
+        {
+            "frame": 569,
+            "elapsed": 540.0,
+            "seconds": 457.75,
+            "distance": 1.6015678644180298,
+            "targetHealth": 927.0,
+            "combat": true
+        },
+        {
+            "frame": 570,
+            "elapsed": 540.0,
+            "seconds": 457.76666666666667,
+            "distance": 1.6015678644180298,
+            "targetHealth": 927.0,
+            "combat": true
+        },
+        {
+            "frame": 571,
+            "elapsed": 540.0,
+            "seconds": 457.7833333333333,
+            "distance": 1.6015678644180298,
+            "targetHealth": 927.0,
+            "combat": true
+        },
+        {
+            "frame": 572,
+            "elapsed": 540.0,
+            "seconds": 457.79999999999998,
+            "distance": 1.6015678644180298,
+            "targetHealth": 927.0,
+            "combat": true
+        },
+        {
+            "frame": 573,
+            "elapsed": 540.0,
+            "seconds": 457.8166666666666,
+            "distance": 1.6015678644180298,
+            "targetHealth": 927.0,
+            "combat": true
+        },
+        {
+            "frame": 574,
+            "elapsed": 540.0,
+            "seconds": 457.83333333333339,
+            "distance": 1.6015678644180298,
+            "targetHealth": 927.0,
+            "combat": true
+        },
+        {
+            "frame": 575,
+            "elapsed": 540.0,
+            "seconds": 457.85,
+            "distance": 1.6015678644180298,
+            "targetHealth": 927.0,
+            "combat": true
+        },
+        {
+            "frame": 576,
+            "elapsed": 540.0,
+            "seconds": 457.8666666666667,
+            "distance": 1.6015678644180298,
+            "targetHealth": 927.0,
+            "combat": true
+        },
+        {
+            "frame": 577,
+            "elapsed": 540.0,
+            "seconds": 457.8833333333333,
+            "distance": 1.6015678644180298,
+            "targetHealth": 927.0,
+            "combat": true
+        },
+        {
+            "frame": 578,
+            "elapsed": 540.0,
+            "seconds": 457.9,
+            "distance": 1.6015678644180298,
+            "targetHealth": 927.0,
+            "combat": true
+        },
+        {
+            "frame": 579,
+            "elapsed": 540.0,
+            "seconds": 457.91666666666665,
+            "distance": 1.6015678644180298,
+            "targetHealth": 927.0,
+            "combat": true
+        },
+        {
+            "frame": 580,
+            "elapsed": 540.0,
+            "seconds": 457.9333333333333,
+            "distance": 1.6015678644180298,
+            "targetHealth": 927.0,
+            "combat": true
+        },
+        {
+            "frame": 581,
+            "elapsed": 540.0,
+            "seconds": 457.94999999999996,
+            "distance": 1.6015678644180298,
+            "targetHealth": 927.0,
+            "combat": true
+        },
+        {
+            "frame": 582,
+            "elapsed": 540.0,
+            "seconds": 457.9666666666667,
+            "distance": 1.6015678644180298,
+            "targetHealth": 927.0,
+            "combat": true
+        },
+        {
+            "frame": 583,
+            "elapsed": 540.0,
+            "seconds": 457.98333333333337,
+            "distance": 1.6015678644180298,
+            "targetHealth": 927.0,
+            "combat": true
+        },
+        {
+            "frame": 584,
+            "elapsed": 540.0,
+            "seconds": 458.0,
+            "distance": 1.6015678644180298,
+            "targetHealth": 927.0,
+            "combat": true
+        },
+        {
+            "frame": 585,
+            "elapsed": 540.0,
+            "seconds": 458.01666666666667,
+            "distance": 1.6015678644180298,
+            "targetHealth": 927.0,
+            "combat": true
+        },
+        {
+            "frame": 586,
+            "elapsed": 540.0,
+            "seconds": 458.0333333333333,
+            "distance": 1.6015678644180298,
+            "targetHealth": 914.0,
+            "combat": true
+        },
+        {
+            "frame": 587,
+            "elapsed": 540.0,
+            "seconds": 458.04999999999998,
+            "distance": 1.6015678644180298,
+            "targetHealth": 914.0,
+            "combat": true
+        },
+        {
+            "frame": 588,
+            "elapsed": 540.0,
+            "seconds": 458.0666666666666,
+            "distance": 1.6015678644180298,
+            "targetHealth": 914.0,
+            "combat": true
+        },
+        {
+            "frame": 589,
+            "elapsed": 540.0,
+            "seconds": 458.08333333333339,
+            "distance": 1.6015678644180298,
+            "targetHealth": 914.0,
+            "combat": true
+        },
+        {
+            "frame": 590,
+            "elapsed": 540.0,
+            "seconds": 458.1,
+            "distance": 1.6015678644180298,
+            "targetHealth": 914.0,
+            "combat": true
+        },
+        {
+            "frame": 591,
+            "elapsed": 540.0,
+            "seconds": 458.1166666666667,
+            "distance": 1.6015678644180298,
+            "targetHealth": 914.0,
+            "combat": true
+        },
+        {
+            "frame": 592,
+            "elapsed": 540.0,
+            "seconds": 458.1333333333333,
+            "distance": 1.6015678644180298,
+            "targetHealth": 914.0,
+            "combat": true
+        },
+        {
+            "frame": 593,
+            "elapsed": 540.0,
+            "seconds": 458.15,
+            "distance": 1.6015678644180298,
+            "targetHealth": 914.0,
+            "combat": true
+        },
+        {
+            "frame": 594,
+            "elapsed": 540.0,
+            "seconds": 458.16666666666665,
+            "distance": 1.6015678644180298,
+            "targetHealth": 914.0,
+            "combat": true
+        },
+        {
+            "frame": 595,
+            "elapsed": 540.0,
+            "seconds": 458.1833333333333,
+            "distance": 1.6015678644180298,
+            "targetHealth": 914.0,
+            "combat": true
+        },
+        {
+            "frame": 596,
+            "elapsed": 540.0,
+            "seconds": 458.19999999999996,
+            "distance": 1.6015678644180298,
+            "targetHealth": 914.0,
+            "combat": true
+        },
+        {
+            "frame": 597,
+            "elapsed": 540.0,
+            "seconds": 458.2166666666667,
+            "distance": 1.6015678644180298,
+            "targetHealth": 914.0,
+            "combat": true
+        },
+        {
+            "frame": 598,
+            "elapsed": 540.0,
+            "seconds": 458.23333333333337,
+            "distance": 1.6015678644180298,
+            "targetHealth": 914.0,
+            "combat": true
+        },
+        {
+            "frame": 599,
+            "elapsed": 540.0,
+            "seconds": 458.25,
+            "distance": 1.6015678644180298,
+            "targetHealth": 914.0,
+            "combat": true
+        },
+        {
+            "frame": 600,
+            "elapsed": 540.0,
+            "seconds": 458.26666666666667,
+            "distance": 1.6015678644180298,
+            "targetHealth": 914.0,
+            "combat": true
+        },
+        {
+            "frame": 601,
+            "elapsed": 540.0,
+            "seconds": 458.2833333333333,
+            "distance": 1.6015678644180298,
+            "targetHealth": 914.0,
+            "combat": true
+        },
+        {
+            "frame": 602,
+            "elapsed": 540.0,
+            "seconds": 458.29999999999998,
+            "distance": 1.6015678644180298,
+            "targetHealth": 914.0,
+            "combat": true
+        },
+        {
+            "frame": 603,
+            "elapsed": 540.0,
+            "seconds": 458.3166666666666,
+            "distance": 1.6015678644180298,
+            "targetHealth": 914.0,
+            "combat": true
+        },
+        {
+            "frame": 604,
+            "elapsed": 540.0,
+            "seconds": 458.33333333333339,
+            "distance": 1.6015678644180298,
+            "targetHealth": 914.0,
+            "combat": true
+        },
+        {
+            "frame": 605,
+            "elapsed": 540.0,
+            "seconds": 458.35,
+            "distance": 1.6015678644180298,
+            "targetHealth": 914.0,
+            "combat": true
+        },
+        {
+            "frame": 606,
+            "elapsed": 540.0,
+            "seconds": 458.3666666666667,
+            "distance": 1.6015678644180298,
+            "targetHealth": 914.0,
+            "combat": true
+        },
+        {
+            "frame": 607,
+            "elapsed": 540.0,
+            "seconds": 458.3833333333333,
+            "distance": 1.6015678644180298,
+            "targetHealth": 914.0,
+            "combat": true
+        },
+        {
+            "frame": 608,
+            "elapsed": 540.0,
+            "seconds": 458.4,
+            "distance": 1.6015678644180298,
+            "targetHealth": 914.0,
+            "combat": true
+        },
+        {
+            "frame": 609,
+            "elapsed": 540.0,
+            "seconds": 458.41666666666665,
+            "distance": 1.6015678644180298,
+            "targetHealth": 914.0,
+            "combat": true
+        },
+        {
+            "frame": 610,
+            "elapsed": 540.0,
+            "seconds": 458.4333333333333,
+            "distance": 1.6015678644180298,
+            "targetHealth": 914.0,
+            "combat": true
+        },
+        {
+            "frame": 611,
+            "elapsed": 540.0,
+            "seconds": 458.44999999999996,
+            "distance": 1.6015678644180298,
+            "targetHealth": 914.0,
+            "combat": true
+        },
+        {
+            "frame": 612,
+            "elapsed": 540.0,
+            "seconds": 458.4666666666667,
+            "distance": 1.6015678644180298,
+            "targetHealth": 914.0,
+            "combat": true
+        },
+        {
+            "frame": 613,
+            "elapsed": 540.0,
+            "seconds": 458.48333333333337,
+            "distance": 1.6015678644180298,
+            "targetHealth": 914.0,
+            "combat": true
+        },
+        {
+            "frame": 614,
+            "elapsed": 540.0,
+            "seconds": 458.5,
+            "distance": 1.6015678644180298,
+            "targetHealth": 914.0,
+            "combat": true
+        },
+        {
+            "frame": 615,
+            "elapsed": 540.0,
+            "seconds": 458.51666666666667,
+            "distance": 1.6015678644180298,
+            "targetHealth": 914.0,
+            "combat": true
+        },
+        {
+            "frame": 616,
+            "elapsed": 540.0,
+            "seconds": 458.5333333333333,
+            "distance": 1.6015678644180298,
+            "targetHealth": 914.0,
+            "combat": true
+        },
+        {
+            "frame": 617,
+            "elapsed": 540.0,
+            "seconds": 458.54999999999998,
+            "distance": 1.6015678644180298,
+            "targetHealth": 914.0,
+            "combat": true
+        },
+        {
+            "frame": 618,
+            "elapsed": 540.0,
+            "seconds": 458.5666666666666,
+            "distance": 1.6015678644180298,
+            "targetHealth": 914.0,
+            "combat": true
+        },
+        {
+            "frame": 619,
+            "elapsed": 540.0,
+            "seconds": 458.58333333333339,
+            "distance": 1.6015678644180298,
+            "targetHealth": 914.0,
+            "combat": true
+        },
+        {
+            "frame": 620,
+            "elapsed": 540.0,
+            "seconds": 458.6,
+            "distance": 1.6015678644180298,
+            "targetHealth": 914.0,
+            "combat": true
+        },
+        {
+            "frame": 621,
+            "elapsed": 540.0,
+            "seconds": 458.6166666666667,
+            "distance": 1.6015678644180298,
+            "targetHealth": 914.0,
+            "combat": true
+        },
+        {
+            "frame": 622,
+            "elapsed": 540.0,
+            "seconds": 458.6333333333333,
+            "distance": 1.6015678644180298,
+            "targetHealth": 914.0,
+            "combat": true
+        },
+        {
+            "frame": 623,
+            "elapsed": 540.0,
+            "seconds": 458.65,
+            "distance": 1.6015678644180298,
+            "targetHealth": 914.0,
+            "combat": true
+        },
+        {
+            "frame": 624,
+            "elapsed": 540.0,
+            "seconds": 458.66666666666665,
+            "distance": 1.6015678644180298,
+            "targetHealth": 914.0,
+            "combat": true
+        },
+        {
+            "frame": 625,
+            "elapsed": 540.0,
+            "seconds": 458.6833333333333,
+            "distance": 1.6015678644180298,
+            "targetHealth": 914.0,
+            "combat": true
+        },
+        {
+            "frame": 626,
+            "elapsed": 540.0,
+            "seconds": 458.69999999999996,
+            "distance": 1.6015678644180298,
+            "targetHealth": 914.0,
+            "combat": true
+        },
+        {
+            "frame": 627,
+            "elapsed": 540.0,
+            "seconds": 458.7166666666667,
+            "distance": 1.6015678644180298,
+            "targetHealth": 914.0,
+            "combat": true
+        },
+        {
+            "frame": 628,
+            "elapsed": 540.0,
+            "seconds": 458.73333333333337,
+            "distance": 1.6015678644180298,
+            "targetHealth": 914.0,
+            "combat": true
+        },
+        {
+            "frame": 629,
+            "elapsed": 540.0,
+            "seconds": 458.75,
+            "distance": 1.6015678644180298,
+            "targetHealth": 914.0,
+            "combat": true
+        },
+        {
+            "frame": 630,
+            "elapsed": 540.0,
+            "seconds": 458.76666666666667,
+            "distance": 1.6015678644180298,
+            "targetHealth": 914.0,
+            "combat": true
+        },
+        {
+            "frame": 631,
+            "elapsed": 540.0,
+            "seconds": 458.7833333333333,
+            "distance": 1.6015678644180298,
+            "targetHealth": 914.0,
+            "combat": true
+        },
+        {
+            "frame": 632,
+            "elapsed": 540.0,
+            "seconds": 458.79999999999998,
+            "distance": 1.6015678644180298,
+            "targetHealth": 914.0,
+            "combat": true
+        },
+        {
+            "frame": 633,
+            "elapsed": 540.0,
+            "seconds": 458.8166666666666,
+            "distance": 1.6015678644180298,
+            "targetHealth": 914.0,
+            "combat": true
+        },
+        {
+            "frame": 634,
+            "elapsed": 540.0,
+            "seconds": 458.83333333333339,
+            "distance": 1.6015678644180298,
+            "targetHealth": 914.0,
+            "combat": true
+        },
+        {
+            "frame": 635,
+            "elapsed": 540.0,
+            "seconds": 458.85,
+            "distance": 1.6015678644180298,
+            "targetHealth": 914.0,
+            "combat": true
+        },
+        {
+            "frame": 636,
+            "elapsed": 540.0,
+            "seconds": 458.8666666666667,
+            "distance": 1.6015678644180298,
+            "targetHealth": 914.0,
+            "combat": true
+        },
+        {
+            "frame": 637,
+            "elapsed": 540.0,
+            "seconds": 458.8833333333333,
+            "distance": 1.6015678644180298,
+            "targetHealth": 914.0,
+            "combat": true
+        },
+        {
+            "frame": 638,
+            "elapsed": 540.0,
+            "seconds": 458.9,
+            "distance": 1.6015678644180298,
+            "targetHealth": 914.0,
+            "combat": true
+        },
+        {
+            "frame": 639,
+            "elapsed": 540.0,
+            "seconds": 458.91666666666665,
+            "distance": 1.6015678644180298,
+            "targetHealth": 914.0,
+            "combat": true
+        },
+        {
+            "frame": 640,
+            "elapsed": 540.0,
+            "seconds": 458.9333333333333,
+            "distance": 1.6015678644180298,
+            "targetHealth": 914.0,
+            "combat": true
+        },
+        {
+            "frame": 641,
+            "elapsed": 540.0,
+            "seconds": 458.94999999999996,
+            "distance": 1.6015678644180298,
+            "targetHealth": 914.0,
+            "combat": true
+        }
+    ],
+    "hits": [
+        {
+            "attack": "Q",
+            "frame": 9,
+            "elapsed": 86.16666666666667,
+            "damage": 10.0,
+            "hpLost": 10.0
+        },
+        {
+            "attack": "W",
+            "frame": 45,
+            "elapsed": 86.76666666666667,
+            "damage": 10.0,
+            "hpLost": 10.0
+        },
+        {
+            "attack": "Q",
+            "frame": 377,
+            "elapsed": 89.58333333333333,
+            "damage": 10.0,
+            "hpLost": 10.0
+        },
+        {
+            "attack": "W",
+            "frame": 383,
+            "elapsed": 89.68333333333334,
+            "damage": 10.0,
+            "hpLost": 10.0
+        },
+        {
+            "attack": "Q",
+            "frame": 454,
+            "elapsed": 90.86666666666668,
+            "damage": 10.5,
+            "hpLost": 10.0
+        },
+        {
+            "attack": "W",
+            "frame": 491,
+            "elapsed": 91.48333333333334,
+            "damage": 10.5,
+            "hpLost": 10.0
+        },
+        {
+            "attack": "Q",
+            "frame": 540,
+            "elapsed": 540.0,
+            "damage": 13.0,
+            "hpLost": 13.0
+        },
+        {
+            "attack": "W",
+            "frame": 586,
+            "elapsed": 540.0,
+            "damage": 13.0,
+            "hpLost": 13.0
+        }
+    ]
+}

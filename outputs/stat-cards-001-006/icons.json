@@ -1,0 +1,50 @@
+[
+  {
+    "number": 1,
+    "id": "dense_muscle",
+    "name": "응축 근육",
+    "source": "/Users/kjh/local_dev/Necrocis/audit/2026-11-10/item-catalog/redesign-B-2026-11-11/icons/condensed_muscle.png",
+    "asset": "Assets/Resources/ItemIcons/dense_muscle.png",
+    "sha256": "a138b2d3d1b6abd516ff65af47e4f4a24be79c7d66d87c85f5dc9592d4a528cb"
+  },
+  {
+    "number": 2,
+    "id": "hardened_muscle",
+    "name": "경화 근육",
+    "source": "/Users/kjh/local_dev/Necrocis/audit/2026-11-10/item-catalog/redesign-B-2026-11-11/icons/hardened_muscle.png",
+    "asset": "Assets/Resources/ItemIcons/hardened_muscle.png",
+    "sha256": "6d07ac8bcaab67f01b4ad4edc79851465b2f4c3bb27cee5423dcf6b7b3470f2c"
+  },
+  {
+    "number": 3,
+    "id": "vital_cell",
+    "name": "생명 세포",
+    "source": "/Users/kjh/local_dev/Necrocis/audit/2026-11-10/item-catalog/redesign-B-2026-11-11/icons/life_cell.png",
+    "asset": "Assets/Resources/ItemIcons/vital_cell.png",
+    "sha256": "dc1209dc330148139a819ea037cc7065557ef449d1c26aef454a8b9b8800ec3a"
+  },
+  {
+    "number": 4,
+    "id": "vital_organ",
+    "name": "생명 장기",
+    "source": "/Users/kjh/local_dev/Necrocis/audit/2026-11-10/item-catalog/redesign-B-2026-11-11/icons/life_organ.png",
+    "asset": "Assets/Resources/ItemIcons/vital_organ.png",
+    "sha256": "3402574bfc61614dbc4d6ffc48b2b2fe8823a301ce648499ef876d6b8fab31f9"
+  },
+  {
+    "number": 5,
+    "id": "swift_cell",
+    "name": "신속 세포",
+    "source": "/Users/kjh/local_dev/Necrocis/audit/2026-11-10/item-catalog/redesign-B-2026-11-11/icons/swift_cell.png",
+    "asset": "Assets/Resources/ItemIcons/swift_cell.png",
+    "sha256": "5f1b07cc761ef02304a34dbd15ce31a616ea459cb7cea9241fd66fea8347bc7b"
+  },
+  {
+    "number": 6,
+    "id": "elastic_fiber",
+    "name": "탄성 섬유",
+    "source": "/Users/kjh/local_dev/Necrocis/audit/2026-11-10/item-catalog/redesign-B-2026-11-11/icons/elastic_fiber.png",
+    "asset": "Assets/Resources/ItemIcons/elastic_fiber.png",
+    "sha256": "def58c2e2dff3c58553f6d14eab7f8d6a797c99d134cf035e6361d5eb8cbe10a"
+  }
+]

@@ -48,6 +48,7 @@ namespace Necrocis
         private void OnEnable()
         {
             LevelUpManager.OnLevelUp += ShowLevelUpChoices;
+            LevelUpManager.ChoicePresentationReset += HideUI;
             if (useBuiltInJobSelectionUI)
                 LevelUpManager.OnJobSelect += ShowJobSelection;
         }
@@ -55,6 +56,7 @@ namespace Necrocis
         private void OnDisable()
         {
             LevelUpManager.OnLevelUp -= ShowLevelUpChoices;
+            LevelUpManager.ChoicePresentationReset -= HideUI;
             LevelUpManager.OnJobSelect -= ShowJobSelection;
             HideUI();
         }
@@ -80,6 +82,7 @@ namespace Necrocis
         // 숫자키 입력으로 선택 처리 (직업 선택: 1~3, 스탯 선택: 1~4)
         private void Update()
         {
+            if (!SaveService.IsRestorePending) LevelUpManager.ResumeChoicePresentation();
             if (!isShowing || inputScope?.CanInteract != true) return;
 
             var input = InputManager.Instance;
@@ -243,10 +246,13 @@ namespace Necrocis
                 _ => "UISelect"
             };
             AudioManager.Instance?.PlaySFX(soundKey);
-            if (PlayerStats.Instance != null)
-                PlayerStats.Instance.ApplyLevelUpStatChoice(choice); // 실제 스탯 모디파이어 적용
-
-            LevelUpManager.RecordSelection(choice); // 선택 기록 (직업별 선택지 가중치에 활용)
+            var player = PlayerStats.Instance;
+            if (!LevelUpManager.HasOpenStatChoice || player == null) return;
+            player.CommitGrowthChoice(() =>
+            {
+                player.ApplyLevelUpStatChoice(choice);
+                LevelUpManager.RecordSelection(choice);
+            });
 
             // 대기 중인 레벨업이 있으면 다음 선택지 표시
             if (LevelUpManager.HasPendingLevelUp())
@@ -308,8 +314,8 @@ namespace Necrocis
             textRect.offsetMax = new Vector2(-10, -5);
 
             Text text = textObj.AddComponent<Text>();
-            text.text = $"[{index}] {GetChoiceDescription(choice)}";
-            text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            text.text = GetChoiceLabel(choice, index);
+            text.font = LevelUpCardFace.PixelFont;
             text.fontSize = fontSize;
             text.color = Color.white;
             text.alignment = TextAnchor.MiddleCenter;
@@ -321,8 +327,14 @@ namespace Necrocis
         }
 
         // 선택지의 효과를 한글로 조합 (예: "공격력 +3, 방어력 +1")
-        private string GetChoiceDescription(LevelUpStatChoice choice)
+        private string GetChoiceLabel(LevelUpStatChoice choice, int index)
         {
+            if (choice == LevelUpStatChoice.HealthUp || choice == LevelUpStatChoice.RestoreHealth)
+            {
+                string title = choice == LevelUpStatChoice.HealthUp ? "최대 HP 증가" : "HP 회복";
+                bool gamble = LevelUpManager.Config.bioGambleEnabled && (GrowthChoiceBindings.AnyPlayerOwnsBioGamble?.Invoke() ?? false);
+                return gamble ? title + "\n?" : title;
+            }
             LevelUpStatEffect effect = LevelUpStatCatalog.GetStatEffect(choice);
             List<string> parts = new List<string>();
 
@@ -338,7 +350,7 @@ namespace Necrocis
                 parts.Add($"{GetStatName(stat.Key)} {sign}{stat.Value}%");
             }
 
-            return string.Join(", ", parts);
+            return $"[{index}] {string.Join(", ", parts)}";
         }
 
         // 스탯 타입 → 한글 이름 변환
@@ -346,7 +358,7 @@ namespace Necrocis
         {
             switch (type)
             {
-                case CharacterStatType.MaxHealth:    return "체력";
+                case CharacterStatType.MaxHealth:    return "최대 HP";
                 case CharacterStatType.MoveSpeed:    return "이동속도";
                 case CharacterStatType.AttackPower:  return "공격력";
                 case CharacterStatType.AttackSpeed:  return "공격속도";

@@ -1,0 +1,53 @@
+{
+  "status": "PASS",
+  "dateKST": "2026-11-28",
+  "unity": "6000.3.9f1",
+  "nativeHeartsPerMaxHP": 10,
+  "heartSizeReferencePixels": [
+    38,
+    38
+  ],
+  "resolutions": {
+    "1366x768": {
+      "fieldChecks": 35,
+      "levelUpChecks": 267,
+      "tenHeartsPixels": [
+        248,
+        27
+      ]
+    },
+    "1920x1080": {
+      "fieldChecks": 35,
+      "levelUpChecks": 267,
+      "tenHeartsPixels": [
+        349,
+        38
+      ]
+    }
+  },
+  "capChecks": 262,
+  "diskRestores": 16,
+  "sourceHashes": {
+    "Assets/_Project/Scenes/Hub.unity": "e90fe1e4f1dfca4ccc418affb84ec0072f65c5f3dec8f7c97d281b36495388ca",
+    "Assets/_Project/Art/Generated/FinalBoss/FinalBossPlayerFallback.prefab": "80b68b27f09cbcfba41f1dac9d2d7cf79ff50586db02d0ea4204051bf2a9cb50",
+    "Assets/_Project/Scripts/UI/LevelUp/LevelUpUI.cs": "8d30eac56091a9a1bdb6a7f9441e0db7a209e86077296d7ac79c2b9513b3c37c",
+    "Assets/_Project/Scripts/UI/LevelUp/LevelUpStackChoiceUI.cs": "634c96f9b453f3c92bdbb4e5dc898e62bd6fbb8f0ad16a04341feb1a761dd73d",
+    "Assets/_Project/Scripts/UI/LevelUp/LevelUpHealthCardView.cs": "303079b955febde7489f22fdd614f5b47b41e45a54c46f75ffb0c6277bedd7d8",
+    "Assets/_Project/Scripts/UI/HUD/PlayerHeartUI.cs": "527a372cd512d9eb0cdb2b61b7abfa0dff1d591051d46215b9581d78e21f989a",
+    "Assets/_Project/Scripts/Core/Bootstrap/GameInitializer.cs": "6ab692f01059960aad2b3f75c248079dd21d7231e61e3a125a7935d3d13a8846",
+    "Assets/_Project/Scripts/Core/Bootstrap/PlayerCompositionRoot.cs": "c55ed9a871e818d8508433cfd63e65b27b2402b57764e5d763499b58af592e21",
+    "Assets/_Project/Scripts/Gameplay/Items/PlayerItemManager.cs": "c0e3764df6d03255ed0668ff98d29c1cf9b8e7078c930eb62b8b0754db60826f"
+  },
+  "artifactHashes": {
+    "1366x768/level-up.png": "b21e3263fbc5962e85362663dbf482fa6d82e7c1c1e313c09b92fadcce191210",
+    "1366x768/level-up-screen.png": "77f5cdd84108c28c6b88d12a4999750ca6328c48b2742a00139157b927739c74",
+    "1366x768/game.png": "97a918b4bf9b95f4d85b19316467977dd204d59e65e15b0f92c61ac0a14bae38",
+    "1366x768/hearts.png": "4784b1bff08a49c63396d3960c4fff42e8b886fa91b117f0e291d22cb1c87815",
+    "1366x768/half-heart.png": "b19bc5c028e595f57aa39c0c5639ab7f3f49b802032b3c64ecfcf3444712c4d7",
+    "1920x1080/level-up.png": "ab9b9f396c720163d2656ee168dc66e846f268f68824a429e34757e2e6acbc08",
+    "1920x1080/level-up-screen.png": "f5945a1d7c57fa0e5a8a943e7f05a3e324f2f7ae6d7223d0574a6fa3d597df1a",
+    "1920x1080/game.png": "cdb0e45fd8b66c7d848299b99764f501da352f7fe4ba4f232473aac9303a4cc5",
+    "1920x1080/hearts.png": "8026769ede77cca4117b10e458ae883be901db2dcc9442911765592b117e8b1c",
+    "1920x1080/half-heart.png": "8c7d2f69294d3b39eb20f02450f703b4a6051fce2a8e135106c4b085dc2ba9e4"
+  }
+}

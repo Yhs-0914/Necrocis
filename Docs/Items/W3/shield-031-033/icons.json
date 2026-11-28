@@ -1,0 +1,23 @@
+[
+  {
+    "number": 31,
+    "id": "clot_membrane",
+    "asset": "Assets/Resources/ItemIcons/clot_membrane.png",
+    "source": "/Users/kjh/local_dev/Necrocis/audit/2026-11-10/item-catalog/redesign-B-2026-11-11/icons/clot_membrane.png",
+    "sha256": "fa9fc8d4fc05a122b7383fa4c7d6d71fa310e1ca6457e1f40a6ae3c35223fc33"
+  },
+  {
+    "number": 32,
+    "id": "platelet_membrane",
+    "asset": "Assets/_Project/Art/Images/Item/Icon/platelet_membrane.png",
+    "source": "/Users/kjh/local_dev/Necrocis/audit/2026-11-10/item-catalog/redesign-B-2026-11-11/icons/platelet_membrane.png",
+    "sha256": "21e339654777dc63dc1060e3b2c1e09ce8bb9b65df11747a484da2527ccda096"
+  },
+  {
+    "number": 33,
+    "id": "aggregated_platelets",
+    "asset": "Assets/Resources/ItemIcons/aggregated_platelets.png",
+    "source": "/Users/kjh/local_dev/Necrocis/audit/2026-11-10/item-catalog/redesign-B-2026-11-11/icons/aggregated_platelets.png",
+    "sha256": "a0f78f749512612cb4f5f3691da1386c4518f573d233fbd6640837ec9142ed91"
+  }
+]

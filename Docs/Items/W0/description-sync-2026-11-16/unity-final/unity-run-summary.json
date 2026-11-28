@@ -1,0 +1,127 @@
+{
+  "source": "/Users/kjh/local_dev/Necrocis-item-plan",
+  "isolatedProject": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/description-sync-final-2026-11-16",
+  "output": "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W0/description-sync-2026-11-16/unity-final",
+  "editor": "/Applications/Unity/Hub/Editor/6000.3.9f1/Unity.app/Contents/MacOS/Unity",
+  "sourceProjectVersion": "m_EditorVersion: 6000.3.9f1\nm_EditorVersionWithRevision: 6000.3.9f1 (7a9955a4f2fa)\n",
+  "sourcePackageLockSha256": "0c990bab8699a29b7e74a12224c2a4b002e25a43add42a0522d3dc93bb7a0238",
+  "descriptionMap": "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W0/description-sync-2026-11-16/approved-values.json",
+  "checks": [
+    {
+      "name": "campaign",
+      "method": "NecrocisEditor.ItemBaselineW0Checks.RunCampaignChecks",
+      "argv": [
+        "-batchmode",
+        "-nographics",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/description-sync-final-2026-11-16",
+        "-executeMethod",
+        "NecrocisEditor.ItemBaselineW0Checks.RunCampaignChecks",
+        "-w0Report",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W0/description-sync-2026-11-16/unity-final",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W0/description-sync-2026-11-16/unity-final/unity-campaign.log"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "stderr": "",
+      "log": "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W0/description-sync-2026-11-16/unity-final/unity-campaign.log",
+      "recordedResult": "campaign-checks.txt",
+      "compileErrors": [],
+      "managedExceptions": [],
+      "engineErrorLines": [
+        "[Licensing::Module] Error: Access token is unavailable; failed to update"
+      ]
+    },
+    {
+      "name": "items",
+      "method": "NecrocisEditor.ItemBaselineW0Checks.RunExistingItemChecks",
+      "argv": [
+        "-batchmode",
+        "-nographics",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/description-sync-final-2026-11-16",
+        "-executeMethod",
+        "NecrocisEditor.ItemBaselineW0Checks.RunExistingItemChecks",
+        "-w0Report",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W0/description-sync-2026-11-16/unity-final",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W0/description-sync-2026-11-16/unity-final/unity-items.log"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "stderr": "",
+      "log": "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W0/description-sync-2026-11-16/unity-final/unity-items.log",
+      "recordedResult": "items-checks.txt",
+      "compileErrors": [],
+      "managedExceptions": [],
+      "engineErrorLines": [
+        "[Licensing::Module] Error: Access token is unavailable; failed to update"
+      ]
+    },
+    {
+      "name": "hub",
+      "method": "NecrocisEditor.ItemBaselineW0Checks.Run",
+      "argv": [
+        "-batchmode",
+        "-nographics",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/description-sync-final-2026-11-16",
+        "-executeMethod",
+        "NecrocisEditor.ItemBaselineW0Checks.Run",
+        "-w0Report",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W0/description-sync-2026-11-16/unity-final",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W0/description-sync-2026-11-16/unity-final/unity-hub.log"
+      ],
+      "exitCode": 2,
+      "signal": null,
+      "timedOut": false,
+      "stderr": "",
+      "log": "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W0/description-sync-2026-11-16/unity-final/unity-hub.log",
+      "recordedResult": "hub-runtime.json",
+      "compileErrors": [],
+      "managedExceptions": [],
+      "engineErrorLines": [
+        "[Licensing::Module] Error: Access token is unavailable; failed to update"
+      ]
+    },
+    {
+      "name": "description",
+      "method": "NecrocisEditor.DescriptionValueChecks.Run",
+      "argv": [
+        "-batchmode",
+        "-nographics",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/description-sync-final-2026-11-16",
+        "-executeMethod",
+        "NecrocisEditor.DescriptionValueChecks.Run",
+        "-w0Report",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W0/description-sync-2026-11-16/unity-final",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W0/description-sync-2026-11-16/unity-final/unity-description.log",
+        "-descriptionMap",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W0/description-sync-2026-11-16/approved-values.json",
+        "-descriptionReport",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W0/description-sync-2026-11-16/unity-final/description-checks.json"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "stderr": "",
+      "log": "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W0/description-sync-2026-11-16/unity-final/unity-description.log",
+      "recordedResult": "description-checks.json",
+      "compileErrors": [],
+      "managedExceptions": [],
+      "engineErrorLines": [
+        "[Licensing::Module] Error: Access token is unavailable; failed to update"
+      ]
+    }
+  ],
+  "scope": "Existing tests and a headless MainMenu-to-Hub probe in a disposable copy. No balance settings synchronized. Not visual QA.",
+  "resolvedPackageLockSha256": "0c990bab8699a29b7e74a12224c2a4b002e25a43add42a0522d3dc93bb7a0238",
+  "packageLockChangedDuringImport": false,
+  "status": "REVIEW_REQUIRED"
+}

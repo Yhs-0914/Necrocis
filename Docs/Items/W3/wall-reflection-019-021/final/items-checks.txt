@@ -1,0 +1,121 @@
+PASS: catalog contains prior76 items plus two wall reflection stages
+PASS: acquire forbidden_growth
+PASS: forbidden growth grants useful attack (4)
+PASS: forbidden growth health cost (8)
+PASS: remove forbidden growth
+PASS: removing curse restores attack (1)
+PASS: removing curse restores maximum health (10)
+PASS: acquire dense_muscle
+PASS: dense muscle attack (2)
+PASS: dense muscle only grants attack (1)
+PASS: acquire vital_cell
+PASS: vital cell grants health (11)
+PASS: vital cell does not grant movement (10)
+PASS: acquire elongated_fiber
+PASS: acquire elongated_fiber
+PASS: new range item stacks additively (1.2)
+PASS: remove one range stack
+PASS: removing one range stack preserves the other (1.1)
+PASS: acquire active_fiber
+PASS: acquire active_fiber
+PASS: new movement item stacks (12)
+PASS: remove one movement stack
+PASS: removing one movement stack preserves the other (11)
+PASS: acquire swift_cell
+PASS: swift cell keeps fifteen percent bonus (1.15)
+PASS: clearing removes new range item (1)
+PASS: clearing removes new movement item (10)
+PASS: new range item restores exactly once (1.1)
+PASS: new movement item restores exactly once (11)
+PASS: acquire double_core
+PASS: acquire triple_core
+PASS: multi-core combination adds a fourth shot (4)
+PASS: combined volley has 200 percent total damage (2)
+PASS: acquire muscle_spasm
+PASS: muscle spasm preserves ranged speed (1)
+PASS: muscle spasm melee tradeoff remains (1.25)
+PASS: acquire blood_contract
+PASS: unfinished contract has cost (1.25)
+PASS: contract earns all four health rewards (14)
+PASS: completed contract removes cost (1)
+PASS: contract completion survives save restoration (1)
+PASS: restored contract health does not compound (14)
+PASS: acquire overheated_organ
+PASS: overheating cannot damage player (10)
+PASS: overheat resets stacks after burst (1)
+PASS: acquire decay_organ
+PASS: decay rewards sustained combat with attack +3 (3)
+PASS: acquire mutation_rampage
+PASS: mutation never weakens stats 0
+PASS: mutation never weakens stats 1
+PASS: mutation never weakens stats 2
+PASS: mutation never weakens stats 3
+PASS: mutation never weakens stats 4
+PASS: mutation never weakens stats 5
+PASS: mutation never weakens stats 6
+PASS: mutation never weakens stats 7
+PASS: mutation never weakens stats 8
+PASS: mutation never weakens stats 9
+PASS: mutation never weakens stats 10
+PASS: mutation never weakens stats 11
+PASS: mutation never weakens stats 12
+PASS: mutation never weakens stats 13
+PASS: mutation never weakens stats 14
+PASS: mutation never weakens stats 15
+PASS: mutation never weakens stats 16
+PASS: mutation never weakens stats 17
+PASS: mutation never weakens stats 18
+PASS: mutation never weakens stats 19
+PASS: mutation never weakens stats 20
+PASS: mutation never weakens stats 21
+PASS: mutation never weakens stats 22
+PASS: mutation never weakens stats 23
+PASS: mutation never weakens stats 24
+PASS: mutation never weakens stats 25
+PASS: mutation never weakens stats 26
+PASS: mutation never weakens stats 27
+PASS: mutation never weakens stats 28
+PASS: mutation never weakens stats 29
+PASS: acquire explosive_blood_cell
+PASS: beam explosion damages adjacent target (93)
+PASS: beam explosion does not double-hit primary (100)
+PASS: acquire beam_organ
+PASS: acquire piercing_mucus
+PASS: acquire reflux_organ
+PASS: acquire vascular_reflection
+PASS: trajectory items improve beam damage (0.3875)
+PASS: acquire hypertrophy_cell
+PASS: acquire pulse_bullet
+PASS: beam inherits size effects (1.392)
+PASS: weak infection cannot replace strong poison (10)
+PASS: weak child projectile cannot replace strong bleed (8)
+PASS: acquire acidic_rupture
+PASS: rapid hits refresh existing acid 0
+PASS: rapid hits refresh existing acid 1
+PASS: rapid hits refresh existing acid 2
+PASS: rapid hits refresh existing acid 3
+PASS: rapid hits refresh existing acid 4
+PASS: rapid hits refresh existing acid 5
+PASS: rapid hits refresh existing acid 6
+PASS: rapid hits refresh existing acid 7
+PASS: rapid hits refresh existing acid 8
+PASS: rapid hits refresh existing acid 9
+PASS: rapid hits refresh existing acid 10
+PASS: rapid hits refresh existing acid 11
+PASS: rapid hits refresh existing acid 12
+PASS: rapid hits refresh existing acid 13
+PASS: rapid hits refresh existing acid 14
+PASS: rapid hits refresh existing acid 15
+PASS: rapid hits refresh existing acid 16
+PASS: rapid hits refresh existing acid 17
+PASS: rapid hits refresh existing acid 18
+PASS: rapid hits refresh existing acid 19
+PASS: acid refresh preserves pending tick (1)
+PASS: third area cannot evict unticked acid
+PASS: main health ledger retains the first half-damage tick (100)
+PASS: acid ticks accumulate through main health accounting (99)
+PASS: companion kill keeps credit without host-chain spawning
+PASS: acquire reflux_organ
+PASS: outbound projectile hits normally (97)
+PASS: return pass cannot re-hit within 0.2 seconds (97)
+PASS: return hit resumes after cooldown using main health accounting (96)

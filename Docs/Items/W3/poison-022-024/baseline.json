@@ -1,0 +1,13 @@
+{
+  "status": "MEASURED",
+  "unity": "6000.3.9f1",
+  "observations": [
+    "acquire toxic_mucosa None",
+    "First 023 tick after 54 consecutive hits: 1.033333 seconds, HP=985",
+    "After weaker skill poison: active source=item/toxic_mucosa/acquisition:0/poison, damage=15",
+    "After item removal, HP 985 -> 970, poisoned=True",
+    "acquire toxic_mucosa None",
+    "0.1 nominal hit: tick=0.05"
+  ],
+  "consoleErrors": []
+}

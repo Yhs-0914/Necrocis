@@ -1,0 +1,113 @@
+{
+  "status": "PASS",
+  "dateKST": "2026-11-28",
+  "itemNumber": 68,
+  "id": "severance_reflex",
+  "unity": "6000.3.9f1",
+  "dedicatedAssertions": 3069,
+  "fieldAssertions": 297,
+  "acquisitionOrders": 240,
+  "normalSlotRestores": 243,
+  "terrainIncomingTimes": [
+    2.5937499999999996,
+    3.9687499999999996
+  ],
+  "terrainAttackTypes": [
+    "Q",
+    "W",
+    "Q",
+    "W",
+    "Q",
+    "W",
+    "Q",
+    "W"
+  ],
+  "terrainDealtDamage": [
+    10.0,
+    10.0,
+    13.0,
+    13.0,
+    13.0,
+    13.0,
+    10.0,
+    10.0
+  ],
+  "lateBeam": [
+    2.5,
+    2.5,
+    3.25,
+    3.25,
+    2.5,
+    2.5,
+    3.25,
+    2.5,
+    2.5,
+    3.25,
+    3.25,
+    2.5
+  ],
+  "cardLayout": {
+    "1920x1080": {
+      "lines": 2,
+      "caption": "피격 후 3초간\nQ·W 기본 피해 +3",
+      "minimumSideInset": 106.00003051757812
+    },
+    "1366x768": {
+      "lines": 2,
+      "caption": "피격 후 3초간\nQ·W 기본 피해 +3",
+      "minimumSideInset": 106.89288330078125
+    }
+  },
+  "approvedNumericFields": 84,
+  "assetChecks": 206,
+  "balanceMathChecks": 6216,
+  "parserChecks": 57,
+  "numericDifferenceCount": 0,
+  "regressionAssertions": {
+    "sustained": 126,
+    "health": 1156,
+    "muscle066": 5012,
+    "regen067": 4228,
+    "piercing-combat": 850,
+    "shield": 1055,
+    "repeat050": 872,
+    "hub-runtime": 27,
+    "description": 456,
+    "split-combat": 1900,
+    "heart064": 2414,
+    "overheat052": 542,
+    "reflection": 576,
+    "beam-combat": 4642,
+    "itemReview": 131
+  },
+  "sourceSHA256": {
+    "Assets/_Project/Art/Generated/FinalBoss/FinalBossPlayerFallback.prefab": "e001d267055d65f052c3d2dacaaffebbaf7ebd385b31ccb50b7dd5307f07d689",
+    "Assets/_Project/Art/Images/Item/Icon/severance_reflex.png": "05ba467583f844d8c49806b2eee14b9389a2d4a59ced50bf185db0823e45cc69",
+    "Assets/_Project/Scenes/Hub.unity": "3416822ffa0cb0c3aa04f460c17532509b17191cc27c5c5beac55a0f5ba43193",
+    "Assets/_Project/Scripts/Core/Contracts/SaveModels.cs": "530543ad9e52c63d65bbb1cf8a74541771c0d0c759ffe57929d598cd3fad8292",
+    "Assets/_Project/Scripts/Gameplay/Items/Execution/IItemCombatHost.cs": "21398c0d04c6754d3241e5fcf7999b16c5b1a01c3bb66980cba07fc20b851817",
+    "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemAttackEffects.cs": "6ab1889d62d183002ad5692ef7fd403876a4a2d8d1e9539ee8999e438db2ed7f",
+    "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemOwnershipTransitions.cs": "e23a774f6fce3676601b204fcc8d66221a155aad2af4934f0f4a96b45c0235a6",
+    "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemTimedModifiers.cs": "8b5c4d3561cdfe36bac1f9754b192f1745969c6c9a47d273fd0c1185e2fdac08",
+    "Assets/_Project/Scripts/Gameplay/Items/ItemDefinition.cs": "225f32b1a22f18ed229305ecb925034afaa4ccb7ad51972babd10fdfb9a4593a",
+    "Assets/_Project/Scripts/Gameplay/Items/ItemDescriptionReadModel.cs": "1aefdfa6681a1e7da1f6a22cc8037ca56895268ea402592b32d492b704aa3c0a",
+    "Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.HealthSources.cs": "77de51e2994cc6d57ea0470bf54927d13fdaecb576a974385a414cbcf4f71366",
+    "Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.Runtime.cs": "f71847f2d9533f18fd5f7a74bedc0966d15abe9abc9a6d5459b4b50ef40da2f5",
+    "Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.cs": "3f2774e2d4bdeac4da48d712c2fb34e77e472539cb10cf130b392af33a71eb60",
+    "Assets/_Project/Scripts/Gameplay/Items/SeveranceReflexRuntime.cs": "a2e391ff27b003973c2f65bd243a4c03d988b6687f22824d0cde1cdcdf96a36c",
+    "Assets/_Project/Scripts/Gameplay/Items/SeveranceReflexRuntime.cs.meta": "c1fe940180ffef97441e31bc658282290036121bdd3277b845267dc7efb434fe",
+    "Tools/ItemBaselineUnity/OverheatItemChecks.cs": "a15cc374eb056afd5951aa20cdc1dafea299c8a627e6b9dacc63c80a7edf168e",
+    "Tools/ItemBaselineUnity/SeveranceReflexFieldChecks.cs": "d12881f4f96168fdf9f6430b5f3d09dc71880101ea80d7d247f5f7050dab952c",
+    "Tools/ItemBaselineUnity/SeveranceReflexItemChecks.cs": "23cc1cd1fbeb8c06e91d4c9f03f7e31a765706f03069e9801934aabd2941a2cc"
+  },
+  "artifactsSHA256": {
+    "1366x768/inventory.png": "073b61bcdcd02f7926ac4bf1a807eb8dafafb2dd160edb6dc6ae46990aff2563",
+    "1366x768/selection.png": "7c57169125d88d91d69d189fcd272e3d394da00a0ac20baaa10abb8f0a551b75",
+    "1920x1080/inventory.png": "d9e3fb60744bfb3e1de1165f623de1a970e7a03395f18d6a30eb122847af7387",
+    "1920x1080/selection.png": "21bddc426cafec5c08883d76f66762b01c5cd0c893a31ca68b76a4f7eb88bd72",
+    "card.png": "df940a013385ec0ddb221bd46712ead56f65807989c9b191d67532a2331c9988",
+    "field.mp4": "36ab88c77ea96abab6a17467826af17210e82cc8e7662c820105de509f7f475d",
+    "hit-buff.gif": "763ccdac6701e127595e886b1d02e940040e9138cca5f5aa448e4c566bce3bec"
+  },
+  "consoleErrors": []
+}

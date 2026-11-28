@@ -1,0 +1,271 @@
+{
+  "dateKST": "2026-11-16",
+  "status": "PASS",
+  "errors": [],
+  "scope": "W2piercing007-009only; W3andotherfamiliesnotstarted",
+  "userConfirmed": {
+    "maxTargets": [
+      2,
+      3,
+      3
+    ],
+    "subsequentDamageRatio": [
+      0.75,
+      0.75,
+      0.9
+    ],
+    "boomerangConversionBonus": [
+      0.1,
+      0.2,
+      0.3
+    ],
+    "beamConversionBonus": [
+      0.1,
+      0.2,
+      0.3
+    ],
+    "boomerangTargetsPerPass": 3,
+    "boomerangReturnDamageRatio": 0.6,
+    "beamBonusesAdditive": true,
+    "piercingValuesFrozenAtLaunch": true
+  },
+  "enabledRewardIds": [
+    "dilute_mucus",
+    "piercing_mucus",
+    "binding_mucus"
+  ],
+  "inventorySlots": "Unlimited",
+  "saveSchema": 2,
+  "catalogCount": 70,
+  "unrelatedExistingCatalogRowsUnchanged": 67,
+  "precisionFix": {
+    "priorFailure": "System.InvalidOperationException: binding_mucus third target exact whole HP settlement expected=919 actual=920",
+    "finalThirdTarget": {
+      "label": "binding_mucus third target",
+      "expected": 81,
+      "emitted": 81,
+      "enemyHp": 919,
+      "remainder": 0,
+      "projectileActive": false
+    },
+    "method": "Compute repeated multiplier from canonical decimal ratio in double precision, then convert final multiplier; unchanged approved10%falloff"
+  },
+  "tests": {
+    "tierAssertions": 1194,
+    "tierScenarioGroups": 22,
+    "acquisitionOrders": 6,
+    "mixedSaveOrders": 6,
+    "fullSessionRestores": 2,
+    "saveInventoryCount": 25,
+    "cardBindings": 3,
+    "combatAssertions": 874,
+    "combatScenarioGroups": 32,
+    "combatHitRecords": 155,
+    "boomerangOrders": 6,
+    "beamCases": 9,
+    "flightCases": 4,
+    "poolCases": 1,
+    "repeatableAssertions": 2818,
+    "reflectionAssertions": 576,
+    "healthUIAssertions": 1156,
+    "descriptionAssertions": 332,
+    "hubAssertions": 27,
+    "itemAssertions": 120,
+    "campaignAssertions": 433,
+    "mathAssertions": 6216,
+    "assetAssertions": 206,
+    "nodeAuditTests": 32,
+    "compileErrors": 0,
+    "managedExceptions": 0,
+    "consoleErrors": 0
+  },
+  "production": {
+    "baselineFiles": 3162,
+    "unchangedBaselineFiles": 3151,
+    "changed": [
+      {
+        "file": "Assets/_Project/Editor/ItemBalanceReviewChecks.cs",
+        "before": "8132e4a0db8f3d8fe5510d2852f74750e672e255d4d34dc4b8072ed7a89aa443",
+        "after": "51f7a2b75aad8eeaf41c188af1c0e116c1bfca14acb7754a7b7e1c3606d908be"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Core/Balance/CampaignRewardRules.cs",
+        "before": "405f1e40e7b48253052d36022f2366f17c68f08556e7fde6c6b7ff08771374cd",
+        "after": "cc059d53660b67a0085aa36d407719ca94f90d919fc0b963b9da42efed22d3a3"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Items/Execution/IItemOwnershipView.cs",
+        "before": "eb747f3feceba6ac4211cbfc9606161b5107d3af209966a823e8c857c587a1af",
+        "after": "3e578637dffbc522b143d14cc5f4c835117df3b5474f3b4a9ad905d3bd0d0181"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemAttackEffects.cs",
+        "before": "2b49a567a560ab396489c42235012d15fe2402a31b17eb83824112ea400c018a",
+        "after": "5a402965ba7328f772c55cb1de674f7a94899e15d1c87a424c220c3ee96ac3bf"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemOwnershipTransitions.cs",
+        "before": "4ada89d223e9b0d9c80d66a84d3529e6b84d0338155515a72ab03ac4ef23f176",
+        "after": "41435b19a75e4bffc6625740c678d9d10ec4d5455a175e2c9149de03515df5f8"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Items/ItemDefinition.cs",
+        "before": "f8a18d39065634e3e7cc21c5b416af8f830dbf0d16026a341fbc9fdf4c331848",
+        "after": "9d822842277ba6cc717b954c0ac8910649ac722b5f5a9720dac037f08e27c74c"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Items/ItemDescriptionReadModel.cs",
+        "before": "7041cebfefe2e3fd4714e42857571e1aa2598ded21942cc98cb482ec1561bb0a",
+        "after": "82e8d66479b09128f1f644323f48185e2960f65297894aa036ff7ea697768aa4"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.cs",
+        "before": "34ff3cd97cb0d4bb9e7dd35c3902e6c6cd83361793b24439fff6493c2c48d3c6",
+        "after": "ccd762fac749fac1eb07e7efa7497d7031d4ee041e32167974c578a6ecabc661"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Items/PlayerItemManager.cs",
+        "before": "820f6971a19bb0051ac2eb10828a2cf2bf2a90a2ef83a1152b3ef3cf7afb2116",
+        "after": "323822dd357140bbedfa50fcbd12bdbb60d205786ca474811b07c6f3cdfb5780"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Player/Combat/BasicAttackItemEffects.cs",
+        "before": "0c0b1cc673a2806420f6781e79e7042d6d766e36830fd6a4c70e4eb0da39bff6",
+        "after": "8eb2f03b9e6a721d616a8bc4d1983809e5342cd7004280c29d9b17b37d95658a"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Player/Combat/Projectile.cs",
+        "before": "3b5d7ffa1203606b2f3a684cb1cefc506d28cf803353f494fef4408a12a0569a",
+        "after": "7ebe82c26230e35ce0d8a7a119674fadf1d782fe0b6e9bf1328b2b5a7d36f4c6"
+      }
+    ],
+    "added": [
+      {
+        "file": "Assets/Resources/ItemIcons.meta",
+        "sha256": "107f80d042bbddb7a30662b4bf488eed427b55412d81ee22d50737eb1d36d038"
+      },
+      {
+        "file": "Assets/Resources/ItemIcons/binding_mucus.png",
+        "sha256": "08d1399739322153df9a1f00d03beda07f25b666d5b816f6db8a0b9f1d5f36ce"
+      },
+      {
+        "file": "Assets/Resources/ItemIcons/binding_mucus.png.meta",
+        "sha256": "3dcf41985e368159b1f87c47c9fa62c7da60fb1e2ef6d5abd947cd7306be6426"
+      },
+      {
+        "file": "Assets/Resources/ItemIcons/dilute_mucus.png",
+        "sha256": "999e57c3ca428a927aae22ea9656c186bb12bae1bb9c868c14c431921a3ee52f"
+      },
+      {
+        "file": "Assets/Resources/ItemIcons/dilute_mucus.png.meta",
+        "sha256": "b2f88fea9b4b37fe9fb6c4e19d5f445bb4e3af0e2f2a73ded9d23d69c2d740d9"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Items/PiercingItemCatalog.cs",
+        "sha256": "8cf104b41a74755a01928adafb3778e8f9563f1d64f3dc0cddda0dc1f5081e80"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Items/PiercingItemCatalog.cs.meta",
+        "sha256": "025e9d29363deae3ef3709ab2043d82fdc43d35f325de6ffea291df1346e40e3"
+      }
+    ],
+    "allTestedSourceAssetsMatch": true,
+    "scenesPrefabsExistingArtAndSaveSchemaUnchanged": true
+  },
+  "iconBindings": [
+    "Assets/Resources/ItemIcons/dilute_mucus.png",
+    "Assets/_Project/Art/Images/Item/Icon/piercing_mucus.png",
+    "Assets/Resources/ItemIcons/binding_mucus.png"
+  ],
+  "engineErrorLines": [
+    {
+      "run": "tiers",
+      "message": "[Licensing::Module] Error: Access token is unavailable; failed to update"
+    },
+    {
+      "run": "combat",
+      "message": "[Licensing::Module] Error: Access token is unavailable; failed to update"
+    },
+    {
+      "run": "items",
+      "message": "[Licensing::Module] Error: Access token is unavailable; failed to update"
+    },
+    {
+      "run": "repeatable",
+      "message": "[Licensing::Module] Error: Access token is unavailable; failed to update"
+    },
+    {
+      "run": "reflection",
+      "message": "[Licensing::Module] Error: Access token is unavailable; failed to update"
+    },
+    {
+      "run": "health",
+      "message": "[Licensing::Module] Error: Access token is unavailable; failed to update"
+    },
+    {
+      "run": "hub",
+      "message": "[Licensing::Module] Error: Access token is unavailable; failed to update"
+    },
+    {
+      "run": "description",
+      "message": "[Licensing::Module] Error: Access token is unavailable; failed to update"
+    },
+    {
+      "run": "campaign",
+      "message": "[Licensing::Module] Error: Access token is unavailable; failed to update"
+    }
+  ],
+  "knownUnresolved": [
+    "Overheat radiuscode4/Hub2.5descriptionunspecified",
+    "E02derivedon-hitpolicy",
+    "E03otherliveeffectlookups;onlypiercingfrozen",
+    "E04DOTsingle-sourceaggregation",
+    "E07otherfamilystate/tickcleanupneedsownverification"
+  ],
+  "headless": true,
+  "visualQA": false,
+  "limitations": [
+    "Controlledpositions/times callrealcombatpaths;notfullnaturalphysicsflight",
+    "Actualcardbindingsverified;noscreenlegibilityapproval",
+    "Otheritemliveownershippoliciesretained"
+  ],
+  "independentReview": "PASS: inventory/reward/save/profilereview and finalUnityevidence reviewed; nooutstandingmaterialfindings",
+  "toolHashes": {
+    "PiercingTierChecks.cs": {
+      "source": "675b7e9992071744cd64fffdafebbd7391063ed2ba26a52bb4a0e5dba2f5e742",
+      "tested": "675b7e9992071744cd64fffdafebbd7391063ed2ba26a52bb4a0e5dba2f5e742"
+    },
+    "PiercingCombatChecks.cs": {
+      "source": "9655c932dea17bd2b87014e14a5b6cc6b97d2922ca746bb51aaf710f2c54bbf1",
+      "tested": "9655c932dea17bd2b87014e14a5b6cc6b97d2922ca746bb51aaf710f2c54bbf1"
+    }
+  },
+  "localDocumentLinksChecked": 83,
+  "files": {
+    "RESULTS.md": "4395add8efb13c2bfbad1878cdaedf3876d6038e6aa67a4273f57a19c281aab2",
+    "../IMPLEMENTATION_DIRECTION_2026-11-15.md": "3139f8b27898a33c5c045db2a6651519e99b3cb863474bd839a76138af4bca32",
+    "../ITEM_CODE_STRUCTURE_AND_ROLLOUT_2026-11-15.md": "986bc34244c4e341027165ee28f73bc27c5a66f7425fc558ec19a4be1df4fbe9",
+    "../ITEM_INTERACTION_DESIGN_2026-11-15.md": "4dcc0153bb2b755f430ad629f322c69f40ee4ce7f31ceea11a65baa8c3efbafc",
+    "../ITEM_REVIEW_2026-11-15.md": "e6abcd924c7ec596bd7a56f8826a8bb15677640b88910d0bebc7b18e25ab8cce",
+    "../../../Tools/ItemBaselineUnity/README.md": "7af6dfed0f306536acd392dece8c462b0f80188234124f8d44a1bcbcf243ed63",
+    "../../../Tools/ItemBaselineChecks/README.md": "4c1a4ac7412c0674df248e740a2d7af4d6da9e6461c7ea17e50ee21fa4d978f0",
+    "final/tiers.json": "87b70cf8789874f5cabcccaef15e6f586a131cf467be28fe2d1d64bc7ef0b46c",
+    "final/combat.json": "f8db554c878fb67de1c0055e66b8ca284ff5893134c27d50cbca7e03351ce37b",
+    "final/unity-run-summary.json": "8706245f7ae21af4443ea7eb48277ee0fa6c899526ab64c35a7d51f4dc4732e6",
+    "initial/combat-runtime.json": "0625801dbf44e0cbd9060db0533d27197d6c4646f3e1132caf8600c9d2b9a5fd",
+    "icon-import.json": "cff1be3886890fa426f32d927a56fb62db7042d5cc195fbd1d9500bd6e36c682",
+    "final/campaign-checks.txt": "50497251611768c5dc1ebc13d599d57146eb5fb0e554e71250027089c9ff55ab",
+    "final/description.json": "442c6388d3ce86d850be7db6bffe1fabecfd31a8cbc8e7e098739d9798830e5a",
+    "final/health.json": "7367f289d70326575a529f868c56e47889e3f300512fa47e317621a25ff53fba",
+    "final/hub-runtime.json": "d069877042c78424ebac0fa1f3262109d30b27cd11eda47c79bcaa75409b081c",
+    "final/items-checks.txt": "1c624d39f4f1d201d675c59dcf9b013c0551b6d6327ea1086dc90bc8553e77a6",
+    "final/reflection.json": "ca46408ffdb95966952068964a16cacee592173a2e663ae7ed00fef785917cf7",
+    "final/repeatable.json": "8a58c10c6865e2ccc81e0a4d01b67a9b874424382b30412a923841e104290bfd",
+    "harness/math_checks.json": "fe0f094ead53d986206bd6198e1ea343eb402b6786c5b0f3ccab280a6efd12ca",
+    "harness/asset_checks.json": "28cd2d409c182926503411469fa115c69240fee45cd9ce7a633b4d3b9e6857da",
+    "static-baseline.json": "bf56d7b590f6c285b046de2968900ae0407a1909de3975728cbc25233cf42e7f",
+    "audit-tool-tests.txt": "16606714663db1014e1b5536ebcfe60e50cba670af16a05ade36700ac1967abd",
+    "dotnet-build.txt": "c8d89ba8c8c1486639e6f3a970cbbe968c53344e2f0b85fb09bdc5d3143ff1c4",
+    "precision-fixed/combat-runtime.json": "bc6ca2572ba2559dc9f7fd1693d7982fb11f472058cfe71b2a1d5c37563c2da1"
+  }
+}

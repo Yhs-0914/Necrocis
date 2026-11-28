@@ -22,6 +22,7 @@ namespace Necrocis
         private float elapsed;
         private float effectScale;
         private bool showRing;
+        private SpriteRenderer muzzleBody;
 
         public static GameObject CreateObject()
         {
@@ -47,9 +48,11 @@ namespace Necrocis
             int mistCount,
             float lifeTime,
             bool withRing,
-            float directionalBias)
+            float directionalBias,
+            SpriteRenderer followMuzzle = null)
         {
             EnsureComponents();
+            muzzleBody = followMuzzle;
             transform.SetParent(null, false);
             transform.position = position;
             transform.rotation = GetCameraRotation();
@@ -74,6 +77,14 @@ namespace Necrocis
 
             autoReturn.Schedule(duration);
             enabled = true;
+        }
+
+        private void OnDisable() => muzzleBody = null;
+
+        private void LateUpdate()
+        {
+            if (muzzleBody != null && RangedMuzzleSockets.TryGetWorldPosition(muzzleBody, out var position))
+                transform.position = position;
         }
 
         private void Update()

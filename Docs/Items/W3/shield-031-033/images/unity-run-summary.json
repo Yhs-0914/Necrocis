@@ -1,0 +1,26 @@
+{
+  "editor": "/Applications/Unity/Hub/Editor/6000.3.9f1/Unity.app/Contents/MacOS/Unity",
+  "project": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+  "published": true,
+  "checks": [
+    {
+      "name": "shield",
+      "method": "NecrocisEditor.ShieldItemChecks.Run",
+      "args": [
+        "-batchmode",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.ShieldItemChecks.Run",
+        "-shieldReport",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/shield-031-033/images/shield.json",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/shield-031-033/images/unity-shield.log",
+        "-shieldPublished"
+      ],
+      "exitCode": 0,
+      "compileErrors": [],
+      "exceptions": []
+    }
+  ]
+}

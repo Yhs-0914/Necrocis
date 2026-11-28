@@ -1,0 +1,23 @@
+{
+  "scope": "Onlynew013/015;existing014Spritepreserved",
+  "icons": [
+    {
+      "id": "split_fragment",
+      "source": "/Users/kjh/local_dev/Necrocis/audit/2026-11-10/item-catalog/redesign-B-2026-11-11/icons/split_fragment.png",
+      "target": "Assets/Resources/ItemIcons/split_fragment.png",
+      "sha256": "85e9d7679b1e1ec4df91f6756d995acd3c3b4f7c2c8ef1d278ac72c4bf95a537",
+      "width": 1214,
+      "height": 1296,
+      "importMaxSize": 512
+    },
+    {
+      "id": "radial_tissue",
+      "source": "/Users/kjh/local_dev/Necrocis/audit/2026-11-10/item-catalog/redesign-B-2026-11-11/icons/radial_tissue.png",
+      "target": "Assets/Resources/ItemIcons/radial_tissue.png",
+      "sha256": "7917a94d9b1532cf37366ddd2b585fb2298d2aaa243542ef7537b263a0423a88",
+      "width": 1536,
+      "height": 1024,
+      "importMaxSize": 512
+    }
+  ]
+}

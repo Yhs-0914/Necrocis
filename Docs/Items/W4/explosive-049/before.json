@@ -1,0 +1,26 @@
+{
+    "status": "PASS",
+    "failure": "",
+    "unityVersion": "6000.3.9f1",
+    "projectRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+    "saveRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first/tmp/blastProbe-saves-d024e204a5724bba9a7b53ae67972217",
+    "menuFrame": 6,
+    "hubFrame": 4134,
+    "finalFrame": 4164,
+    "checks": [
+        "actual MainMenu scene is active",
+        "fresh isolated save has no continue slot",
+        "New Game opens difficulty selection",
+        "Hub advances at least 30 frames",
+        "exactly one active player",
+        "Normal session restoration completed",
+        "acquire explosive_blood_cell None",
+        "acquire explosive_blood_cell None",
+        "acquire explosive_blood_cell None"
+    ],
+    "consoleErrors": [],
+    "captures": [],
+    "acquireInFlight": 100.0,
+    "removeInFlight": 0.0,
+    "blockedPrimarySplash": 70.0
+}

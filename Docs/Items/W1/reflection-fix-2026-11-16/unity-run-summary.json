@@ -1,0 +1,149 @@
+{
+  "source": "/Users/kjh/local_dev/Necrocis-item-plan",
+  "isolatedProject": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+  "editor": "/Applications/Unity/Hub/Editor/6000.3.9f1/Unity.app/Contents/MacOS/Unity",
+  "checks": [
+    {
+      "name": "reflection",
+      "method": "NecrocisEditor.ReflectionDamageChecks.Run",
+      "args": [
+        "-batchmode",
+        "-nographics",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.ReflectionDamageChecks.Run",
+        "-w0Report",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W1/reflection-fix-2026-11-16",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W1/reflection-fix-2026-11-16/unity-reflection.log",
+        "-reflectionReport",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W1/reflection-fix-2026-11-16/reflection-runtime.json"
+      ],
+      "exitCode": 0,
+      "compileErrors": [],
+      "managedExceptions": [],
+      "engineErrorLines": [
+        "[Licensing::Module] Error: Access token is unavailable; failed to update"
+      ]
+    },
+    {
+      "name": "health",
+      "method": "NecrocisEditor.HealthHeartUnitChecks.Run",
+      "args": [
+        "-batchmode",
+        "-nographics",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.HealthHeartUnitChecks.Run",
+        "-w0Report",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W1/reflection-fix-2026-11-16",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W1/reflection-fix-2026-11-16/unity-health.log",
+        "-healthReport",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W1/reflection-fix-2026-11-16/health-runtime.json"
+      ],
+      "exitCode": 0,
+      "compileErrors": [],
+      "managedExceptions": [],
+      "engineErrorLines": [
+        "[Licensing::Module] Error: Access token is unavailable; failed to update"
+      ]
+    },
+    {
+      "name": "items",
+      "method": "NecrocisEditor.ItemBaselineW0Checks.RunExistingItemChecks",
+      "args": [
+        "-batchmode",
+        "-nographics",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.ItemBaselineW0Checks.RunExistingItemChecks",
+        "-w0Report",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W1/reflection-fix-2026-11-16",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W1/reflection-fix-2026-11-16/unity-items.log"
+      ],
+      "exitCode": 0,
+      "compileErrors": [],
+      "managedExceptions": [],
+      "engineErrorLines": [
+        "[Licensing::Module] Error: Access token is unavailable; failed to update"
+      ]
+    },
+    {
+      "name": "repeatable",
+      "method": "NecrocisEditor.RepeatableStatItemChecks.Run",
+      "args": [
+        "-batchmode",
+        "-nographics",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.RepeatableStatItemChecks.Run",
+        "-w0Report",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W1/reflection-fix-2026-11-16",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W1/reflection-fix-2026-11-16/unity-repeatable.log",
+        "-w1Report",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W1/reflection-fix-2026-11-16/repeatable-runtime.json"
+      ],
+      "exitCode": 0,
+      "compileErrors": [],
+      "managedExceptions": [],
+      "engineErrorLines": [
+        "[Licensing::Module] Error: Access token is unavailable; failed to update"
+      ]
+    },
+    {
+      "name": "description",
+      "method": "NecrocisEditor.DescriptionValueChecks.Run",
+      "args": [
+        "-batchmode",
+        "-nographics",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.DescriptionValueChecks.Run",
+        "-w0Report",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W1/reflection-fix-2026-11-16",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W1/reflection-fix-2026-11-16/unity-description.log",
+        "-descriptionMap",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W0/description-sync-2026-11-16/approved-values.json",
+        "-descriptionReport",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W1/reflection-fix-2026-11-16/description-runtime.json"
+      ],
+      "exitCode": 0,
+      "compileErrors": [],
+      "managedExceptions": [],
+      "engineErrorLines": [
+        "[Licensing::Module] Error: Access token is unavailable; failed to update"
+      ]
+    },
+    {
+      "name": "campaign",
+      "method": "NecrocisEditor.ItemBaselineW0Checks.RunCampaignChecks",
+      "args": [
+        "-batchmode",
+        "-nographics",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.ItemBaselineW0Checks.RunCampaignChecks",
+        "-w0Report",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W1/reflection-fix-2026-11-16",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W1/reflection-fix-2026-11-16/unity-campaign.log"
+      ],
+      "exitCode": 0,
+      "compileErrors": [],
+      "managedExceptions": [],
+      "engineErrorLines": [
+        "[Licensing::Module] Error: Access token is unavailable; failed to update"
+      ]
+    }
+  ]
+}

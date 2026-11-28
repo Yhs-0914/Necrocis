@@ -1,0 +1,509 @@
+{
+  "source": "/Users/kjh/local_dev/Necrocis-item-plan",
+  "isolatedProject": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+  "editor": "/Applications/Unity/Hub/Editor/6000.3.9f1/Unity.app/Contents/MacOS/Unity",
+  "published": true,
+  "checks": [
+    {
+      "name": "slow",
+      "method": "NecrocisEditor.SlowItemChecks.Run",
+      "args": [
+        "-batchmode",
+        "-nographics",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.SlowItemChecks.Run",
+        "-slowReport",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/slow-025-027/final/slow.json",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/slow-025-027/final/unity-slow.log",
+        "-slowPublished"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "stderr": "",
+      "compileErrors": [],
+      "managedExceptions": [],
+      "engineErrorLines": [
+        "[Licensing::Module] Error: Access token is unavailable; failed to update"
+      ]
+    },
+    {
+      "name": "poison",
+      "method": "NecrocisEditor.PoisonItemChecks.Run",
+      "args": [
+        "-batchmode",
+        "-nographics",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.PoisonItemChecks.Run",
+        "-poisonReport",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/slow-025-027/final/poison.json",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/slow-025-027/final/unity-poison.log"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "stderr": "",
+      "compileErrors": [],
+      "managedExceptions": [],
+      "engineErrorLines": [
+        "[Licensing::Module] Error: Access token is unavailable; failed to update"
+      ]
+    },
+    {
+      "name": "wall",
+      "method": "NecrocisEditor.WallReflectionChecks.Run",
+      "args": [
+        "-batchmode",
+        "-nographics",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.WallReflectionChecks.Run",
+        "-wallReport",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/slow-025-027/final/wall.json",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/slow-025-027/final/unity-wall.log"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "stderr": "",
+      "compileErrors": [],
+      "managedExceptions": [],
+      "engineErrorLines": [
+        "[Licensing::Module] Error: Access token is unavailable; failed to update"
+      ]
+    },
+    {
+      "name": "acid",
+      "method": "NecrocisEditor.AcidItemChecks.Run",
+      "args": [
+        "-batchmode",
+        "-nographics",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.AcidItemChecks.Run",
+        "-acidReport",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/slow-025-027/final/acid.json",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/slow-025-027/final/unity-acid.log",
+        "-acidPublished"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "stderr": "",
+      "compileErrors": [],
+      "managedExceptions": [],
+      "engineErrorLines": [
+        "[Licensing::Module] Error: Access token is unavailable; failed to update"
+      ]
+    },
+    {
+      "name": "sustained",
+      "method": "NecrocisEditor.SustainedBeamChecks.Run",
+      "args": [
+        "-batchmode",
+        "-nographics",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.SustainedBeamChecks.Run",
+        "-sustainedReport",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/slow-025-027/final/sustained.json",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/slow-025-027/final/unity-sustained.log"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "stderr": "",
+      "compileErrors": [],
+      "managedExceptions": [],
+      "engineErrorLines": [
+        "[Licensing::Module] Error: Access token is unavailable; failed to update"
+      ]
+    },
+    {
+      "name": "beam-combat",
+      "method": "NecrocisEditor.BeamCombatChecks.Run",
+      "args": [
+        "-batchmode",
+        "-nographics",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.BeamCombatChecks.Run",
+        "-w0Report",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/slow-025-027/final",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/slow-025-027/final/unity-beam-combat.log",
+        "-beamCombatReport",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/slow-025-027/final/beam-combat.json"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "stderr": "",
+      "compileErrors": [],
+      "managedExceptions": [],
+      "engineErrorLines": [
+        "[Licensing::Module] Error: Access token is unavailable; failed to update"
+      ]
+    },
+    {
+      "name": "beam-tiers",
+      "method": "NecrocisEditor.BeamTierChecks.Run",
+      "args": [
+        "-batchmode",
+        "-nographics",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.BeamTierChecks.Run",
+        "-w0Report",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/slow-025-027/final",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/slow-025-027/final/unity-beam-tiers.log",
+        "-beamTierReport",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/slow-025-027/final/beam-tiers.json"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "stderr": "",
+      "compileErrors": [],
+      "managedExceptions": [],
+      "engineErrorLines": [
+        "[Licensing::Module] Error: Access token is unavailable; failed to update"
+      ]
+    },
+    {
+      "name": "piercing-combat",
+      "method": "NecrocisEditor.PiercingCombatChecks.Run",
+      "args": [
+        "-batchmode",
+        "-nographics",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.PiercingCombatChecks.Run",
+        "-w0Report",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/slow-025-027/final",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/slow-025-027/final/unity-piercing-combat.log",
+        "-piercingCombatReport",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/slow-025-027/final/piercing-combat.json"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "stderr": "",
+      "compileErrors": [],
+      "managedExceptions": [],
+      "engineErrorLines": [
+        "[Licensing::Module] Error: Access token is unavailable; failed to update"
+      ]
+    },
+    {
+      "name": "split-combat",
+      "method": "NecrocisEditor.SplitCombatChecks.Run",
+      "args": [
+        "-batchmode",
+        "-nographics",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.SplitCombatChecks.Run",
+        "-w0Report",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/slow-025-027/final",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/slow-025-027/final/unity-split-combat.log",
+        "-splitCombatReport",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/slow-025-027/final/split-combat.json"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "stderr": "",
+      "compileErrors": [],
+      "managedExceptions": [],
+      "engineErrorLines": [
+        "[Licensing::Module] Error: Access token is unavailable; failed to update"
+      ]
+    },
+    {
+      "name": "split-tiers",
+      "method": "NecrocisEditor.SplitTierChecks.Run",
+      "args": [
+        "-batchmode",
+        "-nographics",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.SplitTierChecks.Run",
+        "-w0Report",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/slow-025-027/final",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/slow-025-027/final/unity-split-tiers.log",
+        "-splitTierReport",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/slow-025-027/final/split-tiers.json"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "stderr": "",
+      "compileErrors": [],
+      "managedExceptions": [],
+      "engineErrorLines": [
+        "[Licensing::Module] Error: Access token is unavailable; failed to update"
+      ]
+    },
+    {
+      "name": "split-pool",
+      "method": "NecrocisEditor.SplitPoolCapacityChecks.Run",
+      "args": [
+        "-batchmode",
+        "-nographics",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.SplitPoolCapacityChecks.Run",
+        "-w0Report",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/slow-025-027/final",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/slow-025-027/final/unity-split-pool.log",
+        "-splitPoolReport",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/slow-025-027/final/split-pool.json"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "stderr": "",
+      "compileErrors": [],
+      "managedExceptions": [],
+      "engineErrorLines": [
+        "[Licensing::Module] Error: Access token is unavailable; failed to update"
+      ]
+    },
+    {
+      "name": "piercing-tiers",
+      "method": "NecrocisEditor.PiercingTierChecks.Run",
+      "args": [
+        "-batchmode",
+        "-nographics",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.PiercingTierChecks.Run",
+        "-w0Report",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/slow-025-027/final",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/slow-025-027/final/unity-piercing-tiers.log",
+        "-piercingReport",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/slow-025-027/final/piercing-tiers.json"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "stderr": "",
+      "compileErrors": [],
+      "managedExceptions": [],
+      "engineErrorLines": [
+        "[Licensing::Module] Error: Access token is unavailable; failed to update"
+      ]
+    },
+    {
+      "name": "items",
+      "method": "NecrocisEditor.ItemBaselineW0Checks.RunExistingItemChecks",
+      "args": [
+        "-batchmode",
+        "-nographics",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.ItemBaselineW0Checks.RunExistingItemChecks",
+        "-w0Report",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/slow-025-027/final",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/slow-025-027/final/unity-items.log"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "stderr": "",
+      "compileErrors": [],
+      "managedExceptions": [],
+      "engineErrorLines": [
+        "[Licensing::Module] Error: Access token is unavailable; failed to update"
+      ]
+    },
+    {
+      "name": "repeatable",
+      "method": "NecrocisEditor.RepeatableStatItemChecks.Run",
+      "args": [
+        "-batchmode",
+        "-nographics",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.RepeatableStatItemChecks.Run",
+        "-w0Report",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/slow-025-027/final",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/slow-025-027/final/unity-repeatable.log",
+        "-w1Report",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/slow-025-027/final/repeatable.json"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "stderr": "",
+      "compileErrors": [],
+      "managedExceptions": [],
+      "engineErrorLines": [
+        "[Licensing::Module] Error: Access token is unavailable; failed to update"
+      ]
+    },
+    {
+      "name": "reflection",
+      "method": "NecrocisEditor.ReflectionDamageChecks.Run",
+      "args": [
+        "-batchmode",
+        "-nographics",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.ReflectionDamageChecks.Run",
+        "-w0Report",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/slow-025-027/final",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/slow-025-027/final/unity-reflection.log",
+        "-reflectionReport",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/slow-025-027/final/reflection.json"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "stderr": "",
+      "compileErrors": [],
+      "managedExceptions": [],
+      "engineErrorLines": [
+        "[Licensing::Module] Error: Access token is unavailable; failed to update"
+      ]
+    },
+    {
+      "name": "health",
+      "method": "NecrocisEditor.HealthHeartUnitChecks.Run",
+      "args": [
+        "-batchmode",
+        "-nographics",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.HealthHeartUnitChecks.Run",
+        "-w0Report",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/slow-025-027/final",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/slow-025-027/final/unity-health.log",
+        "-healthReport",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/slow-025-027/final/health.json"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "stderr": "",
+      "compileErrors": [],
+      "managedExceptions": [],
+      "engineErrorLines": [
+        "[Licensing::Module] Error: Access token is unavailable; failed to update"
+      ]
+    },
+    {
+      "name": "hub",
+      "method": "NecrocisEditor.ItemBaselineW0Checks.Run",
+      "args": [
+        "-batchmode",
+        "-nographics",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.ItemBaselineW0Checks.Run",
+        "-w0Report",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/slow-025-027/final",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/slow-025-027/final/unity-hub.log"
+      ],
+      "exitCode": 2,
+      "signal": null,
+      "timedOut": false,
+      "stderr": "",
+      "compileErrors": [],
+      "managedExceptions": [],
+      "engineErrorLines": [
+        "[Licensing::Module] Error: Access token is unavailable; failed to update"
+      ]
+    },
+    {
+      "name": "description",
+      "method": "NecrocisEditor.DescriptionValueChecks.Run",
+      "args": [
+        "-batchmode",
+        "-nographics",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.DescriptionValueChecks.Run",
+        "-w0Report",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/slow-025-027/final",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/slow-025-027/final/unity-description.log",
+        "-descriptionReport",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/slow-025-027/final/description.json",
+        "-descriptionMap",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/poison-022-024/description-map.json"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "stderr": "",
+      "compileErrors": [],
+      "managedExceptions": [],
+      "engineErrorLines": [
+        "[Licensing::Module] Error: Access token is unavailable; failed to update"
+      ]
+    },
+    {
+      "name": "campaign",
+      "method": "NecrocisEditor.ItemBaselineW0Checks.RunCampaignChecks",
+      "args": [
+        "-batchmode",
+        "-nographics",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.ItemBaselineW0Checks.RunCampaignChecks",
+        "-w0Report",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/slow-025-027/final",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/slow-025-027/final/unity-campaign.log"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "stderr": "",
+      "compileErrors": [],
+      "managedExceptions": [],
+      "engineErrorLines": [
+        "[Licensing::Module] Error: Access token is unavailable; failed to update"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+    "status": "PASS",
+    "failure": "",
+    "unityVersion": "6000.3.9f1",
+    "projectRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+    "saveRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first/tmp/pressureBefore-saves-fa6091d919744f3a8f1b9574ce3d9c82",
+    "menuFrame": 6,
+    "hubFrame": 4177,
+    "finalFrame": 4207,
+    "checks": [
+        "actual MainMenu scene is active",
+        "fresh isolated save has no continue slot",
+        "New Game opens difficulty selection",
+        "Hub advances at least 30 frames",
+        "exactly one active player",
+        "Normal session restoration completed",
+        "acquire blood_pressure_burst None"
+    ],
+    "consoleErrors": [],
+    "captures": [],
+    "automatic": "기본 공격속도 +0%, 잃은 체력 10%마다 +6% (최대 +60%)",
+    "bonus": [
+        0.0,
+        0.05999995023012161,
+        0.29999998211860659,
+        0.5400000214576721
+    ],
+    "q": [
+        0.550000011920929,
+        0.5188679695129395,
+        0.42307692766189577,
+        0.3571428656578064
+    ],
+    "w": [
+        0.75,
+        0.7075471878051758,
+        0.5769230723381043,
+        0.48701298236846926
+    ]
+}

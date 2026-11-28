@@ -1,0 +1,62 @@
+{
+  "status": "PASS",
+  "staticStatus": "DIFFERENCES_FOUND",
+  "numericDifferences": 1,
+  "unitTests": 56,
+  "assets": 206,
+  "math": 6216,
+  "catalog": 86,
+  "rows": [
+    {
+      "id": "clot_membrane",
+      "name": "응고막",
+      "family": "platelet_membrane",
+      "tier": 1,
+      "capacity": 1,
+      "rechargeSeconds": 28,
+      "enabledForRewards": true,
+      "enabledForRewardsSource": "explicit-literal",
+      "description": null,
+      "descriptionAvailability": "not-statically-observed",
+      "descriptionSource": "generated-by-csharp",
+      "kind": "special",
+      "category": "BasicProjectile",
+      "line": 35,
+      "source": "Assets/_Project/Scripts/Gameplay/Items/ShieldItemCatalog.cs"
+    },
+    {
+      "id": "platelet_membrane",
+      "name": "혈소판 막",
+      "family": "platelet_membrane",
+      "tier": 2,
+      "capacity": 1,
+      "rechargeSeconds": 20,
+      "enabledForRewards": true,
+      "enabledForRewardsSource": "explicit-literal",
+      "description": null,
+      "descriptionAvailability": "not-statically-observed",
+      "descriptionSource": "generated-by-csharp",
+      "kind": "special",
+      "category": "BasicProjectile",
+      "line": 36,
+      "source": "Assets/_Project/Scripts/Gameplay/Items/ShieldItemCatalog.cs"
+    },
+    {
+      "id": "aggregated_platelets",
+      "name": "응집 혈소판",
+      "family": "platelet_membrane",
+      "tier": 3,
+      "capacity": 2,
+      "rechargeSeconds": 20,
+      "enabledForRewards": true,
+      "enabledForRewardsSource": "explicit-literal",
+      "description": null,
+      "descriptionAvailability": "not-statically-observed",
+      "descriptionSource": "generated-by-csharp",
+      "kind": "special",
+      "category": "BasicProjectile",
+      "line": 37,
+      "source": "Assets/_Project/Scripts/Gameplay/Items/ShieldItemCatalog.cs"
+    }
+  ]
+}

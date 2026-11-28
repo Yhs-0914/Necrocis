@@ -1,0 +1,1 @@
+PASS: 145 Unity runtime assertions. Physics, scene combat and visual UI not exercised.

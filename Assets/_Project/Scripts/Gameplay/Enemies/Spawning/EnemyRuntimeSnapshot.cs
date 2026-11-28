@@ -71,7 +71,7 @@ namespace Necrocis
         internal void PrepareSuspension(EnemyRuntimeSnapshot snapshot)
         {
             if(snapshot==null||!ReferenceEquals(snapshot.Life,logicalLife))throw new ArgumentException("Wrong logical enemy snapshot.");
-            logicalLife.BindLedger(snapshot.Stats.Ledger);logicalLife.Suspend(Time.time);preservingSuspendedLife=true;
+            logicalLife.BindLedger(snapshot.Stats.Ledger);logicalLife.Suspend(Time.timeAsDouble);preservingSuspendedLife=true;
             // Exclude the old physical lifetime before cleanup can invoke synchronous subscribers.
             retiringLifetime=true;ActiveMembership.Remove(this);ActiveEnemies.Remove(this);UnregisterSpatialCell();SpawnGeneration++;
         }
@@ -104,8 +104,10 @@ namespace Necrocis
         public bool PublishSuspendedRestore()
         {
             var state=pendingResume;if(!preparingResume||state==null)throw new InvalidOperationException("No prepared enemy.");
-            stats.RuntimeHealthLedger.RestoreRuntime(state.Stats.Ledger);logicalLife.BindLedger(stats.RuntimeHealthLedger);logicalLife.Resume(Time.time);
+            stats.RuntimeHealthLedger.RestoreRuntime(state.Stats.Ledger);logicalLife.BindLedger(stats.RuntimeHealthLedger);logicalLife.Resume(Time.timeAsDouble);
             uint generation = SpawnGeneration;
+            statusEffectController.RefreshPreparedStatuses();
+            if (!IsPreparedSnapshot(state) || SpawnGeneration != generation) return false;
             preparingResume=false;retiringLifetime=false;PublishConfiguredLife();
             if (!IsPublishedSnapshot(state, generation)) return false;
             statusEffectController.ResumeSuspensionRoutines(state.Status);

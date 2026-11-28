@@ -1,0 +1,12 @@
+{
+  "status": "MEASURED",
+  "mode": "Original020 real Hub; controlled 0.2s frame and two-meter wall",
+  "observations": [
+    "Hub 020 allows three reflections",
+    "projectile reflected from BoxCollider",
+    "step budget=3, post-step displacement z=-1.49707, pre-wall target hits=0, sprite unchanged=True",
+    "remaining bounces=2, remaining lifetime deadline=3.776509",
+    "with exhausted counter, next step z=3, wall center z=2, still active=True"
+  ],
+  "consoleErrors": []
+}

@@ -1,0 +1,32 @@
+{
+    "status": "PASS",
+    "failure": "",
+    "unityVersion": "6000.3.9f1",
+    "projectRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+    "saveRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first/tmp/imperfectProbe-saves-0c0c72d3f43741a3b6882df578195d92",
+    "menuFrame": 6,
+    "hubFrame": 4138,
+    "finalFrame": 4168,
+    "checks": [
+        "actual MainMenu scene is active",
+        "fresh isolated save has no continue slot",
+        "New Game opens difficulty selection",
+        "Hub advances at least 30 frames",
+        "exactly one active player",
+        "Normal session restoration completed",
+        "acquire imperfect_regeneration None",
+        "save during cooldown ",
+        "actual Normal slot restore "
+    ],
+    "consoleErrors": [],
+    "captures": [],
+    "atFirst": 7.0,
+    "afterSecond": 6.0,
+    "afterRecovery": 7.0,
+    "onContinue": 7.0,
+    "twoSecondsAfterContinue": 7.0,
+    "savedInventory": "{\"itemId\":\"imperfect_regeneration\",\"bloodContractKillProgress\":0,\"bloodContractHitProgress\":0,\"bloodContractHealthGainCount\":0,\"splitRegenerationUsed\":false,\"decayOrganElapsedSeconds\":0.0,\"ruptureMuscleAttacks\":0,\"ruptureMuscleDecayRemaining\":0.0,\"imperfectRegenHealPending\":false,\"imperfectRegenHealRemaining\":0.0,\"imperfectRegenCooldownRemaining\":14.750000000000002,\"plateletMembraneShield\":0.0,\"plateletMembraneCooldownRemaining\":0.0,\"recoveryFactorCooldownRemaining\":0.0,\"hasUnstableCoreRoll\":false,\"unstableCoreMultiplier\":0.0,\"unstableCoreSecondsRemaining\":0.0,\"rampageStacks\":0,\"rampageWalkSeconds\":0.0,\"rampageRestSeconds\":0.0,\"overheatStacks\":0,\"overheatSecondsRemaining\":0.0,\"hasOrganTentacleTimer\":false,\"organTentacleSecondsRemaining\":0.0}",
+    "firstHit": 0.0,
+    "secondHit": 1.0,
+    "healAt": 1.9999999999999998
+}

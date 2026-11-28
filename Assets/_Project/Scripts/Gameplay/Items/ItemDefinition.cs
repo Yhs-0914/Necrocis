@@ -12,74 +12,121 @@ namespace Necrocis
         public string DisplayName { get; }
         public string LegacyDescription { get; }
         public PlayerItemCategory Category { get; }
-        public ItemDefinition(string id, string name, string description, PlayerItemCategory category)
-        { ItemId = id; DisplayName = name; LegacyDescription = description; Category = category; }
+        public string CardDescription { get; }
+        public ItemDefinition(string id, string name, string description, PlayerItemCategory category, string cardDescription = null)
+        {
+            ItemId = id;
+            DisplayName = name;
+            LegacyDescription = description;
+            Category = category;
+            CardDescription = cardDescription ?? description;
+        }
     }
 
     public static class ItemDefinitions
     {
         private static readonly ReadOnlyCollection<ItemDefinition> definitions = Array.AsReadOnly(new[]
         {
-            new ItemDefinition("double_core", "이중핵", "발사체 2개 발사 (각 70% 피해, 삼중핵과 함께 보유 시 4발·각 50%)", PlayerItemCategory.BasicProjectile),
-            new ItemDefinition("triple_core", "삼중핵", "발사체 3개 발사 (각 50% 피해, 이중핵과 함께 보유 시 4발)", PlayerItemCategory.BasicProjectile),
-            new ItemDefinition("homing_cell", "유도 세포", "적을 추적하는 유도 투사체 (광선은 전방 45도 안의 가까운 적을 조준)", PlayerItemCategory.BasicProjectile),
-            new ItemDefinition("hypertrophy_cell", "비대 세포", "투사체 크기·충돌 범위 45%, 사거리 25% 증가 (광선 폭·사거리에도 적용)", PlayerItemCategory.BasicProjectile),
-            new ItemDefinition("reflux_organ", "역류 장기", "왕복 경로마다 최대 3명 타격, 복귀 피해 60% (광선 사용 시 피해 +20%)", PlayerItemCategory.BasicProjectile),
-            new ItemDefinition("piercing_mucus", "관통 점액", "최대 3명 관통, 관통마다 피해 25% 감소 (광선 사용 시 피해 +20%)", PlayerItemCategory.BasicProjectile),
-            new ItemDefinition("laryngeal_nerve", "후두 신경", "뒤쪽으로 75% 피해의 추가 투사체 발사", PlayerItemCategory.BasicProjectile),
-            new ItemDefinition("beam_organ", "광선 기관", "80% 피해의 관통 광선 공격 (다중핵·후방·증식·분열·폭발 적용, 궤도 효과는 광선 보너스로 전환)", PlayerItemCategory.BasicProjectile),
-            new ItemDefinition("split_tissue", "분열 조직", "적 명중 시 양옆으로 각각 35% 피해의 추가 투사체 생성 (추가 분열 없음)", PlayerItemCategory.BasicProjectile),
-            new ItemDefinition("explosive_blood_cell", "폭발 혈구", "원거리 직접 피해 70%, 주변 적에게 같은 피해의 폭발 공격", PlayerItemCategory.BasicProjectile),
-            new ItemDefinition("acidic_rupture", "산성 파열", "적중 위치에 4초간 초당 0.5 피해의 산성 장판 생성 (최대 2개, 근처 장판은 지속 갱신)", PlayerItemCategory.BasicProjectile),
-            new ItemDefinition("cell_proliferation", "세포 증식", "공격마다 25% 확률로 0.5초 후 70% 피해의 추가 공격", PlayerItemCategory.BasicProjectile),
-            new ItemDefinition("pulse_bullet", "맥동 탄환", "투사체가 이동하며 크기와 충돌 범위가 변화 (광선 사용 시 폭 +20%)", PlayerItemCategory.BasicProjectile),
-            new ItemDefinition("vascular_reflection", "혈관 반사", "벽에 튕기는 반사 투사체 (광선 사용 시 피해 +15%)", PlayerItemCategory.BasicProjectile),
-            new ItemDefinition("toxic_mucosa", "독성 점막", "적중 시 4초간 1초마다 적중 피해의 15% 중독 피해 (지속 갱신, 강한 중독 유지)", PlayerItemCategory.BasicProjectile),
-            new ItemDefinition("freezing_nerve", "빙결 신경", "공격 적중 시 2초간 적 이동속도 30% 감소", PlayerItemCategory.BasicProjectile),
-            new ItemDefinition("hemorrhage_organ", "출혈 기관", "적중 시 3.2초간 0.8초마다 적중 피해의 15% 출혈 피해 (지속 갱신, 강한 출혈 유지)", PlayerItemCategory.BasicProjectile),
-            new ItemDefinition("overheated_organ", "과열 기관", "연속 공격마다 공격속도 +6% (10중첩 시 주변 150% 피해 후 중첩 초기화, 자해 없음)", PlayerItemCategory.BasicProjectile),
-            new ItemDefinition("mutant_eye", "돌연변이 안구", "발사 방향이 좌우 20도 내에서 무작위 변화, 기본 공격 피해 +2.5", PlayerItemCategory.BasicProjectile),
-            new ItemDefinition("organ_tentacle", "장기 촉수", "주변 적 최대 2명을 1.2초마다 공격력의 30% 피해로 자동 공격", PlayerItemCategory.BasicProjectile),
-            new ItemDefinition("rampage_bloodflow", "폭주 혈류", "이동 6초마다 기본 공격 피해 +0.75 (최대 +2.25), 정지 시 4초마다 감소", PlayerItemCategory.BasicProjectile),
-            new ItemDefinition("muscle_spasm", "근육 경련", "근접 공격 범위 1.7배, 근접 공격속도 20% 감소 (원거리 공속 유지)", PlayerItemCategory.BasicProjectile),
-            new ItemDefinition("unstable_core", "불안정 핵", "5초마다 기본 공격 피해가 90~150% 사이에서 변경", PlayerItemCategory.BasicProjectile),
-            new ItemDefinition("bio_resonance", "생체 공명", "3초 내 같은 적 연속 공격 시 피해 +10% (최대 +30%)", PlayerItemCategory.BasicProjectile),
-            new ItemDefinition("blood_pressure_burst", "혈압 폭발", "잃은 체력 10%당 공격속도 +6% (최대 +54%)", PlayerItemCategory.BasicProjectile),
-            new ItemDefinition("void_cell", "공허 세포", "공격 시 20% 확률로 적 주변에서 70% 피해의 추가 탄환 생성", PlayerItemCategory.BasicProjectile),
-            new ItemDefinition("forbidden_growth", "금단 성장", "최대 체력 -2, 공격력 +3", PlayerItemCategory.BasicProjectile),
-            new ItemDefinition("overclock_nerve", "과속 신경", "최대 체력 -2, 이동속도 +2 증가", PlayerItemCategory.BasicProjectile),
-            new ItemDefinition("blood_contract", "피의 계약", "적 20명 처치마다 최대 체력 +1 및 회복 (최대 +4), 완료 전 받는 피해 1.25배·80킬 완료 시 페널티 해제", PlayerItemCategory.BasicProjectile),
-            new ItemDefinition("hyperplasia_heart", "과증식 심장", "잃은 체력에 비례해 기본 공격 피해 증가 (최대 +3)", PlayerItemCategory.BasicProjectile),
-            new ItemDefinition("decay_organ", "부패 장기", "전투 시간 90초마다 기본 공격 피해 +0.5 (최대 +3)", PlayerItemCategory.BasicProjectile),
-            new ItemDefinition("rupture_muscle", "파열 근육", "공격 2회마다 기본 공격 피해 +1·이동속도 -0.15 (최대 3중첩)", PlayerItemCategory.BasicProjectile),
-            new ItemDefinition("imperfect_regeneration", "불완전 재생", "최대 체력 -2, 피격 2초 후 체력 +1 회복 (15초 쿨타임)", PlayerItemCategory.BasicProjectile),
-            new ItemDefinition("severance_reflex", "절단 반사", "피격 후 5초간 기본 공격 피해 +3", PlayerItemCategory.BasicProjectile),
-            new ItemDefinition("bio_gamble", "생체 도박", "기본 성장량 보장, 30% 확률로 성장량 2배", PlayerItemCategory.BasicProjectile),
-            new ItemDefinition("exoskeleton", "외골격", "받는 피해 25% 감소, 대신 이동속도 -1.5", PlayerItemCategory.BasicProjectile),
-            new ItemDefinition("platelet_membrane", "혈소판 막", "피해 1을 흡수하는 보호막 (소진 후 20초에 재생성)", PlayerItemCategory.BasicProjectile),
-            new ItemDefinition("recovery_factor", "회복 인자", "전투 시간 45초마다 체력 +1 회복", PlayerItemCategory.BasicProjectile),
-            new ItemDefinition("reflective_skin", "반사 피부", "피격 시 실제 받은 피해의 75% 반사", PlayerItemCategory.BasicProjectile),
-            new ItemDefinition("bio_barrier", "생체 장막", "정지 0.5초마다 받는 피해 10% 감소 (최대 30%)", PlayerItemCategory.BasicProjectile),
-            new ItemDefinition("split_regeneration", "분열 재생", "한 런에 한 번, 체력이 0이 되기 직전 체력 4로 부활하고 1.5초 무적", PlayerItemCategory.BasicProjectile),
-            new ItemDefinition("infected_host", "감염 숙주", "잡몹 처치 시 15% 확률로 6초간 30% 피해의 아군 생성 (최대 2명)", PlayerItemCategory.BasicProjectile),
-            new ItemDefinition("spore_colony", "포자 군집", "일정 시간마다 적에게 달려드는 작은 포자 생명체 소환", PlayerItemCategory.BasicProjectile),
-            new ItemDefinition("blood_drone", "혈액 드론", "1초마다 가까운 적에게 공격력의 25% 피해", PlayerItemCategory.BasicProjectile),
-            new ItemDefinition("guardian_organ", "수호 장기", "플레이어 주변을 맴돌며 4초마다 적 투사체 하나 방어", PlayerItemCategory.BasicProjectile),
-            new ItemDefinition("tentacle_colony", "촉수 군체", "3초마다 적 2명에게 1.2초간 50% 둔화와 10% 피해", PlayerItemCategory.BasicProjectile),
-            new ItemDefinition("electric_neural_network", "전기 신경망", "적 처치 시 최대 3명에게 공격력 40%의 연쇄 전류 (최소 피해 1, 5초 쿨타임)", PlayerItemCategory.BasicProjectile),
-            new ItemDefinition("infection_transference", "감염 전이", "적 처치 시 주변 3명에게 3초간 초당 공격력 15% 감염 피해 (최소 0.5, 5초 쿨타임)", PlayerItemCategory.BasicProjectile),
-            new ItemDefinition("macrophage", "대식 세포", "적 처치 시 5초간 공격력 +0.75 (최대 3중첩)", PlayerItemCategory.BasicProjectile),
-            new ItemDefinition("gluttonous_organ", "폭식 장기", "적 처치 시 3초 동안 이동속도 증가 (최대 4스택)", PlayerItemCategory.BasicProjectile),
-            new ItemDefinition("heart_sniper", "심장 저격", "체력 60% 이상인 적에게 직접 공격 피해 25% 증가", PlayerItemCategory.BasicProjectile),
-            new ItemDefinition("bloodflow_acceleration", "혈류 가속", "보스·엘리트 근처에서 공격속도 25% 증가", PlayerItemCategory.BasicProjectile),
-            new ItemDefinition("focused_nerve", "집중 신경", "주변 적 1명 이하일 때 기본 공격 피해 +2.5, 2~3명일 때 +1.25", PlayerItemCategory.BasicProjectile),
-            new ItemDefinition("execution_instinct", "처형 본능", "체력 30% 미만 적을 35% 확률로 처형 (보스·엘리트는 추가 피해 100%)", PlayerItemCategory.BasicProjectile),
-            new ItemDefinition("berserk_cell", "광폭 세포", "보스전 진입 시 15초간 공격력 +0.5, 이동속도 +0.5, 공격속도 +25%", PlayerItemCategory.BasicProjectile),
-            new ItemDefinition("unstable_cell", "불안정 세포", "투사체 속도 50~150%, 느린 탄 30%는 피해 130% (광선도 30% 확률로 피해 130%)", PlayerItemCategory.BasicProjectile),
-            new ItemDefinition("grotesque_growth", "기괴 성장", "10초마다 소형화·이동속도 +1 또는 대형화·공격력 +2·이동속도 -0.25", PlayerItemCategory.BasicProjectile),
-            new ItemDefinition("mutation_rampage", "돌연변이 폭주", "15초마다 10초간 공격력 +2·이동속도 +1.5·공격속도 +30% 중 하나 (약화 없음)", PlayerItemCategory.BasicProjectile),
-            new ItemDefinition("parasitic_bomb", "기생 폭탄", "적 처치 시 20% 확률로 처치한 적 위치에 반경 4·공격력 100% 폭발", PlayerItemCategory.BasicProjectile),
-            new ItemDefinition("frenzy_hormone", "광란 호르몬", "피격 시 공격력 +2·이동속도 +1.5·공격속도 +30% 중 하나 (5초 지속, 8초 쿨타임)", PlayerItemCategory.BasicProjectile),
+            new ItemDefinition("double_core", "이중핵", "발사체 2개 발사 (각 70% 피해, 삼중핵과 함께 보유 시 4발·각 50%)", PlayerItemCategory.BasicProjectile,
+                cardDescription: "탄 2발 발사 · 각 70% 피해"),
+            new ItemDefinition("triple_core", "삼중핵", "발사체 3개 발사 (각 50% 피해, 이중핵과 함께 보유 시 4발)", PlayerItemCategory.BasicProjectile,
+                cardDescription: "탄 3발 발사 · 각 50% 피해"),
+            new ItemDefinition("homing_cell", "유도 세포", "발사 시 유도를 가진 원탄은 8m 안에서 벽에 가리지 않은 가장 가까운 적을 추적한다. 관통으로 이미 맞힌 적은 건너뛴다. 광선은 사거리 안에서 전방 좌우 45° 이내의 적을 조준한다.", PlayerItemCategory.BasicProjectile,
+                cardDescription: "탄이 적을 따라감"),
+            new ItemDefinition("hypertrophy_cell", "비대 세포", "투사체 크기와 수평 명중 반경 +45%, 사거리 +25%. 왕복탄의 전환 거리와 광선 폭·사거리에도 적용된다. 분열탄은 부모의 크기와 사거리 기준을 이어받고, 증식 광선은 예약 당시의 폭·사거리를 사용한다.", PlayerItemCategory.BasicProjectile,
+                cardDescription: "투사체 크기 +45%\n사거리 +25%"),
+            new ItemDefinition("reflux_organ", "역류 장기", "탄이 왕복하며 편도당 최대 3명을 타격한다. 복귀 중 처음 맞는 적은 100%, 갈 때 맞힌 적은 60% 피해를 받는다. 광선 사용 시 피해 +20%.", PlayerItemCategory.BasicProjectile,
+                cardDescription: "왕복 · 편도당 최대 3명\n복귀 재적중 피해 60%"),
+            new ItemDefinition("laryngeal_nerve", "후두 신경", "W 공격 시 시선 반대로 1발을 추가 발사한다. 후방 피해는 다중탄 분산 전 기본탄 또는 광선 한 줄 피해의 75%. 유도 광선에서는 정면 광선 중앙축의 반대로 발사한다.", PlayerItemCategory.BasicProjectile,
+                cardDescription: "뒤로 1발 추가 발사\n피해 75%"),
+            new ItemDefinition("explosive_blood_cell", "폭발 혈구", "W 직격 피해가 70%가 된다. 직격한 적마다 반경 2m에서 주변 적에게 같은 기준 피해를 준다. 직접 맞은 적은 자기 폭발 피해를 받지 않는다.", PlayerItemCategory.BasicProjectile,
+                cardDescription: "직격 피해 70%\n주변 2m에 같은 피해"),
+            new ItemDefinition("cell_proliferation", "세포 증식", "일반 W는 발사 묶음마다, 유지형 광선은 피해 주기마다 시작할 때 25% 확률로 한 번 추첨한다. 성공하면 0.5초 뒤 원래 기준 피해의 70%로 한 번 더 공격한다. 추가 공격은 다시 증식하지 않는다.", PlayerItemCategory.BasicProjectile,
+                cardDescription: "W 25% 확률로 증식\n0.5초 뒤 70% 피해"),
+            new ItemDefinition("pulse_bullet", "맥동 탄환", "투사체가 이동하며 크기와 충돌 범위가 변화 (광선 사용 시 폭 +20%)", PlayerItemCategory.BasicProjectile,
+                cardDescription: "비행 중 탄 크기 변화"),
+            new ItemDefinition("overheated_organ", "과열 기관", "1.4초 안에 Q·W 기본 공격을 이어가면 공격속도가 중첩당 6% 증가한다. 10번째 공격 직전 중첩을 소모해 주변 2.5m에 그 공격 기준 피해의 150%를 주고 자신의 HP 1을 소모한다.", PlayerItemCategory.BasicProjectile,
+                cardDescription: "연속 공격 시 공속 +6%\n10회 폭발 · 체력 −1"),
+            new ItemDefinition("mutant_eye", "돌연변이 안구", "Q·W 기본 공격 피해 +2.5. W 정면 발사축이 묶음마다 좌우 최대 20도 흔들린 뒤 다중탄이 퍼진다. 유지형 광선은 피해 주기마다 판정하며 유도 표적이 있으면 정확히 조준한다.", PlayerItemCategory.BasicProjectile,
+                cardDescription: "기본 공격 피해 +2.5\nW 조준 좌우 20° 흔들림"),
+            new ItemDefinition("organ_tentacle", "장기 촉수", "1.2초마다 반경 4.5m 안에서 벽에 가리지 않은 가까운 적 최대 2명에게 공격력의 30% 피해를 준다(최소 0.1). 같은 거리에서는 먼저 생성된 적을 우선한다.", PlayerItemCategory.BasicProjectile,
+                cardDescription: "가까운 적 최대 2명 타격\n1.2초마다 공격력의 30%"),
+            new ItemDefinition("rampage_bloodflow", "폭주 혈류", "실제로 걸은 시간 8초마다 Q·W 기본 피해 +0.25(최대 3중첩, +0.75). 걷지 않는 시간이 4초 이어질 때마다 1중첩 감소한다. 걷던 시간은 보존하며 대시·강제 이동은 정지로 센다.", PlayerItemCategory.BasicProjectile,
+                cardDescription: "걷기 8초당 기본 피해 +0.25\n정지 4초당 1중첩 감소"),
+            new ItemDefinition("muscle_spasm", "근육 경련", "Q 기본 공격의 검격과 수평 적중 범위가 1.7배가 되고 Q 공격속도가 20% 감소한다. W와 직업 스킬은 그대로다.", PlayerItemCategory.BasicProjectile,
+                cardDescription: "Q 공격 범위 1.7배\nQ 공격속도 -20%"),
+            new ItemDefinition("unstable_core", "불안정 핵", "획득 즉시 Q·W 기본 공격 피해 배율을 70~150%에서 균등 추첨한다. 게임 시간 5초마다 새 배율을 쓰며, 이미 발사·예약된 공격은 원래 피해를 유지한다.", PlayerItemCategory.BasicProjectile,
+                cardDescription: "기본 공격 피해 70~150%\n5초마다 재추첨"),
+            new ItemDefinition("bio_resonance", "생체 공명", "같은 적을 3초 안에 다시 맞힐 때마다 피해 +10%(최대 +30%). 공격의 첫 유효 적중이 대상을 정한다. 부가 타격은 현재 대상에서만 공명을 쌓는다.", PlayerItemCategory.BasicProjectile,
+                cardDescription: "같은 적 3초 내 재적중\n피해 +10%씩 · 최대 +30%"),
+            new ItemDefinition("blood_pressure_burst", "혈압 폭발", "현재 HP가 최대 HP의 50% 이하이면 기본 공격속도 +20%, 25% 이하이면 총 +40%. Q·W와 유지형 광선의 다음 공격 가능 시각에 반영한다.", PlayerItemCategory.BasicProjectile,
+                cardDescription: "HP 50% 이하 공속 +20%\nHP 25% 이하 총 +40%"),
+            new ItemDefinition("void_cell", "공허 세포", "Q·W 기본 공격마다 20% 확률로 보이는 적 주변에 추가 탄환 1발을 생성한다. 피해는 다중탄·광선 분산 전 기본 공격 피해의 70%다. 유지형 광선은 일반 W 간격마다 추첨한다.", PlayerItemCategory.BasicProjectile,
+                cardDescription: "기본 공격 시 20% 확률\n적 옆에 70% 피해 탄환"),
+            new ItemDefinition("forbidden_growth", "금단 성장", "최대 HP -2(최소 1), 공격력 +3. 현재 HP가 새 최대치를 넘으면 그만큼만 줄어든다.", PlayerItemCategory.BasicProjectile,
+                cardDescription: "최대 HP -2\n공격력 +3"),
+            new ItemDefinition("overclock_nerve", "과속 신경", "최대 HP -2(최소 1), 이동속도 +2. 이동속도 보너스는 일반 걷기에 적용된다.", PlayerItemCategory.BasicProjectile,
+                cardDescription: "최대 HP -2\n이동속도 +2"),
+            new ItemDefinition("blood_contract", "피의 계약", "적 20명 처치마다 최대 HP +1(상한 20), 실제 증가분만큼 현재 HP 회복(최대 4회). 계약 중 방어 후 피해가 남은 피격 4회마다 그 타격에 피해 1 추가. 80킬 달성 즉시 해제.", PlayerItemCategory.BasicProjectile,
+                cardDescription: "20킬 최대HP+1·증가분 회복\n80킬 전 4회 피격마다 피해 +1"),
+            new ItemDefinition("hyperplasia_heart", "과증식 심장", "잃은 HP 비율 × 3만큼 Q·W 기본 피해가 증가한다. 공격을 시작할 때의 현재·최대 HP로 계산한다.", PlayerItemCategory.BasicProjectile,
+                cardDescription: "잃은 HP 비율 × 3\nQ·W 기본 피해에 추가"),
+            new ItemDefinition("decay_organ", "부패 장기", "누적 전투 시간 90초마다 Q·W 기본 피해 +0.5(최대 +3). 전투를 벗어나면 남은 시간이 보존된다.", PlayerItemCategory.BasicProjectile,
+                cardDescription: "누적 전투 90초마다\nQ·W 피해 +0.5 (최대 +3)"),
+            new ItemDefinition("rupture_muscle", "파열 근육", "Q·W 기본 공격 2회마다 다음 기본 공격 피해 +1, 이동속도 -0.15(최대 3중첩). 마지막 기본 공격 후 3초마다 1중첩 감소한다. 다중탄은 한 묶음, 유지형 광선은 일반 W 주기마다 1회로 센다.", PlayerItemCategory.BasicProjectile,
+                cardDescription: "2회 공격마다 피해 +1\n이속 -0.15 · 최대 3중첩"),
+            new ItemDefinition("imperfect_regeneration", "불완전 재생", "최대 HP -2(최소 1). 피격으로 HP가 줄면 2초 뒤 HP 1 회복. 연속 피격은 예약을 갱신하지 않으며, 회복 예정 시각부터 15초 동안 다시 발동하지 않는다.", PlayerItemCategory.BasicProjectile,
+                cardDescription: "최대 HP -2 · 쿨 15초\n피격 2초 뒤 HP 1 회복"),
+            new ItemDefinition("severance_reflex", "절단 반사", "피격으로 HP가 줄면 3초간 Q·W 기본 피해 +3. 다시 맞으면 지속시간만 갱신된다.", PlayerItemCategory.BasicProjectile,
+                cardDescription: "피격 후 3초간\nQ·W 기본 피해 +3"),
+            new ItemDefinition("bio_gamble", "생체 도박", "레벨업 때 선택한 능력치 증가량이 0배(20%), 1배(60%), 2배(20%) 중 하나로 결정된다.", PlayerItemCategory.BasicProjectile,
+                cardDescription: "레벨업 능력치 증가량\n0배20%  1배60%  2배20%"),
+            new ItemDefinition("exoskeleton", "외골격", "받는 피해 25% 감소, 대신 이동속도 -1.5", PlayerItemCategory.BasicProjectile,
+                cardDescription: "받는 피해 -25%\n이동속도 -1.5"),
+            new ItemDefinition("reflective_skin", "반사 피부", "피격 시 실제 받은 피해의 75% 반사", PlayerItemCategory.BasicProjectile,
+                cardDescription: "피격으로 잃은 체력의\n75%를 반사"),
+            new ItemDefinition("bio_barrier", "생체 장막", "정지 0.5초마다 받는 피해 10% 감소 (최대 30%)", PlayerItemCategory.BasicProjectile,
+                cardDescription: "멈춰 있으면 받는 피해 감소\n최대 30%"),
+            new ItemDefinition("split_regeneration", "분열 재생", "한 런에 한 번, 체력이 0이 되기 직전 체력 4로 부활하고 1.5초 무적", PlayerItemCategory.BasicProjectile,
+                cardDescription: "모험당 한 번\n체력 4로 부활"),
+            new ItemDefinition("infected_host", "감염 숙주", "잡몹 처치 시 15% 확률로 6초간 30% 피해의 아군 생성 (최대 2명)", PlayerItemCategory.BasicProjectile,
+                cardDescription: "일반 적 처치 시\n15% 확률로 아군 소환"),
+            new ItemDefinition("spore_colony", "포자 군집", "일정 시간마다 적에게 달려드는 작은 포자 생명체 소환", PlayerItemCategory.BasicProjectile,
+                cardDescription: "적에게 돌진하는 포자 소환"),
+            new ItemDefinition("blood_drone", "혈액 드론", "1초마다 가까운 적에게 공격력의 25% 피해", PlayerItemCategory.BasicProjectile,
+                cardDescription: "1초마다 가까운 적에게\n공격력의 25% 피해"),
+            new ItemDefinition("guardian_organ", "수호 장기", "플레이어 주변을 맴돌며 4초마다 적 투사체 하나 방어", PlayerItemCategory.BasicProjectile,
+                cardDescription: "4초마다 적 탄환 1개 방어"),
+            new ItemDefinition("tentacle_colony", "촉수 군체", "3초마다 적 2명에게 1.2초간 50% 둔화와 10% 피해", PlayerItemCategory.BasicProjectile,
+                cardDescription: "3초마다 적 2명을 공격해\n이동속도 50% 감소"),
+            new ItemDefinition("electric_neural_network", "전기 신경망", "적 처치 시 최대 3명에게 공격력 40%의 연쇄 전류 (최소 피해 1, 5초 쿨타임)", PlayerItemCategory.BasicProjectile,
+                cardDescription: "적 처치 시 최대 3명에게\n연쇄 번개"),
+            new ItemDefinition("infection_transference", "감염 전이", "적 처치 시 주변 3명에게 3초간 초당 공격력 15% 감염 피해 (최소 0.5, 5초 쿨타임)", PlayerItemCategory.BasicProjectile,
+                cardDescription: "적 처치 시\n주변 적 3명까지 감염"),
+            new ItemDefinition("macrophage", "대식 세포", "적 처치 시 5초간 공격력 +0.75 (최대 3중첩)", PlayerItemCategory.BasicProjectile,
+                cardDescription: "처치 후 5초간 공격력 +0.75\n최대 3중첩"),
+            new ItemDefinition("gluttonous_organ", "폭식 장기", "적 처치 시 3초 동안 이동속도 증가 (최대 4스택)", PlayerItemCategory.BasicProjectile,
+                cardDescription: "처치 후 3초간 이동속도 증가"),
+            new ItemDefinition("heart_sniper", "심장 저격", "체력 60% 이상인 적에게 직접 공격 피해 25% 증가 (분열탄 포함)", PlayerItemCategory.BasicProjectile,
+                cardDescription: "체력 60% 이상인 적에게\n직접 공격 피해 +25%"),
+            new ItemDefinition("bloodflow_acceleration", "혈류 가속", "보스·엘리트 근처에서 공격속도 25% 증가", PlayerItemCategory.BasicProjectile,
+                cardDescription: "보스·엘리트 근처에서\n공격속도 +25%"),
+            new ItemDefinition("focused_nerve", "집중 신경", "주변 적 1명 이하일 때 기본 공격 피해 +2.5, 2~3명일 때 +1.25", PlayerItemCategory.BasicProjectile,
+                cardDescription: "주변 적이 적을수록\n기본 공격 피해 최대 +2.5"),
+            new ItemDefinition("execution_instinct", "처형 본능", "체력 30% 미만 적을 35% 확률로 처형 (보스·엘리트는 추가 피해 100%)", PlayerItemCategory.BasicProjectile,
+                cardDescription: "체력 30% 미만 적 확률 처형\n보스·엘리트는 추가 피해"),
+            new ItemDefinition("berserk_cell", "광폭 세포", "보스전 진입 시 15초간 공격력 +0.5, 이동속도 +0.5, 공격속도 +25%", PlayerItemCategory.BasicProjectile,
+                cardDescription: "보스전 첫 15초간\n공격력·이동속도·공속 증가"),
+            new ItemDefinition("unstable_cell", "불안정 세포", "투사체 속도 50~150%, 느린 탄 30%는 피해 130% (광선도 30% 확률로 피해 130%)", PlayerItemCategory.BasicProjectile,
+                cardDescription: "탄 속도가 무작위로 변하고\n느린 탄의 피해 증가"),
+            new ItemDefinition("grotesque_growth", "기괴 성장", "10초마다 소형화·이동속도 +1 또는 대형화·공격력 +2·이동속도 -0.25", PlayerItemCategory.BasicProjectile,
+                cardDescription: "10초마다 몸 크기와\n능력치가 함께 변화"),
+            new ItemDefinition("mutation_rampage", "돌연변이 폭주", "15초마다 10초간 공격력 +2·이동속도 +1.5·공격속도 +30% 중 하나 (약화 없음)", PlayerItemCategory.BasicProjectile,
+                cardDescription: "15초마다 무작위 능력치 강화"),
+            new ItemDefinition("parasitic_bomb", "기생 폭탄", "적 처치 시 20% 확률로 처치한 적 위치에 반경 4·공격력 100% 폭발", PlayerItemCategory.BasicProjectile,
+                cardDescription: "적 처치 시 20% 확률로 폭발"),
+            new ItemDefinition("frenzy_hormone", "광란 호르몬", "피격 시 공격력 +2·이동속도 +1.5·공격속도 +30% 중 하나 (5초 지속, 8초 쿨타임)", PlayerItemCategory.BasicProjectile,
+                cardDescription: "피격 시 3초간\n무작위 능력치 강화"),
         });
         private static readonly Dictionary<string, ItemDefinition> byId = BuildIndex();
         public static IReadOnlyList<ItemDefinition> All => new List<ItemDefinition>(byId.Values);
@@ -92,8 +139,28 @@ namespace Necrocis
         {
             var result = new Dictionary<string, ItemDefinition>(StringComparer.OrdinalIgnoreCase);
             foreach (var definition in definitions) result.Add(definition.ItemId, definition);
+            foreach (var item in PiercingItemCatalog.Items) result.Add(item.Id,
+                new ItemDefinition(item.Id, item.Name, item.Description, PlayerItemCategory.BasicProjectile, item.CardDescription));
+            foreach (var item in BeamItemCatalog.Items) result.Add(item.Id,
+                new ItemDefinition(item.Id, item.Name, item.Description, PlayerItemCategory.BasicProjectile, item.CardDescription));
+            foreach (var item in SplitItemCatalog.Items) result.Add(item.Id,
+                new ItemDefinition(item.Id, item.Name, item.Description, PlayerItemCategory.BasicProjectile, item.CardDescription));
+            foreach (var item in BleedItemCatalog.Items) result.Add(item.Id,
+                new ItemDefinition(item.Id, item.Name, item.Description, PlayerItemCategory.BasicProjectile, item.CardDescription));
+            foreach (var item in RecoveryItemCatalog.Items) result.Add(item.Id,
+                new ItemDefinition(item.Id, item.Name, item.Description, PlayerItemCategory.BasicProjectile, item.CardDescription));
+            foreach (var item in ShieldItemCatalog.Items) result.Add(item.Id,
+                new ItemDefinition(item.Id, item.Name, item.Description, PlayerItemCategory.BasicProjectile, item.CardDescription));
+            foreach (var item in SlowItemCatalog.Items) result.Add(item.Id,
+                new ItemDefinition(item.Id, item.Name, item.Description, PlayerItemCategory.BasicProjectile, item.CardDescription));
+            foreach (var item in PoisonItemCatalog.Items) result.Add(item.Id,
+                new ItemDefinition(item.Id, item.Name, item.Description, PlayerItemCategory.BasicProjectile, item.CardDescription));
+            foreach (var item in WallReflectionCatalog.Items) result.Add(item.Id,
+                new ItemDefinition(item.Id, item.Name, item.Description, PlayerItemCategory.BasicProjectile, item.CardDescription));
+            foreach (var item in AcidItemCatalog.Items) result.Add(item.Id,
+                new ItemDefinition(item.Id, item.Name, item.Description, PlayerItemCategory.BasicProjectile, item.CardDescription));
             foreach (var item in PlayerStatItemCatalog.Items) result.Add(item.Id, new ItemDefinition(item.Id, item.Name, item.Description,
-                item.Stat == CharacterStatType.MaxHealth ? PlayerItemCategory.SurvivalDefense : PlayerItemCategory.AttackStyle));
+                item.Stat == CharacterStatType.MaxHealth ? PlayerItemCategory.SurvivalDefense : PlayerItemCategory.AttackStyle, item.CardDescription));
             return result;
         }
     }

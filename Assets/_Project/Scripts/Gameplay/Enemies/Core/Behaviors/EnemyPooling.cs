@@ -116,6 +116,7 @@ namespace Necrocis
             transform.localScale = Vector3.one;
 
             EnsureComponents();
+            statusBodyOverride = null;
             stats.BeginHealthLifetime();
             statusEffectController?.Initialize(this);
             statusEffectController?.ResetEffects();

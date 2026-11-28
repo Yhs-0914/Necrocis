@@ -1,0 +1,675 @@
+{
+  "screens": {
+    "1920x1080": {
+      "rewardCards": 88,
+      "inventoryCards": 88,
+      "captionLines": [
+        1,
+        2
+      ],
+      "minimumLeftOrRightGapInCanvasUnits": 57.0,
+      "mandatoryAndReplacementPromptsChecked": true,
+      "unityConsoleErrors": []
+    },
+    "1366x768": {
+      "rewardCards": 88,
+      "inventoryCards": 88,
+      "captionLines": [
+        1,
+        2
+      ],
+      "minimumLeftOrRightGapInCanvasUnits": 61.31,
+      "mandatoryAndReplacementPromptsChecked": true,
+      "unityConsoleErrors": []
+    }
+  },
+  "source": "Unity 6000.3.9f1 · Normal MainMenu → Hub · Screen Space Overlay",
+  "capturedCards": 39,
+  "captions": [
+    {
+      "id": "regeneration_fragment",
+      "name": "재생 조각",
+      "rules": "전투 시간 60초마다 체력 1 회복. 최대 체력에서는 회차 소모",
+      "caption": "전투 60초마다 체력 1 회복",
+      "lines": 1
+    },
+    {
+      "id": "beam_organ",
+      "name": "광선 기관",
+      "rules": "W를 누르는 동안 관통 광선 공격 유지, W 공격 간격의 1/3마다 25% 피해 (공격속도 적용, 기본 공격 시 효과는 기존 W 간격, 증식·분열은 피해 주기마다, 다중핵·후방·폭발 적용, 궤도 효과는 광선 보너스로 전환)",
+      "caption": "W를 누르는 동안 관통 광선\n타격당 25% 피해",
+      "lines": 2
+    },
+    {
+      "id": "hemorrhage_organ",
+      "name": "출혈 기관",
+      "rules": "Q/W/E/R 직접 적중·분열탄의 피해가 차단되지 않으면 3.2초간 0.8초마다 적중 피해의 15% 출혈 피해. 재적중 시 더 강한 출혈 피해를 유지하고 지속시간만 갱신. 스킬 출혈은 별도 적용",
+      "caption": "3.2초간 출혈\n0.8초마다 적중 피해의 15%",
+      "lines": 2
+    },
+    {
+      "id": "acid_cyst",
+      "name": "위산 낭종",
+      "rules": "Q/W/E/R 직접 적중·분열탄 적중 지점에 4초 산성 장판 (반경 2.5m, 최대 2개). 1초마다 장판별 0.5 피해, 근처 재적중은 지속시간만 갱신. 파생 공격 재발동 없음",
+      "caption": "적중 지점에 산성 장판\n반경 2.5m · 최대 2개",
+      "lines": 2
+    },
+    {
+      "id": "active_fiber",
+      "name": "활성 섬유",
+      "rules": "이동속도 +1 (중복 획득 시 누적)",
+      "caption": "이동속도 +1",
+      "lines": 1
+    },
+    {
+      "id": "aggregated_platelets",
+      "name": "응집 혈소판",
+      "rules": "첫 획득 시 보호막 2 충전. 받은 피해를 잔량만큼 흡수하며, 완전히 소진하면 20초 후 전량 재충전. 상위 단계 교체 시 잔량 유지, 남은 대기는 새 주기를 넘지 않음",
+      "caption": "보호막이 피해 2 흡수\n소진 20초 후 재충전",
+      "lines": 2
+    },
+    {
+      "id": "acid_leak",
+      "name": "산성 누출",
+      "rules": "Q/W/E/R 직접 적중·분열탄 적중 지점에 4초 산성 장판 (반경 1.5m, 최대 1개). 1초마다 장판별 0.5 피해, 근처 재적중은 지속시간만 갱신. 파생 공격 재발동 없음",
+      "caption": "적중 지점에 산성 장판\n반경 1.5m · 최대 1개",
+      "lines": 2
+    },
+    {
+      "id": "binding_mucus",
+      "name": "결속 점액",
+      "rules": "최대 3대상 관통(최초 대상 포함), 관통마다 피해 10% 감소 (왕복·광선 사용 시 피해 +30%)",
+      "caption": "최대 3명 관통\n관통할 때마다 피해 -10%",
+      "lines": 2
+    },
+    {
+      "id": "clot_membrane",
+      "name": "응고막",
+      "rules": "첫 획득 시 보호막 1 충전. 받은 피해를 잔량만큼 흡수하며, 완전히 소진하면 28초 후 전량 재충전. 상위 단계 교체 시 잔량 유지, 남은 대기는 새 주기를 넘지 않음",
+      "caption": "보호막이 피해 1 흡수\n소진 28초 후 재충전",
+      "lines": 2
+    },
+    {
+      "id": "acidic_rupture",
+      "name": "산성 파열",
+      "rules": "Q/W/E/R 직접 적중·분열탄 적중 지점에 4초 산성 장판 (반경 2m, 최대 2개). 1초마다 장판별 0.5 피해, 근처 재적중은 지속시간만 갱신. 파생 공격 재발동 없음",
+      "caption": "적중 지점에 산성 장판\n반경 2m · 최대 2개",
+      "lines": 2
+    },
+    {
+      "id": "concentrated_mucosa",
+      "name": "농축 점막",
+      "rules": "Q/W/E/R 직접 적중·분열탄의 피해가 차단되지 않으면 4초간 1초마다 적중 피해의 22% 중독 피해. 재적중은 강한 독을 유지하고 지속시간만 갱신. 다른 출처의 독은 별도 적용",
+      "caption": "4초간 중독\n초당 적중 피해의 22%",
+      "lines": 2
+    },
+    {
+      "id": "cooling_nerve",
+      "name": "냉각 신경",
+      "rules": "Q/W/E/R 직접 적중·분열탄의 피해가 차단되지 않으면 2초간 적 이동속도 15% 감소. 둔화는 가장 강한 하나만 적용, 재적중은 해당 출처의 지속시간만 갱신",
+      "caption": "2초간 적 이동속도 15% 감소",
+      "lines": 1
+    },
+    {
+      "id": "dense_muscle",
+      "name": "응축 근육",
+      "rules": "공격력 +1 (중복 획득 시 누적)",
+      "caption": "공격력 +1",
+      "lines": 1
+    },
+    {
+      "id": "dilute_mucosa",
+      "name": "희석 점막",
+      "rules": "Q/W/E/R 직접 적중·분열탄의 피해가 차단되지 않으면 2초간 1초마다 적중 피해의 15% 중독 피해. 재적중은 강한 독을 유지하고 지속시간만 갱신. 다른 출처의 독은 별도 적용",
+      "caption": "2초간 중독\n초당 적중 피해의 15%",
+      "lines": 2
+    },
+    {
+      "id": "dilute_mucus",
+      "name": "묽은 점액",
+      "rules": "최대 2대상 관통(최초 대상 포함), 관통마다 피해 25% 감소 (왕복·광선 사용 시 피해 +10%)",
+      "caption": "최대 2명 관통\n관통할 때마다 피해 -25%",
+      "lines": 2
+    },
+    {
+      "id": "elastic_fiber",
+      "name": "탄성 섬유",
+      "rules": "이동속도 +0.5 (중복 획득 시 누적)",
+      "caption": "이동속도 +0.5",
+      "lines": 1
+    },
+    {
+      "id": "elastic_vessel",
+      "name": "탄성 혈관",
+      "rules": "W 원탄이 사거리·수명을 유지하며 벽에 최대 1회 반사. 횟수 소진 후 다음 벽에서 소멸. 유지형 광선은 반사 대신 피해 +5%",
+      "caption": "탄이 벽에서 최대 1회 반사",
+      "lines": 1
+    },
+    {
+      "id": "elongated_fiber",
+      "name": "신장 섬유",
+      "rules": "공격 범위 +10% (중복 획득 시 합산)",
+      "caption": "공격 범위 +10%",
+      "lines": 1
+    },
+    {
+      "id": "focusing_organ",
+      "name": "집광 기관",
+      "rules": "W를 누르는 동안 관통 광선 공격 유지, W 공격 간격의 1/3마다 30% 피해 (공격속도 적용, 기본 공격 시 효과는 기존 W 간격, 증식·분열은 피해 주기마다, 다중핵·후방·폭발 적용, 궤도 효과는 광선 보너스로 전환)",
+      "caption": "W를 누르는 동안 관통 광선\n타격당 30% 피해",
+      "lines": 2
+    },
+    {
+      "id": "freezing_nerve",
+      "name": "빙결 신경",
+      "rules": "Q/W/E/R 직접 적중·분열탄의 피해가 차단되지 않으면 2초간 적 이동속도 30% 감소. 둔화는 가장 강한 하나만 적용, 재적중은 해당 출처의 지속시간만 갱신",
+      "caption": "2초간 적 이동속도 30% 감소",
+      "lines": 1
+    },
+    {
+      "id": "hardened_muscle",
+      "name": "경화 근육",
+      "rules": "공격력 +2 (중복 획득 시 누적)",
+      "caption": "공격력 +2",
+      "lines": 1
+    },
+    {
+      "id": "frost_ganglion",
+      "name": "서리 신경절",
+      "rules": "Q/W/E/R 직접 적중·분열탄의 피해가 차단되지 않으면 3초간 적 이동속도 30% 감소. 둔화는 가장 강한 하나만 적용, 재적중은 해당 출처의 지속시간만 갱신",
+      "caption": "3초간 적 이동속도 30% 감소",
+      "lines": 1
+    },
+    {
+      "id": "layered_vessel",
+      "name": "겹벽 혈관",
+      "rules": "W 원탄이 사거리·수명을 유지하며 벽에 최대 4회 반사. 횟수 소진 후 다음 벽에서 소멸. 유지형 광선은 반사 대신 피해 +20%",
+      "caption": "탄이 벽에서 최대 4회 반사",
+      "lines": 1
+    },
+    {
+      "id": "luminous_tissue",
+      "name": "발광 조직",
+      "rules": "W를 누르는 동안 관통 광선 공격 유지, W 공격 간격의 1/3마다 20% 피해 (공격속도 적용, 기본 공격 시 효과는 기존 W 간격, 증식·분열은 피해 주기마다, 다중핵·후방·폭발 적용, 궤도 효과는 광선 보너스로 전환)",
+      "caption": "W를 누르는 동안 관통 광선\n타격당 20% 피해",
+      "lines": 2
+    },
+    {
+      "id": "piercing_mucus",
+      "name": "관통 점액",
+      "rules": "최대 3대상 관통(최초 대상 포함), 관통마다 피해 25% 감소 (왕복·광선 사용 시 피해 +20%)",
+      "caption": "최대 3명 관통\n관통할 때마다 피해 -25%",
+      "lines": 2
+    },
+    {
+      "id": "platelet_membrane",
+      "name": "혈소판 막",
+      "rules": "첫 획득 시 보호막 1 충전. 받은 피해를 잔량만큼 흡수하며, 완전히 소진하면 20초 후 전량 재충전. 상위 단계 교체 시 잔량 유지, 남은 대기는 새 주기를 넘지 않음",
+      "caption": "보호막이 피해 1 흡수\n소진 20초 후 재충전",
+      "lines": 2
+    },
+    {
+      "id": "radial_tissue",
+      "name": "방사 조직",
+      "rules": "W 탄은 1발당, 광선은 피해 주기별 1줄당 첫 적중 때 한 번, 양옆에 대상별 보정 전 피해의 45%인 추가 탄 1발씩 생성 (조건 피해 보정·적중 효과 적용, 재분열·추가 탄 자체 폭발 없음)",
+      "caption": "W 적중 시 양옆으로 분열\n추가 탄 피해 45%",
+      "lines": 2
+    },
+    {
+      "id": "recovery_factor",
+      "name": "회복 인자",
+      "rules": "전투 시간 45초마다 체력 1 회복. 최대 체력에서는 회차 소모",
+      "caption": "전투 45초마다 체력 1 회복",
+      "lines": 1
+    },
+    {
+      "id": "reflective_skin",
+      "name": "반사 피부",
+      "rules": "피격 시 실제 받은 피해의 75% 반사",
+      "caption": "피격으로 잃은 체력의\n75%를 반사",
+      "lines": 2
+    },
+    {
+      "id": "ruptured_capillary",
+      "name": "파열 모세혈관",
+      "rules": "Q/W/E/R 직접 적중·분열탄의 피해가 차단되지 않으면 1.6초간 0.8초마다 적중 피해의 15% 출혈 피해. 재적중 시 더 강한 출혈 피해를 유지하고 지속시간만 갱신. 스킬 출혈은 별도 적용",
+      "caption": "1.6초간 출혈\n0.8초마다 적중 피해의 15%",
+      "lines": 2
+    },
+    {
+      "id": "regenerative_marrow",
+      "name": "재생 골수",
+      "rules": "전투 시간 32초마다 체력 1 회복. 최대 체력에서는 회차 소모",
+      "caption": "전투 32초마다 체력 1 회복",
+      "lines": 1
+    },
+    {
+      "id": "split_fragment",
+      "name": "갈라진 조직",
+      "rules": "W 탄은 1발당, 광선은 피해 주기별 1줄당 첫 적중 때 한 번, 양옆에 대상별 보정 전 피해의 20%인 추가 탄 1발씩 생성 (조건 피해 보정·적중 효과 적용, 재분열·추가 탄 자체 폭발 없음)",
+      "caption": "W 적중 시 양옆으로 분열\n추가 탄 피해 20%",
+      "lines": 2
+    },
+    {
+      "id": "spurting_vessel",
+      "name": "분출 혈관",
+      "rules": "Q/W/E/R 직접 적중·분열탄의 피해가 차단되지 않으면 4초간 0.8초마다 적중 피해의 15% 출혈 피해. 재적중 시 더 강한 출혈 피해를 유지하고 지속시간만 갱신. 스킬 출혈은 별도 적용",
+      "caption": "4초간 출혈\n0.8초마다 적중 피해의 15%",
+      "lines": 2
+    },
+    {
+      "id": "split_tissue",
+      "name": "분열 조직",
+      "rules": "W 탄은 1발당, 광선은 피해 주기별 1줄당 첫 적중 때 한 번, 양옆에 대상별 보정 전 피해의 35%인 추가 탄 1발씩 생성 (조건 피해 보정·적중 효과 적용, 재분열·추가 탄 자체 폭발 없음)",
+      "caption": "W 적중 시 양옆으로 분열\n추가 탄 피해 35%",
+      "lines": 2
+    },
+    {
+      "id": "swift_cell",
+      "name": "신속 세포",
+      "rules": "공격속도 +15% (중복 획득 시 합산)",
+      "caption": "공격속도 +15%",
+      "lines": 1
+    },
+    {
+      "id": "toxic_mucosa",
+      "name": "독성 점막",
+      "rules": "Q/W/E/R 직접 적중·분열탄의 피해가 차단되지 않으면 4초간 1초마다 적중 피해의 15% 중독 피해. 재적중은 강한 독을 유지하고 지속시간만 갱신. 다른 출처의 독은 별도 적용",
+      "caption": "4초간 중독\n초당 적중 피해의 15%",
+      "lines": 2
+    },
+    {
+      "id": "vascular_reflection",
+      "name": "혈관 반사",
+      "rules": "W 원탄이 사거리·수명을 유지하며 벽에 최대 3회 반사. 횟수 소진 후 다음 벽에서 소멸. 유지형 광선은 반사 대신 피해 +15%",
+      "caption": "탄이 벽에서 최대 3회 반사",
+      "lines": 1
+    },
+    {
+      "id": "vital_cell",
+      "name": "생명 세포",
+      "rules": "최대 체력 +1 (반 칸), 획득 시 체력 +1 회복 (중복 누적)",
+      "caption": "최대 체력 +1 · 체력 1 회복",
+      "lines": 1
+    },
+    {
+      "id": "vital_organ",
+      "name": "생명 장기",
+      "rules": "최대 체력 +2 (한 칸), 획득 시 체력 +2 회복 (중복 누적)",
+      "caption": "최대 체력 +2 · 체력 2 회복",
+      "lines": 1
+    },
+    {
+      "id": "berserk_cell",
+      "name": "광폭 세포",
+      "rules": "보스전 진입 시 15초간 공격력 +0.5, 이동속도 +0.5, 공격속도 +25%",
+      "caption": "보스전 첫 15초간\n공격력·이동속도·공속 증가",
+      "lines": 2
+    },
+    {
+      "id": "bio_barrier",
+      "name": "생체 장막",
+      "rules": "정지 0.5초마다 받는 피해 10% 감소 (최대 30%)",
+      "caption": "멈춰 있으면 받는 피해 감소\n최대 30%",
+      "lines": 2
+    },
+    {
+      "id": "bio_gamble",
+      "name": "생체 도박",
+      "rules": "기본 성장량 보장, 30% 확률로 성장량 2배",
+      "caption": "30% 확률로 성장량 2배",
+      "lines": 1
+    },
+    {
+      "id": "bio_resonance",
+      "name": "생체 공명",
+      "rules": "3초 내 같은 적 연속 공격 시 피해 +10% (최대 +30%)",
+      "caption": "같은 적 연타 시 피해 증가\n최대 +30%",
+      "lines": 2
+    },
+    {
+      "id": "blood_contract",
+      "name": "피의 계약",
+      "rules": "적 20명 처치마다 최대 체력 +1 및 회복 (최대 +4), 완료 전 받는 피해 1.25배·80킬 완료 시 페널티 해제",
+      "caption": "20킬마다 최대 체력 +1·회복\n80킬까지 받는 피해 +25%",
+      "lines": 2
+    },
+    {
+      "id": "blood_drone",
+      "name": "혈액 드론",
+      "rules": "1초마다 가까운 적에게 공격력의 25% 피해",
+      "caption": "1초마다 가까운 적에게\n공격력의 25% 피해",
+      "lines": 2
+    },
+    {
+      "id": "blood_pressure_burst",
+      "name": "혈압 폭발",
+      "rules": "잃은 체력 10%당 공격속도 +6% (최대 +54%)",
+      "caption": "체력을 잃을수록 공속 증가\n최대 +54%",
+      "lines": 2
+    },
+    {
+      "id": "bloodflow_acceleration",
+      "name": "혈류 가속",
+      "rules": "보스·엘리트 근처에서 공격속도 25% 증가",
+      "caption": "보스·엘리트 근처에서\n공격속도 +25%",
+      "lines": 2
+    },
+    {
+      "id": "cell_proliferation",
+      "name": "세포 증식",
+      "rules": "공격마다 25% 확률로 0.5초 후 70% 피해의 추가 공격",
+      "caption": "공격 시 25% 확률로\n70% 피해의 추가 공격",
+      "lines": 2
+    },
+    {
+      "id": "decay_organ",
+      "name": "부패 장기",
+      "rules": "전투 시간 90초마다 기본 공격 피해 +0.5 (최대 +3)",
+      "caption": "전투 90초마다\n기본 공격 피해 +0.5",
+      "lines": 2
+    },
+    {
+      "id": "double_core",
+      "name": "이중핵",
+      "rules": "발사체 2개 발사 (각 70% 피해, 삼중핵과 함께 보유 시 4발·각 50%)",
+      "caption": "탄 2발 발사 · 각 70% 피해",
+      "lines": 1
+    },
+    {
+      "id": "electric_neural_network",
+      "name": "전기 신경망",
+      "rules": "적 처치 시 최대 3명에게 공격력 40%의 연쇄 전류 (최소 피해 1, 5초 쿨타임)",
+      "caption": "적 처치 시 최대 3명에게\n연쇄 번개",
+      "lines": 2
+    },
+    {
+      "id": "execution_instinct",
+      "name": "처형 본능",
+      "rules": "체력 30% 미만 적을 35% 확률로 처형 (보스·엘리트는 추가 피해 100%)",
+      "caption": "체력 30% 미만 적 확률 처형\n보스·엘리트는 추가 피해",
+      "lines": 2
+    },
+    {
+      "id": "exoskeleton",
+      "name": "외골격",
+      "rules": "받는 피해 25% 감소, 대신 이동속도 -1.5",
+      "caption": "받는 피해 -25%\n이동속도 -1.5",
+      "lines": 2
+    },
+    {
+      "id": "explosive_blood_cell",
+      "name": "폭발 혈구",
+      "rules": "원거리 직접 피해 70%, 주변 적에게 같은 피해의 폭발 공격",
+      "caption": "원거리 공격이 폭발\n직격·폭발 피해 70%",
+      "lines": 2
+    },
+    {
+      "id": "focused_nerve",
+      "name": "집중 신경",
+      "rules": "주변 적 1명 이하일 때 기본 공격 피해 +2.5, 2~3명일 때 +1.25",
+      "caption": "주변 적이 적을수록\n기본 공격 피해 최대 +2.5",
+      "lines": 2
+    },
+    {
+      "id": "forbidden_growth",
+      "name": "금단 성장",
+      "rules": "최대 체력 -2, 공격력 +3",
+      "caption": "최대 체력 -2, 공격력 +3",
+      "lines": 1
+    },
+    {
+      "id": "frenzy_hormone",
+      "name": "광란 호르몬",
+      "rules": "피격 시 공격력 +2·이동속도 +1.5·공격속도 +30% 중 하나 (5초 지속, 8초 쿨타임)",
+      "caption": "피격 시 3초간\n무작위 능력치 강화",
+      "lines": 2
+    },
+    {
+      "id": "gluttonous_organ",
+      "name": "폭식 장기",
+      "rules": "적 처치 시 3초 동안 이동속도 증가 (최대 4스택)",
+      "caption": "처치 후 3초간 이동속도 증가",
+      "lines": 1
+    },
+    {
+      "id": "grotesque_growth",
+      "name": "기괴 성장",
+      "rules": "10초마다 소형화·이동속도 +1 또는 대형화·공격력 +2·이동속도 -0.25",
+      "caption": "10초마다 몸 크기와\n능력치가 함께 변화",
+      "lines": 2
+    },
+    {
+      "id": "guardian_organ",
+      "name": "수호 장기",
+      "rules": "플레이어 주변을 맴돌며 4초마다 적 투사체 하나 방어",
+      "caption": "4초마다 적 탄환 1개 방어",
+      "lines": 1
+    },
+    {
+      "id": "heart_sniper",
+      "name": "심장 저격",
+      "rules": "체력 60% 이상인 적에게 직접 공격 피해 25% 증가 (분열탄 포함)",
+      "caption": "체력 60% 이상인 적에게\n직접 공격 피해 +25%",
+      "lines": 2
+    },
+    {
+      "id": "homing_cell",
+      "name": "유도 세포",
+      "rules": "적을 추적하는 유도 투사체 (광선은 전방 45도 안의 가까운 적을 조준)",
+      "caption": "탄이 적을 따라감",
+      "lines": 1
+    },
+    {
+      "id": "hyperplasia_heart",
+      "name": "과증식 심장",
+      "rules": "잃은 체력에 비례해 기본 공격 피해 증가 (최대 +3)",
+      "caption": "체력을 잃을수록\n기본 공격 피해 최대 +3",
+      "lines": 2
+    },
+    {
+      "id": "hypertrophy_cell",
+      "name": "비대 세포",
+      "rules": "투사체 크기·충돌 범위 45%, 사거리 25% 증가 (광선 폭·사거리에도 적용)",
+      "caption": "투사체 크기 +45%\n사거리 +25%",
+      "lines": 2
+    },
+    {
+      "id": "imperfect_regeneration",
+      "name": "불완전 재생",
+      "rules": "최대 체력 -2, 피격 2초 후 체력 +1 회복 (15초 쿨타임)",
+      "caption": "최대 체력 -2\n피격 2초 후 체력 1 회복",
+      "lines": 2
+    },
+    {
+      "id": "infected_host",
+      "name": "감염 숙주",
+      "rules": "잡몹 처치 시 15% 확률로 6초간 30% 피해의 아군 생성 (최대 2명)",
+      "caption": "일반 적 처치 시\n15% 확률로 아군 소환",
+      "lines": 2
+    },
+    {
+      "id": "infection_transference",
+      "name": "감염 전이",
+      "rules": "적 처치 시 주변 3명에게 3초간 초당 공격력 15% 감염 피해 (최소 0.5, 5초 쿨타임)",
+      "caption": "적 처치 시\n주변 적 3명까지 감염",
+      "lines": 2
+    },
+    {
+      "id": "laryngeal_nerve",
+      "name": "후두 신경",
+      "rules": "뒤쪽으로 75% 피해의 추가 투사체 발사",
+      "caption": "뒤로도 탄 발사 · 75% 피해",
+      "lines": 1
+    },
+    {
+      "id": "macrophage",
+      "name": "대식 세포",
+      "rules": "적 처치 시 5초간 공격력 +0.75 (최대 3중첩)",
+      "caption": "처치 후 5초간 공격력 +0.75\n최대 3중첩",
+      "lines": 2
+    },
+    {
+      "id": "muscle_spasm",
+      "name": "근육 경련",
+      "rules": "근접 공격 범위 1.7배, 근접 공격속도 20% 감소 (원거리 공속 유지)",
+      "caption": "근접 범위 1.7배\n근접 공격속도 -20%",
+      "lines": 2
+    },
+    {
+      "id": "mutant_eye",
+      "name": "돌연변이 안구",
+      "rules": "발사 방향이 좌우 20도 내에서 무작위 변화, 기본 공격 피해 +2.5",
+      "caption": "기본 공격 피해 +2.5\n발사 방향이 무작위로 흔들림",
+      "lines": 2
+    },
+    {
+      "id": "mutation_rampage",
+      "name": "돌연변이 폭주",
+      "rules": "15초마다 10초간 공격력 +2·이동속도 +1.5·공격속도 +30% 중 하나 (약화 없음)",
+      "caption": "15초마다 무작위 능력치 강화",
+      "lines": 1
+    },
+    {
+      "id": "organ_tentacle",
+      "name": "장기 촉수",
+      "rules": "주변 적 최대 2명을 1.2초마다 공격력의 30% 피해로 자동 공격",
+      "caption": "1.2초마다 주변 적 2명까지\n공격력의 30%로 타격",
+      "lines": 2
+    },
+    {
+      "id": "overclock_nerve",
+      "name": "과속 신경",
+      "rules": "최대 체력 -2, 이동속도 +2 증가",
+      "caption": "최대 체력 -2 · 이동속도 +2",
+      "lines": 1
+    },
+    {
+      "id": "overheated_organ",
+      "name": "과열 기관",
+      "rules": "연속 공격마다 공격속도 +6% (10중첩 시 주변 150% 피해 후 중첩 초기화, 자해 없음)",
+      "caption": "연속 공격 시 공속 +6%\n10회 중첩하면 폭발",
+      "lines": 2
+    },
+    {
+      "id": "parasitic_bomb",
+      "name": "기생 폭탄",
+      "rules": "적 처치 시 20% 확률로 처치한 적 위치에 반경 4·공격력 100% 폭발",
+      "caption": "적 처치 시 20% 확률로 폭발",
+      "lines": 1
+    },
+    {
+      "id": "pulse_bullet",
+      "name": "맥동 탄환",
+      "rules": "투사체가 이동하며 크기와 충돌 범위가 변화 (광선 사용 시 폭 +20%)",
+      "caption": "비행 중 탄 크기 변화",
+      "lines": 1
+    },
+    {
+      "id": "rampage_bloodflow",
+      "name": "폭주 혈류",
+      "rules": "이동 6초마다 기본 공격 피해 +0.75 (최대 +2.25), 정지 시 4초마다 감소",
+      "caption": "움직이면 기본 공격 강화\n멈추면 서서히 약화",
+      "lines": 2
+    },
+    {
+      "id": "reflux_organ",
+      "name": "역류 장기",
+      "rules": "왕복 경로마다 최대 3명 타격, 복귀 피해 60% (광선 사용 시 피해 +20%)",
+      "caption": "탄이 왕복하며 편도당 3명 타격\n돌아올 때 60% 피해",
+      "lines": 2
+    },
+    {
+      "id": "rupture_muscle",
+      "name": "파열 근육",
+      "rules": "공격 2회마다 기본 공격 피해 +1·이동속도 -0.15 (최대 3중첩)",
+      "caption": "공격 2회마다 기본 공격 +1\n이동속도 -0.15 · 최대 3중첩",
+      "lines": 2
+    },
+    {
+      "id": "severance_reflex",
+      "name": "절단 반사",
+      "rules": "피격 후 5초간 기본 공격 피해 +3",
+      "caption": "피격 후 5초간\n기본 공격 피해 +3",
+      "lines": 2
+    },
+    {
+      "id": "split_regeneration",
+      "name": "분열 재생",
+      "rules": "한 런에 한 번, 체력이 0이 되기 직전 체력 4로 부활하고 1.5초 무적",
+      "caption": "모험당 한 번\n체력 4로 부활",
+      "lines": 2
+    },
+    {
+      "id": "spore_colony",
+      "name": "포자 군집",
+      "rules": "일정 시간마다 적에게 달려드는 작은 포자 생명체 소환",
+      "caption": "적에게 돌진하는 포자 소환",
+      "lines": 1
+    },
+    {
+      "id": "tentacle_colony",
+      "name": "촉수 군체",
+      "rules": "3초마다 적 2명에게 1.2초간 50% 둔화와 10% 피해",
+      "caption": "3초마다 적 2명을 공격해\n이동속도 50% 감소",
+      "lines": 2
+    },
+    {
+      "id": "triple_core",
+      "name": "삼중핵",
+      "rules": "발사체 3개 발사 (각 50% 피해, 이중핵과 함께 보유 시 4발)",
+      "caption": "탄 3발 발사 · 각 50% 피해",
+      "lines": 1
+    },
+    {
+      "id": "unstable_cell",
+      "name": "불안정 세포",
+      "rules": "투사체 속도 50~150%, 느린 탄 30%는 피해 130% (광선도 30% 확률로 피해 130%)",
+      "caption": "탄 속도가 무작위로 변하고\n느린 탄의 피해 증가",
+      "lines": 2
+    },
+    {
+      "id": "unstable_core",
+      "name": "불안정 핵",
+      "rules": "5초마다 기본 공격 피해가 90~150% 사이에서 변경",
+      "caption": "5초마다 기본 공격 피해가\n90~150%로 변화",
+      "lines": 2
+    },
+    {
+      "id": "void_cell",
+      "name": "공허 세포",
+      "rules": "공격 시 20% 확률로 적 주변에서 70% 피해의 추가 탄환 생성",
+      "caption": "공격 시 20% 확률로\n적 주변에 추가 탄 생성",
+      "lines": 2
+    }
+  ],
+  "regressions": {
+    "beam-tiers": {
+      "status": "PASS",
+      "checks": 10312
+    },
+    "description": {
+      "status": "PASS",
+      "checks": 332
+    },
+    "repeatable": {
+      "status": "PASS",
+      "checks": 2818
+    },
+    "piercing-tiers": {
+      "status": "PASS",
+      "checks": 1398
+    },
+    "split-tiers": {
+      "status": "PASS",
+      "checks": 41988
+    }
+  },
+  "missingDedicatedSprites": [
+    "elongated_fiber",
+    "active_fiber"
+  ],
+  "baselineParserTests": 57,
+  "serializedAssetAssertions": 206,
+  "balanceAssertions": 6216
+}

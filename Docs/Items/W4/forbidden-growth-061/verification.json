@@ -1,0 +1,95 @@
+{
+  "status": "PASS",
+  "dateKST": "2026-11-27",
+  "itemNumber": 61,
+  "id": "forbidden_growth",
+  "unity": "6000.3.9f1",
+  "dedicatedAssertions": 2560,
+  "fieldAssertions": 40,
+  "healthPairs": 136,
+  "acquisitionOrderCases": 280,
+  "normalSlotRestores": 30,
+  "stackedFloorRestores": 2,
+  "insideChangeNotifications": 12,
+  "physicalInputsDuringCooldown": [
+    "W 50% remove at 0.68s fired=True",
+    "Q 50% remove at 0.50s fired=True",
+    "W 50% equip at 0.68s fired=False",
+    "Q 50% equip at 0.50s fired=False",
+    "W 25% remove at 0.58s fired=True",
+    "Q 25% remove at 0.43s fired=True",
+    "W 25% equip at 0.58s fired=False",
+    "Q 25% equip at 0.43s fired=False"
+  ],
+  "fieldDamage": [
+    10.0,
+    13.0,
+    10.0,
+    13.0,
+    10.0,
+    13.0,
+    10.0,
+    13.0
+  ],
+  "cardLayout": {
+    "1920x1080": {
+      "rewardCardsSelectedOrChecked": 87,
+      "ownedCardsWithoutAction": 88,
+      "checks": 2733,
+      "item061Lines": 2,
+      "item061MinimumInset": 124.0
+    },
+    "1366x768": {
+      "rewardCardsSelectedOrChecked": 87,
+      "ownedCardsWithoutAction": 88,
+      "checks": 2733,
+      "item061Lines": 2,
+      "item061MinimumInset": 124.5755615234375
+    }
+  },
+  "regressionAssertions": {
+    "sustained": 126,
+    "health": 1156,
+    "piercing-combat": 850,
+    "shield": 1055,
+    "hub-runtime": 27,
+    "description": 401,
+    "pressure059": 1186,
+    "split-combat": 1900,
+    "overheat052": 542,
+    "void060": 645,
+    "reflection": 576,
+    "recovery": 510,
+    "beam-combat": 4642,
+    "itemReview": 122
+  },
+  "codeHubFallbackNumericDifferences": 0,
+  "approvedNumericFields": 73,
+  "assetChecks": 206,
+  "balanceMathChecks": 6216,
+  "parserChecks": 57,
+  "sourceSHA256": {
+    "Assets/_Project/Art/Generated/FinalBoss/FinalBossPlayerFallback.prefab": "2dbf47d2c1c8123ef7f1526b6289eded60e1a2d1da427e2d4b85541b8036590c",
+    "Assets/_Project/Art/Images/Item/Icon/forbidden_growth.png": "57df0e3d938eae4e3919cb29f9a46aba58413b608d72cfbf99bdcbcb6eae8369",
+    "Assets/_Project/Scenes/Hub.unity": "4bfa5ae9c631ac71795787413177378355fb00a52e714e2b6eea7299787e9f9a",
+    "Assets/_Project/Scripts/Core/Stats/CharacterStats.cs": "e0e8d7c132757e2907bad1f1c6846882baf2f03f42f30856de4de15eacf7826c",
+    "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemTimedModifiers.cs": "432e930613cc2e5e1f581d6e76a2a8d0d4fa3a6cb1238e5fd49f8251b25b0e40",
+    "Assets/_Project/Scripts/Gameplay/Items/ItemDefinition.cs": "87bb17baa0d1f940b95d68522dd363ee5cdfa577bda611d4fd4ce07514922346",
+    "Assets/_Project/Scripts/Gameplay/Items/ItemDescriptionReadModel.cs": "04704bedb3bed0c6807d9906e77f8e410ddec4d643578964741111dbe25d5de9",
+    "Assets/_Project/Scripts/Gameplay/Items/PlayerItemInventoryUI.cs": "88ef3216c32e462cc29a2a34a04f6791449ca7a8b6c9693bfeed67cd8b68f57a",
+    "Tools/ItemBaselineUnity/CardDescriptionChecks.cs": "a235bd888690491389770eec8287bae6985f65b7b656fbb91e81aed28bc296dd",
+    "Tools/ItemBaselineUnity/ForbiddenGrowthFieldChecks.cs": "cb5f8e0a47d6216675a9f5e0d1a2924741eb70f44adde3817f08330bb05279be",
+    "Tools/ItemBaselineUnity/ForbiddenGrowthItemChecks.cs": "742f0efa3330703e99bddb07a2e7c861ff848786fccbddf442195ea7aded420d"
+  },
+  "artifactsSHA256": {
+    "1366x768/inventory.png": "57b893273447f40c6b062c2019f2a7cb43f8f0e9049440cb8cd162a96cffebaf",
+    "1366x768/selection.png": "aa38a38afa1f1d7251bc35a247d31ea5ce5337c86556e17639485275488db9ba",
+    "1920x1080/inventory.png": "18f893f0feab89883817ed877714445b9ee7a86ce9495c62a56c29e04a3c7b9d",
+    "1920x1080/selection.png": "c94bd61b6d46f4b5757efd1c2ed36433c861086cc2d71127304d3ebb1a9058bb",
+    "card.png": "74402a6f777c4eb476aac468025869e726dd2e9fb32a3c289333306ddf197e88",
+    "field.mp4": "78df021cf0f348c7aa0f835fc1020b38e2405e02657ccd039a85bc7f72193e9a",
+    "growth.gif": "d9a235b9baa9aeb5a38ba1b01d61e4b3ef49c841633bd98c3acbf81959692480",
+    "owned-card.png": "6824efaf7ed0ecb4eaa9939d13ebfdb9e90db7e2c4e012bbd67855aa5fc7a356"
+  },
+  "consoleErrors": []
+}

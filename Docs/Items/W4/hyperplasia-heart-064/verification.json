@@ -1,0 +1,161 @@
+{
+  "status": "PASS",
+  "dateKST": "2026-11-27",
+  "itemNumber": 64,
+  "id": "hyperplasia_heart",
+  "unity": "6000.3.9f1",
+  "dedicatedChecks": 2414,
+  "fieldChecks": 27,
+  "hpPairs": 136,
+  "individuallyCheckedContacts": 2992,
+  "fiveItemOrders": 120,
+  "normalDiskRestores": 124,
+  "snapshots": [
+    "one Q across kill 20, in-flight W and reserved projectile/beam retain original HP"
+  ],
+  "fieldContacts": [
+    {
+      "attack": "Q",
+      "frame": 38,
+      "hp": 10,
+      "maximum": 10,
+      "damage": 10.0,
+      "hpLost": 10.0
+    },
+    {
+      "attack": "W",
+      "frame": 82,
+      "hp": 10,
+      "maximum": 10,
+      "damage": 10.0,
+      "hpLost": 10.0
+    },
+    {
+      "attack": "Q",
+      "frame": 158,
+      "hp": 5,
+      "maximum": 10,
+      "damage": 11.5,
+      "hpLost": 11.0
+    },
+    {
+      "attack": "W",
+      "frame": 202,
+      "hp": 5,
+      "maximum": 10,
+      "damage": 11.5,
+      "hpLost": 11.0
+    },
+    {
+      "attack": "Q",
+      "frame": 278,
+      "hp": 1,
+      "maximum": 10,
+      "damage": 12.699999809265137,
+      "hpLost": 13.0
+    },
+    {
+      "attack": "W",
+      "frame": 322,
+      "hp": 1,
+      "maximum": 10,
+      "damage": 12.699999809265137,
+      "hpLost": 13.0
+    },
+    {
+      "attack": "Q",
+      "frame": 398,
+      "hp": 3,
+      "maximum": 10,
+      "damage": 12.100000381469727,
+      "hpLost": 12.0
+    },
+    {
+      "attack": "W",
+      "frame": 442,
+      "hp": 3,
+      "maximum": 10,
+      "damage": 12.100000381469727,
+      "hpLost": 12.0
+    }
+  ],
+  "targetLostHP": 92,
+  "cards": {
+    "1920x1080": {
+      "lines": 2,
+      "minimumSideMargin": 92.99993896484375,
+      "checks": 47
+    },
+    "1366x768": {
+      "lines": 2,
+      "minimumSideMargin": 93.64559936523438,
+      "checks": 47
+    }
+  },
+  "approvedNumericFields": 78,
+  "codeHubFallbackDifferences": 0,
+  "assetChecks": 206,
+  "balanceMathChecks": 6216,
+  "parserChecks": 57,
+  "regressionChecks": {
+    "explosion049": 591,
+    "sustained": 126,
+    "rear048": 474,
+    "growth061": 2560,
+    "health": 1156,
+    "wall": 1505,
+    "rangedPower": 348,
+    "piercing-combat": 850,
+    "shield": 1055,
+    "repeat050": 872,
+    "hub-runtime": 27,
+    "nerve062": 6000,
+    "core057": 740,
+    "description": 426,
+    "pressure059": 1186,
+    "split-combat": 1900,
+    "contract063": 2284,
+    "overheat052": 542,
+    "cores": 15147,
+    "void060": 645,
+    "reflection": 576,
+    "beam-combat": 4642,
+    "resonance058": 527,
+    "size": 613,
+    "homing": 251,
+    "itemReview": 132
+  },
+  "sourceSHA256": {
+    "Assets/_Project/Art/Generated/FinalBoss/FinalBossPlayerFallback.prefab": "ff955fb0892202c617aa39af855ec15dc26b294e43a1d224da12bb8b3a17660b",
+    "Assets/_Project/Art/Images/Item/Icon/hyperplasia_heart.png": "e68e326c69f219099c1d210695c2a518470bc9c8221070201171c6b3c589a0c5",
+    "Assets/_Project/Scenes/Hub.unity": "a999e3b5f4cb4ab4961cfc7af050f7e810e383363078d4188beeeb963f1efe87",
+    "Assets/_Project/Scripts/Core/Stats/CharacterStats.cs": "1837b160bd27036b1dcb7415204399dc052df1b00fc35d97ec64d6b57b411f83",
+    "Assets/_Project/Scripts/Core/Stats/HealthDeltaAccumulator.cs": "7bd31875f3b533544f5e0f5d949a6fe452fa0674a05cdb2404a1fff750d9dabf",
+    "Assets/_Project/Scripts/Gameplay/Enemies/Core/Behaviors/EnemyCombat.cs": "1717feaf9b8a267a80c2f64074fc49309daa6970794441606661ab672b8b6c61",
+    "Assets/_Project/Scripts/Gameplay/Enemies/Core/EnemyCombatCalculator.cs": "d50ce35a3865c50052dcb3b2d02f3507fafd823015746626cc0b14eab1f52246",
+    "Assets/_Project/Scripts/Gameplay/Items/Execution/BioResonanceRuntime.cs": "64ab774df2ab1598f9fbbc8e6b4fee5ec721c0282e670eaa429305f40549a262",
+    "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemAttackEffects.cs": "3831a198a26d978c572a9964a01434e84b36bc931001a27ebb9c25bc5a02c2d6",
+    "Assets/_Project/Scripts/Gameplay/Items/ItemDefinition.cs": "15c79809e42a557b786057735f4f24e9404585c2242ba25f59607238bb18f8de",
+    "Assets/_Project/Scripts/Gameplay/Items/ItemDescriptionReadModel.cs": "8b6b487e930432d856d9c728a2405e9ca9559c19c9cd8cf52ade1987c18eea2a",
+    "Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.cs": "5e859fcbc3103bcea919575aad5e2cc808f6bc30bbabc5912012dd0c027c185a",
+    "Assets/_Project/Scripts/Gameplay/Player/Combat/BasicAttackDamage.cs": "9892ea974f654f66d1af73103c5538775a3ba82247186c3ccf8b3abb43296a5e",
+    "Assets/_Project/Scripts/Gameplay/Player/Combat/BasicAttackDamage.cs.meta": "a5a69a695560ffc3ba7b761202e134629cfea12fb3ebaf7743037e99bc2c23f8",
+    "Assets/_Project/Scripts/Gameplay/Player/Combat/BasicAttackItemEffects.cs": "b860f5cac41d0cf987f7751e638dc012f8d061dc5583809f0b986962f065c06e",
+    "Assets/_Project/Scripts/Gameplay/Player/Combat/ItemExplosion.cs": "4f5b6a56b4bb980f29d10194fd665706690e6cb69cb7f13fc899bd78b3e42ca6",
+    "Assets/_Project/Scripts/Gameplay/Player/Combat/PlayerAttack.Proliferation.cs": "d467297acde5659daa09f04f074409e6d2377205d231bc7492c38e6f1791de7e",
+    "Assets/_Project/Scripts/Gameplay/Player/Combat/PlayerAttack.cs": "9e604ec976253c09343619b91cc20f39aac899939a43334fd596fb1febf7d270",
+    "Assets/_Project/Scripts/Gameplay/Player/Combat/Projectile.cs": "b3e90c342952890c4195de1819519900dac491acd6ae7dfeb64a5efca0e827d1",
+    "Tools/ItemBaselineUnity/HyperplasiaHeartFieldChecks.cs": "47fb1a2777deaa387778c77b0e49e6b8c50f4fdb9c05f3858dde9cc1611be9ea",
+    "Tools/ItemBaselineUnity/HyperplasiaHeartItemChecks.cs": "e2d93547d43feb24d05441ed600af2aa1b3bcdb65bab8e9a404cdc09de16d947"
+  },
+  "artifactsSHA256": {
+    "1366x768/inventory.png": "12d85d189eed16a4c84d03d8497689329e8429ef5bca47ebbd071dba7a7fbd2a",
+    "1366x768/selection.png": "c66fb4bb9a32f3dc83eb09c2bcf75ba50be71c65fd657ea4baaf6733bf27e894",
+    "1920x1080/inventory.png": "deba9c2f4d566282095b7e4eb32f5313f9c3e98f35b0cf6918f77eeb4e69cfa8",
+    "1920x1080/selection.png": "6b1fbcb3d675144735b8e3c47a595e614529ad4ca68682c147ba18f6921e4c8d",
+    "card.png": "bf71af78926e3c72341fb997c8347910d9a966e0725fb0412e2da27b39907368",
+    "field.mp4": "11af1a4122ab5492fa3a83979b48890c4295cf38f1eaebfd818bc2d5c16d4980",
+    "heart.gif": "ef8d05867773571886a51b2e6f81b4ce6f9bb571e43647e033a190ece4bcacad"
+  },
+  "consoleErrors": []
+}

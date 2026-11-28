@@ -1,0 +1,70 @@
+{
+    "status": "PASS",
+    "failure": "",
+    "unityVersion": "6000.3.9f1",
+    "projectRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+    "saveRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first/tmp/compactHud-saves-8d5b53ebfdda4ff18c28db69db2a962f",
+    "menuFrame": 6,
+    "hubFrame": 272,
+    "finalFrame": 302,
+    "checks": [
+        "actual MainMenu scene is active",
+        "fresh isolated save has no continue slot",
+        "New Game opens difficulty selection",
+        "Hub advances at least 30 frames",
+        "exactly one active player",
+        "Normal session restoration completed",
+        "actual player HP starting",
+        "one heart per two HP starting",
+        "actual player HP grown",
+        "one heart per two HP grown",
+        "actual player HP critical",
+        "one heart per two HP critical",
+        "actual player HP large-save",
+        "one heart per two HP large-save"
+    ],
+    "consoleErrors": [],
+    "captures": [],
+    "samples": [
+        {
+            "name": "starting",
+            "current": 10,
+            "maximum": 10,
+            "hearts": 5,
+            "x": 26,
+            "y": 26,
+            "width": 480,
+            "height": 92
+        },
+        {
+            "name": "grown",
+            "current": 13,
+            "maximum": 20,
+            "hearts": 10,
+            "x": 26,
+            "y": 26,
+            "width": 963,
+            "height": 92
+        },
+        {
+            "name": "critical",
+            "current": 1,
+            "maximum": 19,
+            "hearts": 10,
+            "x": 26,
+            "y": 26,
+            "width": 963,
+            "height": 92
+        },
+        {
+            "name": "large-save",
+            "current": 19,
+            "maximum": 80,
+            "hearts": 40,
+            "x": 26,
+            "y": 26,
+            "width": 1157,
+            "height": 383
+        }
+    ]
+}

@@ -1,0 +1,41 @@
+{
+    "status": "PASS",
+    "failure": "",
+    "unityVersion": "6000.3.9f1",
+    "projectRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+    "saveRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first/tmp/gambleChoiceProbe-saves-037d3191ac7d47a08340aab2cbe23a21",
+    "menuFrame": 6,
+    "hubFrame": 4096,
+    "finalFrame": 4126,
+    "checks": [
+        "actual MainMenu scene is active",
+        "fresh isolated save has no continue slot",
+        "New Game opens difficulty selection",
+        "Hub advances at least 30 frames",
+        "exactly one active player",
+        "Normal session restoration completed",
+        "acquire bio_gamble None",
+        "save with unresolved choice ",
+        "continue unfinished choice "
+    ],
+    "consoleErrors": [],
+    "captures": [],
+    "openBefore": true,
+    "openAfter": true,
+    "offersBefore": [
+        "AttackSpeed",
+        "Magic",
+        "AttackRange",
+        "MoveSpeed",
+        "MaxHealth"
+    ],
+    "offersAfter": [
+        "AttackSpeed",
+        "Magic",
+        "AttackRange",
+        "MoveSpeed",
+        "MaxHealth"
+    ],
+    "levelBefore": 2,
+    "levelAfter": 2
+}

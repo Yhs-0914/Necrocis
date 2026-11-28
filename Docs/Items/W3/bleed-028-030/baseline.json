@@ -1,0 +1,15 @@
+{
+  "unity": "6000.3.9f1",
+  "observations": [
+    "Hub card: 적중 시 3.2초간 0.8초마다 적중 피해의 15% 출혈 피해 (지속 갱신, 강한 출혈 유지)",
+    "54 weak rehits after 20 damage; first bleed time/amount: 0.817/3",
+    "remaining immediately after 54 frames: 3.183334",
+    "bleeding immediately after removing 029: True",
+    "subsequent item ticks after removing 029: 1",
+    "immune hit applies 029: True",
+    "0.1 accepted hit, stored tick: 0.05",
+    "void child applies 029: True",
+    "weaker independent 6s bleed changes item expiry to 6s; winner remains item: True"
+  ],
+  "consoleErrors": []
+}

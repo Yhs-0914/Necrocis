@@ -1,0 +1,3 @@
+WARN `--no-project` was provided, but no project was found
+PASS: missing PlayerItemCombatEffects is a failure in Assets/_Project/Scenes/Hub.unity
+PASS: missing PlayerItemCombatEffects is a failure in Assets/_Project/Art/Generated/FinalBoss/FinalBossPlayerFallback.prefab

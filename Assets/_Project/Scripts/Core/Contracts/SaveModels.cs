@@ -45,6 +45,10 @@ namespace Necrocis
         public float damageRemainder;
         public float healingRemainder;
         public bool splitRegenerationUsed;
+        public int pendingLevelUpChoices;
+        public bool hasOpenLevelUpChoice;
+        public List<LevelUpRewardType> openStatChoices;
+        public List<LevelUpStatChoice> openLegacyChoices;
         public List<LevelUpStatChoice> selectionHistory = new List<LevelUpStatChoice>();
         public List<SavedStatModifierData> levelUpModifiers = new List<SavedStatModifierData>();
         public List<SavedItemStateData> items = new List<SavedItemStateData>();
@@ -63,13 +67,33 @@ namespace Necrocis
     public sealed class SavedItemStateData
     {
         public string itemId;
+        // Separately stored from milestone counts. A reward earned at the HP cap can grant zero.
+        public bool hasRecordedCapacity;
+        public float recordedCapacity;
         public int bloodContractKillProgress;
+        public int bloodContractHitProgress;
         public int bloodContractHealthGainCount;
         public bool splitRegenerationUsed;
-        public float decayOrganElapsedSeconds;
+        public double decayOrganElapsedSeconds;
+        public int ruptureMuscleAttacks;
+        public double ruptureMuscleDecayRemaining;
+        public bool imperfectRegenHealPending;
+        public double imperfectRegenHealRemaining;
+        public double imperfectRegenCooldownRemaining;
+        public double severanceReflexSecondsRemaining;
         public float plateletMembraneShield;
         public float plateletMembraneCooldownRemaining;
         public float recoveryFactorCooldownRemaining;
+        public bool hasUnstableCoreRoll;
+        public float unstableCoreMultiplier;
+        public double unstableCoreSecondsRemaining;
+        public int rampageStacks;
+        public float rampageWalkSeconds;
+        public float rampageRestSeconds;
+        public int overheatStacks;
+        public float overheatSecondsRemaining;
+        public bool hasOrganTentacleTimer;
+        public float organTentacleSecondsRemaining;
     }
 
     [Serializable]

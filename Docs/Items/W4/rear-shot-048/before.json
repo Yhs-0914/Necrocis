@@ -1,0 +1,26 @@
+{
+    "status": "PASS",
+    "failure": "",
+    "unityVersion": "6000.3.9f1",
+    "projectRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+    "saveRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first/tmp/rearBefore-saves-3a6f05e2a28c4cb4ad1e544c286e38e0",
+    "menuFrame": 6,
+    "hubFrame": 4207,
+    "finalFrame": 4237,
+    "checks": [
+        "actual MainMenu scene is active",
+        "fresh isolated save has no continue slot",
+        "New Game opens difficulty selection",
+        "Hub advances at least 30 frames",
+        "exactly one active player",
+        "Normal session restoration completed",
+        "acquire laryngeal_nerve None",
+        "acquire cell_proliferation None",
+        "save ",
+        "restore "
+    ],
+    "consoleErrors": [],
+    "captures": [],
+    "oldRearAlive": true,
+    "rearAfterDelay": 1
+}

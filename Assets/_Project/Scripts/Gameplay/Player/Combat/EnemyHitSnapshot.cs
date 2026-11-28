@@ -8,6 +8,8 @@ namespace Necrocis
         private readonly EnemyController enemy;
         private readonly uint generation;
         public EnemyHitLife(EnemyController enemy) { this.enemy=enemy; generation=enemy!=null?enemy.SpawnGeneration:0; }
+        internal static long Identity(EnemyController actor)
+            => actor.LogicalLife?.Id ?? (long.MinValue + unchecked((uint)actor.GetInstanceID()));
         public EnemyController Enemy => enemy;
         public uint Generation => generation;
         public static EnemyHitLife[] Capture(System.Collections.Generic.IReadOnlyList<EnemyController> enemies)
@@ -67,6 +69,14 @@ namespace Necrocis
         {
             int count=CompletePhysicsQueries.FillSphere(center,radius,mask,trigger,ref buffer);
             return CaptureCompleted(buffer,count);
+        }
+        internal static ScratchLease<EnemyHitSnapshot> SphereOwned(Vector3 center, float radius, int mask, ref Collider[] buffer)
+        {
+            int count = CompletePhysicsQueries.FillSphere(center, radius, mask, QueryTriggerInteraction.Collide, ref buffer);
+            var lease = ScratchLease<EnemyHitSnapshot>.Rent(count);
+            var hits = lease.Buffer;
+            for (int i = 0; i < count; i++) hits[i] = new EnemyHitSnapshot(buffer[i]);
+            return lease;
         }
         public static EnemyHitSnapshot[] Capture(Collider[] colliders)
         {

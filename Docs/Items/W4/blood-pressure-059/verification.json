@@ -1,0 +1,119 @@
+{
+  "status": "PASS",
+  "dateKST": "2026-11-27",
+  "itemNumber": 59,
+  "id": "blood_pressure_burst",
+  "unity": "6000.3.9f1",
+  "dedicatedAssertions": 1186,
+  "fieldAssertions": 36,
+  "healthPairs": 472,
+  "acquisitionOrders": 84,
+  "normalSlotRestores": 11,
+  "cadence": [
+    "10/10 W 0.7500, 0.7500, 0.7500, 0.7500",
+    "10/10 Q 0.5500, 0.5500, 0.5500, 0.5500, 0.5500",
+    "5/10 W 0.6250, 0.6250, 0.6250, 0.6250",
+    "5/10 Q 0.4583, 0.4583, 0.4583, 0.4583, 0.4583",
+    "2/10 W 0.5357, 0.5357, 0.5357, 0.5357",
+    "2/10 Q 0.3929, 0.3929, 0.3929, 0.3929, 0.3929",
+    "10/10 beam 0.2500, 0.2500, 0.2500",
+    "5/10 beam 0.2083, 0.2083, 0.2083",
+    "2/10 beam 0.1786, 0.1786, 0.1786"
+  ],
+  "sameFramePriority": [
+    "regeneration_fragment before Q",
+    "regeneration_fragment before W",
+    "recovery_factor before Q",
+    "recovery_factor before W",
+    "regenerative_marrow before Q",
+    "regenerative_marrow before W",
+    "recovery before beam; due pulse deferred"
+  ],
+  "pressAndReleaseBeforeInputPoll": "PASS",
+  "field": {
+    "biome": "Intestine",
+    "target": "BCell",
+    "observedHP": [
+      10,
+      5,
+      2,
+      6
+    ],
+    "shots": 20,
+    "contacts": 20,
+    "hpLossPerHit": 10,
+    "totalHpLoss": 200,
+    "seconds": 13
+  },
+  "cardLayout": {
+    "1920x1080": {
+      "lines": 2,
+      "minimumSideMargin": 69.0,
+      "checks": 46
+    },
+    "1366x768": {
+      "lines": 2,
+      "minimumSideMargin": 71.15106201171875,
+      "checks": 46
+    }
+  },
+  "regressionAssertions": {
+    "sustained": 126,
+    "health": 1156,
+    "rangedPower": 348,
+    "piercing-combat": 850,
+    "shield": 1055,
+    "repeat050": 872,
+    "hub-runtime": 27,
+    "core057": 740,
+    "description": 391,
+    "spasm056": 1347,
+    "rampage055": 715,
+    "split-combat": 1900,
+    "overheat052": 542,
+    "reflection": 576,
+    "tentacle054": 919,
+    "recovery": 510,
+    "beam-combat": 4642,
+    "resonance058": 527,
+    "itemReview": 122
+  },
+  "approvedNumericFields": 71,
+  "staticNumericDifferences": 0,
+  "hubDefaultDifferences": 0,
+  "fallbackDefaultDifferences": 0,
+  "assetsChecks": 206,
+  "balanceMathChecks": 6216,
+  "parserChecks": 57,
+  "sourceSHA256": {
+    "Assets/_Project/Art/Generated/FinalBoss/FinalBossPlayerFallback.prefab": "b5c886ff057c4d6cf8da850ef540d814cb8c2f0022a964e540a0b78597e207b3",
+    "Assets/_Project/Art/Images/Item/Icon/blood_pressure_burst.png": "29b302da9f989e96c8579cf5c0435d30de93d0768d41d166552e6ddbdc866a1a",
+    "Assets/_Project/Scenes/Hub.unity": "af2703e5a6202795aef78dfd7fc68eb2c209d587e179aa1957e4fab7787e9cc3",
+    "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemAttackEffects.cs": "e00e28cbbcd2bb7323fbc9a144b80f916592159b84c872b9f510f015d981c9bd",
+    "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemCombatSettings.cs": "d3008899153c3616f37cde7444453ca532c458c5649e131bfca52645a3ecca88",
+    "Assets/_Project/Scripts/Gameplay/Items/ItemDefinition.cs": "7de9d77d8c3cfdbadac4c03010aad04bc88b43ffe611f256e00a9b209b625f15",
+    "Assets/_Project/Scripts/Gameplay/Items/ItemDescriptionReadModel.cs": "931f8724d0c1722b8ffca78658b9e0f59c5964fc5bf871d0d4fe7a591efe98a0",
+    "Assets/_Project/Scripts/Gameplay/Items/ItemDescriptionValues.cs": "14387a6fbf5e917555a94932e862af42885fd057f9ef4921c00e816c79c39721",
+    "Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.Descriptions.cs": "4bfdc1086a4909d25a23b3a1ea5b2b9a03bed9cb082ba358b58fb266b62ba392",
+    "Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.cs": "0bf80a2e8b6af0192770c3c08404bb4aa1a79090d5f69a342002990df9b1a046",
+    "Assets/_Project/Scripts/Gameplay/Player/Combat/BasicAttackItemEffects.cs": "39682e5105b0065e95adec8f78cbcea43a7028cd012329446b35d78987089814",
+    "Assets/_Project/Scripts/Gameplay/Player/Combat/PlayerAttack.SustainedBeam.cs": "68506ce6aa27b3feb04e3b93f9c3f3a94cf267299e76d293a3d4bea668b77516",
+    "Assets/_Project/Scripts/Gameplay/Player/Combat/PlayerAttack.cs": "828a011d844bf41cffe52bdcf635d1fe957885ec0016ec73691dfadd2cdd5371",
+    "Tools/ItemBaselineUnity/AcidItemChecks.cs": "84dbc4414c67375067a3e7498d8570a59580e9e212ee4e98ff46bae30ec410c5",
+    "Tools/ItemBaselineUnity/BloodPressureFieldChecks.cs": "2f933434b2877dda8f8ee31b2e31c049c0c86019fecc4de2bec9405b7c0f6bbf",
+    "Tools/ItemBaselineUnity/BloodPressureItemChecks.cs": "71efa19577ffaaafc56fbb5eb526bc1441efab321e2727166119b4e6e1cba548",
+    "Tools/ItemBaselineUnity/MuscleSpasmItemChecks.cs": "c0546a6cc6b5a739c6fcf37b1f30c1c9df4a8ffffdc3512cc5f9a27c6b01b79f",
+    "Tools/ItemBaselineUnity/OverheatFieldChecks.cs": "c892737e959c2920c38c249606e7e11c03c9cd99355eaa5d196e55e202d641e9",
+    "Tools/ItemBaselineUnity/SustainedBeamChecks.cs": "f80e45e0d03a3d8a4bc3361d7c7cf1f15a8223a3444274e3b26a0217b2536d81"
+  },
+  "artifactsSHA256": {
+    "1366x768/inventory.png": "10bfb4d898ee7003205d415089e79cba07e9212794e70d4e7bce49865b112764",
+    "1366x768/selection.png": "ce2d83983d6a9c2759582610310d14a0aa6424a70e5a6f1b1ffc92d546b034bd",
+    "1920x1080/inventory.png": "3f92f3286e71b8dc42cf3921d38597ca286afc770bf96a83f0091d5ed50bb2d7",
+    "1920x1080/selection.png": "3b12b1faa33bc303f6a31dec8f6c4852827bad41d7416e596d5057e714959959",
+    "cadence.gif": "6261930b0e3a984d01180e602eaf6b1a5bbaf420eb86fe868112510fc95b2d84",
+    "card.png": "22711b45064d1d367952f9bc1ada63a5b12f74c5fe262210f6d9d0bb86fd4a3d",
+    "field.mp4": "947f8e1229996cfaae5d91710cb89a544b936259ffa55a0aefb164d3336aab8b"
+  },
+  "consoleErrors": []
+}

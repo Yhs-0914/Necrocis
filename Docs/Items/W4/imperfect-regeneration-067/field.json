@@ -1,0 +1,3011 @@
+{
+    "status": "PASS",
+    "failure": "",
+    "unityVersion": "6000.3.9f1",
+    "projectRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+    "saveRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first/tmp/imperfectField-saves-3233084a1c48475c8f515d62eb6ad63a",
+    "menuFrame": 6,
+    "hubFrame": 358,
+    "finalFrame": 388,
+    "checks": [
+        "actual MainMenu scene is active",
+        "fresh isolated save has no continue slot",
+        "New Game opens difficulty selection",
+        "Hub advances at least 30 frames",
+        "exactly one active player",
+        "Normal session restoration completed",
+        "present 067 reward on terrain",
+        "actual reward selected, full 8/8",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "BCell starts its attack at frame 16",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "BCell starts its attack at frame 52",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "BCell starts its attack at frame 166",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "BCell starts its attack at frame 600",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "native HUD matches current HP",
+        "four BCell hits and two recovery events",
+        "pending, cooldown, rearmed hit",
+        "heal at two seconds of its trigger",
+        "heal at two seconds of its trigger",
+        "final HP after four hits and two half-heart heals"
+    ],
+    "consoleErrors": [],
+    "captures": [],
+    "frames": [
+        {
+            "time": 0.03125,
+            "wait": 0.0,
+            "cooldown": 0.0,
+            "hp": 8,
+            "hearts": "2222"
+        },
+        {
+            "time": 0.09375,
+            "wait": 0.0,
+            "cooldown": 0.0,
+            "hp": 8,
+            "hearts": "2222"
+        },
+        {
+            "time": 0.15625,
+            "wait": 0.0,
+            "cooldown": 0.0,
+            "hp": 8,
+            "hearts": "2222"
+        },
+        {
+            "time": 0.21875,
+            "wait": 0.0,
+            "cooldown": 0.0,
+            "hp": 8,
+            "hearts": "2222"
+        },
+        {
+            "time": 0.28125,
+            "wait": 0.0,
+            "cooldown": 0.0,
+            "hp": 8,
+            "hearts": "2222"
+        },
+        {
+            "time": 0.34375,
+            "wait": 0.0,
+            "cooldown": 0.0,
+            "hp": 8,
+            "hearts": "2222"
+        },
+        {
+            "time": 0.40625,
+            "wait": 0.0,
+            "cooldown": 0.0,
+            "hp": 8,
+            "hearts": "2222"
+        },
+        {
+            "time": 0.46875,
+            "wait": 0.0,
+            "cooldown": 0.0,
+            "hp": 8,
+            "hearts": "2222"
+        },
+        {
+            "time": 0.53125,
+            "wait": 0.0,
+            "cooldown": 0.0,
+            "hp": 8,
+            "hearts": "2222"
+        },
+        {
+            "time": 0.59375,
+            "wait": 0.0,
+            "cooldown": 0.0,
+            "hp": 8,
+            "hearts": "2222"
+        },
+        {
+            "time": 0.65625,
+            "wait": 0.0,
+            "cooldown": 0.0,
+            "hp": 8,
+            "hearts": "2222"
+        },
+        {
+            "time": 0.71875,
+            "wait": 0.0,
+            "cooldown": 0.0,
+            "hp": 8,
+            "hearts": "2222"
+        },
+        {
+            "time": 0.78125,
+            "wait": 0.0,
+            "cooldown": 0.0,
+            "hp": 8,
+            "hearts": "2222"
+        },
+        {
+            "time": 0.84375,
+            "wait": 0.0,
+            "cooldown": 0.0,
+            "hp": 8,
+            "hearts": "2222"
+        },
+        {
+            "time": 0.90625,
+            "wait": 0.0,
+            "cooldown": 0.0,
+            "hp": 8,
+            "hearts": "2222"
+        },
+        {
+            "time": 0.96875,
+            "wait": 0.0,
+            "cooldown": 0.0,
+            "hp": 8,
+            "hearts": "2222"
+        },
+        {
+            "time": 1.03125,
+            "wait": 0.0,
+            "cooldown": 0.0,
+            "hp": 8,
+            "hearts": "2222"
+        },
+        {
+            "time": 1.09375,
+            "wait": 0.0,
+            "cooldown": 0.0,
+            "hp": 8,
+            "hearts": "2222"
+        },
+        {
+            "time": 1.15625,
+            "wait": 0.0,
+            "cooldown": 0.0,
+            "hp": 8,
+            "hearts": "2222"
+        },
+        {
+            "time": 1.21875,
+            "wait": 0.0,
+            "cooldown": 0.0,
+            "hp": 8,
+            "hearts": "2222"
+        },
+        {
+            "time": 1.28125,
+            "wait": 0.0,
+            "cooldown": 0.0,
+            "hp": 8,
+            "hearts": "2222"
+        },
+        {
+            "time": 1.34375,
+            "wait": 0.0,
+            "cooldown": 0.0,
+            "hp": 8,
+            "hearts": "2222"
+        },
+        {
+            "time": 1.40625,
+            "wait": 0.0,
+            "cooldown": 0.0,
+            "hp": 8,
+            "hearts": "2222"
+        },
+        {
+            "time": 1.46875,
+            "wait": 0.0,
+            "cooldown": 0.0,
+            "hp": 8,
+            "hearts": "2222"
+        },
+        {
+            "time": 1.53125,
+            "wait": 0.0,
+            "cooldown": 0.0,
+            "hp": 8,
+            "hearts": "2222"
+        },
+        {
+            "time": 1.59375,
+            "wait": 0.0,
+            "cooldown": 0.0,
+            "hp": 8,
+            "hearts": "2222"
+        },
+        {
+            "time": 1.65625,
+            "wait": 0.0,
+            "cooldown": 0.0,
+            "hp": 8,
+            "hearts": "2222"
+        },
+        {
+            "time": 1.71875,
+            "wait": 0.0,
+            "cooldown": 0.0,
+            "hp": 8,
+            "hearts": "2222"
+        },
+        {
+            "time": 1.78125,
+            "wait": 0.0,
+            "cooldown": 0.0,
+            "hp": 8,
+            "hearts": "2222"
+        },
+        {
+            "time": 1.84375,
+            "wait": 0.0,
+            "cooldown": 0.0,
+            "hp": 8,
+            "hearts": "2222"
+        },
+        {
+            "time": 1.90625,
+            "wait": 1.96875,
+            "cooldown": 0.0,
+            "hp": 7,
+            "hearts": "2221"
+        },
+        {
+            "time": 1.96875,
+            "wait": 1.90625,
+            "cooldown": 0.0,
+            "hp": 7,
+            "hearts": "2221"
+        },
+        {
+            "time": 2.03125,
+            "wait": 1.84375,
+            "cooldown": 0.0,
+            "hp": 7,
+            "hearts": "2221"
+        },
+        {
+            "time": 2.09375,
+            "wait": 1.78125,
+            "cooldown": 0.0,
+            "hp": 7,
+            "hearts": "2221"
+        },
+        {
+            "time": 2.15625,
+            "wait": 1.71875,
+            "cooldown": 0.0,
+            "hp": 7,
+            "hearts": "2221"
+        },
+        {
+            "time": 2.21875,
+            "wait": 1.65625,
+            "cooldown": 0.0,
+            "hp": 7,
+            "hearts": "2221"
+        },
+        {
+            "time": 2.28125,
+            "wait": 1.59375,
+            "cooldown": 0.0,
+            "hp": 7,
+            "hearts": "2221"
+        },
+        {
+            "time": 2.34375,
+            "wait": 1.53125,
+            "cooldown": 0.0,
+            "hp": 7,
+            "hearts": "2221"
+        },
+        {
+            "time": 2.40625,
+            "wait": 1.46875,
+            "cooldown": 0.0,
+            "hp": 7,
+            "hearts": "2221"
+        },
+        {
+            "time": 2.46875,
+            "wait": 1.40625,
+            "cooldown": 0.0,
+            "hp": 7,
+            "hearts": "2221"
+        },
+        {
+            "time": 2.53125,
+            "wait": 1.34375,
+            "cooldown": 0.0,
+            "hp": 7,
+            "hearts": "2221"
+        },
+        {
+            "time": 2.59375,
+            "wait": 1.28125,
+            "cooldown": 0.0,
+            "hp": 7,
+            "hearts": "2221"
+        },
+        {
+            "time": 2.65625,
+            "wait": 1.21875,
+            "cooldown": 0.0,
+            "hp": 7,
+            "hearts": "2221"
+        },
+        {
+            "time": 2.71875,
+            "wait": 1.15625,
+            "cooldown": 0.0,
+            "hp": 7,
+            "hearts": "2221"
+        },
+        {
+            "time": 2.78125,
+            "wait": 1.09375,
+            "cooldown": 0.0,
+            "hp": 7,
+            "hearts": "2221"
+        },
+        {
+            "time": 2.84375,
+            "wait": 1.03125,
+            "cooldown": 0.0,
+            "hp": 7,
+            "hearts": "2221"
+        },
+        {
+            "time": 2.90625,
+            "wait": 0.96875,
+            "cooldown": 0.0,
+            "hp": 7,
+            "hearts": "2221"
+        },
+        {
+            "time": 2.96875,
+            "wait": 0.90625,
+            "cooldown": 0.0,
+            "hp": 7,
+            "hearts": "2221"
+        },
+        {
+            "time": 3.03125,
+            "wait": 0.84375,
+            "cooldown": 0.0,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 3.09375,
+            "wait": 0.78125,
+            "cooldown": 0.0,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 3.15625,
+            "wait": 0.71875,
+            "cooldown": 0.0,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 3.21875,
+            "wait": 0.65625,
+            "cooldown": 0.0,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 3.28125,
+            "wait": 0.59375,
+            "cooldown": 0.0,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 3.34375,
+            "wait": 0.53125,
+            "cooldown": 0.0,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 3.40625,
+            "wait": 0.46875,
+            "cooldown": 0.0,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 3.46875,
+            "wait": 0.40625,
+            "cooldown": 0.0,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 3.53125,
+            "wait": 0.34375,
+            "cooldown": 0.0,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 3.59375,
+            "wait": 0.28125,
+            "cooldown": 0.0,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 3.65625,
+            "wait": 0.21875,
+            "cooldown": 0.0,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 3.71875,
+            "wait": 0.15625,
+            "cooldown": 0.0,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 3.78125,
+            "wait": 0.09375,
+            "cooldown": 0.0,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 3.84375,
+            "wait": 0.03125,
+            "cooldown": 0.0,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 3.90625,
+            "wait": 0.0,
+            "cooldown": 14.968750000000002,
+            "hp": 7,
+            "hearts": "2221"
+        },
+        {
+            "time": 3.96875,
+            "wait": 0.0,
+            "cooldown": 14.906250000000002,
+            "hp": 7,
+            "hearts": "2221"
+        },
+        {
+            "time": 4.03125,
+            "wait": 0.0,
+            "cooldown": 14.843750000000002,
+            "hp": 7,
+            "hearts": "2221"
+        },
+        {
+            "time": 4.09375,
+            "wait": 0.0,
+            "cooldown": 14.781250000000002,
+            "hp": 7,
+            "hearts": "2221"
+        },
+        {
+            "time": 4.15625,
+            "wait": 0.0,
+            "cooldown": 14.718750000000002,
+            "hp": 7,
+            "hearts": "2221"
+        },
+        {
+            "time": 4.21875,
+            "wait": 0.0,
+            "cooldown": 14.656250000000002,
+            "hp": 7,
+            "hearts": "2221"
+        },
+        {
+            "time": 4.28125,
+            "wait": 0.0,
+            "cooldown": 14.593750000000002,
+            "hp": 7,
+            "hearts": "2221"
+        },
+        {
+            "time": 4.34375,
+            "wait": 0.0,
+            "cooldown": 14.531250000000002,
+            "hp": 7,
+            "hearts": "2221"
+        },
+        {
+            "time": 4.40625,
+            "wait": 0.0,
+            "cooldown": 14.468750000000002,
+            "hp": 7,
+            "hearts": "2221"
+        },
+        {
+            "time": 4.46875,
+            "wait": 0.0,
+            "cooldown": 14.406250000000002,
+            "hp": 7,
+            "hearts": "2221"
+        },
+        {
+            "time": 4.53125,
+            "wait": 0.0,
+            "cooldown": 14.343750000000002,
+            "hp": 7,
+            "hearts": "2221"
+        },
+        {
+            "time": 4.59375,
+            "wait": 0.0,
+            "cooldown": 14.281250000000002,
+            "hp": 7,
+            "hearts": "2221"
+        },
+        {
+            "time": 4.65625,
+            "wait": 0.0,
+            "cooldown": 14.218750000000002,
+            "hp": 7,
+            "hearts": "2221"
+        },
+        {
+            "time": 4.71875,
+            "wait": 0.0,
+            "cooldown": 14.156250000000002,
+            "hp": 7,
+            "hearts": "2221"
+        },
+        {
+            "time": 4.78125,
+            "wait": 0.0,
+            "cooldown": 14.093750000000002,
+            "hp": 7,
+            "hearts": "2221"
+        },
+        {
+            "time": 4.84375,
+            "wait": 0.0,
+            "cooldown": 14.031250000000002,
+            "hp": 7,
+            "hearts": "2221"
+        },
+        {
+            "time": 4.90625,
+            "wait": 0.0,
+            "cooldown": 13.968750000000002,
+            "hp": 7,
+            "hearts": "2221"
+        },
+        {
+            "time": 4.96875,
+            "wait": 0.0,
+            "cooldown": 13.906250000000002,
+            "hp": 7,
+            "hearts": "2221"
+        },
+        {
+            "time": 5.03125,
+            "wait": 0.0,
+            "cooldown": 13.843750000000002,
+            "hp": 7,
+            "hearts": "2221"
+        },
+        {
+            "time": 5.09375,
+            "wait": 0.0,
+            "cooldown": 13.781250000000002,
+            "hp": 7,
+            "hearts": "2221"
+        },
+        {
+            "time": 5.15625,
+            "wait": 0.0,
+            "cooldown": 13.718750000000002,
+            "hp": 7,
+            "hearts": "2221"
+        },
+        {
+            "time": 5.21875,
+            "wait": 0.0,
+            "cooldown": 13.656250000000002,
+            "hp": 7,
+            "hearts": "2221"
+        },
+        {
+            "time": 5.28125,
+            "wait": 0.0,
+            "cooldown": 13.593750000000002,
+            "hp": 7,
+            "hearts": "2221"
+        },
+        {
+            "time": 5.34375,
+            "wait": 0.0,
+            "cooldown": 13.531250000000002,
+            "hp": 7,
+            "hearts": "2221"
+        },
+        {
+            "time": 5.40625,
+            "wait": 0.0,
+            "cooldown": 13.468750000000002,
+            "hp": 7,
+            "hearts": "2221"
+        },
+        {
+            "time": 5.46875,
+            "wait": 0.0,
+            "cooldown": 13.406250000000002,
+            "hp": 7,
+            "hearts": "2221"
+        },
+        {
+            "time": 5.53125,
+            "wait": 0.0,
+            "cooldown": 13.343750000000002,
+            "hp": 7,
+            "hearts": "2221"
+        },
+        {
+            "time": 5.59375,
+            "wait": 0.0,
+            "cooldown": 13.281250000000002,
+            "hp": 7,
+            "hearts": "2221"
+        },
+        {
+            "time": 5.65625,
+            "wait": 0.0,
+            "cooldown": 13.218750000000002,
+            "hp": 7,
+            "hearts": "2221"
+        },
+        {
+            "time": 5.71875,
+            "wait": 0.0,
+            "cooldown": 13.156250000000002,
+            "hp": 7,
+            "hearts": "2221"
+        },
+        {
+            "time": 5.78125,
+            "wait": 0.0,
+            "cooldown": 13.093750000000002,
+            "hp": 7,
+            "hearts": "2221"
+        },
+        {
+            "time": 5.84375,
+            "wait": 0.0,
+            "cooldown": 13.031250000000002,
+            "hp": 7,
+            "hearts": "2221"
+        },
+        {
+            "time": 5.90625,
+            "wait": 0.0,
+            "cooldown": 12.968750000000002,
+            "hp": 7,
+            "hearts": "2221"
+        },
+        {
+            "time": 5.96875,
+            "wait": 0.0,
+            "cooldown": 12.906250000000002,
+            "hp": 7,
+            "hearts": "2221"
+        },
+        {
+            "time": 6.03125,
+            "wait": 0.0,
+            "cooldown": 12.843750000000002,
+            "hp": 7,
+            "hearts": "2221"
+        },
+        {
+            "time": 6.09375,
+            "wait": 0.0,
+            "cooldown": 12.781250000000002,
+            "hp": 7,
+            "hearts": "2221"
+        },
+        {
+            "time": 6.15625,
+            "wait": 0.0,
+            "cooldown": 12.718750000000002,
+            "hp": 7,
+            "hearts": "2221"
+        },
+        {
+            "time": 6.21875,
+            "wait": 0.0,
+            "cooldown": 12.656250000000002,
+            "hp": 7,
+            "hearts": "2221"
+        },
+        {
+            "time": 6.28125,
+            "wait": 0.0,
+            "cooldown": 12.593750000000002,
+            "hp": 7,
+            "hearts": "2221"
+        },
+        {
+            "time": 6.34375,
+            "wait": 0.0,
+            "cooldown": 12.531250000000002,
+            "hp": 7,
+            "hearts": "2221"
+        },
+        {
+            "time": 6.40625,
+            "wait": 0.0,
+            "cooldown": 12.468750000000002,
+            "hp": 7,
+            "hearts": "2221"
+        },
+        {
+            "time": 6.46875,
+            "wait": 0.0,
+            "cooldown": 12.406250000000002,
+            "hp": 7,
+            "hearts": "2221"
+        },
+        {
+            "time": 6.53125,
+            "wait": 0.0,
+            "cooldown": 12.343750000000002,
+            "hp": 7,
+            "hearts": "2221"
+        },
+        {
+            "time": 6.59375,
+            "wait": 0.0,
+            "cooldown": 12.281250000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 6.65625,
+            "wait": 0.0,
+            "cooldown": 12.218750000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 6.71875,
+            "wait": 0.0,
+            "cooldown": 12.156250000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 6.78125,
+            "wait": 0.0,
+            "cooldown": 12.093750000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 6.84375,
+            "wait": 0.0,
+            "cooldown": 12.031250000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 6.90625,
+            "wait": 0.0,
+            "cooldown": 11.968750000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 6.96875,
+            "wait": 0.0,
+            "cooldown": 11.906250000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 7.03125,
+            "wait": 0.0,
+            "cooldown": 11.843750000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 7.09375,
+            "wait": 0.0,
+            "cooldown": 11.781250000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 7.15625,
+            "wait": 0.0,
+            "cooldown": 11.718750000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 7.21875,
+            "wait": 0.0,
+            "cooldown": 11.656250000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 7.28125,
+            "wait": 0.0,
+            "cooldown": 11.593750000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 7.34375,
+            "wait": 0.0,
+            "cooldown": 11.531250000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 7.40625,
+            "wait": 0.0,
+            "cooldown": 11.468750000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 7.46875,
+            "wait": 0.0,
+            "cooldown": 11.406250000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 7.53125,
+            "wait": 0.0,
+            "cooldown": 11.343750000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 7.59375,
+            "wait": 0.0,
+            "cooldown": 11.281250000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 7.65625,
+            "wait": 0.0,
+            "cooldown": 11.218750000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 7.71875,
+            "wait": 0.0,
+            "cooldown": 11.156250000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 7.78125,
+            "wait": 0.0,
+            "cooldown": 11.093750000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 7.84375,
+            "wait": 0.0,
+            "cooldown": 11.031250000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 7.90625,
+            "wait": 0.0,
+            "cooldown": 10.968750000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 7.96875,
+            "wait": 0.0,
+            "cooldown": 10.906250000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 8.03125,
+            "wait": 0.0,
+            "cooldown": 10.843750000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 8.09375,
+            "wait": 0.0,
+            "cooldown": 10.781250000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 8.15625,
+            "wait": 0.0,
+            "cooldown": 10.718750000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 8.21875,
+            "wait": 0.0,
+            "cooldown": 10.656250000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 8.28125,
+            "wait": 0.0,
+            "cooldown": 10.593750000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 8.34375,
+            "wait": 0.0,
+            "cooldown": 10.531250000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 8.40625,
+            "wait": 0.0,
+            "cooldown": 10.468750000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 8.46875,
+            "wait": 0.0,
+            "cooldown": 10.406250000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 8.53125,
+            "wait": 0.0,
+            "cooldown": 10.343750000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 8.59375,
+            "wait": 0.0,
+            "cooldown": 10.281250000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 8.65625,
+            "wait": 0.0,
+            "cooldown": 10.218750000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 8.71875,
+            "wait": 0.0,
+            "cooldown": 10.156250000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 8.78125,
+            "wait": 0.0,
+            "cooldown": 10.093750000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 8.84375,
+            "wait": 0.0,
+            "cooldown": 10.031250000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 8.90625,
+            "wait": 0.0,
+            "cooldown": 9.968750000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 8.96875,
+            "wait": 0.0,
+            "cooldown": 9.906250000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 9.03125,
+            "wait": 0.0,
+            "cooldown": 9.843750000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 9.09375,
+            "wait": 0.0,
+            "cooldown": 9.781250000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 9.15625,
+            "wait": 0.0,
+            "cooldown": 9.718750000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 9.21875,
+            "wait": 0.0,
+            "cooldown": 9.656250000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 9.28125,
+            "wait": 0.0,
+            "cooldown": 9.593750000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 9.34375,
+            "wait": 0.0,
+            "cooldown": 9.531250000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 9.40625,
+            "wait": 0.0,
+            "cooldown": 9.468750000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 9.46875,
+            "wait": 0.0,
+            "cooldown": 9.406250000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 9.53125,
+            "wait": 0.0,
+            "cooldown": 9.343750000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 9.59375,
+            "wait": 0.0,
+            "cooldown": 9.281250000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 9.65625,
+            "wait": 0.0,
+            "cooldown": 9.218750000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 9.71875,
+            "wait": 0.0,
+            "cooldown": 9.156250000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 9.78125,
+            "wait": 0.0,
+            "cooldown": 9.093750000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 9.84375,
+            "wait": 0.0,
+            "cooldown": 9.031250000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 9.90625,
+            "wait": 0.0,
+            "cooldown": 8.968750000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 9.96875,
+            "wait": 0.0,
+            "cooldown": 8.906250000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 10.03125,
+            "wait": 0.0,
+            "cooldown": 8.843750000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 10.09375,
+            "wait": 0.0,
+            "cooldown": 8.781250000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 10.15625,
+            "wait": 0.0,
+            "cooldown": 8.718750000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 10.21875,
+            "wait": 0.0,
+            "cooldown": 8.656250000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 10.28125,
+            "wait": 0.0,
+            "cooldown": 8.593750000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 10.34375,
+            "wait": 0.0,
+            "cooldown": 8.531250000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 10.40625,
+            "wait": 0.0,
+            "cooldown": 8.468750000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 10.46875,
+            "wait": 0.0,
+            "cooldown": 8.406250000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 10.53125,
+            "wait": 0.0,
+            "cooldown": 8.343750000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 10.59375,
+            "wait": 0.0,
+            "cooldown": 8.281250000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 10.65625,
+            "wait": 0.0,
+            "cooldown": 8.218750000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 10.71875,
+            "wait": 0.0,
+            "cooldown": 8.156250000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 10.78125,
+            "wait": 0.0,
+            "cooldown": 8.093750000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 10.84375,
+            "wait": 0.0,
+            "cooldown": 8.031250000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 10.90625,
+            "wait": 0.0,
+            "cooldown": 7.968750000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 10.96875,
+            "wait": 0.0,
+            "cooldown": 7.906250000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 11.03125,
+            "wait": 0.0,
+            "cooldown": 7.843750000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 11.09375,
+            "wait": 0.0,
+            "cooldown": 7.781250000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 11.15625,
+            "wait": 0.0,
+            "cooldown": 7.718750000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 11.21875,
+            "wait": 0.0,
+            "cooldown": 7.656250000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 11.28125,
+            "wait": 0.0,
+            "cooldown": 7.593750000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 11.34375,
+            "wait": 0.0,
+            "cooldown": 7.531250000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 11.40625,
+            "wait": 0.0,
+            "cooldown": 7.468750000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 11.46875,
+            "wait": 0.0,
+            "cooldown": 7.406250000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 11.53125,
+            "wait": 0.0,
+            "cooldown": 7.343750000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 11.59375,
+            "wait": 0.0,
+            "cooldown": 7.281250000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 11.65625,
+            "wait": 0.0,
+            "cooldown": 7.218750000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 11.71875,
+            "wait": 0.0,
+            "cooldown": 7.156250000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 11.78125,
+            "wait": 0.0,
+            "cooldown": 7.093750000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 11.84375,
+            "wait": 0.0,
+            "cooldown": 7.031250000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 11.90625,
+            "wait": 0.0,
+            "cooldown": 6.968750000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 11.96875,
+            "wait": 0.0,
+            "cooldown": 6.906250000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 12.03125,
+            "wait": 0.0,
+            "cooldown": 6.843750000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 12.09375,
+            "wait": 0.0,
+            "cooldown": 6.781250000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 12.15625,
+            "wait": 0.0,
+            "cooldown": 6.718750000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 12.21875,
+            "wait": 0.0,
+            "cooldown": 6.656250000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 12.28125,
+            "wait": 0.0,
+            "cooldown": 6.593750000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 12.34375,
+            "wait": 0.0,
+            "cooldown": 6.531250000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 12.40625,
+            "wait": 0.0,
+            "cooldown": 6.468750000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 12.46875,
+            "wait": 0.0,
+            "cooldown": 6.406250000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 12.53125,
+            "wait": 0.0,
+            "cooldown": 6.343750000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 12.59375,
+            "wait": 0.0,
+            "cooldown": 6.281250000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 12.65625,
+            "wait": 0.0,
+            "cooldown": 6.218750000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 12.71875,
+            "wait": 0.0,
+            "cooldown": 6.156250000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 12.78125,
+            "wait": 0.0,
+            "cooldown": 6.093750000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 12.84375,
+            "wait": 0.0,
+            "cooldown": 6.031250000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 12.90625,
+            "wait": 0.0,
+            "cooldown": 5.968750000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 12.96875,
+            "wait": 0.0,
+            "cooldown": 5.906250000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 13.03125,
+            "wait": 0.0,
+            "cooldown": 5.843750000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 13.09375,
+            "wait": 0.0,
+            "cooldown": 5.781250000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 13.15625,
+            "wait": 0.0,
+            "cooldown": 5.718750000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 13.21875,
+            "wait": 0.0,
+            "cooldown": 5.656250000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 13.28125,
+            "wait": 0.0,
+            "cooldown": 5.593750000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 13.34375,
+            "wait": 0.0,
+            "cooldown": 5.531250000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 13.40625,
+            "wait": 0.0,
+            "cooldown": 5.468750000000002,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 13.468749999999999,
+            "wait": 0.0,
+            "cooldown": 5.4062500000000039,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 13.531249999999999,
+            "wait": 0.0,
+            "cooldown": 5.3437500000000039,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 13.593749999999999,
+            "wait": 0.0,
+            "cooldown": 5.2812500000000039,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 13.656249999999999,
+            "wait": 0.0,
+            "cooldown": 5.2187500000000039,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 13.718749999999999,
+            "wait": 0.0,
+            "cooldown": 5.1562500000000039,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 13.781249999999999,
+            "wait": 0.0,
+            "cooldown": 5.0937500000000039,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 13.843749999999999,
+            "wait": 0.0,
+            "cooldown": 5.0312500000000039,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 13.906249999999999,
+            "wait": 0.0,
+            "cooldown": 4.9687500000000039,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 13.968749999999999,
+            "wait": 0.0,
+            "cooldown": 4.9062500000000039,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 14.031249999999999,
+            "wait": 0.0,
+            "cooldown": 4.8437500000000039,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 14.093749999999999,
+            "wait": 0.0,
+            "cooldown": 4.7812500000000039,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 14.156249999999999,
+            "wait": 0.0,
+            "cooldown": 4.7187500000000039,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 14.218749999999999,
+            "wait": 0.0,
+            "cooldown": 4.6562500000000039,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 14.281249999999999,
+            "wait": 0.0,
+            "cooldown": 4.5937500000000039,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 14.343749999999999,
+            "wait": 0.0,
+            "cooldown": 4.5312500000000039,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 14.406249999999999,
+            "wait": 0.0,
+            "cooldown": 4.4687500000000039,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 14.468749999999999,
+            "wait": 0.0,
+            "cooldown": 4.4062500000000039,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 14.531249999999999,
+            "wait": 0.0,
+            "cooldown": 4.3437500000000039,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 14.593749999999999,
+            "wait": 0.0,
+            "cooldown": 4.2812500000000039,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 14.656249999999999,
+            "wait": 0.0,
+            "cooldown": 4.2187500000000039,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 14.718749999999999,
+            "wait": 0.0,
+            "cooldown": 4.1562500000000039,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 14.781249999999999,
+            "wait": 0.0,
+            "cooldown": 4.0937500000000039,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 14.843749999999999,
+            "wait": 0.0,
+            "cooldown": 4.0312500000000039,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 14.906249999999999,
+            "wait": 0.0,
+            "cooldown": 3.9687500000000037,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 14.968749999999999,
+            "wait": 0.0,
+            "cooldown": 3.9062500000000037,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 15.031249999999999,
+            "wait": 0.0,
+            "cooldown": 3.8437500000000037,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 15.093749999999999,
+            "wait": 0.0,
+            "cooldown": 3.7812500000000037,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 15.156249999999999,
+            "wait": 0.0,
+            "cooldown": 3.7187500000000037,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 15.218749999999999,
+            "wait": 0.0,
+            "cooldown": 3.6562500000000037,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 15.281249999999999,
+            "wait": 0.0,
+            "cooldown": 3.5937500000000037,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 15.343749999999999,
+            "wait": 0.0,
+            "cooldown": 3.5312500000000037,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 15.406249999999999,
+            "wait": 0.0,
+            "cooldown": 3.4687500000000037,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 15.468749999999999,
+            "wait": 0.0,
+            "cooldown": 3.4062500000000037,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 15.531249999999999,
+            "wait": 0.0,
+            "cooldown": 3.3437500000000037,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 15.593749999999999,
+            "wait": 0.0,
+            "cooldown": 3.2812500000000037,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 15.656249999999999,
+            "wait": 0.0,
+            "cooldown": 3.2187500000000037,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 15.718749999999999,
+            "wait": 0.0,
+            "cooldown": 3.1562500000000037,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 15.781249999999999,
+            "wait": 0.0,
+            "cooldown": 3.0937500000000037,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 15.843749999999999,
+            "wait": 0.0,
+            "cooldown": 3.0312500000000037,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 15.906249999999999,
+            "wait": 0.0,
+            "cooldown": 2.9687500000000037,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 15.968749999999999,
+            "wait": 0.0,
+            "cooldown": 2.9062500000000037,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 16.03125,
+            "wait": 0.0,
+            "cooldown": 2.8437500000000037,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 16.09375,
+            "wait": 0.0,
+            "cooldown": 2.7812500000000037,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 16.15625,
+            "wait": 0.0,
+            "cooldown": 2.7187500000000037,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 16.21875,
+            "wait": 0.0,
+            "cooldown": 2.6562500000000037,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 16.28125,
+            "wait": 0.0,
+            "cooldown": 2.5937500000000037,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 16.34375,
+            "wait": 0.0,
+            "cooldown": 2.5312500000000037,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 16.40625,
+            "wait": 0.0,
+            "cooldown": 2.4687500000000037,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 16.46875,
+            "wait": 0.0,
+            "cooldown": 2.4062500000000037,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 16.53125,
+            "wait": 0.0,
+            "cooldown": 2.3437500000000037,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 16.59375,
+            "wait": 0.0,
+            "cooldown": 2.2812500000000037,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 16.65625,
+            "wait": 0.0,
+            "cooldown": 2.2187500000000037,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 16.71875,
+            "wait": 0.0,
+            "cooldown": 2.1562500000000037,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 16.78125,
+            "wait": 0.0,
+            "cooldown": 2.0937500000000037,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 16.84375,
+            "wait": 0.0,
+            "cooldown": 2.0312500000000037,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 16.90625,
+            "wait": 0.0,
+            "cooldown": 1.9687500000000036,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 16.96875,
+            "wait": 0.0,
+            "cooldown": 1.9062500000000036,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 17.03125,
+            "wait": 0.0,
+            "cooldown": 1.8437500000000036,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 17.09375,
+            "wait": 0.0,
+            "cooldown": 1.7812500000000036,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 17.15625,
+            "wait": 0.0,
+            "cooldown": 1.7187500000000036,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 17.21875,
+            "wait": 0.0,
+            "cooldown": 1.6562500000000036,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 17.28125,
+            "wait": 0.0,
+            "cooldown": 1.5937500000000036,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 17.34375,
+            "wait": 0.0,
+            "cooldown": 1.5312500000000036,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 17.40625,
+            "wait": 0.0,
+            "cooldown": 1.4687500000000036,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 17.46875,
+            "wait": 0.0,
+            "cooldown": 1.4062500000000036,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 17.53125,
+            "wait": 0.0,
+            "cooldown": 1.3437500000000036,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 17.59375,
+            "wait": 0.0,
+            "cooldown": 1.2812500000000036,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 17.65625,
+            "wait": 0.0,
+            "cooldown": 1.2187500000000036,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 17.71875,
+            "wait": 0.0,
+            "cooldown": 1.1562500000000036,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 17.78125,
+            "wait": 0.0,
+            "cooldown": 1.0937500000000036,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 17.84375,
+            "wait": 0.0,
+            "cooldown": 1.0312500000000036,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 17.90625,
+            "wait": 0.0,
+            "cooldown": 0.9687500000000036,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 17.96875,
+            "wait": 0.0,
+            "cooldown": 0.9062500000000036,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 18.03125,
+            "wait": 0.0,
+            "cooldown": 0.8437500000000036,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 18.09375,
+            "wait": 0.0,
+            "cooldown": 0.7812500000000036,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 18.15625,
+            "wait": 0.0,
+            "cooldown": 0.7187500000000036,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 18.21875,
+            "wait": 0.0,
+            "cooldown": 0.6562500000000036,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 18.28125,
+            "wait": 0.0,
+            "cooldown": 0.5937500000000036,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 18.34375,
+            "wait": 0.0,
+            "cooldown": 0.5312500000000036,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 18.40625,
+            "wait": 0.0,
+            "cooldown": 0.46875000000000358,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 18.46875,
+            "wait": 0.0,
+            "cooldown": 0.40625000000000358,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 18.53125,
+            "wait": 0.0,
+            "cooldown": 0.34375000000000358,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 18.59375,
+            "wait": 0.0,
+            "cooldown": 0.28125000000000358,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 18.65625,
+            "wait": 0.0,
+            "cooldown": 0.21875000000000356,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 18.71875,
+            "wait": 0.0,
+            "cooldown": 0.15625000000000356,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 18.78125,
+            "wait": 0.0,
+            "cooldown": 0.09375000000000355,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 18.84375,
+            "wait": 0.0,
+            "cooldown": 0.03125000000000355,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 18.90625,
+            "wait": 0.0,
+            "cooldown": 0.0,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 18.96875,
+            "wait": 0.0,
+            "cooldown": 0.0,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 19.03125,
+            "wait": 0.0,
+            "cooldown": 0.0,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 19.09375,
+            "wait": 0.0,
+            "cooldown": 0.0,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 19.15625,
+            "wait": 0.0,
+            "cooldown": 0.0,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 19.21875,
+            "wait": 0.0,
+            "cooldown": 0.0,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 19.28125,
+            "wait": 0.0,
+            "cooldown": 0.0,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 19.34375,
+            "wait": 0.0,
+            "cooldown": 0.0,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 19.40625,
+            "wait": 0.0,
+            "cooldown": 0.0,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 19.46875,
+            "wait": 0.0,
+            "cooldown": 0.0,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 19.53125,
+            "wait": 0.0,
+            "cooldown": 0.0,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 19.59375,
+            "wait": 0.0,
+            "cooldown": 0.0,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 19.65625,
+            "wait": 0.0,
+            "cooldown": 0.0,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 19.71875,
+            "wait": 0.0,
+            "cooldown": 0.0,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 19.78125,
+            "wait": 0.0,
+            "cooldown": 0.0,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 19.84375,
+            "wait": 0.0,
+            "cooldown": 0.0,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 19.90625,
+            "wait": 0.0,
+            "cooldown": 0.0,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 19.96875,
+            "wait": 0.0,
+            "cooldown": 0.0,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 20.03125,
+            "wait": 0.0,
+            "cooldown": 0.0,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 20.09375,
+            "wait": 0.0,
+            "cooldown": 0.0,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 20.15625,
+            "wait": 1.96875,
+            "cooldown": 0.0,
+            "hp": 5,
+            "hearts": "2210"
+        },
+        {
+            "time": 20.21875,
+            "wait": 1.90625,
+            "cooldown": 0.0,
+            "hp": 5,
+            "hearts": "2210"
+        },
+        {
+            "time": 20.28125,
+            "wait": 1.84375,
+            "cooldown": 0.0,
+            "hp": 5,
+            "hearts": "2210"
+        },
+        {
+            "time": 20.34375,
+            "wait": 1.78125,
+            "cooldown": 0.0,
+            "hp": 5,
+            "hearts": "2210"
+        },
+        {
+            "time": 20.40625,
+            "wait": 1.71875,
+            "cooldown": 0.0,
+            "hp": 5,
+            "hearts": "2210"
+        },
+        {
+            "time": 20.46875,
+            "wait": 1.65625,
+            "cooldown": 0.0,
+            "hp": 5,
+            "hearts": "2210"
+        },
+        {
+            "time": 20.53125,
+            "wait": 1.59375,
+            "cooldown": 0.0,
+            "hp": 5,
+            "hearts": "2210"
+        },
+        {
+            "time": 20.59375,
+            "wait": 1.53125,
+            "cooldown": 0.0,
+            "hp": 5,
+            "hearts": "2210"
+        },
+        {
+            "time": 20.65625,
+            "wait": 1.46875,
+            "cooldown": 0.0,
+            "hp": 5,
+            "hearts": "2210"
+        },
+        {
+            "time": 20.71875,
+            "wait": 1.40625,
+            "cooldown": 0.0,
+            "hp": 5,
+            "hearts": "2210"
+        },
+        {
+            "time": 20.78125,
+            "wait": 1.34375,
+            "cooldown": 0.0,
+            "hp": 5,
+            "hearts": "2210"
+        },
+        {
+            "time": 20.84375,
+            "wait": 1.28125,
+            "cooldown": 0.0,
+            "hp": 5,
+            "hearts": "2210"
+        },
+        {
+            "time": 20.90625,
+            "wait": 1.21875,
+            "cooldown": 0.0,
+            "hp": 5,
+            "hearts": "2210"
+        },
+        {
+            "time": 20.96875,
+            "wait": 1.15625,
+            "cooldown": 0.0,
+            "hp": 5,
+            "hearts": "2210"
+        },
+        {
+            "time": 21.03125,
+            "wait": 1.09375,
+            "cooldown": 0.0,
+            "hp": 5,
+            "hearts": "2210"
+        },
+        {
+            "time": 21.09375,
+            "wait": 1.03125,
+            "cooldown": 0.0,
+            "hp": 5,
+            "hearts": "2210"
+        },
+        {
+            "time": 21.15625,
+            "wait": 0.96875,
+            "cooldown": 0.0,
+            "hp": 5,
+            "hearts": "2210"
+        },
+        {
+            "time": 21.21875,
+            "wait": 0.90625,
+            "cooldown": 0.0,
+            "hp": 5,
+            "hearts": "2210"
+        },
+        {
+            "time": 21.28125,
+            "wait": 0.84375,
+            "cooldown": 0.0,
+            "hp": 5,
+            "hearts": "2210"
+        },
+        {
+            "time": 21.34375,
+            "wait": 0.78125,
+            "cooldown": 0.0,
+            "hp": 5,
+            "hearts": "2210"
+        },
+        {
+            "time": 21.40625,
+            "wait": 0.71875,
+            "cooldown": 0.0,
+            "hp": 5,
+            "hearts": "2210"
+        },
+        {
+            "time": 21.46875,
+            "wait": 0.65625,
+            "cooldown": 0.0,
+            "hp": 5,
+            "hearts": "2210"
+        },
+        {
+            "time": 21.53125,
+            "wait": 0.59375,
+            "cooldown": 0.0,
+            "hp": 5,
+            "hearts": "2210"
+        },
+        {
+            "time": 21.59375,
+            "wait": 0.53125,
+            "cooldown": 0.0,
+            "hp": 5,
+            "hearts": "2210"
+        },
+        {
+            "time": 21.65625,
+            "wait": 0.46875,
+            "cooldown": 0.0,
+            "hp": 5,
+            "hearts": "2210"
+        },
+        {
+            "time": 21.71875,
+            "wait": 0.40625,
+            "cooldown": 0.0,
+            "hp": 5,
+            "hearts": "2210"
+        },
+        {
+            "time": 21.78125,
+            "wait": 0.34375,
+            "cooldown": 0.0,
+            "hp": 5,
+            "hearts": "2210"
+        },
+        {
+            "time": 21.84375,
+            "wait": 0.28125,
+            "cooldown": 0.0,
+            "hp": 5,
+            "hearts": "2210"
+        },
+        {
+            "time": 21.90625,
+            "wait": 0.21875,
+            "cooldown": 0.0,
+            "hp": 5,
+            "hearts": "2210"
+        },
+        {
+            "time": 21.96875,
+            "wait": 0.15625,
+            "cooldown": 0.0,
+            "hp": 5,
+            "hearts": "2210"
+        },
+        {
+            "time": 22.03125,
+            "wait": 0.09375,
+            "cooldown": 0.0,
+            "hp": 5,
+            "hearts": "2210"
+        },
+        {
+            "time": 22.09375,
+            "wait": 0.03125,
+            "cooldown": 0.0,
+            "hp": 5,
+            "hearts": "2210"
+        },
+        {
+            "time": 22.15625,
+            "wait": 0.0,
+            "cooldown": 14.968749999999997,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 22.21875,
+            "wait": 0.0,
+            "cooldown": 14.906249999999997,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 22.28125,
+            "wait": 0.0,
+            "cooldown": 14.843749999999997,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 22.34375,
+            "wait": 0.0,
+            "cooldown": 14.781249999999997,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 22.40625,
+            "wait": 0.0,
+            "cooldown": 14.718749999999997,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 22.46875,
+            "wait": 0.0,
+            "cooldown": 14.656249999999997,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 22.53125,
+            "wait": 0.0,
+            "cooldown": 14.593749999999997,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 22.59375,
+            "wait": 0.0,
+            "cooldown": 14.531249999999997,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 22.65625,
+            "wait": 0.0,
+            "cooldown": 14.468749999999997,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 22.71875,
+            "wait": 0.0,
+            "cooldown": 14.406249999999997,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 22.78125,
+            "wait": 0.0,
+            "cooldown": 14.343749999999997,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 22.84375,
+            "wait": 0.0,
+            "cooldown": 14.281249999999997,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 22.90625,
+            "wait": 0.0,
+            "cooldown": 14.218749999999997,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 22.96875,
+            "wait": 0.0,
+            "cooldown": 14.156249999999997,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 23.03125,
+            "wait": 0.0,
+            "cooldown": 14.093749999999997,
+            "hp": 6,
+            "hearts": "2220"
+        },
+        {
+            "time": 23.09375,
+            "wait": 0.0,
+            "cooldown": 14.031249999999997,
+            "hp": 6,
+            "hearts": "2220"
+        }
+    ],
+    "hits": [
+        1.875,
+        3.0,
+        6.5625,
+        20.125
+    ],
+    "heals": [
+        3.875,
+        22.125
+    ],
+    "hudX": 22,
+    "hudY": 22,
+    "hudWidth": 390,
+    "hudHeight": 100,
+    "playerX": 683,
+    "playerY": 520,
+    "enemyX": 951,
+    "enemyY": 412
+}

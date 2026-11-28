@@ -1,0 +1,46 @@
+{
+    "status": "PASS",
+    "failure": "",
+    "unityVersion": "6000.3.9f1",
+    "projectRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+    "saveRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first/tmp/spasmBefore-saves-42bc0eb72af94fb5b0464c43a797276a",
+    "menuFrame": 6,
+    "hubFrame": 4209,
+    "finalFrame": 4239,
+    "checks": [
+        "actual MainMenu scene is active",
+        "fresh isolated save has no continue slot",
+        "New Game opens difficulty selection",
+        "Hub advances at least 30 frames",
+        "exactly one active player",
+        "Normal session restoration completed",
+        "acquire muscle_spasm None"
+    ],
+    "consoleErrors": [],
+    "captures": [],
+    "q": [
+        0.550000011920929,
+        0.6875
+    ],
+    "displayQ": [
+        0.550000011920929,
+        0.550000011920929
+    ],
+    "w": [
+        0.75,
+        0.75
+    ],
+    "box": [],
+    "edges": [
+        "off 1.99 => 1",
+        "off 2.08 => 0",
+        "off 3.36 => 0",
+        "off 3.42 => 0",
+        "off 3.49 => 0",
+        "on 1.99 => 1",
+        "on 2.08 => 1",
+        "on 3.36 => 1",
+        "on 3.42 => 0",
+        "on 3.49 => 0"
+    ]
+}

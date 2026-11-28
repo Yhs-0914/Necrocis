@@ -1,0 +1,154 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace Necrocis
+{
+    public partial class EnemyStatusEffectController
+    {
+        // Times are absolute while active and relative to capture time in a chunk snapshot.
+        internal readonly struct SlowCourse
+        {
+            internal readonly StatusItemAcquisition Owner;
+            internal readonly HealthEffectSource? External;
+            internal readonly float Ratio;
+            internal readonly double End;
+
+            internal SlowCourse(StatusItemAcquisition owner, HealthEffectSource? external, float ratio, double end)
+            {
+                Owner = owner;
+                External = external;
+                Ratio = ratio;
+                End = end;
+            }
+
+            internal bool AliveAt(double now) => Owner?.Retired != true && End > now;
+            internal SlowCourse WithEnd(double end) => new SlowCourse(Owner, External, Ratio, end);
+        }
+
+        private readonly List<SlowCourse> slows = new List<SlowCourse>();
+        private float appliedSlowRatio;
+        private double nextSlowExpiry = double.PositiveInfinity;
+        private Coroutine slowClock;
+        private uint slowEpoch;
+
+        public bool IsSlowed => ActiveSlowRatio > 0f;
+        // Kept for existing presentation clients. A slow does not set IsStunned.
+        public bool IsFrozenVisualActive => IsSlowed;
+        public float ActiveSlowRatio
+        {
+            get
+            {
+                double now = Time.timeAsDouble;
+                if (now < nextSlowExpiry) return appliedSlowRatio;
+                float strongest = 0f;
+                foreach (var slow in slows)
+                    if (slow.AliveAt(now)) strongest = Mathf.Max(strongest, slow.Ratio);
+                return strongest;
+            }
+        }
+
+        public void ApplyMoveSpeedSlow(float ratio, float duration)
+            => ApplySlow(ratio, duration, null, null);
+
+        public void ApplyMoveSpeedSlow(float ratio, float duration, HealthEffectSource source)
+            => ApplySlow(ratio, duration, null, source);
+
+        internal void ApplyItemSlow(float ratio, float duration, StatusItemAcquisition owner)
+            => ApplySlow(ratio, duration, owner, null);
+
+        private void ApplySlow(float ratio, float duration, StatusItemAcquisition owner, HealthEffectSource? external)
+        {
+            if (enemy == null || enemy.IsDead || enemy.Stats == null || owner?.Retired == true
+                || !float.IsFinite(ratio) || !float.IsFinite(duration) || ratio <= 0f || duration <= 0f) return;
+            ratio = Mathf.Clamp01(ratio);
+            double now = Time.timeAsDouble;
+            var course = new SlowCourse(owner, external, ratio, now + duration);
+            for (int i = 0; i < slows.Count; i++)
+            {
+                var old = slows[i];
+                if (!ReferenceEquals(old.Owner, owner) || old.External != external || old.Ratio != ratio) continue;
+                slows[i] = course.WithEnd(Math.Max(old.End, course.End));
+                ReconcileSlows(now);
+                return;
+            }
+            slows.Add(course);
+            ReconcileSlows(now);
+        }
+
+        internal void RemoveItemSlow(StatusItemAcquisition owner)
+        {
+            int before = slows.Count;
+            for (int i = slows.Count - 1; i >= 0; i--)
+                if (ReferenceEquals(slows[i].Owner, owner)) slows.RemoveAt(i);
+            if (slows.Count != before) ReconcileSlows(Time.timeAsDouble);
+        }
+
+        private void ReconcileSlows(double now)
+        {
+            float strongest = 0f;
+            nextSlowExpiry = double.PositiveInfinity;
+            for (int i = slows.Count - 1; i >= 0; i--)
+            {
+                var course = slows[i];
+                if (!course.AliveAt(now)) { slows.RemoveAt(i); continue; }
+                strongest = Mathf.Max(strongest, course.Ratio);
+                nextSlowExpiry = Math.Min(nextSlowExpiry, course.End);
+            }
+            if (appliedSlowRatio != strongest)
+            {
+                // Set the cached value before notifying observers through the stat change.
+                appliedSlowRatio = strongest;
+                enemy?.Stats?.SetSourceModifier(CharacterStatType.MoveSpeed, -strongest, CharacterStatModifierMode.PercentMultiply, this);
+            }
+            StartSlowClock();
+            RefreshStatusVisuals();
+        }
+
+        private void StartSlowClock()
+        {
+            if (slows.Count > 0 && slowClock == null && !resumeWaitersReserved && isActiveAndEnabled)
+                slowClock = StartCoroutine(RunSlowClock(slowEpoch));
+        }
+
+        private IEnumerator RunSlowClock(uint epoch)
+        {
+            while (epoch == slowEpoch && slows.Count > 0)
+            {
+                yield return null;
+                double now = Time.timeAsDouble;
+                if (epoch == slowEpoch && now >= nextSlowExpiry) ReconcileSlows(now);
+            }
+            if (epoch == slowEpoch) slowClock = null;
+        }
+
+        private void ResetSlowClock()
+        {
+            ++slowEpoch;
+            if (slowClock != null) StopCoroutine(slowClock);
+            slowClock = null;
+            slows.Clear();
+            appliedSlowRatio = 0f;
+            nextSlowExpiry = double.PositiveInfinity;
+        }
+
+        private SlowCourse[] CaptureSlows()
+        {
+            double now = Time.timeAsDouble;
+            var saved = new List<SlowCourse>(slows.Count);
+            foreach (var course in slows)
+                if (course.AliveAt(now)) saved.Add(course.WithEnd(course.End - now));
+            return saved.ToArray();
+        }
+
+        private void RestoreSlows(SlowCourse[] saved)
+        {
+            double now = Time.timeAsDouble;
+            if (saved != null)
+                foreach (var course in saved)
+                    if (course.AliveAt(0)) slows.Add(course.WithEnd(now + course.End));
+            ReconcileSlows(now);
+        }
+    }
+}

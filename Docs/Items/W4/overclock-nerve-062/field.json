@@ -1,0 +1,794 @@
+{
+    "status": "PASS",
+    "failure": "",
+    "unityVersion": "6000.3.9f1",
+    "projectRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+    "saveRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first/tmp/nerveField-saves-8e1af3d35d014eba8886d44ea5ed7deb",
+    "menuFrame": 6,
+    "hubFrame": 297,
+    "finalFrame": 327,
+    "checks": [
+        "actual MainMenu scene is active",
+        "fresh isolated save has no continue slot",
+        "New Game opens difficulty selection",
+        "Hub advances at least 30 frames",
+        "exactly one active player",
+        "Normal session restoration completed",
+        "acquire blood_pressure_burst None",
+        "one second of actual walking before",
+        "distance on real level lane matches speed before",
+        "native space dash covered ground before",
+        "actual 062 reward opens",
+        "062 acquired through select button",
+        "one second of actual walking after",
+        "distance on real level lane matches speed after",
+        "native space dash covered ground after",
+        "one second ground displacement increases by exactly two",
+        "dash distance measured under identical conditions",
+        "acquire blood_pressure_burst None",
+        "acquire overclock_nerve None",
+        "held arrow uses new speed on the very next physics step",
+        "acquire overclock_nerve None",
+        "acquire forbidden_growth None",
+        "acquire blood_pressure_burst None",
+        "save trio in the biome ",
+        "continue trio in the biome ",
+        "restored acquisition order, capacity and 059 +20%",
+        "post-continue half-second actual walk with all three items",
+        "acquire blood_pressure_burst None",
+        "acquire forbidden_growth None",
+        "acquire overclock_nerve None",
+        "save trio in the biome ",
+        "continue trio in the biome ",
+        "restored acquisition order, capacity and 059 +20%",
+        "post-continue half-second actual walk with all three items"
+    ],
+    "consoleErrors": [],
+    "captures": [],
+    "trials": [
+        {
+            "name": "before",
+            "speed": 10.0,
+            "hp": 5.0,
+            "maximum": 10.0,
+            "attackInterval": 0.625,
+            "distance": 9.999847412109375,
+            "elapsed": 0.9999996423721314,
+            "dashDistance": 3.199951171875,
+            "frames": [
+                {
+                    "frame": 0,
+                    "seconds": 0.0,
+                    "distance": 0.0,
+                    "screenX": 375.80059814453127,
+                    "screenY": 474.50909423828127
+                },
+                {
+                    "frame": 1,
+                    "seconds": 0.019999992102384568,
+                    "distance": 0.1999969482421875,
+                    "screenX": 386.03997802734377,
+                    "screenY": 474.509033203125
+                },
+                {
+                    "frame": 2,
+                    "seconds": 0.039999984204769137,
+                    "distance": 0.399993896484375,
+                    "screenX": 396.2799987792969,
+                    "screenY": 474.509033203125
+                },
+                {
+                    "frame": 3,
+                    "seconds": 0.059999980032444,
+                    "distance": 0.5999908447265625,
+                    "screenX": 406.52001953125,
+                    "screenY": 474.50897216796877
+                },
+                {
+                    "frame": 4,
+                    "seconds": 0.07999996840953827,
+                    "distance": 0.79998779296875,
+                    "screenX": 416.7593994140625,
+                    "screenY": 474.5089416503906
+                },
+                {
+                    "frame": 5,
+                    "seconds": 0.09999996423721314,
+                    "distance": 0.9999847412109375,
+                    "screenX": 426.9994201660156,
+                    "screenY": 474.5089416503906
+                },
+                {
+                    "frame": 6,
+                    "seconds": 0.119999960064888,
+                    "distance": 1.199981689453125,
+                    "screenX": 437.23944091796877,
+                    "screenY": 474.5089111328125
+                },
+                {
+                    "frame": 7,
+                    "seconds": 0.13999995589256288,
+                    "distance": 1.3999786376953126,
+                    "screenX": 447.4794616699219,
+                    "screenY": 474.5089111328125
+                },
+                {
+                    "frame": 8,
+                    "seconds": 0.15999993681907655,
+                    "distance": 1.5999755859375,
+                    "screenX": 457.7188415527344,
+                    "screenY": 474.50885009765627
+                },
+                {
+                    "frame": 9,
+                    "seconds": 0.1799999326467514,
+                    "distance": 1.7999725341796876,
+                    "screenX": 467.9588623046875,
+                    "screenY": 474.50885009765627
+                },
+                {
+                    "frame": 10,
+                    "seconds": 0.19999992847442628,
+                    "distance": 1.999969482421875,
+                    "screenX": 478.1988830566406,
+                    "screenY": 474.5087890625
+                },
+                {
+                    "frame": 11,
+                    "seconds": 0.21999992430210114,
+                    "distance": 2.1999664306640627,
+                    "screenX": 488.43890380859377,
+                    "screenY": 474.5087585449219
+                },
+                {
+                    "frame": 12,
+                    "seconds": 0.239999920129776,
+                    "distance": 2.39996337890625,
+                    "screenX": 498.67828369140627,
+                    "screenY": 474.5087585449219
+                },
+                {
+                    "frame": 13,
+                    "seconds": 0.2599999010562897,
+                    "distance": 2.5999603271484377,
+                    "screenX": 508.9183044433594,
+                    "screenY": 474.50872802734377
+                },
+                {
+                    "frame": 14,
+                    "seconds": 0.27999991178512576,
+                    "distance": 2.799957275390625,
+                    "screenX": 519.1583251953125,
+                    "screenY": 474.50872802734377
+                },
+                {
+                    "frame": 15,
+                    "seconds": 0.2999998927116394,
+                    "distance": 2.9999542236328127,
+                    "screenX": 529.397705078125,
+                    "screenY": 474.5086669921875
+                },
+                {
+                    "frame": 16,
+                    "seconds": 0.3199998736381531,
+                    "distance": 3.199951171875,
+                    "screenX": 539.6376953125,
+                    "screenY": 474.5086669921875
+                },
+                {
+                    "frame": 17,
+                    "seconds": 0.33999988436698916,
+                    "distance": 3.3999481201171877,
+                    "screenX": 549.8777465820313,
+                    "screenY": 474.50860595703127
+                },
+                {
+                    "frame": 18,
+                    "seconds": 0.3599998652935028,
+                    "distance": 3.599945068359375,
+                    "screenX": 560.1177368164063,
+                    "screenY": 474.50860595703127
+                },
+                {
+                    "frame": 19,
+                    "seconds": 0.37999987602233889,
+                    "distance": 3.7999420166015627,
+                    "screenX": 570.3571166992188,
+                    "screenY": 474.5085754394531
+                },
+                {
+                    "frame": 20,
+                    "seconds": 0.39999985694885256,
+                    "distance": 3.99993896484375,
+                    "screenX": 580.59716796875,
+                    "screenY": 474.5085754394531
+                },
+                {
+                    "frame": 21,
+                    "seconds": 0.4199998378753662,
+                    "distance": 4.1999359130859379,
+                    "screenX": 590.837158203125,
+                    "screenY": 474.508544921875
+                },
+                {
+                    "frame": 22,
+                    "seconds": 0.43999984860420229,
+                    "distance": 4.399932861328125,
+                    "screenX": 601.0765380859375,
+                    "screenY": 474.50848388671877
+                },
+                {
+                    "frame": 23,
+                    "seconds": 0.45999982953071597,
+                    "distance": 4.5999298095703129,
+                    "screenX": 611.3165893554688,
+                    "screenY": 474.50848388671877
+                },
+                {
+                    "frame": 24,
+                    "seconds": 0.479999840259552,
+                    "distance": 4.7999267578125,
+                    "screenX": 621.5565795898438,
+                    "screenY": 474.5084228515625
+                },
+                {
+                    "frame": 25,
+                    "seconds": 0.4999998211860657,
+                    "distance": 4.9999237060546879,
+                    "screenX": 631.796630859375,
+                    "screenY": 474.5084228515625
+                },
+                {
+                    "frame": 26,
+                    "seconds": 0.5199998021125794,
+                    "distance": 5.199920654296875,
+                    "screenX": 642.0360107421875,
+                    "screenY": 474.5083923339844
+                },
+                {
+                    "frame": 27,
+                    "seconds": 0.539999783039093,
+                    "distance": 5.3999176025390629,
+                    "screenX": 652.2760009765625,
+                    "screenY": 474.5083923339844
+                },
+                {
+                    "frame": 28,
+                    "seconds": 0.5599998235702515,
+                    "distance": 5.59991455078125,
+                    "screenX": 662.5160522460938,
+                    "screenY": 474.50836181640627
+                },
+                {
+                    "frame": 29,
+                    "seconds": 0.5799998044967651,
+                    "distance": 5.7999114990234379,
+                    "screenX": 672.7560424804688,
+                    "screenY": 474.50830078125
+                },
+                {
+                    "frame": 30,
+                    "seconds": 0.5999997854232788,
+                    "distance": 5.999908447265625,
+                    "screenX": 682.9954223632813,
+                    "screenY": 474.50830078125
+                },
+                {
+                    "frame": 31,
+                    "seconds": 0.6199997663497925,
+                    "distance": 6.1999053955078129,
+                    "screenX": 693.2354736328125,
+                    "screenY": 474.50823974609377
+                },
+                {
+                    "frame": 32,
+                    "seconds": 0.6399997472763062,
+                    "distance": 6.39990234375,
+                    "screenX": 703.4754638671875,
+                    "screenY": 474.50823974609377
+                },
+                {
+                    "frame": 33,
+                    "seconds": 0.6599997878074646,
+                    "distance": 6.5998992919921879,
+                    "screenX": 713.71484375,
+                    "screenY": 474.5082092285156
+                },
+                {
+                    "frame": 34,
+                    "seconds": 0.6799997687339783,
+                    "distance": 6.799896240234375,
+                    "screenX": 723.9548950195313,
+                    "screenY": 474.5082092285156
+                },
+                {
+                    "frame": 35,
+                    "seconds": 0.6999997496604919,
+                    "distance": 6.9998931884765629,
+                    "screenX": 734.1948852539063,
+                    "screenY": 474.5081787109375
+                },
+                {
+                    "frame": 36,
+                    "seconds": 0.7199997305870056,
+                    "distance": 7.19989013671875,
+                    "screenX": 744.4349365234375,
+                    "screenY": 474.50811767578127
+                },
+                {
+                    "frame": 37,
+                    "seconds": 0.7399997115135193,
+                    "distance": 7.3998870849609379,
+                    "screenX": 754.67431640625,
+                    "screenY": 474.50811767578127
+                },
+                {
+                    "frame": 38,
+                    "seconds": 0.7599997520446777,
+                    "distance": 7.599884033203125,
+                    "screenX": 764.914306640625,
+                    "screenY": 474.508056640625
+                },
+                {
+                    "frame": 39,
+                    "seconds": 0.7799997329711914,
+                    "distance": 7.7998809814453129,
+                    "screenX": 775.1543579101563,
+                    "screenY": 474.508056640625
+                },
+                {
+                    "frame": 40,
+                    "seconds": 0.7999997138977051,
+                    "distance": 7.9998779296875,
+                    "screenX": 785.3943481445313,
+                    "screenY": 474.5080261230469
+                },
+                {
+                    "frame": 41,
+                    "seconds": 0.8199996948242188,
+                    "distance": 8.199874877929688,
+                    "screenX": 795.6337280273438,
+                    "screenY": 474.5080261230469
+                },
+                {
+                    "frame": 42,
+                    "seconds": 0.8399996757507324,
+                    "distance": 8.399871826171875,
+                    "screenX": 805.873779296875,
+                    "screenY": 474.50799560546877
+                },
+                {
+                    "frame": 43,
+                    "seconds": 0.8599997162818909,
+                    "distance": 8.599868774414063,
+                    "screenX": 816.11376953125,
+                    "screenY": 474.5079345703125
+                },
+                {
+                    "frame": 44,
+                    "seconds": 0.8799996972084045,
+                    "distance": 8.79986572265625,
+                    "screenX": 826.3531494140625,
+                    "screenY": 474.5079345703125
+                },
+                {
+                    "frame": 45,
+                    "seconds": 0.8999996781349182,
+                    "distance": 8.999862670898438,
+                    "screenX": 836.5932006835938,
+                    "screenY": 474.50787353515627
+                },
+                {
+                    "frame": 46,
+                    "seconds": 0.9199996590614319,
+                    "distance": 9.199859619140625,
+                    "screenX": 846.8331909179688,
+                    "screenY": 474.50787353515627
+                },
+                {
+                    "frame": 47,
+                    "seconds": 0.9399996399879456,
+                    "distance": 9.399856567382813,
+                    "screenX": 857.0732421875,
+                    "screenY": 474.5078430175781
+                },
+                {
+                    "frame": 48,
+                    "seconds": 0.959999680519104,
+                    "distance": 9.599853515625,
+                    "screenX": 867.3126220703125,
+                    "screenY": 474.5078430175781
+                },
+                {
+                    "frame": 49,
+                    "seconds": 0.9799996614456177,
+                    "distance": 9.799850463867188,
+                    "screenX": 877.5526123046875,
+                    "screenY": 474.5078125
+                },
+                {
+                    "frame": 50,
+                    "seconds": 0.9999996423721314,
+                    "distance": 9.999847412109375,
+                    "screenX": 887.7926635742188,
+                    "screenY": 474.50775146484377
+                }
+            ]
+        },
+        {
+            "name": "after",
+            "speed": 12.0,
+            "hp": 5.0,
+            "maximum": 8.0,
+            "attackInterval": 0.75,
+            "distance": 12.000274658203125,
+            "elapsed": 0.9999996423721314,
+            "dashDistance": 3.199951171875,
+            "frames": [
+                {
+                    "frame": 0,
+                    "seconds": 0.0,
+                    "distance": 0.0,
+                    "screenX": 375.80059814453127,
+                    "screenY": 474.50909423828127
+                },
+                {
+                    "frame": 1,
+                    "seconds": 0.019999992102384568,
+                    "distance": 0.2400054931640625,
+                    "screenX": 388.0885009765625,
+                    "screenY": 474.509033203125
+                },
+                {
+                    "frame": 2,
+                    "seconds": 0.039999984204769137,
+                    "distance": 0.480010986328125,
+                    "screenX": 400.3770446777344,
+                    "screenY": 474.509033203125
+                },
+                {
+                    "frame": 3,
+                    "seconds": 0.059999980032444,
+                    "distance": 0.7200164794921875,
+                    "screenX": 412.6649475097656,
+                    "screenY": 474.50897216796877
+                },
+                {
+                    "frame": 4,
+                    "seconds": 0.07999996840953827,
+                    "distance": 0.96002197265625,
+                    "screenX": 424.9534912109375,
+                    "screenY": 474.5089416503906
+                },
+                {
+                    "frame": 5,
+                    "seconds": 0.09999996423721314,
+                    "distance": 1.2000274658203126,
+                    "screenX": 437.24139404296877,
+                    "screenY": 474.5089416503906
+                },
+                {
+                    "frame": 6,
+                    "seconds": 0.119999960064888,
+                    "distance": 1.440032958984375,
+                    "screenX": 449.5299377441406,
+                    "screenY": 474.5089111328125
+                },
+                {
+                    "frame": 7,
+                    "seconds": 0.13999995589256288,
+                    "distance": 1.6800384521484376,
+                    "screenX": 461.8184814453125,
+                    "screenY": 474.5089111328125
+                },
+                {
+                    "frame": 8,
+                    "seconds": 0.15999993681907655,
+                    "distance": 1.9200439453125,
+                    "screenX": 474.10638427734377,
+                    "screenY": 474.50885009765627
+                },
+                {
+                    "frame": 9,
+                    "seconds": 0.1799999326467514,
+                    "distance": 2.1600494384765627,
+                    "screenX": 486.3949279785156,
+                    "screenY": 474.50885009765627
+                },
+                {
+                    "frame": 10,
+                    "seconds": 0.19999992847442628,
+                    "distance": 2.400054931640625,
+                    "screenX": 498.6828308105469,
+                    "screenY": 474.5087890625
+                },
+                {
+                    "frame": 11,
+                    "seconds": 0.21999992430210114,
+                    "distance": 2.6400604248046877,
+                    "screenX": 510.97137451171877,
+                    "screenY": 474.5087585449219
+                },
+                {
+                    "frame": 12,
+                    "seconds": 0.239999920129776,
+                    "distance": 2.88006591796875,
+                    "screenX": 523.2599487304688,
+                    "screenY": 474.5087585449219
+                },
+                {
+                    "frame": 13,
+                    "seconds": 0.2599999010562897,
+                    "distance": 3.1200714111328127,
+                    "screenX": 535.5478515625,
+                    "screenY": 474.50872802734377
+                },
+                {
+                    "frame": 14,
+                    "seconds": 0.27999991178512576,
+                    "distance": 3.360076904296875,
+                    "screenX": 547.8363647460938,
+                    "screenY": 474.50872802734377
+                },
+                {
+                    "frame": 15,
+                    "seconds": 0.2999998927116394,
+                    "distance": 3.6000823974609377,
+                    "screenX": 560.124267578125,
+                    "screenY": 474.5086669921875
+                },
+                {
+                    "frame": 16,
+                    "seconds": 0.3199998736381531,
+                    "distance": 3.840087890625,
+                    "screenX": 572.412841796875,
+                    "screenY": 474.5086669921875
+                },
+                {
+                    "frame": 17,
+                    "seconds": 0.33999988436698916,
+                    "distance": 4.0800933837890629,
+                    "screenX": 584.7013549804688,
+                    "screenY": 474.50860595703127
+                },
+                {
+                    "frame": 18,
+                    "seconds": 0.3599998652935028,
+                    "distance": 4.320098876953125,
+                    "screenX": 596.9892578125,
+                    "screenY": 474.50860595703127
+                },
+                {
+                    "frame": 19,
+                    "seconds": 0.37999987602233889,
+                    "distance": 4.5601043701171879,
+                    "screenX": 609.27783203125,
+                    "screenY": 474.5085754394531
+                },
+                {
+                    "frame": 20,
+                    "seconds": 0.39999985694885256,
+                    "distance": 4.80010986328125,
+                    "screenX": 621.5657348632813,
+                    "screenY": 474.5085754394531
+                },
+                {
+                    "frame": 21,
+                    "seconds": 0.4199998378753662,
+                    "distance": 5.0401153564453129,
+                    "screenX": 633.854248046875,
+                    "screenY": 474.508544921875
+                },
+                {
+                    "frame": 22,
+                    "seconds": 0.43999984860420229,
+                    "distance": 5.280120849609375,
+                    "screenX": 646.1421508789063,
+                    "screenY": 474.50848388671877
+                },
+                {
+                    "frame": 23,
+                    "seconds": 0.45999982953071597,
+                    "distance": 5.5201263427734379,
+                    "screenX": 658.4307250976563,
+                    "screenY": 474.50848388671877
+                },
+                {
+                    "frame": 24,
+                    "seconds": 0.479999840259552,
+                    "distance": 5.7601318359375,
+                    "screenX": 670.71923828125,
+                    "screenY": 474.5084228515625
+                },
+                {
+                    "frame": 25,
+                    "seconds": 0.4999998211860657,
+                    "distance": 6.0001373291015629,
+                    "screenX": 683.0071411132813,
+                    "screenY": 474.5084228515625
+                },
+                {
+                    "frame": 26,
+                    "seconds": 0.5199998021125794,
+                    "distance": 6.240142822265625,
+                    "screenX": 695.2957153320313,
+                    "screenY": 474.5083923339844
+                },
+                {
+                    "frame": 27,
+                    "seconds": 0.539999783039093,
+                    "distance": 6.4801483154296879,
+                    "screenX": 707.5836181640625,
+                    "screenY": 474.5083923339844
+                },
+                {
+                    "frame": 28,
+                    "seconds": 0.5599998235702515,
+                    "distance": 6.72015380859375,
+                    "screenX": 719.8721923828125,
+                    "screenY": 474.50836181640627
+                },
+                {
+                    "frame": 29,
+                    "seconds": 0.5799998044967651,
+                    "distance": 6.9601593017578129,
+                    "screenX": 732.1607055664063,
+                    "screenY": 474.50830078125
+                },
+                {
+                    "frame": 30,
+                    "seconds": 0.5999997854232788,
+                    "distance": 7.200164794921875,
+                    "screenX": 744.4486083984375,
+                    "screenY": 474.50830078125
+                },
+                {
+                    "frame": 31,
+                    "seconds": 0.6199997663497925,
+                    "distance": 7.4401702880859379,
+                    "screenX": 756.7371826171875,
+                    "screenY": 474.50823974609377
+                },
+                {
+                    "frame": 32,
+                    "seconds": 0.6399997472763062,
+                    "distance": 7.68017578125,
+                    "screenX": 769.0250854492188,
+                    "screenY": 474.50823974609377
+                },
+                {
+                    "frame": 33,
+                    "seconds": 0.6599997878074646,
+                    "distance": 7.9201812744140629,
+                    "screenX": 781.3135986328125,
+                    "screenY": 474.5082092285156
+                },
+                {
+                    "frame": 34,
+                    "seconds": 0.6799997687339783,
+                    "distance": 8.160186767578125,
+                    "screenX": 793.6021728515625,
+                    "screenY": 474.5082092285156
+                },
+                {
+                    "frame": 35,
+                    "seconds": 0.6999997496604919,
+                    "distance": 8.400192260742188,
+                    "screenX": 805.8900756835938,
+                    "screenY": 474.5081787109375
+                },
+                {
+                    "frame": 36,
+                    "seconds": 0.7199997305870056,
+                    "distance": 8.64019775390625,
+                    "screenX": 818.1785888671875,
+                    "screenY": 474.50811767578127
+                },
+                {
+                    "frame": 37,
+                    "seconds": 0.7399997115135193,
+                    "distance": 8.880203247070313,
+                    "screenX": 830.4664916992188,
+                    "screenY": 474.50811767578127
+                },
+                {
+                    "frame": 38,
+                    "seconds": 0.7599997520446777,
+                    "distance": 9.120208740234375,
+                    "screenX": 842.7550659179688,
+                    "screenY": 474.508056640625
+                },
+                {
+                    "frame": 39,
+                    "seconds": 0.7799997329711914,
+                    "distance": 9.360214233398438,
+                    "screenX": 855.04296875,
+                    "screenY": 474.508056640625
+                },
+                {
+                    "frame": 40,
+                    "seconds": 0.7999997138977051,
+                    "distance": 9.6002197265625,
+                    "screenX": 867.3314819335938,
+                    "screenY": 474.5080261230469
+                },
+                {
+                    "frame": 41,
+                    "seconds": 0.8199996948242188,
+                    "distance": 9.840225219726563,
+                    "screenX": 879.6200561523438,
+                    "screenY": 474.5080261230469
+                },
+                {
+                    "frame": 42,
+                    "seconds": 0.8399996757507324,
+                    "distance": 10.080230712890625,
+                    "screenX": 891.907958984375,
+                    "screenY": 474.50799560546877
+                },
+                {
+                    "frame": 43,
+                    "seconds": 0.8599997162818909,
+                    "distance": 10.320236206054688,
+                    "screenX": 904.1964721679688,
+                    "screenY": 474.5079345703125
+                },
+                {
+                    "frame": 44,
+                    "seconds": 0.8799996972084045,
+                    "distance": 10.56024169921875,
+                    "screenX": 916.484375,
+                    "screenY": 474.5079345703125
+                },
+                {
+                    "frame": 45,
+                    "seconds": 0.8999996781349182,
+                    "distance": 10.800247192382813,
+                    "screenX": 928.77294921875,
+                    "screenY": 474.50787353515627
+                },
+                {
+                    "frame": 46,
+                    "seconds": 0.9199996590614319,
+                    "distance": 11.040252685546875,
+                    "screenX": 941.0614624023438,
+                    "screenY": 474.50787353515627
+                },
+                {
+                    "frame": 47,
+                    "seconds": 0.9399996399879456,
+                    "distance": 11.280258178710938,
+                    "screenX": 953.349365234375,
+                    "screenY": 474.5078430175781
+                },
+                {
+                    "frame": 48,
+                    "seconds": 0.959999680519104,
+                    "distance": 11.520263671875,
+                    "screenX": 965.637939453125,
+                    "screenY": 474.5078430175781
+                },
+                {
+                    "frame": 49,
+                    "seconds": 0.9799996614456177,
+                    "distance": 11.760269165039063,
+                    "screenX": 977.9258422851563,
+                    "screenY": 474.5078125
+                },
+                {
+                    "frame": 50,
+                    "seconds": 0.9999996423721314,
+                    "distance": 12.000274658203125,
+                    "screenX": 990.2144165039063,
+                    "screenY": 474.50775146484377
+                }
+            ]
+        }
+    ],
+    "firstWalkingStepWithItem": 12.000279426574707,
+    "previousWalkingStep": 9.99985122680664,
+    "restoredWalkingSpeeds": [
+        12.000279426574707,
+        12.000279426574707
+    ]
+}

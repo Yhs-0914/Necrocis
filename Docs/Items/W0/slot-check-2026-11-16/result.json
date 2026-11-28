@@ -1,0 +1,24 @@
+{
+  "dateKST": "2026-11-16",
+  "result": "PASS",
+  "runner": "NecrocisEditor.MeetingBalanceChecks.Run",
+  "project": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w0-final-unity",
+  "assertions": 145,
+  "unlimitedSlots": {
+    "codeMaxItemSlots": "int.MaxValue",
+    "codeIsFull": false,
+    "repeatedAcquisitions": 12,
+    "totalAcquiredBeforeCapture": 18,
+    "restoredEntries": 18,
+    "source": "Assets/_Project/Editor/MeetingBalanceChecks.cs:39-61",
+    "uiBuildsAllOwnedCards": true,
+    "rewardOfferCountIsNotCapacity": true
+  },
+  "scope": "Existing Unity editor/runtime object checks; no scene combat or visual UI check.",
+  "compileErrors": [],
+  "managedExceptions": [],
+  "engineErrors": [
+    "[Licensing::Module] Error: Access token is unavailable; failed to update"
+  ],
+  "gameCodeChanged": false
+}

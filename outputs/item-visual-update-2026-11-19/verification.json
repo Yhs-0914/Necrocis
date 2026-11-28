@@ -1,0 +1,25 @@
+{
+  "unity": "6000.3.9f1",
+  "suites": {
+    "acid": 14129,
+    "bleed": 823,
+    "shield": 1109,
+    "slow": 13950,
+    "sustained": 157,
+    "split-visual": 141,
+    "split-combat": 1900,
+    "reflection": 576,
+    "roster": 1064
+  },
+  "monsterDefinitions": 30,
+  "targets": 41,
+  "bleedCases": 123,
+  "beamAlpha": [
+    0.2,
+    0.31
+  ],
+  "slowVisual": "one world-space wake along the actual path, 1.1 s lifetime",
+  "shieldBlinkHz": 1.5,
+  "shieldFractionThreshold": 0.5,
+  "session": "controlled Unity Play Mode and Metal/URP captures"
+}

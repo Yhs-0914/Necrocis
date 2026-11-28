@@ -11,14 +11,12 @@ namespace Necrocis
     {
         private const string ImpactPoolName = "CombatVfx.Impact";
         private const string MeleeArcPoolName = "CombatVfx.MeleeArc";
-        private const string ItemPickupPoolName = "CombatVfx.ItemPickup";
         private const string LevelUpPoolName = "CombatVfx.LevelUp";
         private const string JobChangePoolName = "CombatVfx.JobChange";
         private const string BossEncounterPoolName = "CombatVfx.BossEncounter.V3";
 
         private static readonly Func<GameObject> CreateImpactFunc = CombatImpactVfx.CreateObject;
         private static readonly Func<GameObject> CreateMeleeArcFunc = MeleeArcVfx.CreateObject;
-        private static readonly Func<GameObject> CreateItemPickupFunc = ItemPickupVfx.CreateObject;
         private static readonly Func<GameObject> CreateLevelUpFunc = LevelUpVfx.CreateObject;
         private static readonly Func<GameObject> CreateJobChangeFunc = JobChangeVfx.CreateObject;
         private static readonly Func<GameObject> CreateBossEncounterFunc = BossEncounterVfx.CreateObject;
@@ -55,6 +53,9 @@ namespace Necrocis
         }
 
         public static void PlayEnemyHit(EnemyController enemy, float damage, bool lethal)
+            => PlayEnemyHit(enemy, damage, lethal, bodyFlashOnly: false);
+
+        internal static void PlayEnemyHit(EnemyController enemy, float damage, bool lethal, bool bodyFlashOnly)
         {
             if (enemy == null || !TryGetVisualContext(enemy.transform, out Vector3 center, out float targetScale))
             {
@@ -72,6 +73,9 @@ namespace Necrocis
             {
                 return;
             }
+
+            if (damage > 0f) AddCameraShake(lethal ? 0.16f : 0.045f, lethal ? 0.22f : 0.09f);
+            if (bodyFlashOnly && !lethal) return;
 
             Vector3 direction = Vector3.zero;
             PlayerController player = PlayerController.Instance;
@@ -94,8 +98,6 @@ namespace Necrocis
                 lethal ? 0.46f : 0.25f,
                 lethal,
                 0.78f);
-
-            AddCameraShake(lethal ? 0.16f : 0.045f, lethal ? 0.22f : 0.09f);
         }
 
         public static void PlayPlayerHit(Transform player, Vector3 sourcePosition, float damage, bool lethal)
@@ -156,6 +158,9 @@ namespace Necrocis
         }
 
         public static void PlayRangedMuzzle(Vector3 origin, Vector3 direction)
+            => PlayRangedMuzzle(origin, direction, null);
+
+        internal static void PlayRangedMuzzle(Vector3 origin, Vector3 direction, SpriteRenderer body)
         {
             SpawnImpact(
                 origin,
@@ -167,7 +172,8 @@ namespace Necrocis
                 2,
                 0.19f,
                 true,
-                0.94f);
+                0.94f,
+                body);
         }
 
         public static void PlayProjectileImpact(Vector3 position, Vector3 direction)
@@ -183,6 +189,11 @@ namespace Necrocis
                 0.17f,
                 false,
                 0.9f);
+        }
+
+        public static void PlayWallReflection(Vector3 contact, Vector3 outgoing)
+        {
+            SpawnImpact(contact, outgoing, 0.35f, BoneWhite, WarmCell, 4, 0, 0.15f, true, 0.9f);
         }
 
         public static void PlayHostileProjectileImpact(Vector3 position, Vector3 direction)
@@ -225,47 +236,6 @@ namespace Necrocis
                 0.22f,
                 true,
                 0.88f);
-        }
-
-        public static void PlayItemPickup(
-            Vector3 visualPosition,
-            Transform collector,
-            PlayerItemCategory category)
-        {
-            if (collector == null || !IsNearView(visualPosition))
-            {
-                return;
-            }
-
-            Color primary = GetItemCategoryColor(category);
-            Color accent = Color.Lerp(primary, BoneWhite, 0.72f);
-            Vector3 collectorCenter = collector.position + Vector3.up * 0.7f;
-            float collectorScale = 1f;
-            if (TryGetPlayerPresentationContext(
-                    collector,
-                    out _,
-                    out Vector3 presentationCenter,
-                    out float presentationScale))
-            {
-                collectorCenter = presentationCenter;
-                collectorScale = presentationScale;
-            }
-
-            GameObject pickupObject = RuntimePool.Acquire(ItemPickupPoolName, CreateItemPickupFunc);
-            if (pickupObject != null && pickupObject.TryGetComponent(out ItemPickupVfx pickupVfx))
-            {
-                pickupVfx.Show(
-                    visualPosition,
-                    collector,
-                    collectorCenter,
-                    primary,
-                    accent,
-                    collectorScale);
-            }
-            else
-            {
-                RuntimePool.Release(pickupObject);
-            }
         }
 
         public static void PlayLevelUp(Transform player)
@@ -412,7 +382,8 @@ namespace Necrocis
             int mist,
             float duration,
             bool ring,
-            float directionalBias)
+            float directionalBias,
+            SpriteRenderer muzzleBody = null)
         {
             if (!IsNearView(position))
             {
@@ -436,7 +407,8 @@ namespace Necrocis
                 mist,
                 duration,
                 ring,
-                directionalBias);
+                directionalBias,
+                muzzleBody);
         }
 
         private static bool TryGetVisualContext(Transform target, out Vector3 center, out float scale)
@@ -727,21 +699,6 @@ namespace Necrocis
                 && viewport.x <= 0.92f
                 && viewport.y >= 0.1f
                 && viewport.y <= 0.9f;
-        }
-
-        private static Color GetItemCategoryColor(PlayerItemCategory category)
-        {
-            return category switch
-            {
-                PlayerItemCategory.AttackStyle => new Color(1f, 0.28f, 0.08f, 0.95f),
-                PlayerItemCategory.HighRiskHighReturn => new Color(0.76f, 0.08f, 0.62f, 0.95f),
-                PlayerItemCategory.SurvivalDefense => new Color(0.18f, 0.88f, 0.92f, 0.95f),
-                PlayerItemCategory.SummonPet => new Color(0.28f, 0.92f, 0.42f, 0.95f),
-                PlayerItemCategory.ChainClear => new Color(0.32f, 0.56f, 1f, 0.95f),
-                PlayerItemCategory.BossSpecialized => new Color(1f, 0.72f, 0.12f, 0.98f),
-                PlayerItemCategory.FunRandom => new Color(1f, 0.24f, 0.78f, 0.95f),
-                _ => new Color(0.96f, 0.08f, 0.2f, 0.95f)
-            };
         }
 
         private static void AddCameraShake(float strength, float duration)

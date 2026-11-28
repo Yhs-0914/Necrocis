@@ -8,13 +8,16 @@ namespace Necrocis
     {
         private static long nextId;
         public readonly long Id=Interlocked.Increment(ref nextId);
-        private float stoppedAt,pausedTime;
+        private double stoppedAt,pausedTime;
+        public uint CombatPhase { get; private set; }
+        public void BeginCombatPhase() { unchecked { CombatPhase++; } }
         public bool IsSuspended {get;private set;}
         public bool IsRetired {get;private set;}
         private HealthDeltaAccumulator ledger;
-        public float Clock(float now)=>(IsSuspended?stoppedAt:now)-pausedTime;
-        public void Suspend(float now){if(IsRetired)throw new InvalidOperationException("Retired enemy life.");if(!IsSuspended){stoppedAt=now;IsSuspended=true;}}
-        public void Resume(float now){if(IsRetired)throw new InvalidOperationException("Retired enemy life.");if(IsSuspended){pausedTime+=Math.Max(0,now-stoppedAt);IsSuspended=false;}}
+        public float Clock(float now) => (float)ActiveTime(now);
+        public double ActiveTime(double now) => (IsSuspended ? stoppedAt : now) - pausedTime;
+        public void Suspend(double now){if(IsRetired)throw new InvalidOperationException("Retired enemy life.");if(!IsSuspended){stoppedAt=now;IsSuspended=true;}}
+        public void Resume(double now){if(IsRetired)throw new InvalidOperationException("Retired enemy life.");if(IsSuspended){pausedTime+=Math.Max(0,now-stoppedAt);IsSuspended=false;}}
         public void BindLedger(HealthDeltaAccumulator value)=>ledger=value;
         public void RemoveHealthSource(HealthEffectSource source)=>ledger?.RemoveSource(source);
         public void Retire(){IsRetired=true;ledger=null;}

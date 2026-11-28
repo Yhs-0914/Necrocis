@@ -1,0 +1,32 @@
+{
+    "status": "FAIL",
+    "failure": "System.InvalidOperationException: quarter-HP step 1 reflected amount expected=0 actual=0.1875\n  at NecrocisEditor.ReflectionDamageChecks.Check (System.Boolean value, System.String message) [0x0001a] in /Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first/Assets/_Project/Editor/W0/ReflectionDamageChecks.cs:458 \n  at NecrocisEditor.ReflectionDamageChecks.Equal (System.Single expected, System.Single actual, System.String label) [0x00000] in /Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first/Assets/_Project/Editor/W0/ReflectionDamageChecks.cs:460 \n  at NecrocisEditor.ReflectionDamageChecks.Hit (NecrocisEditor.ReflectionDamageChecks+Target target, System.Single amount, System.Single expectedLoss, System.Single expectedReflection, System.String label, System.Boolean endProtection, System.Boolean compareFinalHealth) [0x000a5] in /Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first/Assets/_Project/Editor/W0/ReflectionDamageChecks.cs:416 \n  at NecrocisEditor.ReflectionDamageChecks.CheckFractional () [0x00051] in /Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first/Assets/_Project/Editor/W0/ReflectionDamageChecks.cs:181 \n  at NecrocisEditor.ReflectionDamageChecks.ExecuteChecks (Necrocis.PlayerController actualPlayer) [0x000ff] in /Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first/Assets/_Project/Editor/W0/ReflectionDamageChecks.cs:161 \n  at NecrocisEditor.ReflectionDamageChecks.Tick () [0x0020c] in /Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first/Assets/_Project/Editor/W0/ReflectionDamageChecks.cs:110 ",
+    "unityVersion": "6000.3.9f1",
+    "projectRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+    "saveRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first/tmp/reflection-saves-8f45015b47aa40f3bd0454b7015bdfb6",
+    "scope": "Actual isolated MainMenu-to-Hub reflection checks. Real committed HP loss is authoritative; no visual approval. Shield restoration seeds valid state; timer duration is not retested.",
+    "menuFrame": 6,
+    "hubFrame": 4642,
+    "finalFrame": 4672,
+    "scenarios": 0,
+    "acquisitionOrders": 0,
+    "headless": true,
+    "checks": [
+        "actual MainMenu scene is active",
+        "fresh isolated save has no continue slot",
+        "New Game opens difficulty selection",
+        "Hub advances at least 30 frames",
+        "exactly one active player",
+        "Normal session restoration completed",
+        "actual Hub damage and item bindings exist",
+        "fresh Hub inventory is empty",
+        "canonical reflection description is unchanged",
+        "actual Hub reflection ratio remains 75 percent",
+        "acquire reflective_skin reason=None",
+        "quarter-HP step 1 accepted",
+        "quarter-HP step 1 committed HP loss expected=0 actual=0",
+        "quarter-HP step 1 current HP expected=10 actual=10"
+    ],
+    "hits": [],
+    "consoleErrors": []
+}

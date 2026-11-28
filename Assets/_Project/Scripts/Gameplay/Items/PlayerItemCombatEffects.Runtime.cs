@@ -24,6 +24,7 @@ namespace Necrocis
         private ItemCombatQueries Queries {get{EnsureExecutors();return queries;}}
         IItemCombatSettings IItemCombatHost.Settings=>this;
         Transform IItemCombatHost.Transform=>transform;
+        SavedItemStateData IItemCombatHost.TakeRestoringItemState(string id) => itemManager?.TakeRestoringItemState(id);
         bool IItemCombatHost.RunRevivalUsed { get => itemManager != null && itemManager.SplitRegenerationUsedForRun; set { if (itemManager != null) itemManager.SplitRegenerationUsedForRun = value; } }
         bool IItemCombatHost.HasStatsOwner=>playerStats!=null;
         bool IItemCombatHost.HasManagedStatsOwner=>!ReferenceEquals(playerStats,null);
@@ -61,17 +62,24 @@ namespace Necrocis
             }
         }
         void IItemCombatHost.SleepEmptyInventory(){disablingForEmptyInventory=true;enabled=false;}
+        double? IItemCombatHost.LastActiveChannelPulse => GetComponent<PlayerAttack>()?.LastActiveChannelPulse;
+        double IItemCombatHost.CombatDeadline() => CombatDeadline();
+        void IItemCombatHost.SyncCombatRecovery() => SyncCombatRecovery();
         void IItemCombatHost.Heal(float amount,HealthEffectSource source)=>playerStats.Heal(amount,source);
         void IItemCombatHost.TakeDamage(float amount,HealthEffectSource source)=>playerStats.TakeDamage(amount,source);
-        void IItemCombatHost.ApplyBypassDamage(float amount,HealthEffectSource source)
+        void IItemCombatHost.PayHealthCost(float amount,HealthEffectSource source)
         {
             var coordinator=GetComponent<PlayerDamageCoordinator>();
-            if(coordinator!=null)coordinator.ApplyBypassDamage(amount,source);
-            else playerStats.TakeDamage(amount,source);
+            if (coordinator != null) coordinator.PayHealthCost(amount, source);
+            else
+            {
+                var stats = playerStats.RuntimeStats;
+                stats.TryApplyDamage(stats.PreviewDamage(amount, source), out _, isHealthCost: true);
+            }
         }
         Vector3 IItemCombatHost.GetPlayerVisualCenter()=>GetPlayerVisualCenter();
-        void IItemCombatHost.SpawnLineVisual(string name,Vector3 start,Vector3 end,Color first,Color last,float firstWidth,float lastWidth,float duration,string texture,int sorting)
-            =>SpawnLineVisual(name,start,end,first,last,firstWidth,lastWidth,duration,texture,sorting);
+        void IItemCombatHost.PlayOrganTentacleStrike(EnemyController enemy)
+            => OrganTentacleStrikeVisual.Play(enemy, tentacleStrikes);
         void IItemCombatHost.SpawnOverheatExplosionVisual()=>SpawnOverheatExplosionVisual();
         void IItemCombatHost.SpawnTentacleBindVisual(Vector3 position,float duration)=>SpawnTentacleBindVisual(position,duration);
         void IItemCombatHost.ClearPlateletMembraneOutline()=>ClearPlateletMembraneOutline();

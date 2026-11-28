@@ -1,0 +1,17 @@
+[
+  {
+    "id": "dilute_mucosa",
+    "asset": "Assets/Resources/ItemIcons/dilute_mucosa.png",
+    "sha256": "28454f7db84dcd74dce7810e86e9b869e5dba71d1b16a4ece49a868c0cac461d"
+  },
+  {
+    "id": "toxic_mucosa",
+    "asset": "Assets/_Project/Art/Images/Item/Icon/toxic_mucosa.png",
+    "sha256": "204f41250ee8283328410cb9b4f49f8f71c809ad62477fd5989d97a8e8e17d0c"
+  },
+  {
+    "id": "concentrated_mucosa",
+    "asset": "Assets/Resources/ItemIcons/concentrated_mucosa.png",
+    "sha256": "faad053eedcbaf567fa8fe541e796328c5a64ed3183946ffcc5c4277be64f689"
+  }
+]

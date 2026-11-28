@@ -1,0 +1,118 @@
+{
+  "status": "PASS",
+  "dateKST": "2026-11-26",
+  "unity": "6000.3.9f1",
+  "itemNumber": 52,
+  "id": "overheated_organ",
+  "dedicatedAssertions": 542,
+  "acquisitionOrders": 48,
+  "normalSlotRestores": 6,
+  "fieldAssertions": 60,
+  "measuredField": {
+    "baseline": {
+      "firstToTenthSeconds": 6.9,
+      "frontHpLost": 400.0,
+      "withinBurstHpLost": 0.0,
+      "outsideBurstHpLost": 0.0,
+      "ownHpSpent": 0.0,
+      "capturedFrames": 233
+    },
+    "heat": {
+      "firstToTenthSeconds": 5.467,
+      "frontHpLost": 400.0,
+      "withinBurstHpLost": 60.0,
+      "outsideBurstHpLost": 0.0,
+      "ownHpSpent": 1.0,
+      "capturedFrames": 190
+    },
+    "beam": {
+      "firstToTenthSeconds": 5.268,
+      "frontHpLost": 280.0,
+      "withinBurstHpLost": 60.0,
+      "outsideBurstHpLost": 0.0,
+      "ownHpSpent": 1.0,
+      "capturedFrames": 185
+    }
+  },
+  "movementGaps": [
+    "walk 1.200s, 12.40m, stacks=2",
+    "walk 1.367s, 14.00m, stacks=2",
+    "walk 1.433s, 14.60m, stacks=1",
+    "walk 1.600s, 16.40m, stacks=1",
+    "dash 1.233s, 14.40m, stacks=2"
+  ],
+  "cardLayout": {
+    "1366x768": {
+      "lines": 2,
+      "leastSideMargin": 89.42782592773438,
+      "rewardCards": 1,
+      "inventoryCards": 1
+    },
+    "1920x1080": {
+      "lines": 2,
+      "leastSideMargin": 87.0,
+      "rewardCards": 1,
+      "inventoryCards": 1
+    }
+  },
+  "regressionChecks": {
+    "beam-combat": 4642,
+    "description": 336,
+    "explosive049": 591,
+    "health": 1156,
+    "hub-runtime": 27,
+    "piercing-combat": 850,
+    "proliferation050": 872,
+    "recovery": 516,
+    "reflection": 576,
+    "shield": 1055,
+    "split-combat": 1900,
+    "sustained": 126,
+    "wall": 1505,
+    "items": 122
+  },
+  "serializedBalanceChecks": 206,
+  "sourceMathChecks": 6216,
+  "parserChecks": 57,
+  "staticNumericDifferences": 0,
+  "hubDefaultDifferences": 0,
+  "fallbackDefaultDifferences": 0,
+  "sourceSHA256": {
+    "Assets/_Project/Scripts/Core/Contracts/SaveModels.cs": "be0bf62d92af7336249013955988eb158e72b07c892ce4b7507789983cdfbe05",
+    "Assets/_Project/Scripts/Core/Stats/CharacterStats.cs": "b6c8ad1b9ebe3ba0c113d9053e559c5411d3babef040410bd977d123a87d9d34",
+    "Assets/_Project/Scripts/Gameplay/Effects/OverheatBurstVisual.cs": "7f99840ec57eda41f5718b45a38c42152f6244909040b00a57537c9be0650071",
+    "Assets/_Project/Scripts/Gameplay/Effects/OverheatBurstVisual.cs.meta": "66d32a65d3e37b29f3090fdd7a149956941c0bb03d788df25226107ceb998b81",
+    "Assets/_Project/Scripts/Gameplay/Player/Runtime/PlayerDamageCoordinator.cs": "fbac6adc577581571549369f5a3d319095bf1c43d6069ae90cb5c10b4e66969d",
+    "Assets/_Project/Scripts/Gameplay/Player/Combat/PlayerAttack.cs": "c6bd7761353ff9a8333c8ced01c62ea46a88f10dac16b64faad4a12c5fa3efea",
+    "Assets/_Project/Scripts/Gameplay/Items/OverheatItemRuntime.cs": "35de8232e447e9bb6fe4973ac2eb1eda41784530ba03aaef8bbfb0186fb04f8e",
+    "Assets/_Project/Scripts/Gameplay/Items/OverheatItemRuntime.cs.meta": "df64c89ccd23d2f2f584a9de0f947185a0d2b3b20c61a8aaa07c512a382927dc",
+    "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemTimedModifiers.cs": "8362c312f3bf4e5017d1918292e9bb560752264b04005c3ef10efd9f5dd4028d",
+    "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemOwnershipTransitions.cs": "93bab8d33bf9f928f3df40f80f5e2144dbc3f6f6d3d38fadc58ba898bcbd2f4b",
+    "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemCombatSettings.cs": "6bfddd949e994718ea2c3fa74ea1d977fe63fb1d4abbdf78c7e83716bab77ece",
+    "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemAttackEffects.cs": "329567d5d5407903a593fb0e1f5f61fed24ed4b0ff44330bcdde91121546e40a",
+    "Assets/_Project/Scripts/Gameplay/Items/Execution/IItemCombatHost.cs": "d500873c44f43fff363c44bee11ebcbb23ab04cfa2b2ae9ac8e769dc2e294ace",
+    "Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.cs": "0765653c739656727b048217519743ed1c4f815a9b9ef27914b6d83ac8e59f9d",
+    "Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.Runtime.cs": "4fbfa78a4673680e69f8aaba9da1e9e69f3344413c63b8c2bff69c5540eaa9d4",
+    "Assets/_Project/Scripts/Gameplay/Items/ItemDefinition.cs": "b900338b8ed2c1ab9e2539670b6358f3a48af34440fb22541b75f04011abdfa1",
+    "Assets/_Project/Art/Images/Item/Icon/overheated_organ.png": "549da3dfeda2e851e184dc3df263cbb41c652711158a44f4986d906658d4d193",
+    "Assets/_Project/Editor/ItemBalanceReviewChecks.cs": "28e8e30ca7b69228508d1d17adc7470cc72c702192f48015614f85fe22d2f89f",
+    "Assets/_Project/Scenes/Hub.unity": "1e9b20edbcea2cc9274bce23ce41aa980c496d4c55be7d96e084ebc88375a7d5",
+    "Assets/_Project/Art/Generated/FinalBoss/FinalBossPlayerFallback.prefab": "9f8f75eede9873b65329b9b9e812ee950f34a5cecfe12a4e75db524ca39bc7a4",
+    "Tools/ItemBaselineUnity/OverheatItemChecks.cs": "76b45d0d3c7de1debbae43e66b4265d5d5205320a05c7065e59d4f399fe27f9e",
+    "Tools/ItemBaselineUnity/OverheatFieldChecks.cs": "b591b6f66689459fc75cb021e1cc0a2cc09add8846f0d534a5d978048cffe926",
+    "Tools/ItemBaselineUnity/SustainedBeamChecks.cs": "375bd1d64375ecf2b11e8d2fad7abefaf140c5135946977a1f92e1ee49ac826b",
+    "Tools/ItemBaselineUnity/RecoveryItemChecks.cs": "1695311d31ba62450a973ddee85dbe32bd00a2d29750a95e3080358dae8b69bc"
+  },
+  "outputSHA256": {
+    "1366x768/inventory.png": "469c2b1a976d3e2a3f3ecd83cd1247e89d2ccbcbfb448bbcb1ed3f50eef4511f",
+    "1366x768/selection.png": "9bbbb2adab49037f72aeb299c7f5e40d04b4b7674f2fff0d88c2f9650e684907",
+    "1920x1080/inventory.png": "baffc4c2887444315913f785bb5bb093ecaf49c43a50aec0c86bfc105f62cbdd",
+    "1920x1080/selection.png": "6e6428296000e958d5ccc2d24445411e16715f78faa40954bb9f0fa6b8daf7e1",
+    "baseline.mp4": "dc90c13d8ffb0cd00a0a23bdbf24e9e7f88b0f8306469cd1716b15dde2b5085d",
+    "beam.mp4": "a03eeb711b56f0ccf6e0e569a3846655251ed0cb0d8e3098bfad6ed9223230e0",
+    "card.png": "bcfdb4140899407307802ba99d78bfb3f4192fbff93b5b21d23e59330196a06c",
+    "heat.mp4": "dd03f5825009045c6c52f4d1bd18507dbcd737eb857ba5dff9b39d2536404dcc",
+    "overheat.gif": "75a1e4f3971fd06d0b009196f9c22af7cfed901c975abb3f997cb11029b1a4ad"
+  },
+  "consoleErrors": []
+}

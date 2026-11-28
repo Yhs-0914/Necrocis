@@ -1,0 +1,686 @@
+{
+    "status": "PASS",
+    "failure": "",
+    "unityVersion": "6000.3.9f1",
+    "projectRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+    "saveRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first/tmp/gambleField-saves-82593e50d09e41fe9e30b8f602d36ef2",
+    "menuFrame": 6,
+    "hubFrame": 281,
+    "finalFrame": 311,
+    "checks": [
+        "actual MainMenu scene is active",
+        "fresh isolated save has no continue slot",
+        "New Game opens difficulty selection",
+        "Hub advances at least 30 frames",
+        "exactly one active player",
+        "Normal session restoration completed",
+        "present 069 on actual terrain",
+        "native 069 reward selected",
+        "ordinary BCell and remaining experience",
+        "native W kill awards normal XP and opens level choices",
+        "native badge and actual stat agree 0",
+        "ordinary BCell and remaining experience",
+        "native W kill awards normal XP and opens level choices",
+        "native badge and actual stat agree 1",
+        "ordinary BCell and remaining experience",
+        "native W kill awards normal XP and opens level choices",
+        "native badge and actual stat agree 2",
+        "open choice and a second entitlement for cold continue",
+        "save actual Intestine checkpoint "
+    ],
+    "consoleErrors": [],
+    "captures": [],
+    "coldOffers": [
+        "MoveSpeed",
+        "AttackPower",
+        "AttackSpeed",
+        "Magic",
+        "MaxHealth"
+    ],
+    "trials": [
+        {
+            "outcome": 0,
+            "nativeExperience": 15,
+            "awardedExperience": 15,
+            "level": 2,
+            "selectedIndex": 3,
+            "stat": "AttackPower",
+            "badge": "x0",
+            "range": "x0 / x1 / x2",
+            "before": 1.0,
+            "after": 1.0,
+            "configured": 1.0,
+            "expected": 1.0,
+            "cardX": 810,
+            "cardY": 209,
+            "cardWidth": 214,
+            "cardHeight": 356
+        },
+        {
+            "outcome": 1,
+            "nativeExperience": 15,
+            "awardedExperience": 15,
+            "level": 3,
+            "selectedIndex": 2,
+            "stat": "AttackPower",
+            "badge": "x1",
+            "range": "x0 / x1 / x2",
+            "before": 1.0,
+            "after": 2.0,
+            "configured": 1.0,
+            "expected": 2.0,
+            "cardX": 577,
+            "cardY": 205,
+            "cardWidth": 214,
+            "cardHeight": 357
+        },
+        {
+            "outcome": 2,
+            "nativeExperience": 15,
+            "awardedExperience": 15,
+            "level": 4,
+            "selectedIndex": 0,
+            "stat": "AttackPower",
+            "badge": "x2",
+            "range": "x0 / x1 / x2",
+            "before": 2.0,
+            "after": 4.0,
+            "configured": 1.0,
+            "expected": 4.0,
+            "cardX": 123,
+            "cardY": 207,
+            "cardWidth": 215,
+            "cardHeight": 357
+        }
+    ],
+    "frames": [
+        {
+            "trial": 0,
+            "level": 1,
+            "xp": 15,
+            "required": 30,
+            "phase": "field"
+        },
+        {
+            "trial": 0,
+            "level": 1,
+            "xp": 15,
+            "required": 30,
+            "phase": "field"
+        },
+        {
+            "trial": 0,
+            "level": 1,
+            "xp": 15,
+            "required": 30,
+            "phase": "field"
+        },
+        {
+            "trial": 0,
+            "level": 1,
+            "xp": 15,
+            "required": 30,
+            "phase": "field"
+        },
+        {
+            "trial": 0,
+            "level": 1,
+            "xp": 15,
+            "required": 30,
+            "phase": "field"
+        },
+        {
+            "trial": 0,
+            "level": 1,
+            "xp": 15,
+            "required": 30,
+            "phase": "field"
+        },
+        {
+            "trial": 0,
+            "level": 1,
+            "xp": 15,
+            "required": 30,
+            "phase": "field"
+        },
+        {
+            "trial": 0,
+            "level": 1,
+            "xp": 15,
+            "required": 30,
+            "phase": "field"
+        },
+        {
+            "trial": 0,
+            "level": 1,
+            "xp": 15,
+            "required": 30,
+            "phase": "field"
+        },
+        {
+            "trial": 0,
+            "level": 2,
+            "xp": 0,
+            "required": 50,
+            "phase": "choices"
+        },
+        {
+            "trial": 0,
+            "level": 2,
+            "xp": 0,
+            "required": 50,
+            "phase": "choices"
+        },
+        {
+            "trial": 0,
+            "level": 2,
+            "xp": 0,
+            "required": 50,
+            "phase": "choices"
+        },
+        {
+            "trial": 0,
+            "level": 2,
+            "xp": 0,
+            "required": 50,
+            "phase": "choices"
+        },
+        {
+            "trial": 0,
+            "level": 2,
+            "xp": 0,
+            "required": 50,
+            "phase": "choices"
+        },
+        {
+            "trial": 0,
+            "level": 2,
+            "xp": 0,
+            "required": 50,
+            "phase": "choices"
+        },
+        {
+            "trial": 0,
+            "level": 2,
+            "xp": 0,
+            "required": 50,
+            "phase": "choices"
+        },
+        {
+            "trial": 0,
+            "level": 2,
+            "xp": 0,
+            "required": 50,
+            "phase": "result"
+        },
+        {
+            "trial": 0,
+            "level": 2,
+            "xp": 0,
+            "required": 50,
+            "phase": "result"
+        },
+        {
+            "trial": 0,
+            "level": 2,
+            "xp": 0,
+            "required": 50,
+            "phase": "result"
+        },
+        {
+            "trial": 0,
+            "level": 2,
+            "xp": 0,
+            "required": 50,
+            "phase": "result"
+        },
+        {
+            "trial": 0,
+            "level": 2,
+            "xp": 0,
+            "required": 50,
+            "phase": "result"
+        },
+        {
+            "trial": 0,
+            "level": 2,
+            "xp": 0,
+            "required": 50,
+            "phase": "result"
+        },
+        {
+            "trial": 0,
+            "level": 2,
+            "xp": 0,
+            "required": 50,
+            "phase": "result"
+        },
+        {
+            "trial": 0,
+            "level": 2,
+            "xp": 0,
+            "required": 50,
+            "phase": "after"
+        },
+        {
+            "trial": 0,
+            "level": 2,
+            "xp": 0,
+            "required": 50,
+            "phase": "after"
+        },
+        {
+            "trial": 0,
+            "level": 2,
+            "xp": 0,
+            "required": 50,
+            "phase": "after"
+        },
+        {
+            "trial": 0,
+            "level": 2,
+            "xp": 0,
+            "required": 50,
+            "phase": "after"
+        },
+        {
+            "trial": 0,
+            "level": 2,
+            "xp": 0,
+            "required": 50,
+            "phase": "after"
+        },
+        {
+            "trial": 1,
+            "level": 2,
+            "xp": 35,
+            "required": 50,
+            "phase": "field"
+        },
+        {
+            "trial": 1,
+            "level": 2,
+            "xp": 35,
+            "required": 50,
+            "phase": "field"
+        },
+        {
+            "trial": 1,
+            "level": 2,
+            "xp": 35,
+            "required": 50,
+            "phase": "field"
+        },
+        {
+            "trial": 1,
+            "level": 2,
+            "xp": 35,
+            "required": 50,
+            "phase": "field"
+        },
+        {
+            "trial": 1,
+            "level": 2,
+            "xp": 35,
+            "required": 50,
+            "phase": "field"
+        },
+        {
+            "trial": 1,
+            "level": 2,
+            "xp": 35,
+            "required": 50,
+            "phase": "field"
+        },
+        {
+            "trial": 1,
+            "level": 2,
+            "xp": 35,
+            "required": 50,
+            "phase": "field"
+        },
+        {
+            "trial": 1,
+            "level": 2,
+            "xp": 35,
+            "required": 50,
+            "phase": "field"
+        },
+        {
+            "trial": 1,
+            "level": 2,
+            "xp": 35,
+            "required": 50,
+            "phase": "field"
+        },
+        {
+            "trial": 1,
+            "level": 3,
+            "xp": 0,
+            "required": 70,
+            "phase": "choices"
+        },
+        {
+            "trial": 1,
+            "level": 3,
+            "xp": 0,
+            "required": 70,
+            "phase": "choices"
+        },
+        {
+            "trial": 1,
+            "level": 3,
+            "xp": 0,
+            "required": 70,
+            "phase": "choices"
+        },
+        {
+            "trial": 1,
+            "level": 3,
+            "xp": 0,
+            "required": 70,
+            "phase": "choices"
+        },
+        {
+            "trial": 1,
+            "level": 3,
+            "xp": 0,
+            "required": 70,
+            "phase": "choices"
+        },
+        {
+            "trial": 1,
+            "level": 3,
+            "xp": 0,
+            "required": 70,
+            "phase": "choices"
+        },
+        {
+            "trial": 1,
+            "level": 3,
+            "xp": 0,
+            "required": 70,
+            "phase": "choices"
+        },
+        {
+            "trial": 1,
+            "level": 3,
+            "xp": 0,
+            "required": 70,
+            "phase": "result"
+        },
+        {
+            "trial": 1,
+            "level": 3,
+            "xp": 0,
+            "required": 70,
+            "phase": "result"
+        },
+        {
+            "trial": 1,
+            "level": 3,
+            "xp": 0,
+            "required": 70,
+            "phase": "result"
+        },
+        {
+            "trial": 1,
+            "level": 3,
+            "xp": 0,
+            "required": 70,
+            "phase": "result"
+        },
+        {
+            "trial": 1,
+            "level": 3,
+            "xp": 0,
+            "required": 70,
+            "phase": "result"
+        },
+        {
+            "trial": 1,
+            "level": 3,
+            "xp": 0,
+            "required": 70,
+            "phase": "result"
+        },
+        {
+            "trial": 1,
+            "level": 3,
+            "xp": 0,
+            "required": 70,
+            "phase": "result"
+        },
+        {
+            "trial": 1,
+            "level": 3,
+            "xp": 0,
+            "required": 70,
+            "phase": "after"
+        },
+        {
+            "trial": 1,
+            "level": 3,
+            "xp": 0,
+            "required": 70,
+            "phase": "after"
+        },
+        {
+            "trial": 1,
+            "level": 3,
+            "xp": 0,
+            "required": 70,
+            "phase": "after"
+        },
+        {
+            "trial": 1,
+            "level": 3,
+            "xp": 0,
+            "required": 70,
+            "phase": "after"
+        },
+        {
+            "trial": 1,
+            "level": 3,
+            "xp": 0,
+            "required": 70,
+            "phase": "after"
+        },
+        {
+            "trial": 2,
+            "level": 3,
+            "xp": 55,
+            "required": 70,
+            "phase": "field"
+        },
+        {
+            "trial": 2,
+            "level": 3,
+            "xp": 55,
+            "required": 70,
+            "phase": "field"
+        },
+        {
+            "trial": 2,
+            "level": 3,
+            "xp": 55,
+            "required": 70,
+            "phase": "field"
+        },
+        {
+            "trial": 2,
+            "level": 3,
+            "xp": 55,
+            "required": 70,
+            "phase": "field"
+        },
+        {
+            "trial": 2,
+            "level": 3,
+            "xp": 55,
+            "required": 70,
+            "phase": "field"
+        },
+        {
+            "trial": 2,
+            "level": 3,
+            "xp": 55,
+            "required": 70,
+            "phase": "field"
+        },
+        {
+            "trial": 2,
+            "level": 3,
+            "xp": 55,
+            "required": 70,
+            "phase": "field"
+        },
+        {
+            "trial": 2,
+            "level": 3,
+            "xp": 55,
+            "required": 70,
+            "phase": "field"
+        },
+        {
+            "trial": 2,
+            "level": 3,
+            "xp": 55,
+            "required": 70,
+            "phase": "field"
+        },
+        {
+            "trial": 2,
+            "level": 4,
+            "xp": 0,
+            "required": 90,
+            "phase": "choices"
+        },
+        {
+            "trial": 2,
+            "level": 4,
+            "xp": 0,
+            "required": 90,
+            "phase": "choices"
+        },
+        {
+            "trial": 2,
+            "level": 4,
+            "xp": 0,
+            "required": 90,
+            "phase": "choices"
+        },
+        {
+            "trial": 2,
+            "level": 4,
+            "xp": 0,
+            "required": 90,
+            "phase": "choices"
+        },
+        {
+            "trial": 2,
+            "level": 4,
+            "xp": 0,
+            "required": 90,
+            "phase": "choices"
+        },
+        {
+            "trial": 2,
+            "level": 4,
+            "xp": 0,
+            "required": 90,
+            "phase": "choices"
+        },
+        {
+            "trial": 2,
+            "level": 4,
+            "xp": 0,
+            "required": 90,
+            "phase": "choices"
+        },
+        {
+            "trial": 2,
+            "level": 4,
+            "xp": 0,
+            "required": 90,
+            "phase": "result"
+        },
+        {
+            "trial": 2,
+            "level": 4,
+            "xp": 0,
+            "required": 90,
+            "phase": "result"
+        },
+        {
+            "trial": 2,
+            "level": 4,
+            "xp": 0,
+            "required": 90,
+            "phase": "result"
+        },
+        {
+            "trial": 2,
+            "level": 4,
+            "xp": 0,
+            "required": 90,
+            "phase": "result"
+        },
+        {
+            "trial": 2,
+            "level": 4,
+            "xp": 0,
+            "required": 90,
+            "phase": "result"
+        },
+        {
+            "trial": 2,
+            "level": 4,
+            "xp": 0,
+            "required": 90,
+            "phase": "result"
+        },
+        {
+            "trial": 2,
+            "level": 4,
+            "xp": 0,
+            "required": 90,
+            "phase": "result"
+        },
+        {
+            "trial": 2,
+            "level": 4,
+            "xp": 0,
+            "required": 90,
+            "phase": "after"
+        },
+        {
+            "trial": 2,
+            "level": 4,
+            "xp": 0,
+            "required": 90,
+            "phase": "after"
+        },
+        {
+            "trial": 2,
+            "level": 4,
+            "xp": 0,
+            "required": 90,
+            "phase": "after"
+        },
+        {
+            "trial": 2,
+            "level": 4,
+            "xp": 0,
+            "required": 90,
+            "phase": "after"
+        },
+        {
+            "trial": 2,
+            "level": 4,
+            "xp": 0,
+            "required": 90,
+            "phase": "after"
+        }
+    ]
+}

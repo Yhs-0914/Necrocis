@@ -1,0 +1,31 @@
+{
+  "dateKST": "2026-11-16",
+  "scope": [
+    "013 split_fragment",
+    "014 split_tissue",
+    "015 radial_tissue"
+  ],
+  "childDamageRatios": [
+    0.2,
+    0.35,
+    0.45
+  ],
+  "childrenPerTrigger": 2,
+  "sideAngleDegrees": 90,
+  "childRangeRatio": 0.65,
+  "userDecisions": {
+    "frequency": "Once per normal projectile lifetime or beam line; no reset on boomerang return",
+    "damageBasis": "Parent nominal damage after pierce/reflux, before target-specific player-item modifiers; not actual HP loss",
+    "childPolicy": "Split-origin children apply damage only: no resplit, own explosion, player-item conditional bonus, execution, poison, bleed, slow or acid on-hit",
+    "snapshot": "Freeze split presence, tier, ratio and source at projectile launch or beam reservation",
+    "beamOrdering": "Preserve current physics-query order for beams011/012;010 retains nearest-one rule"
+  },
+  "preserved": {
+    "childTrajectory": "Existing single-hit/no piercing/reflux/homing/wall-bounce behavior",
+    "rangeBasis": "Normal parent remaining range; beam full passed range",
+    "voidCell": "Distinct appended VoidCellChild tag preserves old conditional/on-hit behavior",
+    "killAndEnemyRules": "Existing Enemy.TakeDamage defense/defeat/XP/general kill-reaction path retained",
+    "beamReservation": "Previous lifecycle cancellation and LIVE count/back/aim rules retained"
+  },
+  "capacityFix": "Pool count10 is warm-up, not gameplay cap; reuse inactive first, grow only required missing slots; prepare two free slots before split pair; not transactional pair reservation"
+}

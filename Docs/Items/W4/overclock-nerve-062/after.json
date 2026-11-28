@@ -1,0 +1,51 @@
+{
+    "status": "PASS",
+    "failure": "",
+    "unityVersion": "6000.3.9f1",
+    "projectRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+    "saveRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first/tmp/nerveProbe-saves-b554c97b98354c088945309dca4b1da7",
+    "menuFrame": 6,
+    "hubFrame": 4027,
+    "finalFrame": 4057,
+    "checks": [
+        "actual MainMenu scene is active",
+        "fresh isolated save has no continue slot",
+        "New Game opens difficulty selection",
+        "Hub advances at least 30 frames",
+        "exactly one active player",
+        "Normal session restoration completed",
+        "acquire blood_pressure_burst None",
+        "acquire overclock_nerve None",
+        "acquire forbidden_growth None",
+        "acquire blood_pressure_burst None",
+        "acquire forbidden_growth None",
+        "acquire overclock_nerve None",
+        "acquire blood_pressure_burst None",
+        "acquire overclock_nerve None",
+        "acquire forbidden_growth None",
+        "acquire blood_pressure_burst None",
+        "acquire forbidden_growth None",
+        "acquire overclock_nerve None"
+    ],
+    "consoleErrors": [],
+    "captures": [],
+    "description": "최대 HP -2(최소 1), 이동속도 +2. 이동속도 보너스는 일반 걷기에 적용된다.",
+    "rows": [
+        "10 max, 062 first first 5/8 move=12 speed=1.00",
+        "10 max, 062 first both 5/6 move=12 speed=1.00",
+        "10 max, 061 first first 5/8 move=10 speed=1.00",
+        "10 max, 061 first both 5/6 move=12 speed=1.00",
+        "2 max, 062 first first 1/1 move=12 speed=1.00",
+        "2 max, 062 first both 1/1 move=12 speed=1.00",
+        "2 max, 061 first first 1/1 move=10 speed=1.00",
+        "2 max, 061 first both 1/1 move=12 speed=1.00"
+    ],
+    "callbacks": [
+        "10 max, 062 first 5/8 move=12 speed=1.00",
+        "10 max, 062 first 5/6 move=12 speed=1.00",
+        "10 max, 061 first 5/8 move=10 speed=1.00",
+        "10 max, 061 first 5/6 move=12 speed=1.00",
+        "2 max, 062 first 1/1 move=12 speed=1.00",
+        "2 max, 061 first 1/1 move=10 speed=1.00"
+    ]
+}

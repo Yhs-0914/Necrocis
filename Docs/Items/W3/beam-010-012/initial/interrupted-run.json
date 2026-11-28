@@ -1,0 +1,8 @@
+{
+  "status": "INTERRUPTED_TEST_HARNESS",
+  "reason": "Headless native focus invokes existing GameplayFocusOwner pause lease; initial asynchronous test omitted existing TestFocusOverride. Re-run with scoped editor test override and positive-timeScale assertion.",
+  "productionChanged": false,
+  "process": 38997,
+  "log": "unity-combat.log",
+  "runtimeResultProduced": false
+}

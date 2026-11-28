@@ -1,0 +1,68 @@
+{
+  "checks": {
+    "audit-test": 0,
+    "audit": 0,
+    "assets": 0,
+    "build": 0,
+    "math": 0
+  },
+  "status": "PASS",
+  "units": "53",
+  "math": 6216,
+  "assets": 206,
+  "catalog": 80,
+  "staticStatus": "DIFFERENCES_FOUND",
+  "rows": [
+    {
+      "id": "dilute_mucosa",
+      "name": "희석 점막",
+      "family": "toxic_mucosa",
+      "tier": 1,
+      "duration": 2,
+      "tickDamagePercent": 15,
+      "enabledForRewards": true,
+      "enabledForRewardsSource": "explicit-literal",
+      "description": null,
+      "descriptionAvailability": "not-statically-observed",
+      "descriptionSource": "generated-by-csharp",
+      "kind": "special",
+      "category": "BasicProjectile",
+      "line": 38,
+      "source": "Assets/_Project/Scripts/Gameplay/Items/PoisonItemCatalog.cs"
+    },
+    {
+      "id": "toxic_mucosa",
+      "name": "독성 점막",
+      "family": "toxic_mucosa",
+      "tier": 2,
+      "duration": 4,
+      "tickDamagePercent": 15,
+      "enabledForRewards": true,
+      "enabledForRewardsSource": "explicit-literal",
+      "description": null,
+      "descriptionAvailability": "not-statically-observed",
+      "descriptionSource": "generated-by-csharp",
+      "kind": "special",
+      "category": "BasicProjectile",
+      "line": 39,
+      "source": "Assets/_Project/Scripts/Gameplay/Items/PoisonItemCatalog.cs"
+    },
+    {
+      "id": "concentrated_mucosa",
+      "name": "농축 점막",
+      "family": "toxic_mucosa",
+      "tier": 3,
+      "duration": 4,
+      "tickDamagePercent": 22,
+      "enabledForRewards": true,
+      "enabledForRewardsSource": "explicit-literal",
+      "description": null,
+      "descriptionAvailability": "not-statically-observed",
+      "descriptionSource": "generated-by-csharp",
+      "kind": "special",
+      "category": "BasicProjectile",
+      "line": 40,
+      "source": "Assets/_Project/Scripts/Gameplay/Items/PoisonItemCatalog.cs"
+    }
+  ]
+}

@@ -1,0 +1,947 @@
+{
+    "status": "PASS",
+    "failure": "",
+    "unityVersion": "6000.3.9f1",
+    "projectRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+    "saveRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first/tmp/blastField-saves-93bcb4710dae4bd09030e0e7d39e509e",
+    "menuFrame": 6,
+    "hubFrame": 274,
+    "finalFrame": 304,
+    "checks": [
+        "actual MainMenu scene is active",
+        "fresh isolated save has no continue slot",
+        "New Game opens difficulty selection",
+        "Hub advances at least 30 frames",
+        "exactly one active player",
+        "Normal session restoration completed",
+        "only shown items equipped",
+        "player at actual entry height expected=-1.999945 actual=-1.999891",
+        "BCell bound to campaign terrain",
+        "BCell stands on ground expected=0 actual=0",
+        "BCell bound to campaign terrain",
+        "BCell stands on ground expected=0 actual=0",
+        "BCell bound to campaign terrain",
+        "BCell stands on ground expected=0 actual=0",
+        "actual direct HP loss expected=40 actual=40",
+        "actual splash-only HP loss expected=0 actual=0",
+        "outside radius expected=0 actual=0",
+        "burst visible on explosive attacks",
+        "burst expires",
+        "acquire explosive_blood_cell None",
+        "only shown items equipped",
+        "player at actual entry height expected=-1.999945 actual=-1.999891",
+        "BCell bound to campaign terrain",
+        "BCell stands on ground expected=0 actual=0",
+        "BCell bound to campaign terrain",
+        "BCell stands on ground expected=0 actual=0",
+        "BCell bound to campaign terrain",
+        "BCell stands on ground expected=0 actual=0",
+        "actual direct HP loss expected=28 actual=28",
+        "actual splash-only HP loss expected=28 actual=28",
+        "outside radius expected=0 actual=0",
+        "burst visible on explosive attacks",
+        "visible burst on the actual damage frame",
+        "expected number of visible impacts",
+        "seven moving blood drops spread out",
+        "burst expires",
+        "acquire explosive_blood_cell None",
+        "acquire beam_organ None",
+        "only shown items equipped",
+        "player at actual entry height expected=-1.999945 actual=-1.99989",
+        "BCell bound to campaign terrain",
+        "BCell stands on ground expected=0 actual=0",
+        "BCell bound to campaign terrain",
+        "BCell stands on ground expected=0 actual=0",
+        "BCell bound to campaign terrain",
+        "BCell stands on ground expected=0 actual=0",
+        "actual direct HP loss expected=7 actual=7",
+        "actual splash-only HP loss expected=7 actual=7",
+        "outside radius expected=0 actual=0",
+        "burst visible on explosive attacks",
+        "visible burst on the actual damage frame",
+        "expected number of visible impacts",
+        "seven moving blood drops spread out",
+        "burst expires"
+    ],
+    "consoleErrors": [],
+    "captures": [],
+    "entryHeightAboveTerrain": -1.9999452829360963,
+    "trials": [
+        {
+            "name": "baseline",
+            "burstTexture": "",
+            "peakDropCount": 0,
+            "farthestDrop": 0.0,
+            "playerPosition": {
+                "x": 151.40330505371095,
+                "y": -1.999897837638855,
+                "z": 18.612279891967775
+            },
+            "primary": {
+                "x": 156.40330505371095,
+                "y": 0.0,
+                "z": 18.61227798461914
+            },
+            "nearby": {
+                "x": 156.40330505371095,
+                "y": 0.0,
+                "z": 20.412277221679689
+            },
+            "distant": {
+                "x": 159.40330505371095,
+                "y": 0.0,
+                "z": 20.712278366088868
+            },
+            "frames": [
+                {
+                    "directLoss": 0.0,
+                    "nearbyLoss": 0.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 0.0,
+                    "nearbyLoss": 0.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 0.0,
+                    "nearbyLoss": 0.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 0.0,
+                    "nearbyLoss": 0.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 0.0,
+                    "nearbyLoss": 0.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 0.0,
+                    "nearbyLoss": 0.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 0.0,
+                    "nearbyLoss": 0.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 0.0,
+                    "nearbyLoss": 0.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 0.0,
+                    "nearbyLoss": 0.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 0.0,
+                    "nearbyLoss": 0.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 0.0,
+                    "nearbyLoss": 0.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 0.0,
+                    "nearbyLoss": 0.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 40.0,
+                    "nearbyLoss": 0.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 40.0,
+                    "nearbyLoss": 0.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 40.0,
+                    "nearbyLoss": 0.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 40.0,
+                    "nearbyLoss": 0.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 40.0,
+                    "nearbyLoss": 0.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 40.0,
+                    "nearbyLoss": 0.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 40.0,
+                    "nearbyLoss": 0.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 40.0,
+                    "nearbyLoss": 0.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 40.0,
+                    "nearbyLoss": 0.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 40.0,
+                    "nearbyLoss": 0.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 40.0,
+                    "nearbyLoss": 0.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 40.0,
+                    "nearbyLoss": 0.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 40.0,
+                    "nearbyLoss": 0.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 40.0,
+                    "nearbyLoss": 0.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 40.0,
+                    "nearbyLoss": 0.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 40.0,
+                    "nearbyLoss": 0.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 40.0,
+                    "nearbyLoss": 0.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 40.0,
+                    "nearbyLoss": 0.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 40.0,
+                    "nearbyLoss": 0.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 40.0,
+                    "nearbyLoss": 0.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 40.0,
+                    "nearbyLoss": 0.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 40.0,
+                    "nearbyLoss": 0.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 40.0,
+                    "nearbyLoss": 0.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 40.0,
+                    "nearbyLoss": 0.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 40.0,
+                    "nearbyLoss": 0.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 40.0,
+                    "nearbyLoss": 0.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 40.0,
+                    "nearbyLoss": 0.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 40.0,
+                    "nearbyLoss": 0.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 40.0,
+                    "nearbyLoss": 0.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 40.0,
+                    "nearbyLoss": 0.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 40.0,
+                    "nearbyLoss": 0.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 40.0,
+                    "nearbyLoss": 0.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                }
+            ]
+        },
+        {
+            "name": "explosion",
+            "burstTexture": "BloodCellBurstDroplet",
+            "peakDropCount": 7,
+            "farthestDrop": 1.2787423133850098,
+            "playerPosition": {
+                "x": 151.40330505371095,
+                "y": -1.999897837638855,
+                "z": 18.612279891967775
+            },
+            "primary": {
+                "x": 156.40330505371095,
+                "y": 0.0,
+                "z": 18.61227798461914
+            },
+            "nearby": {
+                "x": 156.40330505371095,
+                "y": 0.0,
+                "z": 20.412277221679689
+            },
+            "distant": {
+                "x": 159.40330505371095,
+                "y": 0.0,
+                "z": 20.712278366088868
+            },
+            "frames": [
+                {
+                    "directLoss": 0.0,
+                    "nearbyLoss": 0.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 0.0,
+                    "nearbyLoss": 0.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 0.0,
+                    "nearbyLoss": 0.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 0.0,
+                    "nearbyLoss": 0.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 0.0,
+                    "nearbyLoss": 0.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 0.0,
+                    "nearbyLoss": 0.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 0.0,
+                    "nearbyLoss": 0.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 0.0,
+                    "nearbyLoss": 0.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 0.0,
+                    "nearbyLoss": 0.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 0.0,
+                    "nearbyLoss": 0.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 0.0,
+                    "nearbyLoss": 0.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 0.0,
+                    "nearbyLoss": 0.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 28.0,
+                    "nearbyLoss": 28.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": true
+                },
+                {
+                    "directLoss": 28.0,
+                    "nearbyLoss": 28.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": true
+                },
+                {
+                    "directLoss": 28.0,
+                    "nearbyLoss": 28.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": true
+                },
+                {
+                    "directLoss": 28.0,
+                    "nearbyLoss": 28.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": true
+                },
+                {
+                    "directLoss": 28.0,
+                    "nearbyLoss": 28.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": true
+                },
+                {
+                    "directLoss": 28.0,
+                    "nearbyLoss": 28.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": true
+                },
+                {
+                    "directLoss": 28.0,
+                    "nearbyLoss": 28.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 28.0,
+                    "nearbyLoss": 28.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 28.0,
+                    "nearbyLoss": 28.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 28.0,
+                    "nearbyLoss": 28.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 28.0,
+                    "nearbyLoss": 28.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 28.0,
+                    "nearbyLoss": 28.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 28.0,
+                    "nearbyLoss": 28.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 28.0,
+                    "nearbyLoss": 28.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 28.0,
+                    "nearbyLoss": 28.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 28.0,
+                    "nearbyLoss": 28.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 28.0,
+                    "nearbyLoss": 28.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 28.0,
+                    "nearbyLoss": 28.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 28.0,
+                    "nearbyLoss": 28.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 28.0,
+                    "nearbyLoss": 28.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 28.0,
+                    "nearbyLoss": 28.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 28.0,
+                    "nearbyLoss": 28.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 28.0,
+                    "nearbyLoss": 28.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 28.0,
+                    "nearbyLoss": 28.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 28.0,
+                    "nearbyLoss": 28.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 28.0,
+                    "nearbyLoss": 28.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 28.0,
+                    "nearbyLoss": 28.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 28.0,
+                    "nearbyLoss": 28.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 28.0,
+                    "nearbyLoss": 28.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 28.0,
+                    "nearbyLoss": 28.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 28.0,
+                    "nearbyLoss": 28.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 28.0,
+                    "nearbyLoss": 28.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                }
+            ]
+        },
+        {
+            "name": "beam",
+            "burstTexture": "BloodCellBurstDroplet",
+            "peakDropCount": 7,
+            "farthestDrop": 1.1798694133758546,
+            "playerPosition": {
+                "x": 151.40330505371095,
+                "y": -1.9998971223831177,
+                "z": 18.612279891967775
+            },
+            "primary": {
+                "x": 156.40330505371095,
+                "y": 0.0,
+                "z": 18.61227798461914
+            },
+            "nearby": {
+                "x": 156.40330505371095,
+                "y": 0.0,
+                "z": 20.412277221679689
+            },
+            "distant": {
+                "x": 159.40330505371095,
+                "y": 0.0,
+                "z": 20.712278366088868
+            },
+            "frames": [
+                {
+                    "directLoss": 0.0,
+                    "nearbyLoss": 0.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 0.0,
+                    "nearbyLoss": 0.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 0.0,
+                    "nearbyLoss": 0.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 0.0,
+                    "nearbyLoss": 0.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 7.0,
+                    "nearbyLoss": 7.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": true
+                },
+                {
+                    "directLoss": 7.0,
+                    "nearbyLoss": 7.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": true
+                },
+                {
+                    "directLoss": 7.0,
+                    "nearbyLoss": 7.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": true
+                },
+                {
+                    "directLoss": 7.0,
+                    "nearbyLoss": 7.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": true
+                },
+                {
+                    "directLoss": 7.0,
+                    "nearbyLoss": 7.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": true
+                },
+                {
+                    "directLoss": 7.0,
+                    "nearbyLoss": 7.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": true
+                },
+                {
+                    "directLoss": 7.0,
+                    "nearbyLoss": 7.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 7.0,
+                    "nearbyLoss": 7.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 7.0,
+                    "nearbyLoss": 7.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 7.0,
+                    "nearbyLoss": 7.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 7.0,
+                    "nearbyLoss": 7.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 7.0,
+                    "nearbyLoss": 7.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 7.0,
+                    "nearbyLoss": 7.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 7.0,
+                    "nearbyLoss": 7.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 7.0,
+                    "nearbyLoss": 7.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 7.0,
+                    "nearbyLoss": 7.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 7.0,
+                    "nearbyLoss": 7.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 7.0,
+                    "nearbyLoss": 7.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 7.0,
+                    "nearbyLoss": 7.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 7.0,
+                    "nearbyLoss": 7.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 7.0,
+                    "nearbyLoss": 7.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 7.0,
+                    "nearbyLoss": 7.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 7.0,
+                    "nearbyLoss": 7.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 7.0,
+                    "nearbyLoss": 7.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 7.0,
+                    "nearbyLoss": 7.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 7.0,
+                    "nearbyLoss": 7.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 7.0,
+                    "nearbyLoss": 7.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 7.0,
+                    "nearbyLoss": 7.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 7.0,
+                    "nearbyLoss": 7.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 7.0,
+                    "nearbyLoss": 7.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 7.0,
+                    "nearbyLoss": 7.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 7.0,
+                    "nearbyLoss": 7.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 7.0,
+                    "nearbyLoss": 7.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 7.0,
+                    "nearbyLoss": 7.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 7.0,
+                    "nearbyLoss": 7.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 7.0,
+                    "nearbyLoss": 7.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 7.0,
+                    "nearbyLoss": 7.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 7.0,
+                    "nearbyLoss": 7.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 7.0,
+                    "nearbyLoss": 7.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                },
+                {
+                    "directLoss": 7.0,
+                    "nearbyLoss": 7.0,
+                    "distantLoss": 0.0,
+                    "showsBurst": false
+                }
+            ]
+        }
+    ]
+}

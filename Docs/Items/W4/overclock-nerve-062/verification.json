@@ -1,0 +1,104 @@
+{
+  "status": "PASS",
+  "dateKST": "2026-11-27",
+  "unity": "6000.3.9f1",
+  "itemNumber": 62,
+  "id": "overclock_nerve",
+  "dedicatedAssertions": 6000,
+  "fieldAssertions": 34,
+  "hpPairs": 136,
+  "trioOrderCases": 816,
+  "otherMoveItemOrderCases": 4,
+  "normalSlotRestores": 42,
+  "hubSlotRestores": 40,
+  "fieldSlotRestores": 2,
+  "restoredWalkingSpeeds": [
+    12.000279426574707,
+    12.000279426574707
+  ],
+  "insideCallbacks": 13,
+  "physicalQWChecks": [
+    "W after 062 at 0.69s, threshold 50%",
+    "Q after 062 at 0.50s, threshold 50%",
+    "W after 062 at 0.58s, threshold 25%",
+    "Q after 062 at 0.43s, threshold 25%"
+  ],
+  "field": [
+    {
+      "name": "before",
+      "speed": 10.0,
+      "elapsed": 0.9999996423721313,
+      "distance": 9.999847412109375,
+      "hp": 5.0,
+      "maximum": 10.0,
+      "attackInterval": 0.625,
+      "dashDistance": 3.199951171875
+    },
+    {
+      "name": "after",
+      "speed": 12.0,
+      "elapsed": 0.9999996423721313,
+      "distance": 12.000274658203125,
+      "hp": 5.0,
+      "maximum": 8.0,
+      "attackInterval": 0.75,
+      "dashDistance": 3.199951171875
+    }
+  ],
+  "firstPhysicsStepAfterAcquisition": 12.000279426574707,
+  "cardLayout": {
+    "1920x1080": {
+      "lines": 2,
+      "minimumSideMargin": 124.99996948242188,
+      "assertions": 47
+    },
+    "1366x768": {
+      "lines": 2,
+      "minimumSideMargin": 124.5755615234375,
+      "assertions": 47
+    }
+  },
+  "approvedNumericFields": 75,
+  "hubAndFallbackDefaultDifferences": 0,
+  "assetChecks": 206,
+  "balanceMathChecks": 6216,
+  "parserChecks": 57,
+  "regressionAssertions": {
+    "sustained": 126,
+    "growth061": 2560,
+    "health": 1156,
+    "piercing-combat": 850,
+    "shield": 1055,
+    "hub-runtime": 27,
+    "description": 411,
+    "pressure059": 1186,
+    "rampage055": 715,
+    "split-combat": 1900,
+    "overheat052": 542,
+    "reflection": 576,
+    "recovery": 510,
+    "beam-combat": 4642,
+    "itemReview": 122
+  },
+  "sourceSHA256": {
+    "Assets/_Project/Art/Generated/FinalBoss/FinalBossPlayerFallback.prefab": "114b6fc3270c9318868d809f0c393e264f865d021d09d4a203be4d2c74408110",
+    "Assets/_Project/Art/Images/Item/Icon/overclock_nerve.png": "a09414a11248e03a650e7ad7c5fda33d2aa742aa7c413ebac9a58942dc4a4caa",
+    "Assets/_Project/Scenes/Hub.unity": "fc19489174479be6b124c34c635d3756769100e016e4dc91562705a0508aed95",
+    "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemTimedModifiers.cs": "fdbadece3ff7113d96506b6198f6ab3e7a24b6e25ccf24b31d481bee30a7fc03",
+    "Assets/_Project/Scripts/Gameplay/Items/ItemDefinition.cs": "0bac5f81422fc7ee691fefbb31d49a1b96294489b1554e0e02c630b2cfe4001f",
+    "Assets/_Project/Scripts/Gameplay/Items/ItemDescriptionReadModel.cs": "924f38bfae3ca3812da27b645721af4913b5b1e1b25b1c8163a1f232d748d9ac",
+    "Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.cs": "ba14799f0ace70f3c8bbdcb0a07a51b96c7759825e888e36d15fa2ecbab5f737",
+    "Tools/ItemBaselineUnity/OverclockNerveFieldChecks.cs": "12a96ac8f806a1e369dd63813167b7b550a0855dec74bc2cf5aac52a3c9a7988",
+    "Tools/ItemBaselineUnity/OverclockNerveItemChecks.cs": "935d4454e0c3608f9afaabcbf28580904fbb2adfc0b1df002c1ac054b08f4e5a"
+  },
+  "artifactsSHA256": {
+    "1366x768/inventory.png": "ea17c367c7bd5b97316323e9077ff54e367720c1ec8acc617cdc4a7a9e708c43",
+    "1366x768/selection.png": "906ff8dc625eed6cf6cbf6039c80401d6c6411ba1e358f56437b3b0953f2e016",
+    "1920x1080/inventory.png": "51c6737736c9d7217b37cfe801e61e79a0103f6d0cfcc448ec2500ce74b14312",
+    "1920x1080/selection.png": "8e357d693a25ac8f951c2f6d206a621df4aa3649cd999d075af2564b71d9f366",
+    "card.png": "10e855df551f4ef9bcf6a1e95a09fe1eed9d73ab1990ba18800dbc2f76cf1e03",
+    "field.mp4": "d606f4496f10cc9fcaa1a11b9c061bd4f287bac1b6884403099dff58ec94b43c",
+    "walk.gif": "028e3c527fb1651b193e2143a400b45160a7cd3d9e68251898f553808cb00c71"
+  },
+  "consoleErrors": []
+}

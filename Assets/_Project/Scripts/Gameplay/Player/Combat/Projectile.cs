@@ -3,12 +3,13 @@ using UnityEngine;
 
 namespace Necrocis
 {
-    public class Projectile : MonoBehaviour
+    public partial class Projectile : MonoBehaviour
     {
         public enum SpawnKind
         {
             Normal = 0,
-            SplitChild = 1
+            SplitChild = 1,
+            VoidCellChild = 2
         }
 
         private enum HitResult
@@ -19,9 +20,7 @@ namespace Necrocis
         }
 
         private const int HitBufferSize = 8;
-        private const int ExplosionBufferSize = 24;
         private const int ObstacleHitBufferSize = 12;
-        private const string ExplosionVisualPoolName = "Projectile.ExplosiveBloodCellVisual";
 
         [SerializeField] private float speed = 15f;
         [SerializeField] private float lifeTime = 3f;
@@ -41,7 +40,14 @@ namespace Necrocis
         private Collider hitCollider;
         private float traveledDistance;
         private bool returning;
+        private float homingRadius, homingTurnRate;
         private int maxHitCount = 1;
+        private PiercingProjectileProfile piercingProfile = PiercingProjectileProfile.None;
+        private SplitAttackProfile splitProfile;
+        private ExplosionAttackProfile explosionProfile;
+        private System.Func<uint, bool> explosionFlightIsCurrent;
+        private bool resolvingHit;
+        private uint resolvingHitGeneration;
         private int currentHitCount;
         private int remainingBounces;
         private bool splitTriggered;
@@ -52,16 +58,20 @@ namespace Necrocis
         private IProjectileItemEffects itemEffects;
         private bool HasItemEffects => itemEffects != null && itemEffects.IsAvailable;
         private Transform ownerTransform;
+        private bool canSetResonanceTarget;
+        private double? preciseDamage;
         private float launchRange;
+        private float launchSize = 1f;
+        private float returnDistance;
         private Vector3 activeBaseScale = Vector3.one;
-        private bool boomerangRehitResetDone;
-        private int boomerangPassHitCount;
+        private int maxTargetsPerLeg;
+        private float repeatDamageMultiplier;
+        private bool IsBoomerang => maxTargetsPerLeg > 0;
+        private bool SweepsTargets => IsBoomerang || reflectFlight;
         private Collider[] hitBuffer = new Collider[HitBufferSize];
-        private Collider[] explosionBuffer = new Collider[ExplosionBufferSize];
         private RaycastHit[] obstacleHitBuffer = new RaycastHit[ObstacleHitBufferSize];
         private readonly HashSet<long> hitEnemyIds = new HashSet<long>();
-        private readonly Dictionary<long, float> lastEnemyHitTimes = new Dictionary<long, float>();
-        private const float RepeatedTargetHitCooldown = 0.2f;
+        private readonly HashSet<long> outboundHitIds = new HashSet<long>();
         private int propAttackToken;
 
         private Vector3 defaultLocalScale = Vector3.one;
@@ -86,44 +96,62 @@ namespace Necrocis
             => LaunchWithItemContext(direction, damage, mask, range, effects, kind, source);
 
         public void LaunchWithItemContext(Vector3 direction, float damage, LayerMask mask, float range, IProjectileItemEffects effects, SpawnKind kind = SpawnKind.Normal, HealthEffectSource? source = null)
+            => LaunchWithItemContext(direction, damage, mask, range, effects, kind, source, 1f);
+
+        internal void LaunchWithItemContext(Vector3 direction, BasicAttackDamage initialDamage, LayerMask mask, float range,
+            IProjectileItemEffects effects, SpawnKind kind, HealthEffectSource? source, float inheritedSize, ExplosionAttackProfile? reservedExplosion = null, float powerSize = 1f, bool auxiliary = false)
         {
             unchecked { launchGeneration++; }
             propAttackToken = ResidueRubble.NextAttackToken();
             direction.y = 0f;
             moveDirection = direction.sqrMagnitude > 0.0001f ? direction.normalized : Vector3.forward;
-            this.damage = damage;
+
             damageSource = source ?? HealthEffectSource.Legacy;
             currentSpeed = Mathf.Max(0.01f, speed);
             targetMask = mask;
             itemEffects = effects;
             spawnKind = kind;
+            canSetResonanceTarget = kind == SpawnKind.Normal && !auxiliary;
             flightHeight = transform.position.y;
             ownerTransform = PlayerController.Instance != null ? PlayerController.Instance.transform : null;
 
             traveledDistance = 0f;
             currentHitCount = 0;
             hitEnemyIds.Clear();
-            lastEnemyHitTimes.Clear();
+            outboundHitIds.Clear();
             hasImpacted = false;
             returning = false;
             splitTriggered = false;
-            boomerangRehitResetDone = false;
-            boomerangPassHitCount = 0;
-            launchRange = Mathf.Max(0.05f, range);
+            maxTargetsPerLeg = 0;
+            repeatDamageMultiplier = 1f;
+            launchRange = Mathf.Max(kind == SpawnKind.SplitChild ? 0f : 0.05f, range);
             pulseScaleModeInitialized = false;
             pulseRangeBudget = launchRange;
 
             maxHitCount = 1;
+            homingRadius = homingTurnRate = 0f;
+            piercingProfile = PiercingProjectileProfile.None;
+            splitProfile = SplitAttackProfile.None;
+            explosionProfile = default;
             if (spawnKind == SpawnKind.Normal && HasItemEffects)
             {
+                if (itemEffects.HasHomingCell)
+                {
+                    homingRadius = itemEffects.GetHomingSearchRadius();
+                    homingTurnRate = itemEffects.GetHomingTurnRate();
+                }
                 float damageMultiplier;
                 currentSpeed = speed * itemEffects.RollUnstableCellProjectileSpeedMultiplier(out damageMultiplier);
-                this.damage *= damageMultiplier;
-                maxHitCount = Mathf.Max(1, itemEffects.GetPiercingHitCount());
+                initialDamage = initialDamage.Scale(damageMultiplier);
+                piercingProfile = itemEffects.CapturePiercingProfile();
+                splitProfile = itemEffects.CaptureSplitProfile().WithPowerSize(powerSize);
+                explosionProfile = reservedExplosion ?? itemEffects.CaptureExplosionProfile(false);
+                maxHitCount = piercingProfile.MaxTargets;
                 remainingBounces = itemEffects.GetReflectionBounceCount();
                 if (itemEffects.HasRefluxOrgan)
                 {
-                    // Boomerang projectiles should not disappear on enemy hit count.
+                    maxTargetsPerLeg = itemEffects.GetBoomerangMaxHitsPerPass();
+                    repeatDamageMultiplier = itemEffects.GetBoomerangRepeatHitDamageMultiplier();
                     maxHitCount = int.MaxValue;
                 }
             }
@@ -132,25 +160,23 @@ namespace Necrocis
                 remainingBounces = 0;
             }
 
+            reflectFlight = remainingBounces > 0;
+            previousWall = default;
+            wallTies.Clear();
             CacheDefaultScale();
-            float scaleMultiplier = 1f;
-            if (spawnKind == SpawnKind.Normal && HasItemEffects)
-            {
-                scaleMultiplier = itemEffects.GetScaleMultiplier();
-            }
-            transform.localScale = defaultLocalScale * scaleMultiplier;
+            bool normalWithItems = spawnKind == SpawnKind.Normal && HasItemEffects;
+            launchSize = kind == SpawnKind.Normal
+                ? powerSize * (normalWithItems ? itemEffects.GetScaleMultiplier() : 1f)
+                : inheritedSize;
+            transform.localScale = defaultLocalScale * launchSize;
             activeBaseScale = transform.localScale;
 
-            float effectiveRange = launchRange;
-            if (spawnKind == SpawnKind.Normal && HasItemEffects)
-            {
-                effectiveRange *= itemEffects.GetRangeMultiplier();
-                if (itemEffects.HasRefluxOrgan)
-                {
-                    // Outbound + return travel budget.
-                    effectiveRange *= 2f;
-                }
-            }
+            damage = initialDamage.Value;
+            preciseDamage = initialDamage.Precise ? initialDamage.LedgerAmount : (double?)null;
+            float rangeMultiplier = normalWithItems ? itemEffects.GetRangeMultiplier() : 1f;
+            float effectiveRange = launchRange * rangeMultiplier;
+            returnDistance = IsBoomerang ? itemEffects.GetBoomerangReturnDistance(launchRange) * rangeMultiplier : effectiveRange;
+            if (IsBoomerang) effectiveRange *= 2f;
             pulseRangeBudget = effectiveRange;
             if (spawnKind == SpawnKind.Normal && HasItemEffects && itemEffects.HasPulseBullet)
             {
@@ -181,61 +207,92 @@ namespace Necrocis
             if (hasImpacted || !IsCurrentFlight(generation)) return;
 
             float deltaTime = Time.deltaTime;
-            if (spawnKind == SpawnKind.Normal && HasItemEffects)
-            {
-                if (itemEffects.HasHomingCell)
-                {
-                    ApplyHoming(deltaTime);
-                }
+            Vector3 previousDirection = moveDirection;
+            if (homingRadius > 0f && !returning) ApplyHoming(deltaTime);
+            if (IsBoomerang)
+                UpdateBoomerangState();
 
-                if (itemEffects.HasRefluxOrgan)
-                {
-                    UpdateBoomerangState();
-                }
+            float step = Mathf.Min(currentSpeed * deltaTime, GetRemainingRange());
+            if (reflectFlight)
+            {
+                float liveTime = Mathf.Clamp(deactivateTime - (Time.time - deltaTime), 0f, deltaTime);
+                step = Mathf.Min(step, currentSpeed * liveTime);
             }
 
-            float stepDistance = currentSpeed * deltaTime;
-            Vector3 step = moveDirection * stepDistance;
-            bool reflected = TryReflectFromObstacleCollider(ref step);
-            if (!reflected)
+            // Process the outbound endpoint with its own damage and hit history, even between frames.
+            if (IsBoomerang && ownerTransform != null && !returning && traveledDistance + step >= returnDistance)
             {
-                reflected = TryReflectFromBiome(ref step);
+                float toTurn = Mathf.Max(0, returnDistance - traveledDistance);
+                AdvanceFlightStep(toTurn, previousDirection, generation);
+                if (!IsCurrentFlight(generation)) return;
+                previousDirection = moveDirection;
+                BeginBoomerangReturn();
+                if (flightSprite == null) TryGetComponent(out flightSprite);
+                if (flightSprite != null) flightSprite.SetDirection(moveDirection);
+                step = Mathf.Max(0, step - toTurn);
+                if (step == 0f)
+                {
+                    TraverseSegment(transform.position, moveDirection, 0f, false, generation);
+                    return;
+                }
             }
+            AdvanceFlightStep(step, previousDirection, generation);
+        }
 
-            Vector3 nextPosition = transform.position + step;
-            nextPosition.y = flightHeight;
-            ResidueRubble.HitAlongSegment(transform.position, nextPosition, GetScaledHitCheckRadius(), damage, targetMask, propAttackToken);
-            if (!IsCurrentFlight(generation)) return;
-            transform.position = nextPosition;
-            traveledDistance += reflected ? step.magnitude : stepDistance;
+        private void AdvanceFlightStep(float step, Vector3 previousDirection, uint generation)
+        {
+            if (reflectFlight)
+            {
+                AdvanceReflectingFlight(step);
+                if (!IsCurrentFlight(generation)) return;
+            }
+            else
+            {
+                if (moveDirection != previousDirection)
+                {
+                    if (flightSprite == null) TryGetComponent(out flightSprite);
+                    if (flightSprite != null) flightSprite.SetDirection(moveDirection);
+                }
+                Vector3 nextPosition = transform.position + moveDirection * step;
+                nextPosition.y = flightHeight;
+                if (IsBoomerang)
+                {
+                    if (!TraverseSegment(transform.position, moveDirection, step, false, generation)) return;
+                }
+                else if (!MoveToContact(nextPosition, step, generation)) return;
+            }
 
             if (spawnKind == SpawnKind.Normal && HasItemEffects && itemEffects.HasPulseBullet)
-            {
                 ApplyPulseScale();
-            }
 
             if (returning && ownerTransform != null)
             {
                 Vector3 toOwner = ownerTransform.position - transform.position;
                 toOwner.y = 0f;
-                if (toOwner.sqrMagnitude <= 0.49f)
+                if (toOwner.sqrMagnitude <= CatchRadiusSquared)
                 {
                     EndFlight(generation);
                     return;
                 }
             }
 
-            TryDetectHitByOverlap();
-            if (hasImpacted || !IsCurrentFlight(generation)) return;
-
-            if (Time.time >= deactivateTime)
-            {
+            if (!SweepsTargets) TryDetectHitByOverlap();
+            if (!IsCurrentFlight(generation)) return;
+            if (GetRemainingRange() <= ContactTolerance || (reflectFlight && Time.time >= deactivateTime))
                 EndFlight(generation);
-            }
         }
 
         private bool IsCurrentFlight(uint generation) =>
             this != null && launchGeneration == generation && gameObject.activeInHierarchy;
+
+        internal static void ClearTransientFlightsForRestore(PlayerItemCombatEffects owner)
+        {
+            if (owner == null) return;
+            // The save contains inventory, not live W volleys or their split children.
+            foreach (var shot in FindObjectsByType<Projectile>(FindObjectsSortMode.None))
+                if (ReferenceEquals(shot.itemEffects, owner))
+                    shot.EndFlight(shot.launchGeneration);
+        }
 
         private void EndFlight(uint generation)
         {
@@ -246,7 +303,7 @@ namespace Necrocis
 
         private void OnTriggerEnter(Collider other)
         {
-            HandleHit(other);
+            if (!SweepsTargets) HandleHit(other);
         }
 
         private void OnCollisionEnter(Collision collision)
@@ -256,12 +313,27 @@ namespace Necrocis
                 return;
             }
 
-            HandleHit(collision.collider);
+            if (!SweepsTargets) HandleHit(collision.collider);
         }
 
         private HitResult HandleHit(Collider other)
         {
             uint generation = launchGeneration;
+            if (resolvingHit && resolvingHitGeneration == generation) return HitResult.Ignored;
+            bool previousResolving = resolvingHit;
+            uint previousGeneration = resolvingHitGeneration;
+            resolvingHit = true;
+            resolvingHitGeneration = generation;
+            try { return HandleHitCore(other, generation); }
+            finally
+            {
+                resolvingHit = previousResolving;
+                resolvingHitGeneration = previousGeneration;
+            }
+        }
+
+        private HitResult HandleHitCore(Collider other, uint generation)
+        {
             if (other == null || hasImpacted || !IsCurrentFlight(generation))
             {
                 return HitResult.Ignored;
@@ -286,70 +358,62 @@ namespace Necrocis
             Vector3 receivingCenter=transform.position+Vector3.up*hitCheckHeightOffset;
             if(!EnemyReceivingShape.Allows(enemy,other) || !EnemyReceivingShape.IntersectsCapsule(enemy,receivingCenter+Vector3.up*hitCheckVerticalHalfHeight,receivingCenter-Vector3.up*hitCheckVerticalHalfHeight,GetScaledHitCheckRadius()))return HitResult.Ignored;
             IProjectileItemEffects effects = HasItemEffects ? itemEffects : null;
-            bool isBoomerang = spawnKind == SpawnKind.Normal && effects != null && effects.IsAvailable && effects.HasRefluxOrgan;
-            if (isBoomerang && boomerangPassHitCount >= effects.GetBoomerangMaxHitsPerPass())
-            {
-                return HitResult.Ignored;
-            }
+            if (IsBoomerang && hitEnemyIds.Count >= maxTargetsPerLeg) return HitResult.Ignored;
+            long enemyId = EnemyHitLife.Identity(enemy);
+            if (!hitEnemyIds.Add(enemyId)) return HitResult.Ignored;
 
-            long enemyId = enemy.LogicalLife?.Id ?? (long.MinValue+unchecked((uint)enemy.GetInstanceID()));
-            if (lastEnemyHitTimes.TryGetValue(enemyId, out float lastHit)
-                && Time.time - lastHit < RepeatedTargetHitCooldown) return HitResult.Ignored;
-            if (!hitEnemyIds.Add(enemyId))
-            {
-                return HitResult.Ignored;
-            }
+            BasicAttackDamage launch = preciseDamage.HasValue ? BasicAttackDamage.FromHealthRatio(preciseDamage.Value) : (BasicAttackDamage)damage;
+            var hitDamage = IsBoomerang
+                ? launch.ScaleAuthored(1f + piercingProfile.ConversionDamageBonus)
+                : piercingProfile.ScaleDamage(launch, currentHitCount);
+            if (returning && outboundHitIds.Contains(enemyId)) hitDamage = hitDamage.ScaleAuthored(repeatDamageMultiplier);
 
-            lastEnemyHitTimes[enemyId] = Time.time;
-            float appliedDamage = damage;
-            if (effects != null && effects.IsAvailable && effects.HasPiercingMucus && !isBoomerang)
-            {
-                appliedDamage *= effects.GetPiercingHitDamageMultiplier(currentHitCount);
-            }
-
-            if (isBoomerang && returning)
-            {
-                appliedDamage *= effects.GetBoomerangRepeatHitDamageMultiplier();
-            }
-
-            float sourceDamage = appliedDamage;
-            if (effects != null && effects.IsAvailable)
-            {
-                appliedDamage = effects.ApplyPerTargetDamageModifiers(enemy, appliedDamage);
-            }
+            float sourceDamage = hitDamage.Value;
+            var itemHit = effects != null && effects.IsAvailable
+                ? effects.PrepareBasicTargetHit(enemy, hitDamage, canSetResonanceTarget)
+                : new ItemTargetHit(hitDamage);
+            float appliedDamage = itemHit.Damage;
 
             currentHitCount++;
-            if (isBoomerang)
-            {
-                boomerangPassHitCount++;
-            }
             bool terminates = currentHitCount >= maxHitCount;
             if (terminates) hasImpacted = true; // Claim the final hit before damage callbacks can reenter.
+            bool emitSplit = spawnKind == SpawnKind.Normal && splitProfile.Enabled && !splitTriggered;
+            if (emitSplit) splitTriggered = true;
+            Vector3 splitOrigin = transform.position;
+            Vector3 splitDirection = moveDirection;
+            float splitRange = GetRemainingRange();
+            SplitAttackProfile hitSplitProfile = splitProfile;
             var hitLife = new EnemyHitLife(enemy);
+            Vector3 explosionCenter = enemy.transform.position;
+            Vector3 itemImpactPosition = new Vector3(transform.position.x, enemy.transform.position.y, transform.position.z);
             try
             {
-                enemy.TakeDamage(appliedDamage, damageSource);
+                bool basicShot = spawnKind == SpawnKind.Normal;
+                var directHit = enemy.TakeItemHit(itemHit, damageSource, bodyFlashOnly: basicShot);
                 if (!IsCurrentFlight(generation)) return HitResult.Terminated;
-                CombatVfx.PlayProjectileImpact(transform.position, moveDirection);
+                if (directHit.IsUnblockedHit) canSetResonanceTarget = false;
+                if (!basicShot) CombatVfx.PlayProjectileImpact(transform.position, moveDirection);
                 if (!IsCurrentFlight(generation)) return HitResult.Terminated;
 
                 if (effects != null && effects.IsAvailable)
                 {
                     effects.TryApplyPostDamageExecutionInstinct(enemy, appliedDamage, hitLife.Generation);
                     if (!IsCurrentFlight(generation)) return HitResult.Terminated;
-                    effects.ApplyCommonOnHitEffects(enemy, appliedDamage, transform.position, hitLife.Generation);
+                    ItemHitOrigin origin = spawnKind == SpawnKind.SplitChild ? ItemHitOrigin.SplitProjectile
+                        : spawnKind == SpawnKind.VoidCellChild ? ItemHitOrigin.VoidProjectile : ItemHitOrigin.DirectAttack;
+                    effects.ApplyCommonOnHitEffects(enemy, appliedDamage, itemImpactPosition, hitLife.Generation, origin, directHit);
                     if (!IsCurrentFlight(generation)) return HitResult.Terminated;
 
-                    if (spawnKind == SpawnKind.Normal && effects.HasSplitTissue && !splitTriggered)
+                    if (emitSplit)
                     {
-                        splitTriggered = true;
-                        effects.SpawnSplitProjectiles(transform.position, moveDirection, sourceDamage, targetMask, GetRemainingRange());
+                        effects.SpawnCapturedSplitProjectiles(splitOrigin, splitDirection, sourceDamage, targetMask, splitRange, hitSplitProfile);
                         if (!IsCurrentFlight(generation)) return HitResult.Terminated;
                     }
 
-                    if (spawnKind == SpawnKind.Normal && effects.HasExplosiveBloodCell)
+                    if (explosionProfile.Enabled && directHit.HitAccepted)
                     {
-                        ApplyExplosionDamage(enemy, sourceDamage);
+                        ItemExplosion.Apply(explosionProfile, explosionCenter, enemy, sourceDamage, targetMask, effects,
+                            explosionFlightIsCurrent ??= IsCurrentFlight, generation, propAttackToken);
                         if (!IsCurrentFlight(generation)) return HitResult.Terminated;
                     }
                 }
@@ -401,215 +465,44 @@ namespace Necrocis
 
         private void ApplyHoming(float deltaTime)
         {
-            EnemyController nearestEnemy = FindNearestEnemy(itemEffects.GetHomingSearchRadius());
-            if (nearestEnemy == null)
-            {
-                return;
-            }
-
-            Vector3 toTarget = nearestEnemy.transform.position - transform.position;
-            toTarget.y = 0f;
-            if (toTarget.sqrMagnitude <= 0.0001f)
-            {
-                return;
-            }
-
-            Vector3 desiredDirection = toTarget.normalized;
-            float turnRate = itemEffects.GetHomingTurnRate();
-            moveDirection = Vector3.Slerp(moveDirection, desiredDirection, turnRate * deltaTime).normalized;
-        }
-
-        private EnemyController FindNearestEnemy(float radius)
-        {
-            var enemies = EnemyController.ActiveEnemyControllers;
-            if (enemies == null || enemies.Count == 0)
-            {
-                return null;
-            }
-
-            float radiusSqr = radius * radius;
-            float nearestDistSqr = float.MaxValue;
-            EnemyController nearest = null;
-
-            for (int i = 0; i < enemies.Count; i++)
-            {
-                EnemyController enemy = enemies[i];
-                if (enemy == null || enemy.IsDead)
-                {
-                    continue;
-                }
-
-                Vector3 toEnemy = enemy.transform.position - transform.position;
-                toEnemy.y = 0f;
-                float distSqr = toEnemy.sqrMagnitude;
-                if (distSqr > radiusSqr || distSqr >= nearestDistSqr)
-                {
-                    continue;
-                }
-
-                nearestDistSqr = distSqr;
-                nearest = enemy;
-            }
-
-            return nearest;
+            var enemy = HomingTargeting.Nearest(transform.position, moveDirection, homingRadius, -1f,
+                ownerTransform, transform, hitEnemyIds);
+            if (enemy == null) return;
+            Vector3 desired = enemy.transform.position - transform.position;
+            // Rotate in the flight plane even when the enemy is immediately behind the projectile.
+            float turn = Mathf.DeltaAngle(Mathf.Atan2(moveDirection.x, moveDirection.z) * Mathf.Rad2Deg,
+                Mathf.Atan2(desired.x, desired.z) * Mathf.Rad2Deg);
+            moveDirection = Quaternion.AngleAxis(turn * Mathf.Clamp01(homingTurnRate * deltaTime), Vector3.up) * moveDirection;
+            moveDirection.Normalize();
         }
 
         private void UpdateBoomerangState()
         {
-            if (!HasItemEffects || ownerTransform == null)
+            if (!IsBoomerang || ownerTransform == null)
             {
                 return;
             }
 
-            float returnDistance = itemEffects.GetBoomerangReturnDistance(Mathf.Max(launchRange, 0.5f));
-            if (!returning && traveledDistance >= returnDistance)
-            {
-                returning = true;
-            }
+            if (returning || traveledDistance >= returnDistance) BeginBoomerangReturn();
+        }
 
+        private void BeginBoomerangReturn()
+        {
             if (!returning)
             {
-                return;
+                outboundHitIds.UnionWith(hitEnemyIds);
+                hitEnemyIds.Clear();
+                returning = true;
             }
-
             Vector3 toOwner = ownerTransform.position - transform.position;
             toOwner.y = 0f;
             if (toOwner.sqrMagnitude > 0.0001f)
             {
                 moveDirection = toOwner.normalized;
             }
-
-            if (!boomerangRehitResetDone)
-            {
-                // Allow one more hit pass while returning to the player.
-                hitEnemyIds.Clear();
-                boomerangPassHitCount = 0;
-                boomerangRehitResetDone = true;
-            }
         }
 
-        private bool TryReflectFromBiome(ref Vector3 step)
-        {
-            if (remainingBounces <= 0)
-            {
-                return false;
-            }
-
-            BiomeManager biome = BiomeManager.Active;
-            if (biome == null)
-            {
-                return false;
-            }
-
-            Vector3 current = transform.position;
-            int sampleCount = Mathf.Max(2, Mathf.CeilToInt(step.magnitude / 0.2f));
-            Vector3 segment = step / sampleCount;
-            Vector3 hitProbe = current;
-            Vector3 preHitProbe = current;
-            bool blocked = false;
-            for (int i = 1; i <= sampleCount; i++)
-            {
-                Vector3 probe = current + segment * i;
-                if (!IsWalkablePosition(biome, probe))
-                {
-                    hitProbe = probe;
-                    preHitProbe = current + segment * (i - 1);
-                    blocked = true;
-                    break;
-                }
-            }
-
-            if (!blocked)
-            {
-                return false;
-            }
-
-            Vector3 localStep = hitProbe - preHitProbe;
-            bool xBlocked = !IsWalkablePosition(biome, preHitProbe + new Vector3(localStep.x, 0f, 0f));
-            bool zBlocked = !IsWalkablePosition(biome, preHitProbe + new Vector3(0f, 0f, localStep.z));
-
-            Vector3 reflectedDirection = moveDirection;
-            if (xBlocked)
-            {
-                reflectedDirection.x = -reflectedDirection.x;
-            }
-
-            if (zBlocked)
-            {
-                reflectedDirection.z = -reflectedDirection.z;
-            }
-
-            if (!xBlocked && !zBlocked)
-            {
-                reflectedDirection = -reflectedDirection;
-            }
-
-            moveDirection = reflectedDirection.sqrMagnitude > 0.0001f ? reflectedDirection.normalized : -moveDirection;
-            remainingBounces--;
-            step = moveDirection * speed * Time.deltaTime;
-            return true;
-        }
-
-        private bool TryReflectFromObstacleCollider(ref Vector3 step)
-        {
-            if (remainingBounces <= 0)
-            {
-                return false;
-            }
-
-            float stepDistance = step.magnitude;
-            if (stepDistance <= 0.0001f)
-            {
-                return false;
-            }
-
-            Vector3 direction = step / stepDistance;
-            float probeRadius = Mathf.Max(0.05f, GetScaledHitCheckRadius() * 0.65f);
-            int hitCount=CompletePhysicsQueries.FillSphereCast(transform.position,probeRadius,direction,
-                stepDistance+.02f,~0,QueryTriggerInteraction.Ignore,ref obstacleHitBuffer);
-            var obstacles=obstacleHitBuffer;
-
-            if (hitCount <= 0)
-            {
-                return false;
-            }
-
-            bool found = false;
-            float nearestDistance = float.MaxValue;
-            RaycastHit nearestHit = default;
-            for (int i = 0; i < hitCount; i++)
-            {
-                RaycastHit hit = obstacles[i];
-                Collider obstacle = hit.collider;
-                if (!IsValidObstacleCollider(obstacle))
-                {
-                    continue;
-                }
-
-                if (hit.distance < nearestDistance)
-                {
-                    nearestDistance = hit.distance;
-                    nearestHit = hit;
-                    found = true;
-                }
-            }
-
-            if (!found)
-            {
-                return false;
-            }
-
-            Vector3 normal = nearestHit.normal.sqrMagnitude > 0.0001f ? nearestHit.normal.normalized : -moveDirection;
-            Vector3 reflectedDirection = Vector3.Reflect(moveDirection, normal);
-            moveDirection = reflectedDirection.sqrMagnitude > 0.0001f ? reflectedDirection.normalized : -moveDirection;
-            remainingBounces--;
-
-            transform.position = nearestHit.point + normal * (probeRadius + 0.02f);
-            step = moveDirection * speed * Time.deltaTime;
-            return true;
-        }
-
-        private bool IsValidObstacleCollider(Collider obstacle)
+        internal static bool IsObstacleCollider(Collider obstacle, Transform projectile, Transform owner)
         {
             if (obstacle == null || !obstacle.enabled || obstacle.isTrigger)
             {
@@ -617,12 +510,12 @@ namespace Necrocis
             }
 
             Transform obstacleTransform = obstacle.transform;
-            if (obstacleTransform == transform || obstacleTransform.IsChildOf(transform))
+            if (projectile != null && (obstacleTransform == projectile || obstacleTransform.IsChildOf(projectile)))
             {
                 return false;
             }
 
-            if (ownerTransform != null && (obstacleTransform == ownerTransform || obstacleTransform.IsChildOf(ownerTransform)))
+            if (owner != null && (obstacleTransform == owner || obstacleTransform.IsChildOf(owner)))
             {
                 return false;
             }
@@ -633,17 +526,6 @@ namespace Necrocis
             }
 
             return true;
-        }
-
-        private static bool IsWalkablePosition(BiomeManager biome, Vector3 worldPosition)
-        {
-            Vector2Int grid = biome.WorldToGrid(worldPosition);
-            if (!biome.IsValidPosition(grid.x, grid.y))
-            {
-                return false;
-            }
-
-            return biome.IsWalkable(grid.x, grid.y);
         }
 
         private void ApplyPulseScale()
@@ -677,73 +559,11 @@ namespace Necrocis
                 Mathf.Abs(transform.localScale.x),
                 Mathf.Max(Mathf.Abs(transform.localScale.y), Mathf.Abs(transform.localScale.z)));
             float scaleRatio = Mathf.Max(0.05f, currentSize / defaultSize);
-            return Mathf.Max(.05f, Mathf.Max(hitCheckRadius * scaleRatio, PlayerAttackGeometry.ColliderRadius(hitCollider))) + PlayerAttackGeometry.Padding;
+            float bodyRadius = Mathf.Max(hitCheckRadius * scaleRatio, PlayerAttackGeometry.ColliderRadius(hitCollider));
+            return Mathf.Max(.05f * launchSize, bodyRadius) + PlayerAttackGeometry.Padding * launchSize;
         }
 
-        private void ApplyExplosionDamage(EnemyController primaryEnemy, float sourceDamage)
-        {
-            uint generation = launchGeneration;
-            if (!IsCurrentFlight(generation)) return;
-            IProjectileItemEffects effects = HasItemEffects ? itemEffects : null;
-            if (effects == null) return;
-            float radius = effects.GetExplosionRadius();
-            var hits=EnemyHitSnapshot.Sphere(transform.position,radius,
-                targetMask,QueryTriggerInteraction.Collide,ref explosionBuffer);
-            var hitData=hits;
-            int hitCount=hits.Length;
-            var explosionEnemies=new HashSet<EnemyController>();
-
-            HealthEffectSource explosionSource = effects.GetItemHealthEffectSource(PlayerItemIds.ExplosiveBloodCellId, "explosion");
-            float explosionDamage = Mathf.Max(0f, sourceDamage * effects.GetExplosionDamageMultiplier());
-            ResidueRubble.HitArea(transform.position, radius, Vector3.forward, 180, explosionDamage, targetMask, propAttackToken);
-            if (!IsCurrentFlight(generation)) return;
-            SpawnExplosionVisual(transform.position, radius);
-            if (!IsCurrentFlight(generation)) return;
-            for (int i = 0; i < hitCount; i++)
-            {
-                if(!hitData[i].IsCurrent)continue;
-                Collider collider = hitData[i].Collider;
-                if (collider == null)
-                {
-                    continue;
-                }
-
-                EnemyController enemy=hitData[i].Enemy;
-                if (enemy==null || enemy.IsDead || enemy==primaryEnemy || !EnemyReceivingShape.IntersectsSphere(enemy,transform.position,radius) || !explosionEnemies.Add(enemy))
-                {
-                    continue;
-                }
-
-                float appliedExplosionDamage = effects.ApplyPerTargetDamageModifiers(enemy, explosionDamage);
-                var hitLife = new EnemyHitLife(enemy);
-                enemy.TakeDamage(appliedExplosionDamage, explosionSource);
-                if (!IsCurrentFlight(generation)) return;
-                effects.TryApplyPostDamageExecutionInstinct(enemy, appliedExplosionDamage, hitLife.Generation);
-                if (!IsCurrentFlight(generation)) return;
-                effects.ApplyCommonOnHitEffects(enemy, appliedExplosionDamage, transform.position, hitLife.Generation);
-                if (!IsCurrentFlight(generation)) return;
-            }
-        }
-
-        private static void SpawnExplosionVisual(Vector3 center, float radius)
-        {
-            Sprite effectSprite = TextureSpriteCache.LoadResourceSprite("ItemEffects/explosive_blood_cell_effect");
-            ItemEffectVisuals.SpawnPooledCircleVisual(
-                ExplosionVisualPoolName,
-                "ExplosiveBloodCellFx",
-                new Vector3(center.x, center.y + 0.08f, center.z),
-                Mathf.Max(0.2f, radius * 2f * 0.85f),
-                effectSprite != null ? Color.white : new Color(1f, 0.26f, 0.12f, 0.55f),
-                5100,
-                0.2f,
-                effectSprite);
-        }
-
-        private float GetRemainingRange()
-        {
-            float remainingTime = Mathf.Max(0f, deactivateTime - Time.time);
-            return remainingTime * Mathf.Max(0.01f, currentSpeed);
-        }
+        private float GetRemainingRange() => Mathf.Max(0f, pulseRangeBudget - traveledDistance);
 
         private static bool TryGetEnemyController(Component source, out EnemyController enemy)
         {
@@ -788,14 +608,21 @@ namespace Necrocis
 
             hitEnemyIds.Clear();
             itemEffects = null;
-            lastEnemyHitTimes.Clear();
+            piercingProfile = PiercingProjectileProfile.None;
+            splitProfile = SplitAttackProfile.None;
+            outboundHitIds.Clear();
             returning = false;
             splitTriggered = false;
-            boomerangRehitResetDone = false;
+            maxTargetsPerLeg = 0;
+            repeatDamageMultiplier = 1f;
             pulseScaleModeInitialized = false;
             pulseRangeBudget = 0f;
             currentHitCount = 0;
             remainingBounces = 0;
+            reflectFlight = false;
+            homingRadius = homingTurnRate = 0f;
+            previousWall = default;
+            wallTies.Clear();
             launchRange = 0f;
             activeBaseScale = defaultLocalScale;
             currentSpeed = Mathf.Max(0.01f, speed);

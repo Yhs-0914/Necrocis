@@ -1,0 +1,184 @@
+{
+  "status": "PASS",
+  "assertions": 206,
+  "passed": 206,
+  "failed": 0,
+  "failures": [],
+  "observations": [
+    {
+      "asset": "Assets/_Project/Scenes/Hub.unity",
+      "field": "maxItemSlots",
+      "value": null,
+      "meaning": "legacy serialized field; runtime slot behavior not asserted here"
+    },
+    {
+      "asset": "Assets/_Project/Art/Generated/FinalBoss/FinalBossPlayerFallback.prefab",
+      "field": "maxItemSlots",
+      "value": null,
+      "meaning": "legacy serialized field; runtime slot behavior not asserted here"
+    }
+  ],
+  "itemValueComparisons": [
+    {
+      "asset": "Assets/_Project/Scenes/Hub.unity",
+      "field": "doubleShotDamageMultiplier",
+      "actual": 0.7,
+      "expected": 0.7,
+      "valueSource": "serialized",
+      "matches": true
+    },
+    {
+      "asset": "Assets/_Project/Scenes/Hub.unity",
+      "field": "tripleShotDamageMultiplier",
+      "actual": 0.5,
+      "expected": 0.5,
+      "valueSource": "serialized",
+      "matches": true
+    },
+    {
+      "asset": "Assets/_Project/Scenes/Hub.unity",
+      "field": "recoveryFactorInterval",
+      "actual": 45,
+      "expected": 45,
+      "valueSource": "serialized",
+      "matches": true
+    },
+    {
+      "asset": "Assets/_Project/Scenes/Hub.unity",
+      "field": "splitRegenerationReviveHealth",
+      "actual": 4,
+      "expected": 4,
+      "valueSource": "serialized",
+      "matches": true
+    },
+    {
+      "asset": "Assets/_Project/Scenes/Hub.unity",
+      "field": "rampageMaxAttackBonus",
+      "actual": 3,
+      "expected": 3,
+      "valueSource": "serialized",
+      "matches": true
+    },
+    {
+      "asset": "Assets/_Project/Scenes/Hub.unity",
+      "field": "decayOrganMaxAttackBonus",
+      "actual": 6,
+      "expected": 6,
+      "valueSource": "serialized",
+      "matches": true
+    },
+    {
+      "asset": "Assets/_Project/Scenes/Hub.unity",
+      "field": "forbiddenGrowthMaxHealthPenalty",
+      "actual": 2,
+      "expected": 2,
+      "valueSource": "serialized",
+      "matches": true
+    },
+    {
+      "asset": "Assets/_Project/Scenes/Hub.unity",
+      "field": "forbiddenGrowthFlatAttackBonus",
+      "actual": 3,
+      "expected": 3,
+      "valueSource": "serialized",
+      "matches": true
+    },
+    {
+      "asset": "Assets/_Project/Scenes/Hub.unity",
+      "field": "decayOrganSecondsPerAttackBonus",
+      "actual": 90,
+      "expected": 90,
+      "valueSource": "serialized",
+      "matches": true
+    },
+    {
+      "asset": "Assets/_Project/Scenes/Hub.unity",
+      "field": "decayOrganAttackBonusPerStack",
+      "actual": 0.5,
+      "expected": 0.5,
+      "valueSource": "codeDefault",
+      "matches": true
+    },
+    {
+      "asset": "Assets/_Project/Art/Generated/FinalBoss/FinalBossPlayerFallback.prefab",
+      "field": "doubleShotDamageMultiplier",
+      "actual": 0.7,
+      "expected": 0.7,
+      "valueSource": "serialized",
+      "matches": true
+    },
+    {
+      "asset": "Assets/_Project/Art/Generated/FinalBoss/FinalBossPlayerFallback.prefab",
+      "field": "tripleShotDamageMultiplier",
+      "actual": 0.5,
+      "expected": 0.5,
+      "valueSource": "serialized",
+      "matches": true
+    },
+    {
+      "asset": "Assets/_Project/Art/Generated/FinalBoss/FinalBossPlayerFallback.prefab",
+      "field": "recoveryFactorInterval",
+      "actual": 45,
+      "expected": 45,
+      "valueSource": "serialized",
+      "matches": true
+    },
+    {
+      "asset": "Assets/_Project/Art/Generated/FinalBoss/FinalBossPlayerFallback.prefab",
+      "field": "splitRegenerationReviveHealth",
+      "actual": 4,
+      "expected": 4,
+      "valueSource": "serialized",
+      "matches": true
+    },
+    {
+      "asset": "Assets/_Project/Art/Generated/FinalBoss/FinalBossPlayerFallback.prefab",
+      "field": "rampageMaxAttackBonus",
+      "actual": 3,
+      "expected": 3,
+      "valueSource": "serialized",
+      "matches": true
+    },
+    {
+      "asset": "Assets/_Project/Art/Generated/FinalBoss/FinalBossPlayerFallback.prefab",
+      "field": "decayOrganMaxAttackBonus",
+      "actual": 6,
+      "expected": 6,
+      "valueSource": "serialized",
+      "matches": true
+    },
+    {
+      "asset": "Assets/_Project/Art/Generated/FinalBoss/FinalBossPlayerFallback.prefab",
+      "field": "forbiddenGrowthMaxHealthPenalty",
+      "actual": 2,
+      "expected": 2,
+      "valueSource": "serialized",
+      "matches": true
+    },
+    {
+      "asset": "Assets/_Project/Art/Generated/FinalBoss/FinalBossPlayerFallback.prefab",
+      "field": "forbiddenGrowthFlatAttackBonus",
+      "actual": 3,
+      "expected": 3,
+      "valueSource": "serialized",
+      "matches": true
+    },
+    {
+      "asset": "Assets/_Project/Art/Generated/FinalBoss/FinalBossPlayerFallback.prefab",
+      "field": "decayOrganSecondsPerAttackBonus",
+      "actual": 90,
+      "expected": 90,
+      "valueSource": "serialized",
+      "matches": true
+    },
+    {
+      "asset": "Assets/_Project/Art/Generated/FinalBoss/FinalBossPlayerFallback.prefab",
+      "field": "decayOrganAttackBonusPerStack",
+      "actual": 0.5,
+      "expected": 0.5,
+      "valueSource": "codeDefault",
+      "matches": true
+    }
+  ],
+  "scope": "Serialized values against retained baseline expectations; no Unity runtime execution."
+}

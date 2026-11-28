@@ -1,0 +1,118 @@
+{
+  "status": "PASS",
+  "dateKST": "2026-11-27",
+  "itemNumber": 66,
+  "id": "rupture_muscle",
+  "unity": "6000.3.9f1",
+  "dedicatedAssertions": 5012,
+  "fieldAssertions": 31,
+  "mixedAcquisitionOrders": 240,
+  "normalSlotRestores": 245,
+  "terrainHitSequence": [
+    10,
+    10,
+    11,
+    11,
+    12,
+    12,
+    13,
+    13
+  ],
+  "terrainWalkingMetresPerSecond": [
+    9.999847412109375,
+    9.85031509399414,
+    9.700016021728516,
+    9.549713134765625
+  ],
+  "fieldDecayObservedAtSeconds": [
+    3.0199989299886623,
+    6.019997867063492,
+    9.01999680413832
+  ],
+  "combination": {
+    "combinedCount": 3,
+    "combinedHits": 28,
+    "repeatHits": 20,
+    "splitLaunches": 56,
+    "latePulses": [
+      3.0,
+      2.75,
+      2.75,
+      3.0,
+      3.0,
+      3.0
+    ]
+  },
+  "cardLayout": {
+    "1920x1080": {
+      "lines": 2,
+      "minimumSideMargin": 82.0,
+      "checks": 47
+    },
+    "1366x768": {
+      "lines": 2,
+      "minimumSideMargin": 82.39828491210938,
+      "checks": 47
+    }
+  },
+  "approvedNumericFields": 81,
+  "codeHubFallbackDifferences": 0,
+  "assetChecks": 206,
+  "balanceMathChecks": 6216,
+  "parserChecks": 57,
+  "regressionAssertions": {
+    "sustained": 126,
+    "health": 1156,
+    "piercing-combat": 850,
+    "shield": 1055,
+    "repeat050": 872,
+    "hub-runtime": 27,
+    "nerve062": 6000,
+    "description": 441,
+    "rampage055": 715,
+    "split-combat": 1900,
+    "decay065": 9322,
+    "heart064": 2414,
+    "contract063": 2284,
+    "overheat052": 542,
+    "cores": 15145,
+    "void060": 645,
+    "reflection": 576,
+    "beam-combat": 4642,
+    "itemReview": 131
+  },
+  "sourceSHA256": {
+    "Assets/_Project/Art/Generated/FinalBoss/FinalBossPlayerFallback.prefab": "ecfdac894c96b56d0205f4b25cc6cd597b0e7aff6ec28501b027a9cf86e77848",
+    "Assets/_Project/Art/Images/Item/Icon/rupture_muscle.png": "0464f9c1c211b46be24247e74f4a8e51efd16d0ffb2435aa2344fef84dd0915a",
+    "Assets/_Project/Scenes/Hub.unity": "40cbb069d6a060bd0ba867afb43a14e06e33dd931025c48100d0f79a3f9ba510",
+    "Assets/_Project/Scripts/Core/Contracts/SaveModels.cs": "36f4b35d3fc6af3bae4be148139fa3282c36ab770b7ec784f7a25a5e67ef1090",
+    "Assets/_Project/Scripts/Gameplay/Items/Execution/IItemCombatHost.cs": "701b0ba43c4848c74bbc82df234a76653d7acba0d0e40cdc3bc23591065916fd",
+    "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemAttackEffects.cs": "b233e88a3c64836dd9981e647923030573db38c415c02554e813a24dcd01e29c",
+    "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemOwnershipTransitions.cs": "f000e9faad4b23f74f39421a606274a76bffdbb2bf04bb598b2f88d28ff57e0d",
+    "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemTimedModifiers.cs": "586101929541e8ab67022c15f31d4b34839aa18c97750ea844cfb02f8950755f",
+    "Assets/_Project/Scripts/Gameplay/Items/ItemDefinition.cs": "667daa7f92155a4a68be1bc96008685c61dd878ecadaec50cdf5fce04ce2681f",
+    "Assets/_Project/Scripts/Gameplay/Items/ItemDescriptionReadModel.cs": "e51380574fc00a7190e220252906e473c8faa9ed82edff6f78b42c6b955ee2f3",
+    "Assets/_Project/Scripts/Gameplay/Items/ItemDescriptionValues.cs": "14e20a651fabff6ada8199831adab75d814214cc0edfc304f3493b8f8b614104",
+    "Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.Descriptions.cs": "cf95fbca3bc24d839536e7e0a461296401d038a07c47f06d98b507761122c359",
+    "Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.HealthSources.cs": "cdf6b9b5ba4bf684fc452b85a439d6e64e7618732ec0c14dece07b9511424d59",
+    "Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.cs": "a654be50eb5e65feaa8fb56e98f8b1072ae2b2b9197f3929059905070a23683e",
+    "Assets/_Project/Scripts/Gameplay/Items/RuptureMuscleRuntime.cs": "4dd085ef27cf4e8b5a34d7645838ef2513989ab5695e005d6b4c841db628cdb2",
+    "Assets/_Project/Scripts/Gameplay/Items/RuptureMuscleRuntime.cs.meta": "03724f5e0b710e47748e394288b689c517de7eb36e2ff1328378f3e2f18d5dea",
+    "Assets/_Project/Scripts/Gameplay/Player/Combat/BasicAttackItemEffects.cs": "69407176441004775d073ad1564f89e986936299deb9ca06754504308926ad37",
+    "Assets/_Project/Scripts/Gameplay/Player/Combat/PlayerAttack.cs": "f9bd0fe3110510ef97c37f986c49525328353cf5f3875748d496b57e9c706465",
+    "Assets/_Project/Scripts/Gameplay/Player/Runtime/PlayerController.cs": "c503ac803e87ff813664393cc34a0629d4c1fad1331a185722e54a8d3425af95",
+    "Tools/ItemBaselineUnity/RuptureMuscleFieldChecks.cs": "f7f81c7785dd438c39f53a24a8189b48d797b1fa7248b8e1642564ab57f4af24",
+    "Tools/ItemBaselineUnity/RuptureMuscleItemChecks.cs": "38d3a5f717f6a91eb518ebad81738f355a79dbdf4c497385eb20b71c82289cc1",
+    "Tools/ItemBaselineUnity/SustainedBeamChecks.cs": "9afa9cce1142ed7df862686c468043e850dc71bedf3247dd64da5b2ed3086c8d"
+  },
+  "artifactsSHA256": {
+    "1366x768/inventory.png": "533c0a092738457a3bbe4ad574fc951be7e50a7bbe71ff73b75aa2c647f2c620",
+    "1366x768/selection.png": "9c0211d18f937ee7f2908d2f930bfb2336cbec048d6dfa42f73c1518efd53ab8",
+    "1920x1080/inventory.png": "909428fa818307d2eecdde1306fd0c5abf88bce22d76d5eb17047ed2e84c660c",
+    "1920x1080/selection.png": "dc59f22df78b8f2b12d96b859c022fb13dd9135948c8ed091e74762696ac6dd1",
+    "card.png": "d7aa9021c86770ba4b3c8af05d8fbcb0d20a58989552c34ffcfd20b87f25d42b",
+    "field.mp4": "6aa9b191707a94da87d4d382af79ec56b5720380410afee8a2c16b6e7b6e7b93",
+    "rupture.gif": "c1ba24d74df76da5eab6f5f5394349c7d37a33d6a2ef1d6dc3b70912ecbe1aa6"
+  },
+  "consoleErrors": []
+}

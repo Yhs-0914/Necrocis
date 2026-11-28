@@ -1,0 +1,196 @@
+{
+  "dateKST": "2026-11-16",
+  "status": "PASS",
+  "errors": [],
+  "scope": "User-approved split child effect re-enable; forward attackvisual workflow update",
+  "policy": {
+    "conditionalDamage": true,
+    "execution": true,
+    "poison": true,
+    "bleed": true,
+    "slow": true,
+    "acid": true,
+    "resplit": false,
+    "ownExplosion": false,
+    "childPiercing": false,
+    "childReflux": false,
+    "childHoming": false,
+    "childWallBounce": false,
+    "parentNominalBasisPreserved": true,
+    "launchReservationSplitProfilePreserved": true,
+    "onHitEffectsReadCurrentOwnership": true
+  },
+  "catalogCount": 74,
+  "unrelatedCatalogRowsUnchanged": 70,
+  "tests": {
+    "splitCombatAssertions": 1876,
+    "combatScenarios": 69,
+    "executionCases": 3,
+    "liveEffectRemovalCases": 1,
+    "statusVisualBindings": 12,
+    "splitTierAssertions": 35576,
+    "regressionRuns": 14,
+    "nodeAuditTests": 46,
+    "compileErrors": 0,
+    "managedExceptions": 0,
+    "consoleErrors": 0
+  },
+  "visual": {
+    "assertions": 134,
+    "cases": 4,
+    "captures": 12,
+    "graphicsDevice": "Metal",
+    "renderedFixtureInspected": true,
+    "explicitCleanupImagesMatchBefore": true,
+    "naturalExpiryTested": false,
+    "fullEncounterVisualApproval": false,
+    "tierSpecificAttackArtComplete": false,
+    "backlog": "ATTACK_VISUAL_PLAN_2026-11-16.md"
+  },
+  "enemyDefenseFinding": "RuntimegateconfirmedonlyFinalBossreflection/detachment;noordinarymob/elitearmororshieldtechniquefound;notnewbossplaytest",
+  "production": {
+    "baselineFiles": 3183,
+    "unchangedFiles": 3179,
+    "changed": [
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Items/SplitItemCatalog.cs",
+        "before": "1226c3f6ce4f07b796508bf467586ed47d84042851ceb4ee8a31205192f8b7df",
+        "after": "b622aff8093d7d13daf1874188ce6f341733e5687eaca96d77e415b0fadb93bc"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Items/ItemDefinition.cs",
+        "before": "2f736bd1fec6f318abe63c6ea617f66b54794f9f0af44025a327a59fcefde451",
+        "after": "6e423042fbffb87be18ec45872a1cb1addd4c54328cb1692b2b24014e59f73c6"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Items/ItemDescriptionReadModel.cs",
+        "before": "8265e4fcf253f1132552614dd57e8e17232d7bdf4ed86c9e344735f9f2a1e3c5",
+        "after": "131a31b7ad6e4f1cad9eecd5a467493759eda8bc122d89220ccf8d4b5b7f3317"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Player/Combat/Projectile.cs",
+        "before": "b397a25969417f5b7788682558a3f44b1df6b5350607cc4184b02070573123f0",
+        "after": "390068cab6f64190bfeb5b5ae79f0b7d47a3dca5732b96a3da1878d3c60d9d3a"
+      }
+    ],
+    "added": [],
+    "allTestedAssetsMatch": true,
+    "scenesPrefabsArtAndSaveSchemaUnchanged": true
+  },
+  "engineErrorLines": [
+    {
+      "run": "split-tiers",
+      "message": "[Licensing::Module] Error: Access token is unavailable; failed to update"
+    },
+    {
+      "run": "split-combat",
+      "message": "[Licensing::Module] Error: Access token is unavailable; failed to update"
+    },
+    {
+      "run": "split-pool",
+      "message": "[Licensing::Module] Error: Access token is unavailable; failed to update"
+    },
+    {
+      "run": "beam-tiers",
+      "message": "[Licensing::Module] Error: Access token is unavailable; failed to update"
+    },
+    {
+      "run": "beam-combat",
+      "message": "[Licensing::Module] Error: Access token is unavailable; failed to update"
+    },
+    {
+      "run": "piercing-tiers",
+      "message": "[Licensing::Module] Error: Access token is unavailable; failed to update"
+    },
+    {
+      "run": "piercing-combat",
+      "message": "[Licensing::Module] Error: Access token is unavailable; failed to update"
+    },
+    {
+      "run": "items",
+      "message": "[Licensing::Module] Error: Access token is unavailable; failed to update"
+    },
+    {
+      "run": "repeatable",
+      "message": "[Licensing::Module] Error: Access token is unavailable; failed to update"
+    },
+    {
+      "run": "reflection",
+      "message": "[Licensing::Module] Error: Access token is unavailable; failed to update"
+    },
+    {
+      "run": "health",
+      "message": "[Licensing::Module] Error: Access token is unavailable; failed to update"
+    },
+    {
+      "run": "hub",
+      "message": "[Licensing::Module] Error: Access token is unavailable; failed to update"
+    },
+    {
+      "run": "description",
+      "message": "[Licensing::Module] Error: Access token is unavailable; failed to update"
+    },
+    {
+      "run": "campaign",
+      "message": "[Licensing::Module] Error: Access token is unavailable; failed to update"
+    }
+  ],
+  "visualEngineErrorLines": [
+    "[Licensing::Module] Error: Access token is unavailable; failed to update"
+  ],
+  "independentReview": "PASS: 4-filepolicychange,fullregression andrenderedevidence reviewed; no outstandingmaterialfindings",
+  "toolHashes": {
+    "SplitCombatChecks.cs": {
+      "source": "cb84293dd6d1aefbb8f6f381bfb43564044579b2236f39fe30b51912db2fba7a",
+      "tested": "cb84293dd6d1aefbb8f6f381bfb43564044579b2236f39fe30b51912db2fba7a"
+    },
+    "SplitTierChecks.cs": {
+      "source": "bb7bcda3b9e5e839a86009e9ae2a9d4877b72c15e3a7ccd2f355f95ddbb2253f",
+      "tested": "bb7bcda3b9e5e839a86009e9ae2a9d4877b72c15e3a7ccd2f355f95ddbb2253f"
+    },
+    "SplitEffectVisualChecks.cs": {
+      "source": "a72010e3d3e33d0b3cd1ef84c11d73d0fc96336a83b220e4d68a2c70f9c71678",
+      "tested": "a72010e3d3e33d0b3cd1ef84c11d73d0fc96336a83b220e4d68a2c70f9c71678"
+    }
+  },
+  "localDocumentLinksChecked": 86,
+  "files": {
+    "RESULTS.md": "36c10969f9329fff4fddeaa27831b6c003cb804e7f355cdce94e85209778bf4e",
+    "../../ATTACK_VISUAL_PLAN_2026-11-16.md": "6a907a04649e51d48535570047467b4bca893f27f5d622d4c3f38d7da7f78470",
+    "../../IMPLEMENTATION_DIRECTION_2026-11-15.md": "55fb6ff011ae8b00975c31674dfc38d9f8d8de943e9db8d7935088f33a31e83e",
+    "../../ITEM_CODE_STRUCTURE_AND_ROLLOUT_2026-11-15.md": "19e4892de17293823ede5602db5374bb11a8c1b5452770c0b90a04b14c37448d",
+    "../../ITEM_INTERACTION_DESIGN_2026-11-15.md": "6a00bea5dffe8b376c147a66cc4b010df88a840187f96b760cbcfff7a1fca054",
+    "../../ITEM_REVIEW_2026-11-15.md": "87ac1191eb44d89e9ddef92a6f2a3b609775a45f033f0658ecbaa9a04e505760",
+    "final/beam-combat.json": "1754cfe261cd7215524402ce10b02078d1c5c40cac95dd1741408b92e69fa14f",
+    "final/beam-tiers.json": "d7aa5aaf52713fbe6602d675419cb57101f3ec06a98a7df6c532d7079a5f8194",
+    "final/campaign-checks.txt": "50497251611768c5dc1ebc13d599d57146eb5fb0e554e71250027089c9ff55ab",
+    "final/description.json": "2829ceac4e65b17bb5cdb349257451fcf28bafe4492638243700aa6905f7c10e",
+    "final/health.json": "85acc7f1d2515d8d7cdec66747d0e6c6efe1a7e0a5c56091a380b97ba2adb757",
+    "final/hub-runtime.json": "a950588ecb8043e5d0e547c5cdc30090a6d777bf86b0a54f3d8aa3c2457481a3",
+    "final/items-checks.txt": "4df2c045df2513c038ea68a08d9d091fe4e3b3a176afa20ac9c98379cc03ecb5",
+    "final/piercing-combat.json": "8de5e21890e8d830fa3038e54135c5db8933688ef78ed99cc8f3ab2b8aa6cf93",
+    "final/piercing-tiers.json": "5318cc6575819d25d19d5d4329288308022dedb8fb242dabf9a4af3919fd74e7",
+    "final/reflection.json": "7ed8722c55e35141393b9bb694d71dbbc8c187d7201627fd1bbe50c12fcc270d",
+    "final/repeatable.json": "0de18eb28345a5f60b07969ec554cfabc699e25b8fad0c84ed9fb77c15d85479",
+    "final/split-combat.json": "0aca931b0d43e69d5e26f10d78c6e67ac55f567281050ecd94dcf37797e9e73f",
+    "final/split-pool.json": "971f06049a3bb39d717473134437c026c0c3bd05ef7d23d0b3768c917be9dce8",
+    "final/split-tiers.json": "5b38f90f010ff8c71ac01d0c449f906a8018ee9d7ca25db4a9017f391dfce440",
+    "final/unity-run-summary.json": "2ea35cafbb8788ad8efd899d7f5ec69b45595f07cbbe34fdac01027b9cffe950",
+    "visual/bleed-after.png": "cbdbb96e5a1499f5fb7b433ea0b371e0f9101a469865387da4d8931e2f6c50f1",
+    "visual/bleed-before.png": "a7b1c88392608e0eb04cb12acd3b824f7edffba8bf0984b14737f4577be1fefe",
+    "visual/bleed-cleared.png": "a7b1c88392608e0eb04cb12acd3b824f7edffba8bf0984b14737f4577be1fefe",
+    "visual/combined-acid-after.png": "62461fe8800c446f5b72574543eb101f0b60bd922fadf941c51b73b8f113eaf2",
+    "visual/combined-acid-before.png": "a7b1c88392608e0eb04cb12acd3b824f7edffba8bf0984b14737f4577be1fefe",
+    "visual/combined-acid-cleared.png": "a7b1c88392608e0eb04cb12acd3b824f7edffba8bf0984b14737f4577be1fefe",
+    "visual/inspection.json": "9de67517a90fc773168b3a43847dc56d4675d28561dc6c5eca84cafd419a7698",
+    "visual/poison-after.png": "64d83a1d962376dd5baa55c5405644dd2fe236ee622c3df88079eb33bacbb370",
+    "visual/poison-before.png": "a7b1c88392608e0eb04cb12acd3b824f7edffba8bf0984b14737f4577be1fefe",
+    "visual/poison-cleared.png": "a7b1c88392608e0eb04cb12acd3b824f7edffba8bf0984b14737f4577be1fefe",
+    "visual/slow-after.png": "8dcccb3b78a332eda0037847b55a26f86796bf151e52a14fc312a93cd051137a",
+    "visual/slow-before.png": "a7b1c88392608e0eb04cb12acd3b824f7edffba8bf0984b14737f4577be1fefe",
+    "visual/slow-cleared.png": "a7b1c88392608e0eb04cb12acd3b824f7edffba8bf0984b14737f4577be1fefe",
+    "visual/visual.json": "9f6f82d8fdbf5dff81079b42f115373fde9b38a35f791ceba13c7352b92bb8fc",
+    "description-map.json": "7a21b3c82ece3c8cff03bacb3e876c81a9810b4651deb0fc05fd868778689139",
+    "audit-tool-tests.txt": "321d289f5aded4d7552f4d041830eedac54653c1d9f411cb6346aaa6d5ef1f37"
+  }
+}

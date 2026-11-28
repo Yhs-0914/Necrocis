@@ -1,0 +1,137 @@
+{
+  "dateKST": "2026-11-23",
+  "result": "PASS",
+  "unity": "6000.3.9f1",
+  "ids": [
+    "double_core",
+    "triple_core"
+  ],
+  "existingGameCatalogCount": 88,
+  "basicAttackProfiles": [
+    {
+      "ids": [
+        43
+      ],
+      "damagePerShot": 0.7,
+      "degrees": [
+        -3.5,
+        3.5
+      ]
+    },
+    {
+      "ids": [
+        44
+      ],
+      "damagePerShot": 0.5,
+      "degrees": [
+        -11,
+        0,
+        11
+      ]
+    },
+    {
+      "ids": [
+        43,
+        44
+      ],
+      "damagePerShot": 0.5,
+      "degrees": [
+        -16.5,
+        -5.5,
+        5.5,
+        16.5
+      ]
+    }
+  ],
+  "combatRuns": [
+    {
+      "matrixCases": 256,
+      "diskRestores": 10,
+      "inputVolleys": 1,
+      "campaignScene": "Intestine",
+      "campaignEnemy": "NKCell",
+      "campaignBulletHits": 4,
+      "inputBeamPulses": 2,
+      "campaignBeamDamage": [
+        0.30000001192092896,
+        0.30000001192092896,
+        0.30000001192092896,
+        0.30000001192092896,
+        0.30000001192092896,
+        0.30000001192092896,
+        0.30000001192092896,
+        0.30000001192092896
+      ],
+      "consoleErrors": [],
+      "assertions": 15145
+    },
+    {
+      "matrixCases": 256,
+      "diskRestores": 10,
+      "inputVolleys": 1,
+      "campaignScene": "Intestine",
+      "campaignEnemy": "NKCell",
+      "campaignBulletHits": 4,
+      "inputBeamPulses": 2,
+      "campaignBeamDamage": [
+        0.30000001192092896,
+        0.30000001192092896,
+        0.30000001192092896,
+        0.30000001192092896,
+        0.30000001192092896,
+        0.30000001192092896,
+        0.30000001192092896,
+        0.30000001192092896
+      ],
+      "consoleErrors": [],
+      "assertions": 15145
+    }
+  ],
+  "screenChecks": {
+    "1920x1080": {
+      "minimumMarginCanvasUnits": 71.0,
+      "selectionCards": 2,
+      "inventoryCards": 2,
+      "captions": {
+        "double_core": "탄 2발 발사 · 각 70% 피해",
+        "triple_core": "탄 3발 발사 · 각 50% 피해"
+      },
+      "captionLines": [
+        1,
+        1
+      ],
+      "assertions": 73,
+      "consoleErrors": []
+    },
+    "1366x768": {
+      "minimumMarginCanvasUnits": 72.56,
+      "selectionCards": 2,
+      "inventoryCards": 2,
+      "captions": {
+        "double_core": "탄 2발 발사 · 각 70% 피해",
+        "triple_core": "탄 3발 발사 · 각 50% 피해"
+      },
+      "captionLines": [
+        1,
+        1
+      ],
+      "assertions": 73,
+      "consoleErrors": []
+    }
+  },
+  "icons": [
+    {
+      "id": "double_core",
+      "asset": "Assets/_Project/Art/Images/Item/Icon/double_core.png",
+      "sha256": "6f7465bd532cc991312dc55202bf3e95ef538874eeaf02c006ab0771df55dfa0"
+    },
+    {
+      "id": "triple_core",
+      "asset": "Assets/_Project/Art/Images/Item/Icon/triple_core.png",
+      "sha256": "28353fa5bf297678c3bac8776b3294c705141b9ca573f0151a50327bbb52a47b"
+    }
+  ],
+  "gameplayCodeChanged": false,
+  "fullCampaignPlaythrough": false,
+  "editorRetry": "During a repeat 1366x768 capture Unity encountered a native Mono crash. A fresh editor process completed both views, exit 0, no reported console errors."
+}

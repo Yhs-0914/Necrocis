@@ -210,6 +210,7 @@ namespace Necrocis
                 EnemyController.GetPoolArchetypeId(rule));
             bossDamageTarget.ConfigureWithContext(null, rule, targetPosition, targetPosition,
                 EnemySpawnContextFactory.CaptureForBiome(BiomeManager.Active, rule, targetPosition, EnemyEncounterRole.Boss, true));
+            bossDamageTarget.SetStatusBody(bossRenderer);
             bossDamageTarget.SetAiSuppressed(true);
             bossDamageTarget.Stats.SetBaseStat(CharacterStatType.MaxHealth,
                 bossMaxHealth * arena.Balance.GetDifficulty(WorldProgressBindings.Session.ActiveDifficulty).health, true);

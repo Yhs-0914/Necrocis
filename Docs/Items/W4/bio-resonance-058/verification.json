@@ -1,0 +1,150 @@
+{
+  "status": "PASS",
+  "dateKST": "2026-11-27",
+  "itemNumber": 58,
+  "id": "bio_resonance",
+  "unity": "6000.3.9f1",
+  "dedicatedAssertions": 527,
+  "fieldAssertions": 30,
+  "acquisitionOrders": 58,
+  "normalSlotRestores": 7,
+  "finalBossPhaseDamage": [
+    10.0,
+    11.0,
+    10.0
+  ],
+  "boundaries": [
+    "3.000 accepted; 3.125 expired; 4.25 suspended preserved"
+  ],
+  "fieldContacts": [
+    {
+      "target": 0,
+      "seconds": 0.7250000000000005,
+      "blocked": false,
+      "damage": 10.0
+    },
+    {
+      "target": 1,
+      "seconds": 1.5750000000000002,
+      "blocked": false,
+      "damage": 10.0
+    },
+    {
+      "target": 0,
+      "seconds": 2.425,
+      "blocked": false,
+      "damage": 10.0
+    },
+    {
+      "target": 0,
+      "seconds": 3.2749999999999995,
+      "blocked": false,
+      "damage": 11.0
+    },
+    {
+      "target": 0,
+      "seconds": 4.125000000000001,
+      "blocked": false,
+      "damage": 12.0
+    },
+    {
+      "target": 0,
+      "seconds": 4.9750000000000005,
+      "blocked": false,
+      "damage": 13.0
+    },
+    {
+      "target": 0,
+      "seconds": 6.624999999999999,
+      "blocked": true,
+      "damage": 13.0
+    },
+    {
+      "target": 0,
+      "seconds": 8.375,
+      "blocked": false,
+      "damage": 10.0
+    }
+  ],
+  "cumulativeHpLost": {
+    "A": 66,
+    "B": 10
+  },
+  "cardLayout": {
+    "1920x1080": {
+      "lines": 2,
+      "minimumSideMargin": 68.00003051757812
+    },
+    "1366x768": {
+      "lines": 2,
+      "minimumSideMargin": 71.15106201171875
+    }
+  },
+  "regressionAssertions": {
+    "explosion049": 591,
+    "sustained": 126,
+    "health": 1156,
+    "wall": 1505,
+    "rangedPower": 348,
+    "piercing-combat": 850,
+    "repeat050": 872,
+    "hub-runtime": 27,
+    "core057": 740,
+    "description": 371,
+    "spasm056": 1347,
+    "rampage055": 715,
+    "split-combat": 1900,
+    "overheat052": 542,
+    "reflection": 576,
+    "tentacle054": 919,
+    "beam-combat": 4642,
+    "itemReview": 122
+  },
+  "approvedNumericFields": 67,
+  "staticNumericDifferences": 0,
+  "hubDefaultDifferences": 0,
+  "fallbackDefaultDifferences": 0,
+  "assetChecks": 206,
+  "balanceMathChecks": 6216,
+  "parserChecks": 57,
+  "sourceSHA256": {
+    "Assets/_Project/Art/Generated/FinalBoss/FinalBossPlayerFallback.prefab": "996a3ad51937d37e2a6439f0b1a8402d008d331e6855de654de257cc25270d79",
+    "Assets/_Project/Art/Images/Item/Icon/bio_resonance.png": "eafcddbaf0c6b2ce68e04f477d85a2ad53883cf257bf5c255d4f3e98819a862b",
+    "Assets/_Project/Scenes/Hub.unity": "bfcf03d8e56ed30d53e6c74532889b535d2890fc760356ed5f44e913055755b3",
+    "Assets/_Project/Scripts/Core/Contracts/EnemyLogicalLife.cs": "ec334d1049a71a1cd7fdd9e7afb232edda56f4e0c8e1445bd38c80d2dca7ddcd",
+    "Assets/_Project/Scripts/Core/Stats/CharacterStats.cs": "1ba068194cb45f630c91ab5f78256b73da5aab64820f9e8c778d2e06246e41c2",
+    "Assets/_Project/Scripts/Core/Stats/HealthEffectSource.cs": "497a85816aa867b85e94955bf46ec85d6a0d34fecc8987f7754a2d9ac195caaa",
+    "Assets/_Project/Scripts/Gameplay/Enemies/Core/Behaviors/EnemyCombat.cs": "2f084340b20fd75560b7635cdf27fcf14dd979836257d04e55bdb8465e3c6aa4",
+    "Assets/_Project/Scripts/Gameplay/Enemies/Spawning/EnemyRuntimeSnapshot.cs": "4f3fa1f2d4e6028278175e2d37b979aed6a41d9bb0ce67471d556063d3dd3925",
+    "Assets/_Project/Scripts/Gameplay/Items/Execution/BioResonanceRuntime.cs": "e1e78759636fc9ee5b7afdddeb32953538fd1f3c50685e09b08ad90b37c04764",
+    "Assets/_Project/Scripts/Gameplay/Items/Execution/BioResonanceRuntime.cs.meta": "695877aee467fd2ea1b3370bcdfde47c8a14a716a57ada1c07e94388cde47cb6",
+    "Assets/_Project/Scripts/Gameplay/Items/Execution/IItemOwnershipView.cs": "7bd6b80c783e8a2092ca5327a7018aad4ee33c3bffc6e800af97f9093eb5beb6",
+    "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemAttackEffects.OrganTentacle.cs": "7c84bb35080b80ff860665f291e31f05f761335899627aaf7fde72c88759f8e3",
+    "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemAttackEffects.cs": "ca7a11e038a3461fd29a80fba4d2ec18c9c060f0fa7524ba23d8644ce63ee25a",
+    "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemOwnershipTransitions.cs": "79ee7ec34fcfed44f1ce804452bf3b8eae8d1b63142254e5829bd769dc91f5fa",
+    "Assets/_Project/Scripts/Gameplay/Items/ItemDefinition.cs": "1e8cb9db2d5b5716ddeb9895b11b49731366084dec968fa0db27c050ab385ec0",
+    "Assets/_Project/Scripts/Gameplay/Items/ItemDescriptionReadModel.cs": "5f94a21db5e0f4a88851c3112d421b7b2e0756c1163ab001dbf86f8c5c72f0a2",
+    "Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.HealthSources.cs": "746ca6968529e140c08fb82cae513e1af1a64e3ef95782334b3cb468fc249d29",
+    "Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.cs": "4d7af4d925fe8f222a113c5ad3121f7fad4982e8b667cb65d7001dcbbbf108fd",
+    "Assets/_Project/Scripts/Gameplay/Player/Combat/BasicAttackItemEffects.cs": "631a1dba44ce110e6d223119b1028a9f94b33e86b53e98c6b17570c5ab75c5b5",
+    "Assets/_Project/Scripts/Gameplay/Player/Combat/ItemExplosion.cs": "1d41d73ac4490f0c4a26bdd56963dc94f781f354c8fd121a7f102d7d6642605e",
+    "Assets/_Project/Scripts/Gameplay/Player/Combat/PlayerAttack.Proliferation.cs": "001f8f7ccc3421125abdb18ca6bd0faa572426d52bd33392fa80b84dd3ce982a",
+    "Assets/_Project/Scripts/Gameplay/Player/Combat/PlayerAttack.cs": "f0dda054ecc89b969a779c83d222b193aca40eebfc497a06dd650d8e7c4637b2",
+    "Assets/_Project/Scripts/Gameplay/Player/Combat/Projectile.cs": "edfc2a07f9aeaa9d6b512837cee8b08242163ee71f2cd6ebfc42a9332b6b91da",
+    "Assets/_Project/Scripts/World/FinalBoss/FinalBossPhaseThreeController.cs": "bd02fbf8539bb8ffd5ebeba5c136b21b6b24bc14c396cb1368a7c02f9081f561",
+    "Tools/ItemBaselineUnity/BioResonanceFieldChecks.cs": "3303311e889f9c796b4a32cc2cc9c598b7fd4bffdfa950fe72e4b0f92ea34f13",
+    "Tools/ItemBaselineUnity/BioResonanceItemChecks.cs": "722b0d45028d192d8122092327259c2675e7fc0717b7084fecee3d882049f1ba",
+    "Tools/ItemBaselineUnity/SplitCombatChecks.cs": "198f856a14f71266ffbf53e51ad5fa4bd5db03bda4e749956b5f52362597a098",
+    "Tools/ItemBaselineUnity/UnstableCoreItemChecks.cs": "569995786840c4ad5af799e0613ad883ab266e347875216ded659133abb2f788"
+  },
+  "artifactsSHA256": {
+    "1366x768/inventory.png": "05a40fa0263c6eadad060c4bb193a740a527bb4c9a649613c49ba3687f2fa678",
+    "1366x768/selection.png": "1438233392a96828e2663287eafd607513a6b3890b3d0fd6ea15cde79dbb5e03",
+    "1920x1080/inventory.png": "a8790f207ff7688633980e32f4bd7b7e0d77f2c1871576b28d280d1f70c978ab",
+    "1920x1080/selection.png": "ddea4790de0c218aa549dd6d696c996ea412bd57eaecce4620e66c394f762b16",
+    "card.png": "740a2ba319d18a607ec7f242763f4923c5bb17c4228a8ae6a8a30b6fca410dfb",
+    "field.mp4": "d6ecb3d79523cb4a3b57bcc5d1730dfed33dec63d24d6ca91a835f090ce8bd6c",
+    "streak.gif": "34c0b98f594bc782e446e126b04bc2da414beba4b1ff3c2efac296fdc692c12d"
+  },
+  "consoleErrors": []
+}

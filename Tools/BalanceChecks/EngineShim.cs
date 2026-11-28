@@ -7,11 +7,11 @@ namespace UnityEngine
     public class ScriptableObject : Object { public static T CreateInstance<T>() where T : new() => new T(); }
     public enum HideFlags { HideAndDontSave }
     public struct Vector2Int { public int x, y; public Vector2Int(int x, int y) { this.x = x; this.y = y; } }
-    public class MinAttribute(float n) : Attribute { }
+    public class MinAttribute(float n) : Attribute { public float Value { get; } = n; }
     public class HideInInspector : Attribute { }
-    public class RangeAttribute(float min, float max) : Attribute { }
-    public class HeaderAttribute(string s) : Attribute { }
-    public class TooltipAttribute(string s) : Attribute { }
+    public class RangeAttribute(float min, float max) : Attribute { public float Min { get; } = min; public float Max { get; } = max; }
+    public class HeaderAttribute(string s) : Attribute { public string Text { get; } = s; }
+    public class TooltipAttribute(string s) : Attribute { public string Text { get; } = s; }
     public class TextAreaAttribute : Attribute { public TextAreaAttribute() { } public TextAreaAttribute(int min, int max) { } }
     public class CreateAssetMenuAttribute : Attribute { public string menuName, fileName; }
     public static class Random { private static readonly System.Random Rng = new(414); public static float value => (float)Rng.NextDouble(); public static int Range(int min, int max) => Rng.Next(min, max); }
@@ -41,13 +41,5 @@ namespace Necrocis
         public static DifficultyBalanceProfile ActiveProfile;
         public static LevelProgressionConfig Progression;
         public static LevelProgressionConfig GetProgressionConfig() => Progression;
-    }
-    public class SavedStatModifierData { public CharacterStatType statType; public CharacterStatModifierMode mode; public float value; }
-    public class PlayerProgressSaveData
-    {
-        public int level = 1, experience;
-        public JobType job;
-        public List<LevelUpStatChoice> selectionHistory = new();
-        public List<SavedStatModifierData> levelUpModifiers = new();
     }
 }

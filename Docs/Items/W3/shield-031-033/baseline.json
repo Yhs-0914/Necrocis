@@ -1,0 +1,12 @@
+{
+  "unity": "6000.3.9f1",
+  "samples": [
+    "first acquisition immediately after another item: shield=0, wait=20.000",
+    "22.5 seconds later: shield=1, wait=0.000",
+    "1 incoming with exoskeleton: shield=0.25, wait=0.000",
+    "depleted: shield=0, wait=20.000",
+    "hit again while empty after 2 seconds: shield=0, wait=18.000",
+    "reacquired after empty inventory for 22.5 seconds: shield=0, wait=0.000",
+    "following frame: shield=1, wait=0.000"
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "dateKST": "2026-11-16",
+  "status": "PASS",
+  "errors": [],
+  "baseline": "Verified W0 description synchronization; reconstructed from recorded before/after hashes before W1 catalog edits.",
+  "baselineTrackedFiles": 3158,
+  "unchangedTrackedFiles": 3155,
+  "changedProductionFiles": [
+    {
+      "file": "Assets/_Project/Scripts/Core/Balance/CampaignRewardRules.cs",
+      "before": "c6f26d9c1b953df3f45ec9917514491c5f75e81e67350075f7e5642bdb3ffa7a",
+      "after": "405f1e40e7b48253052d36022f2366f17c68f08556e7fde6c6b7ff08771374cd"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/PlayerItemManager.cs",
+      "before": "1dac2ca490716e5a7ee42d3e6310758bbb69462943c072ffcbada9e3be24348b",
+      "after": "820f6971a19bb0051ac2eb10828a2cf2bf2a90a2ef83a1152b3ef3cf7afb2116"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/PlayerStatItemCatalog.cs",
+      "before": "4802aeeaa8d2ec159f70b463b4656a61ce11278a58a1c101d7c32168a4cd2a08",
+      "after": "d1c15507041d4c22bbc7ca6eff91357315ab79d4943816fc27f0e87389732df4"
+    }
+  ],
+  "addedProductionFiles": [
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/Execution/PlayerStatItemEffects.cs",
+      "sha256": "76e1359a8d662c430ceac072395bad9d56ac8eb629a114cb7bfa20c3b921ebdd"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/Execution/PlayerStatItemEffects.cs.meta",
+      "sha256": "70e3b82c96de3a660f0c85fed0719a66a1b85a9097d9e7c3c3fb21a21d48fc87"
+    }
+  ],
+  "existingRuntimeCatalogRowsPreserved": 68,
+  "repeatableRuntimeRowsPreserved": 8,
+  "scenesPrefabsImagesSaveModelsPackagesAndPriorW0EditsUnchanged": true,
+  "testedCopyMatches": [
+    {
+      "file": "Assets/_Project/Scripts/Core/Balance/CampaignRewardRules.cs",
+      "source": "405f1e40e7b48253052d36022f2366f17c68f08556e7fde6c6b7ff08771374cd",
+      "testedCopy": "405f1e40e7b48253052d36022f2366f17c68f08556e7fde6c6b7ff08771374cd"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/PlayerItemManager.cs",
+      "source": "820f6971a19bb0051ac2eb10828a2cf2bf2a90a2ef83a1152b3ef3cf7afb2116",
+      "testedCopy": "820f6971a19bb0051ac2eb10828a2cf2bf2a90a2ef83a1152b3ef3cf7afb2116"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/PlayerStatItemCatalog.cs",
+      "source": "d1c15507041d4c22bbc7ca6eff91357315ab79d4943816fc27f0e87389732df4",
+      "testedCopy": "d1c15507041d4c22bbc7ca6eff91357315ab79d4943816fc27f0e87389732df4"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/Execution/PlayerStatItemEffects.cs",
+      "source": "76e1359a8d662c430ceac072395bad9d56ac8eb629a114cb7bfa20c3b921ebdd",
+      "testedCopy": "76e1359a8d662c430ceac072395bad9d56ac8eb629a114cb7bfa20c3b921ebdd"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/Execution/PlayerStatItemEffects.cs.meta",
+      "source": "70e3b82c96de3a660f0c85fed0719a66a1b85a9097d9e7c3c3fb21a21d48fc87",
+      "testedCopy": "70e3b82c96de3a660f0c85fed0719a66a1b85a9097d9e7c3c3fb21a21d48fc87"
+    }
+  ],
+  "testSource": {
+    "file": "Tools/ItemBaselineUnity/RepeatableStatItemChecks.cs",
+    "source": "8b9f1b97dfeac1ef6d60063a73d6c6c13eb9e02f34793a66385fbfbe5be1be06",
+    "testedCopy": "8b9f1b97dfeac1ef6d60063a73d6c6c13eb9e02f34793a66385fbfbe5be1be06"
+  }
+}

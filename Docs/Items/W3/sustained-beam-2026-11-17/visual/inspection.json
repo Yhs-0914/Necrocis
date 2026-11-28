@@ -1,0 +1,40 @@
+{
+  "dateKST": "2026-11-17",
+  "status": "REVIEWED_RENDERED_FIXTURE",
+  "reviewer": "assistant direct image inspection",
+  "viewedFiles": [
+    {
+      "file": "tier1-held.png",
+      "sha256": "59f3b957f305d8361314dc4e36b3f7ba8f81663f944b3083510c944eb4449262"
+    },
+    {
+      "file": "tier2-held.png",
+      "sha256": "6fbc7460ee602dc961d980a7ec43b43ebbeb4433fe277622de788ad589e52435"
+    },
+    {
+      "file": "tier3-held.png",
+      "sha256": "e2ba3cfbdb4ab6a8e29eaee42a6119b5f588094bbc6319729f76bc2ee47ca7be"
+    },
+    {
+      "file": "multi-back.png",
+      "sha256": "da0d9c0f840464cb385b3a3ee01911aa9232b2a26b47c40fb5be8edbf766a85c"
+    },
+    {
+      "file": "turned.png",
+      "sha256": "5e8707c7258cf91fe26559dfd6cc96fd82468db529ba70aa813d12e3dc05b706"
+    },
+    {
+      "file": "tier3-released.png",
+      "sha256": "7bb563d199ac29cacc48d749fcd899507b4a98826e6545633c38d30ff90498dc"
+    }
+  ],
+  "observations": [
+    "Tier1 red core, tier2 orange core, tier3 brighter yellow core using existing blood-like beam texture.",
+    "Facing turn updates the held beam horizontally.",
+    "Two forward and one rear line are visible in combined shot.",
+    "Released view has enemy sprites and no residual beam."
+  ],
+  "releasedFramesByteIdentical": true,
+  "fullEncounterVisualApproval": false,
+  "userArtApproval": false
+}

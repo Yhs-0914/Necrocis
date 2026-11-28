@@ -1,0 +1,439 @@
+{
+  "status": "PASS",
+  "dateKST": "2026-11-28",
+  "font": "PFStardust",
+  "scope": "level-up offer and result presentation",
+  "resolutions": {
+    "1366x768": {
+      "capturedOffers": [
+        "base MoveSpeed,RestoreHealth,AttackPower,AttackSpeed,MaxHealth",
+        "base AttackSpeed,MaxHealth,Magic,MoveSpeed,AttackRange",
+        "gamble MoveSpeed,RestoreHealth,AttackPower,AttackSpeed,MaxHealth",
+        "gamble AttackSpeed,MaxHealth,Magic,MoveSpeed,AttackRange"
+      ],
+      "glyphMeasurements": [
+        {
+          "mode": "base",
+          "reward": "MoveSpeed",
+          "badgeY": 370.26885986328125,
+          "glyphY": 370.0,
+          "dy": -0.26885986328125,
+          "dx": -0.01251220703125
+        },
+        {
+          "mode": "base",
+          "reward": "AttackPower",
+          "badgeY": 370.26885986328125,
+          "glyphY": 370.0,
+          "dy": -0.26885986328125,
+          "dx": -0.06719970703125
+        },
+        {
+          "mode": "base",
+          "reward": "AttackSpeed",
+          "badgeY": 370.26885986328125,
+          "glyphY": 370.0,
+          "dy": -0.26885986328125,
+          "dx": -0.56976318359375
+        },
+        {
+          "mode": "base",
+          "reward": "AttackSpeed",
+          "badgeY": 370.26885986328125,
+          "glyphY": 370.0,
+          "dy": -0.26885986328125,
+          "dx": -0.01251220703125
+        },
+        {
+          "mode": "base",
+          "reward": "Magic",
+          "badgeY": 370.26885986328125,
+          "glyphY": 370.0,
+          "dy": -0.26885986328125,
+          "dx": -0.06719970703125
+        },
+        {
+          "mode": "base",
+          "reward": "MoveSpeed",
+          "badgeY": 370.26885986328125,
+          "glyphY": 370.0,
+          "dy": -0.26885986328125,
+          "dx": -0.56976318359375
+        },
+        {
+          "mode": "base",
+          "reward": "AttackRange",
+          "badgeY": 370.26885986328125,
+          "glyphY": 370.0,
+          "dy": -0.26885986328125,
+          "dx": -0.5723876953125
+        },
+        {
+          "mode": "gamble",
+          "reward": "RestoreHealth",
+          "badgeY": 370.26885986328125,
+          "glyphY": 370.0,
+          "dy": -0.26885986328125,
+          "dx": 0.0994873046875
+        }
+      ],
+      "nativeUiChecks": 126,
+      "healthChecks": 537,
+      "healthRolls": [
+        {
+          "example": "069 x0 wounded MaxHealth",
+          "caption": "",
+          "hpBefore": 3.0,
+          "maxBefore": 10.0,
+          "hpAfter": 3.0,
+          "maxAfter": 10.0
+        },
+        {
+          "example": "069 x0 wounded RestoreHealth",
+          "caption": "",
+          "hpBefore": 3.0,
+          "maxBefore": 10.0,
+          "hpAfter": 3.0,
+          "maxAfter": 10.0
+        },
+        {
+          "example": "069 x1 wounded MaxHealth",
+          "caption": "",
+          "hpBefore": 3.0,
+          "maxBefore": 10.0,
+          "hpAfter": 3.0,
+          "maxAfter": 12.0
+        },
+        {
+          "example": "069 x1 wounded RestoreHealth",
+          "caption": "",
+          "hpBefore": 3.0,
+          "maxBefore": 10.0,
+          "hpAfter": 5.0,
+          "maxAfter": 10.0
+        },
+        {
+          "example": "069 x2 wounded MaxHealth",
+          "caption": "",
+          "hpBefore": 3.0,
+          "maxBefore": 10.0,
+          "hpAfter": 3.0,
+          "maxAfter": 14.0
+        },
+        {
+          "example": "069 x2 wounded RestoreHealth",
+          "caption": "",
+          "hpBefore": 3.0,
+          "maxBefore": 10.0,
+          "hpAfter": 7.0,
+          "maxAfter": 10.0
+        },
+        {
+          "example": "069 x0 full MaxHealth",
+          "caption": "",
+          "hpBefore": 10.0,
+          "maxBefore": 10.0,
+          "hpAfter": 10.0,
+          "maxAfter": 10.0
+        },
+        {
+          "example": "069 x0 full RestoreHealth",
+          "caption": "",
+          "hpBefore": 10.0,
+          "maxBefore": 10.0,
+          "hpAfter": 10.0,
+          "maxAfter": 10.0
+        },
+        {
+          "example": "069 x1 full MaxHealth",
+          "caption": "",
+          "hpBefore": 10.0,
+          "maxBefore": 10.0,
+          "hpAfter": 10.0,
+          "maxAfter": 12.0
+        },
+        {
+          "example": "069 x1 full RestoreHealth",
+          "caption": "",
+          "hpBefore": 10.0,
+          "maxBefore": 10.0,
+          "hpAfter": 10.0,
+          "maxAfter": 10.0
+        },
+        {
+          "example": "069 x2 full MaxHealth",
+          "caption": "",
+          "hpBefore": 10.0,
+          "maxBefore": 10.0,
+          "hpAfter": 10.0,
+          "maxAfter": 14.0
+        },
+        {
+          "example": "069 x2 full RestoreHealth",
+          "caption": "",
+          "hpBefore": 10.0,
+          "maxBefore": 10.0,
+          "hpAfter": 10.0,
+          "maxAfter": 10.0
+        }
+      ]
+    },
+    "1920x1080": {
+      "capturedOffers": [
+        "base MoveSpeed,RestoreHealth,AttackPower,AttackSpeed,MaxHealth",
+        "base AttackSpeed,MaxHealth,Magic,MoveSpeed,AttackRange",
+        "gamble MoveSpeed,RestoreHealth,AttackPower,AttackSpeed,MaxHealth",
+        "gamble AttackSpeed,MaxHealth,Magic,MoveSpeed,AttackRange"
+      ],
+      "glyphMeasurements": [
+        {
+          "mode": "base",
+          "reward": "MoveSpeed",
+          "badgeY": 520.7000122070312,
+          "glyphY": 520.5,
+          "dy": -0.20001220703125,
+          "dx": -3.0517578125e-05
+        },
+        {
+          "mode": "base",
+          "reward": "AttackPower",
+          "badgeY": 520.7000122070312,
+          "glyphY": 520.5,
+          "dy": -0.20001220703125,
+          "dx": -9.1552734375e-05
+        },
+        {
+          "mode": "base",
+          "reward": "AttackSpeed",
+          "badgeY": 520.7000122070312,
+          "glyphY": 520.5,
+          "dy": -0.20001220703125,
+          "dx": -0.5001220703125
+        },
+        {
+          "mode": "base",
+          "reward": "AttackSpeed",
+          "badgeY": 520.7000122070312,
+          "glyphY": 520.5,
+          "dy": -0.20001220703125,
+          "dx": -0.500030517578125
+        },
+        {
+          "mode": "base",
+          "reward": "Magic",
+          "badgeY": 520.7000122070312,
+          "glyphY": 520.5,
+          "dy": -0.20001220703125,
+          "dx": -9.1552734375e-05
+        },
+        {
+          "mode": "base",
+          "reward": "MoveSpeed",
+          "badgeY": 520.7000122070312,
+          "glyphY": 520.5,
+          "dy": -0.20001220703125,
+          "dx": -0.0001220703125
+        },
+        {
+          "mode": "base",
+          "reward": "AttackRange",
+          "badgeY": 520.7000122070312,
+          "glyphY": 520.5,
+          "dy": -0.20001220703125,
+          "dx": -0.500244140625
+        },
+        {
+          "mode": "gamble",
+          "reward": "RestoreHealth",
+          "badgeY": 520.7000122070312,
+          "glyphY": 521.0,
+          "dy": 0.29998779296875,
+          "dx": -6.103515625e-05
+        }
+      ],
+      "nativeUiChecks": 126,
+      "healthChecks": 537,
+      "healthRolls": [
+        {
+          "example": "069 x0 wounded MaxHealth",
+          "caption": "",
+          "hpBefore": 3.0,
+          "maxBefore": 10.0,
+          "hpAfter": 3.0,
+          "maxAfter": 10.0
+        },
+        {
+          "example": "069 x0 wounded RestoreHealth",
+          "caption": "",
+          "hpBefore": 3.0,
+          "maxBefore": 10.0,
+          "hpAfter": 3.0,
+          "maxAfter": 10.0
+        },
+        {
+          "example": "069 x1 wounded MaxHealth",
+          "caption": "",
+          "hpBefore": 3.0,
+          "maxBefore": 10.0,
+          "hpAfter": 3.0,
+          "maxAfter": 12.0
+        },
+        {
+          "example": "069 x1 wounded RestoreHealth",
+          "caption": "",
+          "hpBefore": 3.0,
+          "maxBefore": 10.0,
+          "hpAfter": 5.0,
+          "maxAfter": 10.0
+        },
+        {
+          "example": "069 x2 wounded MaxHealth",
+          "caption": "",
+          "hpBefore": 3.0,
+          "maxBefore": 10.0,
+          "hpAfter": 3.0,
+          "maxAfter": 14.0
+        },
+        {
+          "example": "069 x2 wounded RestoreHealth",
+          "caption": "",
+          "hpBefore": 3.0,
+          "maxBefore": 10.0,
+          "hpAfter": 7.0,
+          "maxAfter": 10.0
+        },
+        {
+          "example": "069 x0 full MaxHealth",
+          "caption": "",
+          "hpBefore": 10.0,
+          "maxBefore": 10.0,
+          "hpAfter": 10.0,
+          "maxAfter": 10.0
+        },
+        {
+          "example": "069 x0 full RestoreHealth",
+          "caption": "",
+          "hpBefore": 10.0,
+          "maxBefore": 10.0,
+          "hpAfter": 10.0,
+          "maxAfter": 10.0
+        },
+        {
+          "example": "069 x1 full MaxHealth",
+          "caption": "",
+          "hpBefore": 10.0,
+          "maxBefore": 10.0,
+          "hpAfter": 10.0,
+          "maxAfter": 12.0
+        },
+        {
+          "example": "069 x1 full RestoreHealth",
+          "caption": "",
+          "hpBefore": 10.0,
+          "maxBefore": 10.0,
+          "hpAfter": 10.0,
+          "maxAfter": 10.0
+        },
+        {
+          "example": "069 x2 full MaxHealth",
+          "caption": "",
+          "hpBefore": 10.0,
+          "maxBefore": 10.0,
+          "hpAfter": 10.0,
+          "maxAfter": 14.0
+        },
+        {
+          "example": "069 x2 full RestoreHealth",
+          "caption": "",
+          "hpBefore": 10.0,
+          "maxBefore": 10.0,
+          "hpAfter": 10.0,
+          "maxAfter": 10.0
+        }
+      ]
+    }
+  },
+  "gambleRegressionChecks": 5293,
+  "capRegressionChecks": 261,
+  "sourceSHA256": {
+    "Assets/_Project/Scripts/UI/LevelUp/LevelUpCardFace.cs": "b4ee06e0e1311dc4203d7446a0f121f5d3dbcbeebca1cc923184e260ce3216f7",
+    "Assets/_Project/Scripts/UI/LevelUp/LevelUpStackChoiceUI.cs": "e60bcd8defc9e503ccef51583d0b514c53ec936a308a3ee2d50c0ecc9c9117a1",
+    "Assets/_Project/Scripts/UI/LevelUp/LevelUpUI.cs": "9066012cea40f0c7cfbbea0b9038913ba391e926716c6d2493e69c10aa57d761",
+    "Assets/_Project/Scenes/Hub.unity": "624694c860ae675d178e33dfa69213a089f2b0b73781aae072ca40bfbbfa818e",
+    "Assets/_Project/Art/Generated/FinalBoss/FinalBossPlayerFallback.prefab": "ec2cca489ef0d28a81aa127ad031b65b4e2c51ed0119a5c9b64192e1e5c85aeb"
+  },
+  "artifactsSHA256": {
+    "1366x768/base-AttackPower.png": "0ebfde8e9652743cc77d1646038bc2b8e3af6a680de0145210720062f48772be",
+    "1366x768/base-AttackRange.png": "19759e2f2c1fc65106c36cacc518792815ed10fdc97654c99ae5af5bd44cea11",
+    "1366x768/base-AttackSpeed.png": "20d768efe63c480744d4ead0f7321961a17be1ee7bfd0dc83838d7ecb710f297",
+    "1366x768/base-Magic.png": "1b929ef2c7c7509eda5534815c872110252256f741085eb09595bb813b6b7f1c",
+    "1366x768/base-MaxHealth.png": "32be8689262d84e3eb60e6cd9e629b0408a046e39f4561f0573584ef0a794a55",
+    "1366x768/base-MoveSpeed.png": "112a2dd6d8bb2e097b590dec88b10e58ea58f79332fe2161dedd63bf16e61682",
+    "1366x768/base-RestoreHealth.png": "725d7de57b1a447442a2b0a2669dbf9304f0c669f648599afa5ef1f27419d163",
+    "1366x768/base-all.png": "069f93385429a3ea4837aa3b9c3c94ea431d845db04ce31e9c15c65093bcef8d",
+    "1366x768/base-screen-1.png": "4e87f6ddb467981f72a7a8c2be868cc43c6e1cceb3f8c78d8948f3c2cea66336",
+    "1366x768/base-screen-2.png": "812ddffe490434768cb227ec703937d57f98e373d3d5e21d12b3416f3d069650",
+    "1366x768/gamble-AttackPower.png": "201ad082c4c575704efa8697ca0cfdb5035bb0e5f35ab9c1db1df7a0fa62aee2",
+    "1366x768/gamble-AttackRange.png": "50bbec5c14e813fc6a9baf086960c42edd31fe6d8d68f32391b3df9e70a14515",
+    "1366x768/gamble-AttackSpeed.png": "0a7cf231425afd1a66360d8c6bc1e22b46893b6e83d7ae50286e372b34c68e15",
+    "1366x768/gamble-Magic.png": "7dd7364cddae7a7916d2f4d6c4b44f21091bddb9d878cac121dbeb49b1806989",
+    "1366x768/gamble-MaxHealth.png": "32be8689262d84e3eb60e6cd9e629b0408a046e39f4561f0573584ef0a794a55",
+    "1366x768/gamble-MoveSpeed.png": "cd71b3551bfc9a05eea22f5299e2570f32aeff5b37c2740d4e4d8f21c9dab142",
+    "1366x768/gamble-RestoreHealth.png": "576a30fce7e4edd09013e9b986e3b33a2ea615a80d1d075aff1d2663fd257df9",
+    "1366x768/gamble-all.png": "8fcf38c3b223fa3dc632cd2a49d20061bc7cac56de53acac4fea84ce99c264c5",
+    "1366x768/gamble-screen-1.png": "c43e43424c80fcd14be1f5f7c0934714ba004ddee4a2e8d9f77986eb775e1a9e",
+    "1366x768/gamble-screen-2.png": "182b4d54d2394a6508b93c156f70526fabbbba2994813418603bc4c847a237ac",
+    "1366x768/nonhealth-results.png": "169a0c5e5329e5f0520b97cf7f618a0a500aa0e8d13a4605c25c17129a16f287",
+    "1366x768/result-AttackPower-0.png": "5a1fb43790deccdbe20ffb497e6dace9601e92f13df39768b60cf8924b746cdb",
+    "1366x768/result-AttackPower-1.png": "23b879321ad496e765b3687fdb2d11a3fed5683d5011adabfbab7032acbd171f",
+    "1366x768/result-AttackPower-2.png": "c556760d0616998326665f6ee260f097a08ec2b22aba716ec40e7845d7f60ddf",
+    "1366x768/result-AttackRange-0.png": "6ccc02cc196385530aa931eea35b862993f7053e87d77e6854c0ddf74c2b0aaa",
+    "1366x768/result-AttackRange-1.png": "55c26df15282c62c04448d8eb80c22dfccaab2e4b7dd11d15ffdba23eefa3b49",
+    "1366x768/result-AttackRange-2.png": "4135698df9839530b4a6f138084519fb86ad14348daff2e79cb8039ea2f9c017",
+    "1366x768/result-AttackSpeed-0.png": "8fdab63248586782ab0d0e312baa591d650ac156a4b84f9844af0169cd886db7",
+    "1366x768/result-AttackSpeed-1.png": "adca32e492676bb434165803c3df246bc28e60393826c3a9d25f5b42295c841a",
+    "1366x768/result-AttackSpeed-2.png": "ac7efab5694983667275a8d5d23b6c282b8c253c96482defd471a24ec754c084",
+    "1366x768/result-Magic-0.png": "66fab620117574495a585e39d767d631dd6d497121973106fe57ff2a3eb081f2",
+    "1366x768/result-Magic-1.png": "fe409e2f3587776543a7e0d1924c604bd9808197f51afffff32092e4ac1e0f75",
+    "1366x768/result-Magic-2.png": "0a52bda63027b41bb200d56888ca1d7ce67155063f7edbc41297d657efaf2c3b",
+    "1366x768/result-MoveSpeed-0.png": "3e90529b41165dd1602604b11833e34832001eb044222493a9ee54cde221e1ff",
+    "1366x768/result-MoveSpeed-1.png": "c2a84161beba77e08465346424512ae5afaa0889d57069632c5b901040cba32c",
+    "1366x768/result-MoveSpeed-2.png": "0236ebcc7b72d312c66a61b04809cc4498aa8f54a715afadd79b25582a33e21b",
+    "1920x1080/base-AttackPower.png": "aa2757940703b1a13c91fce5fe0c9b8cbd646ea9fde6d8ee27cc9f4bbad9f30c",
+    "1920x1080/base-AttackRange.png": "15a344dc4bb048af060be822cbc6b8dd2b79a841c4eb1f002b0492ddc5153720",
+    "1920x1080/base-AttackSpeed.png": "2573af68bedc9635b484b61f231ba6692c620840fb559eb4a03f889712bd3b58",
+    "1920x1080/base-Magic.png": "18f4e72b81ca2814a4489f74de8d963c0f1306d6cc17dc659291e040d5860e92",
+    "1920x1080/base-MaxHealth.png": "74d1218164238baaff20db1cfd36c00825b86ac833bdfdffa8bf78c5f594e794",
+    "1920x1080/base-MoveSpeed.png": "206f03854bfe6f2caa3ddd44b4619284dea00a40f8f1541fd2e01df55f53ba6e",
+    "1920x1080/base-RestoreHealth.png": "429c896d947363ae0fcef281f6cd155d995e869fed409f23da38f525ccccf89c",
+    "1920x1080/base-all.png": "30980753890bc0087d82d3ee231808cc1cbe23ed38caf59749771b6088617e32",
+    "1920x1080/base-screen-1.png": "463767849a9239ebc91f5d54312844ff56c349455a2b8570bad81a4671d51702",
+    "1920x1080/base-screen-2.png": "e74669cd7c0603c693942a27d5fda8d3bb3166d9c40affa34b81de3e0e14d3bf",
+    "1920x1080/gamble-AttackPower.png": "ce08ef35831bc75e129cabe914251a8e4782cba20a3b34747314f83f9c25bb56",
+    "1920x1080/gamble-AttackRange.png": "c19cdcf4eade5be8f1d3711657000939f7f592dcf7a78778c47565a2e0677016",
+    "1920x1080/gamble-AttackSpeed.png": "8f33b3f77afbc97e0bf9d7f96c66b57ea84394e3bbd55dda0ccc9e8a2142c6d6",
+    "1920x1080/gamble-Magic.png": "b27326a6373112ad542eaa7ad9d581458de80c1a021996f3faccf807a087b20d",
+    "1920x1080/gamble-MaxHealth.png": "74d1218164238baaff20db1cfd36c00825b86ac833bdfdffa8bf78c5f594e794",
+    "1920x1080/gamble-MoveSpeed.png": "b06dc6664b8e17daa1beadd33b0b66ce17839ff31631e29b0779088827aaa2ca",
+    "1920x1080/gamble-RestoreHealth.png": "8655764ee3a13148a9c78d98af045f101f1c0e603db31d18fb3e0ec2d2061cc8",
+    "1920x1080/gamble-all.png": "dfbbb0fa3b1aca77e2eaab7f6f2de17e4bef474a1696a297f53ee62e4a96c2f8",
+    "1920x1080/gamble-screen-1.png": "cfa2f2d573a9a0b69dc1715c6fc08e55685283615140d71ba718a7fb246d6fe6",
+    "1920x1080/gamble-screen-2.png": "fb5480b31c9007757d496d480b61ec68e018a162d0a300008b44b0b4f18bf89b",
+    "1920x1080/nonhealth-results.png": "080f750ed479ea5508176d7e17df17fbe11c5956d36f7acf14a94feaa9b0a7e3",
+    "1920x1080/result-AttackPower-0.png": "b8813cc2262d545940ef01ae4eaa8753b5b733ebf3f92c579d240476afd7cb62",
+    "1920x1080/result-AttackPower-1.png": "73ec22bddf9cb9d82a627826d7e7335a6c822a837fc2eeca0a94d08399a9606d",
+    "1920x1080/result-AttackPower-2.png": "1fa0282350fac7989e1be20ff7b6f98e018a392c86a59810561c1deaaee262d7",
+    "1920x1080/result-AttackRange-0.png": "dec0f2fe72d33241dac1b5c4b182adb35409f519f7ae98a529842e23fbf1099b",
+    "1920x1080/result-AttackRange-1.png": "4a3b18ac730f04664092cbd0755c2eed303e1355243e8856408b3794d5d9fbda",
+    "1920x1080/result-AttackRange-2.png": "264cc9a21ada480308cf6a909833369b7bb557fc2b369d737653b82ecdc78b6b",
+    "1920x1080/result-AttackSpeed-0.png": "9b8e89626bfe169ed2db61a4fc947b7f276faf1c20a8003035840da30e64c296",
+    "1920x1080/result-AttackSpeed-1.png": "94323c5c51563c9ffd0c9675f85564b90046a9a27c76f6db65beff1588e78dae",
+    "1920x1080/result-AttackSpeed-2.png": "c2a53d2c5551ecbe419f6ac9b4ca54e7ee4a3b2c98cd3b8969d4d28a13618ae3",
+    "1920x1080/result-Magic-0.png": "2532481ad66a255b0ab8cd542318cb5f97d87344c4a001a4cd140e95d7975912",
+    "1920x1080/result-Magic-1.png": "a7db6707da68ea51da3574503077d48c112d70c0d3b6e8b9a5251f788ec3241c",
+    "1920x1080/result-Magic-2.png": "270d2722c5e5259b702a474d447a6572486433057959bfb56902bc05cd444516",
+    "1920x1080/result-MoveSpeed-0.png": "9d63224434b1f12874b087facc2f92d63a8e7f28df4f5d1da395a0d307ef45e9",
+    "1920x1080/result-MoveSpeed-1.png": "b95a2592904c750722a7c58d3aa5aa71c6a2f176e53357fb23cbb556d42f03e1",
+    "1920x1080/result-MoveSpeed-2.png": "9c7f4126aa9ecfe8125285937537e09336792812f3ce25d29a8309529322f6c4"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "dateKST": "2026-11-16",
+  "scope": [
+    "010 luminous_tissue",
+    "011 beam_organ",
+    "012 focusing_organ"
+  ],
+  "baseDamageMultipliers": [
+    0.8,
+    0.8,
+    0.95
+  ],
+  "maxDirectTargets": [
+    1,
+    "all valid targets in beam",
+    "all valid targets in beam"
+  ],
+  "nearestTargetRule": "Valid receiving geometry; distance from beam origin; stable life ID tie break",
+  "existingConversionRules": {
+    "piercing": [
+      0.1,
+      0.2,
+      0.3
+    ],
+    "reflux": 0.2,
+    "vascularReflection": 0.15,
+    "combination": "additive bonuses multiplied by beam base ratio"
+  },
+  "userDecisions": {
+    "reservedBeam": "Keep reserved beam stage, base damage and direct-target cap",
+    "removedBeamOrProliferation": "Execute an already reserved attack once",
+    "composition": "Read beam count, backshot and homing from execution-time ownership"
+  },
+  "scopeDetails": {
+    "baseDamage": "Captured converted beam damage and initial unstable-cell result, with proliferation multiplier captured once",
+    "liveComposition": "Forward count and its per-line multiplier, backshot presence/multiplier, homing/aim remain live",
+    "ordinaryProjectileDelay": "Unchanged",
+    "otherFamilies": "No implementation beyond beam; preserve W1/W2 and actual-HP reflection"
+  },
+  "lifecycle": {
+    "itemRemoval": "Reservedbeamstillfiresonce",
+    "sessionRestore": "CancelReservedBeams invalidatesoldversion",
+    "attackDisable": "Invalidatesoldversion evenifreenabled",
+    "activeScene": "Mustmatchreservedscenehandleat execution",
+    "atomicSplitRegeneration": "Retainsreservation becauseattacknotdisabled;healthgenerationnotused"
+  }
+}

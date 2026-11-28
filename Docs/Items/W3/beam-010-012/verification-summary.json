@@ -1,0 +1,314 @@
+{
+  "dateKST": "2026-11-16",
+  "status": "PASS",
+  "errors": [],
+  "scope": "W3beam010-012only;otherremainingfamiliesnotstarted",
+  "userContract": {
+    "dateKST": "2026-11-16",
+    "scope": [
+      "010 luminous_tissue",
+      "011 beam_organ",
+      "012 focusing_organ"
+    ],
+    "baseDamageMultipliers": [
+      0.8,
+      0.8,
+      0.95
+    ],
+    "maxDirectTargets": [
+      1,
+      "all valid targets in beam",
+      "all valid targets in beam"
+    ],
+    "nearestTargetRule": "Valid receiving geometry; distance from beam origin; stable life ID tie break",
+    "existingConversionRules": {
+      "piercing": [
+        0.1,
+        0.2,
+        0.3
+      ],
+      "reflux": 0.2,
+      "vascularReflection": 0.15,
+      "combination": "additive bonuses multiplied by beam base ratio"
+    },
+    "userDecisions": {
+      "reservedBeam": "Keep reserved beam stage, base damage and direct-target cap",
+      "removedBeamOrProliferation": "Execute an already reserved attack once",
+      "composition": "Read beam count, backshot and homing from execution-time ownership"
+    },
+    "scopeDetails": {
+      "baseDamage": "Captured converted beam damage and initial unstable-cell result, with proliferation multiplier captured once",
+      "liveComposition": "Forward count and its per-line multiplier, backshot presence/multiplier, homing/aim remain live",
+      "ordinaryProjectileDelay": "Unchanged",
+      "otherFamilies": "No implementation beyond beam; preserve W1/W2 and actual-HP reflection"
+    },
+    "lifecycle": {
+      "itemRemoval": "Reservedbeamstillfiresonce",
+      "sessionRestore": "CancelReservedBeams invalidatesoldversion",
+      "attackDisable": "Invalidatesoldversion evenifreenabled",
+      "activeScene": "Mustmatchreservedscenehandleat execution",
+      "atomicSplitRegeneration": "Retainsreservation becauseattacknotdisabled;healthgenerationnotused"
+    }
+  },
+  "enabledBeamIds": [
+    "luminous_tissue",
+    "beam_organ",
+    "focusing_organ"
+  ],
+  "catalogCount": 72,
+  "existingCatalogRowsUnchanged": 70,
+  "saveSchema": 2,
+  "inventorySlots": "Unlimited",
+  "tests": {
+    "beamTierAssertions": 8556,
+    "tierScenarioGroups": 24,
+    "beamAcquisitionOrders": 6,
+    "crossFamilyOrders": 18,
+    "mixedSaveOrders": 36,
+    "fullSessionRestores": 2,
+    "saveInventoryCount": 26,
+    "cardBindings": 3,
+    "beamCombatAssertions": 3968,
+    "combatScenarioGroups": 84,
+    "combatHitRecords": 679,
+    "combinationOrders": 51,
+    "compatibilityCases": 12,
+    "realDelayedCases": 14,
+    "lifecycleCases": 3,
+    "atomicRevivalCases": 1,
+    "delayedWaitFrames": 139990,
+    "piercingTierAssertions": 1194,
+    "piercingCombatAssertions": 874,
+    "repeatableAssertions": 2818,
+    "reflectionAssertions": 576,
+    "healthUIAssertions": 1156,
+    "descriptionAssertions": 332,
+    "hubAssertions": 27,
+    "itemAssertions": 120,
+    "campaignAssertions": 433,
+    "mathAssertions": 6216,
+    "assetAssertions": 206,
+    "nodeAuditTests": 39,
+    "compileErrors": 0,
+    "managedExceptions": 0,
+    "consoleErrors": 0
+  },
+  "lifecycleFix": {
+    "before": "System.InvalidOperationException: owner/session lifecycle boundary cancels reservation case 10 hit count expected=0 actual=1",
+    "method": "Beam-only reservation version ondisable/restore andactive scenehandlecheck; preserveatomicrevival"
+  },
+  "production": {
+    "baselineFiles": 3169,
+    "unchangedBaselineFiles": 3156,
+    "changed": [
+      {
+        "file": "Assets/_Project/Editor/ItemBalanceReviewChecks.cs",
+        "before": "51f7a2b75aad8eeaf41c188af1c0e116c1bfca14acb7754a7b7e1c3606d908be",
+        "after": "ae2883f551e1b2b8d8333d1fd1b42799748683b4e9c417c58e1ec327dc999d3f"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Core/Balance/CampaignRewardRules.cs",
+        "before": "cc059d53660b67a0085aa36d407719ca94f90d919fc0b963b9da42efed22d3a3",
+        "after": "9e8e2cac93c792175ec5f32cc165b624eefe131a11514d89e9cf98a756901e4e"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Core/Save/SessionSaveAdapter.cs",
+        "before": "64252178fdbcc64d376c2116a242e556eab0e096f2e56c7149219cf51d1b528b",
+        "after": "a3fd86f1a92852a4bbdd032adb710e4cec2cf559560288056a0c511af21612bf"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Items/Execution/IItemOwnershipView.cs",
+        "before": "3e578637dffbc522b143d14cc5f4c835117df3b5474f3b4a9ad905d3bd0d0181",
+        "after": "d0d67aaa0517fd3191b6c6b3929a3188802ebc7132adbc0858aaf4c5da785fdc"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemAttackEffects.cs",
+        "before": "5a402965ba7328f772c55cb1de674f7a94899e15d1c87a424c220c3ee96ac3bf",
+        "after": "04aa5f6969bf22c8124f9fa9d14734b2f1ad81f673d344b5ade5f64730b2425d"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemOwnershipTransitions.cs",
+        "before": "41435b19a75e4bffc6625740c678d9d10ec4d5455a175e2c9149de03515df5f8",
+        "after": "7f5189f0e1c90745e7051eea3c62de09491705b1cb0d6aebcb8c3e458d544256"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Items/ItemDefinition.cs",
+        "before": "9d822842277ba6cc717b954c0ac8910649ac722b5f5a9720dac037f08e27c74c",
+        "after": "f8cdb4705cbfb4be749a9a899bd50722b26e6a0c140ba91c66e77a48e93f19ac"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Items/ItemDescriptionReadModel.cs",
+        "before": "82e8d66479b09128f1f644323f48185e2960f65297894aa036ff7ea697768aa4",
+        "after": "2b754bc2055d8a0a7869c2b818113f8ee127f8551f27c745155adb6d46d281ff"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Items/PiercingItemCatalog.cs",
+        "before": "8cf104b41a74755a01928adafb3778e8f9563f1d64f3dc0cddda0dc1f5081e80",
+        "after": "95d8740aad27225b43334b1db10e2b85dcbe32e724055782b9e17bda7f0f0a49"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.cs",
+        "before": "ccd762fac749fac1eb07e7efa7497d7031d4ee041e32167974c578a6ecabc661",
+        "after": "7272885b43b0abe43cbdfcbe986fe02188d664eab5374b7009f96ccd2d0542f9"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Items/PlayerItemManager.cs",
+        "before": "323822dd357140bbedfa50fcbd12bdbb60d205786ca474811b07c6f3cdfb5780",
+        "after": "1b0cabd120e9f7aa0834ea60fa6c8f2e084450ed20be69c7cd06ac617a5ef569"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Player/Combat/BasicAttackItemEffects.cs",
+        "before": "8eb2f03b9e6a721d616a8bc4d1983809e5342cd7004280c29d9b17b37d95658a",
+        "after": "cdc17e13d4de0b99ba5946b45f240e95be19bbaf8ad42d11de7a0a76ffdc60be"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Player/Combat/PlayerAttack.cs",
+        "before": "57992a24297c38c53bc2bacab0a8a46d8f36657132e20599b828614d7229c900",
+        "after": "409745e0dd09fefd706a740ac8d5a86bb087e737c71b95edd85df7130bb31ee4"
+      }
+    ],
+    "added": [
+      {
+        "file": "Assets/Resources/ItemIcons/focusing_organ.png",
+        "sha256": "487693461235d40af5c26243f080f5949bc0596ddd46c11c038a177ed4e73903"
+      },
+      {
+        "file": "Assets/Resources/ItemIcons/focusing_organ.png.meta",
+        "sha256": "d80cb09b196d07888658b08eed44012cb6a0b3e5b9386cea7ad029070c163597"
+      },
+      {
+        "file": "Assets/Resources/ItemIcons/luminous_tissue.png",
+        "sha256": "c29cfdcae4f5435c9edef21168b1e75a122fe7025a3b132b52bd826ce422c6e7"
+      },
+      {
+        "file": "Assets/Resources/ItemIcons/luminous_tissue.png.meta",
+        "sha256": "f0daf302431fc5a9508534b158f08cc765e18361193909b1632e2346c3364561"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Items/BeamItemCatalog.cs",
+        "sha256": "05cba12c461f684b56c13a6ec0d2374b0a7cb8cab32d31602c278b63dd1fac16"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Items/BeamItemCatalog.cs.meta",
+        "sha256": "5c001b23a6ce642b368394e3e7ef91d4de5a00ddb5ab77a187d9e31d8a98e4b0"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Items/ItemTierCatalog.cs",
+        "sha256": "e1150550d14663912957844fc6cbe21e05dbaf3ba8cd388cec7d2150dc75eacc"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Items/ItemTierCatalog.cs.meta",
+        "sha256": "ed7cad5502b73e2103e540d208a3545f446f965a8dd04b651c0aacd8659de1e5"
+      }
+    ],
+    "allTestedAssetsMatch": true,
+    "scenesPrefabsExistingArtAndSaveSchemaUnchanged": true
+  },
+  "iconBindings": [
+    "Assets/Resources/ItemIcons/luminous_tissue.png",
+    "Assets/_Project/Art/Images/Item/Icon/beam_organ.png",
+    "Assets/Resources/ItemIcons/focusing_organ.png"
+  ],
+  "headless": true,
+  "visualQA": false,
+  "engineErrorLines": [
+    {
+      "run": "beam-tiers",
+      "message": "[Licensing::Module] Error: Access token is unavailable; failed to update"
+    },
+    {
+      "run": "beam-combat",
+      "message": "[Licensing::Module] Error: Access token is unavailable; failed to update"
+    },
+    {
+      "run": "piercing-tiers",
+      "message": "[Licensing::Module] Error: Access token is unavailable; failed to update"
+    },
+    {
+      "run": "piercing-combat",
+      "message": "[Licensing::Module] Error: Access token is unavailable; failed to update"
+    },
+    {
+      "run": "items",
+      "message": "[Licensing::Module] Error: Access token is unavailable; failed to update"
+    },
+    {
+      "run": "repeatable",
+      "message": "[Licensing::Module] Error: Access token is unavailable; failed to update"
+    },
+    {
+      "run": "reflection",
+      "message": "[Licensing::Module] Error: Access token is unavailable; failed to update"
+    },
+    {
+      "run": "health",
+      "message": "[Licensing::Module] Error: Access token is unavailable; failed to update"
+    },
+    {
+      "run": "hub",
+      "message": "[Licensing::Module] Error: Access token is unavailable; failed to update"
+    },
+    {
+      "run": "description",
+      "message": "[Licensing::Module] Error: Access token is unavailable; failed to update"
+    },
+    {
+      "run": "campaign",
+      "message": "[Licensing::Module] Error: Access token is unavailable; failed to update"
+    }
+  ],
+  "knownLimits": [
+    "Controlledpositions/stats/chance;notnaturalfullcampaignplay",
+    "CurrentactiveScenehandlecheckdoesnottracktransientaway-and-backtosamehandle",
+    "Basebeamdamage/capfrozen;per-linecomposition/aimremainlivebyuserchoice",
+    "Oldoverheatcode4/Hub2.5differenceunchanged",
+    "Otherfamiliesderived-onhit/DOTpoliciesoutside thisscope"
+  ],
+  "harnessSetup": "Scopedexistingfocusoverride;realmandatory starterselection callback;noTime.timeScale assignment",
+  "independentReview": "PASS: two-familyownership andbeamcombat/lifecycle review; currentcode matches testedcopy",
+  "toolHashes": {
+    "BeamTierChecks.cs": {
+      "source": "dadef3ff180478c3c45efa3d06064b6ddde0942a39a39302c3b3be7d7d97d85e",
+      "tested": "dadef3ff180478c3c45efa3d06064b6ddde0942a39a39302c3b3be7d7d97d85e"
+    },
+    "BeamCombatChecks.cs": {
+      "source": "5164785e43f0d26896680115a23afc505611d530f2d4f0c63df19cf07e35831e",
+      "tested": "5164785e43f0d26896680115a23afc505611d530f2d4f0c63df19cf07e35831e"
+    }
+  },
+  "localDocumentLinksChecked": 87,
+  "files": {
+    "RESULTS.md": "67a3bc959d4a0b09975a0edb79ae7fdc27b9ff7e3d94448615e9e8388151494a",
+    "../../IMPLEMENTATION_DIRECTION_2026-11-15.md": "d7293c971d714f215262bfaeae4b6808efeac1ed7dd68cf4d2e8d95a30524944",
+    "../../ITEM_CODE_STRUCTURE_AND_ROLLOUT_2026-11-15.md": "fc1f0a1c765168e94691e916ae6c0cd7c2b87b3ee32362c420d3e068af4a4045",
+    "../../ITEM_REVIEW_2026-11-15.md": "eb0469bd7d072b298d39521f1cd2f0ff786b75841b42c74987af881059b1e5e0",
+    "../../ITEM_INTERACTION_DESIGN_2026-11-15.md": "484872d31244e67605def3ce2aef7b9cdeb55f5fe01077131750773efad44e4c",
+    "../../../../Tools/ItemBaselineUnity/README.md": "6c75795d8e5debe5b33d33a051d1f1d3998f839abfceb1964615c91365ed3a53",
+    "../../../../Tools/ItemBaselineChecks/README.md": "80697a334149f4bd996c8e7c21ac7ca972926e1d2cb17f31d413940a697bf722",
+    "final/beam-combat.json": "c2bcd44aa59a2dbc7df45c8e9a7ffa71ffa4f2ed8ab68a7eee291ba785b20230",
+    "final/beam-tiers.json": "82fbaa557f35cb6f347a89131e2b009e16480e2836f3e588f739fe9e3502d3b7",
+    "final/campaign-checks.txt": "50497251611768c5dc1ebc13d599d57146eb5fb0e554e71250027089c9ff55ab",
+    "final/description.json": "442c6388d3ce86d850be7db6bffe1fabecfd31a8cbc8e7e098739d9798830e5a",
+    "final/health.json": "e5ce8a093a37ef27be4c6515ba073ba66fa659067edd251a800c86be06644c0b",
+    "final/hub-runtime.json": "106677dd034ef9cc2625ce9b97bb9f0afdc674941235a302887b672d1b34822d",
+    "final/items-checks.txt": "bdda3e892d7648b4de9521eac535f38c39b627c14421dff4692ab0b6fb74d6d8",
+    "final/piercing-combat.json": "983449344df4a1f3d5efce99c323215ffd179593a317368ab4319063b4ccf398",
+    "final/piercing-tiers.json": "21abea161ddafec72b7eb8c68d210772a733ee85cfc3966cc51281fc08a6fc04",
+    "final/reflection.json": "167450ffacbc717d308dc668ec7dea5d39f5fdd0fa78b14cd1008e11dd564507",
+    "final/repeatable.json": "df11e6484fa48a74382d9a77890ab11fd60fa8f56eca709a2bca469c99452840",
+    "final/unity-run-summary.json": "6e92530a31b6f2b94cfe3d72226084a1ffd5421999e62875c6f85c189d85164e",
+    "approved-contract.json": "68088b8d2b3184f1a49a8314f8224ab2808b76122c7bc0eacffe5ebf3c44fa96",
+    "icon-import.json": "f7227e594193c59f012eb5a418eca24b77e243a66c8aa3977186dc30c38936b5",
+    "lifecycle-before/combat.json": "729839270221e4988fe5ef51b66836e8f3e7fef5d6524f556d0a4dc5a5869c0a",
+    "lifecycle-before/reservation-before.txt": "5dfb37db1d7d9a783508fef9fe0ef7c001b6d11b3ed3ed3487051454c8283180",
+    "lifecycle-before/source-hash.json": "e220171b42e31b6789f1622f38e4194c9b64ea68eb1034bf0413cac1df4dea61",
+    "lifecycle-fixed/combat.json": "e8fde3c26844eea638ff27bd55a3edf95828001c08c40f873312f7355774397e",
+    "clock-diagnostic/combat.json": "922c6e422724f714af725f50bada0af5c3ce144601c9f787672963d6bc51810d",
+    "initial/interrupted-run.json": "d625b7601461bde65beef513ca0ee301833b738bbaf9e0ded8590e3294b6c196",
+    "harness/math_checks.json": "deb2e1f1810fefbc7c8ea20415d5844598ba9af60b2e6782bbd6950bc116e429",
+    "harness/asset_checks.json": "28cd2d409c182926503411469fa115c69240fee45cd9ce7a633b4d3b9e6857da",
+    "audit-tool-tests.txt": "6c0b1462139a7c68069354d6ff04a140469b90dd7f07c1ef0d7552f7221abaca",
+    "dotnet-build.txt": "393e37b9ecde9873375ce998f8ac290c4b7f618dc3c53a2a11f3d9a15dac9415",
+    "static-baseline.json": "86c5345f756fc396d24236be502ee3bc8c71845522432a7844eb331596d3eed2"
+  }
+}

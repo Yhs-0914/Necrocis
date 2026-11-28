@@ -1,0 +1,1483 @@
+{
+    "status": "PASS",
+    "failure": "",
+    "unityVersion": "6000.3.9f1",
+    "projectRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+    "saveRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first/tmp/severanceField-saves-84d6ea878349409dab0cee0c4ed653d6",
+    "menuFrame": 6,
+    "hubFrame": 284,
+    "finalFrame": 314,
+    "checks": [
+        "actual MainMenu scene is active",
+        "fresh isolated save has no continue slot",
+        "New Game opens difficulty selection",
+        "Hub advances at least 30 frames",
+        "exactly one active player",
+        "Normal session restoration completed",
+        "present 068 reward on terrain",
+        "actual reward selected at 10/10",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "BCell fires round 38",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "BCell fires round 82",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "native HUD agrees with actual HP",
+        "two real hits from enemy projectiles",
+        "eight Q/W strikes reach target on terrain",
+        "actual Q and W damage before, during both hits and after expiry",
+        "native Q/W readout follows the half-open interval on every captured frame",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "live remaining time from the latest real injury",
+        "actual target HP"
+    ],
+    "consoleErrors": [],
+    "captures": [],
+    "frames": [
+        {
+            "time": 0.03125,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 10,
+            "hearts": "22222"
+        },
+        {
+            "time": 0.09375,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 10,
+            "hearts": "22222"
+        },
+        {
+            "time": 0.15625,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 10,
+            "hearts": "22222"
+        },
+        {
+            "time": 0.21875,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 10,
+            "hearts": "22222"
+        },
+        {
+            "time": 0.28125,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 10,
+            "hearts": "22222"
+        },
+        {
+            "time": 0.34375,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 10,
+            "hearts": "22222"
+        },
+        {
+            "time": 0.40625,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 10,
+            "hearts": "22222"
+        },
+        {
+            "time": 0.46875,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 10,
+            "hearts": "22222"
+        },
+        {
+            "time": 0.53125,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 10,
+            "hearts": "22222"
+        },
+        {
+            "time": 0.59375,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 10,
+            "hearts": "22222"
+        },
+        {
+            "time": 0.65625,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 10,
+            "hearts": "22222"
+        },
+        {
+            "time": 0.71875,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 10,
+            "hearts": "22222"
+        },
+        {
+            "time": 0.78125,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 10,
+            "hearts": "22222"
+        },
+        {
+            "time": 0.84375,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 10,
+            "hearts": "22222"
+        },
+        {
+            "time": 0.90625,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 10,
+            "hearts": "22222"
+        },
+        {
+            "time": 0.96875,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 10,
+            "hearts": "22222"
+        },
+        {
+            "time": 1.03125,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 10,
+            "hearts": "22222"
+        },
+        {
+            "time": 1.09375,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 10,
+            "hearts": "22222"
+        },
+        {
+            "time": 1.15625,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 10,
+            "hearts": "22222"
+        },
+        {
+            "time": 1.21875,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 10,
+            "hearts": "22222"
+        },
+        {
+            "time": 1.28125,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 10,
+            "hearts": "22222"
+        },
+        {
+            "time": 1.34375,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 10,
+            "hearts": "22222"
+        },
+        {
+            "time": 1.40625,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 10,
+            "hearts": "22222"
+        },
+        {
+            "time": 1.46875,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 10,
+            "hearts": "22222"
+        },
+        {
+            "time": 1.5312500000000005,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 10,
+            "hearts": "22222"
+        },
+        {
+            "time": 1.5937500000000005,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 10,
+            "hearts": "22222"
+        },
+        {
+            "time": 1.6562500000000005,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 10,
+            "hearts": "22222"
+        },
+        {
+            "time": 1.7187500000000005,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 10,
+            "hearts": "22222"
+        },
+        {
+            "time": 1.7812500000000005,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 10,
+            "hearts": "22222"
+        },
+        {
+            "time": 1.8437499999999996,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 10,
+            "hearts": "22222"
+        },
+        {
+            "time": 1.9062499999999996,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 10,
+            "hearts": "22222"
+        },
+        {
+            "time": 1.9687499999999996,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 10,
+            "hearts": "22222"
+        },
+        {
+            "time": 2.0312499999999997,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 10,
+            "hearts": "22222"
+        },
+        {
+            "time": 2.0937499999999997,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 10,
+            "hearts": "22222"
+        },
+        {
+            "time": 2.1562499999999997,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 10,
+            "hearts": "22222"
+        },
+        {
+            "time": 2.2187499999999997,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 10,
+            "hearts": "22222"
+        },
+        {
+            "time": 2.2812499999999997,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 10,
+            "hearts": "22222"
+        },
+        {
+            "time": 2.3437499999999997,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 10,
+            "hearts": "22222"
+        },
+        {
+            "time": 2.4062499999999997,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 10,
+            "hearts": "22222"
+        },
+        {
+            "time": 2.4687499999999997,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 10,
+            "hearts": "22222"
+        },
+        {
+            "time": 2.5312499999999997,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 10,
+            "hearts": "22222"
+        },
+        {
+            "time": 2.5937499999999997,
+            "remaining": 2.999999999999999,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 9,
+            "hearts": "22221"
+        },
+        {
+            "time": 2.6562499999999997,
+            "remaining": 2.937499999999999,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 9,
+            "hearts": "22221"
+        },
+        {
+            "time": 2.7187499999999997,
+            "remaining": 2.874999999999999,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 9,
+            "hearts": "22221"
+        },
+        {
+            "time": 2.7812499999999997,
+            "remaining": 2.812499999999999,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 9,
+            "hearts": "22221"
+        },
+        {
+            "time": 2.8437499999999997,
+            "remaining": 2.749999999999999,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 9,
+            "hearts": "22221"
+        },
+        {
+            "time": 2.9062499999999997,
+            "remaining": 2.687499999999999,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 9,
+            "hearts": "22221"
+        },
+        {
+            "time": 2.9687499999999997,
+            "remaining": 2.624999999999999,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 9,
+            "hearts": "22221"
+        },
+        {
+            "time": 3.0312499999999997,
+            "remaining": 2.562499999999999,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 9,
+            "hearts": "22221"
+        },
+        {
+            "time": 3.0937499999999997,
+            "remaining": 2.499999999999999,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 9,
+            "hearts": "22221"
+        },
+        {
+            "time": 3.1562499999999997,
+            "remaining": 2.437499999999999,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 9,
+            "hearts": "22221"
+        },
+        {
+            "time": 3.2187499999999997,
+            "remaining": 2.374999999999999,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 9,
+            "hearts": "22221"
+        },
+        {
+            "time": 3.2812499999999997,
+            "remaining": 2.312499999999999,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 9,
+            "hearts": "22221"
+        },
+        {
+            "time": 3.3437499999999997,
+            "remaining": 2.249999999999999,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 9,
+            "hearts": "22221"
+        },
+        {
+            "time": 3.4062499999999997,
+            "remaining": 2.187499999999999,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 9,
+            "hearts": "22221"
+        },
+        {
+            "time": 3.4687499999999997,
+            "remaining": 2.124999999999999,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 9,
+            "hearts": "22221"
+        },
+        {
+            "time": 3.5312499999999997,
+            "remaining": 2.062499999999999,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 9,
+            "hearts": "22221"
+        },
+        {
+            "time": 3.5937499999999997,
+            "remaining": 1.9999999999999992,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 9,
+            "hearts": "22221"
+        },
+        {
+            "time": 3.6562499999999997,
+            "remaining": 1.9374999999999992,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 9,
+            "hearts": "22221"
+        },
+        {
+            "time": 3.7187499999999997,
+            "remaining": 1.8749999999999992,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 9,
+            "hearts": "22221"
+        },
+        {
+            "time": 3.7812499999999997,
+            "remaining": 1.8124999999999992,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 9,
+            "hearts": "22221"
+        },
+        {
+            "time": 3.8437499999999997,
+            "remaining": 1.7499999999999992,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 9,
+            "hearts": "22221"
+        },
+        {
+            "time": 3.9062499999999997,
+            "remaining": 1.6874999999999992,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 9,
+            "hearts": "22221"
+        },
+        {
+            "time": 3.9687499999999997,
+            "remaining": 2.999999999999999,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 4.03125,
+            "remaining": 2.937499999999999,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 4.09375,
+            "remaining": 2.874999999999999,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 4.15625,
+            "remaining": 2.812499999999999,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 4.21875,
+            "remaining": 2.749999999999999,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 4.28125,
+            "remaining": 2.687499999999999,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 4.34375,
+            "remaining": 2.624999999999999,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 4.40625,
+            "remaining": 2.562499999999999,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 4.46875,
+            "remaining": 2.499999999999999,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 4.53125,
+            "remaining": 2.437499999999999,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 4.59375,
+            "remaining": 2.374999999999999,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 4.65625,
+            "remaining": 2.312499999999999,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 4.71875,
+            "remaining": 2.249999999999999,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 4.78125,
+            "remaining": 2.187499999999999,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 4.84375,
+            "remaining": 2.124999999999999,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 4.90625,
+            "remaining": 2.062499999999999,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 4.96875,
+            "remaining": 1.9999999999999992,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 5.03125,
+            "remaining": 1.9374999999999992,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 5.09375,
+            "remaining": 1.8749999999999992,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 5.15625,
+            "remaining": 1.8124999999999992,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 5.21875,
+            "remaining": 1.7499999999999992,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 5.28125,
+            "remaining": 1.6874999999999992,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 5.34375,
+            "remaining": 1.6249999999999992,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 5.40625,
+            "remaining": 1.5624999999999992,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 5.46875,
+            "remaining": 1.4999999999999992,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 5.53125,
+            "remaining": 1.4374999999999983,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 5.59375,
+            "remaining": 1.3749999999999983,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 5.65625,
+            "remaining": 1.3124999999999983,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 5.71875,
+            "remaining": 1.2499999999999983,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 5.78125,
+            "remaining": 1.1874999999999983,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 5.84375,
+            "remaining": 1.1249999999999983,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 5.90625,
+            "remaining": 1.0624999999999983,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 5.96875,
+            "remaining": 0.9999999999999982,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 6.03125,
+            "remaining": 0.9374999999999982,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 6.09375,
+            "remaining": 0.8749999999999982,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 6.15625,
+            "remaining": 0.8124999999999982,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 6.21875,
+            "remaining": 0.7499999999999982,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 6.28125,
+            "remaining": 0.6874999999999982,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 6.34375,
+            "remaining": 0.6249999999999982,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 6.40625,
+            "remaining": 0.5624999999999982,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 6.46875,
+            "remaining": 0.4999999999999982,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 6.53125,
+            "remaining": 0.4374999999999982,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 6.59375,
+            "remaining": 0.3749999999999982,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 6.65625,
+            "remaining": 0.3124999999999982,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 6.71875,
+            "remaining": 0.24999999999999823,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 6.78125,
+            "remaining": 0.18749999999999823,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 6.84375,
+            "remaining": 0.12499999999999823,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 6.90625,
+            "remaining": 0.062499999999998227,
+            "q": 13.0,
+            "w": 13.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 6.96875,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 7.03125,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 7.09375,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 7.15625,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 7.21875,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 7.28125,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 7.34375,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 7.40625,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 7.46875,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 7.53125,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 7.59375,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 7.65625,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 7.71875,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 7.78125,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 7.84375,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 7.90625,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 7.96875,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 8.03125,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 8.09375,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 8.15625,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 8.21875,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 8.28125,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 8.34375,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 8.40625,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 8.46875,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 8.53125,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 8.59375,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 8.65625,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 8.71875,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 8,
+            "hearts": "22220"
+        },
+        {
+            "time": 8.78125,
+            "remaining": 0.0,
+            "q": 10.0,
+            "w": 10.0,
+            "hp": 8,
+            "hearts": "22220"
+        }
+    ],
+    "hits": [
+        2.5937499999999997,
+        3.9687499999999997
+    ],
+    "outgoing": [
+        0.15625,
+        0.5625,
+        2.7499999999999997,
+        3.1562499999999997,
+        4.25,
+        4.78125,
+        7.25,
+        7.78125
+    ],
+    "damages": [
+        10.0,
+        10.0,
+        13.0,
+        13.0,
+        13.0,
+        13.0,
+        10.0,
+        10.0
+    ],
+    "attacks": [
+        "Q",
+        "W",
+        "Q",
+        "W",
+        "Q",
+        "W",
+        "Q",
+        "W"
+    ],
+    "hudX": 22,
+    "hudY": 22,
+    "hudWidth": 487,
+    "hudHeight": 100,
+    "playerX": 683,
+    "playerY": 520,
+    "enemyX": 414,
+    "enemyY": 412
+}

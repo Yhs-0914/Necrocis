@@ -1,0 +1,147 @@
+{
+  "status": "PASS",
+  "itemNumber": 46,
+  "id": "hypertrophy_cell",
+  "dateKST": "2026-11-26",
+  "unity": "6000.3.9f1",
+  "checks": 613,
+  "orders": 14,
+  "restores": 4,
+  "turns": [
+    "outbound 8 m, total budget 16 m",
+    "outbound 10 m, total budget 20 m"
+  ],
+  "reservedBeamCases": 2,
+  "checksByCombination": {
+    "coreSets": 3,
+    "pierceStages": 3,
+    "splitStages": 6,
+    "beamStages": 3
+  },
+  "actualTerrainOffsets": -1.9999475479125977,
+  "field": {
+    "front": [
+      {
+        "radius": 0.5799999833106995,
+        "budget": 8.0,
+        "hpLost": 4.0,
+        "hits": 1,
+        "width": 1.6719999313354492,
+        "endDistance": 4.0
+      },
+      {
+        "radius": 0.8410000205039978,
+        "budget": 10.0,
+        "hpLost": 4.0,
+        "hits": 1,
+        "width": 2.4244000911712646,
+        "endDistance": 4.0
+      }
+    ],
+    "edge": [
+      {
+        "radius": 0.5799999833106995,
+        "budget": 8.0,
+        "hpLost": 0.0,
+        "hits": 0,
+        "width": 1.6719999313354492,
+        "endDistance": 8.0
+      },
+      {
+        "radius": 0.8410000205039978,
+        "budget": 10.0,
+        "hpLost": 4.0,
+        "hits": 1,
+        "width": 2.4244000911712646,
+        "endDistance": 4.5
+      }
+    ],
+    "range": [
+      {
+        "radius": 0.5799999833106995,
+        "budget": 8.0,
+        "hpLost": 0.0,
+        "hits": 0,
+        "width": 1.6719999313354492,
+        "endDistance": 8.0
+      },
+      {
+        "radius": 0.8410000205039978,
+        "budget": 10.0,
+        "hpLost": 4.0,
+        "hits": 1,
+        "width": 2.4244000911712646,
+        "endDistance": 8.5
+      }
+    ],
+    "empty": [
+      {
+        "radius": 0.5799999833106995,
+        "budget": 8.0,
+        "hpLost": 0.0,
+        "hits": 0,
+        "width": 1.6719999313354492,
+        "endDistance": 8.0
+      },
+      {
+        "radius": 0.8410000205039978,
+        "budget": 10.0,
+        "hpLost": 0.0,
+        "hits": 0,
+        "width": 2.4244000911712646,
+        "endDistance": 10.0
+      }
+    ]
+  },
+  "pixelWidthsAt50ChannelDifference": [
+    51,
+    74
+  ],
+  "fieldAssertions": 68,
+  "beforeAt70ms": {
+    "radii": [
+      0.5799999833106995,
+      0.8050000071525574
+    ],
+    "lengths": [
+      8.399932861328125,
+      10.499908447265625
+    ]
+  },
+  "afterAt70ms": {
+    "radii": [
+      0.5799999833106995,
+      0.8410000205039978
+    ],
+    "lengths": [
+      7.99993896484375,
+      9.999908447265625
+    ]
+  },
+  "UI": {
+    "1920x1080": {
+      "rewardCards": 1,
+      "ownedCards": 1,
+      "lines": 2,
+      "minSideMargin": 101.0
+    },
+    "1366x768": {
+      "rewardCards": 1,
+      "ownedCards": 1,
+      "lines": 2,
+      "minSideMargin": 104.08
+    }
+  },
+  "iconSHA256": "6ea2799e031c5dc9f602257326cc49d4cd0779203a12b8cf2ff635607eca80bc",
+  "regressionAssertions": {
+    "sustained": 126,
+    "wall": 1505,
+    "piercing-combat": 874,
+    "description": 332,
+    "split-combat": 1900,
+    "cores": 15145,
+    "beam-combat": 4642,
+    "homing": 251
+  },
+  "consoleErrors": []
+}

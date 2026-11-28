@@ -1,0 +1,79 @@
+{
+  "dateKST": "2026-11-16",
+  "status": "DESCRIBED_VALUES_AND_BOUNDARIES_VERIFIED",
+  "errors": [],
+  "userDirection": "Use current item descriptions as authority; keep unspecified behavior and W1 untouched",
+  "numericFieldsApplied": 59,
+  "numericFieldsUnspecified": [
+    {
+      "field": "overheatExplosionRadius",
+      "hub": 2.5,
+      "code": 4,
+      "changed": false
+    }
+  ],
+  "productionChanges": [
+    {
+      "file": "Assets/_Project/Scenes/Hub.unity",
+      "before": "761ed707a7d542ecaa6ab7e2dc9914a91d6c673ffa572059d2218b8ab0afc145",
+      "after": "afc303b43dd94161ed296e1276281b6a985c2901592a34941e3348b79cac2c3d"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemCombatQueries.cs",
+      "before": "3c084a4c2e4cb754645a16fb0d3c906c66299fed2ca2ab1753dec94862efb568",
+      "after": "0aeb35ba9b38d3dde8d168f657f53e448ec9cebd34d94da2ddfa0e90f0f0b29a"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/ItemDescriptionReadModel.cs",
+      "before": "d9c0df2826d24f0cc451a0ae84855eb84fe22e0ba7dfcb4ceb38467f64b10cb5",
+      "after": "fddf8d242cdb673007ac91155739954bbd838432400bb4d878de2bc0736c7099"
+    }
+  ],
+  "canonicalDescriptionsPreserved": true,
+  "slotLimitUnchanged": "Unlimited",
+  "catalogCount": 68,
+  "tests": {
+    "assetAssertions": 206,
+    "mathAssertions": 6216,
+    "nodeAuditTests": 16,
+    "UnityCampaignAssertions": 433,
+    "UnityItemAssertions": 120,
+    "UnityHubAssertions": 27,
+    "descriptionAndBoundaryAssertions": 332,
+    "descriptionFailures": 0,
+    "compileErrors": 0,
+    "managedExceptions": 0,
+    "headless": true
+  },
+  "firstBoundaryAttempt": "Two exact-threshold failures retained under unity/; corrected with explicit float cast and final runtime regression",
+  "engineErrorLines": [
+    {
+      "run": "campaign",
+      "message": "[Licensing::Module] Error: Access token is unavailable; failed to update"
+    },
+    {
+      "run": "items",
+      "message": "[Licensing::Module] Error: Access token is unavailable; failed to update"
+    },
+    {
+      "run": "hub",
+      "message": "[Licensing::Module] Error: Access token is unavailable; failed to update"
+    },
+    {
+      "run": "description",
+      "message": "[Licensing::Module] Error: Access token is unavailable; failed to update"
+    }
+  ],
+  "unresolvedPolicyIssues": [
+    "E02",
+    "E03",
+    "E04",
+    "E05",
+    "E06",
+    "E07"
+  ],
+  "w1Started": false,
+  "localDocumentLinksChecked": 116,
+  "sourceMapping": "approved-values.json",
+  "runtimeEvidence": "unity-final/description-checks.json"
+}

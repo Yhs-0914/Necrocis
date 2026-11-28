@@ -1,0 +1,311 @@
+{
+  "status": "PASS",
+  "dateKST": "2026-11-28",
+  "reviewStatus": "awaiting visual review",
+  "unity": "6000.3.9f1",
+  "rules": {
+    "pool": 7,
+    "offered": 5,
+    "maximumHPBonus": 2,
+    "currentHPRecovery": 2,
+    "fullHealthRecoveryCard": true,
+    "gamblePercentages": [
+      20,
+      60,
+      20
+    ],
+    "oldSavedMaxHealthOffer": "maximum HP only"
+  },
+  "actualHealthCases": [
+    {
+      "example": "standard wounded MaxHealth",
+      "caption": "",
+      "hpBefore": 3.0,
+      "maxBefore": 10.0,
+      "hpAfter": 3.0,
+      "maxAfter": 12.0
+    },
+    {
+      "example": "standard wounded RestoreHealth",
+      "caption": "",
+      "hpBefore": 3.0,
+      "maxBefore": 10.0,
+      "hpAfter": 5.0,
+      "maxAfter": 10.0
+    },
+    {
+      "example": "069 x0 wounded MaxHealth",
+      "caption": "최대 HP 10 → 10",
+      "hpBefore": 3.0,
+      "maxBefore": 10.0,
+      "hpAfter": 3.0,
+      "maxAfter": 10.0
+    },
+    {
+      "example": "069 x0 wounded RestoreHealth",
+      "caption": "현재 HP 3 → 3",
+      "hpBefore": 3.0,
+      "maxBefore": 10.0,
+      "hpAfter": 3.0,
+      "maxAfter": 10.0
+    },
+    {
+      "example": "069 x1 wounded MaxHealth",
+      "caption": "최대 HP 10 → 12",
+      "hpBefore": 3.0,
+      "maxBefore": 10.0,
+      "hpAfter": 3.0,
+      "maxAfter": 12.0
+    },
+    {
+      "example": "069 x1 wounded RestoreHealth",
+      "caption": "현재 HP 3 → 5",
+      "hpBefore": 3.0,
+      "maxBefore": 10.0,
+      "hpAfter": 5.0,
+      "maxAfter": 10.0
+    },
+    {
+      "example": "069 x2 wounded MaxHealth",
+      "caption": "최대 HP 10 → 14",
+      "hpBefore": 3.0,
+      "maxBefore": 10.0,
+      "hpAfter": 3.0,
+      "maxAfter": 14.0
+    },
+    {
+      "example": "069 x2 wounded RestoreHealth",
+      "caption": "현재 HP 3 → 7",
+      "hpBefore": 3.0,
+      "maxBefore": 10.0,
+      "hpAfter": 7.0,
+      "maxAfter": 10.0
+    },
+    {
+      "example": "standard full MaxHealth",
+      "caption": "",
+      "hpBefore": 10.0,
+      "maxBefore": 10.0,
+      "hpAfter": 10.0,
+      "maxAfter": 12.0
+    },
+    {
+      "example": "standard full RestoreHealth",
+      "caption": "",
+      "hpBefore": 10.0,
+      "maxBefore": 10.0,
+      "hpAfter": 10.0,
+      "maxAfter": 10.0
+    },
+    {
+      "example": "069 x0 full MaxHealth",
+      "caption": "최대 HP 10 → 10",
+      "hpBefore": 10.0,
+      "maxBefore": 10.0,
+      "hpAfter": 10.0,
+      "maxAfter": 10.0
+    },
+    {
+      "example": "069 x0 full RestoreHealth",
+      "caption": "현재 HP 10 → 10",
+      "hpBefore": 10.0,
+      "maxBefore": 10.0,
+      "hpAfter": 10.0,
+      "maxAfter": 10.0
+    },
+    {
+      "example": "069 x1 full MaxHealth",
+      "caption": "최대 HP 10 → 12",
+      "hpBefore": 10.0,
+      "maxBefore": 10.0,
+      "hpAfter": 10.0,
+      "maxAfter": 12.0
+    },
+    {
+      "example": "069 x1 full RestoreHealth",
+      "caption": "현재 HP 10 → 10",
+      "hpBefore": 10.0,
+      "maxBefore": 10.0,
+      "hpAfter": 10.0,
+      "maxAfter": 10.0
+    },
+    {
+      "example": "069 x2 full MaxHealth",
+      "caption": "최대 HP 10 → 14",
+      "hpBefore": 10.0,
+      "maxBefore": 10.0,
+      "hpAfter": 10.0,
+      "maxAfter": 14.0
+    },
+    {
+      "example": "069 x2 full RestoreHealth",
+      "caption": "현재 HP 10 → 10",
+      "hpBefore": 10.0,
+      "maxBefore": 10.0,
+      "hpAfter": 10.0,
+      "maxAfter": 10.0
+    },
+    {
+      "example": "vital_cell",
+      "caption": "",
+      "hpBefore": 3.0,
+      "maxBefore": 10.0,
+      "hpAfter": 4.0,
+      "maxAfter": 11.0
+    },
+    {
+      "example": "vital_organ",
+      "caption": "",
+      "hpBefore": 3.0,
+      "maxBefore": 10.0,
+      "hpAfter": 5.0,
+      "maxAfter": 12.0
+    },
+    {
+      "example": "063 kill 20",
+      "caption": "",
+      "hpBefore": 3.0,
+      "maxBefore": 10.0,
+      "hpAfter": 4.0,
+      "maxAfter": 11.0
+    },
+    {
+      "example": "regeneration_fragment",
+      "caption": "",
+      "hpBefore": 3.0,
+      "maxBefore": 10.0,
+      "hpAfter": 4.0,
+      "maxAfter": 10.0
+    },
+    {
+      "example": "recovery_factor",
+      "caption": "",
+      "hpBefore": 3.0,
+      "maxBefore": 10.0,
+      "hpAfter": 4.0,
+      "maxAfter": 10.0
+    },
+    {
+      "example": "regenerative_marrow",
+      "caption": "",
+      "hpBefore": 3.0,
+      "maxBefore": 10.0,
+      "hpAfter": 4.0,
+      "maxAfter": 10.0
+    },
+    {
+      "example": "forbidden_growth",
+      "caption": "",
+      "hpBefore": 3.0,
+      "maxBefore": 10.0,
+      "hpAfter": 3.0,
+      "maxAfter": 8.0
+    },
+    {
+      "example": "forbidden_growth full",
+      "caption": "",
+      "hpBefore": 10.0,
+      "maxBefore": 10.0,
+      "hpAfter": 8.0,
+      "maxAfter": 8.0
+    },
+    {
+      "example": "overclock_nerve",
+      "caption": "",
+      "hpBefore": 3.0,
+      "maxBefore": 10.0,
+      "hpAfter": 3.0,
+      "maxAfter": 8.0
+    },
+    {
+      "example": "overclock_nerve full",
+      "caption": "",
+      "hpBefore": 10.0,
+      "maxBefore": 10.0,
+      "hpAfter": 8.0,
+      "maxAfter": 8.0
+    },
+    {
+      "example": "059 and 064",
+      "caption": "",
+      "hpBefore": 3.0,
+      "maxBefore": 10.0,
+      "hpAfter": 3.0,
+      "maxAfter": 10.0
+    },
+    {
+      "example": "052 cost",
+      "caption": "",
+      "hpBefore": 3.0,
+      "maxBefore": 10.0,
+      "hpAfter": 2.0,
+      "maxAfter": 10.0
+    },
+    {
+      "example": "067 acquire",
+      "caption": "",
+      "hpBefore": 3.0,
+      "maxBefore": 10.0,
+      "hpAfter": 3.0,
+      "maxAfter": 8.0
+    },
+    {
+      "example": "067 heal after hit",
+      "caption": "",
+      "hpBefore": 2.0,
+      "maxBefore": 8.0,
+      "hpAfter": 3.0,
+      "maxAfter": 8.0
+    }
+  ],
+  "resolutionAssertions": {
+    "1366x768": 293,
+    "1920x1080": 293
+  },
+  "bioGambleRegressionAssertions": 5293,
+  "oldSlotMainMenuContinue": [
+    "actual MainMenu scene is active",
+    "prior process Normal slot available",
+    "Intestine advances at least 30 frames",
+    "exactly one active player",
+    "Normal session restoration completed",
+    "loading screen released and restored panel owns input",
+    "069 restored from first process",
+    "active and queued choice on saved terrain",
+    "same five stats in the same order after main-menu Continue and biome travel",
+    "restored panel accepts a real selection",
+    "next earned choice presented exactly once"
+  ],
+  "sourceSHA256": {
+    "Tools/ItemBaselineUnity/BioGambleFieldChecks.cs": "dd2616e8725aa628c8692ea3e641a64fe657a787b40a074f2a75b9cbe46b06d9",
+    "Tools/ItemBaselineUnity/BioGambleItemChecks.cs": "fba4d7f71b683afe62300e800244d59ca7c5789776e616f849b5c5c68c8aba04",
+    "Tools/ItemBaselineUnity/HealthChoiceDisplayChecks.cs": "629f0bfdc4d48836dca547b8d79c438d05b5b8c64239dc5d8e3aada4bc04fdef",
+    "Assets/_Project/Resources/Balance/LevelProgressionConfig.asset": "8cb35687a284344919763b8eae5221255f379c3f3c5a7bb4756561fa300db00b",
+    "Assets/_Project/Resources/Balance/Difficulty/HardLevelProgressionConfig.asset": "ad76b993e586b151346fec14988a7c0e804db662e2e98cd74e859a0bfcceac41",
+    "Assets/_Project/Scripts/UI/LevelUp/LevelUpUI.cs": "85c5dc698857a75d8c57ff6928f9da1ffd68702df468162c7a76891302df903a",
+    "Assets/_Project/Scripts/UI/LevelUp/LevelUpStackChoiceUI.cs": "e7bc3d6ca7db32f33c5021e54adf9f1af517cbd9f4d0df57df7989368138a087",
+    "Assets/_Project/Scripts/Core/Contracts/LevelUpStatChoice.cs": "0212baedc552f2bfcc2280c502a3be2d1725f818bfde5a68cbb899619048f89e",
+    "Assets/_Project/Scripts/Core/Contracts/SaveModels.cs": "769c63f7ba186158ffa7364ec29d2d5fa83a5dc7ad822a59789e11d44edd8e08",
+    "Assets/_Project/Scripts/Gameplay/Player/Runtime/PlayerStats.cs": "9e77ae3c9f551fc61b8e35c97e16a1637ce2ab94e0a158a0caf50886a977aaff",
+    "Assets/_Project/Scripts/Gameplay/Player/Progression/LevelUpManager.cs": "d8d0ba83fc363cc41fe86c09cc06567c482114d379089be32e445b6d4b92ef91",
+    "Assets/_Project/Scripts/Gameplay/Player/Progression/LevelProgressionConfig.cs": "6c89fb843701e2c8569003fa49c947c8cae446042d0997759a4e75b0d30439a1",
+    "Assets/_Project/Scripts/Gameplay/Player/Progression/LevelUpStatCatalog.cs": "57418cd9bda8d474b83b0750a12ffc12f7d530432f63188d7d6a1ed9e7579642",
+    "Assets/_Project/Scripts/Gameplay/Player/Progression/LevelUpChoiceService.cs": "e5d47aa1ec1d1b4a8ddffe3d97f5208f236d65b98872cea5828b6ef67d412b09",
+    "Assets/_Project/Scripts/UI/LevelUp/LevelUpHealthCardView.cs.meta": "60dbbba109da42a6f2719f62c8b582feae6c40ed29c7a2700953b99a79686ce3",
+    "Assets/_Project/Scripts/UI/LevelUp/LevelUpHealthCardView.cs": "ad83d7e8d0cf58312ad91ecd4e49968ad79e50b4a47b6f1776dd5ce60bec998c"
+  },
+  "screensSHA256": {
+    "1366x768/pair-full-screen.png": "1c762e8e17cefe8a6c638e2e9d12d5678f6fd3200fb718cbe95e0f6e7be5d524",
+    "1366x768/pair-full.png": "3126b043a7cf2c1db6df40afbdcc204c3fdd7ef421f79d2ae6f7524f008bfed2",
+    "1366x768/pair-gamble-screen.png": "7e19307f1dbb92c25f5949c041e4bd091c83f1aa752066be885192a8e41ae03f",
+    "1366x768/pair-gamble.png": "a034aa4e8853d90bac541efc470d2086136fa40ef097b79b0f7724db9f03491a",
+    "1366x768/pair-normal-screen.png": "8c4dd0c2962d4cb4f449d54f200c1ac9a606397573573c0920d47fc98ca8970e",
+    "1366x768/pair-normal.png": "054ec59ba7124d431c0fc73b7b17abb17e69b20a898f1995ba426bcd00a4d6f5",
+    "1920x1080/pair-full-screen.png": "415a128fb50e417d8b591ced68c0fa4993cf09c810b538887c564541f349565e",
+    "1920x1080/pair-full.png": "96abdf4135e51b04b2e752d52eebdd4323035ef9932187a06918228e6eb8b42c",
+    "1920x1080/pair-gamble-screen.png": "21ba6b1f6535c4cbbf8b5a773555891bf67335b5b4c254bad5362a1e64fdb528",
+    "1920x1080/pair-gamble.png": "1fad3028c343526c27ad85529fb1e9e9457d4a0c8621d3df3442fc13ff5671da",
+    "1920x1080/pair-normal-screen.png": "3fd39450dac590552573d04ab27848d473110ed0613d4ca3e9778c611d24c8e3",
+    "1920x1080/pair-normal.png": "3a1820894a20799348c59e2e5084a76e3537bdf0328e3d5265731a7fec2b1d66"
+  }
+}

@@ -1,0 +1,552 @@
+{
+  "schemaVersion": 1,
+  "descriptionBasis": "Original59 approved numeric fields retained. Poison duration/ratio now comes from source-owned item definitions with approved hit eligibility and refresh rules. Recovery 035 uses its 45-second combat interval and the approved full-HP cycle rule.",
+  "approvedFields": [
+    {
+      "field": "doubleShotDamageMultiplier",
+      "targetValue": 0.7,
+      "previousHubValue": 0.75,
+      "itemId": "double_core",
+      "approvedDescription": "발사체 2개 발사 (각 70% 피해, 삼중핵과 함께 보유 시 4발·각 50%)",
+      "rationale": "각70% 피해 →0.70",
+      "basis": "EXPLICIT_NUMERIC_DESCRIPTION"
+    },
+    {
+      "field": "tripleShotDamageMultiplier",
+      "targetValue": 0.5,
+      "previousHubValue": 0.55,
+      "itemId": "triple_core",
+      "approvedDescription": "발사체 3개 발사 (각 50% 피해, 이중핵과 함께 보유 시 4발)",
+      "rationale": "각50% 피해, 이중핵 동시 보유4발도각50% →0.50",
+      "basis": "EXPLICIT_NUMERIC_DESCRIPTION"
+    },
+    {
+      "field": "backShotDamageMultiplier",
+      "targetValue": 0.75,
+      "previousHubValue": 0.9,
+      "itemId": "laryngeal_nerve",
+      "approvedDescription": "뒤쪽으로 75% 피해의 추가 투사체 발사",
+      "rationale": "뒤쪽 추가탄75% 피해 →0.75",
+      "basis": "EXPLICIT_NUMERIC_DESCRIPTION"
+    },
+    {
+      "field": "boomerangRepeatHitDamageMultiplier",
+      "targetValue": 0.6,
+      "previousHubValue": 0.75,
+      "itemId": "reflux_organ",
+      "approvedDescription": "왕복 경로마다 최대 3명 타격, 복귀 피해 60% (광선 사용 시 피해 +20%)",
+      "rationale": "복귀 피해60% →0.60",
+      "basis": "EXPLICIT_NUMERIC_DESCRIPTION"
+    },
+    {
+      "field": "splitDamageMultiplier",
+      "targetValue": 0.35,
+      "previousHubValue": 0.5,
+      "itemId": "split_tissue",
+      "approvedDescription": "W 탄은 1발당, 광선은 피해 주기별 1줄당 첫 적중 때 한 번, 양옆에 대상별 보정 전 피해의 35%인 추가 탄 1발씩 생성 (조건 피해 보정·적중 효과 적용, 재분열·추가 탄 자체 폭발 없음)",
+      "rationale": "Original35% numeric value retained; user-approved split on-hit eligibility and once-per-damage-period-per-beam-line wording.",
+      "basis": "EXPLICIT_NUMERIC_DESCRIPTION",
+      "priorApprovedDescription": "W 탄 1발·광선 1줄당 첫 적중 때 한 번, 양옆에 대상별 보정 전 피해의 35%인 추가 탄 1발씩 생성 (추가 탄은 피해만 적용, 재분열·아이템 적중 효과 없음)",
+      "descriptionHistory": [
+        "W 탄 1발·광선 1줄당 첫 적중 때 한 번, 양옆에 대상별 보정 전 피해의 35%인 추가 탄 1발씩 생성 (추가 탄은 피해만 적용, 재분열·아이템 적중 효과 없음)",
+        "W 탄 1발·광선 1줄당 첫 적중 때 한 번, 양옆에 대상별 보정 전 피해의 35%인 추가 탄 1발씩 생성 (조건 피해 보정·적중 효과 적용, 재분열·추가 탄 자체 폭발 없음)"
+      ]
+    },
+    {
+      "field": "explosiveBloodCellRangedDamageMultiplier",
+      "targetValue": 0.7,
+      "previousHubValue": 0.5,
+      "itemId": "explosive_blood_cell",
+      "approvedDescription": "원거리 직접 피해 70%, 주변 적에게 같은 피해의 폭발 공격",
+      "rationale": "원거리 직접 피해70% →0.70",
+      "basis": "EXPLICIT_NUMERIC_DESCRIPTION"
+    },
+    {
+      "field": "poisonTickDamageRatio",
+      "targetValue": 0.15,
+      "previousHubValue": 0.2,
+      "itemId": "toxic_mucosa",
+      "approvedDescription": "Q/W/E/R 직접 적중·분열탄의 피해가 차단되지 않으면 4초간 1초마다 적중 피해의 15% 중독 피해. 재적중은 강한 독을 유지하고 지속시간만 갱신. 다른 출처의 독은 별도 적용",
+      "rationale": "적중 피해의15% 중독 →0.15",
+      "basis": "EXPLICIT_NUMERIC_DESCRIPTION",
+      "priorApprovedDescription": "적중 시 4초간 1초마다 적중 피해의 15% 중독 피해 (지속 갱신, 강한 중독 유지)"
+    },
+    {
+      "field": "bleedDuration",
+      "targetValue": 3.2,
+      "previousHubValue": 3.5,
+      "itemId": "hemorrhage_organ",
+      "approvedDescription": "Q/W/E/R 직접 적중·분열탄의 피해가 차단되지 않으면 3.2초간 0.8초마다 적중 피해의 15% 출혈 피해. 재적중 시 더 강한 출혈 피해를 유지하고 지속시간만 갱신. 스킬 출혈은 별도 적용",
+      "rationale": "출혈 지속3.2초",
+      "basis": "EXPLICIT_NUMERIC_DESCRIPTION"
+    },
+    {
+      "field": "bleedTickDamageRatio",
+      "targetValue": 0.15,
+      "previousHubValue": 0.18,
+      "itemId": "hemorrhage_organ",
+      "approvedDescription": "Q/W/E/R 직접 적중·분열탄의 피해가 차단되지 않으면 3.2초간 0.8초마다 적중 피해의 15% 출혈 피해. 재적중 시 더 강한 출혈 피해를 유지하고 지속시간만 갱신. 스킬 출혈은 별도 적용",
+      "rationale": "적중 피해의15% 출혈 →0.15",
+      "basis": "EXPLICIT_NUMERIC_DESCRIPTION"
+    },
+    {
+      "field": "cellProliferationDamageMultiplier",
+      "targetValue": 0.7,
+      "previousHubValue": 0.9,
+      "itemId": "cell_proliferation",
+      "approvedDescription": "공격마다 25% 확률로 0.5초 후 70% 피해의 추가 공격",
+      "rationale": "지연 추가 공격70% 피해 →0.70",
+      "basis": "EXPLICIT_NUMERIC_DESCRIPTION"
+    },
+    {
+      "field": "overheatPerStackAttackSpeedBonus",
+      "targetValue": 0.06,
+      "previousHubValue": 0.1,
+      "itemId": "overheated_organ",
+      "approvedDescription": "연속 공격마다 공격속도 +6% (10중첩 시 주변 150% 피해 후 중첩 초기화, 자해 없음)",
+      "rationale": "연속 공격당 공격속도+6% →0.06",
+      "basis": "EXPLICIT_NUMERIC_DESCRIPTION"
+    },
+    {
+      "field": "mutantEyeAccuracyPenaltyAngle",
+      "targetValue": 20,
+      "previousHubValue": 40,
+      "itemId": "mutant_eye",
+      "approvedDescription": "발사 방향이 좌우 20도 내에서 무작위 변화, 기본 공격 피해 +2.5",
+      "rationale": "좌우20도 범위에서무작위 →한쪽 최대편차20도",
+      "basis": "EXPLICIT_NUMERIC_DESCRIPTION"
+    },
+    {
+      "field": "mutantEyeFlatDamageBonus",
+      "targetValue": 2.5,
+      "previousHubValue": 2,
+      "itemId": "mutant_eye",
+      "approvedDescription": "발사 방향이 좌우 20도 내에서 무작위 변화, 기본 공격 피해 +2.5",
+      "rationale": "기본 공격 피해+2.5",
+      "basis": "EXPLICIT_NUMERIC_DESCRIPTION"
+    },
+    {
+      "field": "organTentacleBaseAttackPenaltyMultiplier",
+      "targetValue": 1,
+      "previousHubValue": 0.8,
+      "itemId": "organ_tentacle",
+      "approvedDescription": "주변 적 최대 2명을 1.2초마다 공격력의 30% 피해로 자동 공격",
+      "rationale": "현재 설명은 자동공격만 부여하며 기본 공격 약화는 없고,11/10 변경문서20행이 기본공격피해감소삭제를 명시. 배율1은추가페널티없음.",
+      "basis": "DESCRIPTION_AND_EXPLICIT_CHANGE_RECORD"
+    },
+    {
+      "field": "rampageMoveSecondsPerBonus",
+      "targetValue": 6,
+      "previousHubValue": 8,
+      "itemId": "rampage_bloodflow",
+      "approvedDescription": "이동 6초마다 기본 공격 피해 +0.75 (최대 +2.25), 정지 시 4초마다 감소",
+      "rationale": "이동6초마다보너스",
+      "basis": "EXPLICIT_NUMERIC_DESCRIPTION"
+    },
+    {
+      "field": "rampageMaxAttackBonus",
+      "targetValue": 3,
+      "previousHubValue": 2,
+      "itemId": "rampage_bloodflow",
+      "approvedDescription": "이동 6초마다 기본 공격 피해 +0.75 (최대 +2.25), 정지 시 4초마다 감소",
+      "rationale": "설명 중첩당+0.75·최대+2.25이므로 상한중첩수=2.25/0.75=3. ItemAttackEffects.cs:300이중첩수×0.75를계산.",
+      "basis": "DERIVED_FROM_DESCRIPTION"
+    },
+    {
+      "field": "unstableCoreMinAttackRatio",
+      "targetValue": 0.9,
+      "previousHubValue": 0.6,
+      "itemId": "unstable_core",
+      "approvedDescription": "5초마다 기본 공격 피해가 90~150% 사이에서 변경",
+      "rationale": "피해90~150%의하한 →0.90",
+      "basis": "EXPLICIT_NUMERIC_DESCRIPTION"
+    },
+    {
+      "field": "unstableCoreMaxAttackRatio",
+      "targetValue": 1.5,
+      "previousHubValue": 1.6,
+      "itemId": "unstable_core",
+      "approvedDescription": "5초마다 기본 공격 피해가 90~150% 사이에서 변경",
+      "rationale": "피해90~150%의상한 →1.50",
+      "basis": "EXPLICIT_NUMERIC_DESCRIPTION"
+    },
+    {
+      "field": "bioResonanceStackDamageBonus",
+      "targetValue": 0.1,
+      "previousHubValue": 0.15,
+      "itemId": "bio_resonance",
+      "approvedDescription": "3초 내 같은 적 연속 공격 시 피해 +10% (최대 +30%)",
+      "rationale": "같은적연속공격당피해+10% →0.10",
+      "basis": "EXPLICIT_NUMERIC_DESCRIPTION"
+    },
+    {
+      "field": "voidCellDamageMultiplier",
+      "targetValue": 0.7,
+      "previousHubValue": 0.85,
+      "itemId": "void_cell",
+      "approvedDescription": "공격 시 20% 확률로 적 주변에서 70% 피해의 추가 탄환 생성",
+      "rationale": "추가탄70%피해 →0.70",
+      "basis": "EXPLICIT_NUMERIC_DESCRIPTION"
+    },
+    {
+      "field": "forbiddenGrowthMaxHealthPenalty",
+      "targetValue": 2,
+      "previousHubValue": 3,
+      "itemId": "forbidden_growth",
+      "approvedDescription": "최대 체력 -2, 공격력 +3",
+      "rationale": "최대HP -2의감소량 필드는양수2",
+      "basis": "EXPLICIT_NUMERIC_DESCRIPTION"
+    },
+    {
+      "field": "forbiddenGrowthFlatAttackBonus",
+      "targetValue": 3,
+      "previousHubValue": 2,
+      "itemId": "forbidden_growth",
+      "approvedDescription": "최대 체력 -2, 공격력 +3",
+      "rationale": "공격력+3",
+      "basis": "EXPLICIT_NUMERIC_DESCRIPTION"
+    },
+    {
+      "field": "bloodContractIncomingDamageMultiplier",
+      "targetValue": 1.25,
+      "previousHubValue": 1.3,
+      "itemId": "blood_contract",
+      "approvedDescription": "적 20명 처치마다 최대 체력 +1 및 회복 (최대 +4), 완료 전 받는 피해 1.25배·80킬 완료 시 페널티 해제",
+      "rationale": "완료전받는피해1.25배",
+      "basis": "EXPLICIT_NUMERIC_DESCRIPTION"
+    },
+    {
+      "field": "bloodContractMaxHealthGainCount",
+      "targetValue": 4,
+      "previousHubValue": 5,
+      "itemId": "blood_contract",
+      "approvedDescription": "적 20명 처치마다 최대 체력 +1 및 회복 (최대 +4), 완료 전 받는 피해 1.25배·80킬 완료 시 페널티 해제",
+      "rationale": "20킬당최대HP+1,최대+4및80킬완료 →4회. gainAmount1·period20은이미동일.",
+      "basis": "DERIVED_FROM_DESCRIPTION"
+    },
+    {
+      "field": "hyperplasiaMissingHealthAttackBonusMax",
+      "targetValue": 3,
+      "previousHubValue": 2,
+      "itemId": "hyperplasia_heart",
+      "approvedDescription": "잃은 체력에 비례해 기본 공격 피해 증가 (최대 +3)",
+      "rationale": "잃은체력비례기본공격추가피해최대+3",
+      "basis": "EXPLICIT_NUMERIC_DESCRIPTION"
+    },
+    {
+      "field": "decayOrganSecondsPerAttackBonus",
+      "targetValue": 90,
+      "previousHubValue": 180,
+      "itemId": "decay_organ",
+      "approvedDescription": "전투 시간 90초마다 기본 공격 피해 +0.5 (최대 +3)",
+      "rationale": "전투90초마다보너스",
+      "basis": "EXPLICIT_NUMERIC_DESCRIPTION"
+    },
+    {
+      "field": "decayOrganMaxAttackBonus",
+      "targetValue": 6,
+      "previousHubValue": 2,
+      "itemId": "decay_organ",
+      "approvedDescription": "전투 시간 90초마다 기본 공격 피해 +0.5 (최대 +3)",
+      "rationale": "설명중첩당+0.5·최대+3이므로상한중첩수=3/0.5=6. ItemAttackEffects.cs:311이runtime.AttackBonus×0.5를계산.",
+      "basis": "DERIVED_FROM_DESCRIPTION"
+    },
+    {
+      "field": "ruptureMuscleAttackBonusPerStack",
+      "targetValue": 1,
+      "previousHubValue": 0.5,
+      "itemId": "rupture_muscle",
+      "approvedDescription": "공격 2회마다 기본 공격 피해 +1·이동속도 -0.15 (최대 3중첩)",
+      "rationale": "공격2회당기본공격피해+1",
+      "basis": "EXPLICIT_NUMERIC_DESCRIPTION"
+    },
+    {
+      "field": "ruptureMuscleMovePenaltyPerStack",
+      "targetValue": 0.15,
+      "previousHubValue": 0.25,
+      "itemId": "rupture_muscle",
+      "approvedDescription": "공격 2회마다 기본 공격 피해 +1·이동속도 -0.15 (최대 3중첩)",
+      "rationale": "중첩당이속-0.15의감소량필드는양수0.15",
+      "basis": "EXPLICIT_NUMERIC_DESCRIPTION"
+    },
+    {
+      "field": "imperfectRegenCooldownDuration",
+      "targetValue": 15,
+      "previousHubValue": 10,
+      "itemId": "imperfect_regeneration",
+      "approvedDescription": "최대 체력 -2, 피격 2초 후 체력 +1 회복 (15초 쿨타임)",
+      "rationale": "15초쿨타임",
+      "basis": "EXPLICIT_NUMERIC_DESCRIPTION"
+    },
+    {
+      "field": "severanceReflexDuration",
+      "targetValue": 5,
+      "previousHubValue": 2,
+      "itemId": "severance_reflex",
+      "approvedDescription": "피격 후 5초간 기본 공격 피해 +3",
+      "rationale": "피격후5초지속",
+      "basis": "EXPLICIT_NUMERIC_DESCRIPTION"
+    },
+    {
+      "field": "severanceReflexFlatAttackBonus",
+      "targetValue": 3,
+      "previousHubValue": 2,
+      "itemId": "severance_reflex",
+      "approvedDescription": "피격 후 5초간 기본 공격 피해 +3",
+      "rationale": "기본공격피해+3",
+      "basis": "EXPLICIT_NUMERIC_DESCRIPTION"
+    },
+    {
+      "field": "recoveryFactorInterval",
+      "targetValue": 45,
+      "previousHubValue": 30,
+      "itemId": "recovery_factor",
+      "approvedDescription": "전투 시간 45초마다 체력 1 회복. 최대 체력에서는 회차 소모",
+      "rationale": "전투시간45초마다회복",
+      "basis": "EXPLICIT_NUMERIC_DESCRIPTION"
+    },
+    {
+      "field": "bioBarrierIdleSecondsPerStep",
+      "targetValue": 0.5,
+      "previousHubValue": 1.5,
+      "itemId": "bio_barrier",
+      "approvedDescription": "정지 0.5초마다 받는 피해 10% 감소 (최대 30%)",
+      "rationale": "정지0.5초마다감소단계추가",
+      "basis": "EXPLICIT_NUMERIC_DESCRIPTION"
+    },
+    {
+      "field": "bioBarrierMaxReduction",
+      "targetValue": 0.3,
+      "previousHubValue": 0.4,
+      "itemId": "bio_barrier",
+      "approvedDescription": "정지 0.5초마다 받는 피해 10% 감소 (최대 30%)",
+      "rationale": "받는피해감소최대30% →0.30",
+      "basis": "EXPLICIT_NUMERIC_DESCRIPTION"
+    },
+    {
+      "field": "splitRegenerationReviveHealth",
+      "targetValue": 4,
+      "previousHubValue": 2,
+      "itemId": "split_regeneration",
+      "approvedDescription": "한 런에 한 번, 체력이 0이 되기 직전 체력 4로 부활하고 1.5초 무적",
+      "rationale": "체력4로부활",
+      "basis": "EXPLICIT_NUMERIC_DESCRIPTION"
+    },
+    {
+      "field": "infectedHostDamageMultiplier",
+      "targetValue": 0.3,
+      "previousHubValue": 0.35,
+      "itemId": "infected_host",
+      "approvedDescription": "잡몹 처치 시 15% 확률로 6초간 30% 피해의 아군 생성 (최대 2명)",
+      "rationale": "아군생체30%피해 →0.30",
+      "basis": "EXPLICIT_NUMERIC_DESCRIPTION"
+    },
+    {
+      "field": "bloodDroneDamageMultiplier",
+      "targetValue": 0.25,
+      "previousHubValue": 0.3,
+      "itemId": "blood_drone",
+      "approvedDescription": "1초마다 가까운 적에게 공격력의 25% 피해",
+      "rationale": "공격력25%피해 →0.25",
+      "basis": "EXPLICIT_NUMERIC_DESCRIPTION"
+    },
+    {
+      "field": "guardianOrganCooldown",
+      "targetValue": 4,
+      "previousHubValue": 3.5,
+      "itemId": "guardian_organ",
+      "approvedDescription": "플레이어 주변을 맴돌며 4초마다 적 투사체 하나 방어",
+      "rationale": "4초마다투사체하나방어",
+      "basis": "EXPLICIT_NUMERIC_DESCRIPTION"
+    },
+    {
+      "field": "tentacleSlowRatio",
+      "targetValue": 0.5,
+      "previousHubValue": 0.6,
+      "itemId": "tentacle_colony",
+      "approvedDescription": "3초마다 적 2명에게 1.2초간 50% 둔화와 10% 피해",
+      "rationale": "50%둔화 →0.50",
+      "basis": "EXPLICIT_NUMERIC_DESCRIPTION"
+    },
+    {
+      "field": "macrophageAttackBonusPerStack",
+      "targetValue": 0.75,
+      "previousHubValue": 0.5,
+      "itemId": "macrophage",
+      "approvedDescription": "적 처치 시 5초간 공격력 +0.75 (최대 3중첩)",
+      "rationale": "처치시공격력+0.75중첩",
+      "basis": "EXPLICIT_NUMERIC_DESCRIPTION"
+    },
+    {
+      "field": "heartSniperDamageBonusRatio",
+      "targetValue": 0.25,
+      "previousHubValue": 0.35,
+      "itemId": "heart_sniper",
+      "approvedDescription": "체력 60% 이상인 적에게 직접 공격 피해 25% 증가 (분열탄 포함)",
+      "rationale": "직접공격피해25%증가 →0.25",
+      "basis": "EXPLICIT_NUMERIC_DESCRIPTION",
+      "priorApprovedDescription": "체력 60% 이상인 적에게 직접 공격 피해 25% 증가"
+    },
+    {
+      "field": "bloodflowAccelerationAttackSpeedBonus",
+      "targetValue": 0.25,
+      "previousHubValue": 0.35,
+      "itemId": "bloodflow_acceleration",
+      "approvedDescription": "보스·엘리트 근처에서 공격속도 25% 증가",
+      "rationale": "공격속도25%증가 →0.25",
+      "basis": "EXPLICIT_NUMERIC_DESCRIPTION"
+    },
+    {
+      "field": "focusedNerveHighAttackBonus",
+      "targetValue": 2.5,
+      "previousHubValue": 0.75,
+      "itemId": "focused_nerve",
+      "approvedDescription": "주변 적 1명 이하일 때 기본 공격 피해 +2.5, 2~3명일 때 +1.25",
+      "rationale": "주변적1명이하시+2.5",
+      "basis": "EXPLICIT_NUMERIC_DESCRIPTION"
+    },
+    {
+      "field": "focusedNerveLowAttackBonus",
+      "targetValue": 1.25,
+      "previousHubValue": 0.5,
+      "itemId": "focused_nerve",
+      "approvedDescription": "주변 적 1명 이하일 때 기본 공격 피해 +2.5, 2~3명일 때 +1.25",
+      "rationale": "주변적2~3명시+1.25",
+      "basis": "EXPLICIT_NUMERIC_DESCRIPTION"
+    },
+    {
+      "field": "executionInstinctHealthThreshold",
+      "targetValue": 0.3,
+      "previousHubValue": 0.2,
+      "itemId": "execution_instinct",
+      "approvedDescription": "체력 30% 미만 적을 35% 확률로 처형 (보스·엘리트는 추가 피해 100%)",
+      "rationale": "체력30%임계값 →0.30. 주의:설명은미만이나현재helper는이하,경계연산자차이는별도불일치.",
+      "basis": "EXPLICIT_NUMERIC_DESCRIPTION"
+    },
+    {
+      "field": "executionInstinctChance",
+      "targetValue": 0.35,
+      "previousHubValue": 0.2,
+      "itemId": "execution_instinct",
+      "approvedDescription": "체력 30% 미만 적을 35% 확률로 처형 (보스·엘리트는 추가 피해 100%)",
+      "rationale": "35%처형확률 →0.35",
+      "basis": "EXPLICIT_NUMERIC_DESCRIPTION"
+    },
+    {
+      "field": "executionInstinctBossDamageMultiplier",
+      "targetValue": 2,
+      "previousHubValue": 1.5,
+      "itemId": "execution_instinct",
+      "approvedDescription": "체력 30% 미만 적을 35% 확률로 처형 (보스·엘리트는 추가 피해 100%)",
+      "rationale": "보스/엘리트추가피해100%이므로총배율2. 현재코드:bonusMultiplier=max(1,value)-1 →추가배율1.",
+      "basis": "DERIVED_FROM_DESCRIPTION"
+    },
+    {
+      "field": "berserkCellAttackBonus",
+      "targetValue": 0.5,
+      "previousHubValue": 0.75,
+      "itemId": "berserk_cell",
+      "approvedDescription": "보스전 진입 시 15초간 공격력 +0.5, 이동속도 +0.5, 공격속도 +25%",
+      "rationale": "공격력+0.5",
+      "basis": "EXPLICIT_NUMERIC_DESCRIPTION"
+    },
+    {
+      "field": "berserkCellAttackSpeedBonus",
+      "targetValue": 0.25,
+      "previousHubValue": 0.3,
+      "itemId": "berserk_cell",
+      "approvedDescription": "보스전 진입 시 15초간 공격력 +0.5, 이동속도 +0.5, 공격속도 +25%",
+      "rationale": "공격속도+25% →0.25",
+      "basis": "EXPLICIT_NUMERIC_DESCRIPTION"
+    },
+    {
+      "field": "unstableCellSlowDamageMultiplier",
+      "targetValue": 1.3,
+      "previousHubValue": 1.5,
+      "itemId": "unstable_cell",
+      "approvedDescription": "투사체 속도 50~150%, 느린 탄 30%는 피해 130% (광선도 30% 확률로 피해 130%)",
+      "rationale": "느린탄130%피해 →1.30",
+      "basis": "EXPLICIT_NUMERIC_DESCRIPTION"
+    },
+    {
+      "field": "grotesqueGrowthLargeAttackBonus",
+      "targetValue": 2,
+      "previousHubValue": 1,
+      "itemId": "grotesque_growth",
+      "approvedDescription": "10초마다 소형화·이동속도 +1 또는 대형화·공격력 +2·이동속도 -0.25",
+      "rationale": "대형화공격력+2",
+      "basis": "EXPLICIT_NUMERIC_DESCRIPTION"
+    },
+    {
+      "field": "grotesqueGrowthLargeMovePenalty",
+      "targetValue": 0.25,
+      "previousHubValue": 0.5,
+      "itemId": "grotesque_growth",
+      "approvedDescription": "10초마다 소형화·이동속도 +1 또는 대형화·공격력 +2·이동속도 -0.25",
+      "rationale": "대형화이속-0.25의감소량필드는양수0.25",
+      "basis": "EXPLICIT_NUMERIC_DESCRIPTION"
+    },
+    {
+      "field": "mutationRampageDuration",
+      "targetValue": 10,
+      "previousHubValue": 7,
+      "itemId": "mutation_rampage",
+      "approvedDescription": "15초마다 10초간 공격력 +2·이동속도 +1.5·공격속도 +30% 중 하나 (약화 없음)",
+      "rationale": "무작위강화10초지속",
+      "basis": "EXPLICIT_NUMERIC_DESCRIPTION"
+    },
+    {
+      "field": "mutationRampageAttackBuff",
+      "targetValue": 2,
+      "previousHubValue": 1,
+      "itemId": "mutation_rampage",
+      "approvedDescription": "15초마다 10초간 공격력 +2·이동속도 +1.5·공격속도 +30% 중 하나 (약화 없음)",
+      "rationale": "공격력+2버프",
+      "basis": "EXPLICIT_NUMERIC_DESCRIPTION"
+    },
+    {
+      "field": "mutationRampageMoveBuff",
+      "targetValue": 1.5,
+      "previousHubValue": 1,
+      "itemId": "mutation_rampage",
+      "approvedDescription": "15초마다 10초간 공격력 +2·이동속도 +1.5·공격속도 +30% 중 하나 (약화 없음)",
+      "rationale": "이동속도+1.5버프",
+      "basis": "EXPLICIT_NUMERIC_DESCRIPTION"
+    },
+    {
+      "field": "mutationRampageAttackSpeedBuff",
+      "targetValue": 0.3,
+      "previousHubValue": 0.5,
+      "itemId": "mutation_rampage",
+      "approvedDescription": "15초마다 10초간 공격력 +2·이동속도 +1.5·공격속도 +30% 중 하나 (약화 없음)",
+      "rationale": "공격속도+30%버프 →0.30",
+      "basis": "EXPLICIT_NUMERIC_DESCRIPTION"
+    },
+    {
+      "field": "parasiticBombDamageMultiplier",
+      "targetValue": 1,
+      "previousHubValue": 1.5,
+      "itemId": "parasitic_bomb",
+      "approvedDescription": "적 처치 시 20% 확률로 처치한 적 위치에 반경 4·공격력 100% 폭발",
+      "rationale": "공격력100%폭발 →1.0",
+      "basis": "EXPLICIT_NUMERIC_DESCRIPTION"
+    },
+    {
+      "field": "frenzyHormoneDuration",
+      "targetValue": 5,
+      "previousHubValue": 3,
+      "itemId": "frenzy_hormone",
+      "approvedDescription": "피격 시 공격력 +2·이동속도 +1.5·공격속도 +30% 중 하나 (5초 지속, 8초 쿨타임)",
+      "rationale": "5초지속",
+      "basis": "EXPLICIT_NUMERIC_DESCRIPTION"
+    }
+  ],
+  "unmappedFields": [
+    {
+      "field": "overheatExplosionRadius",
+      "expectedHubValue": 2.5,
+      "reason": "No radius in current description; preserved."
+    }
+  ],
+  "expectedApprovedFieldCount": 59
+}

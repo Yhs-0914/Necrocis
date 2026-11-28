@@ -1,0 +1,154 @@
+{
+    "status": "FAIL",
+    "failure": "System.InvalidOperationException: three periods split once per line, not once per held segment\n  at NecrocisEditor.SustainedBeamChecks.Check (System.Boolean value, System.String label) [0x0001a] in /Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first/Assets/_Project/Editor/W0/SustainedBeamChecks.cs:332 \n  at NecrocisEditor.SustainedBeamChecks+<Cases>d__46.MoveNext () [0x00e56] in /Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first/Assets/_Project/Editor/W0/SustainedBeamChecks.cs:248 \n  at NecrocisEditor.SustainedBeamChecks.Tick () [0x001f9] in /Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first/Assets/_Project/Editor/W0/SustainedBeamChecks.cs:137 ",
+    "projectRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+    "saveRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first/tmp/sustained-saves-312e449fad904cf583b4e7d001c48cf0",
+    "graphicsDevice": "Null",
+    "scope": "Actual MainMenu/Hub and virtual W input; controlled runtime stats and captureDeltaTime; current clock and combo semantics, lifecycle and optional real URP renders. Not a natural encounter balance approval.",
+    "menuFrame": 6,
+    "hubFrame": 4083,
+    "finalFrame": 4599,
+    "checks": [
+        "actual Hub player exists",
+        "real starter selection resumes gameplay",
+        "controlled base damage100 expected=100 actual=100",
+        "controlled base damage100 expected=100 actual=100",
+        "acquire luminous_tissue None",
+        "tier0 held W gives three pulses to both targets",
+        "tier0 independent pulse damage expected=20 actual=20",
+        "tier0 independent pulse damage expected=20 actual=20",
+        "tier0 independent pulse damage expected=20 actual=20",
+        "one persistent renderer during held W tier0",
+        "release stops damage and persistent visuals tier0",
+        "controlled base damage100 expected=100 actual=100",
+        "acquire beam_organ None",
+        "tier1 held W gives three pulses to both targets",
+        "tier1 independent pulse damage expected=25 actual=25",
+        "tier1 independent pulse damage expected=25 actual=25",
+        "tier1 independent pulse damage expected=25 actual=25",
+        "one persistent renderer during held W tier1",
+        "release stops damage and persistent visuals tier1",
+        "controlled base damage100 expected=100 actual=100",
+        "acquire focusing_organ None",
+        "tier2 held W gives three pulses to both targets",
+        "tier2 independent pulse damage expected=30 actual=30",
+        "tier2 independent pulse damage expected=30 actual=30",
+        "tier2 independent pulse damage expected=30 actual=30",
+        "one persistent renderer during held W tier2",
+        "release stops damage and persistent visuals tier2",
+        "controlled base damage100 expected=100 actual=100",
+        "acquire luminous_tissue None",
+        "rapid release/repress does not bypass pulse cooldown",
+        "controlled base damage100 expected=100 actual=100",
+        "acquire beam_organ None",
+        "attack speed2 gives six pulses before .75seconds",
+        "controlled base damage100 expected=100 actual=100",
+        "acquire luminous_tissue None",
+        "acquire dilute_mucus None",
+        "acquire reflux_organ None",
+        "tier1 piercing/reflux bonuses remain additive expected=26 actual=26",
+        "acquire focusing_organ None",
+        "next held pulse uses upgraded tier3 and original bonuses expected=39 actual=39",
+        "held renderer follows changed facing between pulses",
+        "turning reuses the existing renderer",
+        "remove live beam stage",
+        "item removal releases held renderers",
+        "controlled base damage100 expected=100 actual=100",
+        "acquire luminous_tissue None",
+        "acquire overheated_organ None",
+        "acquire void_cell None",
+        "acquire rupture_muscle None",
+        "overheat advances three times across seven beam periods expected=3 actual=3",
+        "rupture receives three basic-attack notifications expected=1.5 actual=1.5",
+        "guaranteed void proc launches three children, not seven; actual=3",
+        "controlled base damage100 expected=100 actual=100",
+        "acquire beam_organ None",
+        "acquire cell_proliferation None",
+        "two direct periods reserve two proliferation attacks",
+        "two already reserved attacks execute after W release",
+        "reserved pulse keeps70percent of25damage expected=17.5 actual=17.5",
+        "second pulse is independently reserved expected=17.5 actual=17.5",
+        "reserved flashes do not create a new sustained channel",
+        "controlled base damage100 expected=100 actual=100",
+        "acquire luminous_tissue None",
+        "acquire split_tissue None"
+    ],
+    "consoleErrors": [],
+    "captures": [],
+    "cases": [
+        {
+            "name": "tier0-hold",
+            "hits": 3,
+            "frame": 4159,
+            "time": 1.3598862315759637,
+            "damage": [
+                20.0,
+                20.0,
+                20.0
+            ]
+        },
+        {
+            "name": "tier1-hold",
+            "hits": 3,
+            "frame": 4232,
+            "time": 2.5765528982426306,
+            "damage": [
+                25.0,
+                25.0,
+                25.0
+            ]
+        },
+        {
+            "name": "tier2-hold",
+            "hits": 3,
+            "frame": 4304,
+            "time": 3.77655289824263,
+            "damage": [
+                30.0,
+                30.0,
+                30.0
+            ]
+        },
+        {
+            "name": "speed2",
+            "hits": 6,
+            "frame": 4387,
+            "time": 5.159886231575964,
+            "damage": [
+                25.0,
+                25.0,
+                25.0,
+                25.0,
+                25.0,
+                25.0
+            ]
+        },
+        {
+            "name": "basic-trigger-cadence",
+            "hits": 7,
+            "frame": 4506,
+            "time": 7.143219564909296,
+            "damage": [
+                20.0,
+                20.0,
+                20.0,
+                20.0,
+                20.200000762939454,
+                20.200000762939454,
+                20.200000762939454
+            ]
+        },
+        {
+            "name": "proliferation-after-release",
+            "hits": 4,
+            "frame": 4564,
+            "time": 8.109886231575964,
+            "damage": [
+                25.0,
+                25.0,
+                17.5,
+                17.5
+            ]
+        }
+    ]
+}

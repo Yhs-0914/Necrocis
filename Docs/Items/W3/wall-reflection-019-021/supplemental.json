@@ -1,0 +1,68 @@
+{
+  "status": "PASS",
+  "checks": {
+    "audit-test": 0,
+    "audit": 0,
+    "assets": 0,
+    "build": 0,
+    "math": 0
+  },
+  "staticStatus": "DIFFERENCES_FOUND",
+  "wallRows": [
+    {
+      "id": "elastic_vessel",
+      "name": "탄성 혈관",
+      "family": "vascular_reflection",
+      "tier": 1,
+      "maxBounces": 1,
+      "beamBonusPercent": 5,
+      "enabledForRewards": true,
+      "enabledForRewardsSource": "explicit-literal",
+      "description": null,
+      "descriptionAvailability": "not-statically-observed",
+      "descriptionSource": "generated-by-csharp",
+      "kind": "special",
+      "category": "BasicProjectile",
+      "line": 35,
+      "source": "Assets/_Project/Scripts/Gameplay/Items/WallReflectionCatalog.cs"
+    },
+    {
+      "id": "vascular_reflection",
+      "name": "혈관 반사",
+      "family": "vascular_reflection",
+      "tier": 2,
+      "maxBounces": 3,
+      "beamBonusPercent": 15,
+      "enabledForRewards": true,
+      "enabledForRewardsSource": "explicit-literal",
+      "description": null,
+      "descriptionAvailability": "not-statically-observed",
+      "descriptionSource": "generated-by-csharp",
+      "kind": "special",
+      "category": "BasicProjectile",
+      "line": 36,
+      "source": "Assets/_Project/Scripts/Gameplay/Items/WallReflectionCatalog.cs"
+    },
+    {
+      "id": "layered_vessel",
+      "name": "겹벽 혈관",
+      "family": "vascular_reflection",
+      "tier": 3,
+      "maxBounces": 4,
+      "beamBonusPercent": 20,
+      "enabledForRewards": true,
+      "enabledForRewardsSource": "explicit-literal",
+      "description": null,
+      "descriptionAvailability": "not-statically-observed",
+      "descriptionSource": "generated-by-csharp",
+      "kind": "special",
+      "category": "BasicProjectile",
+      "line": 37,
+      "source": "Assets/_Project/Scripts/Gameplay/Items/WallReflectionCatalog.cs"
+    }
+  ],
+  "catalog": 78,
+  "unitTests": 52,
+  "math": 6216,
+  "assets": 206
+}

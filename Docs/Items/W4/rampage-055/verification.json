@@ -1,0 +1,164 @@
+{
+  "status": "PASS",
+  "dateKST": "2026-11-27",
+  "unity": "6000.3.9f1",
+  "itemNumber": 55,
+  "id": "rampage_bloodflow",
+  "dedicatedAssertions": 715,
+  "fieldAssertions": 15,
+  "acquisitionOrders": 54,
+  "normalSlotRestores": 9,
+  "walkSecondsBeforeSave": 3.1199986934661865,
+  "walkSecondsAfterRestore": 3.1199986934661865,
+  "realInputSecondsToFirstStackAfterRestore": 4.899996757507324,
+  "nativeQAndWOnPhysicsBoundary": [
+    "W decay 10",
+    "Q decay 10",
+    "W gain 10.25",
+    "Q gain 10.25"
+  ],
+  "fieldTransitions": [
+    {
+      "index": 300,
+      "stacks": 1,
+      "input": "walk",
+      "time": 10.033333778381348,
+      "walk": 0.0,
+      "rest": 0.0,
+      "melee": 10.25,
+      "ranged": 10.25,
+      "x": 1.60003662109375,
+      "qLanded": 0.0,
+      "wLanded": 0.0
+    },
+    {
+      "index": 582,
+      "stacks": 2,
+      "input": "walk",
+      "time": 19.433332443237305,
+      "walk": 0.0,
+      "rest": 0.0,
+      "melee": 10.5,
+      "ranged": 10.5,
+      "x": 2.720062255859375,
+      "qLanded": 0.0,
+      "wLanded": 0.0
+    },
+    {
+      "index": 822,
+      "stacks": 3,
+      "input": "walk",
+      "time": 27.433332443237305,
+      "walk": 0.0,
+      "rest": 0.0,
+      "melee": 10.75,
+      "ranged": 10.75,
+      "x": 5.920135498046875,
+      "qLanded": 0.0,
+      "wLanded": 0.0
+    },
+    {
+      "index": 1045,
+      "stacks": 2,
+      "input": "rest",
+      "time": 34.86666488647461,
+      "walk": 0.0,
+      "rest": 0.0,
+      "melee": 10.5,
+      "ranged": 10.5,
+      "x": 3.040069580078125,
+      "qLanded": 10.75,
+      "wLanded": 10.75
+    },
+    {
+      "index": 1165,
+      "stacks": 1,
+      "input": "rest",
+      "time": 38.86666488647461,
+      "walk": 0.0,
+      "rest": 0.0,
+      "melee": 10.25,
+      "ranged": 10.25,
+      "x": 3.040069580078125,
+      "qLanded": 10.75,
+      "wLanded": 10.75
+    },
+    {
+      "index": 1285,
+      "stacks": 0,
+      "input": "rest",
+      "time": 42.86666488647461,
+      "walk": 0.0,
+      "rest": 0.0,
+      "melee": 10.0,
+      "ranged": 10.0,
+      "x": 3.040069580078125,
+      "qLanded": 10.75,
+      "wLanded": 10.75
+    }
+  ],
+  "nativeMaxDamage": {
+    "Q": 10.75,
+    "W": 10.75
+  },
+  "cardLayout": {
+    "1920x1080": {
+      "lines": 2,
+      "minimumSideMargin": 66.0
+    },
+    "1366x768": {
+      "lines": 2,
+      "minimumSideMargin": 68.3392333984375
+    }
+  },
+  "regressionAssertions": {
+    "proliferation050": 872,
+    "sustained": 126,
+    "health": 1156,
+    "eye053": 3751,
+    "shield": 1055,
+    "hub-runtime": 27,
+    "description": 346,
+    "overheat052": 542,
+    "tentacle054": 919,
+    "itemReview": 122
+  },
+  "staticNumericDifferences": 0,
+  "hubDefaultDifferences": 0,
+  "fallbackDefaultDifferences": 0,
+  "approvedNumericFields": 62,
+  "assetChecks": 206,
+  "balanceMathChecks": 6216,
+  "parserChecks": 57,
+  "sourceSHA256": {
+    "Assets/_Project/Art/Generated/FinalBoss/FinalBossPlayerFallback.prefab": "eee056a69a6716276bc3107e6da67db8b52ea15678544e72e66b076004a03c16",
+    "Assets/_Project/Art/Images/Item/Icon/rampage_bloodflow.png": "501344a9f2575cd6a05db8d225618153689f14a350606f77b9468267c210875d",
+    "Assets/_Project/Scenes/Hub.unity": "0bf280f14f89f612a0482c4b6573802273af40805219c500c3c09b4dbb34fab1",
+    "Assets/_Project/Scripts/Core/Contracts/SaveModels.cs": "42613f0b2c00b278b452a15656a799f64b832628db0caec74034223d39797e3a",
+    "Assets/_Project/Scripts/Gameplay/Items/Execution/IItemCombatHost.cs": "dd9b6663b154548a80a04dfb6bc5127fa1ac19b33c40acc55d3256202c3b0f1c",
+    "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemAttackEffects.cs": "856c2488b7f8d08f2c24acc8bce8035ec0295018f5880887e514057933caf4d5",
+    "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemOwnershipTransitions.cs": "4406e7ea61e0bed51a53dc3837eff41451413f41829b5d7d70689b302ad448f3",
+    "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemTimedModifiers.cs": "719ca9db91f4f4ea43f2758bde16d4f17616f800693c7ed04d152e6f671b1335",
+    "Assets/_Project/Scripts/Gameplay/Items/ItemDefinition.cs": "04aad1288f397bc331d77eb099eee9508db0084c0e193b751cb3f3bf09c93ec9",
+    "Assets/_Project/Scripts/Gameplay/Items/ItemDescriptionReadModel.cs": "e7f9293030bc00c9e300bec01a467646ab1bb6e97d1ed21ae729214d7b954366",
+    "Assets/_Project/Scripts/Gameplay/Items/ItemDescriptionValues.cs": "51d37992a345023a6874deb9227f3faac0bdd2a1b7ed8ffe3eed385863168d64",
+    "Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.Descriptions.cs": "0de39be02877b191540250fff3e8395b7cc09d41af23a96de41be60f5a508765",
+    "Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.HealthSources.cs": "599d4a864c19d18e2d34bc4e7bb2bc7d0ddb60e6a38cbcae7f103d0bfc18cb77",
+    "Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.cs": "8429562b2b6322833d4554efe80a4ffd162bf69b50291f66d4dabe3b3355051d",
+    "Assets/_Project/Scripts/Gameplay/Items/RampageBloodflowRuntime.cs": "c53173789cd61ca8bc0d434346014bf8f2cec1eede2e32272e9208c180308411",
+    "Assets/_Project/Scripts/Gameplay/Items/RampageBloodflowRuntime.cs.meta": "94b0fd0200cb28179028a483a7c9f3d6c34f4962628364db2fdc733007bc1648",
+    "Assets/_Project/Scripts/Gameplay/Player/Runtime/PlayerController.cs": "bccd95cf2bf94893c44a6a0f726f46f034c315cac6607b65456b1b78d4f37528",
+    "Tools/ItemBaselineUnity/RampageFieldChecks.cs": "e800a8ff45411919476ddec1bda715ae8cccba9935dc5573090d421f2b348336",
+    "Tools/ItemBaselineUnity/RampageItemChecks.cs": "54b72e1cd77d91a89f025e63b31a1b7f15f95cbc34c3d10184f30d30498a3820"
+  },
+  "artifactsSHA256": {
+    "1366x768/inventory.png": "4094076c511549cb1cf4281f2f27342ccd71063f82ee52150aee4cef277c5662",
+    "1366x768/selection.png": "9e615c9aee3a4ea31bf0de21b946d0ec3ef672e28dc3ceed4152050e1287f8db",
+    "1920x1080/inventory.png": "f7157ea565499b237daf58fee28b20bb3968273ddea7b446df47e87913cd25ca",
+    "1920x1080/selection.png": "4d29546c696bc49a05c3124aa92bcf2ae2ec2c209ab792e4ded40e3b4ccd78e7",
+    "card.png": "0e9c29020f7a12e3dd17f0f2921f5443754d3c46c11f13d7d074e5ff9cf95073",
+    "field.mp4": "197339439e884fb068d71770f51b4065b44de4f7c8b26c31a54d73585e166c60",
+    "rampage.gif": "7bf39a2e4a0b4a26ceb3966bc49a0270818bf2513426ff8817c914e59c088630"
+  },
+  "consoleErrors": []
+}

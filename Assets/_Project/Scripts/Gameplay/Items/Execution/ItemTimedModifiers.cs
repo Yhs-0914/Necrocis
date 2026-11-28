@@ -11,15 +11,17 @@ namespace Necrocis
         private readonly IItemOwnershipView ownership;
         private readonly ItemCombatQueries queries;
         internal ItemTimedModifiers(IItemCombatHost host,IItemOwnershipView ownership,ItemCombatQueries queries){this.host=host;this.ownership=ownership;this.queries=queries;}
-        internal readonly RecoveryFactorRuntime recoveryRuntime=new RecoveryFactorRuntime();
+        internal readonly OrganTentacleClock tentacleClock = new OrganTentacleClock();
+        internal readonly UnstableCoreRuntime unstableCore = new UnstableCoreRuntime();
+        internal readonly OverheatItemRuntime overheatRuntime = new OverheatItemRuntime();
+        internal readonly RecoveryItemRuntime recoveryRuntime = new RecoveryItemRuntime();
         internal readonly PlateletMembraneRuntime shieldRuntime=new PlateletMembraneRuntime();
         internal readonly DecayOrganRuntime decayRuntime=new DecayOrganRuntime();
         internal readonly BloodContractRuntime bloodRuntime=new BloodContractRuntime();
         internal readonly SplitRegenerationRuntime splitRuntime=new SplitRegenerationRuntime();
         internal Dictionary<string,IItemEffectRuntime> persistentRuntimes;
         public ItemEffectRuntimeSettings PersistentSettings => new ItemEffectRuntimeSettings(
-            settings.recoveryFactorInterval,settings.plateletMembraneInterval,settings.plateletMembraneShieldAmount,
-            settings.decayOrganSecondsPerAttackBonus,settings.decayOrganMaxAttackBonus,settings.bloodContractKillsPerHeal,settings.bloodContractMaxHealthGainCount);
+            settings.bloodContractKillsPerHeal,settings.bloodContractMaxHealthGainCount, settings.bloodContractHitsPerPenalty, settings.bloodContractHealthGainAmount);
         public Dictionary<string,IItemEffectRuntime> PersistentRuntimes
         {
             get
@@ -27,7 +29,7 @@ namespace Necrocis
                 if(persistentRuntimes==null)
                 {
                     persistentRuntimes=new Dictionary<string,IItemEffectRuntime>(StringComparer.OrdinalIgnoreCase);
-                    foreach(var runtime in new IItemEffectRuntime[]{recoveryRuntime,shieldRuntime,decayRuntime,bloodRuntime,splitRuntime})
+                    foreach(var runtime in new IItemEffectRuntime[]{bloodRuntime,splitRuntime})
                         persistentRuntimes.Add(runtime.ItemId,runtime);
                 }
                 return persistentRuntimes;
@@ -35,19 +37,14 @@ namespace Necrocis
         }
         internal Vector3 previousPosition;
         internal float movementIntensity;
-        internal float rampageMoveAccumulatedTime;
-        internal float rampageIdleAccumulatedTime;
-        internal int rampageAttackBonus;
+        internal readonly RampageBloodflowRuntime rampage = new RampageBloodflowRuntime();
         internal bool isMovingByPosition;
         internal bool forbiddenGrowthModifierApplied;
         internal bool overclockNerveModifierApplied;
         internal bool imperfectRegenModifierApplied;
-        internal float ruptureMuscleStacks;
-        internal float ruptureMuscleLastAttackTime = float.NegativeInfinity;
-        internal float severanceReflexBuffUntil = float.NegativeInfinity;
-        internal float imperfectRegenPendingHeal;
-        internal float imperfectRegenHealReadyTime = float.PositiveInfinity;
-        internal float imperfectRegenCooldownUntil = float.NegativeInfinity;
+        internal readonly RuptureMuscleRuntime rupture = new RuptureMuscleRuntime();
+        internal readonly SeveranceReflexRuntime severance = new SeveranceReflexRuntime();
+        internal readonly ImperfectRegenerationRuntime imperfectRegen = new ImperfectRegenerationRuntime();
         internal float ruptureAppliedMovePenalty;
         internal bool exoskeletonModifierApplied;
         internal float bioBarrierIdleTime;
@@ -80,13 +77,7 @@ namespace Necrocis
 
         public void UpdateDefensiveStates()
         {
-            shieldRuntime.Tick(ownership.hasPlateletMembraneItem,Time.time,settings.plateletMembraneInterval,settings.plateletMembraneShieldAmount);
-            if(recoveryRuntime.ShouldHeal(ownership.hasRecoveryFactorItem,host.HasStatsOwner && !host.IsDead,Time.time,settings.recoveryFactorInterval))
-            {
-                host.Heal(Mathf.Max(0f,settings.recoveryFactorHealAmount),host.GetItemHealthEffectSource(RecoveryFactorId,"heal"));
-                recoveryRuntime.Schedule(Time.time,settings.recoveryFactorInterval);
-            }
-
+            shieldRuntime.RechargeIfDue(Time.timeAsDouble);
             bool isMovingNow = (host.HasPlayerController && host.PlayerIsMoving) || isMovingByPosition || movementIntensity > 0.02f;
             if (!ownership.hasBioBarrierItem || isMovingNow)
             {
@@ -107,11 +98,6 @@ namespace Necrocis
         public float GetIncomingDamageMultiplier()
         {
             float multiplier = 1f;
-            if (ownership.HasBloodContract && bloodRuntime.HealthGainCount < Mathf.Max(1, settings.bloodContractMaxHealthGainCount))
-            {
-                multiplier *= Mathf.Max(1f, settings.bloodContractIncomingDamageMultiplier);
-            }
-
             if (ownership.HasExoskeleton)
             {
                 float reduction = Mathf.Clamp01(settings.exoskeletonDamageReductionRatio);
@@ -128,7 +114,7 @@ namespace Necrocis
             return Mathf.Max(0.01f, multiplier);
         }
 
-        public float ProcessIncomingDamage(float damageAmount, EnemyController sourceEnemy = null)
+        public float ProcessIncomingDamage(float damageAmount)
         {
             float damage = Mathf.Max(0f, damageAmount);
             if (damage <= 0f)
@@ -139,19 +125,24 @@ namespace Necrocis
             damage *= GetIncomingDamageMultiplier();
             damage = Mathf.Max(0f, damage);
 
-            if (ownership.HasPlateletMembrane && shieldRuntime.Shield > 0f)
-                damage=shieldRuntime.Absorb(damage,Time.time,settings.plateletMembraneInterval);
-
-            if (ownership.HasReflectiveSkin && sourceEnemy != null && !sourceEnemy.IsDead && damage > 0f)
+            if (shieldRuntime.Stage != null)
             {
-                float reflectedDamage = damage * Mathf.Max(0f, settings.reflectiveSkinDamageRatio);
-                if (reflectedDamage > 0f)
-                {
-                    sourceEnemy.TakeDamage(reflectedDamage, host.GetItemHealthEffectSource(ReflectiveSkinId, "reflection"));
-                }
+                damage = shieldRuntime.Absorb(damage, Time.timeAsDouble);
+                host.UpdatePlateletMembraneOutline();
             }
 
+            if (damage > 0f && ownership.HasBloodContract &&
+                bloodRuntime.RecordHit(settings.bloodContractHitsPerPenalty, settings.bloodContractMaxHealthGainCount))
+                damage += settings.bloodContractExtraDamage;
+
             return Mathf.Max(0f, damage);
+        }
+
+        public ItemDamageReflection CaptureDamageReflection()
+        {
+            if (!ownership.HasReflectiveSkin) return default;
+            return new ItemDamageReflection(Mathf.Max(0f, settings.reflectiveSkinDamageRatio),
+                host.GetItemHealthEffectSource(ReflectiveSkinId, "reflection"));
         }
 
         public bool TryConsumeSplitRegeneration(float currentHealth, float maxHealth, out float reviveHealth)
@@ -175,16 +166,49 @@ namespace Necrocis
         public void CapturePersistentItemState(SavedItemStateData target)
         {
             if(target==null || string.IsNullOrWhiteSpace(target.itemId))return;
-            if(PersistentRuntimes.TryGetValue(target.itemId,out var runtime))runtime.Capture(target,Time.time);
+            if (string.Equals(target.itemId, DecayOrganId, StringComparison.OrdinalIgnoreCase))
+            {
+                double now = Time.timeAsDouble;
+                decayRuntime.Observe(now, host.Enabled ? host.CombatDeadline() : double.NegativeInfinity);
+                decayRuntime.Capture(target, now);
+            }
+            else if (string.Equals(target.itemId, SeveranceReflexId, StringComparison.OrdinalIgnoreCase))
+                target.severanceReflexSecondsRemaining = host.IsDead ? 0 : severance.Remaining(Time.timeAsDouble);
+            else if (string.Equals(target.itemId, ImperfectRegenerationId, StringComparison.OrdinalIgnoreCase))
+                imperfectRegen.Capture(target, Time.timeAsDouble);
+            else if (string.Equals(target.itemId, RuptureMuscleId, StringComparison.OrdinalIgnoreCase))
+                rupture.Capture(target, Time.timeAsDouble);
+            else if (string.Equals(target.itemId, OverheatedOrganId, StringComparison.OrdinalIgnoreCase))
+                overheatRuntime.Capture(target, Time.timeAsDouble);
+            else if (string.Equals(target.itemId, OrganTentacleId, StringComparison.OrdinalIgnoreCase))
+                tentacleClock.Capture(target, Time.timeAsDouble);
+            else if (string.Equals(target.itemId, RampageBloodFlowId, StringComparison.OrdinalIgnoreCase))
+                rampage.Capture(target);
+            else if (string.Equals(target.itemId, UnstableCoreId, StringComparison.OrdinalIgnoreCase))
+                unstableCore.Capture(target, Time.timeAsDouble);
+            else if (recoveryRuntime.Owns(target.itemId)) target.recoveryFactorCooldownRemaining = (float)recoveryRuntime.Remaining;
+            else if (shieldRuntime.Owns(target.itemId)) shieldRuntime.Capture(target, Time.timeAsDouble);
+            else if (PersistentRuntimes.TryGetValue(target.itemId, out var runtime)) runtime.Capture(target, Time.time);
         }
 
-        public void RestorePersistentItemStates(IReadOnlyList<SavedItemStateData> savedItems)
+        public void RestorePersistentItemStates(IReadOnlyList<SavedItemStateData> savedItems, bool restoredDuringAcquisition)
         {
+            if (!restoredDuringAcquisition)
+            {
+                overheatRuntime.Clear();
+                severance.Clear();
+                imperfectRegen.Clear();
+                rampage.Clear();
+            }
             bloodRuntime.OnRemove(Time.time,PersistentSettings);
             splitRuntime.OnRemove(Time.time,PersistentSettings);
-            decayRuntime.BeginRestore(ownership.hasDecayOrganItem,Time.time);
-            shieldRuntime.OnRemove(Time.time,PersistentSettings);
-            recoveryRuntime.OnRemove(Time.time,PersistentSettings);
+            if (!restoredDuringAcquisition)
+            {
+                decayRuntime.Clear();
+                SyncDecayOwnership(null);
+                rupture.SetOwned(false, Time.timeAsDouble, settings.ruptureMuscleMaxStacks, settings.ruptureMuscleDecayDelay, null);
+                SyncRuptureOwnership(null);
+            }
             if (host.HasManagedStatsOwner)
                 host.Recipient.RemoveModifiersFromSource(host.ModifierSource);
 
@@ -198,24 +222,46 @@ namespace Necrocis
                         continue;
                     }
 
+                    if (!restoredDuringAcquisition && ownership.HasRampageBloodFlow
+                        && string.Equals(state.itemId, RampageBloodFlowId, StringComparison.OrdinalIgnoreCase))
+                        rampage.Restore(state, settings.rampageMoveSecondsPerBonus, settings.rampageIdleSecondsPerDecay, settings.rampageMaxAttackBonus);
+                    if (!restoredDuringAcquisition && ownership.HasUnstableCore
+                        && string.Equals(state.itemId, UnstableCoreId, StringComparison.OrdinalIgnoreCase))
+                        unstableCore.Acquire(Time.timeAsDouble, settings.unstableCoreMinAttackRatio, settings.unstableCoreMaxAttackRatio, settings.unstableCoreRerollInterval, state);
+                    if (!restoredDuringAcquisition && ownership.HasOverheatedOrgan
+                        && string.Equals(state.itemId, OverheatedOrganId, StringComparison.OrdinalIgnoreCase))
+                        overheatRuntime.Restore(state, Time.timeAsDouble, settings.overheatStackWindow, settings.overheatMaxStacks);
+                    if (!restoredDuringAcquisition && ownership.HasOrganTentacle
+                        && string.Equals(state.itemId, OrganTentacleId, StringComparison.OrdinalIgnoreCase))
+                        tentacleClock.SetOwned(true, Time.timeAsDouble, settings.organTentacleAutoAttackInterval, state);
+                    if (!restoredDuringAcquisition && recoveryRuntime.Owns(state.itemId))
+                        recoveryRuntime.SetStage(recoveryRuntime.Stage, Time.timeAsDouble, state);
+                    if (!restoredDuringAcquisition && shieldRuntime.Owns(state.itemId))
+                        shieldRuntime.Restore(state, Time.timeAsDouble);
+                    if (!restoredDuringAcquisition && ownership.hasSeveranceReflexItem && string.Equals(state.itemId, SeveranceReflexId, StringComparison.OrdinalIgnoreCase))
+                        severance.Restore(Time.timeAsDouble, state.severanceReflexSecondsRemaining, settings.severanceReflexDuration);
+                    if (!restoredDuringAcquisition && ownership.hasImperfectRegenItem && string.Equals(state.itemId, ImperfectRegenerationId, StringComparison.OrdinalIgnoreCase))
+                        RestoreImperfectRegen(state);
+                    if (!restoredDuringAcquisition && string.Equals(state.itemId, RuptureMuscleId, StringComparison.OrdinalIgnoreCase))
+                        SyncRuptureOwnership(state);
+                    if (!restoredDuringAcquisition && string.Equals(state.itemId, DecayOrganId, StringComparison.OrdinalIgnoreCase))
+                        SyncDecayOwnership(state);
                     if(ownership.IsPersistentRuntimeOwned(state.itemId) && PersistentRuntimes.TryGetValue(state.itemId,out var runtime))
                         runtime.Restore(state,Time.time,PersistentSettings);
                     if (state.splitRegenerationUsed) host.RunRevivalUsed = true;
                 }
             }
 
-            float restoredBloodContractHealth = bloodRuntime.HealthGainCount
-                                                * Mathf.Max(0f, settings.bloodContractHealthGainAmount);
+            float restoredBloodContractHealth = bloodRuntime.GrantedCapacity;
             if (ownership.hasBloodContractItem && restoredBloodContractHealth > 0f && host.HasStatsOwner)
             {
                 host.Recipient.AddModifier(
                     CharacterStatType.MaxHealth,
                     restoredBloodContractHealth,
-                    CharacterStatModifierMode.Flat,
+                    CharacterStatModifierMode.FlatAfterMinimum,
                     host.ModifierSource);
             }
 
-            UpdateDecayOrganState();
             host.UpdatePlateletMembraneOutline();
         }
 
@@ -539,120 +585,50 @@ namespace Necrocis
             movementIntensity = Mathf.MoveTowards(movementIntensity, target, Time.deltaTime * 5f);
         }
 
-        public void UpdateRampageBloodFlowState()
+        internal void SyncDecayOwnership(SavedItemStateData saved)
         {
-            if (!ownership.hasRampageBloodFlowItem)
-            {
-                rampageMoveAccumulatedTime = 0f;
-                rampageIdleAccumulatedTime = 0f;
-                rampageAttackBonus = 0;
-                return;
-            }
-
-            bool isMovingNow = (host.HasPlayerController && host.PlayerIsMoving) || isMovingByPosition || movementIntensity > 0.02f;
-            if (isMovingNow)
-            {
-                rampageIdleAccumulatedTime = 0f;
-                if (rampageAttackBonus >= Mathf.Max(0, settings.rampageMaxAttackBonus))
-                {
-                    return;
-                }
-
-                rampageMoveAccumulatedTime += Time.deltaTime;
-                float secondsPerBonus = Mathf.Max(0.1f, settings.rampageMoveSecondsPerBonus);
-                while (rampageMoveAccumulatedTime >= secondsPerBonus && rampageAttackBonus < Mathf.Max(0, settings.rampageMaxAttackBonus))
-                {
-                    rampageMoveAccumulatedTime -= secondsPerBonus;
-                    rampageAttackBonus++;
-                }
-
-                return;
-            }
-
-            if (rampageAttackBonus <= 0)
-            {
-                return;
-            }
-
-            rampageIdleAccumulatedTime += Time.deltaTime;
-            float secondsPerDecay = Mathf.Max(0.1f, settings.rampageIdleSecondsPerDecay);
-            while (rampageIdleAccumulatedTime >= secondsPerDecay && rampageAttackBonus > 0)
-            {
-                rampageIdleAccumulatedTime -= secondsPerDecay;
-                rampageAttackBonus--;
-            }
+            if (!ownership.hasDecayOrganItem) decayRuntime.Clear();
+            else if (!decayRuntime.Owned || saved != null)
+                decayRuntime.Start(Time.timeAsDouble, host.CombatDeadline(), settings.decayOrganSecondsPerAttackBonus,
+                    settings.decayOrganMaxAttackBonus, saved);
         }
 
-        public void UpdateDecayOrganState()
-            => decayRuntime.Tick(ownership.hasDecayOrganItem,Time.time,settings.decayOrganSecondsPerAttackBonus,settings.decayOrganMaxAttackBonus);
-
-        public void UpdateRuptureMuscleState()
+        internal void SyncRuptureOwnership(SavedItemStateData saved)
         {
-            if (!ownership.hasRuptureMuscleItem)
-            {
-                ruptureMuscleStacks = 0;
-                ruptureMuscleLastAttackTime = float.NegativeInfinity;
-                ApplyRuptureMovePenalty(0f);
-                return;
-            }
+            double now = Time.timeAsDouble;
+            bool owned = ownership.hasRuptureMuscleItem;
+            rupture.SetOwned(owned, now, settings.ruptureMuscleMaxStacks, settings.ruptureMuscleDecayDelay, saved);
+            host.TrackRuptureMovement(owned);
+            SyncRuptureMovement(now);
+        }
 
-            float decayDelay = Mathf.Max(0.25f, settings.ruptureMuscleDecayDelay);
-            if (ruptureMuscleStacks > 0 && Time.time - ruptureMuscleLastAttackTime > decayDelay)
-            {
-                ruptureMuscleStacks = Mathf.Max(0f, ruptureMuscleStacks - 1f);
-                ruptureMuscleLastAttackTime = Time.time;
-            }
+        internal void SyncRuptureMovement(double time)
+        {
+            float penalty = rupture.StacksAt(time) * Mathf.Max(0f, settings.ruptureMuscleMovePenaltyPerStack);
+            if (penalty == ruptureAppliedMovePenalty || host.Recipient == null) return;
+            ruptureAppliedMovePenalty = penalty;
+            host.Recipient.SetSourceModifier(CharacterStatType.MoveSpeed, -penalty,
+                CharacterStatModifierMode.Flat, ruptureMovePenaltyModifierSource);
+        }
 
-            int effectiveRuptureStacks = Mathf.FloorToInt(Mathf.Max(0f, ruptureMuscleStacks));
-            float targetPenalty = Mathf.Max(0f, settings.ruptureMuscleMovePenaltyPerStack) * effectiveRuptureStacks;
-            ApplyRuptureMovePenalty(targetPenalty);
+        internal void RestoreImperfectRegen(SavedItemStateData state)
+        {
+            imperfectRegen.Restore(state, Time.timeAsDouble, settings.imperfectRegenDelay, settings.imperfectRegenCooldownDuration);
+        }
+
+        internal void OnNonlethalDamageTaken()
+        {
+            if (ownership.hasSeveranceReflexItem)
+                severance.OnHit(Time.timeAsDouble, settings.severanceReflexDuration, host.LastActiveChannelPulse);
+            if (ownership.hasImperfectRegenItem)
+                imperfectRegen.OnHit(Time.timeAsDouble, settings.imperfectRegenDelay);
         }
 
         public void UpdateImperfectRegenState()
         {
-            if (!ownership.hasImperfectRegenItem || !host.HasStatsOwner || host.IsDead)
-            {
-                imperfectRegenPendingHeal = 0f;
-                imperfectRegenHealReadyTime = float.PositiveInfinity;
-                imperfectRegenCooldownUntil = float.NegativeInfinity;
-                return;
-            }
-
-            if (imperfectRegenPendingHeal <= 0f || Time.time < imperfectRegenHealReadyTime)
-            {
-                return;
-            }
-
-            float healAmount = imperfectRegenPendingHeal;
-            imperfectRegenPendingHeal = 0f;
-            imperfectRegenHealReadyTime = float.PositiveInfinity;
-            host.Heal(healAmount, host.GetItemHealthEffectSource(ImperfectRegenerationId, "heal"));
-            imperfectRegenCooldownUntil = Time.time + Mathf.Max(0f, settings.imperfectRegenCooldownDuration);
-        }
-
-        public void ApplyRuptureMovePenalty(float penalty)
-        {
-            if (!host.HasStatsOwner || host.Recipient == null)
-            {
-                ruptureAppliedMovePenalty = penalty;
-                return;
-            }
-
-            if (Mathf.Approximately(ruptureAppliedMovePenalty, penalty))
-            {
-                return;
-            }
-
-            host.Recipient.RemoveModifiersFromSource(ruptureMovePenaltyModifierSource);
-            ruptureAppliedMovePenalty = Mathf.Max(0f, penalty);
-            if (ruptureAppliedMovePenalty > 0f)
-            {
-                host.Recipient.AddModifier(
-                    CharacterStatType.MoveSpeed,
-                    -ruptureAppliedMovePenalty,
-                    CharacterStatModifierMode.Flat,
-                    ruptureMovePenaltyModifierSource);
-            }
+            if (!ownership.hasImperfectRegenItem || host.IsDead) return;
+            if (imperfectRegen.ConsumeDueHeal(Time.timeAsDouble, settings.imperfectRegenCooldownDuration))
+                host.Heal(settings.imperfectRegenHealPerTrigger, host.GetItemHealthEffectSource(ImperfectRegenerationId, "heal"));
         }
 
         public void SyncPersistentStatModifiers()
@@ -662,31 +638,40 @@ namespace Necrocis
                 return;
             }
 
-            SetSimpleModifierState(
-                ownership.HasForbiddenGrowth,
-                ref forbiddenGrowthModifierApplied,
-                forbiddenGrowthModifierSource,
-                new CharacterStatModifier(CharacterStatType.MaxHealth, -Mathf.Max(0f, settings.forbiddenGrowthMaxHealthPenalty), CharacterStatModifierMode.Flat, forbiddenGrowthModifierSource),
-                new CharacterStatModifier(CharacterStatType.AttackPower, Mathf.Max(0f, settings.forbiddenGrowthFlatAttackBonus), CharacterStatModifierMode.Flat, forbiddenGrowthModifierSource));
-
-            SetSimpleModifierState(
-                ownership.HasOverclockNerve,
-                ref overclockNerveModifierApplied,
-                overclockNerveModifierSource,
-                new CharacterStatModifier(CharacterStatType.MaxHealth, -Mathf.Max(0f, settings.overclockNerveMaxHealthPenalty), CharacterStatModifierMode.Flat, overclockNerveModifierSource),
-                new CharacterStatModifier(CharacterStatType.MoveSpeed, Mathf.Max(0f, settings.overclockNerveFlatMoveSpeedBonus), CharacterStatModifierMode.Flat, overclockNerveModifierSource));
+            SyncHealthPenalty(ownership.HasForbiddenGrowth, ref forbiddenGrowthModifierApplied, forbiddenGrowthModifierSource,
+                settings.forbiddenGrowthMaxHealthPenalty, CharacterStatType.AttackPower, settings.forbiddenGrowthFlatAttackBonus);
+            SyncHealthPenalty(ownership.HasOverclockNerve, ref overclockNerveModifierApplied, overclockNerveModifierSource,
+                settings.overclockNerveMaxHealthPenalty, CharacterStatType.MoveSpeed, settings.overclockNerveFlatMoveSpeedBonus);
 
             SetSimpleModifierState(
                 ownership.HasImperfectRegeneration,
                 ref imperfectRegenModifierApplied,
                 imperfectRegenModifierSource,
-                new CharacterStatModifier(CharacterStatType.MaxHealth, -Mathf.Max(0f, settings.imperfectRegenMaxHealthPenalty), CharacterStatModifierMode.Flat, imperfectRegenModifierSource));
+                new CharacterStatModifier(CharacterStatType.MaxHealth, -Mathf.Max(0f, settings.imperfectRegenMaxHealthPenalty), CharacterStatModifierMode.Flat, imperfectRegenModifierSource, minimumFinalValue: 1f));
 
             SetSimpleModifierState(
                 ownership.HasExoskeleton,
                 ref exoskeletonModifierApplied,
                 exoskeletonModifierSource,
                 new CharacterStatModifier(CharacterStatType.MoveSpeed, -Mathf.Max(0f, settings.exoskeletonMoveSpeedPenalty), CharacterStatModifierMode.Flat, exoskeletonModifierSource));
+        }
+
+        private void SyncHealthPenalty(bool equipped, ref bool applied, object source,
+            float maxHealthPenalty, CharacterStatType bonusStat, float bonus)
+        {
+            if (equipped == applied) return;
+            var stats = host.Recipient;
+            if (stats == null) return;
+            // Both linked stats and the clamped HP must be visible during synchronous callbacks.
+            applied = equipped;
+            if (equipped)
+            {
+                stats.AddModifierPair(
+                    new CharacterStatModifier(CharacterStatType.MaxHealth, -Mathf.Max(0f, maxHealthPenalty),
+                        CharacterStatModifierMode.Flat, source, minimumFinalValue: 1f),
+                    new CharacterStatModifier(bonusStat, Mathf.Max(0f, bonus), CharacterStatModifierMode.Flat, source));
+            }
+            else stats.RemoveModifiersFromSource(source);
         }
 
         public void SetSimpleModifierState(
@@ -714,36 +699,14 @@ namespace Necrocis
             }
         }
 
-        public void SetSimpleModifierState(
-            bool shouldApply,
-            ref bool appliedFlag,
-            object source,
-            CharacterStatModifier firstModifier,
-            CharacterStatModifier secondModifier)
-        {
-            if (!host.HasStatsOwner || host.Recipient == null)
-            {
-                return;
-            }
-
-            if (shouldApply && !appliedFlag)
-            {
-                host.Recipient.AddModifier(firstModifier);
-                host.Recipient.AddModifier(secondModifier);
-                appliedFlag = true;
-                return;
-            }
-
-            if (!shouldApply && appliedFlag)
-            {
-                host.Recipient.RemoveModifiersFromSource(source);
-                appliedFlag = false;
-            }
-        }
-
         public void HandlePlayerHealthChanged(CharacterStats _, CharacterHealthChangedEventArgs args)
         {
-            if (args.CurrentValue >= args.PreviousValue)
+            if (args.CurrentValue <= 0 && host.IsDead)
+            {
+                imperfectRegen.Clear();
+                severance.Clear();
+            }
+            if (args.IsHealthCost || args.CurrentValue >= args.PreviousValue)
             {
                 return;
             }
@@ -757,22 +720,6 @@ namespace Necrocis
             if (damageTaken <= 0f)
             {
                 return;
-            }
-
-            if (ownership.HasImperfectRegeneration)
-            {
-                bool canScheduleRegen = Time.time >= imperfectRegenCooldownUntil;
-                canScheduleRegen &= !(imperfectRegenPendingHeal > 0f && Time.time < imperfectRegenHealReadyTime);
-                if (canScheduleRegen)
-                {
-                    imperfectRegenPendingHeal = Mathf.Max(0f, settings.imperfectRegenHealPerTrigger);
-                    imperfectRegenHealReadyTime = Time.time + Mathf.Max(0.1f, settings.imperfectRegenDelay);
-                }
-            }
-
-            if (ownership.HasSeveranceReflex)
-            {
-                severanceReflexBuffUntil = Time.time + Mathf.Max(0.1f, settings.severanceReflexDuration);
             }
 
             ApplyFrenzyHormoneBuff();

@@ -1,0 +1,28 @@
+{
+    "status": "PASS",
+    "failure": "",
+    "unityVersion": "6000.3.9f1",
+    "projectRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+    "saveRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first/tmp/bloodBefore-saves-eef09aae57cd464596191755f54b3017",
+    "menuFrame": 6,
+    "hubFrame": 4308,
+    "finalFrame": 4338,
+    "checks": [
+        "actual MainMenu scene is active",
+        "fresh isolated save has no continue slot",
+        "New Game opens difficulty selection",
+        "Hub advances at least 30 frames",
+        "exactly one active player",
+        "Normal session restoration completed",
+        "acquire rampage_bloodflow None",
+        "save ",
+        "restore "
+    ],
+    "consoleErrors": [],
+    "captures": [],
+    "walkingProgressAtFirstStop": 5.000010013580322,
+    "walkingProgressAfterLongStop": 5.000010013580322,
+    "qDamage": 12.25,
+    "wDamage": 12.25,
+    "restoredBonus": 0.0
+}

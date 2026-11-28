@@ -723,7 +723,7 @@ MonoBehaviour:
   attackSpeedSprite: {fileID: 21300000, guid: 8c46313f79ab16141a5ff32f9fc9c546, type: 3}
   magicSprite: {fileID: 21300000, guid: 6a5784ff6c5ccca4d87d51a847604b33, type: 3}
   moveSpeedSprite: {fileID: 21300000, guid: d764b305a477c7f4cb1f2c9023c82ddb, type: 3}
-  maxHealthSprite: {fileID: 21300000, guid: 3aa8fa2cc64275d4796e87f3cdc972b8, type: 3}
+  cardFrame: {fileID: 21300000, guid: b291a33fed2a4bd7840b675cd5adcf58, type: 3}
 --- !u!114 &2478954075477239071
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -748,11 +748,10 @@ MonoBehaviour:
   heartContainerName: HeartContainer
   canvasSortingOrder: 60
   canvasReferenceResolution: {x: 1920, y: 1080}
-  anchoredPosition: {x: 36, y: -36}
-  heartSize: {x: 130, y: 130}
-  spacing: 6
+  anchoredPosition: {x: 18, y: -18}
+  heartSize: {x: 38, y: 38}
+  spacing: -4
   healthPerHeart: 2
-  maxVisibleHearts: 12
   emptyHeartTint: {r: 1, g: 1, b: 1, a: 0.35}
 --- !u!114 &7844111614911813513
 MonoBehaviour:
@@ -784,23 +783,21 @@ MonoBehaviour:
     implementation: {fileID: 0}
   - itemId: homing_cell
     displayName: "\uC720\uB3C4 \uC138\uD3EC"
-    description: "\uC801\uC744 \uCD94\uC801\uD558\uB294 \uC720\uB3C4 \uD22C\uC0AC\uCCB4"
+    description: "발사 시 유도를 가진 원탄은 8m 안에서 벽에 가리지 않은 가장 가까운 적을 추적한다. 관통으로 이미 맞힌 적은 건너뛴다. 광선은 사거리 안에서 전방 좌우 45° 이내의 적을 조준한다."
     descriptionMode: 0
     category: 0
     icon: {fileID: 21300000, guid: 81d1d7f20f304bb0be0a9cf202b92d1a, type: 3}
     implementation: {fileID: 0}
   - itemId: hypertrophy_cell
     displayName: "\uBE44\uB300 \uC138\uD3EC"
-    description: "\uD22C\uC0AC\uCCB4 \uD06C\uAE30\xB7\uCDA9\uB3CC \uBC94\uC704 45%,
-      \uC0AC\uAC70\uB9AC 25% \uC99D\uAC00"
+    description: "투사체 크기와 수평 명중 반경 +45%, 사거리 +25%. 왕복탄의 전환 거리와 광선 폭·사거리에도 적용된다. 분열탄은 부모의 크기와 사거리 기준을 이어받고, 증식 광선은 예약 당시의 폭·사거리를 사용한다."
     descriptionMode: 0
     category: 0
     icon: {fileID: 21300000, guid: c4f57f7fd6eb454f8d5d6f18f5bc5b2d, type: 3}
     implementation: {fileID: 0}
   - itemId: reflux_organ
     displayName: "\uC5ED\uB958 \uC7A5\uAE30"
-    description: "\uC655\uBCF5 \uACBD\uB85C\uB9C8\uB2E4 \uCD5C\uB300 3\uBA85 \uD0C0\uACA9,
-      \uBCF5\uADC0 \uC911 \uAC19\uC740 \uC801 \uC7AC\uC801\uC911 \uC2DC 75% \uD53C\uD574"
+    description: "탄이 왕복하며 편도당 최대 3명을 타격한다. 복귀 중 처음 맞는 적은 100%, 갈 때 맞힌 적은 60% 피해를 받는다. 광선 사용 시 피해 +20%."
     descriptionMode: 0
     category: 0
     icon: {fileID: 21300000, guid: 9a7e0131c7664cdb94ca5f2cf389a101, type: 3}
@@ -815,7 +812,7 @@ MonoBehaviour:
     implementation: {fileID: 0}
   - itemId: laryngeal_nerve
     displayName: "\uD6C4\uB450 \uC2E0\uACBD"
-    description: "\uB4A4\uCABD\uC73C\uB85C \uCD94\uAC00 \uD22C\uC0AC\uCCB4 \uBC1C\uC0AC"
+    description: "W 공격 시 시선 반대로 1발을 추가 발사한다. 후방 피해는 다중탄 분산 전 기본탄 또는 광선 한 줄 피해의 75%. 유도 광선에서는 정면 광선 중앙축의 반대로 발사한다."
     descriptionMode: 0
     category: 0
     icon: {fileID: 21300000, guid: 7c24bb9d53fa45fda66af0e0bde10276, type: 3}
@@ -838,8 +835,7 @@ MonoBehaviour:
     implementation: {fileID: 0}
   - itemId: explosive_blood_cell
     displayName: "\uD3ED\uBC1C \uD608\uAD6C"
-    description: "\uC6D0\uAC70\uB9AC \uD53C\uD574\uAC00 50% \uAC10\uC18C\uD558\uACE0
-      \uBC94\uC704 \uD3ED\uBC1C \uACF5\uACA9\uC73C\uB85C \uBCC0\uACBD"
+    description: "W 직격 피해가 70%가 된다. 직격한 적마다 반경 2m에서 주변 적에게 같은 기준 피해를 준다. 직접 맞은 적은 자기 폭발 피해를 받지 않는다."
     descriptionMode: 0
     category: 0
     icon: {fileID: 21300000, guid: 2c49df8a280c4f168256c5b1f1b28011, type: 3}
@@ -855,8 +851,7 @@ MonoBehaviour:
     implementation: {fileID: 0}
   - itemId: cell_proliferation
     displayName: "\uC138\uD3EC \uC99D\uC2DD"
-    description: "\uC77C\uC815 \uD655\uB960\uB85C \uACF5\uACA9\uC774 \uD55C \uBC88
-      \uB354 \uBC1C\uB3D9"
+    description: "일반 W는 발사 묶음마다, 유지형 광선은 피해 주기마다 시작할 때 25% 확률로 한 번 추첨한다. 성공하면 0.5초 뒤 원래 기준 피해의 70%로 한 번 더 공격한다. 추가 공격은 다시 증식하지 않는다."
     descriptionMode: 0
     category: 0
     icon: {fileID: 21300000, guid: 93a5bb1467774edb80e4cc9f0f9586f7, type: 3}
@@ -903,142 +898,126 @@ MonoBehaviour:
     implementation: {fileID: 0}
   - itemId: overheated_organ
     displayName: "\uACFC\uC5F4 \uAE30\uAD00"
-    description: "\uC5F0\uC18D \uACF5\uACA9\uB9C8\uB2E4 \uACF5\uACA9\uC18D\uB3C4
-      +10% (10\uC911\uCCA9 \uC2DC \uC8FC\uBCC0 150% \uD53C\uD574, \uC790\uC2E0 1
-      \uD53C\uD574)"
+    description: "1.4초 안에 Q·W 기본 공격을 이어가면 공격속도가 중첩당 6% 증가한다. 10번째 공격 직전 중첩을 소모해 주변 2.5m에 그 공격 기준 피해의 150%를 주고 자신의 HP 1을 소모한다."
     descriptionMode: 0
     category: 0
     icon: {fileID: 21300000, guid: a2eef1bb211a4210ab5619137abc7952, type: 3}
     implementation: {fileID: 0}
   - itemId: mutant_eye
     displayName: "\uB3CC\uC5F0\uBCC0\uC774 \uC548\uAD6C"
-    description: "\uBC1C\uC0AC \uBC29\uD5A5\uC774 \uC88C\uC6B0 40\uB3C4 \uB0B4\uC5D0\uC11C
-      \uBB34\uC791\uC704 \uBCC0\uD654, \uACF5\uACA9\uB825 +2"
+    description: "Q·W 기본 공격 피해 +2.5. W 정면 발사축이 묶음마다 좌우 최대 20도 흔들린 뒤 다중탄이 퍼진다. 유지형 광선은 피해 주기마다 판정하며 유도 표적이 있으면 정확히 조준한다."
     descriptionMode: 0
     category: 0
     icon: {fileID: 21300000, guid: 02864ace75954328bb1c8ad1c7e6d6c7, type: 3}
     implementation: {fileID: 0}
   - itemId: organ_tentacle
     displayName: "\uC7A5\uAE30 \uCD09\uC218"
-    description: "\uC8FC\uBCC0 \uC801 \uCD5C\uB300 2\uBA85\uC744 1.2\uCD08\uB9C8\uB2E4
-      30% \uD53C\uD574\uB85C \uACF5\uACA9, \uAE30\uBCF8 \uACF5\uACA9 \uD53C\uD574
-      20% \uAC10\uC18C"
+    description: "1.2초마다 반경 4.5m 안에서 벽에 가리지 않은 가까운 적 최대 2명에게 공격력의 30% 피해를 준다(최소 0.1). 같은 거리에서는 먼저 생성된 적을 우선한다."
     descriptionMode: 0
     category: 0
     icon: {fileID: 21300000, guid: 30ea581a77ed4f50b423105a66d8f601, type: 3}
     implementation: {fileID: 0}
   - itemId: rampage_bloodflow
     displayName: "\uD3ED\uC8FC \uD608\uB958"
-    description: "\uC774\uB3D9 8\uCD08\uB9C8\uB2E4 \uACF5\uACA9\uB825 +1 (\uCD5C\uB300
-      +2), \uC815\uC9C0 \uC2DC 4\uCD08\uB9C8\uB2E4 \uAC10\uC18C"
+    description: "실제로 걸은 시간 8초마다 Q·W 기본 피해 +0.25(최대 3중첩, +0.75). 걷지 않는 시간이 4초 이어질 때마다 1중첩 감소한다. 걷던 시간은 보존하며 대시·강제 이동은 정지로 센다."
     descriptionMode: 0
     category: 0
     icon: {fileID: 21300000, guid: ac6f186a235348a0bfbfdfde74c06175, type: 3}
     implementation: {fileID: 0}
   - itemId: muscle_spasm
     displayName: "\uADFC\uC721 \uACBD\uB828"
-    description: "\uADFC\uC811 \uACF5\uACA9 \uBC94\uC704 1.7\uBC30, \uACF5\uACA9\uC18D\uB3C4
-      20% \uAC10\uC18C"
+    description: "Q 기본 공격의 검격과 수평 적중 범위가 1.7배가 되고 Q 공격속도가 20% 감소한다. W와 직업 스킬은 그대로다."
     descriptionMode: 0
     category: 0
     icon: {fileID: 21300000, guid: da1db62dc85d4ff8b3718e999489bbae, type: 3}
     implementation: {fileID: 0}
   - itemId: unstable_core
     displayName: "\uBD88\uC548\uC815 \uD575"
-    description: "5\uCD08\uB9C8\uB2E4 \uAE30\uBCF8 \uACF5\uACA9 \uD53C\uD574\uAC00
-      60~160% \uC0AC\uC774\uC5D0\uC11C \uBCC0\uACBD"
+    description: "획득 즉시 Q·W 기본 공격 피해 배율을 70~150%에서 균등 추첨한다. 게임 시간 5초마다 새 배율을 쓰며, 이미 발사·예약된 공격은 원래 피해를 유지한다."
     descriptionMode: 0
     category: 0
     icon: {fileID: 21300000, guid: 0238764490da4eb7b6b4775811a9ca1f, type: 3}
     implementation: {fileID: 0}
   - itemId: bio_resonance
     displayName: "\uC0DD\uCCB4 \uACF5\uBA85"
-    description: "3\uCD08 \uB0B4 \uAC19\uC740 \uC801 \uC5F0\uC18D \uACF5\uACA9 \uC2DC
-      \uD53C\uD574 +15% (\uCD5C\uB300 +45%)"
+    description: "같은 적을 3초 안에 다시 맞힐 때마다 피해 +10%(최대 +30%). 공격의 첫 유효 적중이 대상을 정한다. 부가 타격은 현재 대상에서만 공명을 쌓는다."
     descriptionMode: 0
     category: 0
     icon: {fileID: 21300000, guid: 08005822b1914de0bee328b21739e6af, type: 3}
     implementation: {fileID: 0}
   - itemId: blood_pressure_burst
     displayName: "\uD608\uC555 \uD3ED\uBC1C"
-    description: "\uC783\uC740 \uCCB4\uB825 10%\uB2F9 \uACF5\uACA9\uC18D\uB3C4 +6%
-      (\uCD5C\uB300 +60%)"
+    description: "현재 HP가 최대 HP의 50% 이하이면 기본 공격속도 +20%, 25% 이하이면 총 +40%. Q·W와 유지형 광선의 다음 공격 가능 시각에 반영한다."
     descriptionMode: 0
     category: 0
     icon: {fileID: 21300000, guid: bf1c77e0f1a348268cc2ef88efd45fe6, type: 3}
     implementation: {fileID: 0}
   - itemId: void_cell
     displayName: "\uACF5\uD5C8 \uC138\uD3EC"
-    description: "\uACF5\uACA9 \uC2DC 20% \uD655\uB960\uB85C \uC801 \uC8FC\uBCC0\uC5D0\uC11C
-      85% \uD53C\uD574\uC758 \uCD94\uAC00 \uD0C4\uD658 \uC0DD\uC131"
+    description: "Q·W 기본 공격마다 20% 확률로 보이는 적 주변에 추가 탄환 1발을 생성한다. 피해는 다중탄·광선 분산 전 기본 공격 피해의 70%다. 유지형 광선은 일반 W 간격마다 추첨한다."
     descriptionMode: 0
     category: 0
     icon: {fileID: 21300000, guid: 44b4c21f87dc4d1980ec7aa03b0977b4, type: 3}
     implementation: {fileID: 0}
   - itemId: forbidden_growth
     displayName: "\uAE08\uB2E8 \uC131\uC7A5"
-    description: "\uCCB4\uB825 -3, \uACF5\uACA9\uB825 +2 \uC99D\uAC00"
+    description: "최대 HP -2(최소 1), 공격력 +3. 현재 HP가 새 최대치를 넘으면 그만큼만 줄어든다."
     descriptionMode: 0
     category: 0
     icon: {fileID: 21300000, guid: a0bf5a6d28c64823b020d59972591ee2, type: 3}
     implementation: {fileID: 0}
   - itemId: overclock_nerve
     displayName: "\uACFC\uC18D \uC2E0\uACBD"
-    description: "\uCCB4\uB825 -2, \uC774\uB3D9\uC18D\uB3C4 +2 \uC99D\uAC00"
+    description: "최대 HP -2(최소 1), 이동속도 +2. 이동속도 보너스는 일반 걷기에 적용된다."
     descriptionMode: 0
     category: 0
     icon: {fileID: 21300000, guid: d4b0d7a6e8b94e12a5b9c77fa6d42430, type: 3}
     implementation: {fileID: 0}
   - itemId: blood_contract
     displayName: "\uD53C\uC758 \uACC4\uC57D"
-    description: "\uC801 20\uBA85 \uCC98\uCE58 \uC2DC \uCCB4\uB825 +1 (\uCD5C\uB300
-      +5), \uBC1B\uB294 \uD53C\uD574 1.3\uBC30"
+    description: "적 20명 처치마다 최대 HP +1(상한 20), 실제 증가분만큼 현재 HP 회복(최대 4회). 계약 중 방어 후 피해가 남은 피격 4회마다 그 타격에 피해 1 추가. 80킬 달성 즉시 해제."
     descriptionMode: 0
     category: 0
     icon: {fileID: 21300000, guid: 7e0fe0ed2b824d7d9fdc4f25b49b77bd, type: 3}
     implementation: {fileID: 0}
   - itemId: hyperplasia_heart
     displayName: "\uACFC\uC99D\uC2DD \uC2EC\uC7A5"
-    description: "\uC783\uC740 \uCCB4\uB825\uC5D0 \uBE44\uB840\uD574 \uACF5\uACA9\uB825
-      \uC99D\uAC00 (\uCD5C\uB300 +2)"
+    description: "잃은 HP 비율 × 3만큼 Q·W 기본 피해가 증가한다. 공격을 시작할 때의 현재·최대 HP로 계산한다."
     descriptionMode: 0
     category: 0
     icon: {fileID: 21300000, guid: e9365419c64b46c9aa094fe60ef9d0ce, type: 3}
     implementation: {fileID: 0}
   - itemId: decay_organ
     displayName: "\uBD80\uD328 \uC7A5\uAE30"
-    description: "3\uBD84\uB9C8\uB2E4 \uACF5\uACA9\uB825 +1 (\uCD5C\uB300 +2)"
+    description: "누적 전투 시간 90초마다 Q·W 기본 피해 +0.5(최대 +3). 전투를 벗어나면 남은 시간이 보존된다."
     descriptionMode: 0
     category: 0
     icon: {fileID: 21300000, guid: 9b3e06a4a4c74590918318573745d224, type: 3}
     implementation: {fileID: 0}
   - itemId: rupture_muscle
     displayName: "\uD30C\uC5F4 \uADFC\uC721"
-    description: "\uACF5\uACA9 2\uD68C\uB9C8\uB2E4 \uACF5\uACA9\uB825 +0.5\xB7\uC774\uB3D9\uC18D\uB3C4
-      -0.25 (\uCD5C\uB300 3\uC911\uCCA9)"
+    description: "Q·W 기본 공격 2회마다 다음 기본 공격 피해 +1, 이동속도 -0.15(최대 3중첩). 마지막 기본 공격 후 3초마다 1중첩 감소한다. 다중탄은 한 묶음, 유지형 광선은 일반 W 주기마다 1회로 센다."
     descriptionMode: 0
     category: 0
     icon: {fileID: 21300000, guid: 64519f00218d4dc5945148c55ee65576, type: 3}
     implementation: {fileID: 0}
   - itemId: imperfect_regeneration
     displayName: "\uBD88\uC644\uC804 \uC7AC\uC0DD"
-    description: "\uCCB4\uB825 -2, \uD53C\uACA9 2\uCD08 \uD6C4 \uCCB4\uB825 +1 \uD68C\uBCF5
-      (10\uCD08 \uCFE8\uD0C0\uC784)"
+    description: "최대 HP -2(최소 1). 피격으로 HP가 줄면 2초 뒤 HP 1 회복. 연속 피격은 예약을 갱신하지 않으며, 회복 예정 시각부터 15초 동안 다시 발동하지 않는다."
     descriptionMode: 0
     category: 0
     icon: {fileID: 21300000, guid: b8585326984a471c81e363552ede00cc, type: 3}
     implementation: {fileID: 0}
   - itemId: severance_reflex
     displayName: "\uC808\uB2E8 \uBC18\uC0AC"
-    description: "\uD53C\uACA9 \uD6C4 2\uCD08\uAC04 \uACF5\uACA9\uB825 +2"
+    description: "피격으로 HP가 줄면 3초간 Q·W 기본 피해 +3. 다시 맞으면 지속시간만 갱신된다."
     descriptionMode: 0
     category: 0
     icon: {fileID: 21300000, guid: edba15146bde460caf3d26ebb02fdcb4, type: 3}
     implementation: {fileID: 0}
   - itemId: bio_gamble
     displayName: "\uC0DD\uCCB4 \uB3C4\uBC15"
-    description: "\uB808\uBCA8\uC5C5 \uC120\uD0DD \uC2DC \uC131\uC7A5\uB7C9\uC774
-      0~+2 \uBC94\uC704\uC5D0\uC11C \uBB34\uC791\uC704 \uACB0\uC815"
+    description: "레벨업 때 선택한 능력치 증가량이 0배(20%), 1배(60%), 2배(20%) 중 하나로 결정된다."
     descriptionMode: 0
     category: 0
     icon: {fileID: 21300000, guid: 3975e26e5a454500bb016c167ad152e7, type: 3}
@@ -1061,7 +1040,7 @@ MonoBehaviour:
     implementation: {fileID: 0}
   - itemId: recovery_factor
     displayName: "\uD68C\uBCF5 \uC778\uC790"
-    description: "30\uCD08\uB9C8\uB2E4 \uCCB4\uB825 +1 \uD68C\uBCF5"
+    description: "전투 시간 45초마다 체력 1 회복. 최대 체력에서는 회차 소모"
     descriptionMode: 0
     category: 0
     icon: {fileID: 21300000, guid: ea4f76c79d6e4826af2526d2eb2ab3fa, type: 3}
@@ -1246,7 +1225,6 @@ MonoBehaviour:
     implementation: {fileID: 0}
   startingItemIds: []
   autoPopulateBasicProjectileItems: 1
-  enablePickupNotification: 1
 --- !u!114 &3149188188051561100
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1301,8 +1279,7 @@ MonoBehaviour:
   overheatMaxStacks: 10
   overheatStackWindow: 1.4
   overheatPerStackAttackSpeedBonus: 0.06
-  overheatDecayInterval: 5
-  overheatExplosionRadius: 4
+  overheatExplosionRadius: 2.5
   overheatExplosionDamageMultiplier: 1.5
   mutantEyeAccuracyPenaltyAngle: 20
   mutantEyeFlatDamageBonus: 2.5
@@ -1311,19 +1288,22 @@ MonoBehaviour:
   organTentacleAutoAttackDamageMultiplier: 0.3
   organTentacleMaxTargets: 2
   organTentacleBaseAttackPenaltyMultiplier: 1
-  rampageMoveSecondsPerBonus: 6
+  rampageMoveSecondsPerBonus: 8
+  rampageAttackBonusPerStack: 0.25
   rampageMaxAttackBonus: 3
   rampageIdleSecondsPerDecay: 4
   muscleSpasmMeleeRangeMultiplier: 1.7
   muscleSpasmAttackSpeedMultiplier: 0.8
-  unstableCoreMinAttackRatio: 0.9
+  unstableCoreMinAttackRatio: 0.7
   unstableCoreMaxAttackRatio: 1.5
   unstableCoreRerollInterval: 5
   bioResonanceStackDamageBonus: 0.1
   bioResonanceMaxStacks: 3
   bioResonanceStackWindow: 3
-  bloodPressureBaseAttackSpeedAdd: 0
-  bloodPressurePerTenPercentMissingAdd: 0.06
+  bloodPressureLowHealthPercent: 50
+  bloodPressureLowSpeedBonus: 0.2
+  bloodPressureCriticalHealthPercent: 25
+  bloodPressureCriticalSpeedBonus: 0.4
   voidCellChance: 0.2
   voidCellDamageMultiplier: 0.7
   voidCellSpawnRadius: 2.2
@@ -1331,13 +1311,15 @@ MonoBehaviour:
   forbiddenGrowthFlatAttackBonus: 3
   overclockNerveMaxHealthPenalty: 2
   overclockNerveFlatMoveSpeedBonus: 2
-  bloodContractIncomingDamageMultiplier: 1.25
+  bloodContractHitsPerPenalty: 4
+  bloodContractExtraDamage: 1
   bloodContractKillsPerHeal: 20
   bloodContractHealthGainAmount: 1
   bloodContractMaxHealthGainCount: 4
   hyperplasiaMissingHealthAttackBonusMax: 3
   decayOrganSecondsPerAttackBonus: 90
   decayOrganMaxAttackBonus: 6
+  decayOrganAttackBonusPerStack: 0.5
   ruptureMuscleAttackBonusPerStack: 1
   ruptureMuscleMovePenaltyPerStack: 0.15
   ruptureMuscleMaxStacks: 3
@@ -1346,7 +1328,7 @@ MonoBehaviour:
   imperfectRegenDelay: 2
   imperfectRegenHealPerTrigger: 1
   imperfectRegenCooldownDuration: 15
-  severanceReflexDuration: 5
+  severanceReflexDuration: 3
   severanceReflexFlatAttackBonus: 3
   exoskeletonDamageReductionRatio: 0.25
   exoskeletonMoveSpeedPenalty: 1.5

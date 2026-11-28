@@ -11,7 +11,7 @@ namespace Necrocis
 {
     /// <summary>
     /// I 키로 열고 닫는 플레이어 아이템 인벤토리.
-    /// 현재 보유 아이템의 정보 확인과 버리기를 담당한다.
+    /// 보유 아이템을 표시하고 획득할 보상을 선택한다.
     /// </summary>
     [DisallowMultipleComponent]
     [RequireComponent(typeof(PlayerItemManager))]
@@ -19,6 +19,8 @@ namespace Necrocis
     {
         private const string PanelSpritePath = "UI/Inventory/inventory_panel";
         private const string CardSpritePath = "UI/Inventory/inventory_card";
+
+        private const float CardTextInset = 56f;
 
         private static readonly Color OverlayColor = new Color(0f, 0f, 0f, 0.85f);
         private static readonly Color PanelFallbackColor = new Color(0.19f, 0.075f, 0.11f, 0.98f);
@@ -39,9 +41,7 @@ namespace Necrocis
         private Sprite cardSprite;
         private bool isOpen;
         private ModalInputScope inputScope;
-        private string replacementItemId;
-        private Action replacementCollected;
-        private Text replacementHint;
+        private Text inventoryHeading;
         private List<string> rewardOptions;
         private Action<string> rewardSelected;
         private ScrollRect itemScroll;
@@ -55,7 +55,7 @@ namespace Necrocis
                 || InputManager.Instance?.Contexts.CanOpenAuxiliary != true) return false;
             var valid = new List<string>();
             foreach (string id in options)
-                if (itemManager.CanAcquireItem(id) && !valid.Contains(id)) valid.Add(id);
+                if (!CampaignRewardRules.IsRetiredReward(id) && itemManager.CanAcquireItem(id) && !valid.Contains(id)) valid.Add(id);
             if (valid.Count == 0) return false;
             rewardOptions = valid;
             rewardSelected = onSelected;
@@ -65,14 +65,6 @@ namespace Necrocis
         }
 
         public bool IsOpen => isOpen;
-
-        public void RequestReplacement(string itemId, Action onCollected)
-        {
-            if (isOpen || itemManager == null || itemManager.ContainsItem(itemId)) return;
-            replacementItemId = itemId;
-            replacementCollected = onCollected;
-            SetOpen(true);
-        }
 
         private void Awake()
         {
@@ -160,9 +152,7 @@ namespace Necrocis
 
             RequestReward(offers, selected =>
             {
-                var player = GetComponent<PlayerController>();
-                if (player != null)
-                    WorldItemRewardChoice.PlayPickup(player, selected, transform.position + Vector3.up * 0.45f);
+                WorldItemRewardChoice.PlayPickupSound(itemManager, selected);
                 SaveService.CompleteWorldReward(reward);
             }, requireSelection: true);
         }
@@ -185,8 +175,6 @@ namespace Necrocis
             }
             else
             {
-                replacementItemId = null;
-                replacementCollected = null;
                 rewardOptions = null;
                 rewardSelected = null;
                 if (canvasObject != null)
@@ -203,29 +191,6 @@ namespace Necrocis
             if (isOpen)
             {
                 Refresh();
-            }
-        }
-
-        private void DiscardItem(string itemId)
-        {
-            if (inputScope?.CanInteract != true || itemManager == null || string.IsNullOrWhiteSpace(itemId))
-            {
-                return;
-            }
-
-            if (!string.IsNullOrEmpty(replacementItemId))
-            {
-                if (!itemManager.TryReplaceItem(itemId, replacementItemId)) return;
-                Action collected = replacementCollected;
-                SetOpen(false);
-                collected?.Invoke();
-                AudioManager.Instance?.PlaySFX("ItemPickup");
-                return;
-            }
-
-            if (itemManager.RemoveItem(itemId))
-            {
-                Debug.Log($"[PlayerItemInventoryUI] 아이템 버림: {itemId}");
             }
         }
 
@@ -341,13 +306,12 @@ namespace Necrocis
 
             Text hint = CreateText("Hint", panel.transform, 22, FontStyle.Normal, TextAnchor.MiddleCenter);
             inventoryHint = hint;
-            SetRect(hint.rectTransform, new Vector2(0f, -326f), new Vector2(1100f, 40f));
-            hint.text = "I 키로 닫기  ·  휠 / 드래그로 전체 보기  ·  보유 개수 제한 없음";
+            SetRect(hint.rectTransform, new Vector2(0f, -299f), new Vector2(1100f, 30f));
             hint.color = MutedTextColor;
 
-            replacementHint = CreateText("ReplacementHint", panel.transform, 22, FontStyle.Normal, TextAnchor.MiddleCenter);
-            SetRect(replacementHint.rectTransform, new Vector2(0f, 312f), new Vector2(1250f, 88f));
-            replacementHint.color = MainTextColor;
+            inventoryHeading = CreateText("InventoryHeading", panel.transform, 22, FontStyle.Normal, TextAnchor.MiddleCenter);
+            SetRect(inventoryHeading.rectTransform, new Vector2(0f, 255f), new Vector2(1100f, 32f));
+            inventoryHeading.color = MainTextColor;
 
             canvasObject.SetActive(false);
         }
@@ -359,18 +323,17 @@ namespace Necrocis
                 return;
             }
 
-            replacementHint.text = !string.IsNullOrEmpty(replacementItemId)
-                && itemManager.TryGetItemEntry(replacementItemId, out var incoming)
-                ? $"{incoming.DisplayName}\n{incoming.Description}\n교체할 아이템을 선택하세요. I 키로 취소할 수 있습니다."
-                : string.Empty;
-            if (rewardOptions != null) replacementHint.text = requiresRewardSelection
-                ? $"시작 아이템 선택\n아이템 {rewardOptions.Count}개 중 1개를 선택하고 모험을 시작하세요."
-                : $"아이템 {rewardOptions.Count}개 중 1개를 선택하세요.\nI 키로 닫으면 상자에 다시 접근해 선택할 수 있습니다.";
-            else if (string.IsNullOrEmpty(replacementItemId)) replacementHint.text = $"보유 아이템 {itemManager.ItemCount}개 · 개수 제한 없음";
+            if (rewardOptions != null)
+            {
+                inventoryHeading.text = requiresRewardSelection ? "시작 아이템을 선택하세요" : "아이템을 선택하세요";
+                inventoryHint.text = requiresRewardSelection ? string.Empty : "I 키로 닫기";
+            }
+            else
+            {
+                inventoryHeading.text = $"보유 아이템 {itemManager.ItemCount}개 · 개수 제한 없음";
+                inventoryHint.text = "휠 / 드래그로 넘기기  ·  I 키로 닫기";
+            }
             closeButton.gameObject.SetActive(!requiresRewardSelection);
-            inventoryHint.text = requiresRewardSelection
-                ? "선택한 아이템을 즉시 획득합니다. · 이번 모험에서 1회만 선택할 수 있습니다."
-                : "I 키로 닫기  ·  휠 / 드래그로 전체 보기  ·  보유 개수 제한 없음";
 
             for (int i = cardContainer.childCount - 1; i >= 0; i--)
             {
@@ -411,7 +374,7 @@ namespace Necrocis
             GameObject card = CreateCardRoot($"Item_{slotIndex + 1}", width, CardColor);
 
             Text name = CreateText("Name", card.transform, 29, FontStyle.Bold, TextAnchor.MiddleCenter);
-            SetRect(name.rectTransform, new Vector2(0f, 174f), new Vector2(width - 52f, 54f));
+            SetRect(name.rectTransform, new Vector2(0f, 174f), new Vector2(width - 2 * CardTextInset, 54f));
             name.text = GetItemName(item);
             name.color = MainTextColor;
 
@@ -443,20 +406,17 @@ namespace Necrocis
                 noIcon.color = MutedTextColor;
             }
 
-            Text description = CreateText("Description", card.transform, 20, FontStyle.Normal, TextAnchor.UpperCenter);
-            SetRect(description.rectTransform, new Vector2(0f, -94f), new Vector2(width - 52f, 140f));
-            description.text = string.IsNullOrWhiteSpace(item.Description) ? "아이템 설명이 없습니다." : item.Description;
+            Text description = CreateText("Description", card.transform, 20, FontStyle.Normal, TextAnchor.MiddleCenter);
+            SetRect(description.rectTransform, new Vector2(0f, -84f), new Vector2(width - 2 * CardTextInset, 140f));
+            description.text = item.CardDescription;
             description.color = MainTextColor;
 
+            if (!offer) return;
+
             string itemId = item.ItemId;
-            Button discardButton = CreateButton(
-                "DiscardButton",
-                card.transform,
-                new Vector2(0f, -194f),
-                new Vector2(width - 92f, 48f),
-                offer ? "선택" : string.IsNullOrEmpty(replacementItemId) ? "버리기" : "이 아이템과 교체",
-                AccentColor);
-            discardButton.onClick.AddListener(() => { if (offer) SelectReward(itemId); else DiscardItem(itemId); });
+            Button selectButton = CreateButton(
+                "ActionButton", card.transform, new Vector2(0f, -194f), new Vector2(width - 92f, 48f), "선택", AccentColor);
+            selectButton.onClick.AddListener(() => SelectReward(itemId));
         }
 
         private void CreateEmptyCard(int slotIndex, float width)

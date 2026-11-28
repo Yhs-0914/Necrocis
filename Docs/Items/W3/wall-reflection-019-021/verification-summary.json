@@ -1,0 +1,75 @@
+{
+  "dateKST": "2026-11-19",
+  "status": "PASS",
+  "scope": "019–021 wall reflection",
+  "counts": [
+    1,
+    3,
+    4
+  ],
+  "beamBonusPercent": [
+    5,
+    15,
+    20
+  ],
+  "movement": "Resolve traveled distances in order, wall first at equal distance; use remaining path and lifetime; end on next wall after exhaustion.",
+  "catalogCount": 78,
+  "headlessAssertions": 1505,
+  "renderAssertions": 1513,
+  "projectileCombinations": 54,
+  "beamOrders": 18,
+  "acquisitionOrders": 78,
+  "mixedSaveOrderCases": 6,
+  "realSessionRestores": 3,
+  "regressionRuns": 17,
+  "compileErrors": 0,
+  "managedExceptions": 0,
+  "collectedConsoleErrors": 0,
+  "knownHubDifference": [
+    {
+      "field": "overheatExplosionRadius",
+      "codeDefault": 4,
+      "hubRuntime": 2.5,
+      "fallbackAsset": 4
+    }
+  ],
+  "checks": {
+    "acid.json": 17023,
+    "beam-combat.json": 4642,
+    "beam-tiers.json": 10312,
+    "description.json": 332,
+    "health.json": 1156,
+    "hub-runtime.json": 27,
+    "piercing-combat.json": 874,
+    "piercing-tiers.json": 1398,
+    "reflection.json": 576,
+    "repeatable.json": 2818,
+    "split-combat.json": 1900,
+    "split-pool.json": "PASS",
+    "split-tiers.json": 41988,
+    "sustained.json": 126,
+    "wall.json": 1505
+  },
+  "imagesReviewed": [
+    "incoming.png",
+    "ricochet.png",
+    "after-contact.png",
+    "item-icons.png"
+  ],
+  "fullCampaignPlaytest": false,
+  "files": {
+    "RESULTS.md": "f838b0bf0633db3a73b59ee749dca854a0df34200a8ee7beee76ec7704f91173",
+    "final/wall.json": "bcade7661b0808a3fe2f6ae1c3cd621d4b6180f2fc9fd236067a77a8bf4020e3",
+    "checked/wall.json": "30757ff163f3ac1ae751d5a1feac0311b2ccc48110e3840cbb9174558fbef6c9",
+    "scope.json": "b79f5f73772578a9dcef8a218862bf4ade8b31d8583c10a49b268433836656e4",
+    "icons.json": "94f6fdc8ca9c296e00a1d08fdc0147d1042031c25592ade4bc9438c8448275f2",
+    "baseline.json": "3d5f4fda10a4fe86ed033b66d1a0aee2fb6392f0cc2c9e1be82af36b35ba7802",
+    "supplemental.json": "ebf72ae3558ef3008c9d28b98df5b47ce3c835b5c6db4b2e623755a7f5cefd4b",
+    "final/unity-run-summary.json": "d654da373d2561b2554da2423515019b450b9221e57bdbb08e8e2196c3dfd507",
+    "checked/unity-run-summary.json": "1259b7af093341ac4849c0e9aee769560d51687a2f3b23e6de98796fb5178856",
+    "checked/incoming.png": "a9e0716ebff39a66e8b1c37efae4c698ab78bec3153ea21d71e2fa9403137eaa",
+    "checked/ricochet.png": "462a320cd96abde8d953f7221f380bba1378c271579d138ea9a6619958042925",
+    "checked/after-contact.png": "e3720b1aea672cf92a4be24ce0d7d7825ace64a1ebf6ae344317c87ce7b96ad8",
+    "checked/item-icons.png": "0f5e796711f817432f6823e6ae0bb67a7488e2799c6f7d661c9a3d1999277387"
+  }
+}

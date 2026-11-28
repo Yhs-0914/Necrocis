@@ -1,0 +1,90 @@
+{
+  "status": "PASS",
+  "dateKST": "2026-11-27",
+  "unity": "6000.3.9f1",
+  "scope": "player inventory view, reward acquisition, automatic same-family tier upgrades and developer panel",
+  "inventoryAndRewardUI": {
+    "1366x768": {
+      "ownedCardsWithZeroButtons": 88,
+      "rewardCardsWithSelect": 87,
+      "assertions": 2730
+    },
+    "1920x1080": {
+      "ownedCardsWithZeroButtons": 88,
+      "rewardCardsWithSelect": 87,
+      "assertions": 2730
+    }
+  },
+  "nativeInteractions": [
+    "actual MainMenu scene is active",
+    "fresh isolated save has no continue slot",
+    "New Game opens difficulty selection",
+    "Hub advances at least 30 frames",
+    "exactly one active player",
+    "Normal session restoration completed",
+    "acquire forbidden_growth None",
+    "blocked I key and reward cannot queue a later selection",
+    "I opens owned cards without any item button",
+    "I closes inventory",
+    "offer ordinary item",
+    "I cancels optional reward",
+    "I after cancelled reward opens read-only inventory",
+    "F8 opens developer panel",
+    "F8 add works",
+    "F8 selected remove works",
+    "F8 clear works",
+    "F8 closes developer panel",
+    "acquire forbidden_growth None"
+  ],
+  "automaticUpgradeFamilies": 10,
+  "automaticUpgrades": 20,
+  "removedTierIds": [
+    "dilute_mucus",
+    "piercing_mucus",
+    "luminous_tissue",
+    "beam_organ",
+    "split_fragment",
+    "split_tissue",
+    "acid_leak",
+    "acidic_rupture",
+    "elastic_vessel",
+    "vascular_reflection",
+    "dilute_mucosa",
+    "toxic_mucosa",
+    "cooling_nerve",
+    "freezing_nerve",
+    "ruptured_capillary",
+    "hemorrhage_organ",
+    "clot_membrane",
+    "platelet_membrane",
+    "regeneration_fragment",
+    "recovery_factor"
+  ],
+  "normalSlotReloadAfterUpgrades": true,
+  "individualCatalogRestores": 88,
+  "mixedInventorySize": 75,
+  "mixedSlotRestores": 2,
+  "regressionAssertions": {
+    "beam": 10215,
+    "growth": 2560,
+    "piercing": 1331,
+    "recovery": 510,
+    "repeatable": 2814,
+    "shield": 1055,
+    "split": 41883
+  },
+  "sourceSHA256": {
+    "Assets/_Project/Scripts/Core/Bootstrap/PlayerDisplayAdapters.cs": "c8d0b2294fcee8f7017f25921bd0507f2edc57423517dbea698ff41e6e69ba5a",
+    "Assets/_Project/Scripts/Core/Contracts/PlayerDisplayContracts.cs": "f697ae0469c8e04d955f9304490da77fe7158cf30fd9d75b8f4df7c69fa93c08",
+    "Assets/_Project/Scripts/Gameplay/Items/PlayerItemInventoryUI.cs": "fd91d44cd7af55c40b6f3d42a4ed0884f988db5f0deca52104e960e252fdd63e",
+    "Assets/_Project/Scripts/Gameplay/Items/PlayerItemManager.cs": "453b5de002f3bbc4ad286220555adf57e9ad421cf4c9644ffab3d60b0b829c60",
+    "Tools/ItemBaselineUnity/BeamTierChecks.cs": "177b6e3abfb9c7dc98fe70aafe9f15445341aff259808241f8d0cffbcd6ee8ef",
+    "Tools/ItemBaselineUnity/CardDescriptionChecks.cs": "be91d88a3f6a795022daffe70b0350145e3171a7a3730b07284fa676a99c881b",
+    "Tools/ItemBaselineUnity/PiercingTierChecks.cs": "b52e7978588cca27e3026b2d0f09e410a598799da4c9c66508094e044533c0df",
+    "Tools/ItemBaselineUnity/RecoveryItemChecks.cs": "04b9192fe83785af21aa461114d87447b4db7336f929361ec692d0acb23d4f66",
+    "Tools/ItemBaselineUnity/RepeatableStatItemChecks.cs": "6a1029ac4790df7a9ce9ad038ac3166a1118ad65d2aedbd248d6a6ca3747986b",
+    "Tools/ItemBaselineUnity/ShieldItemChecks.cs": "97b57097c72d1ddb3b3b93a48f6a4eca93c1cdb59a86a06354114cfe674e1877",
+    "Tools/ItemBaselineUnity/SplitTierChecks.cs": "790f00484c483b4875d8f4b7fcd97d0ce0316d2462ac23a4ecc29c987ae9e26a"
+  },
+  "consoleErrors": []
+}

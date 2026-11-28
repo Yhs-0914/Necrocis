@@ -1,0 +1,42 @@
+{
+  "dateKST": "2026-11-16",
+  "scope": "HP/heart conversion audit only; no production changes",
+  "status": "CHECKS_PASSED_WITH_POLICY_FINDING",
+  "healthPerHeart": 2,
+  "hpPerHalfHeart": 1,
+  "assertions": 1156,
+  "integerStates": 58,
+  "zeroSpriteOnlyStates": 4,
+  "itemTransitions": 15,
+  "managerJsonRestores": 2,
+  "fractionalSteps": 8,
+  "findings": [
+    {
+      "id": "E05",
+      "itemId": "reflective_skin",
+      "description": "Existing wording says actual received damage. With exoskeleton, 1 incoming HP becomes .75 pending HP and 0 actual HP loss, while .5625 reflected damage accumulates. This is a damage-basis policy/wording discrepancy, not a two-HP-per-heart conversion error. No policy was changed.",
+      "incomingDamage": 1,
+      "playerHpApplied": 0,
+      "playerRemainder": 0.75,
+      "reflectedRemainder": 0.5625
+    }
+  ],
+  "productionFilesCompared": 3160,
+  "productionChanges": [],
+  "productionAdded": [],
+  "consoleErrors": [],
+  "compileErrors": [],
+  "managedExceptions": [],
+  "engineErrorLines": [
+    "[Licensing::Module] Error: Access token is unavailable; failed to update"
+  ],
+  "headless": true,
+  "visualApproval": false,
+  "script": "Tools/ItemBaselineUnity/HealthHeartUnitChecks.cs",
+  "scriptSha256": "a9e8ac19027fb202218a69b4cc57bdda92a2a1b1ef8c157ab2c826e760a9f1e2",
+  "testedScriptSha256": "a9e8ac19027fb202218a69b4cc57bdda92a2a1b1ef8c157ab2c826e760a9f1e2",
+  "runtimeSha256": "60d19567c5f734bd5c1794796946edc63fceb071b25a887146585113a06e0469",
+  "repeatRunCommand": "/Applications/Unity/Hub/Editor/6000.3.9f1/Unity.app/Contents/MacOS/Unity -batchmode -nographics -projectPath /Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first -executeMethod NecrocisEditor.HealthHeartUnitChecks.Run -healthReport /Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W1/health-units-2026-11-16/runtime.json -logFile /Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W1/health-units-2026-11-16/unity-health.log",
+  "localDocumentLinksChecked": 12,
+  "reportSha256": "aa4f8ce57173e79951aa81f95cd270f4daff2c32b8a3b52bfdc34e70624a4f05"
+}

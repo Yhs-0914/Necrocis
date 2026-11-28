@@ -151,7 +151,7 @@ namespace Necrocis
                 enemyMask,
                 false,
                 default(SkillProjectileDebuff),
-                (enemy, position) => HandleArcherSkill2HitFromSource(enemy, position, source), source);
+                (enemy, position) => TriggerArcherSkill2VirusExplosionFromSource(enemy, position, source), source, ApplyDirectSkillItemEffects, needsPriorPoison: true);
         }
 
 
@@ -288,28 +288,6 @@ namespace Necrocis
             currentNormal.Normalize();
             float rollAngle = Vector3.SignedAngle(currentNormal, targetNormal, moveDirection);
             return Quaternion.AngleAxis(rollAngle, moveDirection) * baseRotation;
-        }
-
-
-        private void HandleArcherSkill2EnemyHit(EnemyController enemy, Vector3 hitPosition)
-        {
-            HandleArcherSkill2HitFromSource(enemy, hitPosition, GetSkillHealthEffectSource("archer/R"));
-        }
-
-        private void HandleArcherSkill2HitFromSource(EnemyController enemy, Vector3 hitPosition, HealthEffectSource source)
-        {
-            if (enemy == null)
-            {
-                return;
-            }
-
-            EnemyStatusEffectController status = EnsureStatusController(enemy);
-            if (status == null || !status.IsPoisoned)
-            {
-                return;
-            }
-
-            TriggerArcherSkill2VirusExplosionFromSource(enemy, hitPosition, source);
         }
 
 

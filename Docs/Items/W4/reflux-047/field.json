@@ -1,0 +1,1598 @@
+{
+    "status": "PASS",
+    "failure": "",
+    "unityVersion": "6000.3.9f1",
+    "projectRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+    "saveRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first/tmp/refluxField-saves-aea5443f7e734dab9b3104ac2476b0e2",
+    "menuFrame": 6,
+    "hubFrame": 259,
+    "finalFrame": 289,
+    "checks": [
+        "actual MainMenu scene is active",
+        "fresh isolated save has no continue slot",
+        "New Game opens difficulty selection",
+        "Hub advances at least 30 frames",
+        "exactly one active player",
+        "Normal session restoration completed",
+        "acquire reflux_organ None",
+        "BCell attached to campaign terrain",
+        "standing BCell ground height expected=0 actual=0",
+        "BCell attached to campaign terrain",
+        "standing BCell ground height expected=0 actual=0",
+        "BCell attached to campaign terrain",
+        "standing BCell ground height expected=0 actual=0",
+        "BCell attached to campaign terrain",
+        "standing BCell ground height expected=0 actual=0",
+        "native player height expected=-1.999951 actual=-1.999896",
+        "launched at calibrated mouth",
+        "returned to player",
+        "return flight rendered",
+        "observed native turnaround in metres expected=8 actual=8",
+        "field contact order out 0/out 1/out 2/return 3/return 2/return 1",
+        "actual field HP 10/16/16/10",
+        "acquire reflux_organ None",
+        "acquire hypertrophy_cell None",
+        "BCell attached to campaign terrain",
+        "standing BCell ground height expected=0 actual=0",
+        "BCell attached to campaign terrain",
+        "standing BCell ground height expected=0 actual=0",
+        "BCell attached to campaign terrain",
+        "standing BCell ground height expected=0 actual=0",
+        "BCell attached to campaign terrain",
+        "standing BCell ground height expected=0 actual=0",
+        "native player height expected=-1.999951 actual=-1.999896",
+        "launched at calibrated mouth",
+        "returned to player",
+        "return flight rendered",
+        "observed native turnaround in metres expected=10 actual=10",
+        "field contact order out 0/out 1/out 2/return 3/return 2/return 1",
+        "actual field HP 10/16/16/10"
+    ],
+    "consoleErrors": [],
+    "captures": [],
+    "entryHeightAboveTerrain": -1.999950647354126,
+    "trials": [
+        {
+            "enlarged": false,
+            "sprite": "침 투사체_2",
+            "mouth": {
+                "x": 150.72000122070313,
+                "y": 0.5708081722259522,
+                "z": 21.57071304321289
+            },
+            "apex": 8.0,
+            "budget": 16.0,
+            "hits": [
+                "out 0",
+                "out 1",
+                "out 2",
+                "return 3",
+                "return 2",
+                "return 1"
+            ],
+            "frames": [
+                {
+                    "flying": false,
+                    "returning": false,
+                    "offset": 0.0,
+                    "screen": {
+                        "x": 694.2645874023438,
+                        "y": 378.8802795410156
+                    },
+                    "hp": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                },
+                {
+                    "flying": false,
+                    "returning": false,
+                    "offset": 0.0,
+                    "screen": {
+                        "x": 694.2645874023438,
+                        "y": 378.8802795410156
+                    },
+                    "hp": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                },
+                {
+                    "flying": false,
+                    "returning": false,
+                    "offset": 0.0,
+                    "screen": {
+                        "x": 694.2645874023438,
+                        "y": 378.8802795410156
+                    },
+                    "hp": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                },
+                {
+                    "flying": false,
+                    "returning": false,
+                    "offset": 0.0,
+                    "screen": {
+                        "x": 694.2645874023438,
+                        "y": 378.8802795410156
+                    },
+                    "hp": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": false,
+                    "offset": 0.0,
+                    "screen": {
+                        "x": 694.2645874023438,
+                        "y": 378.8800964355469
+                    },
+                    "hp": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": false,
+                    "offset": 0.5,
+                    "screen": {
+                        "x": 719.8643188476563,
+                        "y": 378.8800964355469
+                    },
+                    "hp": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": false,
+                    "offset": 1.0,
+                    "screen": {
+                        "x": 745.7467651367188,
+                        "y": 378.5797119140625
+                    },
+                    "hp": [
+                        10.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": false,
+                    "offset": 1.5,
+                    "screen": {
+                        "x": 771.4839477539063,
+                        "y": 379.1461486816406
+                    },
+                    "hp": [
+                        10.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": false,
+                    "offset": 2.0,
+                    "screen": {
+                        "x": 796.7781982421875,
+                        "y": 378.6526794433594
+                    },
+                    "hp": [
+                        10.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": false,
+                    "offset": 2.5,
+                    "screen": {
+                        "x": 822.2372436523438,
+                        "y": 378.73699951171877
+                    },
+                    "hp": [
+                        10.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": false,
+                    "offset": 3.0,
+                    "screen": {
+                        "x": 848.4309692382813,
+                        "y": 379.2781677246094
+                    },
+                    "hp": [
+                        10.0,
+                        10.0,
+                        0.0,
+                        0.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": false,
+                    "offset": 3.5,
+                    "screen": {
+                        "x": 872.539794921875,
+                        "y": 379.1567687988281
+                    },
+                    "hp": [
+                        10.0,
+                        10.0,
+                        0.0,
+                        0.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": false,
+                    "offset": 4.0,
+                    "screen": {
+                        "x": 899.0845947265625,
+                        "y": 379.4151306152344
+                    },
+                    "hp": [
+                        10.0,
+                        10.0,
+                        0.0,
+                        0.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": false,
+                    "offset": 4.5,
+                    "screen": {
+                        "x": 925.43212890625,
+                        "y": 378.86956787109377
+                    },
+                    "hp": [
+                        10.0,
+                        10.0,
+                        0.0,
+                        0.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": false,
+                    "offset": 5.0,
+                    "screen": {
+                        "x": 953.0986328125,
+                        "y": 379.018798828125
+                    },
+                    "hp": [
+                        10.0,
+                        10.0,
+                        10.0,
+                        0.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": false,
+                    "offset": 5.5,
+                    "screen": {
+                        "x": 976.3840942382813,
+                        "y": 379.9010009765625
+                    },
+                    "hp": [
+                        10.0,
+                        10.0,
+                        10.0,
+                        0.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": false,
+                    "offset": 6.0,
+                    "screen": {
+                        "x": 1001.3441772460938,
+                        "y": 378.64068603515627
+                    },
+                    "hp": [
+                        10.0,
+                        10.0,
+                        10.0,
+                        0.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": false,
+                    "offset": 6.5,
+                    "screen": {
+                        "x": 1027.16796875,
+                        "y": 378.450439453125
+                    },
+                    "hp": [
+                        10.0,
+                        10.0,
+                        10.0,
+                        0.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": false,
+                    "offset": 7.0,
+                    "screen": {
+                        "x": 1052.621826171875,
+                        "y": 378.8240661621094
+                    },
+                    "hp": [
+                        10.0,
+                        10.0,
+                        10.0,
+                        0.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": false,
+                    "offset": 7.5,
+                    "screen": {
+                        "x": 1078.2684326171875,
+                        "y": 378.8826599121094
+                    },
+                    "hp": [
+                        10.0,
+                        10.0,
+                        10.0,
+                        0.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": true,
+                    "offset": 8.0,
+                    "screen": {
+                        "x": 1100.603515625,
+                        "y": 379.67962646484377
+                    },
+                    "hp": [
+                        10.0,
+                        10.0,
+                        10.0,
+                        10.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": true,
+                    "offset": 7.5000152587890629,
+                    "screen": {
+                        "x": 1079.3607177734375,
+                        "y": 377.55267333984377
+                    },
+                    "hp": [
+                        10.0,
+                        10.0,
+                        10.0,
+                        10.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": true,
+                    "offset": 7.000030517578125,
+                    "screen": {
+                        "x": 1054.1173095703125,
+                        "y": 378.9099426269531
+                    },
+                    "hp": [
+                        10.0,
+                        10.0,
+                        10.0,
+                        10.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": true,
+                    "offset": 6.5000457763671879,
+                    "screen": {
+                        "x": 1027.0142822265625,
+                        "y": 374.595703125
+                    },
+                    "hp": [
+                        10.0,
+                        10.0,
+                        16.0,
+                        10.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": true,
+                    "offset": 6.00006103515625,
+                    "screen": {
+                        "x": 999.2871704101563,
+                        "y": 381.3273010253906
+                    },
+                    "hp": [
+                        10.0,
+                        10.0,
+                        16.0,
+                        10.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": true,
+                    "offset": 5.5000762939453129,
+                    "screen": {
+                        "x": 975.2949829101563,
+                        "y": 380.79217529296877
+                    },
+                    "hp": [
+                        10.0,
+                        10.0,
+                        16.0,
+                        10.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": true,
+                    "offset": 5.000091552734375,
+                    "screen": {
+                        "x": 950.1329956054688,
+                        "y": 378.7596130371094
+                    },
+                    "hp": [
+                        10.0,
+                        10.0,
+                        16.0,
+                        10.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": true,
+                    "offset": 4.5001068115234379,
+                    "screen": {
+                        "x": 934.6514892578125,
+                        "y": 377.7770690917969
+                    },
+                    "hp": [
+                        10.0,
+                        16.0,
+                        16.0,
+                        10.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": true,
+                    "offset": 4.0001220703125,
+                    "screen": {
+                        "x": 902.5120849609375,
+                        "y": 379.1756286621094
+                    },
+                    "hp": [
+                        10.0,
+                        16.0,
+                        16.0,
+                        10.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": true,
+                    "offset": 3.5001373291015627,
+                    "screen": {
+                        "x": 870.1675415039063,
+                        "y": 379.5623474121094
+                    },
+                    "hp": [
+                        10.0,
+                        16.0,
+                        16.0,
+                        10.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": true,
+                    "offset": 3.000152587890625,
+                    "screen": {
+                        "x": 848.1632690429688,
+                        "y": 379.5795593261719
+                    },
+                    "hp": [
+                        10.0,
+                        16.0,
+                        16.0,
+                        10.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": true,
+                    "offset": 2.5001678466796877,
+                    "screen": {
+                        "x": 822.2378540039063,
+                        "y": 380.4364013671875
+                    },
+                    "hp": [
+                        10.0,
+                        16.0,
+                        16.0,
+                        10.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": true,
+                    "offset": 2.00018310546875,
+                    "screen": {
+                        "x": 796.69482421875,
+                        "y": 380.6955871582031
+                    },
+                    "hp": [
+                        10.0,
+                        16.0,
+                        16.0,
+                        10.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": true,
+                    "offset": 1.5001983642578126,
+                    "screen": {
+                        "x": 771.07421875,
+                        "y": 380.9054260253906
+                    },
+                    "hp": [
+                        10.0,
+                        16.0,
+                        16.0,
+                        10.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": true,
+                    "offset": 1.000213623046875,
+                    "screen": {
+                        "x": 745.4751586914063,
+                        "y": 381.0611572265625
+                    },
+                    "hp": [
+                        10.0,
+                        16.0,
+                        16.0,
+                        10.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": true,
+                    "offset": 0.5002288818359375,
+                    "screen": {
+                        "x": 719.8760986328125,
+                        "y": 381.21697998046877
+                    },
+                    "hp": [
+                        10.0,
+                        16.0,
+                        16.0,
+                        10.0
+                    ]
+                },
+                {
+                    "flying": false,
+                    "returning": false,
+                    "offset": 0.47998046875,
+                    "screen": {
+                        "x": 718.839111328125,
+                        "y": 381.2230224609375
+                    },
+                    "hp": [
+                        10.0,
+                        16.0,
+                        16.0,
+                        10.0
+                    ]
+                },
+                {
+                    "flying": false,
+                    "returning": false,
+                    "offset": 0.47998046875,
+                    "screen": {
+                        "x": 718.839111328125,
+                        "y": 381.22320556640627
+                    },
+                    "hp": [
+                        10.0,
+                        16.0,
+                        16.0,
+                        10.0
+                    ]
+                },
+                {
+                    "flying": false,
+                    "returning": false,
+                    "offset": 0.47998046875,
+                    "screen": {
+                        "x": 718.839111328125,
+                        "y": 381.22320556640627
+                    },
+                    "hp": [
+                        10.0,
+                        16.0,
+                        16.0,
+                        10.0
+                    ]
+                },
+                {
+                    "flying": false,
+                    "returning": false,
+                    "offset": 0.47998046875,
+                    "screen": {
+                        "x": 718.839111328125,
+                        "y": 381.22320556640627
+                    },
+                    "hp": [
+                        10.0,
+                        16.0,
+                        16.0,
+                        10.0
+                    ]
+                },
+                {
+                    "flying": false,
+                    "returning": false,
+                    "offset": 0.47998046875,
+                    "screen": {
+                        "x": 718.839111328125,
+                        "y": 381.22320556640627
+                    },
+                    "hp": [
+                        10.0,
+                        16.0,
+                        16.0,
+                        10.0
+                    ]
+                },
+                {
+                    "flying": false,
+                    "returning": false,
+                    "offset": 0.47998046875,
+                    "screen": {
+                        "x": 718.839111328125,
+                        "y": 381.2232971191406
+                    },
+                    "hp": [
+                        10.0,
+                        16.0,
+                        16.0,
+                        10.0
+                    ]
+                },
+                {
+                    "flying": false,
+                    "returning": false,
+                    "offset": 0.47998046875,
+                    "screen": {
+                        "x": 718.839111328125,
+                        "y": 381.2232971191406
+                    },
+                    "hp": [
+                        10.0,
+                        16.0,
+                        16.0,
+                        10.0
+                    ]
+                },
+                {
+                    "flying": false,
+                    "returning": false,
+                    "offset": 0.47998046875,
+                    "screen": {
+                        "x": 718.839111328125,
+                        "y": 381.2232971191406
+                    },
+                    "hp": [
+                        10.0,
+                        16.0,
+                        16.0,
+                        10.0
+                    ]
+                },
+                {
+                    "flying": false,
+                    "returning": false,
+                    "offset": 0.47998046875,
+                    "screen": {
+                        "x": 718.839111328125,
+                        "y": 381.2232971191406
+                    },
+                    "hp": [
+                        10.0,
+                        16.0,
+                        16.0,
+                        10.0
+                    ]
+                },
+                {
+                    "flying": false,
+                    "returning": false,
+                    "offset": 0.47998046875,
+                    "screen": {
+                        "x": 718.839111328125,
+                        "y": 381.2232971191406
+                    },
+                    "hp": [
+                        10.0,
+                        16.0,
+                        16.0,
+                        10.0
+                    ]
+                },
+                {
+                    "flying": false,
+                    "returning": false,
+                    "offset": 0.47998046875,
+                    "screen": {
+                        "x": 718.839111328125,
+                        "y": 381.223388671875
+                    },
+                    "hp": [
+                        10.0,
+                        16.0,
+                        16.0,
+                        10.0
+                    ]
+                },
+                {
+                    "flying": false,
+                    "returning": false,
+                    "offset": 0.47998046875,
+                    "screen": {
+                        "x": 718.839111328125,
+                        "y": 381.223388671875
+                    },
+                    "hp": [
+                        10.0,
+                        16.0,
+                        16.0,
+                        10.0
+                    ]
+                },
+                {
+                    "flying": false,
+                    "returning": false,
+                    "offset": 0.47998046875,
+                    "screen": {
+                        "x": 718.839111328125,
+                        "y": 381.223388671875
+                    },
+                    "hp": [
+                        10.0,
+                        16.0,
+                        16.0,
+                        10.0
+                    ]
+                },
+                {
+                    "flying": false,
+                    "returning": false,
+                    "offset": 0.47998046875,
+                    "screen": {
+                        "x": 718.839111328125,
+                        "y": 381.223388671875
+                    },
+                    "hp": [
+                        10.0,
+                        16.0,
+                        16.0,
+                        10.0
+                    ]
+                }
+            ]
+        },
+        {
+            "enlarged": true,
+            "sprite": "침 투사체_2",
+            "mouth": {
+                "x": 150.72000122070313,
+                "y": 0.5708074569702148,
+                "z": 21.57071304321289
+            },
+            "apex": 10.0,
+            "budget": 20.0,
+            "hits": [
+                "out 0",
+                "out 1",
+                "out 2",
+                "return 3",
+                "return 2",
+                "return 1"
+            ],
+            "frames": [
+                {
+                    "flying": false,
+                    "returning": false,
+                    "offset": 0.0,
+                    "screen": {
+                        "x": 694.2645874023438,
+                        "y": 378.8802795410156
+                    },
+                    "hp": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                },
+                {
+                    "flying": false,
+                    "returning": false,
+                    "offset": 0.0,
+                    "screen": {
+                        "x": 694.2645874023438,
+                        "y": 378.8802795410156
+                    },
+                    "hp": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                },
+                {
+                    "flying": false,
+                    "returning": false,
+                    "offset": 0.0,
+                    "screen": {
+                        "x": 694.2645874023438,
+                        "y": 378.8802795410156
+                    },
+                    "hp": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                },
+                {
+                    "flying": false,
+                    "returning": false,
+                    "offset": 0.0,
+                    "screen": {
+                        "x": 694.2645874023438,
+                        "y": 378.8802795410156
+                    },
+                    "hp": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": false,
+                    "offset": 0.0,
+                    "screen": {
+                        "x": 694.2645874023438,
+                        "y": 378.8800048828125
+                    },
+                    "hp": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": false,
+                    "offset": 0.5,
+                    "screen": {
+                        "x": 719.8643188476563,
+                        "y": 378.8800964355469
+                    },
+                    "hp": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": false,
+                    "offset": 1.0,
+                    "screen": {
+                        "x": 746.3583984375,
+                        "y": 378.71905517578127
+                    },
+                    "hp": [
+                        10.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": false,
+                    "offset": 1.5,
+                    "screen": {
+                        "x": 770.9530639648438,
+                        "y": 379.2772521972656
+                    },
+                    "hp": [
+                        10.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": false,
+                    "offset": 2.0,
+                    "screen": {
+                        "x": 796.6524658203125,
+                        "y": 378.8685607910156
+                    },
+                    "hp": [
+                        10.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": false,
+                    "offset": 2.5,
+                    "screen": {
+                        "x": 822.4189453125,
+                        "y": 379.0762939453125
+                    },
+                    "hp": [
+                        10.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": false,
+                    "offset": 3.0,
+                    "screen": {
+                        "x": 848.8778076171875,
+                        "y": 378.2557067871094
+                    },
+                    "hp": [
+                        10.0,
+                        10.0,
+                        0.0,
+                        0.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": false,
+                    "offset": 3.5,
+                    "screen": {
+                        "x": 874.3642578125,
+                        "y": 377.75885009765627
+                    },
+                    "hp": [
+                        10.0,
+                        10.0,
+                        0.0,
+                        0.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": false,
+                    "offset": 4.0,
+                    "screen": {
+                        "x": 899.0383911132813,
+                        "y": 378.58758544921877
+                    },
+                    "hp": [
+                        10.0,
+                        10.0,
+                        0.0,
+                        0.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": false,
+                    "offset": 4.5,
+                    "screen": {
+                        "x": 924.0421142578125,
+                        "y": 378.79412841796877
+                    },
+                    "hp": [
+                        10.0,
+                        10.0,
+                        0.0,
+                        0.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": false,
+                    "offset": 5.0,
+                    "screen": {
+                        "x": 952.598388671875,
+                        "y": 376.39617919921877
+                    },
+                    "hp": [
+                        10.0,
+                        10.0,
+                        10.0,
+                        0.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": false,
+                    "offset": 5.5,
+                    "screen": {
+                        "x": 979.7991333007813,
+                        "y": 379.6504211425781
+                    },
+                    "hp": [
+                        10.0,
+                        10.0,
+                        10.0,
+                        0.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": false,
+                    "offset": 6.0,
+                    "screen": {
+                        "x": 1000.6524047851563,
+                        "y": 378.510498046875
+                    },
+                    "hp": [
+                        10.0,
+                        10.0,
+                        10.0,
+                        0.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": false,
+                    "offset": 6.5,
+                    "screen": {
+                        "x": 1027.37646484375,
+                        "y": 378.4463195800781
+                    },
+                    "hp": [
+                        10.0,
+                        10.0,
+                        10.0,
+                        0.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": false,
+                    "offset": 7.0,
+                    "screen": {
+                        "x": 1052.609375,
+                        "y": 378.9560852050781
+                    },
+                    "hp": [
+                        10.0,
+                        10.0,
+                        10.0,
+                        0.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": false,
+                    "offset": 7.5,
+                    "screen": {
+                        "x": 1078.27490234375,
+                        "y": 378.9078369140625
+                    },
+                    "hp": [
+                        10.0,
+                        10.0,
+                        10.0,
+                        0.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": false,
+                    "offset": 8.0,
+                    "screen": {
+                        "x": 1103.8642578125,
+                        "y": 378.8804626464844
+                    },
+                    "hp": [
+                        10.0,
+                        10.0,
+                        10.0,
+                        0.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": false,
+                    "offset": 8.5,
+                    "screen": {
+                        "x": 1129.464599609375,
+                        "y": 378.8804626464844
+                    },
+                    "hp": [
+                        10.0,
+                        10.0,
+                        10.0,
+                        0.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": false,
+                    "offset": 9.0,
+                    "screen": {
+                        "x": 1155.0643310546875,
+                        "y": 378.8804626464844
+                    },
+                    "hp": [
+                        10.0,
+                        10.0,
+                        10.0,
+                        0.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": false,
+                    "offset": 9.5,
+                    "screen": {
+                        "x": 1180.6640625,
+                        "y": 378.8804626464844
+                    },
+                    "hp": [
+                        10.0,
+                        10.0,
+                        10.0,
+                        0.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": true,
+                    "offset": 10.0,
+                    "screen": {
+                        "x": 1206.2645263671875,
+                        "y": 378.88055419921877
+                    },
+                    "hp": [
+                        10.0,
+                        10.0,
+                        10.0,
+                        0.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": true,
+                    "offset": 9.500015258789063,
+                    "screen": {
+                        "x": 1180.6654052734375,
+                        "y": 379.0059814453125
+                    },
+                    "hp": [
+                        10.0,
+                        10.0,
+                        10.0,
+                        0.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": true,
+                    "offset": 9.000030517578125,
+                    "screen": {
+                        "x": 1155.065673828125,
+                        "y": 379.13140869140627
+                    },
+                    "hp": [
+                        10.0,
+                        10.0,
+                        10.0,
+                        0.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": true,
+                    "offset": 8.500045776367188,
+                    "screen": {
+                        "x": 1128.8516845703125,
+                        "y": 378.514892578125
+                    },
+                    "hp": [
+                        10.0,
+                        10.0,
+                        10.0,
+                        10.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": true,
+                    "offset": 8.00006103515625,
+                    "screen": {
+                        "x": 1103.812744140625,
+                        "y": 378.9128723144531
+                    },
+                    "hp": [
+                        10.0,
+                        10.0,
+                        10.0,
+                        10.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": true,
+                    "offset": 7.5000762939453129,
+                    "screen": {
+                        "x": 1078.053466796875,
+                        "y": 379.2435607910156
+                    },
+                    "hp": [
+                        10.0,
+                        10.0,
+                        10.0,
+                        10.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": true,
+                    "offset": 7.000091552734375,
+                    "screen": {
+                        "x": 1051.58154296875,
+                        "y": 381.1073913574219
+                    },
+                    "hp": [
+                        10.0,
+                        10.0,
+                        16.0,
+                        10.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": true,
+                    "offset": 6.5001068115234379,
+                    "screen": {
+                        "x": 1024.672607421875,
+                        "y": 381.1994934082031
+                    },
+                    "hp": [
+                        10.0,
+                        10.0,
+                        16.0,
+                        10.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": true,
+                    "offset": 6.0001220703125,
+                    "screen": {
+                        "x": 1001.9173583984375,
+                        "y": 379.2129821777344
+                    },
+                    "hp": [
+                        10.0,
+                        10.0,
+                        16.0,
+                        10.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": true,
+                    "offset": 5.5001373291015629,
+                    "screen": {
+                        "x": 975.7626953125,
+                        "y": 379.5054016113281
+                    },
+                    "hp": [
+                        10.0,
+                        10.0,
+                        16.0,
+                        10.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": true,
+                    "offset": 5.000152587890625,
+                    "screen": {
+                        "x": 954.80322265625,
+                        "y": 378.69854736328127
+                    },
+                    "hp": [
+                        10.0,
+                        16.0,
+                        16.0,
+                        10.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": true,
+                    "offset": 4.5001678466796879,
+                    "screen": {
+                        "x": 926.0925903320313,
+                        "y": 380.58233642578127
+                    },
+                    "hp": [
+                        10.0,
+                        16.0,
+                        16.0,
+                        10.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": true,
+                    "offset": 4.00018310546875,
+                    "screen": {
+                        "x": 898.9615478515625,
+                        "y": 380.21905517578127
+                    },
+                    "hp": [
+                        10.0,
+                        16.0,
+                        16.0,
+                        10.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": true,
+                    "offset": 3.5001983642578127,
+                    "screen": {
+                        "x": 873.47119140625,
+                        "y": 380.77459716796877
+                    },
+                    "hp": [
+                        10.0,
+                        16.0,
+                        16.0,
+                        10.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": true,
+                    "offset": 3.000213623046875,
+                    "screen": {
+                        "x": 847.9515991210938,
+                        "y": 380.5842590332031
+                    },
+                    "hp": [
+                        10.0,
+                        16.0,
+                        16.0,
+                        10.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": true,
+                    "offset": 2.5002288818359377,
+                    "screen": {
+                        "x": 822.2763061523438,
+                        "y": 380.7519836425781
+                    },
+                    "hp": [
+                        10.0,
+                        16.0,
+                        16.0,
+                        10.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": true,
+                    "offset": 2.000244140625,
+                    "screen": {
+                        "x": 796.6765747070313,
+                        "y": 380.8851013183594
+                    },
+                    "hp": [
+                        10.0,
+                        16.0,
+                        16.0,
+                        10.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": true,
+                    "offset": 1.5002593994140626,
+                    "screen": {
+                        "x": 771.0775146484375,
+                        "y": 381.0105285644531
+                    },
+                    "hp": [
+                        10.0,
+                        16.0,
+                        16.0,
+                        10.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": true,
+                    "offset": 1.000274658203125,
+                    "screen": {
+                        "x": 745.4783935546875,
+                        "y": 381.135498046875
+                    },
+                    "hp": [
+                        10.0,
+                        16.0,
+                        16.0,
+                        10.0
+                    ]
+                },
+                {
+                    "flying": true,
+                    "returning": true,
+                    "offset": 0.5002899169921875,
+                    "screen": {
+                        "x": 719.8793334960938,
+                        "y": 381.2602844238281
+                    },
+                    "hp": [
+                        10.0,
+                        16.0,
+                        16.0,
+                        10.0
+                    ]
+                },
+                {
+                    "flying": false,
+                    "returning": false,
+                    "offset": 0.47998046875,
+                    "screen": {
+                        "x": 718.839111328125,
+                        "y": 381.26531982421877
+                    },
+                    "hp": [
+                        10.0,
+                        16.0,
+                        16.0,
+                        10.0
+                    ]
+                },
+                {
+                    "flying": false,
+                    "returning": false,
+                    "offset": 0.47998046875,
+                    "screen": {
+                        "x": 718.839111328125,
+                        "y": 381.26531982421877
+                    },
+                    "hp": [
+                        10.0,
+                        16.0,
+                        16.0,
+                        10.0
+                    ]
+                },
+                {
+                    "flying": false,
+                    "returning": false,
+                    "offset": 0.47998046875,
+                    "screen": {
+                        "x": 718.839111328125,
+                        "y": 381.26531982421877
+                    },
+                    "hp": [
+                        10.0,
+                        16.0,
+                        16.0,
+                        10.0
+                    ]
+                },
+                {
+                    "flying": false,
+                    "returning": false,
+                    "offset": 0.47998046875,
+                    "screen": {
+                        "x": 718.839111328125,
+                        "y": 381.2654113769531
+                    },
+                    "hp": [
+                        10.0,
+                        16.0,
+                        16.0,
+                        10.0
+                    ]
+                },
+                {
+                    "flying": false,
+                    "returning": false,
+                    "offset": 0.47998046875,
+                    "screen": {
+                        "x": 718.839111328125,
+                        "y": 381.2654113769531
+                    },
+                    "hp": [
+                        10.0,
+                        16.0,
+                        16.0,
+                        10.0
+                    ]
+                },
+                {
+                    "flying": false,
+                    "returning": false,
+                    "offset": 0.47998046875,
+                    "screen": {
+                        "x": 718.839111328125,
+                        "y": 381.2654113769531
+                    },
+                    "hp": [
+                        10.0,
+                        16.0,
+                        16.0,
+                        10.0
+                    ]
+                }
+            ]
+        }
+    ]
+}

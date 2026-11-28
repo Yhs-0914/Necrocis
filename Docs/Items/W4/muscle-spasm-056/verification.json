@@ -1,0 +1,121 @@
+{
+  "status": "PASS",
+  "dateKST": "2026-11-27",
+  "itemNumber": 56,
+  "id": "muscle_spasm",
+  "unity": "6000.3.9f1",
+  "dedicatedAssertions": 1347,
+  "fieldAssertions": 48,
+  "acquisitionOrders": 62,
+  "normalSlotRestores": 9,
+  "facingsPerLoadout": 8,
+  "nativeAttackIntervals": [
+    "off Q 0.5500, 0.5500, 0.5500, 0.5500, 0.5500",
+    "off W 0.7500, 0.7500, 0.7500, 0.7500",
+    "on Q 0.6875, 0.6875, 0.6875, 0.6875",
+    "on W 0.7500, 0.7500, 0.7500, 0.7500"
+  ],
+  "field": {
+    "baseline": {
+      "landedQ": 6,
+      "QIntervals": [
+        0.5499999999999994,
+        0.5500000000000007,
+        0.5499999999999998,
+        0.5499999999999998,
+        0.5499999999999998
+      ],
+      "frontEdge": 2.03,
+      "sideEdge": 1.03,
+      "nativeSlashSize": 1.899999976158142,
+      "targetEdgeDistances": [
+        1.149993896484375,
+        3.4199981689453125,
+        1.7299995422363281,
+        3.5
+      ],
+      "totalTargetHpLost": [
+        60,
+        0,
+        0,
+        0
+      ]
+    },
+    "equipped": {
+      "landedQ": 5,
+      "QIntervals": [
+        0.6875,
+        0.6875,
+        0.6875,
+        0.6875
+      ],
+      "frontEdge": 3.4509999999999996,
+      "sideEdge": 1.751,
+      "nativeSlashSize": 3.2300000190734863,
+      "targetEdgeDistances": [
+        1.149993896484375,
+        3.4199981689453125,
+        1.7299995422363281,
+        3.5
+      ],
+      "totalTargetHpLost": [
+        50,
+        50,
+        50,
+        0
+      ]
+    }
+  },
+  "cardLayout": {
+    "1920x1080": {
+      "lines": 2,
+      "leastSideMargin": 104.99996948242188
+    },
+    "1366x768": {
+      "lines": 2,
+      "leastSideMargin": 106.29873657226562
+    }
+  },
+  "regressionAssertions": {
+    "proliferation050": 872,
+    "sustained": 126,
+    "eye053": 3751,
+    "hub-runtime": 27,
+    "description": 356,
+    "rampage055": 715,
+    "overheat052": 542,
+    "beam-combat": 4642,
+    "itemReview": 122
+  },
+  "staticNumericDifferences": 0,
+  "hubDefaultDifferences": 0,
+  "fallbackDefaultDifferences": 0,
+  "approvedNumericFields": 64,
+  "assetChecks": 206,
+  "balanceMathChecks": 6216,
+  "parserChecks": 57,
+  "sourceSHA256": {
+    "Assets/Resources/AttackVisuals/basic_melee_slash.png": "3db4ae66d993f3c02b9c35ea8af190631f5ea874003dbc16ead07294b1dd0d70",
+    "Assets/_Project/Art/Generated/FinalBoss/FinalBossPlayerFallback.prefab": "5ec60dcc70ff9267e13e6a1cfa31ef0f9cefd9323b9462d990c9b4627f12777a",
+    "Assets/_Project/Art/Images/Item/Icon/muscle_spasm.png": "478fc71a3ddc8f8f54e8934e24e040f57ab400c0a10354b5d496f6ca60d1522d",
+    "Assets/_Project/Scenes/Hub.unity": "20bb765f4b76b9e8a52d1b79ae85e2536f659b1061f5d84de29b888fd6b29efb",
+    "Assets/_Project/Scripts/Gameplay/Items/ItemDefinition.cs": "26594c542345ec717c7b68c7ddeaaa1bac5d9a346d1ca93349a8849027717b91",
+    "Assets/_Project/Scripts/Gameplay/Items/ItemDescriptionReadModel.cs": "cd069c1c9b4f40866d898cb2409eded577c151671f35151c234658811e825355",
+    "Assets/_Project/Scripts/Gameplay/Player/Combat/PlayerAttack.ReadModel.cs": "fa6da9e2abe1e4697a40aa83dc968840d8b89d87176930b35abd16a0f0b3ad3d",
+    "Assets/_Project/Scripts/Gameplay/Player/Combat/PlayerAttack.cs": "a47614d27e31baec476d16fbe31b92256e0bb9e6e4448867bdc2f6ccc928a56d",
+    "Assets/_Project/Scripts/Gameplay/Player/Combat/PlayerAttackGeometry.cs": "32025a251b875af2434a75825b0f761d4a04633875b9f575dd5c0169ba9dde39",
+    "Tools/ItemBaselineUnity/MuscleSpasmFieldChecks.cs": "de4b5536a932fe4ff89fd2ed0c2e0273fae9d7ab92a74be7588c4551a228ef38",
+    "Tools/ItemBaselineUnity/MuscleSpasmItemChecks.cs": "f84f4b22beda1fce263ff54a892d47e6d70aa3cd16688a07b7ddda5223b4f430"
+  },
+  "artifactsSHA256": {
+    "1366x768/inventory.png": "84cd6f97b49a1b29276ddeeaa6660478cd0d1c59c71b07e52e7e0e4af7d41ab1",
+    "1366x768/selection.png": "062fd1a7c0b8b5780420eb1a0f3e69cde872e2d1e4e0a263644cf690167e80a8",
+    "1920x1080/inventory.png": "ff1193d2f2c75b36b0ba057bdce995cb39df90b58d8edefa32b0adb039884a45",
+    "1920x1080/selection.png": "114b2f78fee2a1ec4b5a43f72432e234e4c2ff9a6ca5080274c5c89f3618449a",
+    "baseline.mp4": "b0851492021e5964fb911437529684f6574de726ce51b3b0deb01fffe682bb6b",
+    "card.png": "5b3f1a417ea4901a79ada5dcfd107d62e9d7a1442e036f60be8f4e44d6852535",
+    "comparison.gif": "c5161dea38e262c9e2c26abfe856c45026746cf9bb883145a5b0d1d173d6e228",
+    "equipped.mp4": "23a05464b736fd5e0800152958e8a4bff2e429e80957fe7a79d1a5b5a3b2c804"
+  },
+  "consoleErrors": []
+}

@@ -72,11 +72,9 @@ namespace Necrocis
             }finally{installing=false;}
         }
 
-        public void InstallHud(bool forcePickupNotifier = false)
+        public void InstallHud()
         {
             InstallGameplay();
-            var items = GetComponent<PlayerItemManager>();
-            if (forcePickupNotifier || items.PickupNotificationsEnabled) Ensure<PlayerItemPickupNotifier>();
             Ensure<PlayerItemInventoryUI>();
             Ensure<ExpBarUI>(); Ensure<PlayerHeartUI>();
             deathScreen = Ensure<PlayerDeathScreen>();

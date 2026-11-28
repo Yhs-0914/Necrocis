@@ -1,0 +1,126 @@
+{
+  "dateKST": "2026-11-19",
+  "status": "PASS",
+  "scope": "031–033 shield family",
+  "contract": {
+    "tiers": [
+      {
+        "number": 31,
+        "id": "clot_membrane",
+        "capacity": 1,
+        "rechargeSeconds": 28
+      },
+      {
+        "number": 32,
+        "id": "platelet_membrane",
+        "capacity": 1,
+        "rechargeSeconds": 20
+      },
+      {
+        "number": 33,
+        "id": "aggregated_platelets",
+        "capacity": 2,
+        "rechargeSeconds": 20
+      }
+    ],
+    "firstAcquisition": "Full immediately",
+    "recharge": "Only complete depletion starts the scaled-time deadline. Partial balances and hits while empty do not restart it.",
+    "hitPriority": "Recharge due first; invulnerability blocks incoming hits, otherwise incoming multipliers including 25% exoskeleton, then shield, source-specific HP settlement, then reflect 75% of actual HP loss.",
+    "upgrade": "Settle a due recharge using the outgoing stage first. Carry remaining balance unchanged. While empty carry min(previous wait, new period).",
+    "save": "Existing per-item shield and remaining game seconds fields; select highest tier and its row; restore before acquisition observers.",
+    "visual": "Original Notion icons, shared outline material and membrane sprite. Fade with remaining fraction, hide both on depletion/removal, reuse renderers on recharge."
+  },
+  "catalogCount": 86,
+  "unchangedExistingCatalogRows": 83,
+  "newIds": [
+    "clot_membrane",
+    "aggregated_platelets"
+  ],
+  "updatedExistingId": "platelet_membrane",
+  "headlessAssertions": 1055,
+  "graphicAssertions": 1100,
+  "tierOrders": 6,
+  "shieldArmorReflectionOrders": 18,
+  "legacySaveOrders": 6,
+  "realSessionRestores": 6,
+  "headlessTiming": [
+    "clot_membrane: due 28.000000000s, last empty 27.750000000s, first charged 28.000000000s",
+    "platelet_membrane: due 20.000000000s, last empty 19.750000000s, first charged 20.000000000s",
+    "aggregated_platelets: due 20.000000000s, last empty 19.750000000s, first charged 20.000000000s"
+  ],
+  "graphicalTiming": [
+    "clot_membrane: due 28.000000000s, last empty 27.750000000s, first charged 28.000000000s",
+    "platelet_membrane: due 20.000000000s, last empty 19.750000000s, first charged 20.000000000s",
+    "aggregated_platelets: due 20.000000000s, last empty 19.750000000s, first charged 20.000000000s"
+  ],
+  "headlessRuns": 21,
+  "graphicsRuns": 1,
+  "compileErrors": 0,
+  "managedExceptions": 0,
+  "collectedConsoleErrors": 0,
+  "knownHubDifference": {
+    "field": "overheatExplosionRadius",
+    "codeDefault": 4.0,
+    "hubRuntime": 2.5,
+    "fallbackAsset": 4.0
+  },
+  "captures": 14,
+  "fullEncounterPlaytest": false,
+  "checks": {
+    "acid.json": 17023,
+    "beam-combat.json": 4642,
+    "beam-tiers.json": 10312,
+    "bleed.json": 784,
+    "description.json": 332,
+    "health.json": 1156,
+    "hub-runtime.json": 27,
+    "piercing-combat.json": 874,
+    "piercing-tiers.json": 1398,
+    "poison.json": 6006,
+    "reflection.json": 576,
+    "repeatable.json": 2818,
+    "shield.json": 1055,
+    "slow.json": 13780,
+    "split-combat.json": 1900,
+    "split-pool.json": "PASS",
+    "split-tiers.json": 41988,
+    "sustained.json": 126,
+    "wall.json": 1505
+  },
+  "files": {
+    "RESULTS.md": "bbbd1e9512e3f0e747e6aee3da1d793b64737de7f0bdcb6c2ce6585e8a0d6618",
+    "run.mjs": "1dbf377a66a9063f49e8b7b5583d49f0f0bc3b8fe9022d4d8aecbdb97341f372",
+    "contract.json": "8e6860821e95e442b5bc1ca156b1d866f67d4835fac5bf10aaa58eecb5e3852b",
+    "icons.json": "b8dbf0dca7c8771cbbe36a42b4bb190ab2814de10da2b188bf578137329e2d3d",
+    "scope.json": "03f16c2931834b8174f624a30c06e843d77ce38481a4cc0abe3690bb58b5d5c7",
+    "baseline.json": "7a2da210d8f8b12523f1bc5a20de6680eea7b8188c6a574f4d3c70668ec52166",
+    "supplemental.json": "cc645f815759b8702e1ca56a31f411ed179acb07fdbc825df9eee062285a1da8",
+    "final/unity-run-summary.json": "eac4fe70d0a3122521637a33f1d4ce918be92f011ac0625e3ba76fd674977a9d",
+    "final/hub-runtime.json": "e16a3b543aee8a0afbe8de2db5e99996a961e4b5948d6c95743d92783bbffb27",
+    "final/shield.json": "abe70b45ea7239b57075358c774fef66a798bc219fe06bc60cb8509643c6e16e",
+    "final/reflection.json": "ca242c957932f91c1d3d055e615abed72a8cc5ca71c08c0b04ebf38334cb1cb9",
+    "images/shield.json": "74b3a5b6c080f4bb437dd637ccb76fc641d152e1da937342335ec19c13fb9cde",
+    "images/inspection.json": "353a5943067ab218847cd793ba692a7e30ec71834fd5758a2928469a5abb5c8c",
+    "images/unity-run-summary.json": "5e9a16718037cb3c9396be6af7f544dffd7f191a13c599fd277c6d2b220d960b",
+    "images/before.png": "932620f18d448792a2e48cd50c71bec4ce3a748881b7d2f5ed3a69f604aaaff1",
+    "images/tier1-full.png": "5a3b57bf9ec3ad91419bfe597dcafd63b3b32cd71bcfb7b37dfe2c3dbd240e62",
+    "images/tier1-half.png": "5373942c4b276bee334a1941bdfebe0282b2fd5f259cdce071999bb25d044ed9",
+    "images/tier1-empty.png": "932620f18d448792a2e48cd50c71bec4ce3a748881b7d2f5ed3a69f604aaaff1",
+    "images/tier1-recharged.png": "5a3b57bf9ec3ad91419bfe597dcafd63b3b32cd71bcfb7b37dfe2c3dbd240e62",
+    "images/tier2-full.png": "5a3b57bf9ec3ad91419bfe597dcafd63b3b32cd71bcfb7b37dfe2c3dbd240e62",
+    "images/tier2-half.png": "5373942c4b276bee334a1941bdfebe0282b2fd5f259cdce071999bb25d044ed9",
+    "images/tier2-empty.png": "932620f18d448792a2e48cd50c71bec4ce3a748881b7d2f5ed3a69f604aaaff1",
+    "images/tier2-recharged.png": "5a3b57bf9ec3ad91419bfe597dcafd63b3b32cd71bcfb7b37dfe2c3dbd240e62",
+    "images/tier3-full.png": "5a3b57bf9ec3ad91419bfe597dcafd63b3b32cd71bcfb7b37dfe2c3dbd240e62",
+    "images/tier3-half.png": "5373942c4b276bee334a1941bdfebe0282b2fd5f259cdce071999bb25d044ed9",
+    "images/tier3-empty.png": "932620f18d448792a2e48cd50c71bec4ce3a748881b7d2f5ed3a69f604aaaff1",
+    "images/tier3-recharged.png": "5a3b57bf9ec3ad91419bfe597dcafd63b3b32cd71bcfb7b37dfe2c3dbd240e62",
+    "images/item-icons.png": "b060a73ff3ccaabbf360f61fee428a3d20ec5b35e418d3bd00f7845247c193ac",
+    "../../IMPLEMENTATION_DIRECTION_2026-11-15.md": "7e0899373c2bad24c101d92c7090fdb0f67f24eb91e97c2ca88bb3a9367c73c9",
+    "../../ITEM_CODE_STRUCTURE_AND_ROLLOUT_2026-11-15.md": "44d43e973d7ed080397ff934a5e723af9ea38c01ad122f7c6c09c5e7bd8bae23",
+    "../../ITEM_INTERACTION_DESIGN_2026-11-15.md": "0c3deafcca78dfda63ce2692076e235a01f85a248a7038815fcfad91a47c4644",
+    "../../ITEM_REVIEW_2026-11-15.md": "dd0d158885f3109720deb9d7459596ea57c5514e95b6b507695164eacd379077",
+    "../../ATTACK_VISUAL_PLAN_2026-11-16.md": "78f58fe34bc830249ebc5fd56d0bd2c1edee365964471a885855924ebd447547"
+  },
+  "localLinksChecked": 99
+}

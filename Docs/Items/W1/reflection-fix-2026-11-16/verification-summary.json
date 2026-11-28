@@ -1,0 +1,131 @@
+{
+  "dateKST": "2026-11-16",
+  "status": "PASS",
+  "errors": [],
+  "userDecision": "Reflect75% of committed actual player HP loss after mitigation/shield/fractional ledger settlement",
+  "resolvedIssue": "E05",
+  "canonicalDescriptionAndRatioUnchanged": true,
+  "autoDescriptionAligned": true,
+  "order": [
+    "incoming damage modifiers",
+    "shield absorption",
+    "source-specific fractional HP settlement",
+    "committed actual HP loss ×0.75 reflection"
+  ],
+  "preFix": {
+    "status": "FAIL",
+    "assertionsBeforeFailure": 14,
+    "failure": "System.InvalidOperationException: quarter-HP step 1 reflected amount expected=0 actual=0.1875",
+    "evidence": "before-runtime.json"
+  },
+  "tests": {
+    "reflectionAssertions": 576,
+    "reflectionScenarioGroups": 23,
+    "recordedHits": 64,
+    "acquisitionOrders": 6,
+    "healthUIAssertions": 1156,
+    "existingItemAssertions": 120,
+    "repeatableW1Assertions": 2818,
+    "descriptionAndHPBoundaryAssertions": 332,
+    "campaignAssertions": 433,
+    "unityCompileErrors": 0,
+    "managedExceptions": 0,
+    "consoleErrors": 0
+  },
+  "production": {
+    "baselineFileCount": 3160,
+    "unchangedBaselineFiles": 3156,
+    "changed": [
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemTimedModifiers.cs",
+        "before": "5e9d13fcd2d5c44f2a0a804b394b88ee4d394a721b29dafe2b35d6d6f0ea20ac",
+        "after": "c7c9d7a7b306838f918d2ed6bc6be68614a30cf8bb8a6e230186d12222a14678"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Items/ItemDescriptionReadModel.cs",
+        "before": "fddf8d242cdb673007ac91155739954bbd838432400bb4d878de2bc0736c7099",
+        "after": "7041cebfefe2e3fd4714e42857571e1aa2598ded21942cc98cb482ec1561bb0a"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.cs",
+        "before": "6c745f714dfb780a4052e8c73bbedcdec0187d80a1f38a040b8a2b2bebe3f70b",
+        "after": "34ff3cd97cb0d4bb9e7dd35c3902e6c6cd83361793b24439fff6493c2c48d3c6"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Player/Runtime/PlayerDamageCoordinator.cs",
+        "before": "3361c2296148ecfeffb766c9f70f752f3d62beac06803ba291cf71503ee06146",
+        "after": "e5b567bdd772022580e3e6769f4692c25a01d055da4cb4eb810d620d66c7974a"
+      }
+    ],
+    "added": [
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemDamageReflection.cs",
+        "sha256": "92c316fbfd101f777ff266edb0ff647ea8eb786561730494194cecfc59ecebfa"
+      },
+      {
+        "file": "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemDamageReflection.cs.meta",
+        "sha256": "d23426b3aefd962013fb20e9754936a3c0325988994c9c462a3b89613a49ff7c"
+      }
+    ],
+    "testedAssetMismatches": [],
+    "unrelatedScenesPrefabsArtSaveSchemaUnchanged": true
+  },
+  "engineErrorLines": [
+    {
+      "run": "reflection",
+      "message": "[Licensing::Module] Error: Access token is unavailable; failed to update"
+    },
+    {
+      "run": "health",
+      "message": "[Licensing::Module] Error: Access token is unavailable; failed to update"
+    },
+    {
+      "run": "items",
+      "message": "[Licensing::Module] Error: Access token is unavailable; failed to update"
+    },
+    {
+      "run": "repeatable",
+      "message": "[Licensing::Module] Error: Access token is unavailable; failed to update"
+    },
+    {
+      "run": "description",
+      "message": "[Licensing::Module] Error: Access token is unavailable; failed to update"
+    },
+    {
+      "run": "campaign",
+      "message": "[Licensing::Module] Error: Access token is unavailable; failed to update"
+    }
+  ],
+  "headless": true,
+  "visualQA": false,
+  "limitations": [
+    "ActualHub damage requests, not physics-contact or full combat visual tests",
+    "Sequential hits end protection in test; invincibility separately checked",
+    "Shield seeded via valid savedstate;20-second regeneration timer not rerun",
+    "Terminal damage uses actual stats/items/coordinator, with death presentation temporarily disconnected"
+  ],
+  "independentReview": "PASS: production lifetime/order review and runtime/test evidence review; no outstanding actionable findings",
+  "localDocumentLinksChecked": 42,
+  "toolHashes": {
+    "ReflectionDamageChecks.cs": {
+      "source": "afbeeb360d61d5ec1af66d61397bacdebb84f8ae8879c14ae4a198356dcbde03",
+      "tested": "afbeeb360d61d5ec1af66d61397bacdebb84f8ae8879c14ae4a198356dcbde03"
+    },
+    "HealthHeartUnitChecks.cs": {
+      "source": "e1b46d85ed2248de83f7f6c69fbe7382bbabe91e85053653747a4eeff5a15f79",
+      "tested": "e1b46d85ed2248de83f7f6c69fbe7382bbabe91e85053653747a4eeff5a15f79"
+    }
+  },
+  "artifacts": {
+    "RESULTS.md": "485a824dbfdbb52ee545d25eeeaede12f68a932c525b9fe9c9badf842db6cc73",
+    "before-runtime.json": "cb47b76fcdcf01555d7ef343894aac7979a61d0926601a10a15d6ccd6280e1e2",
+    "reflection-runtime.json": "fc1bffd968168f7547ccfe0e17ade437ce4886881d65ce8557a4866634b575c6",
+    "health-runtime.json": "fc9299b487b9f3cb0b2768465705ebdaea084ad31e996f5e35c47917346cdf60",
+    "repeatable-runtime.json": "5158d296ec062f714f162580d61988f59ece4f7ec38a7db804c0d3aaf5dbddd7",
+    "description-runtime.json": "442c6388d3ce86d850be7db6bffe1fabecfd31a8cbc8e7e098739d9798830e5a",
+    "items-checks.txt": "c2186a8f2c418da2738bac427aae9bf4fb36063c3a4801c07cb4d2d2af4f755d",
+    "campaign-checks.txt": "50497251611768c5dc1ebc13d599d57146eb5fb0e554e71250027089c9ff55ab",
+    "unity-run-summary.json": "ea12f737c7647e848362a0c8e3bae4253c6dedd49de9eafb54da650aa338fb78",
+    "HealthHeartUnitChecks.before.cs.txt": "a9e8ac19027fb202218a69b4cc57bdda92a2a1b1ef8c157ab2c826e760a9f1e2"
+  }
+}

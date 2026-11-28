@@ -1,0 +1,10 @@
+FAIL: 197/206 serialized asset assertions, including all 24 region orders.
+FAIL: Assets/_Project/Scenes/Hub.unity/doubleShotDamageMultiplier: actual=0.75, expected=0.7
+FAIL: Assets/_Project/Scenes/Hub.unity/tripleShotDamageMultiplier: actual=0.55, expected=0.5
+FAIL: Assets/_Project/Scenes/Hub.unity/recoveryFactorInterval: actual=30, expected=45
+FAIL: Assets/_Project/Scenes/Hub.unity/splitRegenerationReviveHealth: actual=2, expected=4
+FAIL: Assets/_Project/Scenes/Hub.unity/rampageMaxAttackBonus: actual=2, expected=3
+FAIL: Assets/_Project/Scenes/Hub.unity/decayOrganMaxAttackBonus: actual=2, expected=6
+FAIL: Assets/_Project/Scenes/Hub.unity/forbiddenGrowthMaxHealthPenalty: actual=3, expected=2
+FAIL: Assets/_Project/Scenes/Hub.unity/forbiddenGrowthFlatAttackBonus: actual=2, expected=3
+FAIL: Assets/_Project/Scenes/Hub.unity/decayOrganSecondsPerAttackBonus: actual=180, expected=90

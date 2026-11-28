@@ -1,0 +1,7 @@
+{
+  "components": 2,
+  "numericComparisons": 376,
+  "mismatches": [],
+  "staticAndUnityObjectValuesAgree": true,
+  "scope": "Numbers loaded in actual Hub and fallback asset versus static audit; not a combat outcome assertion."
+}

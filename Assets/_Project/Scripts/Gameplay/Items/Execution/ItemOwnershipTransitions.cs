@@ -13,9 +13,6 @@ namespace Necrocis
         internal ItemOwnershipTransitions(IItemCombatHost host){this.host=host;}
         public bool IsPersistentRuntimeOwned(string id)
         {
-            if(string.Equals(id,RecoveryFactorId,StringComparison.OrdinalIgnoreCase))return hasRecoveryFactorItem;
-            if(string.Equals(id,PlateletMembraneId,StringComparison.OrdinalIgnoreCase))return hasPlateletMembraneItem;
-            if(string.Equals(id,DecayOrganId,StringComparison.OrdinalIgnoreCase))return hasDecayOrganItem;
             if(string.Equals(id,BloodContractId,StringComparison.OrdinalIgnoreCase))return hasBloodContractItem;
             if(string.Equals(id,SplitRegenerationId,StringComparison.OrdinalIgnoreCase))return hasSplitRegenerationItem;
             return false;
@@ -24,8 +21,8 @@ namespace Necrocis
         public bool hasAnyCachedItems { get; private set; }
         public bool hasPersistentStatItems { get; private set; }
         public bool hasDefensiveUpdateItems { get; private set; }
-        public bool hasPlateletMembraneItem { get; private set; }
-        public bool hasRecoveryFactorItem { get; private set; }
+        public bool hasPlateletMembraneItem => timed.shieldRuntime.Stage != null;
+        public bool hasRecoveryFactorItem => timed.recoveryRuntime.Stage != null;
         public bool hasBioBarrierItem { get; private set; }
         public bool hasSplitRegenerationItem { get; private set; }
         public bool hasBloodContractItem { get; private set; }
@@ -51,25 +48,69 @@ namespace Necrocis
         public bool hasGrotesqueGrowthItem { get; private set; }
         public bool hasMutationRampageItem { get; private set; }
         public bool hasFrenzyHormoneItem { get; private set; }
-        public bool hasDecayStateItems { get; private set; }
         public bool hasOverheatedOrganItem { get; private set; }
-        public bool hasBioResonanceItem { get; private set; }
         public bool hasUnstableCoreItem { get; private set; }
         internal readonly HashSet<string> acquiredItemIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
         public bool HasHomingCell => HasItem(HomingCellId);
         public bool HasRefluxOrgan => HasItem(RefluxOrganId);
-        public bool HasPiercingMucus => HasItem(PiercingMucusId);
+        public bool HasPiercingMucus => PiercingDefinition != null;
+        public PiercingItemCatalog.Definition PiercingDefinition
+        {
+            get
+            {
+                for (int i = PiercingItemCatalog.Items.Count - 1; i >= 0; i--)
+                {
+                    var definition = PiercingItemCatalog.Items[i];
+                    if (HasItem(definition.Id)) return definition;
+                }
+                return null;
+            }
+        }
         public bool HasLaryngealNerve => HasItem(LaryngealNerveId);
-        public bool HasBeamOrgan => HasItem(BeamOrganId);
-        public bool HasSplitTissue => HasItem(SplitTissueId);
+        public bool HasBeamOrgan => BeamDefinition != null;
+        public BeamItemCatalog.Definition BeamDefinition
+        {
+            get
+            {
+                BeamItemCatalog.Definition highest = null;
+                foreach (var definition in BeamItemCatalog.Items)
+                    if (HasItem(definition.Id) && BeamItemCatalog.IsHigher(definition, highest)) highest = definition;
+                return highest;
+            }
+        }
+        public bool HasSplitTissue => SplitDefinition != null;
+        public SplitItemCatalog.Definition SplitDefinition
+        {
+            get
+            {
+                SplitItemCatalog.Definition highest = null;
+                foreach (var definition in SplitItemCatalog.Items)
+                    if (HasItem(definition.Id) && SplitItemCatalog.IsHigher(definition, highest)) highest = definition;
+                return highest;
+            }
+        }
         public bool HasExplosiveBloodCell => HasItem(ExplosiveBloodCellId);
-        public bool HasAcidicRupture => HasItem(AcidicRuptureId);
+        public bool HasAcidicRupture => AcidDefinition != null;
+        public AcidItemCatalog.Definition AcidDefinition
+        {
+            get
+            {
+                AcidItemCatalog.Definition highest = null;
+                foreach (var definition in AcidItemCatalog.Items)
+                    if (HasItem(definition.Id) && (highest == null || definition.Tier > highest.Tier)) highest = definition;
+                return highest;
+            }
+        }
         public bool HasPulseBullet => HasItem(PulseBulletId);
-        public bool HasVascularReflection => HasItem(VascularReflectionId);
-        public bool HasToxicMucosa => HasItem(ToxicMucosaId);
-        public bool HasFreezingNerve => HasItem(FreezingNerveId);
-        public bool HasHemorrhageOrgan => HasItem(HemorrhageOrganId);
+        public bool HasVascularReflection => WallReflection != null;
+        public WallReflectionCatalog.Definition WallReflection { get; private set; }
+        public bool HasToxicMucosa => PoisonDefinition != null;
+        public PoisonItemCatalog.Definition PoisonDefinition { get; private set; }
+        public bool HasFreezingNerve => SlowDefinition != null;
+        public SlowItemCatalog.Definition SlowDefinition { get; private set; }
+        public bool HasHemorrhageOrgan => BleedDefinition != null;
+        public BleedItemCatalog.Definition BleedDefinition { get; private set; }
         public bool HasOverheatedOrgan => HasItem(OverheatedOrganId);
         public bool HasMutantEye => HasItem(MutantEyeId);
         public bool HasOrganTentacle => HasItem(OrganTentacleId);
@@ -89,8 +130,8 @@ namespace Necrocis
         public bool HasSeveranceReflex => HasItem(SeveranceReflexId);
         public bool HasBioGamble => HasItem(BioGambleId);
         public bool HasExoskeleton => HasItem(ExoskeletonId);
-        public bool HasPlateletMembrane => HasItem(PlateletMembraneId);
-        public bool HasRecoveryFactor => HasItem(RecoveryFactorId);
+        public bool HasPlateletMembrane => hasPlateletMembraneItem;
+        public bool HasRecoveryFactor => hasRecoveryFactorItem;
         public bool HasReflectiveSkin => HasItem(ReflectiveSkinId);
         public bool HasBioBarrier => HasItem(BioBarrierId);
         public bool HasSplitRegeneration => HasItem(SplitRegenerationId);
@@ -128,7 +169,6 @@ namespace Necrocis
             }
 
             RebuildItemCache();
-            if (acquiredItem.ItemId == RecoveryFactorId) timed.recoveryRuntime.Schedule(Time.time, settings.recoveryFactorInterval);
         }
 
         public void HandleItemRemoved(PlayerItemManager _, PlayerItemManager.AcquiredPlayerItem removedItem)
@@ -148,7 +188,19 @@ namespace Necrocis
         {
             acquiredItemIds.Clear();itemCacheInitialized=true;
             host.CopyItemIdsTo(acquiredItemIds);
+            SlowDefinition = (SlowItemCatalog.Definition)ItemTierCatalog.FindHighest(SlowItemCatalog.FamilyId, acquiredItemIds);
+            BleedDefinition = (BleedItemCatalog.Definition)ItemTierCatalog.FindHighest(BleedItemCatalog.FamilyId, acquiredItemIds);
+            PoisonDefinition = (PoisonItemCatalog.Definition)ItemTierCatalog.FindHighest(PoisonItemCatalog.FamilyId, acquiredItemIds);
+            WallReflection = (WallReflectionCatalog.Definition)ItemTierCatalog.FindHighest(WallReflectionCatalog.FamilyId, acquiredItemIds);
+            var recovery = (RecoveryItemCatalog.Definition)ItemTierCatalog.FindHighest(RecoveryItemCatalog.FamilyId, acquiredItemIds);
+            var restoring = recovery == null ? null : host.TakeRestoringItemState(recovery.Id);
+            if (recovery != null && timed.recoveryRuntime.Stage != null && timed.recoveryRuntime.Stage != recovery && restoring == null)
+                host.SyncCombatRecovery();
+            timed.recoveryRuntime.SetStage(recovery, Time.timeAsDouble, restoring);
+            var shield = (ShieldItemCatalog.Definition)ItemTierCatalog.FindHighest(ShieldItemCatalog.FamilyId, acquiredItemIds);
+            bool shieldChanged = timed.shieldRuntime.SetStage(shield, Time.timeAsDouble, shield == null ? null : host.TakeRestoringItemState(shield.Id));
             RefreshItemRuntimeFlags();
+            if (shieldChanged) host.UpdatePlateletMembraneOutline();
         }
 
         public void EnsureActiveForInventoryChange()
@@ -176,18 +228,30 @@ namespace Necrocis
                 || HasCachedItem(ImperfectRegenerationId)
                 || HasCachedItem(ExoskeletonId);
 
-            hasPlateletMembraneItem = HasCachedItem(PlateletMembraneId);
-            hasRecoveryFactorItem = HasCachedItem(RecoveryFactorId);
             hasBioBarrierItem = HasCachedItem(BioBarrierId);
             hasSplitRegenerationItem = HasCachedItem(SplitRegenerationId);
 
             hasBloodContractItem = HasCachedItem(BloodContractId);
             hasSeveranceReflexItem = HasCachedItem(SeveranceReflexId);
+            if (hasSeveranceReflexItem && host.TakeRestoringItemState(SeveranceReflexId) is SavedItemStateData savedReflex)
+                timed.severance.Restore(Time.timeAsDouble, savedReflex.severanceReflexSecondsRemaining, host.Settings.severanceReflexDuration);
             hasRampageBloodFlowItem = HasCachedItem(RampageBloodFlowId);
+            var savedRampage = hasRampageBloodFlowItem ? host.TakeRestoringItemState(RampageBloodFlowId) : null;
+            if (savedRampage != null)
+                timed.rampage.Restore(savedRampage, host.Settings.rampageMoveSecondsPerBonus, host.Settings.rampageIdleSecondsPerDecay, host.Settings.rampageMaxAttackBonus);
+            if (!hasRampageBloodFlowItem) timed.rampage.Clear();
+            host.TrackRampageWalking(hasRampageBloodFlowItem);
             hasDecayOrganItem = HasCachedItem(DecayOrganId);
+            timed.SyncDecayOwnership(hasDecayOrganItem ? host.TakeRestoringItemState(DecayOrganId) : null);
             hasRuptureMuscleItem = HasCachedItem(RuptureMuscleId);
+            timed.SyncRuptureOwnership(hasRuptureMuscleItem ? host.TakeRestoringItemState(RuptureMuscleId) : null);
             hasImperfectRegenItem = HasCachedItem(ImperfectRegenerationId);
+            if (!hasImperfectRegenItem) timed.imperfectRegen.Clear();
+            else if (host.TakeRestoringItemState(ImperfectRegenerationId) is SavedItemStateData savedRegen)
+                timed.RestoreImperfectRegen(savedRegen);
             hasOrganTentacleItem = HasCachedItem(OrganTentacleId);
+            timed.tentacleClock.SetOwned(hasOrganTentacleItem, Time.timeAsDouble, host.Settings.organTentacleAutoAttackInterval,
+                hasOrganTentacleItem ? host.TakeRestoringItemState(OrganTentacleId) : null);
 
             hasSporeColonyItem = HasCachedItem(SporeColonyId);
             hasBloodDroneItem = HasCachedItem(BloodDroneId);
@@ -205,8 +269,13 @@ namespace Necrocis
             hasFrenzyHormoneItem = HasCachedItem(FrenzyHormoneId);
 
             hasOverheatedOrganItem = HasCachedItem(OverheatedOrganId);
-            hasBioResonanceItem = HasCachedItem(BioResonanceId);
+            var savedHeat = hasOverheatedOrganItem ? host.TakeRestoringItemState(OverheatedOrganId) : null;
+            if (savedHeat != null)
+                timed.overheatRuntime.Restore(savedHeat, Time.timeAsDouble, host.Settings.overheatStackWindow, host.Settings.overheatMaxStacks);
             hasUnstableCoreItem = HasCachedItem(UnstableCoreId);
+            if (hasUnstableCoreItem)
+                timed.unstableCore.Acquire(Time.timeAsDouble, host.Settings.unstableCoreMinAttackRatio,
+                    host.Settings.unstableCoreMaxAttackRatio, host.Settings.unstableCoreRerollInterval, host.TakeRestoringItemState(UnstableCoreId));
 
             RefreshDerivedUpdateFlags();
             timed.SyncPersistentStatModifiers();
@@ -222,7 +291,7 @@ namespace Necrocis
                 || hasRecoveryFactorItem
                 || hasBioBarrierItem
                 || hasSplitRegenerationItem;
-            hasMovementTrackingItems = hasRampageBloodFlowItem || hasBioBarrierItem;
+            hasMovementTrackingItems = hasBioBarrierItem;
             hasBioCompanionUpdateItems =
                 hasSporeColonyItem
                 || hasBloodDroneItem
@@ -242,24 +311,18 @@ namespace Necrocis
                 || timed.grotesqueGrowthModifierApplied
                 || timed.mutationRampageModifierApplied
                 || timed.frenzyHormoneModifierApplied;
-            hasDecayStateItems = hasOverheatedOrganItem || hasBioResonanceItem || attack.resonanceStatesByEnemyId.Count > 0 || attack.overheatStacks > 0;
         }
 
         public void ResetInactiveItemRuntimeState()
         {
+            attack.Acid.SyncOwnership();
             float now = Time.time;
             foreach(var runtime in timed.PersistentRuntimes.Values)
                 if(IsPersistentRuntimeOwned(runtime.ItemId))runtime.OnAcquire(now,timed.PersistentSettings);
 
             if (!hasPlateletMembraneItem)
             {
-                timed.shieldRuntime.OnRemove(now,timed.PersistentSettings);
                 host.ClearPlateletMembraneOutline();
-            }
-
-            if (!hasRecoveryFactorItem)
-            {
-                timed.recoveryRuntime.OnRemove(now,timed.PersistentSettings);
             }
 
             if (!hasBioBarrierItem)
@@ -279,10 +342,6 @@ namespace Necrocis
                     host.Recipient.RemoveModifiersFromSource(host.ModifierSource);
             }
 
-            if (!hasSeveranceReflexItem)
-            {
-                timed.severanceReflexBuffUntil = float.NegativeInfinity;
-            }
 
             if (!hasMovementTrackingItems)
             {
@@ -291,31 +350,6 @@ namespace Necrocis
                 timed.movementIntensity = 0f;
             }
 
-            if (!hasRampageBloodFlowItem)
-            {
-                timed.rampageMoveAccumulatedTime = 0f;
-                timed.rampageIdleAccumulatedTime = 0f;
-                timed.rampageAttackBonus = 0;
-            }
-
-            if (!hasDecayOrganItem)
-            {
-                timed.decayRuntime.OnRemove(now,timed.PersistentSettings);
-            }
-
-            if (!hasRuptureMuscleItem)
-            {
-                timed.ruptureMuscleStacks = 0f;
-                timed.ruptureMuscleLastAttackTime = float.NegativeInfinity;
-                timed.ApplyRuptureMovePenalty(0f);
-            }
-
-            if (!hasImperfectRegenItem)
-            {
-                timed.imperfectRegenPendingHeal = 0f;
-                timed.imperfectRegenHealReadyTime = float.PositiveInfinity;
-                timed.imperfectRegenCooldownUntil = float.NegativeInfinity;
-            }
 
             if (!hasSporeColonyItem)
             {
@@ -381,28 +415,10 @@ namespace Necrocis
                 timed.frenzyHormoneCooldownUntil = float.NegativeInfinity;
             }
 
-            if (!hasOverheatedOrganItem)
-            {
-                attack.overheatStacks = 0;
-                attack.overheatLastAttackTime = float.NegativeInfinity;
-                attack.overheatNextDecayTime = float.PositiveInfinity;
-            }
+            if (!hasOverheatedOrganItem) timed.overheatRuntime.Clear();
 
-            if (!hasBioResonanceItem)
-            {
-                attack.resonanceStatesByEnemyId.Clear();
-            }
-
-            if (!hasUnstableCoreItem)
-            {
-                attack.unstableCoreCurrentMultiplier = 1f;
-                attack.unstableCoreInitialized = false;
-                attack.unstableCoreNextRerollTime = 0f;
-                if (host.UnstableCoreOverlay != null)
-                {
-                    host.UnstableCoreOverlay.enabled = false;
-                }
-            }
+            if (!hasUnstableCoreItem && host.UnstableCoreOverlay != null)
+                host.UnstableCoreOverlay.enabled = false;
         }
 
         public void SleepIfInventoryEmpty()

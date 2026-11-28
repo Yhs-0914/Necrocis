@@ -1,0 +1,26 @@
+{
+  "editor": "/Applications/Unity/Hub/Editor/6000.3.9f1/Unity.app/Contents/MacOS/Unity",
+  "project": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+  "published": true,
+  "checks": [
+    {
+      "name": "bleed",
+      "method": "NecrocisEditor.BleedItemChecks.Run",
+      "args": [
+        "-batchmode",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.BleedItemChecks.Run",
+        "-bleedReport",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/bleed-028-030/images/bleed.json",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/bleed-028-030/images/unity-bleed.log",
+        "-bleedPublished"
+      ],
+      "exitCode": 0,
+      "compileErrors": [],
+      "exceptions": []
+    }
+  ]
+}

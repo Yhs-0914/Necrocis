@@ -1,0 +1,51 @@
+[
+  {
+    "name": "node-tests",
+    "cmd": "node",
+    "args": [
+      "--test",
+      "Tools/ItemBaselineChecks/audit.test.mjs"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "assets",
+    "cmd": "uv",
+    "args": [
+      "run",
+      "--no-project",
+      "--with",
+      "PyYAML==6.0.3",
+      "--python",
+      "3.10",
+      "Tools/BalanceChecks/validate_assets.py",
+      "--output-dir",
+      "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/sustained-beam-2026-11-17/math-assets"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "math-build",
+    "cmd": "dotnet",
+    "args": [
+      "build",
+      "Tools/BalanceChecks/BalanceChecks.csproj",
+      "--nologo"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "math",
+    "cmd": "dotnet",
+    "args": [
+      "run",
+      "--no-build",
+      "--project",
+      "Tools/BalanceChecks/BalanceChecks.csproj",
+      "--",
+      "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/sustained-beam-2026-11-17/math-assets/validation_inputs.json",
+      "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/sustained-beam-2026-11-17/math-assets/math_checks.json"
+    ],
+    "exit": 0
+  }
+]

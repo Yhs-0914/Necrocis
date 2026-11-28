@@ -1,0 +1,28 @@
+{
+    "status": "PASS",
+    "failure": "",
+    "unityVersion": "6000.3.9f1",
+    "projectRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+    "saveRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first/tmp/refluxBefore-saves-77b242eda92644e18f2b96eb8093ac42",
+    "menuFrame": 6,
+    "hubFrame": 4882,
+    "finalFrame": 4912,
+    "checks": [
+        "actual MainMenu scene is active",
+        "fresh isolated save has no continue slot",
+        "New Game opens difficulty selection",
+        "Hub advances at least 30 frames",
+        "exactly one active player",
+        "Normal session restoration completed",
+        "acquire reflux_organ None"
+    ],
+    "consoleErrors": [],
+    "captures": [],
+    "repeated": [
+        100.0
+    ],
+    "fresh": [
+        60.000003814697269
+    ],
+    "immediateRepeatHits": 0
+}

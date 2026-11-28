@@ -14,7 +14,6 @@ namespace Necrocis
         internal const string BioSummonPoolName = "PlayerItem.BioSummon";
         internal const string OverheatedOrganEffectPath = "ItemEffects/overheated_organ_effect";
         internal const string OrganTentacleEffectPath = "ItemEffects/organ_tentacle_effect";
-        internal const string PlateletMembraneEffectPath = "ItemEffects/platelet_membrane_effect";
         internal const string InfectedHostEffectPath = "ItemEffects/infected_host_effect";
         internal const string SporeColonyEffectPath = "ItemEffects/spore_colony_effect";
         internal const string BloodDroneEffectPath = "ItemEffects/blood_drone_effect";

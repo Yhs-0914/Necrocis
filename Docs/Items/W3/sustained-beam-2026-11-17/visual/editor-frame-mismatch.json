@@ -1,0 +1,55 @@
+{
+    "status": "FAIL",
+    "failure": "System.InvalidOperationException: tier1 held W gives three pulses to both targets\n  at NecrocisEditor.SustainedBeamChecks.Check (System.Boolean value, System.String label) [0x0001a] in /Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first/Assets/_Project/Editor/W0/SustainedBeamChecks.cs:417 \n  at NecrocisEditor.SustainedBeamChecks+<Cases>d__47.MoveNext () [0x00343] in /Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first/Assets/_Project/Editor/W0/SustainedBeamChecks.cs:199 \n  at NecrocisEditor.SustainedBeamChecks.Tick () [0x00253] in /Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first/Assets/_Project/Editor/W0/SustainedBeamChecks.cs:147 ",
+    "projectRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+    "saveRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first/tmp/sustained-saves-32541c571a9b4125a323ad1008cc585d",
+    "graphicsDevice": "Metal",
+    "scope": "Actual MainMenu/Hub and virtual W input; controlled runtime stats and captureDeltaTime; current clock and combo semantics, lifecycle and optional real URP renders. Not a natural encounter balance approval.",
+    "menuFrame": 6,
+    "hubFrame": 2701,
+    "finalFrame": 2850,
+    "checks": [
+        "actual Hub player exists",
+        "real starter selection resumes gameplay",
+        "controlled base damage100 expected=100 actual=100",
+        "controlled base damage100 expected=100 actual=100",
+        "acquire luminous_tissue None",
+        "display uses actual beam pulse basis tier0 expected=20 actual=20",
+        "display uses actual beam pulse interval tier0 expected=0.25 actual=0.25",
+        "tier0 held W gives three pulses to both targets",
+        "tier0 independent pulse damage expected=20 actual=20",
+        "tier0 independent pulse damage expected=20 actual=20",
+        "tier0 independent pulse damage expected=20 actual=20",
+        "one persistent renderer during held W tier0",
+        "graphics available for tier1-held",
+        "render fixture uses an existing game enemy sprite",
+        "tier1-held visible width matches hit diameter expected=1.6 actual=1.6",
+        "tier1-held maintained line does not auto-expire between pulses",
+        "tier1-held contains rendered scene foreground",
+        "release stops damage and persistent visuals tier0",
+        "graphics available for tier1-released",
+        "tier1-released contains rendered scene foreground",
+        "controlled base damage100 expected=100 actual=100",
+        "acquire beam_organ None",
+        "display uses actual beam pulse basis tier1 expected=25 actual=25",
+        "display uses actual beam pulse interval tier1 expected=0.25 actual=0.25"
+    ],
+    "consoleErrors": [],
+    "captures": [
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/sustained-beam-2026-11-17/visual/tier1-held.png",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/sustained-beam-2026-11-17/visual/tier1-released.png"
+    ],
+    "cases": [
+        {
+            "name": "tier0-hold",
+            "hits": 3,
+            "frame": 2777,
+            "time": 1.4067023596938775,
+            "damage": [
+                20.0,
+                20.0,
+                20.0
+            ]
+        }
+    ]
+}

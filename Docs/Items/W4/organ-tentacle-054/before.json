@@ -1,0 +1,35 @@
+{
+    "status": "PASS",
+    "failure": "",
+    "unityVersion": "6000.3.9f1",
+    "projectRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+    "saveRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first/tmp/tentacleBefore-saves-b5184b753bf540f19581e91167e27091",
+    "menuFrame": 6,
+    "hubFrame": 4921,
+    "finalFrame": 4951,
+    "checks": [
+        "actual MainMenu scene is active",
+        "fresh isolated save has no continue slot",
+        "New Game opens difficulty selection",
+        "Hub advances at least 30 frames",
+        "exactly one active player",
+        "Normal session restoration completed",
+        "acquire organ_tentacle None"
+    ],
+    "consoleErrors": [],
+    "captures": [],
+    "targets": [
+        "4m 3",
+        "2.5m 3",
+        "1m 0"
+    ],
+    "delays": [
+        0.033333333333333329,
+        1.2666666666666667,
+        2.466666666666667
+    ],
+    "hit": 3.0,
+    "q": 10.0,
+    "w": 10.0,
+    "tiny": 0.10000000149011612
+}

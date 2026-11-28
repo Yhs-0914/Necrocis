@@ -1,0 +1,33 @@
+{
+  "tiers": [
+    {
+      "number": 28,
+      "id": "ruptured_capillary",
+      "duration": 1.6,
+      "interval": 0.8,
+      "percent": 15,
+      "tickCount": 2
+    },
+    {
+      "number": 29,
+      "id": "hemorrhage_organ",
+      "duration": 3.2,
+      "interval": 0.8,
+      "percent": 15,
+      "tickCount": 4
+    },
+    {
+      "number": 30,
+      "id": "spurting_vessel",
+      "duration": 4,
+      "interval": 0.8,
+      "percent": 15,
+      "tickCount": 5
+    }
+  ],
+  "trigger": "Unblocked Q/W/E/R direct and split child hits, including fractional damage. Use the current owned bleed stage at impact.",
+  "damage": "15% of the attack-side resolved damage, with target incoming modifiers applied once on each periodic hit. No minimum.",
+  "refresh": "Keep the stronger amount for this source, extend from the last hit without resetting the first or next tick. Pay any tick exactly due at its original amount, including the final scheduled deadline.",
+  "skill": "Warrior E intrinsic bleed and item bleed tick and expire independently. Blocked E does not apply item bleed but retains intrinsic skill behavior.",
+  "visual": "During combined poison, bleed and slow, show green body, side blood drop and blue foot mark. Only the drop pulses on a bleed tick in the combined state."
+}

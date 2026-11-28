@@ -1,0 +1,272 @@
+{
+  "status": "PASS",
+  "itemNumber": 45,
+  "id": "homing_cell",
+  "unity": "6000.3.9f1",
+  "dateKST": "2026-11-23",
+  "checks": 251,
+  "orders": 14,
+  "diskRestores": 4,
+  "tierChecks": {
+    "coreLoadouts": 3,
+    "beamTiers": 3,
+    "penetrationTiers": 3,
+    "splitTiers": 3,
+    "reflectionTiers": 3
+  },
+  "campaign": {
+    "plain": {
+      "maxProjectiles": 1,
+      "maxBeamLines": 0,
+      "hits": 0,
+      "greatestSteeringAngle": 0.0,
+      "observedSpriteFrames": [
+        "침 투사체_2"
+      ],
+      "targetScreenOffsetPx": [
+        387.84,
+        -219.93
+      ]
+    },
+    "homing": {
+      "maxProjectiles": 1,
+      "maxBeamLines": 0,
+      "hits": 1,
+      "greatestSteeringAngle": 30.1,
+      "observedSpriteFrames": [
+        "침 투사체_1",
+        "침 투사체_2"
+      ],
+      "targetScreenOffsetPx": [
+        387.84,
+        -219.93
+      ]
+    },
+    "cores": {
+      "maxProjectiles": 4,
+      "maxBeamLines": 0,
+      "hits": 4,
+      "greatestSteeringAngle": 27.04,
+      "observedSpriteFrames": [
+        "침 투사체_1",
+        "침 투사체_2"
+      ],
+      "targetScreenOffsetPx": [
+        387.84,
+        -219.93
+      ]
+    },
+    "beam": {
+      "maxProjectiles": 0,
+      "maxBeamLines": 1,
+      "hits": 5,
+      "greatestSteeringAngle": 0.0,
+      "observedSpriteFrames": [],
+      "targetScreenOffsetPx": [
+        387.84,
+        -219.93
+      ]
+    }
+  },
+  "ui": {
+    "1920x1080": {
+      "rows": [
+        {
+          "id": "homing_cell",
+          "name": "유도 세포",
+          "rules": "발사 시 유도를 가진 원탄은 8m 안에서 벽에 가리지 않은 가장 가까운 적을 추적한다. 관통으로 이미 맞힌 적은 건너뛴다. 광선은 사거리 안에서 전방 좌우 45° 이내의 적을 조준한다.",
+          "caption": "탄이 적을 따라감",
+          "lines": 1
+        }
+      ],
+      "rewardCards": 1,
+      "inventoryCards": 1,
+      "minSideMarginInCanvasUnits": 112.0,
+      "checks": 46
+    },
+    "1366x768": {
+      "rows": [
+        {
+          "id": "homing_cell",
+          "name": "유도 세포",
+          "rules": "발사 시 유도를 가진 원탄은 8m 안에서 벽에 가리지 않은 가장 가까운 적을 추적한다. 관통으로 이미 맞힌 적은 건너뛴다. 광선은 사거리 안에서 전방 좌우 45° 이내의 적을 조준한다.",
+          "caption": "탄이 적을 따라감",
+          "lines": 1
+        }
+      ],
+      "rewardCards": 1,
+      "inventoryCards": 1,
+      "minSideMarginInCanvasUnits": 113.33,
+      "checks": 46
+    }
+  },
+  "existingCatalogCount": 88,
+  "regressions": {
+    "sustained": 126,
+    "wall": 1505,
+    "piercing-combat": 874,
+    "description": 332,
+    "split-combat": 1900,
+    "beam-combat": 4642
+  },
+  "iconSha256": "643860efeb250fd607d47bb5821b3abade3bb7be1bdf7bba5e6fb36b3cc3847c",
+  "consoleErrors": [],
+  "scope": "Normal campaign Game View with stationary BCell recipients, Hub deterministic rule tests and real disk saves. No full campaign playthrough.",
+  "campaignPreviewCorrection": {
+    "reason": "Original preview displaced both player and test target from normal terrain height. It showed only a target placed forward 5.05 m and laterally 2.35 m.",
+    "nativePlayerFloorOffsetM": -2.0,
+    "projectionAxis": "screen Y increases downward, separation measured from projectile launch; XZ metrics are in metres",
+    "runs": {
+      "legacy-plain": {
+        "terrainBound": false,
+        "actorFloorOffsetM": 0.5,
+        "targetFloorOffsetM": 0.5,
+        "targetDeltaXZ": [
+          5.05,
+          2.35
+        ],
+        "enemyHalfDepthM": 0.45,
+        "bulletRadiusM": 0.58,
+        "lateralSeparationFromStraightShotM": 2.279,
+        "spriteCenterMinusShotYpx": -11.33,
+        "hits": 0,
+        "hpLoss": 0.0
+      },
+      "legacy-homing": {
+        "terrainBound": false,
+        "actorFloorOffsetM": 0.5,
+        "targetFloorOffsetM": 0.5,
+        "targetDeltaXZ": [
+          5.05,
+          2.35
+        ],
+        "enemyHalfDepthM": 0.45,
+        "bulletRadiusM": 0.58,
+        "lateralSeparationFromStraightShotM": 2.279,
+        "spriteCenterMinusShotYpx": -11.33,
+        "hits": 1,
+        "hpLoss": 4.0
+      },
+      "front-plain": {
+        "terrainBound": true,
+        "actorFloorOffsetM": -2.0,
+        "targetFloorOffsetM": 0.0,
+        "targetDeltaXZ": [
+          5.05,
+          0.0
+        ],
+        "enemyHalfDepthM": 0.45,
+        "bulletRadiusM": 0.58,
+        "lateralSeparationFromStraightShotM": 0.071,
+        "spriteCenterMinusShotYpx": 7.69,
+        "hits": 1,
+        "hpLoss": 4.0
+      },
+      "front-homing": {
+        "terrainBound": true,
+        "actorFloorOffsetM": -2.0,
+        "targetFloorOffsetM": 0.0,
+        "targetDeltaXZ": [
+          5.05,
+          0.0
+        ],
+        "enemyHalfDepthM": 0.45,
+        "bulletRadiusM": 0.58,
+        "lateralSeparationFromStraightShotM": 0.071,
+        "spriteCenterMinusShotYpx": 7.69,
+        "hits": 1,
+        "hpLoss": 4.0
+      },
+      "off-plain": {
+        "terrainBound": true,
+        "actorFloorOffsetM": -2.0,
+        "targetFloorOffsetM": 0.0,
+        "targetDeltaXZ": [
+          5.05,
+          2.35
+        ],
+        "enemyHalfDepthM": 0.45,
+        "bulletRadiusM": 0.58,
+        "lateralSeparationFromStraightShotM": 2.279,
+        "spriteCenterMinusShotYpx": -119.93,
+        "hits": 0,
+        "hpLoss": 0.0
+      },
+      "off-homing": {
+        "terrainBound": true,
+        "actorFloorOffsetM": -2.0,
+        "targetFloorOffsetM": 0.0,
+        "targetDeltaXZ": [
+          5.05,
+          2.35
+        ],
+        "enemyHalfDepthM": 0.45,
+        "bulletRadiusM": 0.58,
+        "lateralSeparationFromStraightShotM": 2.279,
+        "spriteCenterMinusShotYpx": -119.93,
+        "hits": 1,
+        "hpLoss": 4.0
+      },
+      "screen-plain": {
+        "terrainBound": true,
+        "actorFloorOffsetM": -2.0,
+        "targetFloorOffsetM": 0.0,
+        "targetDeltaXZ": [
+          5.05,
+          0.142
+        ],
+        "enemyHalfDepthM": 0.45,
+        "bulletRadiusM": 0.58,
+        "lateralSeparationFromStraightShotM": 0.071,
+        "spriteCenterMinusShotYpx": 0.0,
+        "hits": 1,
+        "hpLoss": 4.0
+      },
+      "screen-homing": {
+        "terrainBound": true,
+        "actorFloorOffsetM": -2.0,
+        "targetFloorOffsetM": 0.0,
+        "targetDeltaXZ": [
+          5.05,
+          0.142
+        ],
+        "enemyHalfDepthM": 0.45,
+        "bulletRadiusM": 0.58,
+        "lateralSeparationFromStraightShotM": 0.071,
+        "spriteCenterMinusShotYpx": 0.0,
+        "hits": 1,
+        "hpLoss": 4.0
+      },
+      "off-cores": {
+        "terrainBound": true,
+        "actorFloorOffsetM": -2.0,
+        "targetFloorOffsetM": 0.0,
+        "targetDeltaXZ": [
+          5.05,
+          2.35
+        ],
+        "enemyHalfDepthM": 0.45,
+        "bulletRadiusM": 0.58,
+        "lateralSeparationFromStraightShotM": 2.279,
+        "spriteCenterMinusShotYpx": -119.93,
+        "hits": 4,
+        "hpLoss": 8.0
+      },
+      "off-beam": {
+        "terrainBound": true,
+        "actorFloorOffsetM": -2.0,
+        "targetFloorOffsetM": 0.0,
+        "targetDeltaXZ": [
+          5.05,
+          2.35
+        ],
+        "enemyHalfDepthM": 0.45,
+        "bulletRadiusM": null,
+        "lateralSeparationFromStraightShotM": null,
+        "spriteCenterMinusShotYpx": null,
+        "hits": 5,
+        "hpLoss": 5.0
+      }
+    }
+  }
+}

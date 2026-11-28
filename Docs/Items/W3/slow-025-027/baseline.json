@@ -1,0 +1,13 @@
+{
+  "status": "MEASURED",
+  "unity": "6000.3.9f1",
+  "observations": [
+    "Base 10 +50% haste, after 026: 12",
+    "026 after 26 same-source hits, stored slow count=26",
+    "026 removed: actual move speed=12, visual=True",
+    "Two strengths active speed=7",
+    "Only weaker active speed=8.5",
+    "Both expired speed=10"
+  ],
+  "console": []
+}

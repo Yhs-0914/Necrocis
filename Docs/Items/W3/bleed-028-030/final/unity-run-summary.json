@@ -1,0 +1,414 @@
+{
+  "editor": "/Applications/Unity/Hub/Editor/6000.3.9f1/Unity.app/Contents/MacOS/Unity",
+  "project": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+  "published": true,
+  "checks": [
+    {
+      "name": "bleed",
+      "method": "NecrocisEditor.BleedItemChecks.Run",
+      "args": [
+        "-batchmode",
+        "-nographics",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.BleedItemChecks.Run",
+        "-bleedReport",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/bleed-028-030/final/bleed.json",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/bleed-028-030/final/unity-bleed.log",
+        "-bleedPublished"
+      ],
+      "exitCode": 0,
+      "compileErrors": [],
+      "exceptions": []
+    },
+    {
+      "name": "slow",
+      "method": "NecrocisEditor.SlowItemChecks.Run",
+      "args": [
+        "-batchmode",
+        "-nographics",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.SlowItemChecks.Run",
+        "-slowReport",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/bleed-028-030/final/slow.json",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/bleed-028-030/final/unity-slow.log",
+        "-slowPublished"
+      ],
+      "exitCode": 0,
+      "compileErrors": [],
+      "exceptions": []
+    },
+    {
+      "name": "poison",
+      "method": "NecrocisEditor.PoisonItemChecks.Run",
+      "args": [
+        "-batchmode",
+        "-nographics",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.PoisonItemChecks.Run",
+        "-poisonReport",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/bleed-028-030/final/poison.json",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/bleed-028-030/final/unity-poison.log"
+      ],
+      "exitCode": 0,
+      "compileErrors": [],
+      "exceptions": []
+    },
+    {
+      "name": "wall",
+      "method": "NecrocisEditor.WallReflectionChecks.Run",
+      "args": [
+        "-batchmode",
+        "-nographics",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.WallReflectionChecks.Run",
+        "-wallReport",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/bleed-028-030/final/wall.json",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/bleed-028-030/final/unity-wall.log"
+      ],
+      "exitCode": 0,
+      "compileErrors": [],
+      "exceptions": []
+    },
+    {
+      "name": "acid",
+      "method": "NecrocisEditor.AcidItemChecks.Run",
+      "args": [
+        "-batchmode",
+        "-nographics",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.AcidItemChecks.Run",
+        "-acidReport",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/bleed-028-030/final/acid.json",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/bleed-028-030/final/unity-acid.log",
+        "-acidPublished"
+      ],
+      "exitCode": 0,
+      "compileErrors": [],
+      "exceptions": []
+    },
+    {
+      "name": "sustained",
+      "method": "NecrocisEditor.SustainedBeamChecks.Run",
+      "args": [
+        "-batchmode",
+        "-nographics",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.SustainedBeamChecks.Run",
+        "-sustainedReport",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/bleed-028-030/final/sustained.json",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/bleed-028-030/final/unity-sustained.log"
+      ],
+      "exitCode": 0,
+      "compileErrors": [],
+      "exceptions": []
+    },
+    {
+      "name": "beam-combat",
+      "method": "NecrocisEditor.BeamCombatChecks.Run",
+      "args": [
+        "-batchmode",
+        "-nographics",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.BeamCombatChecks.Run",
+        "-w0Report",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/bleed-028-030/final",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/bleed-028-030/final/unity-beam-combat.log",
+        "-beamCombatReport",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/bleed-028-030/final/beam-combat.json"
+      ],
+      "exitCode": 0,
+      "compileErrors": [],
+      "exceptions": []
+    },
+    {
+      "name": "beam-tiers",
+      "method": "NecrocisEditor.BeamTierChecks.Run",
+      "args": [
+        "-batchmode",
+        "-nographics",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.BeamTierChecks.Run",
+        "-w0Report",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/bleed-028-030/final",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/bleed-028-030/final/unity-beam-tiers.log",
+        "-beamTierReport",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/bleed-028-030/final/beam-tiers.json"
+      ],
+      "exitCode": 0,
+      "compileErrors": [],
+      "exceptions": []
+    },
+    {
+      "name": "piercing-combat",
+      "method": "NecrocisEditor.PiercingCombatChecks.Run",
+      "args": [
+        "-batchmode",
+        "-nographics",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.PiercingCombatChecks.Run",
+        "-w0Report",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/bleed-028-030/final",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/bleed-028-030/final/unity-piercing-combat.log",
+        "-piercingCombatReport",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/bleed-028-030/final/piercing-combat.json"
+      ],
+      "exitCode": 0,
+      "compileErrors": [],
+      "exceptions": []
+    },
+    {
+      "name": "split-combat",
+      "method": "NecrocisEditor.SplitCombatChecks.Run",
+      "args": [
+        "-batchmode",
+        "-nographics",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.SplitCombatChecks.Run",
+        "-w0Report",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/bleed-028-030/final",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/bleed-028-030/final/unity-split-combat.log",
+        "-splitCombatReport",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/bleed-028-030/final/split-combat.json"
+      ],
+      "exitCode": 0,
+      "compileErrors": [],
+      "exceptions": []
+    },
+    {
+      "name": "split-tiers",
+      "method": "NecrocisEditor.SplitTierChecks.Run",
+      "args": [
+        "-batchmode",
+        "-nographics",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.SplitTierChecks.Run",
+        "-w0Report",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/bleed-028-030/final",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/bleed-028-030/final/unity-split-tiers.log",
+        "-splitTierReport",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/bleed-028-030/final/split-tiers.json"
+      ],
+      "exitCode": 0,
+      "compileErrors": [],
+      "exceptions": []
+    },
+    {
+      "name": "split-pool",
+      "method": "NecrocisEditor.SplitPoolCapacityChecks.Run",
+      "args": [
+        "-batchmode",
+        "-nographics",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.SplitPoolCapacityChecks.Run",
+        "-w0Report",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/bleed-028-030/final",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/bleed-028-030/final/unity-split-pool.log",
+        "-splitPoolReport",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/bleed-028-030/final/split-pool.json"
+      ],
+      "exitCode": 0,
+      "compileErrors": [],
+      "exceptions": []
+    },
+    {
+      "name": "piercing-tiers",
+      "method": "NecrocisEditor.PiercingTierChecks.Run",
+      "args": [
+        "-batchmode",
+        "-nographics",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.PiercingTierChecks.Run",
+        "-w0Report",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/bleed-028-030/final",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/bleed-028-030/final/unity-piercing-tiers.log",
+        "-piercingReport",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/bleed-028-030/final/piercing-tiers.json"
+      ],
+      "exitCode": 0,
+      "compileErrors": [],
+      "exceptions": []
+    },
+    {
+      "name": "items",
+      "method": "NecrocisEditor.ItemBaselineW0Checks.RunExistingItemChecks",
+      "args": [
+        "-batchmode",
+        "-nographics",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.ItemBaselineW0Checks.RunExistingItemChecks",
+        "-w0Report",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/bleed-028-030/final",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/bleed-028-030/final/unity-items.log"
+      ],
+      "exitCode": 0,
+      "compileErrors": [],
+      "exceptions": []
+    },
+    {
+      "name": "repeatable",
+      "method": "NecrocisEditor.RepeatableStatItemChecks.Run",
+      "args": [
+        "-batchmode",
+        "-nographics",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.RepeatableStatItemChecks.Run",
+        "-w0Report",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/bleed-028-030/final",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/bleed-028-030/final/unity-repeatable.log",
+        "-w1Report",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/bleed-028-030/final/repeatable.json"
+      ],
+      "exitCode": 0,
+      "compileErrors": [],
+      "exceptions": []
+    },
+    {
+      "name": "reflection",
+      "method": "NecrocisEditor.ReflectionDamageChecks.Run",
+      "args": [
+        "-batchmode",
+        "-nographics",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.ReflectionDamageChecks.Run",
+        "-w0Report",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/bleed-028-030/final",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/bleed-028-030/final/unity-reflection.log",
+        "-reflectionReport",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/bleed-028-030/final/reflection.json"
+      ],
+      "exitCode": 0,
+      "compileErrors": [],
+      "exceptions": []
+    },
+    {
+      "name": "health",
+      "method": "NecrocisEditor.HealthHeartUnitChecks.Run",
+      "args": [
+        "-batchmode",
+        "-nographics",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.HealthHeartUnitChecks.Run",
+        "-w0Report",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/bleed-028-030/final",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/bleed-028-030/final/unity-health.log",
+        "-healthReport",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/bleed-028-030/final/health.json"
+      ],
+      "exitCode": 0,
+      "compileErrors": [],
+      "exceptions": []
+    },
+    {
+      "name": "hub",
+      "method": "NecrocisEditor.ItemBaselineW0Checks.Run",
+      "args": [
+        "-batchmode",
+        "-nographics",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.ItemBaselineW0Checks.Run",
+        "-w0Report",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/bleed-028-030/final",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/bleed-028-030/final/unity-hub.log"
+      ],
+      "exitCode": 2,
+      "compileErrors": [],
+      "exceptions": []
+    },
+    {
+      "name": "description",
+      "method": "NecrocisEditor.DescriptionValueChecks.Run",
+      "args": [
+        "-batchmode",
+        "-nographics",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.DescriptionValueChecks.Run",
+        "-w0Report",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/bleed-028-030/final",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/bleed-028-030/final/unity-description.log",
+        "-descriptionReport",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/bleed-028-030/final/description.json",
+        "-descriptionMap",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/bleed-028-030/description-map.json"
+      ],
+      "exitCode": 0,
+      "compileErrors": [],
+      "exceptions": []
+    },
+    {
+      "name": "campaign",
+      "method": "NecrocisEditor.ItemBaselineW0Checks.RunCampaignChecks",
+      "args": [
+        "-batchmode",
+        "-nographics",
+        "-projectPath",
+        "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+        "-executeMethod",
+        "NecrocisEditor.ItemBaselineW0Checks.RunCampaignChecks",
+        "-w0Report",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/bleed-028-030/final",
+        "-logFile",
+        "/Users/kjh/local_dev/Necrocis-item-plan/Docs/Items/W3/bleed-028-030/final/unity-campaign.log"
+      ],
+      "exitCode": 0,
+      "compileErrors": [],
+      "exceptions": []
+    }
+  ]
+}

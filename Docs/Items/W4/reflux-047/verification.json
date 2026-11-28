@@ -1,0 +1,104 @@
+{
+  "status": "PASS",
+  "itemNumber": 47,
+  "id": "reflux_organ",
+  "dateKST": "2026-11-26",
+  "unity": "6000.3.9f1",
+  "dedicatedAssertions": 190,
+  "acquisitionOrders": 12,
+  "normalSlotRestores": 4,
+  "originalImmediateRepeatHits": 0,
+  "originalFirstReturnDamage": 60.000003814697266,
+  "terrainAssertions": 39,
+  "terrainPlayerOffset": -1.999950647354126,
+  "field": [
+    {
+      "equipped046": false,
+      "turnMetres": 8.0,
+      "travelBudgetMetres": 16.0,
+      "hits": [
+        "out 0",
+        "out 1",
+        "out 2",
+        "return 3",
+        "return 2",
+        "return 1"
+      ],
+      "damageByRecipient": [
+        10.0,
+        16.0,
+        16.0,
+        10.0
+      ],
+      "sprite": "침 투사체_2"
+    },
+    {
+      "equipped046": true,
+      "turnMetres": 10.0,
+      "travelBudgetMetres": 20.0,
+      "hits": [
+        "out 0",
+        "out 1",
+        "out 2",
+        "return 3",
+        "return 2",
+        "return 1"
+      ],
+      "damageByRecipient": [
+        10.0,
+        16.0,
+        16.0,
+        10.0
+      ],
+      "sprite": "침 투사체_2"
+    }
+  ],
+  "UI": {
+    "1920x1080": {
+      "lines": 2,
+      "textAndShadowInsideRewardAndInventoryFrames": true,
+      "minSideMarginInCardUnits": 90.0
+    },
+    "1366x768": {
+      "lines": 2,
+      "textAndShadowInsideRewardAndInventoryFrames": true,
+      "minSideMarginInCardUnits": 92.24
+    }
+  },
+  "iconSHA256": "ea85446a54a8aad8110bdc27bbe4ffb739b6e72088d81a0afa53bf75690472c8",
+  "regressionAssertionCounts": {
+    "piercing-combat": 850,
+    "wall": 1505,
+    "split-combat": 1900,
+    "beam-combat": 4642,
+    "sustained": 126,
+    "description": 332,
+    "homing": 251,
+    "size": 613
+  },
+  "staticNumericDifferenceOutside047": [
+    [
+      "overheatExplosionRadius",
+      4,
+      2.5
+    ]
+  ],
+  "productionSourceSHA256": {
+    "Assets/_Project/Scripts/Gameplay/Player/Combat/Projectile.cs": "021b1a825a8b1c6a63dca4a2611409f4e541b0ce6aba14bb03410226f6f1630f",
+    "Assets/_Project/Scripts/Gameplay/Player/Combat/Projectile.WallReflection.cs": "c837e950d3b0c4644a865f3be0812d450478189a86f4ac9987c93543a3cbfee7",
+    "Assets/_Project/Scripts/Gameplay/Items/ItemDefinition.cs": "d8206cd3603f864e12ca3231c0b37bd9470befb509c010dab49baa636ab4944e",
+    "Assets/_Project/Scenes/Hub.unity": "ae45c79d71679b2922ef543187b8d84b62876cde4039bcf94214228d82485990",
+    "Assets/_Project/Art/Generated/FinalBoss/FinalBossPlayerFallback.prefab": "6e19657cf45e65efa7cfd2893d0bff5e58e90bce5c0985dee83d2e95e8ff183f",
+    "Assets/_Project/Art/Images/Item/Icon/reflux_organ.png": "ea85446a54a8aad8110bdc27bbe4ffb739b6e72088d81a0afa53bf75690472c8"
+  },
+  "mediaSHA256": {
+    "047-with-046.mp4": "7c0c789ac511766ea83131dc3e1a4e8f30ad2192fbcaae07897b7c29a6a4c866",
+    "047.mp4": "e06d30ce1fbe217570e5d62fc1f520531dbc96193503791b7e5aa9fb7affa551",
+    "1366x768/inventory.png": "b4b1e36ea4110745bf5cbe529ddf0c2a70386fd134cd878a69bdef8eca59869c",
+    "1366x768/selection.png": "7e9aafc02e4b0bb1058cefb6f18987293f3dc4746c891d3e5b526019d4283896",
+    "1920x1080/inventory.png": "f69b5dcce7ee351f7c3537b3338ee6c41cfdaeb3d9bb63f18f3605ae30a0342e",
+    "1920x1080/selection.png": "01cb6f1b83ac0830ae5823c2d90aba47b304830ae4ed9ee668af64c4bdba91c6",
+    "card.png": "f617ef425ca24dc9736701e8bb893fdb39f236cc297c1e3f34073f79aa510a75",
+    "comparison.gif": "eac7b67e3c4282adff755e24196bcb26ffa9b436e3ca6187fed6ef4af167cf67"
+  }
+}

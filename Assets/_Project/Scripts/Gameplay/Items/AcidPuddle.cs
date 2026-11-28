@@ -1,208 +1,126 @@
 using System;
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace Necrocis
 {
-    public class AcidPuddle : MonoBehaviour
+    public sealed class AcidPuddle : MonoBehaviour
     {
         private const string PoolName = "PlayerItem.AcidPuddle";
-        private const int MaxActivePuddles = 2;
         private static readonly Func<GameObject> CreateFunc = CreatePuddleObject;
-        private static readonly List<AcidPuddle> ActivePuddles = new List<AcidPuddle>(MaxActivePuddles);
-
-        private float tickDamage;
-        private float radius;
-        private float tickInterval;
-        private float nextTickTime;
-        private float startTime;
-        private float lifeDuration;
-        private int remainingTicks;
+        private AcidItemEffects owner;
+        private float tickDamage, radius, tickInterval, nextTickTime, startTime, lifeDuration, expiresAt;
         private SpriteRenderer visualRenderer;
         private uint healthGeneration;
         private HealthEffectSource damageSource;
-        private readonly HashSet<EnemyLogicalLife> healthRecipients = new HashSet<EnemyLogicalLife>();
+        private bool applyingTick;
 
-        public static AcidPuddle Spawn(Vector3 position, float tickDamage, float duration, float radius, float tickInterval)
+        internal static AcidPuddle CreateOwned(Vector3 position, AcidItemCatalog.Definition definition, AcidItemEffects owner)
         {
-            PruneInactivePuddles();
-            // Refresh nearby acid without restarting its pending damage tick.
-            foreach (var active in ActivePuddles)
-            {
-                Vector3 delta = active.transform.position - position;
-                delta.y = 0f;
-                if (delta.sqrMagnitude > Mathf.Max(0.2f, radius) * Mathf.Max(0.2f, radius)) continue;
-                active.tickDamage = Mathf.Max(active.tickDamage, tickDamage);
-                active.remainingTicks = Mathf.Max(active.remainingTicks,
-                    Mathf.Max(1, Mathf.RoundToInt(duration / Mathf.Max(0.05f, active.tickInterval))));
-                active.startTime = Time.time;
-                return active;
-            }
-            if (ActivePuddles.Count >= MaxActivePuddles)
-            {
-                // Keep both existing areas alive long enough to deal their damage.
-                return null;
-            }
-
-            GameObject puddleObject = RuntimePool.Acquire(PoolName, CreateFunc);
-            if (puddleObject == null || !puddleObject.TryGetComponent(out AcidPuddle puddle))
-            {
-                RuntimePool.Release(puddleObject);
-                return null;
-            }
-
-            puddleObject.name = "AcidPuddle";
-            puddleObject.transform.position = new Vector3(position.x, position.y + 0.05f, position.z);
-            puddle.Initialize(tickDamage, duration, radius, tickInterval);
-            ActivePuddles.Remove(puddle);
-            ActivePuddles.Add(puddle);
+            GameObject obj = RuntimePool.Acquire(PoolName, CreateFunc);
+            if (obj == null || !obj.TryGetComponent(out AcidPuddle puddle)) { RuntimePool.Release(obj); return null; }
+            obj.name = "AcidPuddle";
+            obj.transform.SetPositionAndRotation(position + Vector3.up * .05f, Quaternion.identity);
+            obj.transform.localScale = Vector3.one;
+            puddle.Initialize(definition, owner);
             return puddle;
+        }
+
+        private void Initialize(AcidItemCatalog.Definition definition, AcidItemEffects newOwner)
+        {
+            owner?.Detach(this);
+            unchecked { healthGeneration++; }
+            owner = newOwner; damageSource = owner.Source;
+            tickDamage = definition.TickDamage; radius = definition.Radius; tickInterval = definition.TickInterval;
+            lifeDuration = definition.Duration; startTime = Time.time; expiresAt = startTime + lifeDuration;
+            nextTickTime = startTime + tickInterval; applyingTick = false;
+            EnsureVisual();
+            visualRenderer.enabled = true;
+            visualRenderer.transform.localScale = Vector3.one * (2f * radius / visualRenderer.sprite.bounds.size.x);
+            UpdateVisual();
+        }
+
+        internal void Refresh(float damage, float duration)
+        {
+            tickDamage = Mathf.Max(tickDamage, damage);
+            lifeDuration = duration; startTime = Time.time; expiresAt = startTime + duration;
+            // A new hit renews the full lifetime, never the pending damage deadline.
+            UpdateVisual();
         }
 
         private void OnDisable()
         {
-            ActivePuddles.Remove(this);
-            RetireHealthSource();
+            var previous = owner; owner = null; previous?.Detach(this);
             unchecked { healthGeneration++; }
+            if (visualRenderer != null) visualRenderer.enabled = false;
         }
 
-        public void Initialize(float damage, float duration, float areaRadius, float interval)
-        {
-            RetireHealthSource();
-            unchecked { healthGeneration++; }
-            damageSource = HealthEffectSource.ForOwner(this, "acidic-rupture", healthGeneration);
-            tickDamage = Mathf.Max(0.1f, damage);
-            radius = Mathf.Max(0.2f, areaRadius);
-            tickInterval = Mathf.Max(0.05f, interval);
-            lifeDuration = Mathf.Max(0.1f, duration);
-            startTime = Time.time;
-            remainingTicks = Mathf.Max(1, Mathf.RoundToInt(lifeDuration / tickInterval));
-            nextTickTime = startTime + tickInterval;
-            EnsureVisual();
-            visualRenderer.enabled = true;
-            transform.localScale = Vector3.one * TextureSpriteCache.GetUniformScaleForWorldSize(
-                visualRenderer != null ? visualRenderer.sprite : null,
-                Mathf.Max(0.2f, radius * 2f * 0.85f));
-        }
+        private bool IsCurrent(uint generation) => healthGeneration == generation && isActiveAndEnabled && owner != null;
 
         private void Update()
         {
-            if (remainingTicks <= 0)
-            {
-                RuntimePool.Release(gameObject);
-                return;
-            }
-
-            if (Time.time < nextTickTime)
-            {
-                UpdateVisual();
-                return;
-            }
-
+            if (owner == null) { RuntimePool.Release(gameObject); return; }
+            if (!owner.IsCurrent) { owner.Clear(); return; }
+            if (applyingTick || Time.timeScale <= Mathf.Epsilon) return;
             uint generation = healthGeneration;
-            nextTickTime += tickInterval;
-            ApplyTickDamage();
-            if (healthGeneration != generation || !isActiveAndEnabled) return;
-            remainingTicks--;
+            float cutoff = Mathf.Min(Time.time, expiresAt);
+            while (nextTickTime <= cutoff + .000001f && Time.timeScale > Mathf.Epsilon)
+            {
+                nextTickTime += tickInterval;
+                ApplyTickDamage();
+                if (!IsCurrent(generation)) return;
+                if (!owner.IsCurrent) { owner.Clear(); return; }
+            }
+            if (Time.timeScale <= Mathf.Epsilon) return;
+            if (Time.time >= expiresAt) { RuntimePool.Release(gameObject); return; }
             UpdateVisual();
         }
 
         private void ApplyTickDamage()
         {
+            if (applyingTick || owner == null || !owner.IsCurrent) return;
             uint generation = healthGeneration;
-            var enemies = EnemyController.ActiveEnemyControllers;
-            if (enemies == null || enemies.Count == 0)
-            {
-                return;
-            }
-
             Vector3 origin = transform.position;
-            float radiusSqr = radius * radius;
-
-            for (int i = 0; i < enemies.Count; i++)
+            float radiusSquared = radius * radius;
+            applyingTick = true;
+            try
             {
-                EnemyController enemy = enemies[i];
-                if (enemy == null || enemy.IsDead)
+                // A death callback may remove or pool an enemy while the same tick hits others.
+                using var targets = EnemyHitLife.CaptureOwned(EnemyController.ActiveEnemyControllers);
+                for (int i = 0; i < targets.Length; i++)
                 {
-                    continue;
+                    var life = targets[i]; var enemy = life.Enemy;
+                    if (!life.IsCurrent || enemy == null || enemy.IsDead) continue;
+                    Vector3 delta = enemy.transform.position - origin; delta.y = 0;
+                    if (delta.sqrMagnitude > radiusSquared) continue;
+                    owner.TrackRecipient(enemy.LogicalLife);
+                    enemy.TakeDamage(tickDamage, damageSource);
+                    if (!IsCurrent(generation)) return;
+                    if (!owner.IsCurrent) { owner.Clear(); return; }
                 }
-
-                Vector3 toEnemy = enemy.transform.position - origin;
-                toEnemy.y = 0f;
-                if (toEnemy.sqrMagnitude > radiusSqr)
-                {
-                    continue;
-                }
-
-                if(enemy.LogicalLife!=null)healthRecipients.Add(enemy.LogicalLife);
-                enemy.TakeDamage(tickDamage, damageSource);
-                if (healthGeneration != generation || !isActiveAndEnabled) return;
             }
-        }
-
-        private void RetireHealthSource()
-        {
-            foreach (var recipient in healthRecipients)recipient.RemoveHealthSource(damageSource);
-            healthRecipients.Clear();
+            finally { applyingTick = false; }
         }
 
         private void EnsureVisual()
         {
-            if (visualRenderer != null)
-            {
-                return;
-            }
-
-            visualRenderer = gameObject.GetComponent<SpriteRenderer>();
-            if (visualRenderer == null)
-            {
-                visualRenderer = gameObject.AddComponent<SpriteRenderer>();
-            }
-
-            Sprite effectSprite = TextureSpriteCache.LoadResourceSprite("ItemEffects/acidic_rupture_effect");
-            visualRenderer.sprite = effectSprite != null ? effectSprite : TextureSpriteCache.GetCircleSprite();
-            visualRenderer.color = effectSprite != null
-                ? new Color(1f, 1f, 1f, 0.72f)
-                : new Color(0.32f, 0.95f, 0.28f, 0.42f);
+            if (visualRenderer != null) return;
+            var art = new GameObject("AcidSurface"); art.transform.SetParent(transform, false);
+            art.transform.localRotation = Quaternion.Euler(90, 0, 0);
+            visualRenderer = art.AddComponent<SpriteRenderer>();
+            visualRenderer.sprite = GroundStatusArt.AcidPool;
             visualRenderer.sortingOrder = 1200;
         }
 
         private void UpdateVisual()
         {
-            if (visualRenderer == null)
-            {
-                return;
-            }
-
-            float elapsed = Mathf.Clamp01((Time.time - startTime) / Mathf.Max(0.01f, lifeDuration));
-            float pulse = 1f + Mathf.Sin(Time.time * 8f) * 0.05f;
-            float effectScale = TextureSpriteCache.GetUniformScaleForWorldSize(
-                visualRenderer.sprite,
-                Mathf.Max(0.2f, radius * 2f * 0.85f));
-            transform.localScale = Vector3.one * effectScale * pulse;
-            Color color = visualRenderer.color;
-            color.a = Mathf.Lerp(0.72f, 0.08f, elapsed);
-            visualRenderer.color = color;
+            if (visualRenderer == null) return;
+            float fade = Mathf.Clamp01((expiresAt - Time.time) / .6f);
+            visualRenderer.color = new Color(1f, 1f, 1f, .52f * fade);
         }
 
         private static GameObject CreatePuddleObject()
         {
-            GameObject obj = new GameObject("AcidPuddle");
-            obj.AddComponent<SpriteRenderer>();
-            obj.AddComponent<AcidPuddle>();
-            return obj;
-        }
-
-        private static void PruneInactivePuddles()
-        {
-            for (int i = ActivePuddles.Count - 1; i >= 0; i--)
-            {
-                AcidPuddle puddle = ActivePuddles[i];
-                if (puddle == null || !puddle.gameObject.activeInHierarchy)
-                {
-                    ActivePuddles.RemoveAt(i);
-                }
-            }
+            var obj = new GameObject("AcidPuddle"); obj.AddComponent<AcidPuddle>(); return obj;
         }
     }
 }

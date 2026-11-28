@@ -1,0 +1,111 @@
+{
+  "comparedTo": "../acid-016-018/verification-summary.json",
+  "beforeCount": 3193,
+  "added": [
+    {
+      "file": "Assets/Resources/ItemIcons/elastic_vessel.png",
+      "sha256": "b498094ff3c85b3e6754084a445214015bb265e7bed615834496dffd44cbb7bf"
+    },
+    {
+      "file": "Assets/Resources/ItemIcons/elastic_vessel.png.meta",
+      "sha256": "1de72bae684e2de0061b0ac92b653d424e5da73e64fdeb2f71b6cc34a35459a3"
+    },
+    {
+      "file": "Assets/Resources/ItemIcons/layered_vessel.png",
+      "sha256": "ff3b4be8c1a26d1dd586003268cd3fbdb8e452d309d75b455c6e30fbc6d60124"
+    },
+    {
+      "file": "Assets/Resources/ItemIcons/layered_vessel.png.meta",
+      "sha256": "ca57162482594d429028a50114a03e60c18564ee3ebd640dca0587c6e3911f78"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/WallReflectionCatalog.cs",
+      "sha256": "30c8e04e5c2cde9b5a415db898b2eeadb7dfb72fff4f51489f63fa4510f7ae2e"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/WallReflectionCatalog.cs.meta",
+      "sha256": "268aa5c1ebd13034e30126505583a0fb0aa570f243b02361e28cb40c9acf0023"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Player/Combat/Projectile.WallReflection.cs",
+      "sha256": "9c70a078b45023c8228a9a7ea4a96b0ae0690bab515950da99f057114794fc9d"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Player/Combat/Projectile.WallReflection.cs.meta",
+      "sha256": "8658e8b0112286b29d82e6c285507fec4b9f3b6bd8ae274686604fe3ae5fb48f"
+    }
+  ],
+  "changed": [
+    {
+      "file": "Assets/_Project/Art/Images/Item/Icon/vascular_reflection.png",
+      "before": "4b75dd19c324796e395a1126a0807315cf182706cb7ccf089c539df11214fb1b",
+      "after": "147085f0dedfe41050773fb5cc7cf99390a57c839ea96c7a73f7dc4539b96d2f"
+    },
+    {
+      "file": "Assets/_Project/Editor/ItemBalanceReviewChecks.cs",
+      "before": "ecaad57b0721e6e4c386d8949c4b87c57a3b1ca1a0b110b72510f81349f974d9",
+      "after": "5b24a81b9d841dca3c093a75fb09482a6d1f8da8110094ddae375ead8071a1ff"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Core/Balance/CampaignRewardRules.cs",
+      "before": "65432c4f2440392b46f9805e9fe1c21ff38253bf5743a8dd82e25993bac4a4f7",
+      "after": "005cf9bf8b93341776d0755a3108df829ab65d1dbe348b8318e8e92eb887c5b8"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Core/Save/SessionSaveAdapter.cs",
+      "before": "5426c16485979495f5e85530c328ee04275443a80309dce2f5a3bd238e32a353",
+      "after": "47c8a8a1827f67f8ae25b00fb3832a261975b7075010038c78a17de22f4c6f1a"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Effects/CombatVfx.cs",
+      "before": "34cabd9919745ccf2f405aa6d5fec96f711dd9e94f0270c347b484d04c4afedc",
+      "after": "b06459e85105bcedc93141b79989308a829845727d719ed8620cd5783b2593d8"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Enemies/Combat/EnemyReceivingShape.cs",
+      "before": "4b89f676e7e28a8df16f842d8819bd68623a6fc5807dd14a1c1bc0b2fe1117f5",
+      "after": "2b5e1699e511f3e0f9569ca07fa64023e003fda26a5e625f40723d09cfc13951"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/Execution/IItemOwnershipView.cs",
+      "before": "7da3280ea888a67c2d8c4b1b2f525da140c86aec41f57b736406355843a2672b",
+      "after": "52778f7e7b92c5f827e6f79395af5138a564e8a84a08845fdff2e9998a2be670"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemAttackEffects.cs",
+      "before": "7fe98540480a44b242a0663a54c6b580968d1f9c1d168e6ec529aa109c5cdb7e",
+      "after": "2530d5de217d6e2a08073b46efa20c434a07c5ae94c2cfbac61528e89f71d660"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemOwnershipTransitions.cs",
+      "before": "8a393a2c8c927baf4a542179848c7bac332e3fa6aa405126e78968a25fc63d3c",
+      "after": "6c53e31b479d7a083ce60b610d3fffbe2958927a4dc94411b1e55c47bd0c67f5"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/ItemDefinition.cs",
+      "before": "8a86d3894e88df1e87e621012e2ab26870ca7753e45c4cefbb219ca0dbc648f8",
+      "after": "640aaa10c8aab144db3a5f1934dbc56a4ea818b4589df2a5ca95ff1993b8d7fc"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/ItemDescriptionReadModel.cs",
+      "before": "11f60e55af36eb7053c741ae5f2159ae25dfc1a970b2dbf4c5a422c2afcad48f",
+      "after": "a92828ee3eb923f23fea174b09ecdc5f997ce7c758203f9d47fec7efd91737a0"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/ItemTierCatalog.cs",
+      "before": "c214803e7d151f6c7d1e00d46188e1a6e08b5696cddb5527d69372f71a660db7",
+      "after": "3e96c41e8deb11c6c89b41f53b72b80df606fbba820b8a4edb4f39b00b2af153"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.cs",
+      "before": "f32facf07184a9a3eb720d074df3b60b80fe23dabfe056736e531720106b1800",
+      "after": "bb983a64fb6153aade5fb3d9f80dd4ed651024b4997ec180dbe17866b616a8a4"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Player/Combat/Projectile.cs",
+      "before": "0489a4e37b47a2a466cabc740bcc0c53d01adadfa67e3b48aab8e2c56ea13fab",
+      "after": "78bcc17d51030351bb2f1bdab18fa319f883cb6bf2e99f5ff26d34247862f97f"
+    }
+  ],
+  "testedAssetsMatch": true
+}

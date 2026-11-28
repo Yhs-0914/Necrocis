@@ -130,7 +130,7 @@ namespace Necrocis
         private void EnsurePlayerComponents(GameObject playerObj)
         {
             var root = PlayerCompositionRoot.EnsureGameplay(playerObj);
-            root.InstallHud(true);
+            root.InstallHud();
             root.InstallDevelopmentTools();
         }
 

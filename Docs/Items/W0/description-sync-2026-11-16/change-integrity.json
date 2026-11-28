@@ -1,0 +1,24 @@
+{
+  "protectedFiles": 3158,
+  "changedFiles": [
+    {
+      "file": "Assets/_Project/Scenes/Hub.unity",
+      "before": "761ed707a7d542ecaa6ab7e2dc9914a91d6c673ffa572059d2218b8ab0afc145",
+      "after": "afc303b43dd94161ed296e1276281b6a985c2901592a34941e3348b79cac2c3d"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemCombatQueries.cs",
+      "before": "3c084a4c2e4cb754645a16fb0d3c906c66299fed2ca2ab1753dec94862efb568",
+      "after": "0aeb35ba9b38d3dde8d168f657f53e448ec9cebd34d94da2ddfa0e90f0f0b29a"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/ItemDescriptionReadModel.cs",
+      "before": "d9c0df2826d24f0cc451a0ae84855eb84fe22e0ba7dfcb4ceb38467f64b10cb5",
+      "after": "fddf8d242cdb673007ac91155739954bbd838432400bb4d878de2bc0736c7099"
+    }
+  ],
+  "onlyExpectedFilesChanged": true,
+  "hubOnlyApproved59LinesChanged": true,
+  "slotPolicySourceUnchanged": true,
+  "canonicalDescriptionSourceUnchanged": true
+}

@@ -1,0 +1,1655 @@
+{
+    "unityVersion": "6000.3.9f1",
+    "sourceProject": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w0-unity",
+    "saveRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w0-unity/tmp/w0-hub-saves-622fc46a314e4dcd80970a8999be4181",
+    "playerPrefsCompany": "NecrocisW0",
+    "playerPrefsProduct": "ItemBaseline_17356a99ef374981994cfbe4f480cade",
+    "status": "MEASURED_WITH_VALUE_CONFLICTS",
+    "failure": "",
+    "menuFrame": 6,
+    "hubFrame": 4197,
+    "finalFrame": 4227,
+    "runtimeCatalogCount": 68,
+    "headless": true,
+    "visualLayoutVerified": false,
+    "checks": [
+        "real MainMenu scene is active",
+        "fresh isolated save has no continue slot",
+        "New Game callback opens difficulty selection",
+        "Hub advances at least 30 frames",
+        "Hub has exactly one active PlayerController",
+        "Hub gameplay bindings are present",
+        "Normal new-game callback creates an active session",
+        "actual FinalBoss fallback prefab loads",
+        "fallback has item effects component",
+        "serialized numeric values captured through actual Unity objects",
+        "actual Hub runtime catalog contains 68 entries",
+        "actual Hub runtime catalog IDs are unique",
+        "all 68 runtime description strings are present",
+        "fresh Hub starts without acquired items",
+        "acquire dense_muscle",
+        "acquire hardened_muscle",
+        "acquire dense_muscle",
+        "001 + 002 + 001 adds four attack actual=5",
+        "remove one repeatable instance",
+        "one removal preserves the other attack sources actual=4",
+        "item DTO JSON preserves two acquisition instances",
+        "clear returns attack to the initial value actual=1",
+        "restoring item JSON applies attack once actual=4",
+        "save actual Hub session: ",
+        "normal run written under isolated storage root",
+        "saved run schema matches current schema",
+        "actual session save retains the two inventory entries"
+    ],
+    "consoleErrors": [],
+    "values": [
+        {
+            "field": "acidDuration",
+            "codeDefault": 4.0,
+            "hubRuntime": 4.0,
+            "fallbackAsset": 4.0
+        },
+        {
+            "field": "acidTickDamage",
+            "codeDefault": 0.5,
+            "hubRuntime": 0.5,
+            "fallbackAsset": 0.5
+        },
+        {
+            "field": "acidTickInterval",
+            "codeDefault": 1.0,
+            "hubRuntime": 1.0,
+            "fallbackAsset": 1.0
+        },
+        {
+            "field": "backShotDamageMultiplier",
+            "codeDefault": 0.75,
+            "hubRuntime": 0.8999999761581421,
+            "fallbackAsset": 0.75
+        },
+        {
+            "field": "beamDamageMultiplier",
+            "codeDefault": 0.800000011920929,
+            "hubRuntime": 0.800000011920929,
+            "fallbackAsset": 0.800000011920929
+        },
+        {
+            "field": "beamHitBufferSize",
+            "codeDefault": 48.0,
+            "hubRuntime": 48.0,
+            "fallbackAsset": 48.0
+        },
+        {
+            "field": "beamRadius",
+            "codeDefault": 0.800000011920929,
+            "hubRuntime": 0.800000011920929,
+            "fallbackAsset": 0.800000011920929
+        },
+        {
+            "field": "berserkCellAttackBonus",
+            "codeDefault": 0.5,
+            "hubRuntime": 0.75,
+            "fallbackAsset": 0.5
+        },
+        {
+            "field": "berserkCellAttackSpeedBonus",
+            "codeDefault": 0.25,
+            "hubRuntime": 0.30000001192092898,
+            "fallbackAsset": 0.25
+        },
+        {
+            "field": "berserkCellBossDetectionRadius",
+            "codeDefault": 18.0,
+            "hubRuntime": 18.0,
+            "fallbackAsset": 18.0
+        },
+        {
+            "field": "berserkCellDuration",
+            "codeDefault": 15.0,
+            "hubRuntime": 15.0,
+            "fallbackAsset": 15.0
+        },
+        {
+            "field": "berserkCellMoveBonus",
+            "codeDefault": 0.5,
+            "hubRuntime": 0.5,
+            "fallbackAsset": 0.5
+        },
+        {
+            "field": "bioBarrierIdleSecondsPerStep",
+            "codeDefault": 0.5,
+            "hubRuntime": 1.5,
+            "fallbackAsset": 0.5
+        },
+        {
+            "field": "bioBarrierMaxReduction",
+            "codeDefault": 0.30000001192092898,
+            "hubRuntime": 0.4000000059604645,
+            "fallbackAsset": 0.30000001192092898
+        },
+        {
+            "field": "bioBarrierReductionPerStep",
+            "codeDefault": 0.10000000149011612,
+            "hubRuntime": 0.10000000149011612,
+            "fallbackAsset": 0.10000000149011612
+        },
+        {
+            "field": "bioResonanceMaxStacks",
+            "codeDefault": 3.0,
+            "hubRuntime": 3.0,
+            "fallbackAsset": 3.0
+        },
+        {
+            "field": "bioResonanceStackDamageBonus",
+            "codeDefault": 0.10000000149011612,
+            "hubRuntime": 0.15000000596046449,
+            "fallbackAsset": 0.10000000149011612
+        },
+        {
+            "field": "bioResonanceStackWindow",
+            "codeDefault": 3.0,
+            "hubRuntime": 3.0,
+            "fallbackAsset": 3.0
+        },
+        {
+            "field": "bleedDuration",
+            "codeDefault": 3.200000047683716,
+            "hubRuntime": 3.5,
+            "fallbackAsset": 3.200000047683716
+        },
+        {
+            "field": "bleedTickDamageRatio",
+            "codeDefault": 0.15000000596046449,
+            "hubRuntime": 0.18000000715255738,
+            "fallbackAsset": 0.15000000596046449
+        },
+        {
+            "field": "bleedTickInterval",
+            "codeDefault": 0.800000011920929,
+            "hubRuntime": 0.800000011920929,
+            "fallbackAsset": 0.800000011920929
+        },
+        {
+            "field": "bloodContractHealthGainAmount",
+            "codeDefault": 1.0,
+            "hubRuntime": 1.0,
+            "fallbackAsset": 1.0
+        },
+        {
+            "field": "bloodContractIncomingDamageMultiplier",
+            "codeDefault": 1.25,
+            "hubRuntime": 1.2999999523162842,
+            "fallbackAsset": 1.25
+        },
+        {
+            "field": "bloodContractKillsPerHeal",
+            "codeDefault": 20.0,
+            "hubRuntime": 20.0,
+            "fallbackAsset": 20.0
+        },
+        {
+            "field": "bloodContractMaxHealthGainCount",
+            "codeDefault": 4.0,
+            "hubRuntime": 5.0,
+            "fallbackAsset": 4.0
+        },
+        {
+            "field": "bloodDroneDamageMultiplier",
+            "codeDefault": 0.25,
+            "hubRuntime": 0.30000001192092898,
+            "fallbackAsset": 0.25
+        },
+        {
+            "field": "bloodDroneFireInterval",
+            "codeDefault": 1.0,
+            "hubRuntime": 1.0,
+            "fallbackAsset": 1.0
+        },
+        {
+            "field": "bloodDroneOrbitRadius",
+            "codeDefault": 1.399999976158142,
+            "hubRuntime": 1.399999976158142,
+            "fallbackAsset": 1.399999976158142
+        },
+        {
+            "field": "bloodDroneTargetRadius",
+            "codeDefault": 9.0,
+            "hubRuntime": 9.0,
+            "fallbackAsset": 9.0
+        },
+        {
+            "field": "bloodPressureBaseAttackSpeedAdd",
+            "codeDefault": 0.0,
+            "hubRuntime": 0.0,
+            "fallbackAsset": 0.0
+        },
+        {
+            "field": "bloodPressurePerTenPercentMissingAdd",
+            "codeDefault": 0.05999999865889549,
+            "hubRuntime": 0.05999999865889549,
+            "fallbackAsset": 0.05999999865889549
+        },
+        {
+            "field": "bloodflowAccelerationAttackSpeedBonus",
+            "codeDefault": 0.25,
+            "hubRuntime": 0.3499999940395355,
+            "fallbackAsset": 0.25
+        },
+        {
+            "field": "bloodflowAccelerationRadius",
+            "codeDefault": 9.0,
+            "hubRuntime": 9.0,
+            "fallbackAsset": 9.0
+        },
+        {
+            "field": "boomerangMaxHitsPerPass",
+            "codeDefault": 3.0,
+            "hubRuntime": 3.0,
+            "fallbackAsset": 3.0
+        },
+        {
+            "field": "boomerangRepeatHitDamageMultiplier",
+            "codeDefault": 0.6000000238418579,
+            "hubRuntime": 0.75,
+            "fallbackAsset": 0.6000000238418579
+        },
+        {
+            "field": "boomerangReturnDistance",
+            "codeDefault": 8.0,
+            "hubRuntime": 8.0,
+            "fallbackAsset": 8.0
+        },
+        {
+            "field": "cellProliferationChance",
+            "codeDefault": 0.25,
+            "hubRuntime": 0.25,
+            "fallbackAsset": 0.25
+        },
+        {
+            "field": "cellProliferationDamageMultiplier",
+            "codeDefault": 0.699999988079071,
+            "hubRuntime": 0.8999999761581421,
+            "fallbackAsset": 0.699999988079071
+        },
+        {
+            "field": "decayOrganAttackBonusPerStack",
+            "codeDefault": 0.5,
+            "hubRuntime": 0.5,
+            "fallbackAsset": 0.5
+        },
+        {
+            "field": "decayOrganMaxAttackBonus",
+            "codeDefault": 6.0,
+            "hubRuntime": 2.0,
+            "fallbackAsset": 6.0
+        },
+        {
+            "field": "decayOrganSecondsPerAttackBonus",
+            "codeDefault": 90.0,
+            "hubRuntime": 180.0,
+            "fallbackAsset": 90.0
+        },
+        {
+            "field": "doubleShotDamageMultiplier",
+            "codeDefault": 0.699999988079071,
+            "hubRuntime": 0.75,
+            "fallbackAsset": 0.699999988079071
+        },
+        {
+            "field": "doubleShotSpreadAngle",
+            "codeDefault": 7.0,
+            "hubRuntime": 7.0,
+            "fallbackAsset": 7.0
+        },
+        {
+            "field": "electricChainCooldown",
+            "codeDefault": 5.0,
+            "hubRuntime": 5.0,
+            "fallbackAsset": 5.0
+        },
+        {
+            "field": "electricChainDamage",
+            "codeDefault": 1.0,
+            "hubRuntime": 1.0,
+            "fallbackAsset": 1.0
+        },
+        {
+            "field": "electricChainMaxHits",
+            "codeDefault": 3.0,
+            "hubRuntime": 3.0,
+            "fallbackAsset": 3.0
+        },
+        {
+            "field": "electricChainRadius",
+            "codeDefault": 6.0,
+            "hubRuntime": 6.0,
+            "fallbackAsset": 6.0
+        },
+        {
+            "field": "executionInstinctBossDamageMultiplier",
+            "codeDefault": 2.0,
+            "hubRuntime": 1.5,
+            "fallbackAsset": 2.0
+        },
+        {
+            "field": "executionInstinctChance",
+            "codeDefault": 0.3499999940395355,
+            "hubRuntime": 0.20000000298023225,
+            "fallbackAsset": 0.3499999940395355
+        },
+        {
+            "field": "executionInstinctHealthThreshold",
+            "codeDefault": 0.30000001192092898,
+            "hubRuntime": 0.20000000298023225,
+            "fallbackAsset": 0.30000001192092898
+        },
+        {
+            "field": "exoskeletonDamageReductionRatio",
+            "codeDefault": 0.25,
+            "hubRuntime": 0.25,
+            "fallbackAsset": 0.25
+        },
+        {
+            "field": "exoskeletonMoveSpeedPenalty",
+            "codeDefault": 1.5,
+            "hubRuntime": 1.5,
+            "fallbackAsset": 1.5
+        },
+        {
+            "field": "explosionDamageMultiplier",
+            "codeDefault": 1.0,
+            "hubRuntime": 1.0,
+            "fallbackAsset": 1.0
+        },
+        {
+            "field": "explosionRadius",
+            "codeDefault": 2.0,
+            "hubRuntime": 2.0,
+            "fallbackAsset": 2.0
+        },
+        {
+            "field": "explosiveBloodCellRangedDamageMultiplier",
+            "codeDefault": 0.699999988079071,
+            "hubRuntime": 0.5,
+            "fallbackAsset": 0.699999988079071
+        },
+        {
+            "field": "focusedNerveHighAttackBonus",
+            "codeDefault": 2.5,
+            "hubRuntime": 0.75,
+            "fallbackAsset": 2.5
+        },
+        {
+            "field": "focusedNerveLowAttackBonus",
+            "codeDefault": 1.25,
+            "hubRuntime": 0.5,
+            "fallbackAsset": 1.25
+        },
+        {
+            "field": "focusedNerveRadius",
+            "codeDefault": 6.0,
+            "hubRuntime": 6.0,
+            "fallbackAsset": 6.0
+        },
+        {
+            "field": "forbiddenGrowthFlatAttackBonus",
+            "codeDefault": 3.0,
+            "hubRuntime": 2.0,
+            "fallbackAsset": 3.0
+        },
+        {
+            "field": "forbiddenGrowthMaxHealthPenalty",
+            "codeDefault": 2.0,
+            "hubRuntime": 3.0,
+            "fallbackAsset": 2.0
+        },
+        {
+            "field": "freezeDuration",
+            "codeDefault": 2.0,
+            "hubRuntime": 2.0,
+            "fallbackAsset": 2.0
+        },
+        {
+            "field": "freezeSlowRatio",
+            "codeDefault": 0.30000001192092898,
+            "hubRuntime": 0.30000001192092898,
+            "fallbackAsset": 0.30000001192092898
+        },
+        {
+            "field": "frenzyHormoneAttackBonus",
+            "codeDefault": 2.0,
+            "hubRuntime": 2.0,
+            "fallbackAsset": 2.0
+        },
+        {
+            "field": "frenzyHormoneAttackSpeedBonus",
+            "codeDefault": 0.30000001192092898,
+            "hubRuntime": 0.30000001192092898,
+            "fallbackAsset": 0.30000001192092898
+        },
+        {
+            "field": "frenzyHormoneCooldown",
+            "codeDefault": 8.0,
+            "hubRuntime": 8.0,
+            "fallbackAsset": 8.0
+        },
+        {
+            "field": "frenzyHormoneDuration",
+            "codeDefault": 5.0,
+            "hubRuntime": 3.0,
+            "fallbackAsset": 5.0
+        },
+        {
+            "field": "frenzyHormoneMaxBonus",
+            "codeDefault": 1.0,
+            "hubRuntime": 1.0,
+            "fallbackAsset": 1.0
+        },
+        {
+            "field": "frenzyHormoneMinBonus",
+            "codeDefault": 0.5,
+            "hubRuntime": 0.5,
+            "fallbackAsset": 0.5
+        },
+        {
+            "field": "frenzyHormoneMoveBonus",
+            "codeDefault": 1.5,
+            "hubRuntime": 1.5,
+            "fallbackAsset": 1.5
+        },
+        {
+            "field": "gluttonousOrganDuration",
+            "codeDefault": 3.0,
+            "hubRuntime": 3.0,
+            "fallbackAsset": 3.0
+        },
+        {
+            "field": "gluttonousOrganMaxStacks",
+            "codeDefault": 4.0,
+            "hubRuntime": 4.0,
+            "fallbackAsset": 4.0
+        },
+        {
+            "field": "gluttonousOrganMoveBonusPerStack",
+            "codeDefault": 0.5,
+            "hubRuntime": 0.5,
+            "fallbackAsset": 0.5
+        },
+        {
+            "field": "grotesqueGrowthInterval",
+            "codeDefault": 10.0,
+            "hubRuntime": 10.0,
+            "fallbackAsset": 10.0
+        },
+        {
+            "field": "grotesqueGrowthLargeAttackBonus",
+            "codeDefault": 2.0,
+            "hubRuntime": 1.0,
+            "fallbackAsset": 2.0
+        },
+        {
+            "field": "grotesqueGrowthLargeMovePenalty",
+            "codeDefault": 0.25,
+            "hubRuntime": 0.5,
+            "fallbackAsset": 0.25
+        },
+        {
+            "field": "grotesqueGrowthLargeScale",
+            "codeDefault": 1.350000023841858,
+            "hubRuntime": 1.350000023841858,
+            "fallbackAsset": 1.350000023841858
+        },
+        {
+            "field": "grotesqueGrowthSmallMoveBonus",
+            "codeDefault": 1.0,
+            "hubRuntime": 1.0,
+            "fallbackAsset": 1.0
+        },
+        {
+            "field": "grotesqueGrowthSmallScale",
+            "codeDefault": 0.75,
+            "hubRuntime": 0.75,
+            "fallbackAsset": 0.75
+        },
+        {
+            "field": "guardianOrganBlockRadius",
+            "codeDefault": 0.8999999761581421,
+            "hubRuntime": 0.8999999761581421,
+            "fallbackAsset": 0.8999999761581421
+        },
+        {
+            "field": "guardianOrganCooldown",
+            "codeDefault": 4.0,
+            "hubRuntime": 3.5,
+            "fallbackAsset": 4.0
+        },
+        {
+            "field": "guardianOrganOrbitRadius",
+            "codeDefault": 1.2000000476837159,
+            "hubRuntime": 1.2000000476837159,
+            "fallbackAsset": 1.2000000476837159
+        },
+        {
+            "field": "heartSniperDamageBonusRatio",
+            "codeDefault": 0.25,
+            "hubRuntime": 0.3499999940395355,
+            "fallbackAsset": 0.25
+        },
+        {
+            "field": "heartSniperHealthThreshold",
+            "codeDefault": 0.6000000238418579,
+            "hubRuntime": 0.6000000238418579,
+            "fallbackAsset": 0.6000000238418579
+        },
+        {
+            "field": "homingSearchRadius",
+            "codeDefault": 8.0,
+            "hubRuntime": 8.0,
+            "fallbackAsset": 8.0
+        },
+        {
+            "field": "homingTurnRate",
+            "codeDefault": 7.0,
+            "hubRuntime": 7.0,
+            "fallbackAsset": 7.0
+        },
+        {
+            "field": "hyperplasiaMissingHealthAttackBonusMax",
+            "codeDefault": 3.0,
+            "hubRuntime": 2.0,
+            "fallbackAsset": 3.0
+        },
+        {
+            "field": "hypertrophyRangeMultiplier",
+            "codeDefault": 1.25,
+            "hubRuntime": 1.25,
+            "fallbackAsset": 1.25
+        },
+        {
+            "field": "hypertrophyScaleMultiplier",
+            "codeDefault": 1.4500000476837159,
+            "hubRuntime": 1.4500000476837159,
+            "fallbackAsset": 1.4500000476837159
+        },
+        {
+            "field": "imperfectRegenCooldownDuration",
+            "codeDefault": 15.0,
+            "hubRuntime": 10.0,
+            "fallbackAsset": 15.0
+        },
+        {
+            "field": "imperfectRegenDelay",
+            "codeDefault": 2.0,
+            "hubRuntime": 2.0,
+            "fallbackAsset": 2.0
+        },
+        {
+            "field": "imperfectRegenHealPerTrigger",
+            "codeDefault": 1.0,
+            "hubRuntime": 1.0,
+            "fallbackAsset": 1.0
+        },
+        {
+            "field": "imperfectRegenMaxHealthPenalty",
+            "codeDefault": 2.0,
+            "hubRuntime": 2.0,
+            "fallbackAsset": 2.0
+        },
+        {
+            "field": "infectedHostAttackInterval",
+            "codeDefault": 1.0,
+            "hubRuntime": 1.0,
+            "fallbackAsset": 1.0
+        },
+        {
+            "field": "infectedHostAttackRadius",
+            "codeDefault": 1.25,
+            "hubRuntime": 1.25,
+            "fallbackAsset": 1.25
+        },
+        {
+            "field": "infectedHostChance",
+            "codeDefault": 0.15000000596046449,
+            "hubRuntime": 0.15000000596046449,
+            "fallbackAsset": 0.15000000596046449
+        },
+        {
+            "field": "infectedHostDamageMultiplier",
+            "codeDefault": 0.30000001192092898,
+            "hubRuntime": 0.3499999940395355,
+            "fallbackAsset": 0.30000001192092898
+        },
+        {
+            "field": "infectedHostLifetime",
+            "codeDefault": 6.0,
+            "hubRuntime": 6.0,
+            "fallbackAsset": 6.0
+        },
+        {
+            "field": "infectedHostMaxAllies",
+            "codeDefault": 2.0,
+            "hubRuntime": 2.0,
+            "fallbackAsset": 2.0
+        },
+        {
+            "field": "infectedHostSearchRadius",
+            "codeDefault": 7.0,
+            "hubRuntime": 7.0,
+            "fallbackAsset": 7.0
+        },
+        {
+            "field": "infectionTransferCooldown",
+            "codeDefault": 5.0,
+            "hubRuntime": 5.0,
+            "fallbackAsset": 5.0
+        },
+        {
+            "field": "infectionTransferDuration",
+            "codeDefault": 3.0,
+            "hubRuntime": 3.0,
+            "fallbackAsset": 3.0
+        },
+        {
+            "field": "infectionTransferMaxTargets",
+            "codeDefault": 3.0,
+            "hubRuntime": 3.0,
+            "fallbackAsset": 3.0
+        },
+        {
+            "field": "infectionTransferRadius",
+            "codeDefault": 4.5,
+            "hubRuntime": 4.5,
+            "fallbackAsset": 4.5
+        },
+        {
+            "field": "infectionTransferTickDamage",
+            "codeDefault": 0.5,
+            "hubRuntime": 0.5,
+            "fallbackAsset": 0.5
+        },
+        {
+            "field": "infectionTransferTickInterval",
+            "codeDefault": 1.0,
+            "hubRuntime": 1.0,
+            "fallbackAsset": 1.0
+        },
+        {
+            "field": "macrophageAttackBonusPerStack",
+            "codeDefault": 0.75,
+            "hubRuntime": 0.5,
+            "fallbackAsset": 0.75
+        },
+        {
+            "field": "macrophageDuration",
+            "codeDefault": 5.0,
+            "hubRuntime": 5.0,
+            "fallbackAsset": 5.0
+        },
+        {
+            "field": "macrophageMaxStacks",
+            "codeDefault": 3.0,
+            "hubRuntime": 3.0,
+            "fallbackAsset": 3.0
+        },
+        {
+            "field": "muscleSpasmAttackSpeedMultiplier",
+            "codeDefault": 0.800000011920929,
+            "hubRuntime": 0.800000011920929,
+            "fallbackAsset": 0.800000011920929
+        },
+        {
+            "field": "muscleSpasmMeleeRangeMultiplier",
+            "codeDefault": 1.7000000476837159,
+            "hubRuntime": 1.7000000476837159,
+            "fallbackAsset": 1.7000000476837159
+        },
+        {
+            "field": "mutantEyeAccuracyPenaltyAngle",
+            "codeDefault": 20.0,
+            "hubRuntime": 40.0,
+            "fallbackAsset": 20.0
+        },
+        {
+            "field": "mutantEyeFlatDamageBonus",
+            "codeDefault": 2.5,
+            "hubRuntime": 2.0,
+            "fallbackAsset": 2.5
+        },
+        {
+            "field": "mutationRampageAttackBuff",
+            "codeDefault": 2.0,
+            "hubRuntime": 1.0,
+            "fallbackAsset": 2.0
+        },
+        {
+            "field": "mutationRampageAttackDebuff",
+            "codeDefault": 0.5,
+            "hubRuntime": 0.5,
+            "fallbackAsset": 0.5
+        },
+        {
+            "field": "mutationRampageAttackSpeedBuff",
+            "codeDefault": 0.30000001192092898,
+            "hubRuntime": 0.5,
+            "fallbackAsset": 0.30000001192092898
+        },
+        {
+            "field": "mutationRampageAttackSpeedDebuff",
+            "codeDefault": 0.25,
+            "hubRuntime": 0.25,
+            "fallbackAsset": 0.25
+        },
+        {
+            "field": "mutationRampageBuffChance",
+            "codeDefault": 0.6000000238418579,
+            "hubRuntime": 0.6000000238418579,
+            "fallbackAsset": 0.6000000238418579
+        },
+        {
+            "field": "mutationRampageDuration",
+            "codeDefault": 10.0,
+            "hubRuntime": 7.0,
+            "fallbackAsset": 10.0
+        },
+        {
+            "field": "mutationRampageInterval",
+            "codeDefault": 15.0,
+            "hubRuntime": 15.0,
+            "fallbackAsset": 15.0
+        },
+        {
+            "field": "mutationRampageMoveBuff",
+            "codeDefault": 1.5,
+            "hubRuntime": 1.0,
+            "fallbackAsset": 1.5
+        },
+        {
+            "field": "mutationRampageMoveDebuff",
+            "codeDefault": 0.75,
+            "hubRuntime": 0.75,
+            "fallbackAsset": 0.75
+        },
+        {
+            "field": "organTentacleAutoAttackDamageMultiplier",
+            "codeDefault": 0.30000001192092898,
+            "hubRuntime": 0.30000001192092898,
+            "fallbackAsset": 0.30000001192092898
+        },
+        {
+            "field": "organTentacleAutoAttackInterval",
+            "codeDefault": 1.2000000476837159,
+            "hubRuntime": 1.2000000476837159,
+            "fallbackAsset": 1.2000000476837159
+        },
+        {
+            "field": "organTentacleAutoAttackRadius",
+            "codeDefault": 4.5,
+            "hubRuntime": 4.5,
+            "fallbackAsset": 4.5
+        },
+        {
+            "field": "organTentacleBaseAttackPenaltyMultiplier",
+            "codeDefault": 1.0,
+            "hubRuntime": 0.800000011920929,
+            "fallbackAsset": 1.0
+        },
+        {
+            "field": "organTentacleMaxTargets",
+            "codeDefault": 2.0,
+            "hubRuntime": 2.0,
+            "fallbackAsset": 2.0
+        },
+        {
+            "field": "overclockNerveFlatMoveSpeedBonus",
+            "codeDefault": 2.0,
+            "hubRuntime": 2.0,
+            "fallbackAsset": 2.0
+        },
+        {
+            "field": "overclockNerveMaxHealthPenalty",
+            "codeDefault": 2.0,
+            "hubRuntime": 2.0,
+            "fallbackAsset": 2.0
+        },
+        {
+            "field": "overheatDecayInterval",
+            "codeDefault": 5.0,
+            "hubRuntime": 5.0,
+            "fallbackAsset": 5.0
+        },
+        {
+            "field": "overheatExplosionDamageMultiplier",
+            "codeDefault": 1.5,
+            "hubRuntime": 1.5,
+            "fallbackAsset": 1.5
+        },
+        {
+            "field": "overheatExplosionRadius",
+            "codeDefault": 4.0,
+            "hubRuntime": 2.5,
+            "fallbackAsset": 4.0
+        },
+        {
+            "field": "overheatExplosionSelfDamage",
+            "codeDefault": 1.0,
+            "hubRuntime": 1.0,
+            "fallbackAsset": 1.0
+        },
+        {
+            "field": "overheatMaxStacks",
+            "codeDefault": 10.0,
+            "hubRuntime": 10.0,
+            "fallbackAsset": 10.0
+        },
+        {
+            "field": "overheatPerStackAttackSpeedBonus",
+            "codeDefault": 0.05999999865889549,
+            "hubRuntime": 0.10000000149011612,
+            "fallbackAsset": 0.05999999865889549
+        },
+        {
+            "field": "overheatStackWindow",
+            "codeDefault": 1.399999976158142,
+            "hubRuntime": 1.399999976158142,
+            "fallbackAsset": 1.399999976158142
+        },
+        {
+            "field": "parasiticBombChance",
+            "codeDefault": 0.20000000298023225,
+            "hubRuntime": 0.20000000298023225,
+            "fallbackAsset": 0.20000000298023225
+        },
+        {
+            "field": "parasiticBombDamageMultiplier",
+            "codeDefault": 1.0,
+            "hubRuntime": 1.5,
+            "fallbackAsset": 1.0
+        },
+        {
+            "field": "parasiticBombRadius",
+            "codeDefault": 4.0,
+            "hubRuntime": 4.0,
+            "fallbackAsset": 4.0
+        },
+        {
+            "field": "piercingHitCount",
+            "codeDefault": 3.0,
+            "hubRuntime": 3.0,
+            "fallbackAsset": 3.0
+        },
+        {
+            "field": "piercingSubsequentHitDamageMultiplier",
+            "codeDefault": 0.75,
+            "hubRuntime": 0.75,
+            "fallbackAsset": 0.75
+        },
+        {
+            "field": "plateletMembraneInterval",
+            "codeDefault": 20.0,
+            "hubRuntime": 20.0,
+            "fallbackAsset": 20.0
+        },
+        {
+            "field": "plateletMembraneShieldAmount",
+            "codeDefault": 1.0,
+            "hubRuntime": 1.0,
+            "fallbackAsset": 1.0
+        },
+        {
+            "field": "poisonDuration",
+            "codeDefault": 4.0,
+            "hubRuntime": 4.0,
+            "fallbackAsset": 4.0
+        },
+        {
+            "field": "poisonTickDamageRatio",
+            "codeDefault": 0.15000000596046449,
+            "hubRuntime": 0.20000000298023225,
+            "fallbackAsset": 0.15000000596046449
+        },
+        {
+            "field": "poisonTickInterval",
+            "codeDefault": 1.0,
+            "hubRuntime": 1.0,
+            "fallbackAsset": 1.0
+        },
+        {
+            "field": "pulseGrowEndScale",
+            "codeDefault": 2.5999999046325685,
+            "hubRuntime": 2.5999999046325685,
+            "fallbackAsset": 2.5999999046325685
+        },
+        {
+            "field": "pulseShrinkEndScale",
+            "codeDefault": 0.20000000298023225,
+            "hubRuntime": 0.20000000298023225,
+            "fallbackAsset": 0.20000000298023225
+        },
+        {
+            "field": "rampageAttackBonusPerStack",
+            "codeDefault": 0.75,
+            "hubRuntime": 0.75,
+            "fallbackAsset": 0.75
+        },
+        {
+            "field": "rampageIdleSecondsPerDecay",
+            "codeDefault": 4.0,
+            "hubRuntime": 4.0,
+            "fallbackAsset": 4.0
+        },
+        {
+            "field": "rampageMaxAttackBonus",
+            "codeDefault": 3.0,
+            "hubRuntime": 2.0,
+            "fallbackAsset": 3.0
+        },
+        {
+            "field": "rampageMoveSecondsPerBonus",
+            "codeDefault": 6.0,
+            "hubRuntime": 8.0,
+            "fallbackAsset": 6.0
+        },
+        {
+            "field": "recoveryFactorHealAmount",
+            "codeDefault": 1.0,
+            "hubRuntime": 1.0,
+            "fallbackAsset": 1.0
+        },
+        {
+            "field": "recoveryFactorInterval",
+            "codeDefault": 45.0,
+            "hubRuntime": 30.0,
+            "fallbackAsset": 45.0
+        },
+        {
+            "field": "reflectionBounceCount",
+            "codeDefault": 3.0,
+            "hubRuntime": 3.0,
+            "fallbackAsset": 3.0
+        },
+        {
+            "field": "reflectiveSkinDamageRatio",
+            "codeDefault": 0.75,
+            "hubRuntime": 0.75,
+            "fallbackAsset": 0.75
+        },
+        {
+            "field": "ruptureMuscleAttackBonusPerStack",
+            "codeDefault": 1.0,
+            "hubRuntime": 0.5,
+            "fallbackAsset": 1.0
+        },
+        {
+            "field": "ruptureMuscleDecayDelay",
+            "codeDefault": 3.0,
+            "hubRuntime": 3.0,
+            "fallbackAsset": 3.0
+        },
+        {
+            "field": "ruptureMuscleMaxStacks",
+            "codeDefault": 3.0,
+            "hubRuntime": 3.0,
+            "fallbackAsset": 3.0
+        },
+        {
+            "field": "ruptureMuscleMovePenaltyPerStack",
+            "codeDefault": 0.15000000596046449,
+            "hubRuntime": 0.25,
+            "fallbackAsset": 0.15000000596046449
+        },
+        {
+            "field": "severanceReflexDuration",
+            "codeDefault": 5.0,
+            "hubRuntime": 2.0,
+            "fallbackAsset": 5.0
+        },
+        {
+            "field": "severanceReflexFlatAttackBonus",
+            "codeDefault": 3.0,
+            "hubRuntime": 2.0,
+            "fallbackAsset": 3.0
+        },
+        {
+            "field": "splitAngle",
+            "codeDefault": 90.0,
+            "hubRuntime": 90.0,
+            "fallbackAsset": 90.0
+        },
+        {
+            "field": "splitDamageMultiplier",
+            "codeDefault": 0.3499999940395355,
+            "hubRuntime": 0.5,
+            "fallbackAsset": 0.3499999940395355
+        },
+        {
+            "field": "splitRangeMultiplier",
+            "codeDefault": 0.6499999761581421,
+            "hubRuntime": 0.6499999761581421,
+            "fallbackAsset": 0.6499999761581421
+        },
+        {
+            "field": "splitRegenerationReviveHealth",
+            "codeDefault": 4.0,
+            "hubRuntime": 2.0,
+            "fallbackAsset": 4.0
+        },
+        {
+            "field": "sporeBurstRadius",
+            "codeDefault": 1.100000023841858,
+            "hubRuntime": 1.100000023841858,
+            "fallbackAsset": 1.100000023841858
+        },
+        {
+            "field": "sporeDamageMultiplier",
+            "codeDefault": 1.0,
+            "hubRuntime": 1.0,
+            "fallbackAsset": 1.0
+        },
+        {
+            "field": "sporeLifetime",
+            "codeDefault": 6.0,
+            "hubRuntime": 6.0,
+            "fallbackAsset": 6.0
+        },
+        {
+            "field": "sporeSearchRadius",
+            "codeDefault": 8.0,
+            "hubRuntime": 8.0,
+            "fallbackAsset": 8.0
+        },
+        {
+            "field": "sporeSpawnInterval",
+            "codeDefault": 8.0,
+            "hubRuntime": 8.0,
+            "fallbackAsset": 8.0
+        },
+        {
+            "field": "tentacleBindDuration",
+            "codeDefault": 1.2000000476837159,
+            "hubRuntime": 1.2000000476837159,
+            "fallbackAsset": 1.2000000476837159
+        },
+        {
+            "field": "tentacleBindInterval",
+            "codeDefault": 3.0,
+            "hubRuntime": 3.0,
+            "fallbackAsset": 3.0
+        },
+        {
+            "field": "tentacleBindRadius",
+            "codeDefault": 5.5,
+            "hubRuntime": 5.5,
+            "fallbackAsset": 5.5
+        },
+        {
+            "field": "tentacleDamageMultiplier",
+            "codeDefault": 0.10000000149011612,
+            "hubRuntime": 0.10000000149011612,
+            "fallbackAsset": 0.10000000149011612
+        },
+        {
+            "field": "tentacleMaxTargets",
+            "codeDefault": 2.0,
+            "hubRuntime": 2.0,
+            "fallbackAsset": 2.0
+        },
+        {
+            "field": "tentacleSlowRatio",
+            "codeDefault": 0.5,
+            "hubRuntime": 0.6000000238418579,
+            "fallbackAsset": 0.5
+        },
+        {
+            "field": "tripleShotDamageMultiplier",
+            "codeDefault": 0.5,
+            "hubRuntime": 0.550000011920929,
+            "fallbackAsset": 0.5
+        },
+        {
+            "field": "tripleShotSpreadAngle",
+            "codeDefault": 11.0,
+            "hubRuntime": 11.0,
+            "fallbackAsset": 11.0
+        },
+        {
+            "field": "unstableCellMaxProjectileSpeedMultiplier",
+            "codeDefault": 1.5,
+            "hubRuntime": 1.5,
+            "fallbackAsset": 1.5
+        },
+        {
+            "field": "unstableCellMinProjectileSpeedMultiplier",
+            "codeDefault": 0.5,
+            "hubRuntime": 0.5,
+            "fallbackAsset": 0.5
+        },
+        {
+            "field": "unstableCellSlowDamageMultiplier",
+            "codeDefault": 1.2999999523162842,
+            "hubRuntime": 1.5,
+            "fallbackAsset": 1.2999999523162842
+        },
+        {
+            "field": "unstableCellSlowThreshold",
+            "codeDefault": 0.800000011920929,
+            "hubRuntime": 0.800000011920929,
+            "fallbackAsset": 0.800000011920929
+        },
+        {
+            "field": "unstableCoreMaxAttackRatio",
+            "codeDefault": 1.5,
+            "hubRuntime": 1.600000023841858,
+            "fallbackAsset": 1.5
+        },
+        {
+            "field": "unstableCoreMinAttackRatio",
+            "codeDefault": 0.8999999761581421,
+            "hubRuntime": 0.6000000238418579,
+            "fallbackAsset": 0.8999999761581421
+        },
+        {
+            "field": "unstableCoreRerollInterval",
+            "codeDefault": 5.0,
+            "hubRuntime": 5.0,
+            "fallbackAsset": 5.0
+        },
+        {
+            "field": "voidCellChance",
+            "codeDefault": 0.20000000298023225,
+            "hubRuntime": 0.20000000298023225,
+            "fallbackAsset": 0.20000000298023225
+        },
+        {
+            "field": "voidCellDamageMultiplier",
+            "codeDefault": 0.699999988079071,
+            "hubRuntime": 0.8500000238418579,
+            "fallbackAsset": 0.699999988079071
+        },
+        {
+            "field": "voidCellSpawnRadius",
+            "codeDefault": 2.200000047683716,
+            "hubRuntime": 2.200000047683716,
+            "fallbackAsset": 2.200000047683716
+        }
+    ],
+    "catalog": [
+        {
+            "id": "acidic_rupture",
+            "name": "산성 파열",
+            "description": "적중 위치에 4초간 초당 0.5 피해의 산성 장판 생성 (최대 2개, 근처 장판은 지속 갱신)",
+            "category": "BasicProjectile",
+            "hasIcon": true
+        },
+        {
+            "id": "active_fiber",
+            "name": "활성 섬유",
+            "description": "이동속도 +1 (중복 획득 시 누적)",
+            "category": "AttackStyle",
+            "hasIcon": false
+        },
+        {
+            "id": "beam_organ",
+            "name": "광선 기관",
+            "description": "80% 피해의 관통 광선 공격 (다중핵·후방·증식·분열·폭발 적용, 궤도 효과는 광선 보너스로 전환)",
+            "category": "BasicProjectile",
+            "hasIcon": true
+        },
+        {
+            "id": "berserk_cell",
+            "name": "광폭 세포",
+            "description": "보스전 진입 시 15초간 공격력 +0.5, 이동속도 +0.5, 공격속도 +25%",
+            "category": "BasicProjectile",
+            "hasIcon": true
+        },
+        {
+            "id": "bio_barrier",
+            "name": "생체 장막",
+            "description": "정지 0.5초마다 받는 피해 10% 감소 (최대 30%)",
+            "category": "BasicProjectile",
+            "hasIcon": true
+        },
+        {
+            "id": "bio_gamble",
+            "name": "생체 도박",
+            "description": "기본 성장량 보장, 30% 확률로 성장량 2배",
+            "category": "BasicProjectile",
+            "hasIcon": true
+        },
+        {
+            "id": "bio_resonance",
+            "name": "생체 공명",
+            "description": "3초 내 같은 적 연속 공격 시 피해 +10% (최대 +30%)",
+            "category": "BasicProjectile",
+            "hasIcon": true
+        },
+        {
+            "id": "blood_contract",
+            "name": "피의 계약",
+            "description": "적 20명 처치마다 최대 체력 +1 및 회복 (최대 +4), 완료 전 받는 피해 1.25배·80킬 완료 시 페널티 해제",
+            "category": "BasicProjectile",
+            "hasIcon": true
+        },
+        {
+            "id": "blood_drone",
+            "name": "혈액 드론",
+            "description": "1초마다 가까운 적에게 공격력의 25% 피해",
+            "category": "BasicProjectile",
+            "hasIcon": true
+        },
+        {
+            "id": "blood_pressure_burst",
+            "name": "혈압 폭발",
+            "description": "잃은 체력 10%당 공격속도 +6% (최대 +54%)",
+            "category": "BasicProjectile",
+            "hasIcon": true
+        },
+        {
+            "id": "bloodflow_acceleration",
+            "name": "혈류 가속",
+            "description": "보스·엘리트 근처에서 공격속도 25% 증가",
+            "category": "BasicProjectile",
+            "hasIcon": true
+        },
+        {
+            "id": "cell_proliferation",
+            "name": "세포 증식",
+            "description": "공격마다 25% 확률로 0.5초 후 70% 피해의 추가 공격",
+            "category": "BasicProjectile",
+            "hasIcon": true
+        },
+        {
+            "id": "decay_organ",
+            "name": "부패 장기",
+            "description": "전투 시간 90초마다 기본 공격 피해 +0.5 (최대 +3)",
+            "category": "BasicProjectile",
+            "hasIcon": true
+        },
+        {
+            "id": "dense_muscle",
+            "name": "응축 근육",
+            "description": "공격력 +1 (중복 획득 시 누적)",
+            "category": "AttackStyle",
+            "hasIcon": false
+        },
+        {
+            "id": "double_core",
+            "name": "이중핵",
+            "description": "발사체 2개 발사 (각 70% 피해, 삼중핵과 함께 보유 시 4발·각 50%)",
+            "category": "BasicProjectile",
+            "hasIcon": true
+        },
+        {
+            "id": "elastic_fiber",
+            "name": "탄성 섬유",
+            "description": "이동속도 +0.5 (중복 획득 시 누적)",
+            "category": "AttackStyle",
+            "hasIcon": false
+        },
+        {
+            "id": "electric_neural_network",
+            "name": "전기 신경망",
+            "description": "적 처치 시 최대 3명에게 공격력 40%의 연쇄 전류 (최소 피해 1, 5초 쿨타임)",
+            "category": "BasicProjectile",
+            "hasIcon": true
+        },
+        {
+            "id": "elongated_fiber",
+            "name": "신장 섬유",
+            "description": "공격 범위 +10% (중복 획득 시 합산)",
+            "category": "AttackStyle",
+            "hasIcon": false
+        },
+        {
+            "id": "execution_instinct",
+            "name": "처형 본능",
+            "description": "체력 30% 미만 적을 35% 확률로 처형 (보스·엘리트는 추가 피해 100%)",
+            "category": "BasicProjectile",
+            "hasIcon": true
+        },
+        {
+            "id": "exoskeleton",
+            "name": "외골격",
+            "description": "받는 피해 25% 감소, 대신 이동속도 -1.5",
+            "category": "BasicProjectile",
+            "hasIcon": true
+        },
+        {
+            "id": "explosive_blood_cell",
+            "name": "폭발 혈구",
+            "description": "원거리 직접 피해 70%, 주변 적에게 같은 피해의 폭발 공격",
+            "category": "BasicProjectile",
+            "hasIcon": true
+        },
+        {
+            "id": "focused_nerve",
+            "name": "집중 신경",
+            "description": "주변 적 1명 이하일 때 기본 공격 피해 +2.5, 2~3명일 때 +1.25",
+            "category": "BasicProjectile",
+            "hasIcon": true
+        },
+        {
+            "id": "forbidden_growth",
+            "name": "금단 성장",
+            "description": "최대 체력 -2, 공격력 +3",
+            "category": "BasicProjectile",
+            "hasIcon": true
+        },
+        {
+            "id": "freezing_nerve",
+            "name": "빙결 신경",
+            "description": "공격 적중 시 2초간 적 이동속도 30% 감소",
+            "category": "BasicProjectile",
+            "hasIcon": true
+        },
+        {
+            "id": "frenzy_hormone",
+            "name": "광란 호르몬",
+            "description": "피격 시 공격력 +2·이동속도 +1.5·공격속도 +30% 중 하나 (5초 지속, 8초 쿨타임)",
+            "category": "BasicProjectile",
+            "hasIcon": true
+        },
+        {
+            "id": "gluttonous_organ",
+            "name": "폭식 장기",
+            "description": "적 처치 시 3초 동안 이동속도 증가 (최대 4스택)",
+            "category": "BasicProjectile",
+            "hasIcon": true
+        },
+        {
+            "id": "grotesque_growth",
+            "name": "기괴 성장",
+            "description": "10초마다 소형화·이동속도 +1 또는 대형화·공격력 +2·이동속도 -0.25",
+            "category": "BasicProjectile",
+            "hasIcon": true
+        },
+        {
+            "id": "guardian_organ",
+            "name": "수호 장기",
+            "description": "플레이어 주변을 맴돌며 4초마다 적 투사체 하나 방어",
+            "category": "BasicProjectile",
+            "hasIcon": true
+        },
+        {
+            "id": "hardened_muscle",
+            "name": "경화 근육",
+            "description": "공격력 +2 (중복 획득 시 누적)",
+            "category": "AttackStyle",
+            "hasIcon": false
+        },
+        {
+            "id": "heart_sniper",
+            "name": "심장 저격",
+            "description": "체력 60% 이상인 적에게 직접 공격 피해 25% 증가",
+            "category": "BasicProjectile",
+            "hasIcon": true
+        },
+        {
+            "id": "hemorrhage_organ",
+            "name": "출혈 기관",
+            "description": "적중 시 3.2초간 0.8초마다 적중 피해의 15% 출혈 피해 (지속 갱신, 강한 출혈 유지)",
+            "category": "BasicProjectile",
+            "hasIcon": true
+        },
+        {
+            "id": "homing_cell",
+            "name": "유도 세포",
+            "description": "적을 추적하는 유도 투사체 (광선은 전방 45도 안의 가까운 적을 조준)",
+            "category": "BasicProjectile",
+            "hasIcon": true
+        },
+        {
+            "id": "hyperplasia_heart",
+            "name": "과증식 심장",
+            "description": "잃은 체력에 비례해 기본 공격 피해 증가 (최대 +3)",
+            "category": "BasicProjectile",
+            "hasIcon": true
+        },
+        {
+            "id": "hypertrophy_cell",
+            "name": "비대 세포",
+            "description": "투사체 크기·충돌 범위 45%, 사거리 25% 증가 (광선 폭·사거리에도 적용)",
+            "category": "BasicProjectile",
+            "hasIcon": true
+        },
+        {
+            "id": "imperfect_regeneration",
+            "name": "불완전 재생",
+            "description": "최대 체력 -2, 피격 2초 후 체력 +1 회복 (15초 쿨타임)",
+            "category": "BasicProjectile",
+            "hasIcon": true
+        },
+        {
+            "id": "infected_host",
+            "name": "감염 숙주",
+            "description": "잡몹 처치 시 15% 확률로 6초간 30% 피해의 아군 생성 (최대 2명)",
+            "category": "BasicProjectile",
+            "hasIcon": true
+        },
+        {
+            "id": "infection_transference",
+            "name": "감염 전이",
+            "description": "적 처치 시 주변 3명에게 3초간 초당 공격력 15% 감염 피해 (최소 0.5, 5초 쿨타임)",
+            "category": "BasicProjectile",
+            "hasIcon": true
+        },
+        {
+            "id": "laryngeal_nerve",
+            "name": "후두 신경",
+            "description": "뒤쪽으로 75% 피해의 추가 투사체 발사",
+            "category": "BasicProjectile",
+            "hasIcon": true
+        },
+        {
+            "id": "macrophage",
+            "name": "대식 세포",
+            "description": "적 처치 시 5초간 공격력 +0.75 (최대 3중첩)",
+            "category": "BasicProjectile",
+            "hasIcon": true
+        },
+        {
+            "id": "muscle_spasm",
+            "name": "근육 경련",
+            "description": "근접 공격 범위 1.7배, 근접 공격속도 20% 감소 (원거리 공속 유지)",
+            "category": "BasicProjectile",
+            "hasIcon": true
+        },
+        {
+            "id": "mutant_eye",
+            "name": "돌연변이 안구",
+            "description": "발사 방향이 좌우 20도 내에서 무작위 변화, 기본 공격 피해 +2.5",
+            "category": "BasicProjectile",
+            "hasIcon": true
+        },
+        {
+            "id": "mutation_rampage",
+            "name": "돌연변이 폭주",
+            "description": "15초마다 10초간 공격력 +2·이동속도 +1.5·공격속도 +30% 중 하나 (약화 없음)",
+            "category": "BasicProjectile",
+            "hasIcon": true
+        },
+        {
+            "id": "organ_tentacle",
+            "name": "장기 촉수",
+            "description": "주변 적 최대 2명을 1.2초마다 공격력의 30% 피해로 자동 공격",
+            "category": "BasicProjectile",
+            "hasIcon": true
+        },
+        {
+            "id": "overclock_nerve",
+            "name": "과속 신경",
+            "description": "최대 체력 -2, 이동속도 +2 증가",
+            "category": "BasicProjectile",
+            "hasIcon": true
+        },
+        {
+            "id": "overheated_organ",
+            "name": "과열 기관",
+            "description": "연속 공격마다 공격속도 +6% (10중첩 시 주변 150% 피해 후 중첩 초기화, 자해 없음)",
+            "category": "BasicProjectile",
+            "hasIcon": true
+        },
+        {
+            "id": "parasitic_bomb",
+            "name": "기생 폭탄",
+            "description": "적 처치 시 20% 확률로 처치한 적 위치에 반경 4·공격력 100% 폭발",
+            "category": "BasicProjectile",
+            "hasIcon": true
+        },
+        {
+            "id": "piercing_mucus",
+            "name": "관통 점액",
+            "description": "최대 3명 관통, 관통마다 피해 25% 감소 (광선 사용 시 피해 +20%)",
+            "category": "BasicProjectile",
+            "hasIcon": true
+        },
+        {
+            "id": "platelet_membrane",
+            "name": "혈소판 막",
+            "description": "피해 1을 흡수하는 보호막 (소진 후 20초에 재생성)",
+            "category": "BasicProjectile",
+            "hasIcon": true
+        },
+        {
+            "id": "pulse_bullet",
+            "name": "맥동 탄환",
+            "description": "투사체가 이동하며 크기와 충돌 범위가 변화 (광선 사용 시 폭 +20%)",
+            "category": "BasicProjectile",
+            "hasIcon": true
+        },
+        {
+            "id": "rampage_bloodflow",
+            "name": "폭주 혈류",
+            "description": "이동 6초마다 기본 공격 피해 +0.75 (최대 +2.25), 정지 시 4초마다 감소",
+            "category": "BasicProjectile",
+            "hasIcon": true
+        },
+        {
+            "id": "recovery_factor",
+            "name": "회복 인자",
+            "description": "전투 시간 45초마다 체력 +1 회복",
+            "category": "BasicProjectile",
+            "hasIcon": true
+        },
+        {
+            "id": "reflective_skin",
+            "name": "반사 피부",
+            "description": "피격 시 실제 받은 피해의 75% 반사",
+            "category": "BasicProjectile",
+            "hasIcon": true
+        },
+        {
+            "id": "reflux_organ",
+            "name": "역류 장기",
+            "description": "왕복 경로마다 최대 3명 타격, 복귀 피해 60% (광선 사용 시 피해 +20%)",
+            "category": "BasicProjectile",
+            "hasIcon": true
+        },
+        {
+            "id": "rupture_muscle",
+            "name": "파열 근육",
+            "description": "공격 2회마다 기본 공격 피해 +1·이동속도 -0.15 (최대 3중첩)",
+            "category": "BasicProjectile",
+            "hasIcon": true
+        },
+        {
+            "id": "severance_reflex",
+            "name": "절단 반사",
+            "description": "피격 후 5초간 기본 공격 피해 +3",
+            "category": "BasicProjectile",
+            "hasIcon": true
+        },
+        {
+            "id": "split_regeneration",
+            "name": "분열 재생",
+            "description": "한 런에 한 번, 체력이 0이 되기 직전 체력 4로 부활하고 1.5초 무적",
+            "category": "BasicProjectile",
+            "hasIcon": true
+        },
+        {
+            "id": "split_tissue",
+            "name": "분열 조직",
+            "description": "적 명중 시 양옆으로 각각 35% 피해의 추가 투사체 생성 (추가 분열 없음)",
+            "category": "BasicProjectile",
+            "hasIcon": true
+        },
+        {
+            "id": "spore_colony",
+            "name": "포자 군집",
+            "description": "일정 시간마다 적에게 달려드는 작은 포자 생명체 소환",
+            "category": "BasicProjectile",
+            "hasIcon": true
+        },
+        {
+            "id": "swift_cell",
+            "name": "신속 세포",
+            "description": "공격속도 +15% (중복 획득 시 합산)",
+            "category": "AttackStyle",
+            "hasIcon": false
+        },
+        {
+            "id": "tentacle_colony",
+            "name": "촉수 군체",
+            "description": "3초마다 적 2명에게 1.2초간 50% 둔화와 10% 피해",
+            "category": "BasicProjectile",
+            "hasIcon": true
+        },
+        {
+            "id": "toxic_mucosa",
+            "name": "독성 점막",
+            "description": "적중 시 4초간 1초마다 적중 피해의 15% 중독 피해 (지속 갱신, 강한 중독 유지)",
+            "category": "BasicProjectile",
+            "hasIcon": true
+        },
+        {
+            "id": "triple_core",
+            "name": "삼중핵",
+            "description": "발사체 3개 발사 (각 50% 피해, 이중핵과 함께 보유 시 4발)",
+            "category": "BasicProjectile",
+            "hasIcon": true
+        },
+        {
+            "id": "unstable_cell",
+            "name": "불안정 세포",
+            "description": "투사체 속도 50~150%, 느린 탄 30%는 피해 130% (광선도 30% 확률로 피해 130%)",
+            "category": "BasicProjectile",
+            "hasIcon": true
+        },
+        {
+            "id": "unstable_core",
+            "name": "불안정 핵",
+            "description": "5초마다 기본 공격 피해가 90~150% 사이에서 변경",
+            "category": "BasicProjectile",
+            "hasIcon": true
+        },
+        {
+            "id": "vascular_reflection",
+            "name": "혈관 반사",
+            "description": "벽에 튕기는 반사 투사체 (광선 사용 시 피해 +15%)",
+            "category": "BasicProjectile",
+            "hasIcon": true
+        },
+        {
+            "id": "vital_cell",
+            "name": "생명 세포",
+            "description": "최대 체력 +1 (반 칸), 획득 시 체력 +1 회복 (중복 누적)",
+            "category": "SurvivalDefense",
+            "hasIcon": false
+        },
+        {
+            "id": "vital_organ",
+            "name": "생명 장기",
+            "description": "최대 체력 +2 (한 칸), 획득 시 체력 +2 회복 (중복 누적)",
+            "category": "SurvivalDefense",
+            "hasIcon": false
+        },
+        {
+            "id": "void_cell",
+            "name": "공허 세포",
+            "description": "공격 시 20% 확률로 적 주변에서 70% 피해의 추가 탄환 생성",
+            "category": "BasicProjectile",
+            "hasIcon": true
+        }
+    ],
+    "hubDefaultDifferences": 60,
+    "fallbackDefaultDifferences": 0
+}

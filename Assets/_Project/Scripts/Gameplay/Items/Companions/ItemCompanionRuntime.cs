@@ -359,7 +359,7 @@ namespace Necrocis
                 }
 
                 EnemyStatusEffectController status = queries.EnsureStatusController(enemy);
-                status?.ApplyMoveSpeedSlow(Mathf.Clamp01(settings.tentacleSlowRatio), Mathf.Max(0.1f, settings.tentacleBindDuration));
+                status?.ApplyMoveSpeedSlow(Mathf.Clamp01(settings.tentacleSlowRatio), Mathf.Max(0.1f, settings.tentacleBindDuration), source);
                 if (damage > 0f)
                 {
                     enemy.TakeDamage(damage, source);

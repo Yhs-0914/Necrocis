@@ -1,0 +1,452 @@
+{
+    "status": "PASS",
+    "failure": "",
+    "unityVersion": "6000.3.9f1",
+    "projectRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first",
+    "saveRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first/tmp/powerField-saves-9509fd95206d4fb591b0a46c1b572eee",
+    "menuFrame": 6,
+    "hubFrame": 284,
+    "finalFrame": 314,
+    "checks": [
+        "actual MainMenu scene is active",
+        "fresh isolated save has no continue slot",
+        "New Game opens difficulty selection",
+        "Hub advances at least 30 frames",
+        "exactly one active player",
+        "Normal session restoration completed",
+        "projectile count",
+        "trial hit radius expected=0.58 actual=0.58",
+        "range independent of power expected=8 actual=8",
+        "projectile count",
+        "trial hit radius expected=0.6844 actual=0.6844",
+        "range independent of power expected=8 actual=8",
+        "projectile count",
+        "trial hit radius expected=0.7539999 actual=0.7539999",
+        "range independent of power expected=8 actual=8",
+        "acquire hypertrophy_cell None",
+        "projectile count",
+        "trial hit radius expected=1.0933 actual=1.0933",
+        "range independent of power expected=10 actual=10",
+        "acquire hypertrophy_cell None",
+        "acquire double_core None",
+        "acquire triple_core None",
+        "acquire laryngeal_nerve None",
+        "projectile count",
+        "trial hit radius expected=1.0933 actual=1.0933",
+        "range independent of power expected=10 actual=10",
+        "acquire beam_organ None",
+        "current pose has a mouth anchor",
+        "first visible texture column at muzzle",
+        "beam count",
+        "one full-width beam without bridge",
+        "full width from first vertex expected=1.6 actual=1.6",
+        "forward visual and hit ray at mouth",
+        "range independent of power expected=8 actual=8",
+        "acquire beam_organ None",
+        "current pose has a mouth anchor",
+        "first visible texture column at muzzle",
+        "beam count",
+        "one full-width beam without bridge",
+        "full width from first vertex expected=1.744 actual=1.744",
+        "forward visual and hit ray at mouth",
+        "range independent of power expected=8 actual=8",
+        "mouth and beam coincide on rendered frame 0",
+        "mouth and beam coincide on rendered frame 1",
+        "mouth and beam coincide on rendered frame 2",
+        "mouth and beam coincide on rendered frame 3",
+        "mouth and beam coincide on rendered frame 4",
+        "mouth and beam coincide on rendered frame 5",
+        "mouth and beam coincide on rendered frame 6",
+        "mouth and beam coincide on rendered frame 7",
+        "mouth and beam coincide on rendered frame 8",
+        "mouth and beam coincide on rendered frame 9",
+        "mouth and beam coincide on rendered frame 10",
+        "mouth and beam coincide on rendered frame 11",
+        "mouth and beam coincide on rendered frame 12",
+        "mouth and beam coincide on rendered frame 13",
+        "mouth and beam coincide on rendered frame 14",
+        "mouth and beam coincide on rendered frame 15",
+        "mouth and beam coincide on rendered frame 16",
+        "mouth and beam coincide on rendered frame 17",
+        "mouth and beam coincide on rendered frame 18",
+        "mouth and beam coincide on rendered frame 19",
+        "mouth and beam coincide on rendered frame 20",
+        "mouth and beam coincide on rendered frame 21",
+        "mouth and beam coincide on rendered frame 22",
+        "mouth and beam coincide on rendered frame 23",
+        "mouth and beam coincide on rendered frame 24",
+        "mouth and beam coincide on rendered frame 25",
+        "mouth and beam coincide on rendered frame 26",
+        "mouth and beam coincide on rendered frame 27",
+        "mouth and beam coincide on rendered frame 28",
+        "mouth and beam coincide on rendered frame 29",
+        "mouth and beam coincide on rendered frame 30",
+        "mouth and beam coincide on rendered frame 31",
+        "mouth and beam coincide on rendered frame 32",
+        "mouth and beam coincide on rendered frame 33",
+        "mouth and beam coincide on rendered frame 34",
+        "mouth and beam coincide on rendered frame 35",
+        "mouth and beam coincide on rendered frame 36",
+        "mouth and beam coincide on rendered frame 37",
+        "mouth and beam coincide on rendered frame 38",
+        "mouth and beam coincide on rendered frame 39",
+        "mouth and beam coincide on rendered frame 40",
+        "mouth and beam coincide on rendered frame 41",
+        "mouth and beam coincide on rendered frame 42",
+        "mouth and beam coincide on rendered frame 43",
+        "mouth and beam coincide on rendered frame 44",
+        "mouth and beam coincide on rendered frame 45",
+        "mouth and beam coincide on rendered frame 46",
+        "mouth and beam coincide on rendered frame 47",
+        "mouth and beam coincide on rendered frame 48",
+        "mouth and beam coincide on rendered frame 49",
+        "mouth and beam coincide on rendered frame 50",
+        "mouth and beam coincide on rendered frame 51",
+        "mouth and beam coincide on rendered frame 52",
+        "mouth and beam coincide on rendered frame 53",
+        "mouth and beam coincide on rendered frame 54",
+        "mouth and beam coincide on rendered frame 55",
+        "mouth and beam coincide on rendered frame 56",
+        "mouth and beam coincide on rendered frame 57",
+        "mouth and beam coincide on rendered frame 58",
+        "mouth and beam coincide on rendered frame 59",
+        "mouth and beam coincide on rendered frame 60",
+        "release clears channel",
+        "acquire beam_organ None",
+        "current pose has a mouth anchor",
+        "first visible texture column at muzzle",
+        "beam count",
+        "one full-width beam without bridge",
+        "full width from first vertex expected=1.84 actual=1.84",
+        "forward visual and hit ray at mouth",
+        "range independent of power expected=8 actual=8",
+        "acquire hypertrophy_cell None",
+        "acquire beam_organ None",
+        "current pose has a mouth anchor",
+        "first visible texture column at muzzle",
+        "beam count",
+        "one full-width beam without bridge",
+        "full width from first vertex expected=2.668 actual=2.668",
+        "forward visual and hit ray at mouth",
+        "range independent of power expected=10 actual=10",
+        "acquire hypertrophy_cell None",
+        "acquire double_core None",
+        "acquire triple_core None",
+        "acquire laryngeal_nerve None",
+        "acquire beam_organ None",
+        "current pose has a mouth anchor",
+        "first visible texture column at muzzle",
+        "beam count",
+        "one full-width beam without bridge",
+        "full width from first vertex expected=2.668 actual=2.668",
+        "forward visual and hit ray at mouth",
+        "one full-width beam without bridge",
+        "full width from first vertex expected=2.668 actual=2.668",
+        "forward visual and hit ray at mouth",
+        "one full-width beam without bridge",
+        "full width from first vertex expected=2.668 actual=2.668",
+        "forward visual and hit ray at mouth",
+        "one full-width beam without bridge",
+        "full width from first vertex expected=2.668 actual=2.668",
+        "forward visual and hit ray at mouth",
+        "one full-width beam without bridge",
+        "full width from first vertex expected=2.668 actual=2.668",
+        "independent rear emitter",
+        "range independent of power expected=10 actual=9.999999",
+        "release clears channel"
+    ],
+    "consoleErrors": [],
+    "captures": [],
+    "samples": [
+        {
+            "label": "shot1",
+            "scale": 1.0,
+            "reach": 8.0,
+            "width": 1.6719999313354493,
+            "radius": 0.5799999833106995,
+            "socketError": 0.0,
+            "lines": 1,
+            "start": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "end": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "screenStart": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "shader": "",
+            "uvOffset": {
+                "x": 0.0,
+                "y": 0.0
+            }
+        },
+        {
+            "label": "shot10",
+            "scale": 1.1799999475479127,
+            "reach": 8.0,
+            "width": 1.9729597568511963,
+            "radius": 0.6843999624252319,
+            "socketError": 0.0,
+            "lines": 1,
+            "start": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "end": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "screenStart": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "shader": "",
+            "uvOffset": {
+                "x": 0.0,
+                "y": 0.0
+            }
+        },
+        {
+            "label": "shot16",
+            "scale": 1.2999999523162842,
+            "reach": 8.0,
+            "width": 2.1735997200012209,
+            "radius": 0.7539999485015869,
+            "socketError": 0.0,
+            "lines": 1,
+            "start": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "end": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "screenStart": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "shader": "",
+            "uvOffset": {
+                "x": 0.0,
+                "y": 0.0
+            }
+        },
+        {
+            "label": "shot46",
+            "scale": 1.8849999904632569,
+            "reach": 10.0,
+            "width": 3.151719808578491,
+            "radius": 1.0932999849319459,
+            "socketError": 0.0,
+            "lines": 1,
+            "start": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "end": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "screenStart": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "shader": "",
+            "uvOffset": {
+                "x": 0.0,
+                "y": 0.0
+            }
+        },
+        {
+            "label": "shot44",
+            "scale": 1.8849999904632569,
+            "reach": 10.0,
+            "width": 3.151719808578491,
+            "radius": 1.0932999849319459,
+            "socketError": 0.0,
+            "lines": 5,
+            "start": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "end": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "screenStart": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "shader": "",
+            "uvOffset": {
+                "x": 0.0,
+                "y": 0.0
+            }
+        },
+        {
+            "label": "beam1",
+            "scale": 1.0,
+            "reach": 8.0,
+            "width": 1.600000023841858,
+            "radius": 0.800000011920929,
+            "socketError": 0.0,
+            "lines": 1,
+            "start": {
+                "x": 151.0201416015625,
+                "y": 0.5849199295043945,
+                "z": 21.58482551574707
+            },
+            "end": {
+                "x": 159.0201416015625,
+                "y": 0.5849199295043945,
+                "z": 21.58482551574707
+            },
+            "screenStart": {
+                "x": 709.6314697265625,
+                "y": 390.14190673828127,
+                "z": 14.142135620117188
+            },
+            "shader": "Necrocis/BeamBody",
+            "uvOffset": {
+                "x": 0.029999999329447748,
+                "y": 0.0
+            }
+        },
+        {
+            "label": "beam10",
+            "scale": 1.090000033378601,
+            "reach": 8.0,
+            "width": 1.7440000772476197,
+            "radius": 0.8720000386238098,
+            "socketError": 0.0,
+            "lines": 1,
+            "start": {
+                "x": 151.0201416015625,
+                "y": 0.5849199295043945,
+                "z": 21.58482551574707
+            },
+            "end": {
+                "x": 159.0201416015625,
+                "y": 0.5849199295043945,
+                "z": 21.58482551574707
+            },
+            "screenStart": {
+                "x": 709.6360473632813,
+                "y": 390.138427734375,
+                "z": 14.142135620117188
+            },
+            "shader": "Necrocis/BeamBody",
+            "uvOffset": {
+                "x": 0.029999999329447748,
+                "y": 0.0
+            }
+        },
+        {
+            "label": "beam16",
+            "scale": 1.149999976158142,
+            "reach": 8.0,
+            "width": 1.840000033378601,
+            "radius": 0.9200000166893005,
+            "socketError": 0.0,
+            "lines": 1,
+            "start": {
+                "x": 151.0201416015625,
+                "y": 0.5849199295043945,
+                "z": 21.58482551574707
+            },
+            "end": {
+                "x": 159.0201416015625,
+                "y": 0.5849199295043945,
+                "z": 21.58482551574707
+            },
+            "screenStart": {
+                "x": 709.6295166015625,
+                "y": 390.14007568359377,
+                "z": 14.142135620117188
+            },
+            "shader": "Necrocis/BeamBody",
+            "uvOffset": {
+                "x": 0.029999999329447748,
+                "y": 0.0
+            }
+        },
+        {
+            "label": "beam46",
+            "scale": 1.6675000190734864,
+            "reach": 10.0,
+            "width": 2.6679999828338625,
+            "radius": 1.3339999914169312,
+            "socketError": 0.0,
+            "lines": 1,
+            "start": {
+                "x": 151.0201416015625,
+                "y": 0.5849199295043945,
+                "z": 21.58482551574707
+            },
+            "end": {
+                "x": 161.0201416015625,
+                "y": 0.5849199295043945,
+                "z": 21.58482551574707
+            },
+            "screenStart": {
+                "x": 709.6282348632813,
+                "y": 390.14447021484377,
+                "z": 14.142135620117188
+            },
+            "shader": "Necrocis/BeamBody",
+            "uvOffset": {
+                "x": 0.029999999329447748,
+                "y": 0.0
+            }
+        },
+        {
+            "label": "beam44",
+            "scale": 1.6675000190734864,
+            "reach": 9.999999046325684,
+            "width": 2.6679999828338625,
+            "radius": 1.3339999914169312,
+            "socketError": 0.0,
+            "lines": 5,
+            "start": {
+                "x": 151.0201416015625,
+                "y": 0.5849199295043945,
+                "z": 21.58482551574707
+            },
+            "end": {
+                "x": 160.60833740234376,
+                "y": 0.5849199295043945,
+                "z": 24.42498016357422
+            },
+            "screenStart": {
+                "x": 709.6380004882813,
+                "y": 390.1637878417969,
+                "z": 14.142135620117188
+            },
+            "shader": "Necrocis/BeamBody",
+            "uvOffset": {
+                "x": 0.029999999329447748,
+                "y": 0.0
+            }
+        }
+    ]
+}

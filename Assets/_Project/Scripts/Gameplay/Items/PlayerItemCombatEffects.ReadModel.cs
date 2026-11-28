@@ -5,7 +5,7 @@ namespace Necrocis
         public BasicAttackSummary ReadBasicAttackSummary() => new BasicAttackSummary(
             Attack.GetOutgoingBasicDamageFlatBonus(), Attack.GetOutgoingBasicDamageMultiplier(),
             Attack.GetRangedBasicDamageMultiplier(), Attack.GetAttackCooldownMultiplier(),
-            Ownership.HasUnstableCore, Attack.unstableCoreInitialized, Attack.unstableCoreCurrentMultiplier,
+            Ownership.HasUnstableCore, Timed.unstableCore.Owned, Timed.unstableCore.At(UnityEngine.Time.timeAsDouble),
             Ownership.HasHeartSniper || Ownership.HasBioResonance);
     }
 }

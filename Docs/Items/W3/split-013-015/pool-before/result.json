@@ -1,0 +1,8 @@
+{
+    "status": "FAIL",
+    "failure": "System.InvalidOperationException: Four live parents require eight children; actual children=6\n  at NecrocisEditor.SplitPoolCapacityChecks.Run () [0x001d4] in /Users/kjh/local_dev/Necrocis-item-plan/tmp/w1-stat-items-first/Assets/_Project/Editor/W0/SplitPoolCapacityChecks.cs:52 ",
+    "parents": 4,
+    "children": 6,
+    "finalPoolCount": 10,
+    "capacityApiPresent": false
+}

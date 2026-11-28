@@ -1,0 +1,126 @@
+{
+  "baseline": 3229,
+  "changed": [
+    {
+      "file": "Assets/_Project/Art/Images/Item/Icon/platelet_membrane.png",
+      "before": "ac9b0d622f99da82009aaf1b771c1a8495689fff5b3748747c26695c02c38838",
+      "after": "21e339654777dc63dc1060e3b2c1e09ce8bb9b65df11747a484da2527ccda096"
+    },
+    {
+      "file": "Assets/_Project/Editor/ItemBalanceReviewChecks.cs",
+      "before": "b036e726bcb05a8f9e4d0ede726328b39d062ba52bd3c7eaecc3e6369432dba5",
+      "after": "cf3a7b0bcad0a3fd7a2b1b321632f215fe207f944f2e1af651f47caa4f281cc5"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Core/Balance/CampaignRewardRules.cs",
+      "before": "ff4ebb00cd84e4ef90fde818ec5a398161353c4c842b10de27b3cf9d5c4411ae",
+      "after": "682d3f9176802abe04d6d00eea2c2d4194b8296187db389400fbf375c57e35e0"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/Execution/IItemCombatHost.cs",
+      "before": "f98c10462baaf37358d9b71329afb93615cd5b162594fb4e80a5c031d595d963",
+      "after": "ab564492bd9cd373d0132605c187b84232b8dd4242ffd52b3bced4fb1c735834"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemCombatSettings.cs",
+      "before": "b82368019c0e259c21b67a7ca979087203591c04ebd74f0c47674b528d2f5730",
+      "after": "3ae6bf965a1f3fda5460dd4b0f762bbf0f1a97a9586e5b2d763c7ae389630e07"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemOwnershipTransitions.cs",
+      "before": "aec3bbdfce17a8a8a7c5083ecc2146d04206ed950000b624d44be3497cdad56d",
+      "after": "89d6e98f99f31858440b149d48a5c0b76f81fbac61c079933d43c6d630a58837"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemTimedModifiers.cs",
+      "before": "c7c9d7a7b306838f918d2ed6bc6be68614a30cf8bb8a6e230186d12222a14678",
+      "after": "d1a9aad66792d0d4715323b6399e0afd20185df11c1ce137ffeff2b9850e1d86"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/ItemDefinition.cs",
+      "before": "f9f24d5260e4a69ddceb0b96dba997a1081f28b55bac5d0cf3973494ab02dac9",
+      "after": "2536a8d9af51f595d55321fbdfa0bed2734c67f3c341b6c5e90276f5bdce1c15"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/ItemDescriptionReadModel.cs",
+      "before": "bb4ce008760f316c966efc4fd627128722a9118220591641b5d5862538eab1da",
+      "after": "2c0048d8b86451c721be89c8f48cbd622a5e83c7dbbabe4b3a81c9a2e9d49e1b"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/ItemDescriptionValues.cs",
+      "before": "887b6987247bf9a543cb7055c5c7351bd7d1ab606a135704214d20a1e6e1f142",
+      "after": "3bbbe49c1a6a48cfb6992ade44fa7402253fce6294e12b0e5a342335da245bb9"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/ItemTierCatalog.cs",
+      "before": "dbf205a58724d8035665c28b10b32b759584c0e3f35527523b45496fe67b51a7",
+      "after": "363340eecb41400a88cf9a0c63ed5dfa03b1340086e4eb9ea601b83391ecc5d6"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.Descriptions.cs",
+      "before": "3e692306c816d6f2e44f8c94878f53617dc07c7e8fb906a587861a5e441f597b",
+      "after": "460641ae3a465a5e7bda601a542b1dd9e1d269f29d4f06208b74598a7dbf5564"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.HealthSources.cs",
+      "before": "00f25cb93df3cb34221e81593cb2980af3e5e8d444a2bd5b24302503a61201d6",
+      "after": "40fa82751f118ce89b9981e4711bd45d313f0a12a668fb0e94b501fd428ee1a1"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.Runtime.cs",
+      "before": "a9be646dd7d83f8172905b12fcd0fdc0d9d33b1ffab14d30c5ca5c693fad0a43",
+      "after": "9d262a410cb836e9a5e2f7fd4b0d42401ef4c2389089d4f6a67163f744d11392"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.cs",
+      "before": "d3d968018fa9dd927437116bbfc1d57683833e7a825da5c8f251115799a69fb8",
+      "after": "de10d7d67ffedb7c6546948ae17116cea42681fa4ff5892a58797a5d9946e841"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/PlayerItemManager.cs",
+      "before": "1b0cabd120e9f7aa0834ea60fa6c8f2e084450ed20be69c7cd06ac617a5ef569",
+      "after": "42218cb1e9698c11a30b7197e2a39a6240358338c5c425b3085dfd9b20951b4c"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/Runtime/ItemEffectRuntime.cs",
+      "before": "e80232cccd6e4a3db4428ce236eccc145bb9993c05edebbce01f7a740f1a9512",
+      "after": "d19812ee5ae8f388ceaaab5570f7c4437853922c3a7275466225e59f84f03cc2"
+    }
+  ],
+  "added": [
+    {
+      "file": "Assets/Resources/ItemIcons/aggregated_platelets.png",
+      "sha256": "a0f78f749512612cb4f5f3691da1386c4518f573d233fbd6640837ec9142ed91"
+    },
+    {
+      "file": "Assets/Resources/ItemIcons/aggregated_platelets.png.meta",
+      "sha256": "d9d2adf28802385740ab9b6905f8fcad2145f85d5cca43bab7770ac55d12f034"
+    },
+    {
+      "file": "Assets/Resources/ItemIcons/clot_membrane.png",
+      "sha256": "fa9fc8d4fc05a122b7383fa4c7d6d71fa310e1ca6457e1f40a6ae3c35223fc33"
+    },
+    {
+      "file": "Assets/Resources/ItemIcons/clot_membrane.png.meta",
+      "sha256": "360dea558c236bdb7f7adcade5abdc428945463a0056c83dd9cccae546579606"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/Runtime/PlateletMembraneRuntime.cs",
+      "sha256": "6c991cabe03c07fd36a8c01263d0b6ebf1fa7469dc3dda7695c5602cf123c10b"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/Runtime/PlateletMembraneRuntime.cs.meta",
+      "sha256": "23cef5fc2ae8b9c0dc4fbbbe04bf76b7028a059bfd4cc6d0c002043a3f6bfd33"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/ShieldItemCatalog.cs",
+      "sha256": "78e455cc8cbb748b06890aab5d4f875b8f0658c00975ab5bb25f78ed95c481a1"
+    },
+    {
+      "file": "Assets/_Project/Scripts/Gameplay/Items/ShieldItemCatalog.cs.meta",
+      "sha256": "d462f98cb30f6d0e32c90de729a62fe5685bacd8ed19633d4ca16202cc0f0f63"
+    }
+  ],
+  "missing": [],
+  "testedAssetsMatch": true
+}
