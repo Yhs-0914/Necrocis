@@ -63,17 +63,31 @@ namespace Necrocis
         public static bool TryGetTier(string itemId, out MerchantItemTier tier)
             => index.TryGetValue(itemId ?? string.Empty, out tier);
 
-        private static int PriceForLevel(int level) => level == 1 ? CurrencyEconomy.TierOneItemPrice
-            : level == 3 ? CurrencyEconomy.TierThreeItemPrice : CurrencyEconomy.TierTwoItemPrice;
+        private static int PriceForLevel(int level) => level == 1 ? CurrencyEconomy.TierThreeItemPrice
+            : level == 3 ? CurrencyEconomy.TierOneItemPrice : CurrencyEconomy.TierTwoItemPrice;
 
-        private static readonly HashSet<string> basicStatItems = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+        private static readonly HashSet<string> topPerformanceItems = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
         {
-            "dense_muscle", "vital_cell", "elastic_fiber"
+            "hardened_muscle", "double_core", "triple_core", "beam_organ",
+            "reflux_organ", "overheated_organ", "rampage_bloodflow", "rupture_muscle",
+            "forbidden_growth", "bio_gamble", "split_regeneration", "platelet_membrane",
+            "macrophage", "focused_nerve",
+        };
+
+        private static readonly HashSet<string> lowPerformanceItems = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+        {
+            "vital_cell", "elastic_fiber", "elongated_fiber", "unstable_cell",
+            "pulse_bullet", "vascular_reflection", "acidic_rupture", "void_cell",
+            "overclock_nerve", "imperfect_regeneration", "reflective_skin", "bio_barrier",
+            "frenzy_hormone", "infected_host", "spore_colony", "gluttonous_organ",
+            "berserk_cell",
         };
 
         public static int GetListPrice(string itemId)
         {
-            if (basicStatItems.Contains(itemId)) return CurrencyEconomy.BasicStatItemPrice;
+            if (topPerformanceItems.Contains(itemId)) return CurrencyEconomy.TierOneItemPrice;
+            if (lowPerformanceItems.Contains(itemId)) return CurrencyEconomy.TierThreeItemPrice;
+            // Unranked legacy upgrade stages retain their original list prices.
             return TryGetTier(itemId, out var tier) ? PriceForLevel(tier.Level) : CurrencyEconomy.ItemPrice;
         }
 
@@ -96,7 +110,7 @@ namespace Necrocis
                 if (owned.Level > ownedLevel) { ownedLevel = owned.Level; replacement = ownedId; }
             }
             int listPrice = GetListPrice(itemId);
-            quote = new MerchantPurchaseQuote(listPrice, listPrice - (ownedLevel > 0 ? PriceForLevel(ownedLevel) : 0), replacement);
+            quote = new MerchantPurchaseQuote(listPrice, listPrice - (replacement != null ? GetListPrice(replacement) : 0), replacement);
             return true;
         }
     }

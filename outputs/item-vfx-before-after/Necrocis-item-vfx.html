@@ -1,0 +1,49 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<title>Necrocis 아이템 이펙트 변경 전후</title>
+<style>
+    body{font:16px/1.65 system-ui,'Malgun Gothic',sans-serif;max-width:900px;padding:28px;margin:auto;color:#261c2a;background:#fcf9fc}
+    h1,h2,h3{line-height:1.3} h2{margin-top:2rem} p{margin-top:.5em;margin-bottom:.5em}
+    img{display:block;max-width:100%;height:auto;border-radius:10px;margin:14px 0}
+    </style></head><body>
+<h1>Necrocis 아이템 이펙트 변경 전후</h1>
+<p>장기 촉수부터 처형 본능까지 7종의 전투 연출을 같은 상황에서 비교합니다. 각 GIF의 왼쪽이 변경 전, 오른쪽이 변경 후입니다.</p>
+<p>비교 GIF는 Unity 프로젝트의 스프라이트와 변경 전후 동작을 바탕으로 재현했습니다. 효과를 읽기 쉽도록 속도와 거리를 조정했습니다. 기존 Unity 테스트 캡처는 하단에 있습니다.</p>
+<h2>장기 촉수</h2>
+<img src="organ-tentacle.gif" alt="장기 촉수 변경 전후 비교">
+<p><strong>Before</strong> · 타격 순간에 두 지점 사이로 늘어난 촉수 그림이 잠깐 표시됐어요.</p>
+<p><strong>After</strong> · 몸 쪽에 뿌리를 두고 촉수 끝이 적중 지점까지 빠르게 뻗은 뒤 휘어지며 돌아와요.</p>
+<h2>촉수 군체</h2>
+<img src="tentacle-colony.gif" alt="촉수 군체 변경 전후 비교">
+<p><strong>Before</strong> · 둔화가 시작된 순간의 좌표에 연결선과 감긴 촉수가 표시됐어요.</p>
+<p><strong>After</strong> · 둔화가 지속되는 동안 연결선이 플레이어와 적을 함께 따라가고, 감긴 촉수는 적이 움직여도 붙어 있어요.</p>
+<h2>폭발 혈구</h2>
+<img src="explosive-blood-cell.gif" alt="폭발 혈구 변경 전후 비교">
+<p><strong>Before</strong> · 일반 탄은 폭발 그림 한 장을 잠깐 표시했어요. 광선 기관 조합은 범위 피해가 적용됐지만 전용 폭발 연출은 없었어요.</p>
+<p><strong>After</strong> · 일반 탄과 광선 기관 조합 모두 적중 지점에서 파열하고, 붉은 파동과 혈구 파편이 퍼져요. GIF는 일반 탄과 광선 조합을 순서대로 보여줘요.</p>
+<h2>혈액 드론</h2>
+<img src="blood-drone.gif" alt="혈액 드론 변경 전후 비교">
+<p><strong>Before</strong> · 플레이어 위치에서 표적을 찾고, 드론이 쏜 작은 붉은 원이 적을 추적했어요.</p>
+<p><strong>After</strong> · 드론 기준 사거리 안에서 일반 적을 우선 선택해 발사해요. 꼬리 달린 혈탄이 움직이는 표적의 몸 중심을 따라가고, 적중하면 혈방울이 튀어요.</p>
+<h2>수호 장기</h2>
+<img src="guardian-organ.gif" alt="수호 장기 변경 전후 비교">
+<p><strong>Before</strong> · 투사체를 막으면 장기 위치에 반투명한 푸른 원이 잠깐 떴어요.</p>
+<p><strong>After</strong> · 탄이 닿은 쪽에서 막이 펼쳐지고 파편이 퍼져요. 장기 주변의 호가 재충전 진행을 보여줘요.</p>
+<h2>분열 재생</h2>
+<img src="split-regeneration.gif" alt="분열 재생 변경 전후 비교">
+<p><strong>Before</strong> · 치명적인 피해에서 체력을 회복하면 무적 점멸이 부활을 알렸어요.</p>
+<p><strong>After</strong> · 세포 조각 8개가 플레이어 몸에서 흩어졌다가 곡선을 그리며 다시 모이고, 합쳐지는 순간 분홍빛 파동이 퍼져요.</p>
+<h2>처형 본능</h2>
+<img src="execution-instinct.gif" alt="처형 본능 변경 전후 비교">
+<p><strong>Before</strong> · 일반 적은 별도의 절단 연출 없이 쓰러졌고 보스·엘리트의 추가 피해에도 전용 표식이 없었어요.</p>
+<p><strong>After</strong> · 일반 적 처형에 성공하면 밝은 칼빛과 붉은 절단 흔적이 남아요. 보스·엘리트에게 추가 피해가 들어가면 더 작고 짧은 표식이 떠요. GIF에서는 두 상황을 순서대로 보여줘요.</p>
+<h2>Unity 테스트 캡처</h2>
+<p>개선 후 테스트 장면입니다. 혈액 드론 캡처는 혈탄과 적중 연출을 보여줍니다. 드론 기준 사거리 판정은 위 비교 GIF에서 확인할 수 있습니다.</p>
+<h3>장기 촉수와 촉수 군체</h3>
+<img src="capture-tentacles.gif" alt="장기 촉수와 촉수 군체 Unity 테스트 캡처">
+<h3>폭발 혈구 일반 탄과 광선 기관 조합</h3>
+<img src="capture-blood-cell.gif" alt="폭발 혈구 일반 탄과 광선 기관 조합 Unity 테스트 캡처">
+<h3>혈액 드론 혈탄 연출</h3>
+<img src="capture-drone.gif" alt="혈액 드론 혈탄 연출 Unity 테스트 캡처">
+<h3>수호 장기 방어와 재충전</h3>
+<img src="capture-guardian.gif" alt="수호 장기 방어와 재충전 Unity 테스트 캡처">
+</body></html>

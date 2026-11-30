@@ -106,7 +106,12 @@ namespace Necrocis
 
         internal void NotifyResolvedDeath() => OnDeath?.Invoke();
         internal void BeginHitProtection() => StartInvincibility(invincibilityDuration, true);
-        internal void BeginRevivalProtection() => StartInvincibility(revivalInvincibilityDuration, true);
+        internal void BeginRevivalProtection()
+        {
+            StartInvincibility(revivalInvincibilityDuration, true);
+            Transform owner = playerController != null ? playerController.transform : transform;
+            SplitRegenerationVfx.Play(owner, owner.GetComponent<PlayerItemCombatEffects>());
+        }
 
         public void TakeDamage(float damageAmount, EnemyController sourceEnemy = null)
         {

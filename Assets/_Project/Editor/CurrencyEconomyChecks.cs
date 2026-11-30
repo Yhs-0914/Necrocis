@@ -255,29 +255,30 @@ namespace NecrocisEditor
                 for (int i = 0; i < 3; i++)
                 {
                     string incoming = stages[i].ItemId;
-                    Require(MerchantItemPricing.GetListPrice(incoming) == (i + 1) * 50
-                        && MerchantItemPricing.TryQuote(incoming, null, out var direct) && direct.Price == (i + 1) * 50 && !direct.IsUpgrade,
+                    int expected = i == 1 ? MerchantItemPricing.GetListPrice(incoming) : (i + 1) * 50;
+                    Require(MerchantItemPricing.GetListPrice(incoming) == expected
+                        && MerchantItemPricing.TryQuote(incoming, null, out var direct) && direct.Price == expected && !direct.IsUpgrade,
                         family.Key + " direct stage " + (i + 1) + " price");
                     Require(!MerchantItemPricing.TryQuote(incoming, new[] { incoming.ToUpperInvariant() }, out _), "same item never sells twice: " + incoming);
                     for (int j = 0; j < 3; j++)
                     {
                         bool allowed = MerchantItemPricing.TryQuote(incoming, new[] { stages[j].ItemId }, out var quote);
                         Require(allowed == (j < i), family.Key + " lower/equal/higher purchase guard " + i + "/" + j);
-                        if (allowed) Require(quote.Price == (i - j) * 50 && quote.ReplacementItemId == stages[j].ItemId,
+                        if (allowed) Require(quote.Price == expected - MerchantItemPricing.GetListPrice(stages[j].ItemId) && quote.ReplacementItemId == stages[j].ItemId,
                             family.Key + " upgrade pays only stage difference");
                     }
                 }
                 Require(MerchantItemPricing.TryQuote(stages[2].ItemId, new[] { stages[0].ItemId, stages[1].ItemId }, out var highest)
-                    && highest.Price == 50 && highest.ReplacementItemId == stages[1].ItemId, family.Key + " legacy multiple stages credit only the highest");
+                    && highest.Price == 150 - MerchantItemPricing.GetListPrice(stages[1].ItemId) && highest.ReplacementItemId == stages[1].ItemId, family.Key + " legacy multiple stages credit only the highest");
             }
             Require(MerchantItemPricing.TryQuote("swift_cell", new[] { "piercing_mucus" }, out var independent)
                 && independent.Price == 100 && !independent.IsUpgrade, "independent items keep price 100 without unrelated discounts");
             foreach (var (basic, stronger) in new[] { ("dense_muscle", "hardened_muscle"), ("vital_cell", "vital_organ"), ("elastic_fiber", "active_fiber") })
             {
                 Require(MerchantItemPricing.TryQuote(basic.ToUpperInvariant(), new[] { stronger }, out var budget)
-                    && budget.Price == 50 && !budget.IsUpgrade, basic + " costs 50 even when the stronger stat item is owned");
+                    && budget.Price == (basic == "dense_muscle" ? 100 : 50) && !budget.IsUpgrade, basic + " retains its price even when the stronger stat item is owned");
                 Require(MerchantItemPricing.TryQuote(stronger, new[] { basic }, out var standard)
-                    && standard.Price == 100 && !standard.IsUpgrade, stronger + " costs 100 and can coexist with basic stat item");
+                    && standard.Price == (stronger == "hardened_muscle" ? 150 : 100) && !standard.IsUpgrade, stronger + " retains its price and can coexist with basic stat item");
             }
             Require(!MerchantItemPricing.TryQuote(null, null, out _) && !MerchantItemPricing.TryQuote(" ", null, out _), "invalid price requests rejected");
         }

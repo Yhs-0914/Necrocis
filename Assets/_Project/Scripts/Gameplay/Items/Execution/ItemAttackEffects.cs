@@ -497,7 +497,7 @@ namespace Necrocis
                 float bonusDamage = Mathf.Max(0f, appliedDamage) * bonusMultiplier;
                 if (bonusDamage > 0f)
                 {
-                    enemy.TakeDamage(bonusDamage, host.GetItemHealthEffectSource(ExecutionInstinctId, "bonus"));
+                    ApplyExecutionHit(enemy, bonusDamage, true);
                 }
                 return;
             }
@@ -505,8 +505,18 @@ namespace Necrocis
             float remainingHealth = queries.GetEnemyCurrentHealth(enemy);
             if (remainingHealth > 0f)
             {
-                enemy.TakeDamage(remainingHealth, host.GetItemHealthEffectSource(ExecutionInstinctId, "execution"));
+                ApplyExecutionHit(enemy, remainingHealth, false);
             }
+        }
+
+        private void ApplyExecutionHit(EnemyController enemy, float damage, bool bonus)
+        {
+            var body = enemy.GetComponentInChildren<SpriteRenderer>();
+            Vector3 center = body != null ? body.bounds.center : enemy.transform.position;
+            float size = body != null ? Mathf.Clamp(body.bounds.size.magnitude, 1f, 2.4f) : 1.4f;
+            var result = enemy.TryTakeDamage(damage, host.GetItemHealthEffectSource(ExecutionInstinctId, bonus ? "bonus" : "execution"));
+            if (bonus ? result.HpApplied > 0f : result.Died)
+                ExecutionInstinctVfx.Play(center, size, bonus);
         }
 
         public void ApplyCommonOnHitEffects(
