@@ -399,6 +399,54 @@ namespace ProceduralMap
                 : 0;
         }
 
+        public bool IsNearSolidWall(Vector3 position, Vector2 halfExtents, float range)
+        {
+            if (gridData == null || !baseTilemap || !useXZWorld) return false;
+            Vector2Int current = WorldToCell(position);
+            if (!gridData.IsInside(current.x, current.y)) return false;
+            int height = gridData.GetCell(current.x, current.y).HeightLevel;
+            Vector3 reach = new Vector3(halfExtents.x + range + .001f, 0, halfExtents.y + range + .001f);
+            Vector2Int a = WorldToCell(position - reach), b = WorldToCell(position + reach);
+            Vector3 gridOrigin = baseTilemap.CellToWorld(Vector3Int.zero);
+            Vector3 axisX = baseTilemap.CellToWorld(Vector3Int.right) - gridOrigin;
+            Vector3 axisZ = baseTilemap.CellToWorld(Vector3Int.up) - gridOrigin;
+            Vector2 halfCell = new Vector2(Mathf.Abs(axisX.x) + Mathf.Abs(axisZ.x),
+                Mathf.Abs(axisX.z) + Mathf.Abs(axisZ.z)) * .5f;
+            Vector2 combined = halfCell + halfExtents;
+            int minX = Mathf.Max(0, Mathf.Min(a.x, b.x));
+            int maxX = Mathf.Min(gridData.Width - 1, Mathf.Max(a.x, b.x));
+            int minZ = Mathf.Max(0, Mathf.Min(a.y, b.y));
+            int maxZ = Mathf.Min(gridData.Height - 1, Mathf.Max(a.y, b.y));
+            for (int x = minX; x <= maxX; x++)
+            for (int z = minZ; z <= maxZ; z++)
+            {
+                if (!IsSolidWallCell(x, z, height)) continue;
+                Vector3 center = baseTilemap.CellToWorld(new Vector3Int(x, z, 0)) + (axisX + axisZ) * .5f;
+                float gapX = Mathf.Max(0, Mathf.Abs(center.x - position.x) - combined.x);
+                float gapZ = Mathf.Max(0, Mathf.Abs(center.z - position.z) - combined.y);
+                if (gapX * gapX + gapZ * gapZ <= range * range + .00001f) return true;
+            }
+            return false;
+        }
+
+        private bool IsSolidWallCell(int x, int z, int height)
+        {
+            MapCell cell = gridData.GetCell(x, z);
+            if (IsRaisedSolidFloor(x, z, height)) return true;
+            if (!cell.HasCliff) return false;
+            // A generated cliff counts from its lower side, where it fronts a solid raised floor.
+            return authoredLayout != null || (cell.CliffLevel > height &&
+                (IsRaisedSolidFloor(x - 1, z, height) || IsRaisedSolidFloor(x + 1, z, height)
+                    || IsRaisedSolidFloor(x, z - 1, height) || IsRaisedSolidFloor(x, z + 1, height)));
+        }
+
+        private bool IsRaisedSolidFloor(int x, int z, int height)
+        {
+            if (!gridData.IsInside(x, z)) return false;
+            MapCell cell = gridData.GetCell(x, z);
+            return cell.HeightLevel > height && !cell.IsVoid && !cell.HasCliff && (!cell.HasLava || cell.HasStomachRock);
+        }
+
         public Vector3 GetPlayerSpawnWorldPosition()
         {
             if (authoredLayout != null)

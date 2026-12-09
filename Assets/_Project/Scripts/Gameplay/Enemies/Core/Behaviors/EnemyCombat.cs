@@ -8,6 +8,9 @@ namespace Necrocis
         [SerializeField] private bool logDamageToConsole;
         private bool hitByPlayer;
         private bool suppressKillCredit;
+        internal EnemyDefeatStatus DefeatStatus { get; private set; }
+        internal bool IsOrdinaryFieldEnemy => !IsBossEncounter
+            && (Balance != null ? Balance.Current.Tier == MonsterTier.Normal : !IsElite);
 
         public void TakeFloodDamage(float damage) => TakeFloodDamage(damage, GetHealthEffectSource("legacy-flood"));
 
@@ -245,6 +248,9 @@ namespace Necrocis
         public void TakeDamage(float damage, HealthEffectSource source) => TryTakeDamage(damage, source);
         public DamageResult TryTakeDamage(float damage, HealthEffectSource source) => ApplyIncomingDamage(damage, true, source);
 
+        internal DamageResult TryTakePeriodicDamage(float damage, HealthEffectSource source, PeriodicStatus kind)
+            => ApplyIncomingDamage(damage, true, source, periodicHit: kind);
+
         internal DamageResult TakeBasicProjectileDamage(float damage, HealthEffectSource source)
             => ApplyIncomingDamage(damage, true, source, bodyFlashOnly: true);
 
@@ -252,7 +258,8 @@ namespace Necrocis
             => ApplyIncomingDamage(hit.Damage, true, source, bodyFlashOnly: bodyFlashOnly, itemHit: hit);
 
         private DamageResult ApplyIncomingDamage(float damage, bool fromPlayer, HealthEffectSource source,
-            bool allowHostSpawn = true, bool bodyFlashOnly = false, ItemTargetHit itemHit = default)
+            bool allowHostSpawn = true, bool bodyFlashOnly = false, ItemTargetHit itemHit = default,
+            PeriodicStatus? periodicHit = null)
         {
             if (IsDead || IsRetiringLifetime || stats == null || damage <= 0f) return DamageResult.Invalid;
             uint expectedGeneration = SpawnGeneration;
@@ -276,6 +283,9 @@ namespace Necrocis
                 return blocked;
             }
             float previousHealth = stats.CurrentHealth;
+            // Capture the lethal hit's statuses before HP listeners can clear or add courses.
+            EnemyDefeatStatus defeatStatus = fromPlayer && preview.WholeUnits >= previousHealth
+                ? CaptureDefeatStatus(periodicHit) : default;
             if (!stats.TryApplyDamageWithEffect(preview, out float appliedDamage, itemHit)) return DamageResult.Invalid;
             if (SpawnGeneration != expectedGeneration || !gameObject.activeInHierarchy)
                 return new DamageResult(true, appliedDamage);
@@ -318,13 +328,30 @@ namespace Necrocis
                 if (defeatEventRaised) return new DamageResult(true, appliedDamage, died: true);
                 suppressKillCredit = !fromPlayer && !hitByPlayer;
                 if (!IsBossEncounter) AudioManager.Instance?.PlaySFX("EnemyDeath");
-                if (!suppressKillCredit) EnemyDefeatBindings.NotifyPlayerKill(this, allowHostSpawn);
+                if (!suppressKillCredit)
+                {
+                    // Scope the snapshot to this notification, including nested defeats on recycled components.
+                    var previous = DefeatStatus;
+                    DefeatStatus = defeatStatus;
+                    try { EnemyDefeatBindings.NotifyPlayerKill(this, allowHostSpawn); }
+                    finally { DefeatStatus = previous; }
+                }
                 if (SpawnGeneration != expectedGeneration || !gameObject.activeInHierarchy) return result;
                 RaiseDefeated();
                 if (SpawnGeneration == expectedGeneration && gameObject.activeInHierarchy) ChangeState(EnemyDeadState.Instance);
             }
             else if (appliedDamage > 0f && !IsBossEncounter) AudioManager.Instance?.PlaySFX("EnemyHit");
             return new DamageResult(true, appliedDamage, died: defeated);
+        }
+
+        private EnemyDefeatStatus CaptureDefeatStatus(PeriodicStatus? periodicHit)
+        {
+            var status = statusEffectController;
+            if (status == null) return default;
+            var dualStatusLife = status.HasPoisonAndBleedForHit(periodicHit) ? LogicalLife : null;
+            Vector3? coldBloomOrigin = IsOrdinaryFieldEnemy && status.HasNonPropagatedSlow(Time.timeAsDouble)
+                ? MovementPosition : null;
+            return new EnemyDefeatStatus(dualStatusLife, coldBloomOrigin);
         }
 
         public void GrantExp()

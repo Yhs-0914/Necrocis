@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "failure": "",
+  "unityVersion": "6000.3.9f1",
+  "menuFrame": 6,
+  "hubFrame": 127,
+  "finalFrame": 157,
+  "checks": [
+    "actual MainMenu scene is active",
+    "fresh isolated save has no continue slot",
+    "New Game opens difficulty selection",
+    "Hub advances at least 30 frames",
+    "exactly one active player",
+    "Normal session restoration completed",
+    "real Intestine PhysX contact damages the walking player",
+    "native Intestine contact displacement 0.800m, equipped=False",
+    "acquire steady_step None",
+    "real Intestine PhysX contact damages the walking player",
+    "native Intestine contact displacement 0.600m, equipped=True",
+    "equipped displacement is 75% of control",
+    "119 does not change contact HP loss expected=1 actual=1"
+  ],
+  "consoleErrors": [],
+  "captures": []
+}

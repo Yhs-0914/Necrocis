@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "failure": "",
+  "unityVersion": "6000.3.9f1",
+  "menuFrame": 6,
+  "hubFrame": 1596,
+  "finalFrame": 1626,
+  "checks": [
+    "actual MainMenu scene is active",
+    "fresh isolated save has no continue slot",
+    "New Game opens difficulty selection",
+    "Hub advances at least 30 frames",
+    "exactly one active player",
+    "Normal session restoration completed",
+    "acquire overclock_nerve None",
+    "acquire ciliated_sole None",
+    "Space starts a normal dash",
+    "normal dash finishes",
+    "save during active 111 boost",
+    "write Normal slot before editor exit "
+  ],
+  "consoleErrors": [],
+  "captures": [],
+  "buffRemaining": 1.1833333333333331,
+  "cooldownRemaining": 1.9833333333333334,
+  "walkSpeed": 12.699999809265137,
+  "currentHealth": 5.0,
+  "maxHealth": 8.0
+}

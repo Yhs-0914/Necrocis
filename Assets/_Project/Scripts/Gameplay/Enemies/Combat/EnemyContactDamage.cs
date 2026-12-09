@@ -9,6 +9,7 @@ namespace Necrocis
     [DisallowMultipleComponent]
     public sealed class EnemyContactDamage : MonoBehaviour
     {
+        private const float SteadyStepDistanceMultiplier = .75f;
         private EnemyController sourceEnemy;
         private float damage;
         private float knockbackDistance;
@@ -91,22 +92,26 @@ namespace Necrocis
             float skin = (collider != null ? collider.contactOffset : 0) + (player.HitCollider != null ? player.HitCollider.contactOffset : 0);
             if (!CombatHitGeometry.BoundsTouchCollider(CombatHitGeometry.EnemyBodyBounds(sourceEnemy), player.HitCollider, skin)) return false;
 
+            // Damage callbacks can change movement state. Use the accepted walking step at contact.
+            bool braced = knockbackDistance > 0f && player.IsWalkingForContactKnockback
+                && !sourceEnemy.IsElite && !sourceEnemy.IsBossEncounter
+                && (sourceEnemy.Balance == null || sourceEnemy.Balance.Current.Tier == MonsterTier.Normal)
+                && player.TryGetComponent(out PlayerItemCombatEffects itemEffects) && itemEffects.HasSteadyStep;
             DamageResult result = player.TryTakeDamage(sourceEnemy.CreateContactDamage(damage));
             if (!result.HitAccepted || result.HpBlock == DamageBlockReason.Absorbed || player.IsDead)
             {
                 return false;
             }
 
-            ApplyKnockback(player);
+            if (ApplyKnockback(player, braced ? knockbackDistance * SteadyStepDistanceMultiplier : knockbackDistance)
+                && braced && result.HpApplied > 0f)
+                CombatVfx.PlaySteadyStep(player.MotorPosition);
             return true;
         }
 
-        private void ApplyKnockback(PlayerController player)
+        private bool ApplyKnockback(PlayerController player, float distance)
         {
-            if (knockbackDistance <= 0f)
-            {
-                return;
-            }
+            if (distance <= 0f) return false;
 
             Vector3 direction = player.transform.position - transform.position;
             direction.y = 0f;
@@ -121,7 +126,7 @@ namespace Necrocis
                 direction = Vector3.forward;
             }
 
-            player.TryMoveByWorld(direction.normalized * knockbackDistance);
+            return player.TryMoveByWorld(direction.normalized * distance);
         }
     }
 }

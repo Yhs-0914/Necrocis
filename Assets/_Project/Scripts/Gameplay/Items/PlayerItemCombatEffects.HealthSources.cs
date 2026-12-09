@@ -81,6 +81,39 @@ namespace Necrocis
                 if (unstableCoreOverlay != null) unstableCoreOverlay.enabled = false;
             }
             if (string.Equals(itemId, BioResonanceId, StringComparison.OrdinalIgnoreCase)) attack?.resonance.Clear();
+            if (string.Equals(itemId, PlayerItemIds.PressurePouchId, StringComparison.OrdinalIgnoreCase)
+                && itemManager != null && !itemManager.ContainsItem(itemId))
+                timed?.pressurePouch.Clear();
+            if (string.Equals(itemId, PlayerItemIds.LandingPadId, StringComparison.OrdinalIgnoreCase)
+                && itemManager != null && !itemManager.ContainsItem(itemId))
+                timed?.landingPad.Clear();
+            if (string.Equals(itemId, PlayerItemIds.TwinStepId, StringComparison.OrdinalIgnoreCase)
+                && itemManager != null && !itemManager.ContainsItem(itemId))
+                timed?.twinStep.Clear();
+            if (string.Equals(itemId, PlayerItemIds.InfectiousMucusId, StringComparison.OrdinalIgnoreCase))
+                killState.infectiousMucus.Clear();
+            if (string.Equals(itemId, PlayerItemIds.SerumLeechId, StringComparison.OrdinalIgnoreCase))
+                killState.serumLeech.Clear();
+            if (string.Equals(itemId, PlayerItemIds.ColdBloomId, StringComparison.OrdinalIgnoreCase))
+                killState.coldBloom.Clear();
+            if (string.Equals(itemId, PlayerItemIds.FrozenFissureId, StringComparison.OrdinalIgnoreCase))
+                frozenFissure.Clear();
+            if (string.Equals(itemId, PlayerItemIds.ClotDisruptorId, StringComparison.OrdinalIgnoreCase))
+                clotDisruptor.Clear();
+            if (string.Equals(itemId, PlayerItemIds.CompoundAntigenId, StringComparison.OrdinalIgnoreCase))
+                compoundAntigen.Clear();
+            if (string.Equals(itemId, PlayerItemIds.AcidSealId, StringComparison.OrdinalIgnoreCase))
+                acidSeal?.Clear();
+            if (string.Equals(itemId, PlayerItemIds.NerveWickId, StringComparison.OrdinalIgnoreCase))
+                nerveWick?.Clear();
+            if (string.Equals(itemId, PlayerItemIds.SlowCoagulumId, StringComparison.OrdinalIgnoreCase))
+                slowCoagulum.Clear();
+            if (string.Equals(itemId, PlayerItemIds.ElasticJointId, StringComparison.OrdinalIgnoreCase)
+                && itemManager != null && !itemManager.ContainsItem(itemId) && timed != null)
+            {
+                timed.elasticJoint.Clear();
+                timed.SyncElasticJointMovement(Time.timeAsDouble);
+            }
             attack?.Acid.RetireItem(itemId);
             attack?.Poison.RetireItem(itemId);
             attack?.Bleed.RetireItem(itemId);

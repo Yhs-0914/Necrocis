@@ -143,8 +143,8 @@ namespace NecrocisEditor
         private static void CheckDefinitions()
         {
             Check(PiercingItemCatalog.Items.Count == 3, "only three piercing family stages are registered");
-            Check(ItemDefinitions.All.Count == 88 && inventory.ItemEntries.Count == 88, "catalog includes recovery stages (88 total)");
-            Check(inventory.ItemEntries.Select(x => x.ItemId).Distinct(StringComparer.OrdinalIgnoreCase).Count() == 88, "runtime catalog IDs are unique");
+            Check(ItemDefinitions.All.Count == 108 && inventory.ItemEntries.Count == 108, "catalog includes recovery stages (108 total)");
+            Check(inventory.ItemEntries.Select(x => x.ItemId).Distinct(StringComparer.OrdinalIgnoreCase).Count() == inventory.ItemEntries.Count, "runtime catalog IDs are unique");
             string[] names = { "묽은 점액", "관통 점액", "결속 점액" };
             int[] maxTargets = { 2, 3, 3 };
             float[] ratios = { .75f, .75f, .9f };

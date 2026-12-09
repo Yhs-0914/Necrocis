@@ -140,9 +140,10 @@ namespace Necrocis
 
             var catalog = itemManager.ItemEntries.Where(item => item != null).Select(item => item.ItemId);
             var owned = itemManager.AcquiredItems.Select(item => item.ItemId);
+            var job = LevelUpManager.GetCurrentJob();
             var offers = reward.itemChoices == null || reward.itemChoices.Count == 0
-                ? CampaignRewardRules.ChooseStarterOffers(catalog, owned, UnityEngine.Random.Range(1, int.MaxValue))
-                : CampaignRewardRules.RefreshOffers(reward.itemChoices, catalog, owned, null, 0);
+                ? CampaignRewardRules.ChooseStarterOffers(catalog, owned, UnityEngine.Random.Range(1, int.MaxValue), job)
+                : CampaignRewardRules.RefreshOffers(reward.itemChoices, catalog, owned, null, 0, job);
             if (offers.Count == 0) return;
             if (reward.itemChoices == null || !reward.itemChoices.SequenceEqual(offers))
             {

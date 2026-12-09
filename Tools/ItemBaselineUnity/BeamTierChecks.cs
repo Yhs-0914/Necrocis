@@ -146,8 +146,8 @@ namespace NecrocisEditor
         private static void CheckDefinitions()
         {
             Check(BeamItemCatalog.Items.Count == 3, "only three beam family stages are registered");
-            Check(ItemDefinitions.All.Count == 88 && inventory.ItemEntries.Count == 88, "catalog includes recovery stages (88 total)");
-            Check(inventory.ItemEntries.Select(x => x.ItemId).Distinct(StringComparer.OrdinalIgnoreCase).Count() == 88, "runtime catalog IDs are unique");
+            Check(ItemDefinitions.All.Count == 108 && inventory.ItemEntries.Count == 108, "catalog includes recovery stages (108 total)");
+            Check(inventory.ItemEntries.Select(x => x.ItemId).Distinct(StringComparer.OrdinalIgnoreCase).Count() == inventory.ItemEntries.Count, "runtime catalog IDs are unique");
             string[] names = { "발광 조직", "광선 기관", "집광 기관" };
             int[] maxTargets = { int.MaxValue, int.MaxValue, int.MaxValue };
             float[] ratios = { .2f, .25f, .3f };

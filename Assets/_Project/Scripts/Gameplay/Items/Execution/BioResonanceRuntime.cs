@@ -7,6 +7,7 @@ namespace Necrocis
     {
         public float Damage => Amount.Value;
         internal BasicAttackDamage Amount { get; }
+        private readonly CompoundAntigenCast.Impact antigen;
         private readonly BioResonanceRuntime resonance;
         private readonly EnemyLogicalLife life;
         private readonly uint itemGeneration;
@@ -20,10 +21,16 @@ namespace Necrocis
 
         internal ItemTargetHit(BasicAttackDamage damage) : this(damage, null, null, 0, false, 0, 0, 0) { }
 
+        internal ItemTargetHit(BasicAttackDamage damage, CompoundAntigenCast.Impact antigen) : this(damage)
+        {
+            this.antigen = antigen;
+        }
+
         internal ItemTargetHit(BasicAttackDamage damage, BioResonanceRuntime resonance, EnemyLogicalLife life, uint itemGeneration,
             bool canSwitch, double time, double window, int maxStacks)
         {
             Amount = damage;
+            antigen = default;
             this.resonance = resonance;
             this.life = life;
             this.itemGeneration = itemGeneration;
@@ -34,8 +41,11 @@ namespace Necrocis
             this.maxStacks = maxStacks;
         }
 
-        void IAcceptedDamageEffect.OnDamageCommitted() =>
+        void IAcceptedDamageEffect.OnDamageCommitted()
+        {
+            antigen.Commit();
             resonance?.Confirm(life, itemGeneration, targetPhase, canSwitch, time, window, maxStacks);
+        }
     }
 
     internal sealed class BioResonanceRuntime

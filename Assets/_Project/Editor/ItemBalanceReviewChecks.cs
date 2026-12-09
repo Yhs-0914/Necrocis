@@ -65,7 +65,7 @@ namespace NecrocisEditor
                 var inventory = go.GetComponent<PlayerItemManager>();
                 inventory.PopulateBasicProjectileTemplateItems();
                 var effects = go.GetComponent<PlayerItemCombatEffects>();
-                Require(inventory.ItemEntries.Count == 88, "catalog includes all ten tier families");
+                Require(inventory.ItemEntries.Count == 108, "catalog includes all ten tier families");
                 float attack = stats.AttackPower, health = stats.MaxHealth;
 
                 Acquire(inventory, "forbidden_growth");

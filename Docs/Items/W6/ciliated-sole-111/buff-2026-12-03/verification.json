@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "dateKST": "2026-12-03",
+  "itemNumber": 111,
+  "id": "ciliated_sole",
+  "unity": "6000.3.9f1",
+  "contract": {
+    "walkSpeedBonus": 2,
+    "durationSeconds": 1.6,
+    "cooldownSeconds": 2
+  },
+  "playMode": {
+    "checks": 79,
+    "report": "checks.json"
+  },
+  "field": {
+    "scene": "Intestine",
+    "dashMeters": {
+      "before": 3.199951171875,
+      "after": 3.199951171875
+    },
+    "firstWalkingSecondMeters": {
+      "before": 9.999847412109375,
+      "after": 12.000274658203125
+    },
+    "afterBuffedSteps": 78,
+    "afterNormalSteps": 10,
+    "report": "field.json",
+    "gif": "../../../../../outputs/ciliated-sole-111-buff-2026-12-03/walk.gif"
+  },
+  "cardReports": [
+    "cards-1366x768.json",
+    "cards-1920x1080.json"
+  ]
+}

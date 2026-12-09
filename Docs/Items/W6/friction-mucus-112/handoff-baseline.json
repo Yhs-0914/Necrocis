@@ -1,0 +1,42 @@
+{
+  "dateKST": "2026-12-03",
+  "unity": "6000.3.9f1",
+  "method": "README test entrypoints executed individually in an isolated Windows project; Deno ran the same static JavaScript tests.",
+  "staticAudit": {
+    "testsPassed": 57,
+    "catalogCount": 90,
+    "numericDifferences": 0
+  },
+  "unitySuiteExitCodes": {
+    "campaign": 0,
+    "items": 0,
+    "hub": 0,
+    "description": 0,
+    "repeatable-stats": 0
+  },
+  "hub": {
+    "checks": 27,
+    "catalogCount": 90,
+    "hubDefaultDifferences": 0,
+    "fallbackDefaultDifferences": 0
+  },
+  "descriptionChecks": 456,
+  "repeatableStatChecks": 2814,
+  "engineErrorLines": {
+    "campaign": [
+      "[Licensing::Module] Error: Access token is unavailable; failed to update"
+    ],
+    "items": [
+      "[Licensing::Module] Error: Access token is unavailable; failed to update"
+    ],
+    "hub": [
+      "[Licensing::Module] Error: Access token is unavailable; failed to update"
+    ],
+    "description": [
+      "[Licensing::Module] Error: Access token is unavailable; failed to update"
+    ],
+    "repeatable-stats": [
+      "[Licensing::Module] Error: Access token is unavailable; failed to update"
+    ]
+  }
+}

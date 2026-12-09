@@ -52,6 +52,44 @@ namespace Necrocis
         public void ApplyMoveSpeedSlow(float ratio, float duration)
             => ApplySlow(ratio, duration, null, null);
 
+        internal bool HasNonPropagatedSlow(double now)
+        {
+            foreach (var course in slows)
+                if (course.Owner?.IsPropagatedSlow != true && course.AliveAt(now)) return true;
+            return false;
+        }
+
+        internal SlowCourse? CaptureStrongestSlow(double now)
+        {
+            SlowCourse? strongest = null;
+            foreach (var course in slows)
+            {
+                if (!course.AliveAt(now)) continue;
+                if (!strongest.HasValue || course.Ratio > strongest.Value.Ratio
+                    || (course.Ratio == strongest.Value.Ratio && course.End > strongest.Value.End))
+                    strongest = course;
+            }
+            return strongest;
+        }
+
+        internal bool TryConsumeSlow(SlowCourse captured, double now, double maximum)
+        {
+            double amount = Math.Min(maximum, captured.End - now);
+            if (amount <= 0 || !captured.AliveAt(now)) return false;
+            for (int i = 0; i < slows.Count; i++)
+            {
+                var course = slows[i];
+                if (!course.AliveAt(now) || !ReferenceEquals(course.Owner, captured.Owner)
+                    || course.External != captured.External || course.Ratio != captured.Ratio) continue;
+                double consumed = Math.Min(amount, course.End - now);
+                course.Owner?.ConsumeFixedSlow(enemy.LogicalLife, consumed);
+                slows[i] = course.WithEnd(course.End - consumed);
+                ReconcileSlows(now);
+                return true;
+            }
+            return false;
+        }
+
         public void ApplyMoveSpeedSlow(float ratio, float duration, HealthEffectSource source)
             => ApplySlow(ratio, duration, null, source);
 
@@ -59,17 +97,24 @@ namespace Necrocis
             => ApplySlow(ratio, duration, owner, null);
 
         private void ApplySlow(float ratio, float duration, StatusItemAcquisition owner, HealthEffectSource? external)
+            => ApplySlowUntil(ratio, Time.timeAsDouble + duration, owner, external);
+
+        internal void ApplyItemSlowUntil(float ratio, double deadline, StatusItemAcquisition owner)
+            => ApplySlowUntil(ratio, deadline, owner, null);
+
+        private void ApplySlowUntil(float ratio, double deadline, StatusItemAcquisition owner, HealthEffectSource? external)
         {
-            if (enemy == null || enemy.IsDead || enemy.Stats == null || owner?.Retired == true
-                || !float.IsFinite(ratio) || !float.IsFinite(duration) || ratio <= 0f || duration <= 0f) return;
-            ratio = Mathf.Clamp01(ratio);
             double now = Time.timeAsDouble;
-            var course = new SlowCourse(owner, external, ratio, now + duration);
+            if (enemy == null || enemy.IsDead || enemy.Stats == null || owner?.Retired == true
+                || !float.IsFinite(ratio) || !double.IsFinite(deadline) || ratio <= 0f || deadline <= now) return;
+            ratio = Mathf.Clamp01(ratio);
+            var course = new SlowCourse(owner, external, ratio, deadline);
             for (int i = 0; i < slows.Count; i++)
             {
                 var old = slows[i];
                 if (!ReferenceEquals(old.Owner, owner) || old.External != external || old.Ratio != ratio) continue;
-                slows[i] = course.WithEnd(Math.Max(old.End, course.End));
+                if (old.End >= deadline) return;
+                slows[i] = course;
                 ReconcileSlows(now);
                 return;
             }

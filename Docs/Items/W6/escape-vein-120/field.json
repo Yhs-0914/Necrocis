@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "failure": "",
+  "unityVersion": "6000.3.9f1",
+  "menuFrame": 6,
+  "hubFrame": 171,
+  "finalFrame": 201,
+  "checks": [
+    "actual MainMenu scene is active",
+    "fresh isolated save has no continue slot",
+    "New Game opens difficulty selection",
+    "Hub advances at least 30 frames",
+    "exactly one active player",
+    "Normal session restoration completed",
+    "real Intestine enemy contact causes 1 HP loss, equipped=False",
+    "actual Intestine retreat 10.000 m/s, equipped=False",
+    "acquire escape_vein None",
+    "real Intestine enemy contact causes 1 HP loss, equipped=True",
+    "actual Intestine retreat 10.850 m/s, equipped=True",
+    "contact HP loss matches the control expected=1 actual=1",
+    "120 adds 0.85 m/s to actual escape movement",
+    "field capture ends within the active buff"
+  ],
+  "consoleErrors": [],
+  "captures": []
+}

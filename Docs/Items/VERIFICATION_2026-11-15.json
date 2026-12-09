@@ -1,4 +1,32 @@
 {
+  "movementItems": {
+    "ciliatedSole111": "W6/ciliated-sole-111/burst-2026-12-03/verification.json",
+    "frictionMucus112": "W6/friction-mucus-112/buff-2026-12-03/verification.json",
+    "afterimageFiber113": "W6/afterimage-fiber-113/buff-2026-12-03/verification.json",
+    "afterimageFiber113Initial": "W6/afterimage-fiber-113/verification.json",
+    "elasticJoint114": "W6/elastic-joint-114/verification.json",
+    "pressurePouch115": "W6/pressure-pouch-115/verification.json",
+    "landingPad116": "W6/landing-pad-116/verification.json",
+    "cornerNerve117": "W6/corner-nerve-117/verification.json",
+    "twinStep118": "W6/twin-step-118/verification.json",
+    "steadyStep119": "W6/steady-step-119/verification.json",
+    "escapeVein120": "W6/escape-vein-120/verification.json",
+    "frictionMucus112Initial": "W6/friction-mucus-112/verification.json",
+    "ciliatedSole111FirstBalance": "W6/ciliated-sole-111/buff-2026-12-03/verification.json",
+    "ciliatedSole111Initial": "W6/ciliated-sole-111/verification.json"
+  },
+  "statusComboItems": {
+    "infectiousMucus121": "W6/infectious-mucus-121/verification.json",
+    "frozenFissure122": "W6/frozen-fissure-122/verification.json",
+    "bloodtrailReceptor123": "W6/bloodtrail-receptor-123/verification.json",
+    "clotDisruptor124": "W6/clot-disruptor-124/verification.json",
+    "compoundAntigen125": "W6/compound-antigen-125/verification.json",
+    "acidSeal126": "W6/acid-seal-126/verification.json",
+    "nerveWick127": "W6/nerve-wick-127/verification.json",
+    "slowCoagulum128": "W6/slow-coagulum-128/verification.json",
+    "serumLeech129": "W6/serum-leech-129/verification.json",
+    "coldBloom130": "W6/cold-bloom-130/verification.json"
+  },
   "documentRevision": {
     "dateKST": "2026-11-28",
     "scope": "069 level-up stat gain odds, unmodified experience and item order, actual 0/1/2 rolls, shared pending choices and cross-process continue",

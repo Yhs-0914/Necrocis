@@ -438,6 +438,9 @@ namespace Necrocis
 
             switch (entry.ItemId)
             {
+                case PlayerItemIds.CiliatedSoleId:
+                    entry.AssignIconIfMissing(GetFallbackIcon(entry.ItemId, new Color(0.40f, 0.85f, 0.78f), false));
+                    break;
                 case PlayerItemIds.BeamOrganId:
                     entry.AssignIconIfMissing(GetFallbackIcon(entry.ItemId, new Color(1f, 0.35f, 0.15f), true));
                     break;

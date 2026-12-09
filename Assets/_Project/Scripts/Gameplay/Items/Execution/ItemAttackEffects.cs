@@ -439,7 +439,8 @@ namespace Necrocis
         public void ApplyCommonOnHitEffects(
             EnemyController enemy,
             float hitDamage,
-            Vector3 hitPosition, uint? expectedGeneration = null, ItemHitOrigin origin = ItemHitOrigin.DirectAttack, DamageResult directHit = default)
+            Vector3 hitPosition, uint? expectedGeneration = null, ItemHitOrigin origin = ItemHitOrigin.DirectAttack,
+            DamageResult directHit = default, NerveWickHit wick = default)
         {
             if (enemy == null)
             {
@@ -460,9 +461,10 @@ namespace Necrocis
 
             if (origin == ItemHitOrigin.DirectAttack || origin == ItemHitOrigin.SplitProjectile)
             {
-                Poison.Apply(enemy, generation, hitDamage, directHit);
+                bool startedPoison = Poison.Apply(enemy, generation, hitDamage, directHit);
                 Slow.Apply(enemy, generation, directHit);
                 Bleed.Apply(enemy, generation, hitDamage, directHit);
+                wick.Resolve(directHit, startedPoison);
             }
         }
 

@@ -45,6 +45,22 @@ namespace Necrocis
         internal readonly RuptureMuscleRuntime rupture = new RuptureMuscleRuntime();
         internal readonly SeveranceReflexRuntime severance = new SeveranceReflexRuntime();
         internal readonly ImperfectRegenerationRuntime imperfectRegen = new ImperfectRegenerationRuntime();
+        internal readonly CiliatedSoleRuntime ciliatedSole = new CiliatedSoleRuntime();
+        internal readonly AfterimageFiberRuntime afterimageFiber = new AfterimageFiberRuntime();
+        internal readonly ElasticJointRuntime elasticJoint = new ElasticJointRuntime();
+        internal readonly EscapeVeinRuntime escapeVein = new EscapeVeinRuntime();
+        internal readonly PressurePouchRuntime pressurePouch = new PressurePouchRuntime();
+        internal readonly LandingPadRuntime landingPad = new LandingPadRuntime();
+        internal readonly TwinStepRuntime twinStep = new TwinStepRuntime();
+        private bool elasticJointModifierApplied;
+        private bool escapeVeinModifierApplied;
+        private bool cornerNerveModifierApplied;
+        private readonly object cornerNerveModifierSource = new object();
+        internal bool HasCornerNerveSpeed => cornerNerveModifierApplied;
+        private bool bloodtrailModifierApplied;
+        private readonly object bloodtrailModifierSource = new object();
+        internal bool HasBloodtrailSpeed => bloodtrailModifierApplied;
+        private bool ciliatedSoleModifierApplied;
         internal float ruptureAppliedMovePenalty;
         internal bool exoskeletonModifierApplied;
         internal float bioBarrierIdleTime;
@@ -114,7 +130,7 @@ namespace Necrocis
             return Mathf.Max(0.01f, multiplier);
         }
 
-        public float ProcessIncomingDamage(float damageAmount)
+        public float ProcessIncomingDamage(float damageAmount, bool directCombat = false)
         {
             float damage = Mathf.Max(0f, damageAmount);
             if (damage <= 0f)
@@ -124,6 +140,11 @@ namespace Necrocis
 
             damage *= GetIncomingDamageMultiplier();
             damage = Mathf.Max(0f, damage);
+            if (directCombat && damage > 0f && host.Enabled && landingPad.TryConsume(Time.timeAsDouble))
+            {
+                damage *= LandingPadRuntime.DamageMultiplier;
+                if (host.HasPlayerController) CombatVfx.PlayLandingPad(host.PlayerTransform.position, true);
+            }
 
             if (shieldRuntime.Stage != null)
             {
@@ -174,6 +195,26 @@ namespace Necrocis
             }
             else if (string.Equals(target.itemId, SeveranceReflexId, StringComparison.OrdinalIgnoreCase))
                 target.severanceReflexSecondsRemaining = host.IsDead ? 0 : severance.Remaining(Time.timeAsDouble);
+            else if (string.Equals(target.itemId, CiliatedSoleId, StringComparison.OrdinalIgnoreCase))
+                ciliatedSole.Capture(target, Time.timeAsDouble);
+            else if (string.Equals(target.itemId, AfterimageFiberId, StringComparison.OrdinalIgnoreCase))
+                afterimageFiber.Capture(target, Time.timeAsDouble);
+            else if (string.Equals(target.itemId, ElasticJointId, StringComparison.OrdinalIgnoreCase))
+                elasticJoint.Capture(target, Time.timeAsDouble);
+            else if (string.Equals(target.itemId, EscapeVeinId, StringComparison.OrdinalIgnoreCase))
+                escapeVein.Capture(target, Time.timeAsDouble);
+            else if (string.Equals(target.itemId, InfectiousMucusId, StringComparison.OrdinalIgnoreCase))
+                host.KillState.infectiousMucus.Capture(target, Time.timeAsDouble);
+            else if (string.Equals(target.itemId, SerumLeechId, StringComparison.OrdinalIgnoreCase))
+                host.KillState.serumLeech.Capture(target, Time.timeAsDouble);
+            else if (string.Equals(target.itemId, ColdBloomId, StringComparison.OrdinalIgnoreCase))
+                host.KillState.coldBloom.Capture(target, Time.timeAsDouble);
+            else if (string.Equals(target.itemId, PressurePouchId, StringComparison.OrdinalIgnoreCase))
+                pressurePouch.Capture(target, Time.timeAsDouble);
+            else if (string.Equals(target.itemId, LandingPadId, StringComparison.OrdinalIgnoreCase))
+                landingPad.Capture(target, Time.timeAsDouble);
+            else if (string.Equals(target.itemId, TwinStepId, StringComparison.OrdinalIgnoreCase))
+                twinStep.Capture(target, Time.timeAsDouble);
             else if (string.Equals(target.itemId, ImperfectRegenerationId, StringComparison.OrdinalIgnoreCase))
                 imperfectRegen.Capture(target, Time.timeAsDouble);
             else if (string.Equals(target.itemId, RuptureMuscleId, StringComparison.OrdinalIgnoreCase))
@@ -199,7 +240,18 @@ namespace Necrocis
                 severance.Clear();
                 imperfectRegen.Clear();
                 rampage.Clear();
+                ciliatedSole.Clear();
+                afterimageFiber.Clear();
+                pressurePouch.Clear();
+                landingPad.Clear();
+                twinStep.Clear();
+                escapeVein.Clear();
+                host.KillState.infectiousMucus.Clear();
+                host.KillState.serumLeech.Clear();
+                host.KillState.coldBloom.Clear();
             }
+            elasticJoint.BreakWalk();
+            if (!restoredDuringAcquisition) elasticJoint.Clear();
             bloodRuntime.OnRemove(Time.time,PersistentSettings);
             splitRuntime.OnRemove(Time.time,PersistentSettings);
             if (!restoredDuringAcquisition)
@@ -231,6 +283,36 @@ namespace Necrocis
                     if (!restoredDuringAcquisition && ownership.HasOverheatedOrgan
                         && string.Equals(state.itemId, OverheatedOrganId, StringComparison.OrdinalIgnoreCase))
                         overheatRuntime.Restore(state, Time.timeAsDouble, settings.overheatStackWindow, settings.overheatMaxStacks);
+                    if (!restoredDuringAcquisition && ownership.HasItem(CiliatedSoleId)
+                        && string.Equals(state.itemId, CiliatedSoleId, StringComparison.OrdinalIgnoreCase))
+                        ciliatedSole.Restore(state, Time.timeAsDouble);
+                    if (!restoredDuringAcquisition && ownership.HasItem(AfterimageFiberId)
+                        && string.Equals(state.itemId, AfterimageFiberId, StringComparison.OrdinalIgnoreCase))
+                        afterimageFiber.Restore(state, Time.timeAsDouble);
+                    if (!restoredDuringAcquisition && ownership.HasItem(ElasticJointId)
+                        && string.Equals(state.itemId, ElasticJointId, StringComparison.OrdinalIgnoreCase))
+                        elasticJoint.Restore(state, Time.timeAsDouble);
+                    if (!restoredDuringAcquisition && ownership.HasItem(EscapeVeinId)
+                        && string.Equals(state.itemId, EscapeVeinId, StringComparison.OrdinalIgnoreCase))
+                        escapeVein.Restore(state, Time.timeAsDouble);
+                    if (!restoredDuringAcquisition && ownership.HasItem(InfectiousMucusId)
+                        && string.Equals(state.itemId, InfectiousMucusId, StringComparison.OrdinalIgnoreCase))
+                        host.KillState.infectiousMucus.Restore(state, Time.timeAsDouble);
+                    if (!restoredDuringAcquisition && ownership.HasItem(SerumLeechId)
+                        && string.Equals(state.itemId, SerumLeechId, StringComparison.OrdinalIgnoreCase))
+                        host.KillState.serumLeech.Restore(state, Time.timeAsDouble);
+                    if (!restoredDuringAcquisition && ownership.HasItem(ColdBloomId)
+                        && string.Equals(state.itemId, ColdBloomId, StringComparison.OrdinalIgnoreCase))
+                        host.KillState.coldBloom.Restore(state, Time.timeAsDouble);
+                    if (!restoredDuringAcquisition && ownership.HasItem(PressurePouchId)
+                        && string.Equals(state.itemId, PressurePouchId, StringComparison.OrdinalIgnoreCase))
+                        pressurePouch.Restore(state, Time.timeAsDouble);
+                    if (!restoredDuringAcquisition && ownership.HasItem(LandingPadId)
+                        && string.Equals(state.itemId, LandingPadId, StringComparison.OrdinalIgnoreCase))
+                        landingPad.Restore(state, Time.timeAsDouble);
+                    if (!restoredDuringAcquisition && ownership.HasItem(TwinStepId)
+                        && string.Equals(state.itemId, TwinStepId, StringComparison.OrdinalIgnoreCase))
+                        twinStep.Restore(state, Time.timeAsDouble);
                     if (!restoredDuringAcquisition && ownership.HasOrganTentacle
                         && string.Equals(state.itemId, OrganTentacleId, StringComparison.OrdinalIgnoreCase))
                         tentacleClock.SetOwned(true, Time.timeAsDouble, settings.organTentacleAutoAttackInterval, state);
@@ -262,6 +344,9 @@ namespace Necrocis
                     host.ModifierSource);
             }
 
+            SyncCiliatedSoleMovement(Time.timeAsDouble);
+            SyncElasticJointMovement(Time.timeAsDouble);
+            SyncEscapeVeinMovement(Time.timeAsDouble);
             host.UpdatePlateletMembraneOutline();
         }
 
@@ -602,6 +687,60 @@ namespace Necrocis
             SyncRuptureMovement(now);
         }
 
+        internal void OnOrdinaryDashCompleted(double now)
+        {
+            ciliatedSole.CompleteDash(now);
+            SyncCiliatedSoleMovement(now);
+        }
+
+        internal void SyncCiliatedSoleMovement(double now)
+        {
+            SetSimpleModifierState(ciliatedSole.IsActive(now),
+                ref ciliatedSoleModifierApplied, ciliatedSole,
+                new CharacterStatModifier(CharacterStatType.MoveSpeed, CiliatedSoleRuntime.MoveSpeedBonus,
+                    CharacterStatModifierMode.Flat, ciliatedSole));
+        }
+
+        internal void RemoveCiliatedSoleModifier()
+        {
+            SetSimpleModifierState(false, ref ciliatedSoleModifierApplied, ciliatedSole, default);
+        }
+
+        internal void SyncElasticJointMovement(double now)
+        {
+            SetSimpleModifierState(host.Enabled && elasticJoint.IsActive(now),
+                ref elasticJointModifierApplied, elasticJoint,
+                new CharacterStatModifier(CharacterStatType.MoveSpeed, ElasticJointRuntime.MoveSpeedBonus,
+                    CharacterStatModifierMode.Flat, elasticJoint));
+        }
+
+        internal void SyncEscapeVeinMovement(double now)
+        {
+            SetSimpleModifierState(host.Enabled && escapeVein.IsActive(now),
+                ref escapeVeinModifierApplied, escapeVein,
+                new CharacterStatModifier(CharacterStatType.MoveSpeed, EscapeVeinRuntime.MoveSpeedBonus,
+                    CharacterStatModifierMode.Flat, escapeVein));
+        }
+
+        internal void RemoveEscapeVeinModifier()
+        {
+            SetSimpleModifierState(false, ref escapeVeinModifierApplied, escapeVein, default);
+        }
+
+        internal void SetCornerNerveSpeed(bool active)
+        {
+            SetSimpleModifierState(active, ref cornerNerveModifierApplied, cornerNerveModifierSource,
+                new CharacterStatModifier(CharacterStatType.MoveSpeed, CornerNerveWall.MoveSpeedBonus,
+                    CharacterStatModifierMode.Flat, cornerNerveModifierSource));
+        }
+
+        internal void SetBloodtrailSpeed(bool active)
+        {
+            SetSimpleModifierState(active, ref bloodtrailModifierApplied, bloodtrailModifierSource,
+                new CharacterStatModifier(CharacterStatType.MoveSpeed, BloodtrailReceptor.MoveSpeedBonus,
+                    CharacterStatModifierMode.Flat, bloodtrailModifierSource));
+        }
+
         internal void SyncRuptureMovement(double time)
         {
             float penalty = rupture.StacksAt(time) * Mathf.Max(0f, settings.ruptureMuscleMovePenaltyPerStack);
@@ -705,6 +844,20 @@ namespace Necrocis
             {
                 imperfectRegen.Clear();
                 severance.Clear();
+                ciliatedSole.Clear();
+                RemoveCiliatedSoleModifier();
+                elasticJoint.Clear();
+                SyncElasticJointMovement(Time.timeAsDouble);
+                escapeVein.Clear();
+                SyncEscapeVeinMovement(Time.timeAsDouble);
+                host.KillState.infectiousMucus.Clear();
+                host.KillState.serumLeech.Clear();
+                host.KillState.coldBloom.Clear();
+                pressurePouch.Clear();
+                landingPad.Clear();
+                SetCornerNerveSpeed(false);
+                SetBloodtrailSpeed(false);
+                twinStep.Clear();
             }
             if (args.IsHealthCost || args.CurrentValue >= args.PreviousValue)
             {

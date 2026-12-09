@@ -1,0 +1,58 @@
+{
+  "dateKST": "2026-12-03",
+  "itemNumber": 111,
+  "id": "ciliated_sole",
+  "baseCommit": "9a9b493",
+  "handoffBranch": "kjh4845",
+  "unity": "6000.3.9f1",
+  "contract": {
+    "walkSpeedBonus": 0.7,
+    "durationSeconds": 1.2,
+    "cooldownSeconds": 2,
+    "trigger": "ordinary_dash_completed"
+  },
+  "staticAudit": {
+    "catalogCount": 89,
+    "numericDifferenceCount": 0,
+    "auditTestsPassed": 57,
+    "compiledAssemblies": ["Necrocis.Contracts", "Assembly-CSharp", "Assembly-CSharp-Editor"]
+  },
+  "isolatedTimerAssertions": 11,
+  "playMode": {
+    "status": "PASS",
+    "checks": 78,
+    "consoleErrors": 0,
+    "normalSlotRestores": 2,
+    "measuredHubWalkSpeed": { "before": 10.00004, "after": 10.70004 },
+    "report": "checks.json"
+  },
+  "existingItemRegression": { "status": "PASS", "checks": 131 },
+  "field": {
+    "status": "PASS",
+    "scene": "Intestine",
+    "dashMeters": { "before": 3.199951171875, "after": 3.199951171875 },
+    "firstWalkingSecondMeters": { "before": 9.999847412109375, "after": 10.700225830078125 },
+    "afterBuffedSteps": 58,
+    "afterNormalSteps": 17,
+    "report": "field.json",
+    "gif": "../../../../outputs/ciliated-sole-111-2026-12-03/walk.gif"
+  },
+  "coldContinue": {
+    "status": "PASS",
+    "slot": "Normal",
+    "scene": "Hub",
+    "currentHealth": 5,
+    "maxHealth": 8,
+    "walkSpeedRestored": 12.7,
+    "walkSpeedAfterF8Removal": 12,
+    "write": "slot-write.json",
+    "read": "slot-continue.json"
+  },
+  "cardScreenshots": {
+    "status": "PASS",
+    "reports": ["cards-1366x768.json", "cards-1920x1080.json"],
+    "types": ["selection", "inventory"],
+    "captionLines": 2
+  },
+  "icon": "runtime fallback; original Notion B sprite unavailable in the local checkout and on the GitHub handoff branch"
+}

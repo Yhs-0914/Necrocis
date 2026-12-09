@@ -101,7 +101,7 @@ namespace Necrocis
                 return;
             }
 
-            tickDamage = tickDamage.WithEffect("dot");
+            tickDamage = tickDamage.WithEffect("dot").WithKind(EnemyDamageKind.Periodic);
             HealthEffectSource source = tickDamage.EffectSource;
             damageOverTimeSources.TryGetValue(source, out int count);
             damageOverTimeSources[source] = count + 1;

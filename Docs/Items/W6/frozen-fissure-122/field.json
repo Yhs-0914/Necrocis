@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "failure": "",
+  "unityVersion": "6000.3.9f1",
+  "menuFrame": 6,
+  "hubFrame": 155,
+  "finalFrame": 185,
+  "checks": [
+    "actual MainMenu scene is active",
+    "fresh isolated save has no continue slot",
+    "New Game opens difficulty selection",
+    "Hub advances at least 30 frames",
+    "exactly one active player",
+    "Normal session restoration completed",
+    "real keyboard E reaches the field target",
+    "gear changes only the extra direct hit, equipped=False",
+    "field slow deadline shifts by the configured amount",
+    "field immediate HP loss 5, equipped=False",
+    "field slow has expired earlier when 122 is equipped",
+    "acquire frozen_fissure None",
+    "real keyboard E reaches the field target",
+    "gear changes only the extra direct hit, equipped=True",
+    "field slow deadline shifts by the configured amount",
+    "field immediate HP loss 16, equipped=True",
+    "field 122 adds 11 immediate HP damage at attack power 20 expected=11 actual=11",
+    "field slow has expired earlier when 122 is equipped"
+  ],
+  "consoleErrors": [],
+  "captures": []
+}

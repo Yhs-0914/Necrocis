@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "failure": "",
+  "unityVersion": "6000.3.9f1",
+  "menuFrame": 6,
+  "hubFrame": 1744,
+  "finalFrame": 1774,
+  "checks": [
+    "actual MainMenu scene is active",
+    "prior process Normal slot available",
+    "Hub advances at least 30 frames",
+    "exactly one active player",
+    "Normal session restoration completed",
+    "fresh MainMenu Continue restores 129, 024 and 029",
+    "fresh process restores the saved pause remainder",
+    "fresh Continue blocks accumulation while pause is active",
+    "fresh Continue resumes accumulation after the remaining time",
+    "legacy item rows start with zero counters"
+  ],
+  "consoleErrors": [],
+  "captures": []
+}

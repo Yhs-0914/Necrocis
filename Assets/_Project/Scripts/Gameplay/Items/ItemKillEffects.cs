@@ -8,7 +8,7 @@ namespace Necrocis
         bool HasItem(string id);
         bool HasCachedMacrophage { get; }
         bool HasCachedGluttonous { get; }
-        Vector3 OwnerPosition { get; }
+        Vector3 OwnerVisualCenter { get; }
         System.Collections.Generic.List<EnemyController> SharedTargets { get; }
         EnemyController FindClosestEnemy(Vector3 center,float radius,System.Collections.Generic.List<EnemyController> excluded);
         HealthEffectSource GetItemHealthEffectSource(string id,string effect);
@@ -31,12 +31,23 @@ namespace Necrocis
         private readonly ItemKillEffectState state;
         internal ItemKillEffects(IItemKillActions actions, BloodContractRuntime blood, ItemKillEffectState state) { this.actions=actions; this.blood=blood; this.state=state; }
         private bool processingKillEffects;
-        internal void NotifyDefeated(EnemyController enemy, bool allowHostSpawn = true)
+        internal void NotifyDefeated(EnemyController enemy, bool allowHostSpawn = true, EnemyLogicalLife dualStatusLife = null)
         {
             bool nestedKill = processingKillEffects;
             processingKillEffects = true;
             try
             {
+                // Read the defeated enemy's remaining course before any other kill effect applies new poison.
+                if (actions.IsActiveAndEnabled && actions.HasStatsOwner && !actions.Recipient.IsDead
+                    && actions.HasItem(PlayerItemIds.InfectiousMucusId)
+                    && state.infectiousMucus.TryTransfer(enemy, out var recipient))
+                    actions.SpawnInfectionTransferVisual(enemy.transform.position, recipient.transform.position);
+                if (dualStatusLife != null && actions.IsActiveAndEnabled && actions.HasItem(PlayerItemIds.SerumLeechId))
+                    state.serumLeech.RecordKill(dualStatusLife, actions, Time.timeAsDouble);
+                if (enemy != null && enemy.DefeatStatus.ColdBloomOrigin is Vector3 origin
+                    && actions.IsActiveAndEnabled && actions.Recipient != null && !actions.Recipient.IsDead
+                    && actions.HasItem(PlayerItemIds.ColdBloomId))
+                    state.coldBloom.TrySpread(origin, Time.timeAsDouble);
                 // Every credited defeat counts. Only the outer kill may launch another chain.
                 if (actions.CanGrowBloodContract && blood.RecordKill(actions.BloodContractPeriod, actions.BloodContractMaximum))
                     actions.GrantBloodContractHealth(actions.BloodContractGain);

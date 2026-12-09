@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "failure": "",
+  "unityVersion": "6000.3.9f1",
+  "menuFrame": 6,
+  "hubFrame": 194,
+  "finalFrame": 224,
+  "checks": [
+    "actual MainMenu scene is active",
+    "fresh isolated save has no continue slot",
+    "New Game opens difficulty selection",
+    "Hub advances at least 30 frames",
+    "exactly one active player",
+    "Normal session restoration completed",
+    "real keyboard E uses the same direct-hit contract expected=50 actual=50",
+    "field immediate HP loss 50, equipped=False expected=50 actual=50",
+    "125 leaves both status courses active",
+    "acquire compound_antigen None",
+    "real keyboard E uses the same direct-hit contract expected=61 actual=61",
+    "field immediate HP loss 61, equipped=True expected=61 actual=61",
+    "125 leaves both status courses active"
+  ],
+  "consoleErrors": [],
+  "captures": []
+}

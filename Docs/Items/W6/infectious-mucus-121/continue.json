@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "failure": "",
+  "unityVersion": "6000.3.9f1",
+  "menuFrame": 6,
+  "hubFrame": 1736,
+  "finalFrame": 1766,
+  "checks": [
+    "actual MainMenu scene is active",
+    "prior process Normal slot available",
+    "Hub advances at least 30 frames",
+    "exactly one active player",
+    "Normal session restoration completed",
+    "fresh MainMenu Continue restores 121 and the poison tier",
+    "fresh process restores 2.483s remaining cooldown",
+    "real enemy defeat",
+    "restored cooldown blocks a real poisoned kill",
+    "real enemy defeat",
+    "real transfer restarts after restored cooldown expires"
+  ],
+  "consoleErrors": [],
+  "captures": []
+}

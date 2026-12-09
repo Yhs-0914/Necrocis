@@ -76,6 +76,8 @@ namespace Necrocis
         public bool TryGetClearTraversalLanding(Vector3 destination, Vector3 facing, Vector2 halfExtents, out Vector3 landing)
             => map.TryGetClearTraversalLanding(destination, facing, halfExtents, out landing);
         public int GetHeightLevel(Vector3 position) => map.GetHeightLevelAtWorld(position);
+        public bool IsNearSolidWall(Vector3 position, Vector2 halfExtents, float range)
+            => IsReady && map.IsNearSolidWall(position, halfExtents, range);
 
         private void OnDisable()
         {

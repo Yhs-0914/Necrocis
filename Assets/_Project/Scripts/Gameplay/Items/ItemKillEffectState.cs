@@ -16,6 +16,9 @@ namespace Necrocis
         internal float gluttonousOrganAppliedMoveBonus;
         internal float electricChainNextReadyTime = float.NegativeInfinity;
         internal float infectionTransferNextReadyTime = float.NegativeInfinity;
+        internal readonly InfectiousMucusRuntime infectiousMucus = new InfectiousMucusRuntime();
+        internal readonly SerumLeechRuntime serumLeech = new SerumLeechRuntime();
+        internal readonly ColdBloomRuntime coldBloom = new ColdBloomRuntime();
         internal bool applyingParasiticBombDamage;
         internal readonly object macrophageModifierSource = new object();
         internal readonly object gluttonousOrganModifierSource = new object();

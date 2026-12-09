@@ -33,6 +33,8 @@ namespace Necrocis
         public bool HasActiveMap => terrain != null && terrain.IsReady;
         public bool IsTraversing => isTraversing;
         public Vector2 TerrainHalfExtents => terrainHalfExtents;
+        internal bool IsNearSolidWall(Vector3 position, Vector2 halfExtents, float range)
+            => HasActiveMap && terrain.IsNearSolidWall(position, halfExtents, range);
 
         private void Awake()
         {
@@ -154,6 +156,7 @@ namespace Necrocis
                 if (t < 1f) return;
                 player.SpawnAt(traversalDestination);
                 CancelTraversal();
+                player.NotifyTerrainTraversalCompleted();
             }
             catch { CancelTraversal(); throw; }
         }

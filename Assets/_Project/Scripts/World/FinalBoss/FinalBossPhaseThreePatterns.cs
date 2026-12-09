@@ -552,7 +552,13 @@ namespace Necrocis
             PlayerController player = PlayerController.Instance;
             if (player != null && Time.time >= nextBoundaryHit
                 && (TimeRemaining <= 0f || !safeArea.Contains(new Vector2(player.transform.position.x, player.transform.position.z))))
-            { nextBoundaryHit = Time.time + 1f; player.TakeDamage(FinalBossArena.CreateDamage(TimeRemaining <= 0f ? arena.Balance.phaseThree.overtimeDamage : arena.Balance.phaseThree.boundaryDamage, TimeRemaining <= 0f ? "phase3/overtime" : "phase3/boundary")); }
+            {
+                nextBoundaryHit = Time.time + 1f;
+                bool overtime = TimeRemaining <= 0f;
+                float damage = overtime ? arena.Balance.phaseThree.overtimeDamage : arena.Balance.phaseThree.boundaryDamage;
+                player.TakeDamage(FinalBossArena.CreateDamage(damage, overtime ? "phase3/overtime" : "phase3/boundary")
+                    .WithKind(EnemyDamageKind.Environment));
+            }
             // The shrinking edge may overtake the boss too; gently move it into the playable interior.
             Vector3 target = Position;
             target.x = Mathf.Clamp(target.x, safeArea.xMin + footprint.x, safeArea.xMax - footprint.x);

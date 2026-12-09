@@ -234,8 +234,8 @@ namespace NecrocisEditor
         private static void CaptureCatalog(PlayerItemManager inventory)
         {
             report.runtimeCatalogCount = inventory.ItemEntries.Count;
-            Check(report.runtimeCatalogCount == 88, "catalog includes recovery stages (88 total)");
-            Check(inventory.ItemEntries.Select(entry => entry.ItemId).Distinct(StringComparer.OrdinalIgnoreCase).Count() == 88,
+            Check(report.runtimeCatalogCount == 108, "catalog includes recovery stages (108 total)");
+            Check(inventory.ItemEntries.Select(entry => entry.ItemId).Distinct(StringComparer.OrdinalIgnoreCase).Count() == inventory.ItemEntries.Count,
                 "actual Hub runtime catalog IDs are unique");
             foreach (var entry in inventory.ItemEntries.OrderBy(entry => entry.ItemId, StringComparer.Ordinal))
             {
@@ -245,7 +245,7 @@ namespace NecrocisEditor
                     category = entry.Category.ToString(), hasIcon = entry.Icon != null
                 });
             }
-            Check(report.catalog.All(entry => !string.IsNullOrWhiteSpace(entry.description)), "all 88 runtime description strings are present");
+            Check(report.catalog.All(entry => !string.IsNullOrWhiteSpace(entry.description)), "all runtime description strings are present");
         }
 
         private static void CheckRepeatingStats(PlayerItemManager inventory, PlayerStats stats)

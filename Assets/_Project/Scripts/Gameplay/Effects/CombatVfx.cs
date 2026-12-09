@@ -196,6 +196,113 @@ namespace Necrocis
             SpawnImpact(contact, outgoing, 0.35f, BoneWhite, WarmCell, 4, 0, 0.15f, true, 0.9f);
         }
 
+        internal static void PlayAfterimageFiber(Vector3 position, Vector3 direction)
+        {
+            SpawnImpact(position, direction, 1.25f, new Color(.82f, .94f, 1f, .96f),
+                new Color(.32f, .74f, 1f, .9f), 12, 3, .26f, true, .85f);
+        }
+
+        internal static void PlayElasticJoint(Vector3 position, Vector3 direction)
+        {
+            SpawnImpact(position + Vector3.up * .18f, -direction, .9f, new Color(1f, .85f, .72f, .9f),
+                new Color(.96f, .42f, .24f, .85f), 8, 2, .21f, true, .85f);
+        }
+
+        internal static void PlayLandingPad(Vector3 position, bool absorbed)
+        {
+            SpawnImpact(position + Vector3.up * (absorbed ? .62f : .2f), Vector3.zero, absorbed ? 1.25f : 1f,
+                new Color(.9f, .99f, 1f, .96f), new Color(.42f, .78f, .93f, .92f),
+                absorbed ? 11 : 8, 2, .26f, true, 0f);
+        }
+
+        internal static void PlayCornerNerve(Vector3 position, Vector3 direction)
+        {
+            SpawnImpact(position + Vector3.up * .18f, -direction, .85f, new Color(.99f, .94f, .75f, .95f),
+                new Color(.79f, .59f, .31f, .9f), 8, 1, .24f, true, .9f);
+        }
+
+        internal static void PlayTwinStep(Vector3 position, Vector3 direction)
+        {
+            Vector3 side = Vector3.Cross(Vector3.up, direction) * .24f;
+            Vector3 feet = position + Vector3.up * .2f;
+            var bright = new Color(1f, .86f, .68f, .95f);
+            var warm = new Color(.96f, .42f, .26f, .9f);
+            SpawnImpact(feet + side, -direction, .8f, bright, warm, 6, 1, .24f, true, .9f);
+            SpawnImpact(feet - side - direction * .28f, -direction, .63f, warm, bright, 4, 0, .18f, true, .9f);
+        }
+
+        internal static void PlaySteadyStep(Vector3 position)
+        {
+            SpawnImpact(position + Vector3.up * .26f, Vector3.zero, .94f,
+                new Color(1f, .94f, .76f, .92f), new Color(.8f, .69f, .45f, .88f), 7, 1, .23f, true, 0f);
+        }
+
+        internal static void PlayEscapeVein(Vector3 position)
+        {
+            SpawnImpact(position + Vector3.up * .24f, Vector3.zero, 1.25f,
+                new Color(1f, .46f, .39f, .95f), new Color(.74f, .15f, .24f, .89f), 10, 1, .37f, true, 0f);
+        }
+
+        internal static void PlayFrozenFissure(Vector3 position)
+        {
+            SpawnImpact(position + Vector3.up * .58f, Vector3.zero, 1.48f,
+                new Color(.79f, .98f, 1f, .96f), new Color(.25f, .63f, .92f, .95f), 11, 2, .54f, true, 0f);
+        }
+
+        internal static void PlayBloodtrailReceptor(Vector3 position, Vector3 direction)
+        {
+            SpawnImpact(position + Vector3.up * .20f, -direction, 1.02f,
+                new Color(1f, .48f, .43f, .94f), new Color(.74f, .16f, .23f, .9f),
+                8, 1, .4f, false, .84f);
+        }
+
+        internal static void PlayClotDisruptor(Vector3 position)
+        {
+            SpawnImpact(position + Vector3.up * .57f, Vector3.zero, 1.2f,
+                new Color(1f, .77f, .66f, .94f), new Color(.72f, .12f, .24f, .93f), 10, 2, .5f, true, 0f);
+        }
+
+        internal static void PlayCompoundAntigen(Vector3 position)
+        {
+            Vector3 center = position + Vector3.up * .62f;
+            var crimson = new Color(.96f, .34f, .44f, .96f);
+            var frost = new Color(.58f, .87f, 1f, .96f);
+            var amber = new Color(.86f, .96f, .38f, .95f);
+            SpawnImpact(center, Vector3.zero, 1.62f, amber, frost, 12, 2, .54f, true, 0f);
+            SpawnImpact(center, Vector3.zero, .94f, crimson, amber, 6, 0, .4f, false, 0f);
+        }
+
+        internal static void PlayNerveWick(Vector3 position)
+        {
+            Vector3 center = position + Vector3.up * .64f;
+            var venom = new Color(.83f, .98f, .32f, .96f);
+            var wound = new Color(.82f, .20f, .28f, .93f);
+            SpawnImpact(center, Vector3.zero, 1.45f, venom, wound, 11, 1, .48f, true, .72f);
+        }
+
+        internal static void PlaySlowCoagulum(Vector3 position)
+        {
+            Vector3 center = position + Vector3.up * .64f;
+            var frost = new Color(.69f, .92f, 1f, .98f);
+            var clot = new Color(.70f, .20f, .35f, .92f);
+            SpawnImpact(center, Vector3.zero, 1.52f, frost, clot, 10, 1, .55f, true, .8f);
+        }
+
+        internal static void PlaySerumLeech(Vector3 center)
+        {
+            var serum = new Color(.99f, .87f, .53f, .97f);
+            var vein = new Color(.75f, .26f, .40f, .9f);
+            SpawnImpact(center, Vector3.zero, 1.42f, serum, vein, 12, 2, .55f, true, .66f);
+        }
+
+        internal static void PlayColdBloom(Vector3 origin)
+        {
+            Vector3 center = origin + Vector3.up * .5f;
+            var ice = new Color(.71f, .95f, 1f, .98f);
+            var blue = new Color(.31f, .55f, .94f, .9f);
+            SpawnImpact(center, Vector3.zero, 1.75f, ice, blue, 13, 2, .58f, true, .66f);
+        }
+
         public static void PlayHostileProjectileImpact(Vector3 position, Vector3 direction)
         {
             SpawnImpact(

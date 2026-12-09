@@ -158,6 +158,14 @@ namespace Necrocis
             return frames != null && frames.Length > 0;
         }
 
+        internal Vector3 LogicalFacingDirection => facingDirection switch
+        {
+            0 => Vector3.forward,
+            1 => Vector3.right,
+            2 => Vector3.left,
+            _ => Vector3.back
+        };
+
 
         private void UpdateFacingFromVector(Vector3 direction)
         {

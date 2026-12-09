@@ -1,0 +1,1571 @@
+{
+  "status": "PASS",
+  "failure": "",
+  "unityVersion": "6000.3.9f1",
+  "menuFrame": 6,
+  "hubFrame": 107,
+  "finalFrame": 137,
+  "checks": [
+    "actual MainMenu scene is active",
+    "fresh isolated save has no continue slot",
+    "New Game opens difficulty selection",
+    "Hub advances at least 30 frames",
+    "exactly one active player",
+    "Normal session restoration completed",
+    "actual Space input starts dash before",
+    "dash covers ground before",
+    "walk speed immediately after dash expected=10 actual=10",
+    "actual walking step before 1",
+    "actual walking step before 2",
+    "actual walking step before 3",
+    "actual walking step before 4",
+    "actual walking step before 5",
+    "actual walking step before 6",
+    "actual walking step before 7",
+    "actual walking step before 8",
+    "actual walking step before 9",
+    "actual walking step before 10",
+    "actual walking step before 11",
+    "actual walking step before 12",
+    "actual walking step before 13",
+    "actual walking step before 14",
+    "actual walking step before 15",
+    "actual walking step before 16",
+    "actual walking step before 17",
+    "actual walking step before 18",
+    "actual walking step before 19",
+    "actual walking step before 20",
+    "actual walking step before 21",
+    "actual walking step before 22",
+    "actual walking step before 23",
+    "actual walking step before 24",
+    "actual walking step before 25",
+    "actual walking step before 26",
+    "actual walking step before 27",
+    "actual walking step before 28",
+    "actual walking step before 29",
+    "actual walking step before 30",
+    "actual walking step before 31",
+    "actual walking step before 32",
+    "actual walking step before 33",
+    "actual walking step before 34",
+    "actual walking step before 35",
+    "actual walking step before 36",
+    "actual walking step before 37",
+    "actual walking step before 38",
+    "actual walking step before 39",
+    "actual walking step before 40",
+    "actual walking step before 41",
+    "actual walking step before 42",
+    "actual walking step before 43",
+    "actual walking step before 44",
+    "actual walking step before 45",
+    "actual walking step before 46",
+    "actual walking step before 47",
+    "actual walking step before 48",
+    "actual walking step before 49",
+    "actual walking step before 50",
+    "actual walking step before 51",
+    "actual walking step before 52",
+    "actual walking step before 53",
+    "actual walking step before 54",
+    "actual walking step before 55",
+    "actual walking step before 56",
+    "actual walking step before 57",
+    "actual walking step before 58",
+    "actual walking step before 59",
+    "actual walking step before 60",
+    "actual walking step before 61",
+    "actual walking step before 62",
+    "actual walking step before 63",
+    "actual walking step before 64",
+    "actual walking step before 65",
+    "actual walking step before 66",
+    "actual walking step before 67",
+    "actual walking step before 68",
+    "actual walking step before 69",
+    "actual walking step before 70",
+    "actual walking step before 71",
+    "actual walking step before 72",
+    "actual walking step before 73",
+    "actual walking step before 74",
+    "actual walking step before 75",
+    "75 actual physics steps along the same flat lane",
+    "one second walking distance before",
+    "temporary boost expires during actual walking",
+    "an ordinary reward draw offers 111 in Intestine",
+    "select actual 111 reward in Intestine",
+    "actual Space input starts dash after",
+    "dash covers ground after",
+    "walk speed immediately after dash expected=10.7 actual=10.7",
+    "actual walking step after 1",
+    "actual walking step after 2",
+    "actual walking step after 3",
+    "actual walking step after 4",
+    "actual walking step after 5",
+    "actual walking step after 6",
+    "actual walking step after 7",
+    "actual walking step after 8",
+    "actual walking step after 9",
+    "actual walking step after 10",
+    "actual walking step after 11",
+    "actual walking step after 12",
+    "actual walking step after 13",
+    "actual walking step after 14",
+    "actual walking step after 15",
+    "actual walking step after 16",
+    "actual walking step after 17",
+    "actual walking step after 18",
+    "actual walking step after 19",
+    "actual walking step after 20",
+    "actual walking step after 21",
+    "actual walking step after 22",
+    "actual walking step after 23",
+    "actual walking step after 24",
+    "actual walking step after 25",
+    "actual walking step after 26",
+    "actual walking step after 27",
+    "actual walking step after 28",
+    "actual walking step after 29",
+    "actual walking step after 30",
+    "actual walking step after 31",
+    "actual walking step after 32",
+    "actual walking step after 33",
+    "actual walking step after 34",
+    "actual walking step after 35",
+    "actual walking step after 36",
+    "actual walking step after 37",
+    "actual walking step after 38",
+    "actual walking step after 39",
+    "actual walking step after 40",
+    "actual walking step after 41",
+    "actual walking step after 42",
+    "actual walking step after 43",
+    "actual walking step after 44",
+    "actual walking step after 45",
+    "actual walking step after 46",
+    "actual walking step after 47",
+    "actual walking step after 48",
+    "actual walking step after 49",
+    "actual walking step after 50",
+    "actual walking step after 51",
+    "actual walking step after 52",
+    "actual walking step after 53",
+    "actual walking step after 54",
+    "actual walking step after 55",
+    "actual walking step after 56",
+    "actual walking step after 57",
+    "actual walking step after 58",
+    "actual walking step after 59",
+    "actual walking step after 60",
+    "actual walking step after 61",
+    "actual walking step after 62",
+    "actual walking step after 63",
+    "actual walking step after 64",
+    "actual walking step after 65",
+    "actual walking step after 66",
+    "actual walking step after 67",
+    "actual walking step after 68",
+    "actual walking step after 69",
+    "actual walking step after 70",
+    "actual walking step after 71",
+    "actual walking step after 72",
+    "actual walking step after 73",
+    "actual walking step after 74",
+    "actual walking step after 75",
+    "75 actual physics steps along the same flat lane",
+    "one second walking distance after",
+    "temporary boost expires during actual walking",
+    "111 preserves actual dash distance expected=3.199951 actual=3.199951"
+  ],
+  "consoleErrors": [],
+  "captures": [],
+  "width": 1366,
+  "height": 768,
+  "scene": "Intestine",
+  "spawn": {
+    "x": 148.5,
+    "y": -1.9999730587005615,
+    "z": 19.5
+  },
+  "trials": [
+    {
+      "name": "before",
+      "dashDistance": 3.199951171875,
+      "firstSecondDistance": 9.999847412109375,
+      "normalSteps": 75,
+      "buffedSteps": 0,
+      "samples": [
+        {
+          "frame": 0,
+          "phase": "ready",
+          "seconds": 0.0,
+          "buffRemaining": 0.0,
+          "distance": 0.0,
+          "speed": 10.0
+        },
+        {
+          "frame": 1,
+          "phase": "dash",
+          "seconds": 0.019999992913832365,
+          "buffRemaining": 0.0,
+          "distance": 0.0,
+          "speed": 10.0
+        },
+        {
+          "frame": 2,
+          "phase": "dash",
+          "seconds": 0.039999985827664286,
+          "buffRemaining": 0.0,
+          "distance": 0.399993896484375,
+          "speed": 10.0
+        },
+        {
+          "frame": 3,
+          "phase": "dash",
+          "seconds": 0.05999997874149665,
+          "buffRemaining": 0.0,
+          "distance": 0.79998779296875,
+          "speed": 10.0
+        },
+        {
+          "frame": 4,
+          "phase": "dash",
+          "seconds": 0.07999997165532857,
+          "buffRemaining": 0.0,
+          "distance": 1.199981689453125,
+          "speed": 10.0
+        },
+        {
+          "frame": 5,
+          "phase": "dash",
+          "seconds": 0.09999996456916094,
+          "buffRemaining": 0.0,
+          "distance": 1.5999755859375,
+          "speed": 10.0
+        },
+        {
+          "frame": 6,
+          "phase": "dash",
+          "seconds": 0.1199999574829933,
+          "buffRemaining": 0.0,
+          "distance": 1.999969482421875,
+          "speed": 10.0
+        },
+        {
+          "frame": 7,
+          "phase": "dash",
+          "seconds": 0.13999995039682522,
+          "buffRemaining": 0.0,
+          "distance": 2.39996337890625,
+          "speed": 10.0
+        },
+        {
+          "frame": 8,
+          "phase": "dash",
+          "seconds": 0.1599999433106576,
+          "buffRemaining": 0.0,
+          "distance": 2.799957275390625,
+          "speed": 10.0
+        },
+        {
+          "frame": 9,
+          "phase": "dash",
+          "seconds": 0.17999993622448995,
+          "buffRemaining": 0.0,
+          "distance": 3.199951171875,
+          "speed": 10.0
+        },
+        {
+          "frame": 10,
+          "phase": "walk",
+          "seconds": 0.23999991496598616,
+          "buffRemaining": 0.0,
+          "distance": 3.3999481201171875,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 11,
+          "phase": "walk",
+          "seconds": 0.2599999078798185,
+          "buffRemaining": 0.0,
+          "distance": 3.599945068359375,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 12,
+          "phase": "walk",
+          "seconds": 0.2799999007936509,
+          "buffRemaining": 0.0,
+          "distance": 3.7999420166015625,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 13,
+          "phase": "walk",
+          "seconds": 0.2999998937074828,
+          "buffRemaining": 0.0,
+          "distance": 3.99993896484375,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 14,
+          "phase": "walk",
+          "seconds": 0.3199998866213152,
+          "buffRemaining": 0.0,
+          "distance": 4.1999359130859375,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 15,
+          "phase": "walk",
+          "seconds": 0.33999987953514754,
+          "buffRemaining": 0.0,
+          "distance": 4.399932861328125,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 16,
+          "phase": "walk",
+          "seconds": 0.35999987244897946,
+          "buffRemaining": 0.0,
+          "distance": 4.5999298095703125,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 17,
+          "phase": "walk",
+          "seconds": 0.37999986536281183,
+          "buffRemaining": 0.0,
+          "distance": 4.7999267578125,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 18,
+          "phase": "walk",
+          "seconds": 0.39999985827664375,
+          "buffRemaining": 0.0,
+          "distance": 4.9999237060546875,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 19,
+          "phase": "walk",
+          "seconds": 0.4199998511904761,
+          "buffRemaining": 0.0,
+          "distance": 5.199920654296875,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 20,
+          "phase": "walk",
+          "seconds": 0.4399998441043085,
+          "buffRemaining": 0.0,
+          "distance": 5.3999176025390625,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 21,
+          "phase": "walk",
+          "seconds": 0.4599998370181404,
+          "buffRemaining": 0.0,
+          "distance": 5.59991455078125,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 22,
+          "phase": "walk",
+          "seconds": 0.47999982993197277,
+          "buffRemaining": 0.0,
+          "distance": 5.7999114990234375,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 23,
+          "phase": "walk",
+          "seconds": 0.49999982284580513,
+          "buffRemaining": 0.0,
+          "distance": 5.999908447265625,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 24,
+          "phase": "walk",
+          "seconds": 0.519999815759637,
+          "buffRemaining": 0.0,
+          "distance": 6.1999053955078125,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 25,
+          "phase": "walk",
+          "seconds": 0.5399998086734694,
+          "buffRemaining": 0.0,
+          "distance": 6.39990234375,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 26,
+          "phase": "walk",
+          "seconds": 0.5599998015873013,
+          "buffRemaining": 0.0,
+          "distance": 6.5998992919921875,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 27,
+          "phase": "walk",
+          "seconds": 0.5799997945011337,
+          "buffRemaining": 0.0,
+          "distance": 6.799896240234375,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 28,
+          "phase": "walk",
+          "seconds": 0.5999997874149661,
+          "buffRemaining": 0.0,
+          "distance": 6.9998931884765625,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 29,
+          "phase": "walk",
+          "seconds": 0.619999780328798,
+          "buffRemaining": 0.0,
+          "distance": 7.19989013671875,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 30,
+          "phase": "walk",
+          "seconds": 0.6399997732426304,
+          "buffRemaining": 0.0,
+          "distance": 7.3998870849609375,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 31,
+          "phase": "walk",
+          "seconds": 0.6599997661564627,
+          "buffRemaining": 0.0,
+          "distance": 7.599884033203125,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 32,
+          "phase": "walk",
+          "seconds": 0.6799997590702946,
+          "buffRemaining": 0.0,
+          "distance": 7.7998809814453125,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 33,
+          "phase": "walk",
+          "seconds": 0.699999751984127,
+          "buffRemaining": 0.0,
+          "distance": 7.9998779296875,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 34,
+          "phase": "walk",
+          "seconds": 0.7199997448979589,
+          "buffRemaining": 0.0,
+          "distance": 8.199874877929688,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 35,
+          "phase": "walk",
+          "seconds": 0.7399997378117913,
+          "buffRemaining": 0.0,
+          "distance": 8.399871826171875,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 36,
+          "phase": "walk",
+          "seconds": 0.7599997307256237,
+          "buffRemaining": 0.0,
+          "distance": 8.599868774414062,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 37,
+          "phase": "walk",
+          "seconds": 0.7799997236394556,
+          "buffRemaining": 0.0,
+          "distance": 8.79986572265625,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 38,
+          "phase": "walk",
+          "seconds": 0.7999997165532879,
+          "buffRemaining": 0.0,
+          "distance": 8.999862670898438,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 39,
+          "phase": "walk",
+          "seconds": 0.8199997094671203,
+          "buffRemaining": 0.0,
+          "distance": 9.199859619140625,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 40,
+          "phase": "walk",
+          "seconds": 0.8399997023809522,
+          "buffRemaining": 0.0,
+          "distance": 9.399856567382812,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 41,
+          "phase": "walk",
+          "seconds": 0.8599996952947846,
+          "buffRemaining": 0.0,
+          "distance": 9.599853515625,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 42,
+          "phase": "walk",
+          "seconds": 0.8799996882086165,
+          "buffRemaining": 0.0,
+          "distance": 9.799850463867188,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 43,
+          "phase": "walk",
+          "seconds": 0.8999996811224489,
+          "buffRemaining": 0.0,
+          "distance": 9.999847412109375,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 44,
+          "phase": "walk",
+          "seconds": 0.9199996740362812,
+          "buffRemaining": 0.0,
+          "distance": 10.199844360351562,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 45,
+          "phase": "walk",
+          "seconds": 0.9399996669501132,
+          "buffRemaining": 0.0,
+          "distance": 10.39984130859375,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 46,
+          "phase": "walk",
+          "seconds": 0.9599996598639455,
+          "buffRemaining": 0.0,
+          "distance": 10.599838256835938,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 47,
+          "phase": "walk",
+          "seconds": 0.9799996527777779,
+          "buffRemaining": 0.0,
+          "distance": 10.799835205078125,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 48,
+          "phase": "walk",
+          "seconds": 0.9999996456916098,
+          "buffRemaining": 0.0,
+          "distance": 10.999832153320312,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 49,
+          "phase": "walk",
+          "seconds": 1.0199996386054422,
+          "buffRemaining": 0.0,
+          "distance": 11.1998291015625,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 50,
+          "phase": "walk",
+          "seconds": 1.039999631519274,
+          "buffRemaining": 0.0,
+          "distance": 11.399826049804688,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 51,
+          "phase": "walk",
+          "seconds": 1.0599996244331065,
+          "buffRemaining": 0.0,
+          "distance": 11.599822998046875,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 52,
+          "phase": "walk",
+          "seconds": 1.0799996173469388,
+          "buffRemaining": 0.0,
+          "distance": 11.799819946289062,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 53,
+          "phase": "walk",
+          "seconds": 1.0999996102607708,
+          "buffRemaining": 0.0,
+          "distance": 11.99981689453125,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 54,
+          "phase": "walk",
+          "seconds": 1.1199996031746031,
+          "buffRemaining": 0.0,
+          "distance": 12.199813842773438,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 55,
+          "phase": "walk",
+          "seconds": 1.1399995960884355,
+          "buffRemaining": 0.0,
+          "distance": 12.399810791015625,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 56,
+          "phase": "walk",
+          "seconds": 1.1599995890022674,
+          "buffRemaining": 0.0,
+          "distance": 12.599807739257812,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 57,
+          "phase": "walk",
+          "seconds": 1.1799995819160998,
+          "buffRemaining": 0.0,
+          "distance": 12.7998046875,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 58,
+          "phase": "walk",
+          "seconds": 1.1999995748299317,
+          "buffRemaining": 0.0,
+          "distance": 12.999801635742188,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 59,
+          "phase": "walk",
+          "seconds": 1.219999567743764,
+          "buffRemaining": 0.0,
+          "distance": 13.199798583984375,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 60,
+          "phase": "walk",
+          "seconds": 1.2399995606575964,
+          "buffRemaining": 0.0,
+          "distance": 13.399795532226562,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 61,
+          "phase": "walk",
+          "seconds": 1.2599995535714283,
+          "buffRemaining": 0.0,
+          "distance": 13.59979248046875,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 62,
+          "phase": "walk",
+          "seconds": 1.2799995464852607,
+          "buffRemaining": 0.0,
+          "distance": 13.799789428710938,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 63,
+          "phase": "walk",
+          "seconds": 1.299999539399093,
+          "buffRemaining": 0.0,
+          "distance": 13.999786376953125,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 64,
+          "phase": "walk",
+          "seconds": 1.3199995323129254,
+          "buffRemaining": 0.0,
+          "distance": 14.199783325195312,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 65,
+          "phase": "walk",
+          "seconds": 1.339999525226757,
+          "buffRemaining": 0.0,
+          "distance": 14.3997802734375,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 66,
+          "phase": "walk",
+          "seconds": 1.3599995181405893,
+          "buffRemaining": 0.0,
+          "distance": 14.599777221679688,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 67,
+          "phase": "walk",
+          "seconds": 1.3799995110544216,
+          "buffRemaining": 0.0,
+          "distance": 14.799774169921875,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 68,
+          "phase": "walk",
+          "seconds": 1.399999503968254,
+          "buffRemaining": 0.0,
+          "distance": 14.999771118164062,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 69,
+          "phase": "walk",
+          "seconds": 1.4199994968820864,
+          "buffRemaining": 0.0,
+          "distance": 15.19976806640625,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 70,
+          "phase": "walk",
+          "seconds": 1.4399994897959179,
+          "buffRemaining": 0.0,
+          "distance": 15.399765014648438,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 71,
+          "phase": "walk",
+          "seconds": 1.4599994827097502,
+          "buffRemaining": 0.0,
+          "distance": 15.599761962890625,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 72,
+          "phase": "walk",
+          "seconds": 1.4799994756235826,
+          "buffRemaining": 0.0,
+          "distance": 15.799758911132812,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 73,
+          "phase": "walk",
+          "seconds": 1.499999468537415,
+          "buffRemaining": 0.0,
+          "distance": 15.999755859375,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 74,
+          "phase": "walk",
+          "seconds": 1.5199994614512473,
+          "buffRemaining": 0.0,
+          "distance": 16.199752807617188,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 75,
+          "phase": "walk",
+          "seconds": 1.5399994543650797,
+          "buffRemaining": 0.0,
+          "distance": 16.399749755859375,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 76,
+          "phase": "walk",
+          "seconds": 1.5599994472789112,
+          "buffRemaining": 0.0,
+          "distance": 16.599746704101562,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 77,
+          "phase": "walk",
+          "seconds": 1.5799994401927435,
+          "buffRemaining": 0.0,
+          "distance": 16.79974365234375,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 78,
+          "phase": "walk",
+          "seconds": 1.5999994331065759,
+          "buffRemaining": 0.0,
+          "distance": 16.999740600585938,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 79,
+          "phase": "walk",
+          "seconds": 1.6199994260204083,
+          "buffRemaining": 0.0,
+          "distance": 17.199737548828125,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 80,
+          "phase": "walk",
+          "seconds": 1.6399994189342406,
+          "buffRemaining": 0.0,
+          "distance": 17.399734497070312,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 81,
+          "phase": "walk",
+          "seconds": 1.659999411848072,
+          "buffRemaining": 0.0,
+          "distance": 17.5997314453125,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 82,
+          "phase": "walk",
+          "seconds": 1.6799994047619045,
+          "buffRemaining": 0.0,
+          "distance": 17.799728393554688,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 83,
+          "phase": "walk",
+          "seconds": 1.6999993976757368,
+          "buffRemaining": 0.0,
+          "distance": 17.999725341796875,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 84,
+          "phase": "walk",
+          "seconds": 1.7199993905895692,
+          "buffRemaining": 0.0,
+          "distance": 18.199722290039062,
+          "speed": 9.99985122680664
+        }
+      ]
+    },
+    {
+      "name": "after",
+      "dashDistance": 3.199951171875,
+      "firstSecondDistance": 10.700225830078125,
+      "normalSteps": 17,
+      "buffedSteps": 58,
+      "samples": [
+        {
+          "frame": 0,
+          "phase": "ready",
+          "seconds": 0.0,
+          "buffRemaining": 0.0,
+          "distance": 0.0,
+          "speed": 10.0
+        },
+        {
+          "frame": 1,
+          "phase": "dash",
+          "seconds": 0.019999992913832365,
+          "buffRemaining": 0.0,
+          "distance": 0.0,
+          "speed": 10.0
+        },
+        {
+          "frame": 2,
+          "phase": "dash",
+          "seconds": 0.03999998582766473,
+          "buffRemaining": 0.0,
+          "distance": 0.399993896484375,
+          "speed": 10.0
+        },
+        {
+          "frame": 3,
+          "phase": "dash",
+          "seconds": 0.059999978741497095,
+          "buffRemaining": 0.0,
+          "distance": 0.79998779296875,
+          "speed": 10.0
+        },
+        {
+          "frame": 4,
+          "phase": "dash",
+          "seconds": 0.07999997165532857,
+          "buffRemaining": 0.0,
+          "distance": 1.199981689453125,
+          "speed": 10.0
+        },
+        {
+          "frame": 5,
+          "phase": "dash",
+          "seconds": 0.09999996456916094,
+          "buffRemaining": 0.0,
+          "distance": 1.5999755859375,
+          "speed": 10.0
+        },
+        {
+          "frame": 6,
+          "phase": "dash",
+          "seconds": 0.1199999574829933,
+          "buffRemaining": 0.0,
+          "distance": 1.999969482421875,
+          "speed": 10.0
+        },
+        {
+          "frame": 7,
+          "phase": "dash",
+          "seconds": 0.13999995039682567,
+          "buffRemaining": 0.0,
+          "distance": 2.39996337890625,
+          "speed": 10.0
+        },
+        {
+          "frame": 8,
+          "phase": "dash",
+          "seconds": 0.15999994331065803,
+          "buffRemaining": 0.0,
+          "distance": 2.799957275390625,
+          "speed": 10.0
+        },
+        {
+          "frame": 9,
+          "phase": "dash",
+          "seconds": 0.1799999362244895,
+          "buffRemaining": 1.2000000000000002,
+          "distance": 3.199951171875,
+          "speed": 10.699999809265137
+        },
+        {
+          "frame": 10,
+          "phase": "buffed walk",
+          "seconds": 0.2399999149659866,
+          "buffRemaining": 1.140000021258503,
+          "distance": 3.4139556884765625,
+          "speed": 10.70022964477539
+        },
+        {
+          "frame": 11,
+          "phase": "buffed walk",
+          "seconds": 0.25999990787981897,
+          "buffRemaining": 1.1200000283446707,
+          "distance": 3.627960205078125,
+          "speed": 10.70022964477539
+        },
+        {
+          "frame": 12,
+          "phase": "buffed walk",
+          "seconds": 0.27999990079365045,
+          "buffRemaining": 1.1000000354308392,
+          "distance": 3.8419647216796875,
+          "speed": 10.70022964477539
+        },
+        {
+          "frame": 13,
+          "phase": "buffed walk",
+          "seconds": 0.2999998937074828,
+          "buffRemaining": 1.0800000425170069,
+          "distance": 4.05596923828125,
+          "speed": 10.70022964477539
+        },
+        {
+          "frame": 14,
+          "phase": "buffed walk",
+          "seconds": 0.3199998866213152,
+          "buffRemaining": 1.0600000496031745,
+          "distance": 4.2699737548828125,
+          "speed": 10.70022964477539
+        },
+        {
+          "frame": 15,
+          "phase": "buffed walk",
+          "seconds": 0.33999987953514754,
+          "buffRemaining": 1.0400000566893421,
+          "distance": 4.483978271484375,
+          "speed": 10.70022964477539
+        },
+        {
+          "frame": 16,
+          "phase": "buffed walk",
+          "seconds": 0.3599998724489799,
+          "buffRemaining": 1.0200000637755098,
+          "distance": 4.6979827880859375,
+          "speed": 10.70022964477539
+        },
+        {
+          "frame": 17,
+          "phase": "buffed walk",
+          "seconds": 0.3799998653628123,
+          "buffRemaining": 1.0000000708616774,
+          "distance": 4.9119873046875,
+          "speed": 10.70022964477539
+        },
+        {
+          "frame": 18,
+          "phase": "buffed walk",
+          "seconds": 0.39999985827664375,
+          "buffRemaining": 0.9800000779478459,
+          "distance": 5.1259918212890625,
+          "speed": 10.70022964477539
+        },
+        {
+          "frame": 19,
+          "phase": "buffed walk",
+          "seconds": 0.4199998511904761,
+          "buffRemaining": 0.9600000850340136,
+          "distance": 5.339996337890625,
+          "speed": 10.70022964477539
+        },
+        {
+          "frame": 20,
+          "phase": "buffed walk",
+          "seconds": 0.4399998441043085,
+          "buffRemaining": 0.9400000921201812,
+          "distance": 5.5540008544921875,
+          "speed": 10.70022964477539
+        },
+        {
+          "frame": 21,
+          "phase": "buffed walk",
+          "seconds": 0.45999983701814084,
+          "buffRemaining": 0.9200000992063488,
+          "distance": 5.76800537109375,
+          "speed": 10.70022964477539
+        },
+        {
+          "frame": 22,
+          "phase": "buffed walk",
+          "seconds": 0.4799998299319732,
+          "buffRemaining": 0.9000001062925165,
+          "distance": 5.9820098876953125,
+          "speed": 10.70022964477539
+        },
+        {
+          "frame": 23,
+          "phase": "buffed walk",
+          "seconds": 0.4999998228458047,
+          "buffRemaining": 0.880000113378685,
+          "distance": 6.196014404296875,
+          "speed": 10.70022964477539
+        },
+        {
+          "frame": 24,
+          "phase": "buffed walk",
+          "seconds": 0.519999815759637,
+          "buffRemaining": 0.8600001204648526,
+          "distance": 6.4100189208984375,
+          "speed": 10.70022964477539
+        },
+        {
+          "frame": 25,
+          "phase": "buffed walk",
+          "seconds": 0.5399998086734694,
+          "buffRemaining": 0.8400001275510203,
+          "distance": 6.6240234375,
+          "speed": 10.70022964477539
+        },
+        {
+          "frame": 26,
+          "phase": "buffed walk",
+          "seconds": 0.5599998015873018,
+          "buffRemaining": 0.8200001346371879,
+          "distance": 6.8380279541015625,
+          "speed": 10.70022964477539
+        },
+        {
+          "frame": 27,
+          "phase": "buffed walk",
+          "seconds": 0.5799997945011341,
+          "buffRemaining": 0.8000001417233555,
+          "distance": 7.052032470703125,
+          "speed": 10.70022964477539
+        },
+        {
+          "frame": 28,
+          "phase": "buffed walk",
+          "seconds": 0.5999997874149656,
+          "buffRemaining": 0.7800001488095241,
+          "distance": 7.2660369873046875,
+          "speed": 10.70022964477539
+        },
+        {
+          "frame": 29,
+          "phase": "buffed walk",
+          "seconds": 0.619999780328798,
+          "buffRemaining": 0.7600001558956917,
+          "distance": 7.48004150390625,
+          "speed": 10.70022964477539
+        },
+        {
+          "frame": 30,
+          "phase": "buffed walk",
+          "seconds": 0.6399997732426304,
+          "buffRemaining": 0.7400001629818593,
+          "distance": 7.6940460205078125,
+          "speed": 10.70022964477539
+        },
+        {
+          "frame": 31,
+          "phase": "buffed walk",
+          "seconds": 0.6599997661564627,
+          "buffRemaining": 0.720000170068027,
+          "distance": 7.908050537109375,
+          "speed": 10.70022964477539
+        },
+        {
+          "frame": 32,
+          "phase": "buffed walk",
+          "seconds": 0.6799997590702951,
+          "buffRemaining": 0.7000001771541946,
+          "distance": 8.122055053710938,
+          "speed": 10.70022964477539
+        },
+        {
+          "frame": 33,
+          "phase": "buffed walk",
+          "seconds": 0.6999997519841274,
+          "buffRemaining": 0.6800001842403622,
+          "distance": 8.3360595703125,
+          "speed": 10.70022964477539
+        },
+        {
+          "frame": 34,
+          "phase": "buffed walk",
+          "seconds": 0.7199997448979589,
+          "buffRemaining": 0.6600001913265308,
+          "distance": 8.550064086914062,
+          "speed": 10.70022964477539
+        },
+        {
+          "frame": 35,
+          "phase": "buffed walk",
+          "seconds": 0.7399997378117913,
+          "buffRemaining": 0.6400001984126984,
+          "distance": 8.764068603515625,
+          "speed": 10.70022964477539
+        },
+        {
+          "frame": 36,
+          "phase": "buffed walk",
+          "seconds": 0.7599997307256237,
+          "buffRemaining": 0.620000205498866,
+          "distance": 8.978073120117188,
+          "speed": 10.70022964477539
+        },
+        {
+          "frame": 37,
+          "phase": "buffed walk",
+          "seconds": 0.779999723639456,
+          "buffRemaining": 0.6000002125850337,
+          "distance": 9.19207763671875,
+          "speed": 10.70022964477539
+        },
+        {
+          "frame": 38,
+          "phase": "buffed walk",
+          "seconds": 0.7999997165532884,
+          "buffRemaining": 0.5800002196712013,
+          "distance": 9.406082153320312,
+          "speed": 10.70022964477539
+        },
+        {
+          "frame": 39,
+          "phase": "buffed walk",
+          "seconds": 0.8199997094671199,
+          "buffRemaining": 0.5600002267573698,
+          "distance": 9.620086669921875,
+          "speed": 10.70022964477539
+        },
+        {
+          "frame": 40,
+          "phase": "buffed walk",
+          "seconds": 0.8399997023809522,
+          "buffRemaining": 0.5400002338435375,
+          "distance": 9.834091186523438,
+          "speed": 10.70022964477539
+        },
+        {
+          "frame": 41,
+          "phase": "buffed walk",
+          "seconds": 0.8599996952947846,
+          "buffRemaining": 0.5200002409297051,
+          "distance": 10.048095703125,
+          "speed": 10.70022964477539
+        },
+        {
+          "frame": 42,
+          "phase": "buffed walk",
+          "seconds": 0.879999688208617,
+          "buffRemaining": 0.5000002480158727,
+          "distance": 10.262100219726562,
+          "speed": 10.70022964477539
+        },
+        {
+          "frame": 43,
+          "phase": "buffed walk",
+          "seconds": 0.8999996811224493,
+          "buffRemaining": 0.48000025510204036,
+          "distance": 10.476104736328125,
+          "speed": 10.70022964477539
+        },
+        {
+          "frame": 44,
+          "phase": "buffed walk",
+          "seconds": 0.9199996740362808,
+          "buffRemaining": 0.4600002621882089,
+          "distance": 10.690109252929688,
+          "speed": 10.70022964477539
+        },
+        {
+          "frame": 45,
+          "phase": "buffed walk",
+          "seconds": 0.9399996669501132,
+          "buffRemaining": 0.4400002692743765,
+          "distance": 10.90411376953125,
+          "speed": 10.70022964477539
+        },
+        {
+          "frame": 46,
+          "phase": "buffed walk",
+          "seconds": 0.9599996598639455,
+          "buffRemaining": 0.42000027636054416,
+          "distance": 11.118118286132812,
+          "speed": 10.70022964477539
+        },
+        {
+          "frame": 47,
+          "phase": "buffed walk",
+          "seconds": 0.9799996527777779,
+          "buffRemaining": 0.4000002834467118,
+          "distance": 11.332122802734375,
+          "speed": 10.70022964477539
+        },
+        {
+          "frame": 48,
+          "phase": "buffed walk",
+          "seconds": 0.9999996456916103,
+          "buffRemaining": 0.3800002905328794,
+          "distance": 11.546127319335938,
+          "speed": 10.70022964477539
+        },
+        {
+          "frame": 49,
+          "phase": "buffed walk",
+          "seconds": 1.0199996386054426,
+          "buffRemaining": 0.36000029761904706,
+          "distance": 11.7601318359375,
+          "speed": 10.70022964477539
+        },
+        {
+          "frame": 50,
+          "phase": "buffed walk",
+          "seconds": 1.039999631519274,
+          "buffRemaining": 0.3400003047052156,
+          "distance": 11.974136352539062,
+          "speed": 10.70022964477539
+        },
+        {
+          "frame": 51,
+          "phase": "buffed walk",
+          "seconds": 1.0599996244331065,
+          "buffRemaining": 0.3200003117913832,
+          "distance": 12.188140869140625,
+          "speed": 10.70022964477539
+        },
+        {
+          "frame": 52,
+          "phase": "buffed walk",
+          "seconds": 1.0799996173469388,
+          "buffRemaining": 0.30000031887755085,
+          "distance": 12.402145385742188,
+          "speed": 10.70022964477539
+        },
+        {
+          "frame": 53,
+          "phase": "buffed walk",
+          "seconds": 1.0999996102607712,
+          "buffRemaining": 0.2800003259637185,
+          "distance": 12.61614990234375,
+          "speed": 10.70022964477539
+        },
+        {
+          "frame": 54,
+          "phase": "buffed walk",
+          "seconds": 1.1199996031746036,
+          "buffRemaining": 0.2600003330498861,
+          "distance": 12.830154418945312,
+          "speed": 10.70022964477539
+        },
+        {
+          "frame": 55,
+          "phase": "buffed walk",
+          "seconds": 1.139999596088435,
+          "buffRemaining": 0.24000034013605465,
+          "distance": 13.044158935546875,
+          "speed": 10.70022964477539
+        },
+        {
+          "frame": 56,
+          "phase": "buffed walk",
+          "seconds": 1.1599995890022674,
+          "buffRemaining": 0.22000034722222228,
+          "distance": 13.258163452148438,
+          "speed": 10.70022964477539
+        },
+        {
+          "frame": 57,
+          "phase": "buffed walk",
+          "seconds": 1.1799995819160998,
+          "buffRemaining": 0.20000035430838992,
+          "distance": 13.47216796875,
+          "speed": 10.70022964477539
+        },
+        {
+          "frame": 58,
+          "phase": "buffed walk",
+          "seconds": 1.1999995748299321,
+          "buffRemaining": 0.18000036139455755,
+          "distance": 13.686172485351562,
+          "speed": 10.70022964477539
+        },
+        {
+          "frame": 59,
+          "phase": "buffed walk",
+          "seconds": 1.2199995677437645,
+          "buffRemaining": 0.16000036848072519,
+          "distance": 13.900177001953125,
+          "speed": 10.70022964477539
+        },
+        {
+          "frame": 60,
+          "phase": "buffed walk",
+          "seconds": 1.239999560657596,
+          "buffRemaining": 0.1400003755668937,
+          "distance": 14.114181518554688,
+          "speed": 10.70022964477539
+        },
+        {
+          "frame": 61,
+          "phase": "buffed walk",
+          "seconds": 1.2599995535714283,
+          "buffRemaining": 0.12000038265306134,
+          "distance": 14.32818603515625,
+          "speed": 10.70022964477539
+        },
+        {
+          "frame": 62,
+          "phase": "buffed walk",
+          "seconds": 1.2799995464852607,
+          "buffRemaining": 0.10000038973922898,
+          "distance": 14.542190551757812,
+          "speed": 10.70022964477539
+        },
+        {
+          "frame": 63,
+          "phase": "buffed walk",
+          "seconds": 1.299999539399093,
+          "buffRemaining": 0.08000039682539661,
+          "distance": 14.756195068359375,
+          "speed": 10.70022964477539
+        },
+        {
+          "frame": 64,
+          "phase": "buffed walk",
+          "seconds": 1.3199995323129254,
+          "buffRemaining": 0.06000040391156425,
+          "distance": 14.970199584960938,
+          "speed": 10.70022964477539
+        },
+        {
+          "frame": 65,
+          "phase": "buffed walk",
+          "seconds": 1.3399995252267578,
+          "buffRemaining": 0.04000041099773188,
+          "distance": 15.1842041015625,
+          "speed": 10.70022964477539
+        },
+        {
+          "frame": 66,
+          "phase": "buffed walk",
+          "seconds": 1.3599995181405893,
+          "buffRemaining": 0.020000418083900406,
+          "distance": 15.398208618164062,
+          "speed": 10.70022964477539
+        },
+        {
+          "frame": 67,
+          "phase": "buffed walk",
+          "seconds": 1.3799995110544216,
+          "buffRemaining": 4.2517006804132507e-07,
+          "distance": 15.612213134765625,
+          "speed": 10.70022964477539
+        },
+        {
+          "frame": 68,
+          "phase": "walk",
+          "seconds": 1.399999503968254,
+          "buffRemaining": 0.0,
+          "distance": 15.812210083007812,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 69,
+          "phase": "walk",
+          "seconds": 1.4199994968820864,
+          "buffRemaining": 0.0,
+          "distance": 16.01220703125,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 70,
+          "phase": "walk",
+          "seconds": 1.4399994897959187,
+          "buffRemaining": 0.0,
+          "distance": 16.212203979492188,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 71,
+          "phase": "walk",
+          "seconds": 1.4599994827097502,
+          "buffRemaining": 0.0,
+          "distance": 16.412200927734375,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 72,
+          "phase": "walk",
+          "seconds": 1.4799994756235826,
+          "buffRemaining": 0.0,
+          "distance": 16.612197875976562,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 73,
+          "phase": "walk",
+          "seconds": 1.499999468537415,
+          "buffRemaining": 0.0,
+          "distance": 16.81219482421875,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 74,
+          "phase": "walk",
+          "seconds": 1.5199994614512473,
+          "buffRemaining": 0.0,
+          "distance": 17.012191772460938,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 75,
+          "phase": "walk",
+          "seconds": 1.5399994543650797,
+          "buffRemaining": 0.0,
+          "distance": 17.212188720703125,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 76,
+          "phase": "walk",
+          "seconds": 1.5599994472789112,
+          "buffRemaining": 0.0,
+          "distance": 17.412185668945312,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 77,
+          "phase": "walk",
+          "seconds": 1.5799994401927435,
+          "buffRemaining": 0.0,
+          "distance": 17.6121826171875,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 78,
+          "phase": "walk",
+          "seconds": 1.5999994331065759,
+          "buffRemaining": 0.0,
+          "distance": 17.812179565429688,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 79,
+          "phase": "walk",
+          "seconds": 1.6199994260204083,
+          "buffRemaining": 0.0,
+          "distance": 18.012176513671875,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 80,
+          "phase": "walk",
+          "seconds": 1.6399994189342406,
+          "buffRemaining": 0.0,
+          "distance": 18.212173461914062,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 81,
+          "phase": "walk",
+          "seconds": 1.659999411848073,
+          "buffRemaining": 0.0,
+          "distance": 18.41217041015625,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 82,
+          "phase": "walk",
+          "seconds": 1.6799994047619045,
+          "buffRemaining": 0.0,
+          "distance": 18.612167358398438,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 83,
+          "phase": "walk",
+          "seconds": 1.6999993976757368,
+          "buffRemaining": 0.0,
+          "distance": 18.812164306640625,
+          "speed": 9.99985122680664
+        },
+        {
+          "frame": 84,
+          "phase": "walk",
+          "seconds": 1.7199993905895692,
+          "buffRemaining": 0.0,
+          "distance": 19.012161254882812,
+          "speed": 9.99985122680664
+        }
+      ]
+    }
+  ]
+}

@@ -170,6 +170,59 @@ namespace Necrocis
             }
         }
 
+        internal Vector3 MovementPosition => GetCurrentPosition();
+
+        internal void ApplyBoundedKnockback(Vector3 origin, Vector3 direction, float distance, Transform source)
+        {
+            if (IsDead || IsPatternPositionLocked || distance <= 0f || direction == Vector3.zero) return;
+
+            Vector3 start = GetCurrentPosition();
+            Bounds bounds = boxCollider != null && boxCollider.enabled
+                ? boxCollider.bounds : new Bounds(start + Vector3.up * .4f, Vector3.one * .8f);
+            Vector3 half = bounds.extents;
+            var footprint = new Vector2(half.x, half.z);
+            IEnemyWorldQueries world = WorldQueries;
+            if (!EncounterSpatialQueries.CanPlayerTraverse(origin, start, Vector2.zero)
+                || (world != null && !world.CanEnemyMove(origin, start, Vector2.zero)))
+                return;
+
+            // Check line of effect at body height before sweeping the enemy's footprint.
+            Vector3 wave = start - origin;
+            wave.y = 0;
+            if (wave.sqrMagnitude > .000001f)
+            {
+                Vector3 waveOrigin = new Vector3(origin.x, bounds.center.y, origin.z);
+                foreach (var hit in Physics.RaycastAll(waveOrigin, wave.normalized, wave.magnitude,
+                    Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+                    if (Projectile.IsObstacleCollider(hit.collider, transform, source)) return;
+            }
+
+            // Keep a small gap above flat ground so an existing floor contact doesn't stop a horizontal sweep.
+            half.y = Mathf.Max(.01f, half.y - .025f);
+            foreach (var hit in Physics.BoxCastAll(bounds.center, half, direction, Quaternion.identity, distance,
+                Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+                if (Projectile.IsObstacleCollider(hit.collider, transform, source))
+                    distance = Mathf.Min(distance, Mathf.Max(0, hit.distance - .01f));
+
+            const float stepSize = .05f;
+            Vector3 accepted = start;
+            float ground = world != null && world.HasTerrain ? world.GetGroundHeight(start) : 0f;
+            int steps = Mathf.CeilToInt(distance / stepSize);
+            for (int step = 1; step <= steps; step++)
+            {
+                Vector3 next = start + direction * Mathf.Min(distance, step * stepSize);
+                if (!EncounterSpatialQueries.CanPlayerTraverse(accepted, next, footprint)
+                    || (world != null && !world.CanEnemyMove(accepted, next, footprint)))
+                    break;
+                if (world != null && world.HasTerrain && Mathf.Abs(world.GetGroundHeight(next) - ground) > .01f)
+                    break;
+                accepted = next;
+            }
+            if ((accepted - start).sqrMagnitude <= .000001f) return;
+            MoveToPosition(accepted);
+            hasDestination = false;
+        }
+
 
         public void SetEncounterMovementExemption(bool ignore) => ignoreMidBossArenaRestriction = ignore;
 

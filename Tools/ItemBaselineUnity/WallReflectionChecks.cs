@@ -200,7 +200,7 @@ namespace NecrocisEditor
         }
         private static void VerifyOwnership()
         {
-            Check(inv.ItemEntries.Count == 88, "Hub has 88 items");
+            Check(inv.ItemEntries.Count == 108, "Hub has 108 items");
             foreach (var order in Orders(WallIds))
             {
                 Reset();

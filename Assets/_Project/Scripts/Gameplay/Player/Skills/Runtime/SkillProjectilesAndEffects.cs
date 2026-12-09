@@ -14,25 +14,10 @@ namespace Necrocis
             float speed,
             float lifeTime,
             Vector3 direction,
-            SkillProjectileDebuff debuff,
+            SkillProjectileDebuff debuff, DirectSkillItemCast itemCast,
             bool shouldDisableOnHit = true, HealthEffectSource? source = null)
         {
-            SpawnSkillProjectile(prefab, fallbackScale, damage, speed, lifeTime, direction, debuff, null, shouldDisableOnHit, source);
-        }
-
-
-        private void SpawnSkillProjectile(
-            GameObject prefab,
-            float fallbackScale,
-            float damage,
-            float speed,
-            float lifeTime,
-            Vector3 direction,
-            SkillProjectileDebuff debuff,
-            Vector3? worldSpawnPosition,
-            bool shouldDisableOnHit = true, HealthEffectSource? source = null)
-        {
-            Vector3 spawnPosition = worldSpawnPosition ?? GetProjectileSpawnPosition(direction);
+            Vector3 spawnPosition = GetProjectileSpawnPosition(direction);
             GameObject projectileObject = CreateProjectileObject(prefab, spawnPosition, fallbackScale);
             if (projectileObject == null)
             {
@@ -46,23 +31,31 @@ namespace Necrocis
             }
 
             projectile.ConfigureVisualSorting(skillEffectSortingOrder);
-            projectile.Launch(direction, damage, speed, lifeTime, enemyMask, shouldDisableOnHit, debuff, null, source, ApplyDirectSkillItemEffects);
+            projectile.Launch(direction, damage, speed, lifeTime, enemyMask, shouldDisableOnHit, debuff, null, source);
+            projectile.BindDirectSkillItemCast(itemCast, this);
         }
+
+        private DirectSkillItemCast BeginDirectSkillItemCast() => playerController != null
+            ? playerController.GetComponent<PlayerItemCombatEffects>()?.BeginDirectSkillItemCast() ?? default : default;
 
         // Only the primary skill hit enters this route. Skill DOTs and conditional
         // secondary explosions keep their original damage paths and do not recurse.
-        private void ApplyDirectSkillDamage(EnemyController target, float damage, HealthEffectSource source)
+        private void ApplyDirectSkillDamage(EnemyController target, float damage, HealthEffectSource source, DirectSkillItemCast itemCast)
         {
             Vector3 position = target.transform.position;
             uint generation = target.SpawnGeneration;
-            var hit = target.TryTakeDamage(damage, source);
-            ApplyDirectSkillItemEffects(target, generation, damage, position, hit);
+            var impact = itemCast.Fissure?.Prepare(target) ?? default;
+            var wick = itemCast.Wick.Prepare(target);
+            var hit = itemCast.ApplyDamage(target, damage, source);
+            ApplyDirectSkillItemEffects(target, generation, damage, position, hit, wick);
+            impact.Resolve(hit);
         }
 
-        private void ApplyDirectSkillItemEffects(EnemyController target, uint generation, float damage, Vector3 position, DamageResult hit)
+        internal void ApplyDirectSkillItemEffects(EnemyController target, uint generation, float damage, Vector3 position,
+            DamageResult hit, NerveWickHit wick)
         {
             if (this == null || !isActiveAndEnabled || playerController == null || playerController.IsDead) return;
-            playerController.GetComponent<PlayerItemCombatEffects>()?.ApplyDirectSkillItemEffects(target, generation, damage, position, hit);
+            playerController.GetComponent<PlayerItemCombatEffects>()?.ApplyDirectSkillItemEffects(target, generation, damage, position, hit, wick);
         }
 
 

@@ -19,11 +19,11 @@ namespace Necrocis
             this.kind = kind;
         }
 
-        internal void Apply(EnemyController enemy, uint generation, float damage, DamageResult hit)
+        internal bool Apply(EnemyController enemy, uint generation, float damage, DamageResult hit)
         {
             IPeriodicDamageItem definition = kind == PeriodicStatus.Poison ? ownership.PoisonDefinition : ownership.BleedDefinition;
             if (definition == null || !hit.HitAccepted || hit.HpBlock != DamageBlockReason.None || damage <= 0f
-                || enemy == null || enemy.IsDead || enemy.SpawnGeneration != generation || !host.Enabled || !host.HasStatsOwner) return;
+                || enemy == null || enemy.IsDead || enemy.SpawnGeneration != generation || !host.Enabled || !host.HasStatsOwner) return false;
             var source = host.GetItemHealthEffectSource(definition.Id, kind == PeriodicStatus.Poison ? "poison" : "bleed");
             if (acquisition == null || source != acquisition.Source)
             {
@@ -32,10 +32,10 @@ namespace Necrocis
                 currentId = definition.Id;
             }
             var status = ItemEnemyQueries.EnsureStatusController(enemy);
-            if (status == null) return;
+            if (status == null) return false;
             if (enemy.LogicalLife != null && recipients.Add(enemy.LogicalLife) && recipients.Count % 64 == 0)
                 recipients.RemoveWhere(life => life.IsRetired);
-            status.ApplyItemDot(kind, definition.DurationSeconds, definition.IntervalSeconds, definition.TickDamage(damage), acquisition);
+            return status.ApplyItemDot(kind, definition.DurationSeconds, definition.IntervalSeconds, definition.TickDamage(damage), acquisition);
         }
 
         internal void RetireItem(string id)

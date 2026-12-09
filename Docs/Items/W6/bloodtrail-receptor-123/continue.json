@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "failure": "",
+  "unityVersion": "6000.3.9f1",
+  "menuFrame": 6,
+  "hubFrame": 1796,
+  "finalFrame": 1826,
+  "checks": [
+    "actual MainMenu scene is active",
+    "prior process Normal slot available",
+    "Hub advances at least 30 frames",
+    "exactly one active player",
+    "Normal session restoration completed",
+    "fresh MainMenu Continue restores 123 and 029",
+    "fresh Continue has base speed when idle expected=10 actual=10",
+    "fresh Continue measures real pursuit with restored items stat expected=10.55 actual=10.55",
+    "fresh Continue measures real pursuit with restored items: 10.550m/s (expected 10.550)"
+  ],
+  "consoleErrors": [],
+  "captures": []
+}

@@ -3,37 +3,58 @@ using UnityEngine;
 
 namespace Necrocis
 {
+    internal interface IAcidPuddleOwner
+    {
+        HealthEffectSource Source { get; }
+        bool IsCurrent { get; }
+        void TrackRecipient(EnemyLogicalLife life);
+        void Detach(AcidPuddle puddle);
+        void Clear();
+    }
+
     public sealed class AcidPuddle : MonoBehaviour
     {
         private const string PoolName = "PlayerItem.AcidPuddle";
         private static readonly Func<GameObject> CreateFunc = CreatePuddleObject;
-        private AcidItemEffects owner;
+        private IAcidPuddleOwner owner;
         private float tickDamage, radius, tickInterval, nextTickTime, startTime, lifeDuration, expiresAt;
         private SpriteRenderer visualRenderer;
         private uint healthGeneration;
         private HealthEffectSource damageSource;
         private bool applyingTick;
+        private bool sealedSurface;
 
         internal static AcidPuddle CreateOwned(Vector3 position, AcidItemCatalog.Definition definition, AcidItemEffects owner)
+            => Create(position, owner, definition.Radius, definition.Duration, definition.TickInterval, definition.TickDamage, false);
+
+        internal static AcidPuddle CreateSeal(Vector3 position, AcidSealRuntime owner)
+            => Create(position, owner, AcidSealRuntime.Radius, AcidSealRuntime.Duration, AcidSealRuntime.TickInterval,
+                AcidSealRuntime.TickDamage, true);
+
+        private static AcidPuddle Create(Vector3 position, IAcidPuddleOwner owner, float radius, float duration,
+            float interval, float damage, bool seal)
         {
             GameObject obj = RuntimePool.Acquire(PoolName, CreateFunc);
             if (obj == null || !obj.TryGetComponent(out AcidPuddle puddle)) { RuntimePool.Release(obj); return null; }
-            obj.name = "AcidPuddle";
+            obj.name = seal ? "AcidSealPuddle" : "AcidPuddle";
             obj.transform.SetPositionAndRotation(position + Vector3.up * .05f, Quaternion.identity);
             obj.transform.localScale = Vector3.one;
-            puddle.Initialize(definition, owner);
+            puddle.Initialize(owner, radius, duration, interval, damage, seal);
             return puddle;
         }
 
-        private void Initialize(AcidItemCatalog.Definition definition, AcidItemEffects newOwner)
+        private void Initialize(IAcidPuddleOwner newOwner, float radius, float duration, float interval, float damage, bool seal)
         {
             owner?.Detach(this);
             unchecked { healthGeneration++; }
             owner = newOwner; damageSource = owner.Source;
-            tickDamage = definition.TickDamage; radius = definition.Radius; tickInterval = definition.TickInterval;
-            lifeDuration = definition.Duration; startTime = Time.time; expiresAt = startTime + lifeDuration;
+            tickDamage = damage; this.radius = radius; tickInterval = interval;
+            lifeDuration = duration; startTime = Time.time; expiresAt = startTime + lifeDuration;
             nextTickTime = startTime + tickInterval; applyingTick = false;
+            sealedSurface = seal;
             EnsureVisual();
+            visualRenderer.sprite = seal ? GroundStatusArt.AcidSeal : GroundStatusArt.AcidPool;
+            visualRenderer.sortingOrder = seal ? 1201 : 1200;
             visualRenderer.enabled = true;
             visualRenderer.transform.localScale = Vector3.one * (2f * radius / visualRenderer.sprite.bounds.size.x);
             UpdateVisual();
@@ -107,15 +128,13 @@ namespace Necrocis
             var art = new GameObject("AcidSurface"); art.transform.SetParent(transform, false);
             art.transform.localRotation = Quaternion.Euler(90, 0, 0);
             visualRenderer = art.AddComponent<SpriteRenderer>();
-            visualRenderer.sprite = GroundStatusArt.AcidPool;
-            visualRenderer.sortingOrder = 1200;
         }
 
         private void UpdateVisual()
         {
             if (visualRenderer == null) return;
             float fade = Mathf.Clamp01((expiresAt - Time.time) / .6f);
-            visualRenderer.color = new Color(1f, 1f, 1f, .52f * fade);
+            visualRenderer.color = new Color(1f, 1f, 1f, (sealedSurface ? .93f : .52f) * fade);
         }
 
         private static GameObject CreatePuddleObject()

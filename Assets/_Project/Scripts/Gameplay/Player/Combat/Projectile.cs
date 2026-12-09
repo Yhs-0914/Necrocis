@@ -73,6 +73,7 @@ namespace Necrocis
         private readonly HashSet<long> hitEnemyIds = new HashSet<long>();
         private readonly HashSet<long> outboundHitIds = new HashSet<long>();
         private int propAttackToken;
+        private bool isDirectBasicShot;
 
         private Vector3 defaultLocalScale = Vector3.one;
         private bool defaultScaleCached;
@@ -111,7 +112,8 @@ namespace Necrocis
             targetMask = mask;
             itemEffects = effects;
             spawnKind = kind;
-            canSetResonanceTarget = kind == SpawnKind.Normal && !auxiliary;
+            isDirectBasicShot = kind == SpawnKind.Normal && !auxiliary;
+            canSetResonanceTarget = isDirectBasicShot;
             flightHeight = transform.position.y;
             ownerTransform = PlayerController.Instance != null ? PlayerController.Instance.transform : null;
 
@@ -386,6 +388,8 @@ namespace Necrocis
             var hitLife = new EnemyHitLife(enemy);
             Vector3 explosionCenter = enemy.transform.position;
             Vector3 itemImpactPosition = new Vector3(transform.position.x, enemy.transform.position.y, transform.position.z);
+            var clot = isDirectBasicShot ? effects?.PrepareClotDisruptorHit(enemy, -moveDirection) ?? default : default;
+            var wick = isDirectBasicShot ? effects?.PrepareNerveWickHit(enemy) ?? default : default;
             try
             {
                 bool basicShot = spawnKind == SpawnKind.Normal;
@@ -397,11 +401,14 @@ namespace Necrocis
 
                 if (effects != null && effects.IsAvailable)
                 {
+                    if (isDirectBasicShot) effects.NotifyDirectBasicHit(enemy, hitLife.Generation, directHit);
+                    clot.Resolve(directHit);
+                    if (!IsCurrentFlight(generation)) return HitResult.Terminated;
                     effects.TryApplyPostDamageExecutionInstinct(enemy, appliedDamage, hitLife.Generation);
                     if (!IsCurrentFlight(generation)) return HitResult.Terminated;
                     ItemHitOrigin origin = spawnKind == SpawnKind.SplitChild ? ItemHitOrigin.SplitProjectile
                         : spawnKind == SpawnKind.VoidCellChild ? ItemHitOrigin.VoidProjectile : ItemHitOrigin.DirectAttack;
-                    effects.ApplyCommonOnHitEffects(enemy, appliedDamage, itemImpactPosition, hitLife.Generation, origin, directHit);
+                    effects.ApplyCommonOnHitEffects(enemy, appliedDamage, itemImpactPosition, hitLife.Generation, origin, directHit, wick);
                     if (!IsCurrentFlight(generation)) return HitResult.Terminated;
 
                     if (emitSplit)

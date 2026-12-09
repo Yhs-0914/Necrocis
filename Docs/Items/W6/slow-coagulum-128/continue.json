@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "failure": "",
+  "unityVersion": "6000.3.9f1",
+  "menuFrame": 6,
+  "hubFrame": 1796,
+  "finalFrame": 1826,
+  "checks": [
+    "actual MainMenu scene is active",
+    "prior process Normal slot available",
+    "Hub advances at least 30 frames",
+    "exactly one active player",
+    "Normal session restoration completed",
+    "fresh MainMenu Continue restores 128, 026 and 029",
+    "restored W applies original slow and bleed",
+    "first qualifying Q after fresh Continue extends the wound",
+    "restored 128 retains its 0.6s value expected=5.028 actual=5.028"
+  ],
+  "consoleErrors": [],
+  "captures": []
+}

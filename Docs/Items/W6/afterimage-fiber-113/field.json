@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "failure": "",
+  "unityVersion": "6000.3.9f1",
+  "menuFrame": 6,
+  "hubFrame": 142,
+  "finalFrame": 172,
+  "checks": [
+    "actual MainMenu scene is active",
+    "fresh isolated save has no continue slot",
+    "New Game opens difficulty selection",
+    "Hub advances at least 30 frames",
+    "exactly one active player",
+    "Normal session restoration completed",
+    "acquire afterimage_fiber None",
+    "native dash and W hit the visible BCell once, then 113 echoes once in Intestine",
+    "field echo delivers attack power 35% expected=7 actual=7",
+    "field echo delay measured 0.1833s"
+  ],
+  "consoleErrors": [],
+  "captures": []
+}

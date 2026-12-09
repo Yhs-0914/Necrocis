@@ -1,0 +1,62 @@
+{
+  "status": "PASS",
+  "dateKST": "2026-12-04",
+  "unity": "6000.3.9f1",
+  "itemNumber": 118,
+  "id": "twin_step",
+  "contract": {
+    "walkWindowSeconds": 1.5,
+    "walkDistanceMeters": 1.5,
+    "maxDashCooldownReductionSeconds": 0.25,
+    "ownCooldownSeconds": 4,
+    "maxTriggersPerDash": 1
+  },
+  "runtime": {
+    "hub": {
+      "checks": 86,
+      "report": "hub.json"
+    },
+    "continue": {
+      "checks": 11,
+      "report": "continue.json"
+    },
+    "field": {
+      "checks": 10,
+      "report": "field.json",
+      "gif": "../../../../outputs/twin-step-118-2026-12-04/double-dash.gif"
+    },
+    "cards-1366": {
+      "checks": 47,
+      "report": "cards-1366.json",
+      "reward": "../../../../outputs/twin-step-118-2026-12-04/reward-1366x768.png",
+      "inventory": "../../../../outputs/twin-step-118-2026-12-04/inventory-1366x768.png",
+      "reward-card": "../../../../outputs/twin-step-118-2026-12-04/reward-card-1366x768.png",
+      "inventory-card": "../../../../outputs/twin-step-118-2026-12-04/inventory-card-1366x768.png"
+    },
+    "cards-1920": {
+      "checks": 47,
+      "report": "cards-1920.json",
+      "reward": "../../../../outputs/twin-step-118-2026-12-04/reward-1920x1080.png",
+      "inventory": "../../../../outputs/twin-step-118-2026-12-04/inventory-1920x1080.png",
+      "reward-card": "../../../../outputs/twin-step-118-2026-12-04/reward-card-1920x1080.png",
+      "inventory-card": "../../../../outputs/twin-step-118-2026-12-04/inventory-card-1920x1080.png"
+    },
+    "corner": {
+      "checks": 69
+    },
+    "rampage": {
+      "checks": 715
+    },
+    "pressure": {
+      "checks": 73
+    },
+    "baseline": {
+      "checks": 27
+    }
+  },
+  "staticAudit": {
+    "testsPassed": 57,
+    "catalogCount": 96,
+    "numericDifferences": 0
+  }
+}

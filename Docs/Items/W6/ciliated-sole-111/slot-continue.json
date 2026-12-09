@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "failure": "",
+  "unityVersion": "6000.3.9f1",
+  "menuFrame": 6,
+  "hubFrame": 1560,
+  "finalFrame": 1590,
+  "checks": [
+    "actual MainMenu scene is active",
+    "prior process Normal slot available",
+    "Hub advances at least 30 frames",
+    "exactly one active player",
+    "Normal session restoration completed",
+    "actual MainMenu Continue restores both items in order from prior process",
+    "continued current HP expected=5 actual=5",
+    "continued maximum HP expected=8 actual=8",
+    "continued active movement bonus expected=12.7 actual=12.7",
+    "both saved timers resume on the same clock",
+    "real F8 panel removes only filtered 111",
+    "F8 removal clears only the ciliated sole bonus expected=12 actual=12"
+  ],
+  "consoleErrors": [],
+  "captures": [],
+  "buffRemaining": 0.6637848426870745,
+  "cooldownRemaining": 1.4637848426870752,
+  "walkSpeed": 12.699999809265137,
+  "currentHealth": 5.0,
+  "maxHealth": 8.0
+}

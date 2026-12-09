@@ -28,7 +28,7 @@ namespace Necrocis
         bool IItemKillActions.IsActiveAndEnabled => this != null && isActiveAndEnabled;
         bool IItemKillActions.HasCachedMacrophage => Ownership.hasMacrophageItem;
         bool IItemKillActions.HasCachedGluttonous => Ownership.hasGluttonousOrganItem;
-        Vector3 IItemKillActions.OwnerPosition => playerController != null ? playerController.transform.position : transform.position;
+        Vector3 IItemKillActions.OwnerVisualCenter => GetPlayerVisualCenter();
         System.Collections.Generic.List<EnemyController> IItemKillActions.SharedTargets => tempEnemyTargets;
         EnemyController IItemKillActions.FindClosestEnemy(Vector3 center,float radius,System.Collections.Generic.List<EnemyController> excluded) => Queries.FindClosestEnemy(center,radius,excluded);
         void IItemKillActions.SpawnElectricChainVisual(Vector3 from,Vector3 to) => SpawnElectricChainVisual(from,to);

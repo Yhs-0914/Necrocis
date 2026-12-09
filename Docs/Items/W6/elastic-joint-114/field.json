@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "failure": "",
+  "unityVersion": "6000.3.9f1",
+  "menuFrame": 6,
+  "hubFrame": 161,
+  "finalFrame": 191,
+  "checks": [
+    "actual MainMenu scene is active",
+    "fresh isolated save has no continue slot",
+    "New Game opens difficulty selection",
+    "Hub advances at least 30 frames",
+    "exactly one active player",
+    "Normal session restoration completed",
+    "acquire elastic_joint None",
+    "real direction reversal grants +0.55 on Intestine terrain expected=10.55 actual=10.55",
+    "field captured the direction reversal and buff",
+    "field buff expires after the turn expected=10 actual=10"
+  ],
+  "consoleErrors": [],
+  "captures": []
+}

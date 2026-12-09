@@ -1,0 +1,59 @@
+{
+  "status": "PASS",
+  "dateKST": "2026-12-03",
+  "unity": "6000.3.9f1",
+  "itemNumber": 114,
+  "id": "elastic_joint",
+  "contract": {
+    "requiredWalkSeconds": 0.5,
+    "minTurnDegrees": 100,
+    "moveSpeedBonus": 0.55,
+    "buffSeconds": 0.7,
+    "cooldownSeconds": 2.5
+  },
+  "runtime": {
+    "hub": {
+      "checks": 57,
+      "report": "hub.json"
+    },
+    "continue": {
+      "checks": 8,
+      "report": "continue.json"
+    },
+    "field": {
+      "checks": 10,
+      "report": "field.json",
+      "gif": "../../../../outputs/elastic-joint-114-2026-12-03/turn.gif"
+    },
+    "cards-1366": {
+      "checks": 47,
+      "report": "cards-1366.json",
+      "reward": "../../../../outputs/elastic-joint-114-2026-12-03/reward-1366x768.png",
+      "inventory": "../../../../outputs/elastic-joint-114-2026-12-03/inventory-1366x768.png",
+      "reward-card": "../../../../outputs/elastic-joint-114-2026-12-03/reward-card-1366x768.png",
+      "inventory-card": "../../../../outputs/elastic-joint-114-2026-12-03/inventory-card-1366x768.png"
+    },
+    "cards-1920": {
+      "checks": 47,
+      "report": "cards-1920.json",
+      "reward": "../../../../outputs/elastic-joint-114-2026-12-03/reward-1920x1080.png",
+      "inventory": "../../../../outputs/elastic-joint-114-2026-12-03/inventory-1920x1080.png",
+      "reward-card": "../../../../outputs/elastic-joint-114-2026-12-03/reward-card-1920x1080.png",
+      "inventory-card": "../../../../outputs/elastic-joint-114-2026-12-03/inventory-card-1920x1080.png"
+    },
+    "rampage": {
+      "checks": 715
+    },
+    "afterimage": {
+      "checks": 77
+    },
+    "baseline": {
+      "checks": 27
+    }
+  },
+  "staticAudit": {
+    "testsPassed": 57,
+    "catalogCount": 92,
+    "numericDifferences": 0
+  }
+}

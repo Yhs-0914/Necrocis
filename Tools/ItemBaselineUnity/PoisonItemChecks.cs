@@ -135,7 +135,7 @@ namespace NecrocisEditor
         }
         private static void Ownership()
         {
-            Check(inv.ItemEntries.Count==88,"actual Hub catalog has 88 entries");
+            Check(inv.ItemEntries.Count==108,"actual Hub catalog has 108 entries");
             for(int t=0;t<3;t++)
             {
                 Check(inv.TryGetItemEntry(Ids[t],out var entry) && entry.Icon!=null,"Hub icon for "+Ids[t]);

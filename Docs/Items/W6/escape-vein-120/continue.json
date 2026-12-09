@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "failure": "",
+  "unityVersion": "6000.3.9f1",
+  "menuFrame": 6,
+  "hubFrame": 2006,
+  "finalFrame": 2036,
+  "checks": [
+    "actual MainMenu scene is active",
+    "prior process Normal slot available",
+    "Hub advances at least 30 frames",
+    "exactly one active player",
+    "Normal session restoration completed",
+    "fresh MainMenu Continue restores all ten movement items",
+    "fresh process restores buff 0.993s and cooldown 7.493s",
+    "fresh process restores the active walking speed expected=10.85 actual=10.85",
+    "fresh process returns to base after the restored buff expires expected=10 actual=10",
+    "fresh process accepts a hit during the remaining cooldown expected=1 actual=1",
+    "restored cooldown blocks the hit's speed bonus"
+  ],
+  "consoleErrors": [],
+  "captures": []
+}

@@ -9,6 +9,7 @@ namespace Necrocis
 
         private void ExecuteArcherSkill1FanShot()
         {
+            var itemCast = BeginDirectSkillItemCast();
             SkillProjectileDebuff debuff = new SkillProjectileDebuff
             {
                 applyPoison = true,
@@ -41,7 +42,7 @@ namespace Necrocis
                     projectileSpeed,
                     projectileLifeTime,
                     shotDirection,
-                    debuff,
+                    debuff, itemCast,
                     false, GetSkillHealthEffectSource("archer/E"));
             }
 
@@ -66,6 +67,7 @@ namespace Necrocis
         {
             archerSkill2Running = true;
             Vector3 direction = GetArcherSkill2Direction();
+            var itemCast = BeginDirectSkillItemCast();
 
             float aimDuration = Mathf.Max(0f, archerSkill2.aimDuration);
             if (aimDuration > 0f)
@@ -78,7 +80,7 @@ namespace Necrocis
                 yield return null;
             }
 
-            FireArcherSkill2Projectile(direction);
+            FireArcherSkill2Projectile(direction, itemCast);
             if (enableDebugLogs)
             {
                 Debug.Log("Archer Skill R fired a piercing cell spear.");
@@ -113,7 +115,7 @@ namespace Necrocis
         }
 
 
-        private void FireArcherSkill2Projectile(Vector3 direction)
+        private void FireArcherSkill2Projectile(Vector3 direction, DirectSkillItemCast itemCast)
         {
             Vector3 moveDirection = direction.sqrMagnitude > 0.0001f ? direction.normalized : GetFacingDirection();
             float range = Mathf.Max(0.5f, archerSkill2.range);
@@ -151,7 +153,8 @@ namespace Necrocis
                 enemyMask,
                 false,
                 default(SkillProjectileDebuff),
-                (enemy, position) => TriggerArcherSkill2VirusExplosionFromSource(enemy, position, source), source, ApplyDirectSkillItemEffects, needsPriorPoison: true);
+                (enemy, position) => TriggerArcherSkill2VirusExplosionFromSource(enemy, position, source), source, needsPriorPoison: true);
+            projectile.BindDirectSkillItemCast(itemCast, this);
         }
 
 

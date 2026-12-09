@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "failure": "",
+  "unityVersion": "6000.3.9f1",
+  "menuFrame": 6,
+  "hubFrame": 186,
+  "finalFrame": 216,
+  "checks": [
+    "actual MainMenu scene is active",
+    "fresh isolated save has no continue slot",
+    "New Game opens difficulty selection",
+    "Hub advances at least 30 frames",
+    "exactly one active player",
+    "Normal session restoration completed",
+    "acquire hemorrhage_organ None",
+    "real W establishes only bleed before Q",
+    "acquire dilute_mucosa None",
+    "real Q gives the bleeding target its first poison",
+    "field immediate ignition damage expected=0 actual=0",
+    "field immediate HP loss 40, equipped=False",
+    "acquire hemorrhage_organ None",
+    "acquire nerve_wick None",
+    "real W establishes only bleed before Q",
+    "acquire dilute_mucosa None",
+    "real Q gives the bleeding target its first poison",
+    "field immediate ignition damage expected=10 actual=10",
+    "field adds exactly ten immediate HP loss expected=50 actual=50",
+    "field immediate HP loss 50, equipped=True"
+  ],
+  "consoleErrors": [],
+  "captures": []
+}

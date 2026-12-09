@@ -29,7 +29,7 @@ namespace Necrocis
             if (!biome.IsValidPosition(grid.x, grid.y) || !biome.IsWalkable(grid.x, grid.y)) return;
             var offers = CampaignRewardRules.ChooseStarterOffers(
                 inventory.ItemEntries.Where(item => item != null).Select(item => item.ItemId),
-                inventory.AcquiredItems.Select(item => item.ItemId), Random.Range(1, int.MaxValue));
+                inventory.AcquiredItems.Select(item => item.ItemId), Random.Range(1, int.MaxValue), job);
             if (offers.Count == 0) { starterRewardHandled = true; return; }
             var position = biome.GridToWorld(grid.x, grid.y);
             position.y = biome.GetGroundHeight(grid.x, grid.y) + itemGroundOffset;
@@ -47,7 +47,7 @@ namespace Necrocis
             if (saved != null) return saved;
             var inventory = PlayerItemManager.Instance;
             var offers = CampaignRewardRules.ChooseOffers(inventory.ItemEntries.Where(item => item != null).Select(item => item.ItemId),
-                inventory.AcquiredItems.Select(item => item.ItemId), preferred?.ItemId, Random.Range(1, int.MaxValue));
+                inventory.AcquiredItems.Select(item => item.ItemId), preferred?.ItemId, Random.Range(1, int.MaxValue), LevelUpManager.GetCurrentJob());
             return SaveService.RememberWorldReward(new WorldRewardSaveData
             {
                 id = id, biome = BiomeManager.Active != null ? BiomeManager.Active.BiomeType : BiomeType.None,
@@ -93,7 +93,7 @@ namespace Necrocis
             if (entry == null)
             {
                 reward.itemChoices = CampaignRewardRules.ChooseOffers(inventory.ItemEntries.Where(item => item != null).Select(item => item.ItemId),
-                    inventory.AcquiredItems.Select(item => item.ItemId), null, Random.Range(1, int.MaxValue));
+                    inventory.AcquiredItems.Select(item => item.ItemId), null, Random.Range(1, int.MaxValue), LevelUpManager.GetCurrentJob());
                 if (reward.itemChoices.Count == 0 || !inventory.TryGetItemEntry(reward.itemChoices[0], out entry)) return false;
                 if (SaveService.HasActiveSession) SaveService.TrySaveActiveRun(out _);
             }

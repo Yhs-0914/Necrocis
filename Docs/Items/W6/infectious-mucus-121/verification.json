@@ -1,0 +1,67 @@
+{
+  "status": "PASS",
+  "dateKST": "2026-12-06",
+  "unity": "6000.3.9f1",
+  "itemNumber": 121,
+  "id": "infectious_mucus",
+  "art": {
+    "status": "temporary-imagegen",
+    "path": "../../../../Assets/Resources/ItemIcons/infectious_mucus.png"
+  },
+  "contract": {
+    "radiusMetres": 2,
+    "maxRecipients": 1,
+    "cooldownSeconds": 3,
+    "inheritsPendingTicks": true,
+    "maxTransfersPerCourse": 1,
+    "selection": "maximum damage per second, then earliest pending tick"
+  },
+  "runtime": {
+    "hub": {
+      "checks": 91,
+      "report": "hub.json"
+    },
+    "continue": {
+      "checks": 11,
+      "report": "continue.json"
+    },
+    "field": {
+      "checks": 19,
+      "report": "field.json",
+      "gif": "../../../../outputs/infectious-mucus-121-2026-12-06/poison-transfer-comparison.gif",
+      "recipientHpLossWithout121": 0,
+      "recipientHpLossWith121": 1,
+      "rawTransferredTickDamage": 1.5
+    },
+    "cards-1366": {
+      "checks": 47,
+      "report": "cards-1366.json",
+      "reward": "../../../../outputs/infectious-mucus-121-2026-12-06/reward-1366x768.png",
+      "inventory": "../../../../outputs/infectious-mucus-121-2026-12-06/inventory-1366x768.png",
+      "reward-card": "../../../../outputs/infectious-mucus-121-2026-12-06/reward-card-1366x768.png",
+      "inventory-card": "../../../../outputs/infectious-mucus-121-2026-12-06/inventory-card-1366x768.png"
+    },
+    "cards-1920": {
+      "checks": 47,
+      "report": "cards-1920.json",
+      "reward": "../../../../outputs/infectious-mucus-121-2026-12-06/reward-1920x1080.png",
+      "inventory": "../../../../outputs/infectious-mucus-121-2026-12-06/inventory-1920x1080.png",
+      "reward-card": "../../../../outputs/infectious-mucus-121-2026-12-06/reward-card-1920x1080.png",
+      "inventory-card": "../../../../outputs/infectious-mucus-121-2026-12-06/inventory-card-1920x1080.png"
+    },
+    "poison": {
+      "checks": 6006
+    },
+    "bleed": {
+      "checks": 784
+    },
+    "baseline": {
+      "checks": 27
+    }
+  },
+  "staticAudit": {
+    "testsPassed": 57,
+    "catalogCount": 99,
+    "numericDifferences": 0
+  }
+}

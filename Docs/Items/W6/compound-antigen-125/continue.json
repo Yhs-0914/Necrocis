@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "failure": "",
+  "unityVersion": "6000.3.9f1",
+  "menuFrame": 6,
+  "hubFrame": 1800,
+  "finalFrame": 1830,
+  "checks": [
+    "actual MainMenu scene is active",
+    "prior process Normal slot available",
+    "Hub advances at least 30 frames",
+    "exactly one active player",
+    "Normal session restoration completed",
+    "fresh MainMenu Continue restores 125, 026 and 029",
+    "fresh Continue amplifies the first cast on a new enemy expected=61 actual=61"
+  ],
+  "consoleErrors": [],
+  "captures": []
+}

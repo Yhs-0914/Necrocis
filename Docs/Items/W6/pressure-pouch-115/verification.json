@@ -1,0 +1,58 @@
+{
+  "status": "PASS",
+  "dateKST": "2026-12-03",
+  "unity": "6000.3.9f1",
+  "itemNumber": 115,
+  "id": "pressure_pouch",
+  "contract": {
+    "radiusMeters": 1.1,
+    "maxPushMeters": 0.55,
+    "cooldownSeconds": 3,
+    "targetTier": "Normal"
+  },
+  "runtime": {
+    "hub": {
+      "checks": 73,
+      "report": "hub.json"
+    },
+    "continue": {
+      "checks": 11,
+      "report": "continue.json"
+    },
+    "field": {
+      "checks": 12,
+      "report": "field.json",
+      "gif": "../../../../outputs/pressure-pouch-115-2026-12-03/pulse.gif"
+    },
+    "cards-1366": {
+      "checks": 47,
+      "report": "cards-1366.json",
+      "reward": "../../../../outputs/pressure-pouch-115-2026-12-03/reward-1366x768.png",
+      "inventory": "../../../../outputs/pressure-pouch-115-2026-12-03/inventory-1366x768.png",
+      "reward-card": "../../../../outputs/pressure-pouch-115-2026-12-03/reward-card-1366x768.png",
+      "inventory-card": "../../../../outputs/pressure-pouch-115-2026-12-03/inventory-card-1366x768.png"
+    },
+    "cards-1920": {
+      "checks": 47,
+      "report": "cards-1920.json",
+      "reward": "../../../../outputs/pressure-pouch-115-2026-12-03/reward-1920x1080.png",
+      "inventory": "../../../../outputs/pressure-pouch-115-2026-12-03/inventory-1920x1080.png",
+      "reward-card": "../../../../outputs/pressure-pouch-115-2026-12-03/reward-card-1920x1080.png",
+      "inventory-card": "../../../../outputs/pressure-pouch-115-2026-12-03/inventory-card-1920x1080.png"
+    },
+    "elastic-joint": {
+      "checks": 57
+    },
+    "afterimage": {
+      "checks": 77
+    },
+    "baseline": {
+      "checks": 27
+    }
+  },
+  "staticAudit": {
+    "testsPassed": 57,
+    "catalogCount": 93,
+    "numericDifferences": 0
+  }
+}

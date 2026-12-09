@@ -21,6 +21,16 @@ namespace Necrocis
         bool PlayerIsMoving { get; }
         void TrackRampageWalking(bool owned);
         void TrackRuptureMovement(bool owned);
+        void TrackCiliatedSoleMovement(bool owned);
+        void TrackFrictionMucus(bool owned);
+        void TrackAfterimageFiber(bool owned);
+        void TrackElasticJointWalking(bool owned);
+        void TrackEscapeVeinWalking(bool owned);
+        void TrackPressurePouch(bool owned);
+        void TrackLandingPad(bool owned);
+        void TrackCornerNerveWalking(bool owned);
+        void TrackBloodtrailWalking(bool owned);
+        void TrackTwinStep(bool owned);
         Vector3 GlobalPlayerPosition { get; }
         object ModifierSource { get; }
         IProjectileItemEffects ProjectileEffects { get; }

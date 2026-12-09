@@ -1,0 +1,73 @@
+{
+  "status": "PASS",
+  "dateKST": "2026-12-05",
+  "unity": "6000.3.9f1",
+  "itemNumber": 120,
+  "id": "escape_vein",
+  "contract": {
+    "committedCombatHpLossOnly": true,
+    "walkSpeedBonus": 0.85,
+    "durationSeconds": 1.5,
+    "cooldownSeconds": 8,
+    "persistedTimers": 2
+  },
+  "runtime": {
+    "hub": {
+      "checks": 125,
+      "report": "hub.json"
+    },
+    "continue": {
+      "checks": 11,
+      "report": "continue.json"
+    },
+    "field": {
+      "checks": 14,
+      "report": "field.json",
+      "gif": "../../../../outputs/escape-vein-120-2026-12-05/retreat-comparison.gif",
+      "control": {
+        "walkSpeedMetresPerSecond": 10.0,
+        "hpLoss": 1.0
+      },
+      "equipped": {
+        "walkSpeedMetresPerSecond": 10.85,
+        "hpLoss": 1.0
+      }
+    },
+    "cards-1366": {
+      "checks": 47,
+      "report": "cards-1366.json",
+      "reward": "../../../../outputs/escape-vein-120-2026-12-05/reward-1366x768.png",
+      "inventory": "../../../../outputs/escape-vein-120-2026-12-05/inventory-1366x768.png",
+      "reward-card": "../../../../outputs/escape-vein-120-2026-12-05/reward-card-1366x768.png",
+      "inventory-card": "../../../../outputs/escape-vein-120-2026-12-05/inventory-card-1366x768.png"
+    },
+    "cards-1920": {
+      "checks": 47,
+      "report": "cards-1920.json",
+      "reward": "../../../../outputs/escape-vein-120-2026-12-05/reward-1920x1080.png",
+      "inventory": "../../../../outputs/escape-vein-120-2026-12-05/inventory-1920x1080.png",
+      "reward-card": "../../../../outputs/escape-vein-120-2026-12-05/reward-card-1920x1080.png",
+      "inventory-card": "../../../../outputs/escape-vein-120-2026-12-05/inventory-card-1920x1080.png"
+    },
+    "shield": {
+      "checks": 1055
+    },
+    "landing": {
+      "checks": 88
+    },
+    "steady": {
+      "checks": 98
+    },
+    "recovery": {
+      "checks": 510
+    },
+    "baseline": {
+      "checks": 27
+    }
+  },
+  "staticAudit": {
+    "testsPassed": 57,
+    "catalogCount": 98,
+    "numericDifferences": 0
+  }
+}

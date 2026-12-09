@@ -44,7 +44,7 @@ namespace NecrocisEditor
 
         private static void CheckInventory()
         {
-            Check(inv.ItemEntries.Count == 88, "Hub contains 88 items");
+            Check(inv.ItemEntries.Count == 108, "Hub contains 108 items");
             var seen = new HashSet<string>();
             for (int seed = 0; seed < 96; seed++)
             {

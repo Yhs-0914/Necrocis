@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "failure": "",
+  "unityVersion": "6000.3.9f1",
+  "menuFrame": 6,
+  "hubFrame": 1829,
+  "finalFrame": 1859,
+  "checks": [
+    "actual MainMenu scene is active",
+    "prior process Normal slot available",
+    "Hub advances at least 30 frames",
+    "exactly one active player",
+    "Normal session restoration completed",
+    "fresh MainMenu Continue restores 130 and 026",
+    "fresh process restores 130 cooldown remainder",
+    "fresh Continue respects the remainder",
+    "fresh Continue allows the next spread after cooldown expected=0.15 actual=0.15",
+    "legacy item row starts ready and old propagation is retired"
+  ],
+  "consoleErrors": [],
+  "captures": []
+}
