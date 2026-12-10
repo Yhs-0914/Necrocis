@@ -54,7 +54,7 @@ namespace NecrocisEditor
             Reset();
             Vector3 origin = new Vector3(120, owner.transform.position.y, 120);
             var entry = inv.ItemEntries.Single(item => item.ItemId == Twin);
-            Check(inv.ItemEntries.Count == 108, "Hub contains 108 items");
+            Check(inv.ItemEntries.Count == 105, "Hub contains 105 items");
             Check(entry.Icon != null && entry.Icon == Resources.Load<Sprite>("ItemIcons/" + Twin), "118 uses the original catalog sprite");
             Check(entry.CardDescription.Contains("1.5초 내 1.5m") && entry.CardDescription.Contains("-0.25초")
                 && entry.CardDescription.Contains("4초"), "118 card shows window, distance, reduction and rearm");
@@ -144,14 +144,14 @@ namespace NecrocisEditor
                         "115 still pushes at the same dash completion");
                     yield return WalkUntilTrigger(keys, Key.RightArrow);
                     Equal(.25f, started - DashStart, "118 still shortens dash with its movement items");
-                    Equal(13.35f, owner.MoveSpeed, "111 and wall walking 117 still stack and contribute distance");
+                    Equal(15f, owner.MoveSpeed, "111 and wall walking 117 still stack and contribute distance");
                     Inflict(pushed, 20);
                     yield return new WaitForSeconds(.19f);
-                    Equal(968, pushed.Stats.CurrentHealth, "113 still echoes the first Q/W damage");
+                    Equal(970, pushed.Stats.CurrentHealth, "113 still echoes the first Q/W damage");
                     yield return Hold(keys, Key.RightArrow, .31f);
                     yield return Hold(keys, Key.LeftArrow, .07f);
-                    Equal(13.9f, owner.MoveSpeed, "114 still activates on reversal after continuous walking");
-                    Check(inv.CaptureSavedItems().Single(x => x.itemId == Pad).landingPadGuardRemaining == 0,
+                    Equal(17f, owner.MoveSpeed, "114 still activates on reversal after continuous walking");
+                    Check(inv.CaptureSavedItems().Single(x => x.itemId == Pad).landingPadCooldownRemaining == 0,
                         "ordinary dashing and walking do not arm 116");
                     Equal(.25f, started - DashStart, "later steps of the same dash do not shorten it again");
                     yield return Rest(keys);

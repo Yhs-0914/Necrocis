@@ -61,9 +61,9 @@ namespace NecrocisEditor
             Reset();
             Vector3 origin = owner.transform.position;
             var entry = inv.ItemEntries.Single(item => item.ItemId == Fiber);
-            Check(inv.ItemEntries.Count == 108, "Hub contains 108 items");
+            Check(inv.ItemEntries.Count == 105, "Hub contains 105 items");
             Check(entry.Icon != null && entry.Icon == Resources.Load<Sprite>("ItemIcons/" + Fiber), "113 uses the catalog sprite");
-            Check(entry.CardDescription.Contains("0.12초 뒤 공격력 60% 피해"), "113 card matches the new delay and damage");
+            Check(entry.CardDescription.Contains("즉시 공격력 50% 추가 피해"), "113 card matches the immediate damage");
             var catalog = inv.ItemEntries.Select(item => item.ItemId).ToArray();
             Check(CampaignRewardRules.ChooseOffers(catalog, null, Fiber, 7).Contains(Fiber)
                 && !CampaignRewardRules.ChooseOffers(catalog, new[] { Fiber }, Fiber, 7).Contains(Fiber),
@@ -79,17 +79,17 @@ namespace NecrocisEditor
                 owner.Stats.RuntimeStats.SetBaseStat(CharacterStatType.AttackPower, 20);
                 yield return new WaitForSeconds(.7f);
                 yield return StartDash(keyboard, origin);
-                Check(State().afterimageFiberWindowRemaining == 0, "Space start does not open the window");
+                Check(State().afterimageFiberWindowRemaining > 1.25, "Space immediately opens the window");
                 Check(owner.BeginBossDisplacement(), "forced movement interrupts the dash");
                 owner.EndBossDisplacement();
                 yield return new WaitForSeconds(.65f);
-                Check(State().afterimageFiberWindowRemaining == 0, "interruption leaves the window closed");
+                Check(State().afterimageFiberWindowRemaining > 0, "an accepted dash already armed the window");
 
                 yield return StartDash(keyboard, origin);
                 yield return FinishDash();
-                Check(State().afterimageFiberWindowRemaining > 1.25, "normal dash opens the 1.3 second window");
+                Check(State().afterimageFiberWindowRemaining > 1.05, "normal dash keeps the window through completion");
                 yield return Press(keyboard, Key.Q); // Miss before any target exists.
-                Check(State().afterimageFiberCooldownRemaining == 0, "a missed Q spends no cooldown");
+                Check(State().afterimageFiberWindowRemaining > 0, "a missed Q preserves the window");
                 var first = Enemy(owner.transform.position + Vector3.right * 2f);
                 var second = Enemy(owner.transform.position + Vector3.right * 2f + Vector3.forward * .55f);
                 var gateA = new Gate { Block = DamageBlockReason.Immune };
@@ -98,27 +98,21 @@ namespace NecrocisEditor
                 using (second.BindDamageGate(gateB))
                 {
                     yield return Press(keyboard, Key.Q);
-                    Check(gateA.Hits.Count + gateB.Hits.Count == 2 && State().afterimageFiberCooldownRemaining == 0,
-                        "immune Q hits both targets and spends no cooldown");
+                    Check(gateA.Hits.Count + gateB.Hits.Count == 2 && State().afterimageFiberWindowRemaining > 0,
+                        "immune Q hits both targets and preserves the window");
                     gateA.Block = gateB.Block = DamageBlockReason.None;
                     yield return Press(keyboard, Key.Q);
-                    Check(State().afterimageFiberWindowRemaining == 0 && State().afterimageFiberCooldownRemaining > 2.9,
-                        "first accepted Q closes the window and starts 3 second cooldown");
-                    Check(Echoes(gateA) + Echoes(gateB) == 0, "echo is delayed");
-                    owner.Stats.RuntimeStats.SetBaseStat(CharacterStatType.AttackPower, 40);
-                    yield return new WaitForSeconds(.23f);
-                    Check(Echoes(gateA) + Echoes(gateB) == 1, "multi-target Q schedules only one echo");
+                    Check(State().afterimageFiberWindowRemaining == 0 && State().afterimageFiberCooldownRemaining == 0,
+                        "first accepted Q consumes the window without a cooldown");
+                    Check(Echoes(gateA) + Echoes(gateB) == 1, "multi-target Q immediately deals exactly one echo");
                     var echoed = Echoes(gateA) == 1 ? gateA : gateB;
-                    Equal(12, echoed.Hits.Last().damage, "echo snapshots 60% of attack power at the original Q hit");
+                    Equal(10, echoed.Hits.Last().damage, "echo deals 50% of the 20 attack power");
                     double elapsed = echoed.Hits.Last().time - echoed.Hits[echoed.Hits.Count - 2].time;
-                    Check(elapsed >= .119 && elapsed < .14, $"Q echo delay measured {elapsed:F4}s");
-                    Equal(52, 2000 - first.Stats.CurrentHealth - second.Stats.CurrentHealth, "two original Q hits and one echo reduce HP");
+                    Check(elapsed == 0, $"Q echo delay measured {elapsed:F4}s");
+                    Equal(50, 2000 - first.Stats.CurrentHealth - second.Stats.CurrentHealth, "two original Q hits and one echo reduce HP");
                 }
                 yield return StartDash(keyboard, origin);
-                yield return FinishDash();
-                Check(State().afterimageFiberWindowRemaining == 0, "dash during cooldown cannot rearm");
-                yield return new WaitForSeconds(3f);
-                yield return StartDash(keyboard, origin);
+                Check(State().afterimageFiberWindowRemaining > 1.25, "immediate next dash rearms with no item cooldown");
                 yield return FinishDash();
                 yield return new WaitForSeconds(1.32f);
                 Check(State().afterimageFiberWindowRemaining == 0, "unused window expires at 1.3 seconds");
@@ -128,9 +122,10 @@ namespace NecrocisEditor
                 yield return FinishDash();
                 var recycled = Enemy(owner.transform.position + Vector3.right * 3f);
                 Hit(Shot(recycled.transform.position, Vector3.right, 20, Projectile.SpawnKind.SplitChild), recycled);
-                Check(State().afterimageFiberCooldownRemaining == 0, "derived split hits do not consume the window");
+                Check(State().afterimageFiberWindowRemaining > 0, "derived split hits do not consume the window");
                 Inflict(recycled, 20);
-                Check(State().afterimageFiberCooldownRemaining > 2.9, "direct projectile schedules an echo");
+                Check(State().afterimageFiberWindowRemaining == 0, "direct projectile consumes the window");
+                Equal(950, recycled.Stats.CurrentHealth, "direct projectile and immediate echo both applied before recycling");
                 Vector3 point = recycled.transform.position;
                 recycled.gameObject.SetActive(false);
                 recycled.gameObject.SetActive(true);
@@ -159,7 +154,7 @@ namespace NecrocisEditor
                         Check(gate.Hits.Any(hit => hit.source.EffectId.Contains("basic/ranged")), "real W projectile hits after dash");
                         yield return new WaitForSeconds(.23f);
                         Check(Echoes(gate) == 1, "113 echoes W with 111 and 112");
-                        Equal(12f, gate.Hits.Last().damage, "W echo also scales from attack power");
+                        Equal(10f, gate.Hits.Last().damage, "W echo also scales from attack power");
                     }
                 }
 
@@ -188,8 +183,8 @@ namespace NecrocisEditor
                 using (pending.BindDamageGate(pendingGate))
                 {
                     Inflict(pending, 20);
-                    Check(State().afterimageFiberCooldownRemaining > 2.95 && SaveService.TrySaveActiveRun(out why),
-                        "save a Normal slot while an echo is pending " + why);
+                    Check(Echoes(pendingGate) == 1 && SaveService.TrySaveActiveRun(out why),
+                        "save a Normal slot after the immediate echo " + why);
                     var panel = owner.GetComponent<PlayerItemTestPanel>();
                     Call(panel, "ShowPanel");
                     Get<InputField>(panel, "searchField").text = "afterimage";
@@ -198,12 +193,12 @@ namespace NecrocisEditor
                     Call(panel, "HidePanel");
                     Check(!inv.ContainsItem(Fiber) && inv.ContainsItem(Sole) && inv.ContainsItem(Mucus), "F8 search and removal only removes 113");
                     yield return new WaitForSeconds(.23f);
-                    Check(Echoes(pendingGate) == 0, "F8 removal cancels a pending echo");
+                    Check(Echoes(pendingGate) == 1, "F8 removal leaves no deferred echo");
                     Check(SaveService.TryContinue(GameDifficulty.Normal, out why) && SaveService.TryRestorePendingSession(out _, out why),
-                        "restore from the pending echo slot " + why);
-                    Check(State().afterimageFiberCooldownRemaining > 2.9, "restored slot keeps the cooldown");
+                        "restore from the consumed echo slot " + why);
+                    Check(State().afterimageFiberWindowRemaining == 0, "restored slot keeps the window consumed");
                     yield return new WaitForSeconds(.24f);
-                    Check(Echoes(pendingGate) == 0, "restoring does not repeat the pending target hit");
+                    Check(Echoes(pendingGate) == 1, "restoring does not repeat the immediate hit");
                 }
             }
             finally { ReleaseKeyboard(keyboard, original, settings); }
@@ -215,15 +210,14 @@ namespace NecrocisEditor
             Check(inv.ContainsItem(Fiber) && inv.ContainsItem(Sole) && inv.ContainsItem(Mucus),
                 "fresh MainMenu Continue restores all three items");
             double remaining = State().afterimageFiberCooldownRemaining;
-            Check(remaining > 0 && remaining <= 3, $"fresh process restores the cooldown ({remaining:F3}s)");
+            Check(remaining == 0, "fresh process has no cooldown");
             Check(State().afterimageFiberWindowRemaining == 0, "no consumed window reopens");
             var keyboard = AddKeyboard(out var original, out var settings);
             try
             {
-                yield return new WaitForSeconds((float)remaining + .05f);
                 yield return StartDash(keyboard, owner.transform.position);
+                Check(State().afterimageFiberWindowRemaining > 1.25, "113 immediately rearms after Continue");
                 yield return FinishDash();
-                Check(State().afterimageFiberWindowRemaining > 1.25, "113 rearms after the continued cooldown");
             }
             finally { ReleaseKeyboard(keyboard, original, settings); }
         }
@@ -291,9 +285,9 @@ namespace NecrocisEditor
                     }
                     Check(gate.Hits.Count == 2 && gate.Hits[0].source.EffectId.Contains("basic/ranged") && Echoes(gate) == 1,
                         "native dash and W hit the visible BCell once, then 113 echoes once in Intestine");
-                    Equal(12f, gate.Hits[1].damage, "field echo delivers attack power 60%");
+                    Equal(10f, gate.Hits[1].damage, "field echo delivers attack power 50%");
                     double delay = gate.Hits[1].time - gate.Hits[0].time;
-                    Check(delay >= .119 && delay < .14, $"field echo delay measured {delay:F4}s");
+                    Check(delay == 0, $"field echo delay measured {delay:F4}s");
                 }
             }
             finally { ReleaseKeyboard(keyboard, original, settings); }

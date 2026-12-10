@@ -65,9 +65,10 @@ namespace NecrocisEditor
             Reset();
             Vector3 origin = new Vector3(120, owner.transform.position.y, 120);
             var entry = inv.ItemEntries.Single(item => item.ItemId == Steady);
-            Check(inv.ItemEntries.Count == 108, "Hub contains 108 items");
+            Check(inv.ItemEntries.Count == 105, "Hub contains 105 items");
             Check(entry.Icon != null && entry.Icon == Resources.Load<Sprite>("ItemIcons/" + Steady), "119 uses the original catalog sprite");
-            Check(entry.CardDescription.Contains("일반 적 접촉") && entry.CardDescription.Contains("-25%"), "119 card matches contact and reduction");
+            Check(entry.CardDescription.Contains("밀침 무효") && entry.CardDescription.Contains("+1")
+                && entry.CardDescription.Contains("0.8초") && entry.CardDescription.Contains("6초"), "119 card matches guard and timers");
             var catalog = inv.ItemEntries.Select(item => item.ItemId).ToArray();
             Check(CampaignRewardRules.Role(Steady) == CampaignRewardRole.Survival
                 && CampaignRewardRules.ChooseOffers(catalog, null, Steady, 3).Contains(Steady)
@@ -93,7 +94,20 @@ namespace NecrocisEditor
                 yield return Position(keys, origin, walk: false);
                 yield return Contact(enemy, surface, .8f, 4f, "119 at rest");
                 yield return Position(keys, origin, walk: true);
-                yield return Contact(enemy, surface, .6f, 4f, "119 during actual walking");
+                yield return Contact(enemy, surface, 0f, 4f, "first contact while walking", repeatGuardedContact: true);
+                Equal(11f, owner.MoveSpeed, "119 immediately adds one to movement speed");
+                var triggered = State();
+                Check(triggered.steadyStepBuffRemaining is > .69 and <= .8
+                    && triggered.steadyStepCooldownRemaining is > 5.89 and <= 6, "guard starts the 0.8s boost and 6s cooldown");
+                yield return Position(keys, origin, walk: true);
+                yield return Contact(enemy, surface, .8f, 4f, "next walking contact during cooldown");
+                yield return new WaitForSeconds((float)State().steadyStepBuffRemaining + .06f);
+                Equal(10f, owner.MoveSpeed, "movement speed returns to base at expiry");
+                yield return new WaitForSeconds((float)State().steadyStepCooldownRemaining + .06f);
+                yield return Position(keys, origin, walk: true);
+                yield return Contact(enemy, surface, 0f, 4f, "119 blocks again after six seconds");
+                Reset(Steady);
+                enemy = CreateEnemy(origin, false, EnemyEncounterRole.Field);
 
                 surface.blockWalking = true;
                 yield return Position(keys, origin, walk: true);
@@ -141,15 +155,19 @@ namespace NecrocisEditor
                         new Vector3(32, 2, .2f));
                     enemy = CreateEnemy(origin, false, EnemyEncounterRole.Field);
                     yield return Position(keys, origin, walk: true);
-                    Equal(10.35f, owner.MoveSpeed, "117 still boosts ordinary walking in " + string.Join("/", order));
-                    yield return Contact(enemy, surface, .6f, 4f, "119 still works in " + string.Join("/", order));
-                    Equal(10f, owner.MoveSpeed, "117 clears when the hit moves the player away from the wall");
+                    Equal(12f, owner.MoveSpeed, "117 still boosts ordinary walking in " + string.Join("/", order));
+                    yield return Contact(enemy, surface, 0f, 0f, "116 blocks damage and contact displacement");
+                    Check(State().steadyStepCooldownRemaining == 0, "116 does not consume the 119 charge");
+                    yield return Position(keys, origin, walk: true);
+                    yield return Contact(enemy, surface, 0f, 4f, "119 still works in " + string.Join("/", order));
+                    Equal(13f, owner.MoveSpeed, "117 and 119 combine while walking near the wall");
                     var items = inv.CaptureSavedItems();
                     Check(items.Single(x => x.itemId == Twin).twinStepCooldownRemaining == 0 &&
-                        items.Single(x => x.itemId == Pad).landingPadGuardRemaining == 0, "contact never opens a dash or terrain item window");
+                        items.Single(x => x.itemId == Pad).landingPadCooldownRemaining > 0, "contact spends 116 protection and leaves dash items idle");
                 }
 
                 yield return Position(keys, origin, walk: false);
+                var saved = State();
                 Check(SaveService.TrySaveActiveRun(out _), "save all nine movement items to a Normal slot");
                 var panel = owner.GetComponent<PlayerItemTestPanel>();
                 Call(panel, "ShowPanel");
@@ -158,14 +176,22 @@ namespace NecrocisEditor
                 Get<GameObject>(panel, "panelObject").transform.Find("RemoveButton").GetComponent<Button>().onClick.Invoke();
                 Call(panel, "HidePanel");
                 Check(!inv.ContainsItem(Steady) && Combo.Skip(1).All(inv.ContainsItem), "F8 removes only 119");
+                Equal(10f, owner.MoveSpeed, "F8 removes the live movement bonus");
                 yield return Position(keys, origin, walk: true);
                 yield return Contact(enemy, surface, .8f, 4f, "after F8 removal");
                 yield return Position(keys, origin, walk: false);
                 Check(SaveService.TryContinue(GameDifficulty.Normal, out _) && SaveService.TryRestorePendingSession(out _, out _),
                     "restore the actual Normal slot");
                 Check(Combo.All(inv.ContainsItem), "same process restores 119 and the other movement items");
+                Check(Math.Abs(State().steadyStepBuffRemaining - saved.steadyStepBuffRemaining) < .04
+                    && Math.Abs(State().steadyStepCooldownRemaining - saved.steadyStepCooldownRemaining) < .04,
+                    "stored 119 boost and cooldown restore");
                 yield return Position(keys, origin, walk: true);
-                yield return Contact(enemy, surface, .6f, 4f, "restored 119 during walking");
+                yield return Contact(enemy, surface, .8f, 4f, "restored 119 cooldown still applies");
+                yield return new WaitForSeconds((float)State().steadyStepCooldownRemaining + .05f);
+                yield return Position(keys, origin, walk: true);
+                yield return Contact(enemy, surface, 0f, 4f, "restored 119 triggers after cooldown");
+                Check(SaveService.TrySaveActiveRun(out _), "save a freshly used 119 guard for cold Continue");
             }
             finally
             {
@@ -178,6 +204,7 @@ namespace NecrocisEditor
         {
             Begin(owner);
             Check(Combo.All(inv.ContainsItem), "fresh MainMenu Continue restores all nine movement items");
+            Check(State().steadyStepCooldownRemaining > 4, "fresh Continue preserves the running cooldown");
             Vector3 origin = new Vector3(120, owner.transform.position.y, 120);
             var surface = new Surface(origin.y);
             var oldSurface = PlayerWorldBindings.ResolveSurface;
@@ -189,7 +216,10 @@ namespace NecrocisEditor
                 yield return Position(keys, origin, walk: false);
                 yield return Contact(enemy, surface, .8f, 4f, "fresh process at rest");
                 yield return Position(keys, origin, walk: true);
-                yield return Contact(enemy, surface, .6f, 4f, "fresh process during walking");
+                yield return Contact(enemy, surface, .8f, 4f, "fresh process still respects the cooldown");
+                yield return new WaitForSeconds((float)State().steadyStepCooldownRemaining + .05f);
+                yield return Position(keys, origin, walk: true);
+                yield return Contact(enemy, surface, 0f, 4f, "fresh process triggers after cooldown");
             }
             finally
             {
@@ -245,6 +275,7 @@ namespace NecrocisEditor
                     var frames = Path.Combine(Path.GetDirectoryName(HubItemPlayMode.ReportPath), equipped ? "with-item" : "control");
                     Directory.CreateDirectory(frames);
                     bool hit = false;
+                    bool sawBoost = false;
                     Vector3 before = default;
                     float contactLoss = 0;
                     float projection = 0;
@@ -267,6 +298,7 @@ namespace NecrocisEditor
                             Keys(keyboard, frame >= 7 && !hit ? new[] { Key.RightArrow } : Array.Empty<Key>());
                             yield return null;
                             yield return new WaitForEndOfFrame();
+                            sawBoost |= hit && Mathf.Approximately(owner.MoveSpeed, 11f);
                             if (frame % 2 != 0) continue;
                             var screen = ScreenCapture.CaptureScreenshotAsTexture();
                             try { File.WriteAllBytes(Path.Combine(frames, (frame / 2).ToString("D3") + ".jpg"), screen.EncodeToJPG(94)); }
@@ -276,11 +308,12 @@ namespace NecrocisEditor
                     finally { owner.Stats.HealthChanged -= capture; }
                     Check(hit && Mathf.Abs(projection) > .15f, "real Intestine PhysX contact damages the walking player");
                     float moved = Mathf.Abs((PlayerPosition.z - before.z) / projection);
-                    float expected = equipped ? .6f : .8f;
+                    float expected = equipped ? 0f : .8f;
                     Check(Mathf.Abs(moved - expected) < .025f, $"native Intestine contact displacement {moved:F3}m, equipped={equipped}");
+                    Check(sawBoost == equipped, "real contact displays the movement bonus when equipped");
                     if (equipped)
                     {
-                        Check(Mathf.Abs(moved / baseline - .75f) < .03f, "equipped displacement is 75% of control");
+                        Check(baseline > .75f && moved < .025f, "equipped guard cancels the entire measured displacement");
                         Equal(firstLoss, contactLoss, "119 does not change contact HP loss");
                     }
                     else { baseline = moved; firstLoss = contactLoss; }
@@ -302,7 +335,10 @@ namespace NecrocisEditor
             return foe;
         }
         private static Vector3 PlayerPosition => player.GetComponent<Rigidbody>()?.position ?? player.transform.position;
-        private static IEnumerator Contact(EnemyController foe, Surface surface, float expected, float hp, string label, float hit = 4f)
+        private static SavedItemStateData State() => inv.CaptureSavedItems().Single(item => item.itemId == Steady);
+
+        private static IEnumerator Contact(EnemyController foe, Surface surface, float expected, float hp, string label,
+            float hit = 4f, bool repeatGuardedContact = false)
         {
             Vector3 before = PlayerPosition;
             float health = player.Stats.CurrentHealth;
@@ -312,9 +348,14 @@ namespace NecrocisEditor
             contact.Configure(foe, true, hit, BaselineDistance);
             surface.requestedPush = 0;
             bool applied = contact.TryApplyTo(player);
+            if (repeatGuardedContact)
+            {
+                Check(contact.TryApplyTo(player), "same guarded overlap still registers during hit protection");
+                Equal(0f, surface.requestedPush, "repeated collision callback does not push the guard");
+            }
             contact.SetDamageActive(false);
             PlaceContactFixture(foe, before + Vector3.forward * 10f);
-            Check(applied == (expected > 0), label + " contact result");
+            Check(applied == (expected > 0 || hp > 0), label + " contact result");
             Equal(expected, surface.requestedPush, label + " requested push");
             for (int i = 0; i < 3; i++) yield return new WaitForFixedUpdate();
             Equal(expected, before.z - PlayerPosition.z, label + " actual push");

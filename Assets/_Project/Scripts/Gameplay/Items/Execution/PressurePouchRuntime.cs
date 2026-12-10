@@ -6,8 +6,8 @@ namespace Necrocis
 {
     internal sealed class PressurePouchRuntime
     {
-        internal const float Radius = 1.1f;
-        private const float MaxDistance = .55f;
+        internal const float Radius = 3f;
+        private const float EdgeClearance = .2f;
         private const double Cooldown = 3;
         private double readyAt = double.NegativeInfinity;
 
@@ -33,7 +33,7 @@ namespace Necrocis
                 offset.y = 0f;
                 if (offset.sqrMagnitude > Radius * Radius + .00001f) continue;
                 Vector3 direction = offset.sqrMagnitude > .000001f ? offset.normalized : forward;
-                enemy.ApplyBoundedKnockback(origin, direction, MaxDistance, owner.transform);
+                enemy.ApplyBoundedKnockback(origin, direction, Radius + EdgeClearance - offset.magnitude, owner.transform);
             }
         }
 

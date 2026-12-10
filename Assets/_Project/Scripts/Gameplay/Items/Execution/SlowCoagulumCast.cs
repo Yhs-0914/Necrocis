@@ -16,7 +16,6 @@ namespace Necrocis
 
     public readonly struct SlowCoagulumCast
     {
-        private const double ExtensionSeconds = .6d;
         private readonly SlowCoagulumRuntime runtime;
         private readonly uint generation;
 
@@ -31,7 +30,7 @@ namespace Necrocis
         internal Hit Prepare(EnemyController target)
         {
             if (!IsCurrent || target.StatusEffects is not { IsSlowed: true } status) return default;
-            var course = status.FindExtendableBleed(Time.timeAsDouble);
+            var course = status.FindBleedForBonusTick(Time.timeAsDouble);
             return course == null ? default : new Hit(this, target, course);
         }
 
@@ -52,7 +51,7 @@ namespace Necrocis
             {
                 if (!result.IsUnblockedHit || !cast.IsCurrent || !target.IsActiveCandidate) return false;
                 var enemy = target.Enemy;
-                if (enemy.StatusEffects?.TryExtendBleed(course, Time.timeAsDouble, ExtensionSeconds) != true) return false;
+                if (enemy.StatusEffects?.TryAddBleedTick(course, Time.timeAsDouble) != true) return false;
                 CombatVfx.PlaySlowCoagulum(enemy.MovementPosition);
                 return true;
             }

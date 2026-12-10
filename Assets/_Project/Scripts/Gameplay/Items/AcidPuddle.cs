@@ -22,28 +22,18 @@ namespace Necrocis
         private uint healthGeneration;
         private HealthEffectSource damageSource;
         private bool applyingTick;
-        private bool sealedSurface;
 
         internal static AcidPuddle CreateOwned(Vector3 position, AcidItemCatalog.Definition definition, AcidItemEffects owner)
-            => Create(position, owner, definition.Radius, definition.Duration, definition.TickInterval, definition.TickDamage, false);
-
-        internal static AcidPuddle CreateSeal(Vector3 position, AcidSealRuntime owner)
-            => Create(position, owner, AcidSealRuntime.Radius, AcidSealRuntime.Duration, AcidSealRuntime.TickInterval,
-                AcidSealRuntime.TickDamage, true);
-
-        private static AcidPuddle Create(Vector3 position, IAcidPuddleOwner owner, float radius, float duration,
-            float interval, float damage, bool seal)
         {
             GameObject obj = RuntimePool.Acquire(PoolName, CreateFunc);
             if (obj == null || !obj.TryGetComponent(out AcidPuddle puddle)) { RuntimePool.Release(obj); return null; }
-            obj.name = seal ? "AcidSealPuddle" : "AcidPuddle";
             obj.transform.SetPositionAndRotation(position + Vector3.up * .05f, Quaternion.identity);
             obj.transform.localScale = Vector3.one;
-            puddle.Initialize(owner, radius, duration, interval, damage, seal);
+            puddle.Initialize(owner, definition.Radius, definition.Duration, definition.TickInterval, definition.TickDamage);
             return puddle;
         }
 
-        private void Initialize(IAcidPuddleOwner newOwner, float radius, float duration, float interval, float damage, bool seal)
+        private void Initialize(IAcidPuddleOwner newOwner, float radius, float duration, float interval, float damage)
         {
             owner?.Detach(this);
             unchecked { healthGeneration++; }
@@ -51,10 +41,9 @@ namespace Necrocis
             tickDamage = damage; this.radius = radius; tickInterval = interval;
             lifeDuration = duration; startTime = Time.time; expiresAt = startTime + lifeDuration;
             nextTickTime = startTime + tickInterval; applyingTick = false;
-            sealedSurface = seal;
             EnsureVisual();
-            visualRenderer.sprite = seal ? GroundStatusArt.AcidSeal : GroundStatusArt.AcidPool;
-            visualRenderer.sortingOrder = seal ? 1201 : 1200;
+            visualRenderer.sprite = GroundStatusArt.AcidPool;
+            visualRenderer.sortingOrder = 1200;
             visualRenderer.enabled = true;
             visualRenderer.transform.localScale = Vector3.one * (2f * radius / visualRenderer.sprite.bounds.size.x);
             UpdateVisual();
@@ -134,7 +123,7 @@ namespace Necrocis
         {
             if (visualRenderer == null) return;
             float fade = Mathf.Clamp01((expiresAt - Time.time) / .6f);
-            visualRenderer.color = new Color(1f, 1f, 1f, (sealedSurface ? .93f : .52f) * fade);
+            visualRenderer.color = new Color(1f, 1f, 1f, .52f * fade);
         }
 
         private static GameObject CreatePuddleObject()

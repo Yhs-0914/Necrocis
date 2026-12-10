@@ -47,7 +47,7 @@ namespace NecrocisEditor
             Setup(owner);
             Reset();
             var row = inv.ItemEntries.Single(item => item.ItemId == Item);
-            Check(inv.ItemEntries.Count == 108 && row.Icon != null && row.Icon == Resources.Load<Sprite>("ItemIcons/" + Item),
+            Check(inv.ItemEntries.Count == 105 && row.Icon != null && row.Icon == Resources.Load<Sprite>("ItemIcons/" + Item),
                 "Hub registers 129 with its own sprite");
             Check(row.CardDescription.Contains("6명") && row.CardDescription.Contains("체력 +1")
                 && row.Description.Contains("모두") && row.Description.Contains("12초"), "card and details match the contract");

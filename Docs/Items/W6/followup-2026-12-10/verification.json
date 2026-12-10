@@ -1,0 +1,128 @@
+{
+  "date": "2026-12-10",
+  "unityVersion": "6000.3.9f1",
+  "groups": {
+    "hub": {
+      "checks": 317,
+      "results": [
+        {
+          "suite": "steady",
+          "status": "PASS",
+          "checks": 136
+        },
+        {
+          "suite": "clot",
+          "status": "PASS",
+          "checks": 52
+        },
+        {
+          "suite": "coagulum",
+          "status": "PASS",
+          "checks": 129
+        }
+      ]
+    },
+    "freshContinue": {
+      "checks": 35,
+      "results": [
+        {
+          "suite": "steady-continue",
+          "status": "PASS",
+          "checks": 19
+        },
+        {
+          "suite": "clot-continue",
+          "status": "PASS",
+          "checks": 7
+        },
+        {
+          "suite": "coagulum-continue",
+          "status": "PASS",
+          "checks": 9
+        }
+      ]
+    },
+    "field": {
+      "checks": 72,
+      "results": [
+        {
+          "suite": "steady-visual",
+          "status": "PASS",
+          "checks": 15
+        },
+        {
+          "suite": "clot-visual",
+          "status": "PASS",
+          "checks": 23
+        },
+        {
+          "suite": "coagulum-visual",
+          "status": "PASS",
+          "checks": 34
+        }
+      ]
+    },
+    "cards": {
+      "checks": 202,
+      "results": [
+        {
+          "suite": "cards-1366",
+          "status": "PASS",
+          "checks": 101
+        },
+        {
+          "suite": "cards-1920",
+          "status": "PASS",
+          "checks": 101
+        }
+      ]
+    },
+    "regression": {
+      "checks": 1294,
+      "results": [
+        {
+          "suite": "landing",
+          "status": "PASS",
+          "checks": 52
+        },
+        {
+          "suite": "twin",
+          "status": "PASS",
+          "checks": 86
+        },
+        {
+          "suite": "vein",
+          "status": "PASS",
+          "checks": 128
+        },
+        {
+          "suite": "mucus",
+          "status": "PASS",
+          "checks": 91
+        },
+        {
+          "suite": "wick",
+          "status": "PASS",
+          "checks": 94
+        },
+        {
+          "suite": "leech",
+          "status": "PASS",
+          "checks": 59
+        },
+        {
+          "suite": "bleed",
+          "status": "PASS",
+          "checks": 784
+        }
+      ]
+    }
+  },
+  "catalog": {
+    "registered": 108,
+    "itemsReviewed": 20,
+    "otherRegisteredItems": 88,
+    "numericDifferences": 0,
+    "auditToolTests": 57
+  }
+}

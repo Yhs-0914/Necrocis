@@ -48,12 +48,12 @@ namespace Necrocis
         internal readonly CiliatedSoleRuntime ciliatedSole = new CiliatedSoleRuntime();
         internal readonly AfterimageFiberRuntime afterimageFiber = new AfterimageFiberRuntime();
         internal readonly ElasticJointRuntime elasticJoint = new ElasticJointRuntime();
-        internal readonly EscapeVeinRuntime escapeVein = new EscapeVeinRuntime();
+        internal readonly SteadyStepRuntime steadyStep = new SteadyStepRuntime();
         internal readonly PressurePouchRuntime pressurePouch = new PressurePouchRuntime();
         internal readonly LandingPadRuntime landingPad = new LandingPadRuntime();
         internal readonly TwinStepRuntime twinStep = new TwinStepRuntime();
         private bool elasticJointModifierApplied;
-        private bool escapeVeinModifierApplied;
+        private bool steadyStepModifierApplied;
         private bool cornerNerveModifierApplied;
         private readonly object cornerNerveModifierSource = new object();
         internal bool HasCornerNerveSpeed => cornerNerveModifierApplied;
@@ -130,7 +130,7 @@ namespace Necrocis
             return Mathf.Max(0.01f, multiplier);
         }
 
-        public float ProcessIncomingDamage(float damageAmount, bool directCombat = false)
+        public float ProcessIncomingDamage(float damageAmount)
         {
             float damage = Mathf.Max(0f, damageAmount);
             if (damage <= 0f)
@@ -138,13 +138,13 @@ namespace Necrocis
                 return 0f;
             }
 
-            damage *= GetIncomingDamageMultiplier();
-            damage = Mathf.Max(0f, damage);
-            if (directCombat && damage > 0f && host.Enabled && landingPad.TryConsume(Time.timeAsDouble))
+            if (host.Enabled && ownership.HasItem(LandingPadId) && landingPad.TryConsume(Time.timeAsDouble))
             {
-                damage *= LandingPadRuntime.DamageMultiplier;
-                if (host.HasPlayerController) CombatVfx.PlayLandingPad(host.PlayerTransform.position, true);
+                if (host.HasPlayerController) CombatVfx.PlayLandingPad(host.PlayerTransform.position);
+                return 0f;
             }
+
+            damage *= GetIncomingDamageMultiplier();
 
             if (shieldRuntime.Stage != null)
             {
@@ -201,10 +201,8 @@ namespace Necrocis
                 afterimageFiber.Capture(target, Time.timeAsDouble);
             else if (string.Equals(target.itemId, ElasticJointId, StringComparison.OrdinalIgnoreCase))
                 elasticJoint.Capture(target, Time.timeAsDouble);
-            else if (string.Equals(target.itemId, EscapeVeinId, StringComparison.OrdinalIgnoreCase))
-                escapeVein.Capture(target, Time.timeAsDouble);
-            else if (string.Equals(target.itemId, InfectiousMucusId, StringComparison.OrdinalIgnoreCase))
-                host.KillState.infectiousMucus.Capture(target, Time.timeAsDouble);
+            else if (string.Equals(target.itemId, SteadyStepId, StringComparison.OrdinalIgnoreCase))
+                steadyStep.Capture(target, Time.timeAsDouble);
             else if (string.Equals(target.itemId, SerumLeechId, StringComparison.OrdinalIgnoreCase))
                 host.KillState.serumLeech.Capture(target, Time.timeAsDouble);
             else if (string.Equals(target.itemId, ColdBloomId, StringComparison.OrdinalIgnoreCase))
@@ -245,8 +243,7 @@ namespace Necrocis
                 pressurePouch.Clear();
                 landingPad.Clear();
                 twinStep.Clear();
-                escapeVein.Clear();
-                host.KillState.infectiousMucus.Clear();
+                steadyStep.Clear();
                 host.KillState.serumLeech.Clear();
                 host.KillState.coldBloom.Clear();
             }
@@ -292,12 +289,9 @@ namespace Necrocis
                     if (!restoredDuringAcquisition && ownership.HasItem(ElasticJointId)
                         && string.Equals(state.itemId, ElasticJointId, StringComparison.OrdinalIgnoreCase))
                         elasticJoint.Restore(state, Time.timeAsDouble);
-                    if (!restoredDuringAcquisition && ownership.HasItem(EscapeVeinId)
-                        && string.Equals(state.itemId, EscapeVeinId, StringComparison.OrdinalIgnoreCase))
-                        escapeVein.Restore(state, Time.timeAsDouble);
-                    if (!restoredDuringAcquisition && ownership.HasItem(InfectiousMucusId)
-                        && string.Equals(state.itemId, InfectiousMucusId, StringComparison.OrdinalIgnoreCase))
-                        host.KillState.infectiousMucus.Restore(state, Time.timeAsDouble);
+                    if (!restoredDuringAcquisition && ownership.HasItem(SteadyStepId)
+                        && string.Equals(state.itemId, SteadyStepId, StringComparison.OrdinalIgnoreCase))
+                        steadyStep.Restore(state, Time.timeAsDouble);
                     if (!restoredDuringAcquisition && ownership.HasItem(SerumLeechId)
                         && string.Equals(state.itemId, SerumLeechId, StringComparison.OrdinalIgnoreCase))
                         host.KillState.serumLeech.Restore(state, Time.timeAsDouble);
@@ -346,7 +340,7 @@ namespace Necrocis
 
             SyncCiliatedSoleMovement(Time.timeAsDouble);
             SyncElasticJointMovement(Time.timeAsDouble);
-            SyncEscapeVeinMovement(Time.timeAsDouble);
+            SyncSteadyStepMovement(Time.timeAsDouble);
             host.UpdatePlateletMembraneOutline();
         }
 
@@ -714,17 +708,12 @@ namespace Necrocis
                     CharacterStatModifierMode.Flat, elasticJoint));
         }
 
-        internal void SyncEscapeVeinMovement(double now)
+        internal void SyncSteadyStepMovement(double now)
         {
-            SetSimpleModifierState(host.Enabled && escapeVein.IsActive(now),
-                ref escapeVeinModifierApplied, escapeVein,
-                new CharacterStatModifier(CharacterStatType.MoveSpeed, EscapeVeinRuntime.MoveSpeedBonus,
-                    CharacterStatModifierMode.Flat, escapeVein));
-        }
-
-        internal void RemoveEscapeVeinModifier()
-        {
-            SetSimpleModifierState(false, ref escapeVeinModifierApplied, escapeVein, default);
+            SetSimpleModifierState(host.Enabled && steadyStep.IsActive(now),
+                ref steadyStepModifierApplied, steadyStep,
+                new CharacterStatModifier(CharacterStatType.MoveSpeed, SteadyStepRuntime.MoveSpeedBonus,
+                    CharacterStatModifierMode.Flat, steadyStep));
         }
 
         internal void SetCornerNerveSpeed(bool active)
@@ -848,9 +837,8 @@ namespace Necrocis
                 RemoveCiliatedSoleModifier();
                 elasticJoint.Clear();
                 SyncElasticJointMovement(Time.timeAsDouble);
-                escapeVein.Clear();
-                SyncEscapeVeinMovement(Time.timeAsDouble);
-                host.KillState.infectiousMucus.Clear();
+                steadyStep.Clear();
+                SyncSteadyStepMovement(Time.timeAsDouble);
                 host.KillState.serumLeech.Clear();
                 host.KillState.coldBloom.Clear();
                 pressurePouch.Clear();

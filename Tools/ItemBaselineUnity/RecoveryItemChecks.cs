@@ -34,7 +34,7 @@ namespace NecrocisEditor
             Time.captureDeltaTime = .25f;
             hud = UnityEngine.Object.FindFirstObjectByType<PlayerHeartUI>();
             Check(hud != null && Get<int>(hud, "healthPerHeart") == 2, "Hub HUD maps 2 HP per heart");
-            Check(inv.ItemEntries.Count == 108, "Hub catalog has 108 items");
+            Check(inv.ItemEntries.Count == 105, "Hub catalog has 105 items");
             CheckOrders();
             CheckDamageTie();
             var upgrade = CheckUpgradeClock();

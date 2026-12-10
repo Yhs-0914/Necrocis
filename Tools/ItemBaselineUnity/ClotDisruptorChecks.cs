@@ -2,7 +2,6 @@ using System;
 using System.Collections;
 using System.IO;
 using System.Linq;
-using System.Reflection;
 using Necrocis;
 using UnityEditor;
 using UnityEngine;
@@ -43,10 +42,10 @@ namespace NecrocisEditor
             Setup(owner);
             Reset();
             var entry = inv.ItemEntries.Single(item => item.ItemId == Clot);
-            Check(inv.ItemEntries.Count == 108, "Hub contains 108 items");
+            Check(inv.ItemEntries.Count == 105, "Hub contains 105 items");
             Check(entry.Icon != null && entry.Icon == Resources.Load<Sprite>("ItemIcons/" + Clot), "124 uses its catalog sprite");
-            Check(entry.CardDescription.Contains("120°") && entry.CardDescription.Contains("1틱") && entry.CardDescription.Contains("4초"),
-                "124 card includes arc, tick and cooldown");
+            Check(entry.CardDescription.Contains("Q·W") && entry.CardDescription.Contains("1틱") && entry.CardDescription.Contains("4초"),
+                "124 card includes direct attacks, tick and cooldown");
             var catalog = inv.ItemEntries.Select(item => item.ItemId).ToArray();
             Check(CampaignRewardRules.Role(Clot) == CampaignRewardRole.Attack
                 && CampaignRewardRules.ChooseOffers(catalog, null, Clot, 3).Contains(Clot)
@@ -56,7 +55,6 @@ namespace NecrocisEditor
             yield return null;
             Get<Transform>(ui, "cardContainer").GetComponentsInChildren<Button>().Single().onClick.Invoke();
             Check(inv.ContainsItem(Clot) && !inv.TryAcquireItem(Clot, out _), "reward grants one copy");
-            CheckCone();
             yield return new WaitForSeconds(.26f);
 
             var target = NewTarget();
@@ -68,7 +66,7 @@ namespace NecrocisEditor
                 yield return new WaitForSeconds(.14f);
                 double strike = Time.timeAsDouble;
                 Call(attack, "MeleeAttack");
-                Check(gate.Hits.Count == 2 && gate.Ticks(Wound) == 1, "rear Q adds exactly one immediate tick after base damage");
+                Check(gate.Hits.Count == 2 && gate.Ticks(Wound) == 1, "Q advances one tick immediately after base damage");
                 Equal(7, gate.Hits.Single(hit => hit.source == Wound).damage, "early tick retains its original damage and source");
                 yield return new WaitForSeconds(1.98f);
                 var ticks = gate.Hits.Where(hit => hit.source == Wound).ToArray();
@@ -88,23 +86,17 @@ namespace NecrocisEditor
                 Fire(target, Vector3.forward);
                 Check(gate.Ticks(Wound) == 0, "immune W deals no early tick");
                 gate.Block = DamageBlockReason.None;
-                Fire(target, Vector3.back);
-                Fire(target, Vector3.right);
-                Check(gate.Ticks(Wound) == 0 && gate.Ticks(Weak) == 0, "front and side W leave both courses intact");
                 Fire(target, Vector3.forward, Projectile.SpawnKind.SplitChild);
                 Check(gate.Ticks(Wound) == 0, "derived split W cannot advance bleed");
-                gate.Callback = source => { if (source != Wound) Set(target, "facingDirection", 3); };
-                Fire(target, Vector3.forward);
-                gate.Callback = null;
-                Check(gate.Ticks(Wound) == 1 && gate.Ticks(Weak) == 0, "W uses pre-hit facing even if the enemy turns during damage");
-                Set(target, "facingDirection", 0);
+                Fire(target, Vector3.back);
+                Check(gate.Ticks(Wound) == 1 && gate.Ticks(Weak) == 0, "front W immediately advances the strongest bleed");
                 var other = NewTarget(3.3f);
                 var otherGate = new Gate();
                 WoundAt(other);
                 using (other.BindDamageGate(otherGate))
                 {
-                    Fire(other, Vector3.forward);
-                    Check(otherGate.Ticks(Wound) == 1, "another enemy owns an independent cooldown");
+                    Fire(other, Vector3.right);
+                    Check(otherGate.Ticks(Wound) == 1, "side W activates on another enemy with its own cooldown");
                 }
                 yield return new WaitForSeconds(3.81f);
                 int before = gate.Ticks(Wound);
@@ -260,7 +252,7 @@ namespace NecrocisEditor
                     foe.SuppressExperienceReward = true;
                     foe.GetComponent<EnemyContactDamage>().SetDamageActive(false);
                     foe.Stats.SetBaseStat(CharacterStatType.MaxHealth, 60, true);
-                    Call(foe, "UpdateFacingFromVector", Vector3.right);
+                    Call(foe, "UpdateFacingFromVector", Vector3.left);
                     Inflict(foe, 20);
                     Check(foe.StatusEffects.IsBleeding, "real W establishes bleed on the field target");
                     var source = effects.GetItemHealthEffectSource(Bleed, "bleed");
@@ -320,18 +312,6 @@ namespace NecrocisEditor
             Set(attack, "meleeTargetMask", (LayerMask)(~0));
             Set(attack, "rangedTargetMask", (LayerMask)(~0));
             Physics.SyncTransforms();
-        }
-
-        private static void CheckCone()
-        {
-            var runtime = typeof(PlayerController).Assembly.GetType("Necrocis.ClotDisruptorRuntime", true);
-            var method = runtime.GetMethod("IsRear", BindingFlags.NonPublic | BindingFlags.Static);
-            foreach (float degrees in new[] { -60.1f, -60f, 0f, 60f, 60.1f, 90f, 180f })
-            {
-                Vector3 toward = Quaternion.Euler(0, degrees, 0) * Vector3.back;
-                Check((bool)method.Invoke(null, new object[] { Vector3.forward, toward }) == (Mathf.Abs(degrees) <= 60),
-                    $"rear arc boundary {degrees} degrees");
-            }
         }
 
         private static EnemyController NewTarget(float offset = 2f)

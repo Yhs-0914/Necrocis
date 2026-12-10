@@ -388,7 +388,7 @@ namespace Necrocis
             var hitLife = new EnemyHitLife(enemy);
             Vector3 explosionCenter = enemy.transform.position;
             Vector3 itemImpactPosition = new Vector3(transform.position.x, enemy.transform.position.y, transform.position.z);
-            var clot = isDirectBasicShot ? effects?.PrepareClotDisruptorHit(enemy, -moveDirection) ?? default : default;
+            var clot = isDirectBasicShot ? effects?.PrepareClotDisruptorHit(enemy) ?? default : default;
             var wick = isDirectBasicShot ? effects?.PrepareNerveWickHit(enemy) ?? default : default;
             try
             {
@@ -401,7 +401,6 @@ namespace Necrocis
 
                 if (effects != null && effects.IsAvailable)
                 {
-                    if (isDirectBasicShot) effects.NotifyDirectBasicHit(enemy, hitLife.Generation, directHit);
                     clot.Resolve(directHit);
                     if (!IsCurrentFlight(generation)) return HitResult.Terminated;
                     effects.TryApplyPostDamageExecutionInstinct(enemy, appliedDamage, hitLife.Generation);
@@ -423,6 +422,8 @@ namespace Necrocis
                             explosionFlightIsCurrent ??= IsCurrentFlight, generation, propAttackToken);
                         if (!IsCurrentFlight(generation)) return HitResult.Terminated;
                     }
+                    if (isDirectBasicShot) effects.NotifyDirectBasicHit(enemy, hitLife.Generation, directHit);
+                    if (!IsCurrentFlight(generation)) return HitResult.Terminated;
                 }
 
                 return terminates ? HitResult.Terminated : HitResult.Continued;

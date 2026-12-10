@@ -6,10 +6,8 @@ namespace Necrocis
     internal static class GroundStatusArt
     {
         private static Sprite acidPool;
-        private static Sprite acidSeal;
         private static Sprite frictionMucusTrace;
         public static Sprite AcidPool => acidPool != null ? acidPool : acidPool = Bake("Acid pool", 96, AcidPixel);
-        public static Sprite AcidSeal => acidSeal != null ? acidSeal : acidSeal = Bake("Acid seal", 128, SealPixel);
         public static Sprite FrictionMucusTrace => frictionMucusTrace != null ? frictionMucusTrace
             : frictionMucusTrace = Bake("Friction mucus trace", 192, MucusPixel);
 
@@ -45,23 +43,6 @@ namespace Necrocis
 
         private static float Bubble(float x, float y, float radius)
             => Mathf.Clamp01((radius - Mathf.Sqrt(x*x+y*y)) / .018f);
-
-        private static Color SealPixel(float x, float y)
-        {
-            float distance = Mathf.Sqrt(x * x + y * y);
-            float depth = 1f - distance;
-            if (depth <= 0f) return Color.clear;
-            float angle = Mathf.Atan2(y, x);
-            float rimDepth = .04f + .014f * Mathf.Sin(angle * 7f);
-            float rim = Mathf.Clamp01(1f - Mathf.Abs(depth - rimDepth) / .035f);
-            float flow = Mathf.PerlinNoise(5f + x * 3f, 2f + y * 4f);
-            float bubbles = Mathf.Max(Bubble(x + .34f, y - .27f, .056f), Bubble(x - .40f, y + .22f, .043f));
-            bubbles = Mathf.Max(bubbles, Bubble(x - .28f, y + .31f, .027f));
-            var water = Color.Lerp(new Color(.24f, .28f, .04f), new Color(.60f, .68f, .12f), flow);
-            var color = Color.Lerp(water, new Color(.94f, .93f, .36f), Mathf.Max(rim, bubbles * .65f));
-            color.a = Mathf.SmoothStep(0f, 1f, depth / .02f) * Mathf.Lerp(.43f + .25f * flow, 1f, rim);
-            return color;
-        }
 
         private static Color MucusPixel(float x, float y)
         {

@@ -22,13 +22,6 @@ namespace Necrocis
     [RequireComponent(typeof(PlayerStats))]
     public class PlayerItemManager : MonoBehaviour
     {
-        private static readonly HashSet<string> RemovedItemIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
-        {
-            "parasitic_spore",
-            "neural_overload",
-            "coagulation_cell"
-        };
-
         [Serializable]
         public class PlayerItemEntry
         {
@@ -206,7 +199,6 @@ namespace Necrocis
             }
 
             playerStats = ItemInventoryBindings.StatRecipient?.Invoke(gameObject);
-            PurgeRemovedItemsFromCatalog();
             EnsureTemplateCatalogEntries();
             RebuildCatalog();
 
@@ -246,7 +238,6 @@ namespace Necrocis
                 PopulateBasicProjectileTemplateItems();
             }
 
-            PurgeRemovedItemsFromCatalog();
             EnsureTemplateCatalogEntries();
             RebuildCatalog();
         }
@@ -269,6 +260,7 @@ namespace Necrocis
 
         public void RebuildCatalog()
         {
+            PurgeRemovedItemsFromCatalog();
             entryMap.Clear();
             if (itemEntries == null)
             {
@@ -340,43 +332,8 @@ namespace Necrocis
 
         private void PurgeRemovedItemsFromCatalog()
         {
-            if (itemEntries == null || itemEntries.Count == 0)
-            {
-                return;
-            }
-
-            for (int i = itemEntries.Count - 1; i >= 0; i--)
-            {
-                PlayerItemEntry entry = itemEntries[i];
-                if (entry == null || string.IsNullOrWhiteSpace(entry.ItemId))
-                {
-                    continue;
-                }
-
-                if (RemovedItemIds.Contains(entry.ItemId))
-                {
-                    itemEntries.RemoveAt(i);
-                }
-            }
-
-            if (startingItemIds == null || startingItemIds.Count == 0)
-            {
-                return;
-            }
-
-            for (int i = startingItemIds.Count - 1; i >= 0; i--)
-            {
-                string itemId = startingItemIds[i];
-                if (string.IsNullOrWhiteSpace(itemId))
-                {
-                    continue;
-                }
-
-                if (RemovedItemIds.Contains(itemId))
-                {
-                    startingItemIds.RemoveAt(i);
-                }
-            }
+            itemEntries?.RemoveAll(entry => entry != null && PlayerItemIds.IsRemoved(entry.ItemId));
+            startingItemIds?.RemoveAll(PlayerItemIds.IsRemoved);
         }
 
         private static readonly Dictionary<string, Sprite> FallbackIconCache = new Dictionary<string, Sprite>(StringComparer.OrdinalIgnoreCase);
@@ -849,7 +806,7 @@ namespace Necrocis
                     for (int i = 0; i < normalized.Count; i++)
                     {
                         SavedItemStateData state = normalized[i];
-                        if (state == null || string.IsNullOrWhiteSpace(state.itemId))
+                        if (state == null || string.IsNullOrWhiteSpace(state.itemId) || PlayerItemIds.IsRemoved(state.itemId))
                         {
                             continue;
                         }

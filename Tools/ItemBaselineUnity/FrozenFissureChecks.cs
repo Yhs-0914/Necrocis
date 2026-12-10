@@ -44,7 +44,7 @@ namespace NecrocisEditor
             Setup(owner);
             Clear();
             var entry = inv.ItemEntries.Single(item => item.ItemId == Fissure);
-            Check(inv.ItemEntries.Count == 108, "Hub contains 108 items");
+            Check(inv.ItemEntries.Count == 105, "Hub contains 105 items");
             Check(entry.Icon != null && entry.Icon == Resources.Load<Sprite>("ItemIcons/" + Fissure), "122 uses its catalog sprite");
             Check(entry.CardDescription.Contains("0.75초") && entry.CardDescription.Contains("55%"), "122 card shows cost and damage");
             Check(entry.Description.Contains("6초"), "122 full description shows per-target cooldown");

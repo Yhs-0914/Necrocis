@@ -13,20 +13,13 @@ namespace Necrocis
         private ConditionalWeakTable<EnemyLogicalLife, Cooldown> targets;
         private uint generation;
 
-        internal ClotDisruptorHit Prepare(EnemyController target, Vector3 towardSource, double now)
+        internal ClotDisruptorHit Prepare(EnemyController target, double now)
         {
-            if (target == null || target.LogicalLife == null || target.IsDead || target.IsRetiringLifetime
-                || !IsRear(target.LogicalFacingDirection, towardSource)) return default;
+            if (target == null || target.LogicalLife == null || target.IsDead || target.IsRetiringLifetime) return default;
             if (targets != null && targets.TryGetValue(target.LogicalLife, out var cooldown)
                 && now < cooldown.ReadyAt) return default;
             var course = target.StatusEffects?.FindFutureBleedTick(now);
             return course == null ? default : new ClotDisruptorHit(this, generation, target, course);
-        }
-
-        internal static bool IsRear(Vector3 facing, Vector3 towardSource)
-        {
-            towardSource.y = 0f;
-            return Vector3.Dot(facing, towardSource.normalized) <= -.5f + .000001f;
         }
 
         internal void Activate(uint preparedGeneration, EnemyHitLife life, PeriodicDamageCourse course, double due)

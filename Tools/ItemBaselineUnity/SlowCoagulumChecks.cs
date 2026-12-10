@@ -48,9 +48,9 @@ namespace NecrocisEditor
             Setup(owner);
             Reset();
             var row = inv.ItemEntries.Single(item => item.ItemId == Item);
-            Check(inv.ItemEntries.Count == 108 && row.Icon != null && row.Icon == Resources.Load<Sprite>("ItemIcons/" + Item),
+            Check(inv.ItemEntries.Count == 105 && row.Icon != null && row.Icon == Resources.Load<Sprite>("ItemIcons/" + Item),
                 "Hub registers 128 with its own sprite");
-            Check(row.CardDescription.Contains("0.6초") && row.CardDescription.Contains("최대 1명")
+            Check(row.CardDescription.Contains("1틱") && row.CardDescription.Contains("최대 1명")
                 && row.Description.Contains("부여당 한 번"), "card and full text match the contract");
             string[] catalog = inv.ItemEntries.Select(item => item.ItemId).ToArray();
             Check(CampaignRewardRules.Role(Item) == CampaignRewardRole.Attack
@@ -68,17 +68,17 @@ namespace NecrocisEditor
             var course = Course(target, Wound);
             double startEnd = End(course);
             Melee();
-            SameTime(startEnd, End(course), "Q cannot extend an unslowed target");
+            Check(!Extended(course), "Q cannot add a tick to an unslowed target");
             ApplySlow(target);
             Inflict(target, 10);
             Call(skills, "ExecuteWarriorSkill1Cleave");
-            SameTime(startEnd, End(course), "W and E cannot extend a slowed target's existing wound");
+            Check(!Extended(course), "W and E cannot add a tick to a slowed target's existing wound");
             Melee();
-            SameTime(startEnd + .6, End(course), "accepted Q extends an existing wound by exactly 0.6s");
+            Check(Extended(course), "accepted Q queues a bonus tick");
             Melee();
-            SameTime(startEnd + .6, End(course), "the same course cannot extend twice");
+            SameTime(startEnd, End(course), "two qualifying Q hits leave the base deadline unchanged");
 
-            foreach (float duration in new[] { 1.68f, 2.02f })
+            foreach (float duration in new[] { .55f, 1.68f, 2.02f })
             {
                 foreach (bool equipped in new[] { false, true })
                 {
@@ -95,11 +95,12 @@ namespace NecrocisEditor
                         Melee();
                         Check(gate.Ticks(Wound) == 0, "128 never gives an immediate bleed tick");
                         SameTime(firstTick, Next(course), "0.8s cadence stays at its original phase");
-                        SameTime(start + duration + (equipped ? .6 : 0), End(course), "field length changes only by the fixed extension");
-                        while (Time.timeAsDouble < start + duration + .69) yield return null;
+                        SameTime(start + duration, End(course), "base expiry retains its original deadline");
+                        Melee();
+                        while (Time.timeAsDouble < start + duration + .85) yield return null;
                     }
                     var ticks = gate.Hits.Where(hit => hit.source == Wound).ToArray();
-                    int expected = equipped && duration > 2 ? 3 : 2;
+                    int expected = (int)Math.Floor(duration / .8d) + (equipped ? 1 : 0);
                     Check(ticks.Length == expected, $"duration={duration}, equipped={equipped} yields {expected} scheduled ticks");
                     for (int i = 0; i < ticks.Length; i++)
                     {
@@ -107,13 +108,12 @@ namespace NecrocisEditor
                         Equal(7, ticks[i].damage, "tick keeps its original source and damage");
                     }
                     Check(!target.StatusEffects.IsBleeding, "wound expires normally after the timeline");
-                    if (equipped && duration > 2)
+                    if (equipped)
                     {
                         ApplyWound(target);
                         course = Course(target, Wound);
-                        double reappliedEnd = End(course);
                         Melee();
-                        SameTime(reappliedEnd + .6, End(course), "a fresh wound after expiry can extend again");
+                        Check(Extended(course), "a fresh wound after expiry can queue its own bonus");
                     }
                 }
             }
@@ -159,12 +159,12 @@ namespace NecrocisEditor
                 double now = Time.timeAsDouble;
                 Melee();
                 Check(Extended(course), "already present 026 and 029 qualify");
-                SameTime(now + 3.8, End(course), "029 refresh preserves one 0.6s credit");
+                SameTime(now + 3.2, End(course), "029 refresh uses its ordinary duration");
                 SameTime(oldNext, Next(course), "029 refresh and 128 keep next tick");
                 yield return new WaitForSeconds(.16f);
                 now = Time.timeAsDouble;
                 Melee();
-                SameTime(now + 3.8, End(course), "another renewal preserves the same credit without stacking");
+                SameTime(now + 3.2, End(course), "another renewal uses its ordinary duration");
             }
 
             foreach (var order in new[] { new[] { Item, Clot }, new[] { Clot, Item } })
@@ -181,7 +181,25 @@ namespace NecrocisEditor
                 using (target.BindDamageGate(gate)) Melee();
                 Check(gate.Ticks(Wound) == 1, "124 advances one original tick " + string.Join("/", order));
                 SameTime(firstTick + .8, Next(course), "124 skips the advanced tick's original slot");
-                SameTime(previous + .6, End(course), "128 extends the independent end deadline");
+                SameTime(previous, End(course), "128 preserves the original deadline");
+                Check(Extended(course), "128 queues one tick separately from the advanced tick");
+            }
+
+            Reset(Item, Clot);
+            target = Target();
+            ApplySlow(target);
+            target.StatusEffects.ApplyBleed(.55f, .8f, 7, Wound);
+            course = Course(target, Wound);
+            double queuedAt = Next(course);
+            var queuedGate = new Gate();
+            using (target.BindDamageGate(queuedGate))
+            {
+                Melee();
+                Inflict(target, 10);
+                Check(queuedGate.Ticks(Wound) == 0, "124 leaves the bonus tick at its original cadence");
+                yield return new WaitForSeconds(.86f);
+                Check(queuedGate.Ticks(Wound) == 1, "the queued bonus ticks once even without an ordinary scheduled tick");
+                Check(Math.Abs(queuedAt - queuedGate.Hits.Last().time) < .04, "the 128 bonus arrives at the next original deadline");
             }
 
             Reset(Item);
@@ -242,7 +260,7 @@ namespace NecrocisEditor
             double start = End(course);
             Melee();
             Check(Extended(course), "first qualifying Q after fresh Continue extends the wound");
-            SameTime(start + .6, End(course), "restored 128 retains its 0.6s value");
+            SameTime(start, End(course), "restored 128 preserves the base deadline");
             yield return null;
         }
 
@@ -313,7 +331,8 @@ namespace NecrocisEditor
                                 double hitTime = gate.Hits.Single(hit => hit.source.EffectId.EndsWith("basic/melee", StringComparison.Ordinal)).time;
                                 Check(gate.Ticks(source) == 0, "real Q never adds an immediate bleed tick");
                                 SameTime(firstTick, Next(Course(target, source)), "real Q preserves the 0.8s schedule");
-                                SameTime(hitTime + (equipped ? 3.8 : 3.2), End(Course(target, source)), "real Q applies only the expected expiry shift");
+                                SameTime(hitTime + 3.2, End(Course(target, source)), "real Q refreshes ordinary duration");
+                                Check(Extended(Course(target, source)) == equipped, "real Q queues its bonus only with 128");
                             }
                             if (frame == 262)
                             {
@@ -370,7 +389,7 @@ namespace NecrocisEditor
         private static object Course(EnemyController target, HealthEffectSource source) => Call(Get<object>(target.StatusEffects, "bleed"), "Find", source);
         private static double End(object course) => Get<double>(course, "End");
         private static double Next(object course) => Get<double>(course, "Next");
-        private static bool Extended(object course) => Get<double>(course, "durationExtension") > 0;
+        private static bool Extended(object course) => (bool)course.GetType().GetProperty("HasAddedTick", Fields).GetValue(course);
         private static void SameTime(double expected, double actual, string label)
             => Check(Math.Abs(expected - actual) < .002, $"{label} expected={expected:F3} actual={actual:F3}");
 

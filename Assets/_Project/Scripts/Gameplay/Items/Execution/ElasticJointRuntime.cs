@@ -5,20 +5,18 @@ namespace Necrocis
 {
     internal sealed class ElasticJointRuntime
     {
-        internal const float MoveSpeedBonus = .55f;
-        private const double RequiredWalking = .5;
-        private const double Duration = .7;
+        internal const float MoveSpeedBonus = 2f;
+        private const double Duration = 1;
         private const double Cooldown = 2.5;
         private static readonly float TurnDot = Mathf.Cos(100f * Mathf.Deg2Rad);
 
-        private double walkingSeconds;
         private Vector3 previousDirection;
         private double buffUntil = double.NegativeInfinity;
         private double readyAt = double.NegativeInfinity;
 
         internal bool IsActive(double now) => now < buffUntil;
 
-        internal bool ObserveStep(Vector3 direction, double stepSeconds, double now)
+        internal bool ObserveStep(Vector3 direction, double now)
         {
             if (direction == Vector3.zero)
             {
@@ -26,10 +24,9 @@ namespace Necrocis
                 return false;
             }
 
-            bool triggered = now >= readyAt && walkingSeconds >= RequiredWalking - .000001
+            bool triggered = now >= readyAt && previousDirection != Vector3.zero
                 && Vector3.Dot(previousDirection, direction) <= TurnDot + .00001f;
             previousDirection = direction;
-            walkingSeconds = Math.Min(RequiredWalking, walkingSeconds + stepSeconds);
             if (!triggered) return false;
 
             buffUntil = now + Duration;
@@ -39,7 +36,6 @@ namespace Necrocis
 
         internal void BreakWalk()
         {
-            walkingSeconds = 0;
             previousDirection = Vector3.zero;
         }
 

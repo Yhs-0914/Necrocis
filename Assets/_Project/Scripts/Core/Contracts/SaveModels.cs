@@ -87,9 +87,8 @@ namespace Necrocis
         public double afterimageFiberCooldownRemaining;
         public double elasticJointBuffRemaining;
         public double elasticJointCooldownRemaining;
-        public double escapeVeinBuffRemaining;
-        public double escapeVeinCooldownRemaining;
-        public double infectiousMucusCooldownRemaining;
+        public double steadyStepBuffRemaining;
+        public double steadyStepCooldownRemaining;
         public int serumLeechKillProgress;
         public double serumLeechPauseRemaining;
         public double coldBloomCooldownRemaining;

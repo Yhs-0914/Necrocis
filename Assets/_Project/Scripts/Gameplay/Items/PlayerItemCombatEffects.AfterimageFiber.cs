@@ -14,24 +14,20 @@ namespace Necrocis
             if (ReferenceEquals(next, afterimageFiberOwner)) return;
             if (afterimageFiberOwner != null)
             {
-                afterimageFiberOwner.OrdinaryDashCompleted -= Timed.afterimageFiber.CompleteDash;
+                afterimageFiberOwner.OrdinaryDashStarted -= ArmAfterimageFiber;
                 Timed.afterimageFiber.Clear();
             }
             afterimageFiberOwner = next;
-            if (next != null) next.OrdinaryDashCompleted += Timed.afterimageFiber.CompleteDash;
+            if (next != null) next.OrdinaryDashStarted += ArmAfterimageFiber;
         }
+
+        private void ArmAfterimageFiber(Vector3 origin, double now) => Timed.afterimageFiber.StartDash(now);
 
         public void NotifyDirectBasicHit(EnemyController enemy, uint generation, DamageResult hit)
         {
             if (afterimageFiberOwner == null || afterimageFiberOwner.IsDead || playerStats == null) return;
-            Timed.afterimageFiber.AcceptHit(new EnemyHitLife(enemy, generation), hit,
+            Timed.afterimageFiber.AcceptHit(this, afterimageFiberOwner, new EnemyHitLife(enemy, generation), hit,
                 playerStats.AttackPower, Time.timeAsDouble);
-        }
-
-        private void UpdateAfterimageFiber()
-        {
-            if (afterimageFiberOwner != null)
-                Timed.afterimageFiber.Update(this, afterimageFiberOwner, Time.timeAsDouble);
         }
     }
 }

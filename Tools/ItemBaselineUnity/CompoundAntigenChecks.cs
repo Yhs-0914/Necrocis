@@ -47,7 +47,7 @@ namespace NecrocisEditor
             Setup(owner);
             Clear();
             var entry = inv.ItemEntries.Single(item => item.ItemId == Item);
-            Check(inv.ItemEntries.Count == 108 && entry.Icon != null
+            Check(inv.ItemEntries.Count == 105 && entry.Icon != null
                 && entry.Icon == Resources.Load<Sprite>("ItemIcons/" + Item), "Hub registers 125 and uses its own sprite");
             Check(entry.CardDescription.Contains("2종") && entry.CardDescription.Contains("+22%")
                 && entry.Description.Contains("6초") && entry.Description.Contains("최대 2명"), "card and full text match the contract");
@@ -203,8 +203,7 @@ namespace NecrocisEditor
                 && Offered(new[] { PlayerItemIds.InfectionTransferenceId }, JobType.Warrior)
                 && Offered(new[] { PlayerItemIds.TentacleColonyId }, JobType.Archer),
                 "112 field slow, 078 kill poison and tentacle colony slow are eligible sources");
-            Check(!Offered(new[] { PlayerItemIds.InfectiousMucusId, Nerve }, JobType.Mage)
-                && !Offered(new[] { Item, Nerve }, JobType.Warrior), "121 poison transfer is not an independent source and 125 is unique");
+            Check(!Offered(new[] { Item, Nerve }, JobType.Warrior), "125 is unique");
             Check(CampaignRewardRules.ChooseStarterOffers(new[] { Item }, null, 7, JobType.Archer).Count == 0,
                 "actual starter rule does not offer 125 to a fresh run");
             Check(CampaignRewardRules.RefreshOffers(new[] { Item }, catalog, null, null, 7, JobType.Warrior).All(id => id != Item)

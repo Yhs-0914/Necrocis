@@ -90,8 +90,6 @@ namespace Necrocis
             if (string.Equals(itemId, PlayerItemIds.TwinStepId, StringComparison.OrdinalIgnoreCase)
                 && itemManager != null && !itemManager.ContainsItem(itemId))
                 timed?.twinStep.Clear();
-            if (string.Equals(itemId, PlayerItemIds.InfectiousMucusId, StringComparison.OrdinalIgnoreCase))
-                killState.infectiousMucus.Clear();
             if (string.Equals(itemId, PlayerItemIds.SerumLeechId, StringComparison.OrdinalIgnoreCase))
                 killState.serumLeech.Clear();
             if (string.Equals(itemId, PlayerItemIds.ColdBloomId, StringComparison.OrdinalIgnoreCase))
@@ -102,8 +100,6 @@ namespace Necrocis
                 clotDisruptor.Clear();
             if (string.Equals(itemId, PlayerItemIds.CompoundAntigenId, StringComparison.OrdinalIgnoreCase))
                 compoundAntigen.Clear();
-            if (string.Equals(itemId, PlayerItemIds.AcidSealId, StringComparison.OrdinalIgnoreCase))
-                acidSeal?.Clear();
             if (string.Equals(itemId, PlayerItemIds.NerveWickId, StringComparison.OrdinalIgnoreCase))
                 nerveWick?.Clear();
             if (string.Equals(itemId, PlayerItemIds.SlowCoagulumId, StringComparison.OrdinalIgnoreCase))

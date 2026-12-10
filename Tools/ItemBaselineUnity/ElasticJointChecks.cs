@@ -49,9 +49,9 @@ namespace NecrocisEditor
             Reset();
             Vector3 origin = owner.transform.position;
             var entry = inv.ItemEntries.Single(item => item.ItemId == Joint);
-            Check(inv.ItemEntries.Count == 108, "Hub contains 108 items");
+            Check(inv.ItemEntries.Count == 105, "Hub contains 105 items");
             Check(entry.Icon != null && entry.Icon == Resources.Load<Sprite>("ItemIcons/" + Joint), "114 uses the original catalog sprite");
-            Check(entry.CardDescription.Contains("100°") && entry.CardDescription.Contains("+0.55"), "114 card matches the trigger and bonus");
+            Check(entry.CardDescription.Contains("100°") && entry.CardDescription.Contains("+2"), "114 card matches the trigger and bonus");
             var items = inv.ItemEntries.Select(item => item.ItemId).ToArray();
             Check(CampaignRewardRules.Role(Joint) == CampaignRewardRole.Utility
                 && CampaignRewardRules.ChooseOffers(items, null, Joint, 7).Contains(Joint)
@@ -69,9 +69,10 @@ namespace NecrocisEditor
                 CheckBoundaries();
                 owner.SpawnAt(origin);
                 float baseSpeed = owner.MoveSpeed;
-                yield return Hold(keyboard, Key.RightArrow, .34f);
+                yield return Hold(keyboard, Key.RightArrow, .08f);
                 yield return Hold(keyboard, Key.LeftArrow, .10f);
-                Equal(baseSpeed, owner.MoveSpeed, "turn before 0.5s does not trigger");
+                Equal(baseSpeed + 2f, owner.MoveSpeed, "turn after a short walk immediately triggers");
+                Reset(Joint);
                 yield return Rest(keyboard);
 
                 yield return Hold(keyboard, Key.RightArrow, .57f);
@@ -80,21 +81,21 @@ namespace NecrocisEditor
                 Keys(keyboard, Key.DownArrow, Key.LeftArrow);
                 double limit = Time.timeAsDouble + .16;
                 while (State().elasticJointCooldownRemaining == 0 && Time.timeAsDouble < limit) yield return null;
-                Equal(baseSpeed + .55f, owner.MoveSpeed, "native 135-degree turn adds 0.55");
+                Equal(baseSpeed + 2f, owner.MoveSpeed, "native 135-degree turn adds 2");
                 var started = State();
-                Check(started.elasticJointBuffRemaining > .66 && started.elasticJointBuffRemaining <= .72
-                    && started.elasticJointCooldownRemaining > 2.46, "trigger starts 0.7s duration and 2.5s cooldown");
+                Check(started.elasticJointBuffRemaining > .96 && started.elasticJointBuffRemaining <= 1.02
+                    && started.elasticJointCooldownRemaining > 2.46, "trigger starts 1s duration and 2.5s cooldown");
                 Vector3 before = owner.transform.position;
                 double time = Time.fixedTimeAsDouble;
                 for (int i = 0; i < 8; i++) yield return new WaitForFixedUpdate();
                 Vector3 moved = owner.transform.position - before;
                 moved.y = 0;
-                Check(Mathf.Abs(moved.magnitude / (float)(Time.fixedTimeAsDouble - time) - (baseSpeed + .55f)) < .07f,
+                Check(Mathf.Abs(moved.magnitude / (float)(Time.fixedTimeAsDouble - time) - (baseSpeed + 2f)) < .07f,
                     "actual motor displacement uses the boosted walking speed");
                 yield return Hold(keyboard, Key.RightArrow, .1f);
                 Check(State().elasticJointCooldownRemaining < started.elasticJointCooldownRemaining - .15,
                     "reversing during cooldown does not refresh it");
-                yield return new WaitForSeconds(.5f);
+                yield return new WaitForSeconds(.83f);
                 Equal(baseSpeed, owner.MoveSpeed, "speed returns to base at expiry");
 
                 Reset(Joint);
@@ -111,6 +112,7 @@ namespace NecrocisEditor
                     var wall = new BlockingSurface();
                     PlayerWorldBindings.ResolveSurface = () => wall;
                     yield return Hold(keyboard, Key.RightArrow, .6f);
+                    yield return Rest(keyboard);
                 }
                 finally { PlayerWorldBindings.ResolveSurface = originalSurface; }
                 yield return Hold(keyboard, Key.LeftArrow, .09f);
@@ -130,15 +132,15 @@ namespace NecrocisEditor
                     yield return new WaitForSeconds(2.1f);
                     owner.SpawnAt(origin);
                     yield return Turn(keyboard);
-                    Equal(baseSpeed + .55f, owner.MoveSpeed, "114 triggers before the combination dash");
+                    Equal(baseSpeed + 2f, owner.MoveSpeed, "114 triggers before the combination dash");
                     var slowed = Enemy(owner.transform.position + Vector3.forward * 2f);
                     yield return Dash(keyboard);
-                    Equal(baseSpeed + 3.55f, owner.MoveSpeed, "111 and 114 walking bonuses add");
+                    Equal(baseSpeed + 5f, owner.MoveSpeed, "111 and 114 walking bonuses add");
                     Equal(7.5f, slowed.Stats.MoveSpeed, "112 still slows a nearby enemy");
                     var target = Enemy(owner.transform.position + Vector3.forward * 3f);
                     Inflict(target, 20);
                     yield return new WaitForSeconds(.16f);
-                    Equal(968, target.Stats.CurrentHealth, "113 adds 60% attack power damage alongside 114");
+                    Equal(970, target.Stats.CurrentHealth, "113 adds 50% attack power damage alongside 114");
                 }
 
                 Reset(Joint, Sole, Mucus, Fiber);
@@ -162,7 +164,7 @@ namespace NecrocisEditor
                 Check(Math.Abs(restored.elasticJointBuffRemaining - saved.elasticJointBuffRemaining) < .04
                     && Math.Abs(restored.elasticJointCooldownRemaining - saved.elasticJointCooldownRemaining) < .04,
                     "save restores both remaining timers");
-                Equal(baseSpeed + .55f, owner.MoveSpeed, "same-process restore reapplies active bonus");
+                Equal(baseSpeed + 2f, owner.MoveSpeed, "same-process restore reapplies active bonus");
                 Keys(keyboard);
             }
             finally { ReleaseKeyboard(keyboard, original, settings); }
@@ -171,13 +173,13 @@ namespace NecrocisEditor
         private static void CheckBoundaries()
         {
             var type = typeof(PlayerController).Assembly.GetType("Necrocis.ElasticJointRuntime", true);
-            foreach (var sample in new (int steps, float angle, bool expected)[] { (24, 100f, false), (25, 99.9f, false), (25, 100f, true) })
+            foreach (var sample in new (int steps, float angle, bool expected)[] { (0, 180f, false), (1, 99.9f, false), (1, 100f, true) })
             {
                 object runtime = Activator.CreateInstance(type, true);
-                for (int i = 0; i < sample.steps; i++) Call(runtime, "ObserveStep", Vector3.right, .02, .02 * i);
+                for (int i = 0; i < sample.steps; i++) Call(runtime, "ObserveStep", Vector3.right, .02 * i);
                 var direction = Quaternion.Euler(0, sample.angle, 0) * Vector3.right;
-                bool triggered = (bool)Call(runtime, "ObserveStep", direction, .02, .02 * sample.steps);
-                Check(triggered == sample.expected, $"walking boundary {sample.steps * .02:F2}s and {sample.angle:F1} degrees");
+                bool triggered = (bool)Call(runtime, "ObserveStep", direction, .02 * sample.steps);
+                Check(triggered == sample.expected, $"{sample.steps} preceding steps and a {sample.angle:F1} degree turn");
             }
         }
 
@@ -190,10 +192,10 @@ namespace NecrocisEditor
             var keyboard = AddKeyboard(out var original, out var settings);
             try
             {
-                float baseSpeed = owner.MoveSpeed - (State().elasticJointBuffRemaining > 0 ? .55f : 0);
+                float baseSpeed = owner.MoveSpeed - (State().elasticJointBuffRemaining > 0 ? 2f : 0);
                 yield return new WaitForSeconds((float)remaining + .1f);
                 yield return Turn(keyboard);
-                Equal(baseSpeed + .55f, owner.MoveSpeed, "114 can trigger again after continuing");
+                Equal(baseSpeed + 2f, owner.MoveSpeed, "114 can trigger again after continuing");
             }
             finally { ReleaseKeyboard(keyboard, original, settings); }
         }
@@ -228,13 +230,13 @@ namespace NecrocisEditor
                 for (int frame = 0; frame < 88; frame++)
                 {
                     if (frame == 4) Keys(keyboard, Key.RightArrow);
-                    if (frame == 38) Keys(keyboard, Key.LeftArrow);
-                    if (frame == 72) Keys(keyboard);
+                    if (frame == 12) Keys(keyboard, Key.LeftArrow);
+                    if (frame == 30) Keys(keyboard);
                     yield return null;
                     yield return new WaitForEndOfFrame();
-                    if (frame >= 38 && !observed && State().elasticJointBuffRemaining > 0)
+                    if (frame >= 12 && !observed && State().elasticJointBuffRemaining > 0)
                     {
-                        Equal(baseSpeed + .55f, owner.MoveSpeed, "real direction reversal grants +0.55 on Intestine terrain");
+                        Equal(baseSpeed + 2f, owner.MoveSpeed, "real direction reversal grants +2 on Intestine terrain");
                         observed = true;
                     }
                     if (frame % 2 != 0) continue;

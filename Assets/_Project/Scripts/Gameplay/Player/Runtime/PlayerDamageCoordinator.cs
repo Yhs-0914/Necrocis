@@ -66,14 +66,10 @@ namespace Necrocis
             effects?.SyncCombatRecovery(); // Settle due combat healing against the pre-hit HP.
             EnemyController attacker = request.Source;
             Vector3 sourcePosition = attacker != null ? attacker.transform.position : transform.position - Vector3.forward;
-            float amount = effects != null ? effects.ProcessIncomingDamage(request) : request.Amount;
+            float amount = effects != null ? effects.ProcessIncomingDamage(request.Amount) : request.Amount;
             if (amount <= 0f) return new DamageResult(true, 0f, DamageBlockReason.Absorbed);
             ItemDamageReflection reflection = effects != null ? effects.CaptureDamageReflection() : default;
             DamageResult result = ApplyFinalDamage(amount, request.EffectSource, sourcePosition, true);
-            // Use committed loss, not pending fractional damage or HP changed by later callbacks.
-            if (result.HpApplied > 0f && !result.Died
-                && request.Kind is EnemyDamageKind.DirectCombat or EnemyDamageKind.Periodic)
-                effects?.NotifyEscapeVeinDamage();
             // Resolve the request again: callbacks may have recycled the attacker into a new life.
             if (result.HitAccepted) reflection.Apply(result.HpApplied, request.Source);
             return result;

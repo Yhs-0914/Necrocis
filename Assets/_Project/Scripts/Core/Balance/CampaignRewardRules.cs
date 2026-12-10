@@ -35,7 +35,7 @@ namespace Necrocis
         private static readonly HashSet<string> survival = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
         { "exoskeleton", "platelet_membrane", "recovery_factor", "reflective_skin", "bio_barrier",
           "split_regeneration", "imperfect_regeneration", "blood_contract", "guardian_organ", "vital_cell", "vital_organ",
-          PlayerItemIds.LandingPadId, PlayerItemIds.SteadyStepId, PlayerItemIds.EscapeVeinId, PlayerItemIds.SerumLeechId };
+          PlayerItemIds.LandingPadId, PlayerItemIds.SteadyStepId, PlayerItemIds.SerumLeechId };
         private static readonly HashSet<string> utility = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
         { "homing_cell", "hypertrophy_cell", "piercing_mucus", "pulse_bullet", "vascular_reflection",
           "freezing_nerve", "overclock_nerve", "muscle_spasm", "gluttonous_organ", "tentacle_colony", "elastic_fiber",
@@ -88,9 +88,9 @@ namespace Necrocis
             return result;
         }
 
-        // Retired items remain valid inventory entries when continuing an older run.
+        // Reflux Organ is retired from rewards and can still be owned in older saves.
         public static bool IsRetiredReward(string id) =>
-            string.Equals(id, PlayerItemIds.RefluxOrganId, StringComparison.OrdinalIgnoreCase);
+            PlayerItemIds.IsRemoved(id) || string.Equals(id, PlayerItemIds.RefluxOrganId, StringComparison.OrdinalIgnoreCase);
 
         private static IEnumerable<string> AvailableRewards(IEnumerable<string> catalog, IEnumerable<string> owned, JobType job)
         {

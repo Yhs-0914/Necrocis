@@ -208,11 +208,11 @@ namespace Necrocis
                 new Color(.96f, .42f, .24f, .85f), 8, 2, .21f, true, .85f);
         }
 
-        internal static void PlayLandingPad(Vector3 position, bool absorbed)
+        internal static void PlayLandingPad(Vector3 position)
         {
-            SpawnImpact(position + Vector3.up * (absorbed ? .62f : .2f), Vector3.zero, absorbed ? 1.25f : 1f,
+            SpawnImpact(position + Vector3.up * .62f, Vector3.zero, 1.25f,
                 new Color(.9f, .99f, 1f, .96f), new Color(.42f, .78f, .93f, .92f),
-                absorbed ? 11 : 8, 2, .26f, true, 0f);
+                11, 2, .26f, true, 0f);
         }
 
         internal static void PlayCornerNerve(Vector3 position, Vector3 direction)
@@ -235,12 +235,6 @@ namespace Necrocis
         {
             SpawnImpact(position + Vector3.up * .26f, Vector3.zero, .94f,
                 new Color(1f, .94f, .76f, .92f), new Color(.8f, .69f, .45f, .88f), 7, 1, .23f, true, 0f);
-        }
-
-        internal static void PlayEscapeVein(Vector3 position)
-        {
-            SpawnImpact(position + Vector3.up * .24f, Vector3.zero, 1.25f,
-                new Color(1f, .46f, .39f, .95f), new Color(.74f, .15f, .24f, .89f), 10, 1, .37f, true, 0f);
         }
 
         internal static void PlayFrozenFissure(Vector3 position)

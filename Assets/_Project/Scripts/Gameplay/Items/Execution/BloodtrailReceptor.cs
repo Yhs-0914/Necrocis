@@ -4,7 +4,7 @@ namespace Necrocis
 {
     internal static class BloodtrailReceptor
     {
-        internal const float MoveSpeedBonus = .55f;
+        internal const float MoveSpeedBonus = 2f;
         private const float RangeSquared = 16f;
         private static readonly float MinimumDot = Mathf.Cos(40f * Mathf.Deg2Rad);
 

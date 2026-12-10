@@ -9,7 +9,6 @@ namespace Necrocis
     [DisallowMultipleComponent]
     public sealed class EnemyContactDamage : MonoBehaviour
     {
-        private const float SteadyStepDistanceMultiplier = .75f;
         private EnemyController sourceEnemy;
         private float damage;
         private float knockbackDistance;
@@ -93,19 +92,25 @@ namespace Necrocis
             if (!CombatHitGeometry.BoundsTouchCollider(CombatHitGeometry.EnemyBodyBounds(sourceEnemy), player.HitCollider, skin)) return false;
 
             // Damage callbacks can change movement state. Use the accepted walking step at contact.
-            bool braced = knockbackDistance > 0f && player.IsWalkingForContactKnockback
+            bool canBrace = knockbackDistance > 0f && player.IsWalkingForContactKnockback
                 && !sourceEnemy.IsElite && !sourceEnemy.IsBossEncounter
-                && (sourceEnemy.Balance == null || sourceEnemy.Balance.Current.Tier == MonsterTier.Normal)
-                && player.TryGetComponent(out PlayerItemCombatEffects itemEffects) && itemEffects.HasSteadyStep;
+                && (sourceEnemy.Balance == null || sourceEnemy.Balance.Current.Tier == MonsterTier.Normal);
+            var contact = new EnemyHitLife(sourceEnemy);
             DamageResult result = player.TryTakeDamage(sourceEnemy.CreateContactDamage(damage));
             if (!result.HitAccepted || result.HpBlock == DamageBlockReason.Absorbed || player.IsDead)
             {
                 return false;
             }
 
-            if (ApplyKnockback(player, braced ? knockbackDistance * SteadyStepDistanceMultiplier : knockbackDistance)
-                && braced && result.HpApplied > 0f)
-                CombatVfx.PlaySteadyStep(player.MotorPosition);
+            if (player.TryGetComponent(out PlayerItemCombatEffects itemEffects))
+            {
+                if (canBrace && result.IsUnblockedHit && itemEffects.TryGuardSteadyStep(contact))
+                    return true;
+                // Overlap callbacks from the same guarded impact can repeat during hit protection.
+                if (result.HpBlock == DamageBlockReason.Invincible && itemEffects.GuardsRepeatedSteadyStepContact(contact.Enemy))
+                    return true;
+            }
+            ApplyKnockback(player, knockbackDistance);
             return true;
         }
 

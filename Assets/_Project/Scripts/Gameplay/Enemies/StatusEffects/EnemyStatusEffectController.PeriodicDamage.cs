@@ -13,21 +13,22 @@ namespace Necrocis
     {
         public HealthEffectSource Source;
         public StatusItemAcquisition Owner;
-        public StatusItemAcquisition TransferOwner;
         public double End, Next;
         public double Interval;
         public float Damage;
         // A decimal interval such as 0.8 may miss its fifth deadline by a few double ULPs.
         internal const double DeadlineTolerance = 1e-8;
-        public bool HasScheduledTick => Next <= End + DeadlineTolerance;
-        public bool Valid => Owner?.Retired != true && TransferOwner?.Retired != true;
-        public bool OwnsRemainder => Owner == null || TransferOwner != null;
+        internal bool HasBaseTick => Next <= End + DeadlineTolerance;
+        public bool HasScheduledTick => HasBaseTick || bonusTickPending;
+        public bool Valid => Owner?.Retired != true;
+        public bool OwnsRemainder => Owner == null;
         internal float NextTickDamage => Next <= lockedThrough ? lockedDamage : Damage;
-        internal bool HasDurationExtension => durationExtension > 0d;
+        internal bool HasAddedTick { get; private set; }
+        internal bool IsActiveAt(double now) => now < End || (bonusTickPending && now < Next);
 
         private double lockedThrough = double.NegativeInfinity;
         private double restartAt = double.NegativeInfinity;
-        private double durationExtension;
+        private bool bonusTickPending;
         private float lockedDamage;
         private double lockedInterval;
 
@@ -35,15 +36,18 @@ namespace Necrocis
         {
             // Another source's tick can synchronously cause a hit before this source's
             // due tick is dispatched. Preserve the amounts already owed at this instant.
+            bool bonusAlreadyDue = bonusTickPending && !HasBaseTick && Next <= now + DeadlineTolerance;
             if (Next <= now + DeadlineTolerance && HasScheduledTick && Next > lockedThrough)
             {
-                lockedThrough = Math.Min(now, End) + DeadlineTolerance;
+                lockedThrough = (bonusAlreadyDue ? Next : Math.Min(now, End)) + DeadlineTolerance;
                 lockedDamage = Damage;
                 lockedInterval = Interval;
             }
-            if (End <= now)
+            if (bonusAlreadyDue) bonusTickPending = false;
+            if (!IsActiveAt(now))
             {
-                durationExtension = 0d;
+                // An overdue queued tick still belongs to the old application until it resolves.
+                if (!bonusTickPending) HasAddedTick = false;
                 if (Next <= lockedThrough) restartAt = now + interval;
                 else Next = now + interval;
                 Damage = damage;
@@ -54,20 +58,20 @@ namespace Necrocis
                 Damage = damage;
                 Interval = interval;
             }
-            // Active renewals carry the same extension without granting another one.
-            End = Math.Max(End, now + duration + durationExtension);
+            End = Math.Max(End, now + duration);
         }
 
-        internal void ExtendDuration(double seconds)
+        internal void AddBonusTick()
         {
-            durationExtension = seconds;
-            End += seconds;
+            HasAddedTick = true;
+            bonusTickPending = true;
         }
 
         public float ClaimTick()
         {
             bool locked = Next <= lockedThrough;
             float amount = NextTickDamage;
+            if (!HasBaseTick) bonusTickPending = false;
             Next += locked ? lockedInterval : Interval;
             if (locked && Next > lockedThrough) Next = Math.Max(Next, restartAt);
             return amount;
@@ -75,10 +79,10 @@ namespace Necrocis
 
         public PeriodicDamageCourse Shift(double offset) => new PeriodicDamageCourse
         {
-            Source = Source, Owner = Owner, TransferOwner = TransferOwner, End = End + offset, Next = Next + offset,
+            Source = Source, Owner = Owner, End = End + offset, Next = Next + offset,
             Interval = Interval, Damage = Damage, lockedThrough = lockedThrough + offset,
             restartAt = restartAt + offset, lockedDamage = lockedDamage, lockedInterval = lockedInterval,
-            durationExtension = durationExtension
+            HasAddedTick = HasAddedTick, bonusTickPending = bonusTickPending
         };
     }
 
@@ -97,7 +101,7 @@ namespace Necrocis
                 {
                     double now = Time.timeAsDouble;
                     foreach (var course in Courses)
-                        if (course.Valid && now < course.End) return true;
+                        if (course.Valid && course.IsActiveAt(now)) return true;
                     return false;
                 }
             }
@@ -112,7 +116,7 @@ namespace Necrocis
             public float DamageFor(HealthEffectSource source)
             {
                 var course = Find(source);
-                return course != null && course.Valid && Time.timeAsDouble < course.End ? course.Damage : 0f;
+                return course != null && course.Valid && course.IsActiveAt(Time.timeAsDouble) ? course.Damage : 0f;
             }
         }
 
@@ -127,14 +131,14 @@ namespace Necrocis
         public float GetPoisonTickDamage(HealthEffectSource source) => poison.DamageFor(source);
         public float GetBleedTickDamage(HealthEffectSource source) => bleed.DamageFor(source);
 
-        internal PeriodicDamageCourse FindExtendableBleed(double now)
+        internal PeriodicDamageCourse FindBleedForBonusTick(double now)
         {
             if (resumeWaitersReserved) return null;
             PeriodicDamageCourse strongest = null;
             double bestRate = 0d;
             foreach (var course in bleed.Courses)
             {
-                if (!course.Valid || course.End <= now || course.HasDurationExtension) continue;
+                if (!course.Valid || !course.IsActiveAt(now) || course.HasAddedTick) continue;
                 double rate = course.Damage / course.Interval;
                 if (strongest == null || rate > bestRate || (rate == bestRate && course.Next < strongest.Next))
                 {
@@ -145,11 +149,11 @@ namespace Necrocis
             return strongest;
         }
 
-        internal bool TryExtendBleed(PeriodicDamageCourse course, double now, double seconds)
+        internal bool TryAddBleedTick(PeriodicDamageCourse course, double now)
         {
             if (enemy == null || enemy.IsDead || enemy.IsRetiringLifetime || resumeWaitersReserved
-                || !course.Valid || course.End <= now || course.HasDurationExtension || !bleed.Courses.Contains(course)) return false;
-            course.ExtendDuration(seconds);
+                || !course.Valid || !course.IsActiveAt(now) || course.HasAddedTick || !bleed.Courses.Contains(course)) return false;
+            course.AddBonusTick();
             return true;
         }
 
@@ -159,7 +163,7 @@ namespace Necrocis
             PeriodicDamageCourse strongest = null;
             foreach (var course in bleed.Courses)
             {
-                if (!course.Valid || !course.HasScheduledTick || course.End <= now
+                if (!course.Valid || !course.HasBaseTick || course.End <= now
                     || course.Next <= now + PeriodicDamageCourse.DeadlineTolerance) continue;
                 if (strongest == null || course.NextTickDamage > strongest.NextTickDamage
                     || (course.NextTickDamage == strongest.NextTickDamage && course.Next < strongest.Next))
@@ -171,7 +175,7 @@ namespace Necrocis
         internal bool TryAdvanceBleedTick(PeriodicDamageCourse course, double due, double now, out DamageResult hit)
         {
             hit = default;
-            if (enemy == null || enemy.IsDead || resumeWaitersReserved || !course.Valid || !course.HasScheduledTick
+            if (enemy == null || enemy.IsDead || resumeWaitersReserved || !course.Valid || !course.HasBaseTick
                 || course.Next != due || due <= now + PeriodicDamageCourse.DeadlineTolerance
                 || !bleed.Courses.Contains(course)) return false;
 
@@ -181,39 +185,6 @@ namespace Necrocis
             if (enemy != null && enemy.SpawnGeneration == generation && !enemy.IsDead
                 && hit.IsUnblockedHit && course.Valid)
                 statusVisualOverlay?.PulseBleed();
-            return true;
-        }
-
-        internal bool TryGetTransferablePoison(out PeriodicDamageCourse strongest)
-        {
-            strongest = null;
-            double bestRate = 0;
-            foreach (var course in poison.Courses)
-            {
-                // The scheduler claims a tick before applying it, including a lethal tick.
-                if (!course.Valid || course.TransferOwner != null || !course.HasScheduledTick) continue;
-                double rate = course.Damage / course.Interval;
-                if (rate < bestRate || (rate == bestRate && strongest != null && course.Next >= strongest.Next)) continue;
-                bestRate = rate;
-                strongest = course;
-            }
-            return strongest != null;
-        }
-
-        internal bool CanReceiveTransferredPoison => isActiveAndEnabled && enemy != null && !enemy.IsDead
-            && !resumeWaitersReserved && !poison.IsActive && !poison.Courses.Exists(course => course.Valid && course.HasScheduledTick);
-
-        internal bool TryReceiveTransferredPoison(PeriodicDamageCourse donor, StatusItemAcquisition acquisition)
-        {
-            if (!CanReceiveTransferredPoison || !donor.Valid || acquisition.Retired) return false;
-            var transfer = donor.Shift(0);
-            transfer.TransferOwner = acquisition;
-            // Keep the donor's deadlines and tick payload, but start a separate HP remainder on the recipient.
-            transfer.Source = HealthEffectSource.ForOwner(acquisition, "transferred-poison");
-            RemoveDot(PeriodicStatus.Poison, transfer.Source);
-            poison.Courses.Add(transfer);
-            StartDotClock(poison);
-            RefreshStatusVisuals();
             return true;
         }
 
@@ -316,7 +287,7 @@ namespace Necrocis
                 for (int i = state.Courses.Count - 1; i >= 0; i--)
                 {
                     var course = state.Courses[i];
-                    if (course.Valid && now < course.End) continue;
+                    if (course.Valid && course.IsActiveAt(now)) continue;
                     state.Courses.RemoveAt(i);
                     if (course.OwnsRemainder) enemy.Stats?.RemoveHealthEffectSource(course.Source);
                     RefreshStatusVisuals();
@@ -349,8 +320,7 @@ namespace Necrocis
             double now = Time.timeAsDouble;
             var saved = new List<PeriodicDamageCourse>(state.Courses.Count);
             foreach (var course in state.Courses)
-                // A retired transfer can still have a fraction in the suspended HP ledger.
-                if (course.Valid || course.TransferOwner != null) saved.Add(course.Shift(-now));
+                if (course.Valid) saved.Add(course.Shift(-now));
             return saved.ToArray();
         }
 
@@ -358,7 +328,7 @@ namespace Necrocis
         {
             if (saved == null) return;
             foreach (var course in saved)
-                if (course.Valid || course.TransferOwner != null)
+                if (course.Valid)
                     state.Courses.Add(course.Shift(Time.timeAsDouble));
         }
 

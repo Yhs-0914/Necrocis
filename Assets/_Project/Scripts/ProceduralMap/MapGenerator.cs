@@ -413,10 +413,10 @@ namespace ProceduralMap
             Vector2 halfCell = new Vector2(Mathf.Abs(axisX.x) + Mathf.Abs(axisZ.x),
                 Mathf.Abs(axisX.z) + Mathf.Abs(axisZ.z)) * .5f;
             Vector2 combined = halfCell + halfExtents;
-            int minX = Mathf.Max(0, Mathf.Min(a.x, b.x));
-            int maxX = Mathf.Min(gridData.Width - 1, Mathf.Max(a.x, b.x));
-            int minZ = Mathf.Max(0, Mathf.Min(a.y, b.y));
-            int maxZ = Mathf.Min(gridData.Height - 1, Mathf.Max(a.y, b.y));
+            int minX = Mathf.Min(a.x, b.x);
+            int maxX = Mathf.Max(a.x, b.x);
+            int minZ = Mathf.Min(a.y, b.y);
+            int maxZ = Mathf.Max(a.y, b.y);
             for (int x = minX; x <= maxX; x++)
             for (int z = minZ; z <= maxZ; z++)
             {
@@ -431,7 +431,9 @@ namespace ProceduralMap
 
         private bool IsSolidWallCell(int x, int z, int height)
         {
+            if (!gridData.IsInside(x, z)) return true;
             MapCell cell = gridData.GetCell(x, z);
+            if (cell.IsVoid && !cell.HasCliff) return true;
             if (IsRaisedSolidFloor(x, z, height)) return true;
             if (!cell.HasCliff) return false;
             // A generated cliff counts from its lower side, where it fronts a solid raised floor.

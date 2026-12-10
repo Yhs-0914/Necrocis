@@ -54,10 +54,10 @@ namespace NecrocisEditor
             Reset();
             Vector3 origin = new Vector3(120, owner.transform.position.y, 120);
             var entry = inv.ItemEntries.Single(item => item.ItemId == Receptor);
-            Check(inv.ItemEntries.Count == 108, "Hub contains 108 items");
+            Check(inv.ItemEntries.Count == 105, "Hub contains 105 items");
             Check(entry.Icon != null && entry.Icon == Resources.Load<Sprite>("ItemIcons/" + Receptor), "123 uses its catalog sprite");
             Check(entry.CardDescription.Contains("4m") && entry.CardDescription.Contains("40°")
-                && entry.CardDescription.Contains("+0.55"), "123 card includes its range, cone and speed");
+                && entry.CardDescription.Contains("+2"), "123 card includes its range, cone and speed");
             string[] catalog = inv.ItemEntries.Select(item => item.ItemId).ToArray();
             Check(CampaignRewardRules.Role(Receptor) == CampaignRewardRole.Utility
                 && CampaignRewardRules.ChooseOffers(catalog, null, Receptor, 3).Contains(Receptor)
@@ -84,7 +84,7 @@ namespace NecrocisEditor
                 Inflict(target, 10);
                 Check(target.StatusEffects.IsBleeding, "actual player W applies the owned 029 bleed");
                 Equal(10, owner.MoveSpeed, "stationary player has no bonus");
-                yield return Walk(keyboard, Key.RightArrow, 10.55f, "actual horizontal pursuit");
+                yield return Walk(keyboard, Key.RightArrow, 12f, "actual horizontal pursuit");
                 yield return Position(keyboard, origin);
                 yield return Walk(keyboard, Key.UpArrow, 10, "sideways walking stays at base");
                 yield return Position(keyboard, origin);
@@ -100,15 +100,15 @@ namespace NecrocisEditor
                 var far = Enemy(origin + Vector3.right * 3.6f);
                 WoundEnemy(far);
                 yield return Position(keyboard, origin);
-                yield return Walk(keyboard, Key.RightArrow, 10.55f, "closer healthy enemy is ignored");
+                yield return Walk(keyboard, Key.RightArrow, 12f, "closer healthy enemy is ignored");
                 yield return Position(keyboard, origin);
                 WoundEnemy(near);
                 yield return Walk(keyboard, Key.RightArrow, 10, "closer bleeding target is chosen even when its direction fails", 2);
                 for (int i = 0; i < 6; i++) yield return new WaitForFixedUpdate();
-                Equal(10.55f, owner.MoveSpeed, "continuing straight retargets as the forward enemy becomes closer");
+                Equal(12f, owner.MoveSpeed, "continuing straight retargets as the forward enemy becomes closer");
                 yield return Position(keyboard, origin);
                 Check(near.TryTakeDamage(1000, Wound).Died, "nearer target dies through actual damage");
-                yield return Walk(keyboard, Key.RightArrow, 10.55f, "dead nearer enemy releases selection to next bleeding enemy");
+                yield return Walk(keyboard, Key.RightArrow, 12f, "dead nearer enemy releases selection to next bleeding enemy");
                 Keys(keyboard);
                 far.gameObject.SetActive(false);
                 yield return Position(keyboard, origin);
@@ -120,7 +120,7 @@ namespace NecrocisEditor
                 WoundEnemy(target, .26f);
                 Keys(keyboard, Key.RightArrow);
                 for (int i = 0; i < 4; i++) yield return new WaitForFixedUpdate();
-                Equal(10.55f, owner.MoveSpeed, "short bleed still grants the full bonus");
+                Equal(12f, owner.MoveSpeed, "short bleed still grants the full bonus");
                 while (target.StatusEffects.IsBleeding) yield return null;
                 yield return new WaitForFixedUpdate();
                 Equal(10, owner.MoveSpeed, "expiration removes the chase bonus while input stays held");
@@ -132,8 +132,8 @@ namespace NecrocisEditor
                 yield return Position(keyboard, origin);
                 Keys(keyboard, Key.RightArrow, Key.UpArrow);
                 for (int i = 0; i < 4; i++) yield return new WaitForFixedUpdate();
-                Equal(10.55f, owner.MoveSpeed, "accepted forward wall slide qualifies even when diagonal input was 45 degrees off");
-                yield return MeasureSpeed(10.55f / Mathf.Sqrt(2), "bonus follows the actual forward slide");
+                Equal(12f, owner.MoveSpeed, "accepted forward wall slide qualifies even when diagonal input was 45 degrees off");
+                yield return MeasureSpeed(12f / Mathf.Sqrt(2), "bonus follows the actual forward slide");
 
                 Reset(Receptor);
                 target = Enemy(origin + new Vector3(2.35f, 0, 2.35f));
@@ -181,14 +181,14 @@ namespace NecrocisEditor
                     Equal(10, owner.MoveSpeed, "dash has no 123 walking modifier");
                     while (Get<bool>(owner, "isDashing")) yield return null;
                     Equal(13, owner.MoveSpeed, "111 remains after ordinary dash");
-                    yield return Walk(keyboard, Key.RightArrow, 13.55f, "111 and 123 add after native dash in " + string.Join("/", order));
+                    yield return Walk(keyboard, Key.RightArrow, 15f, "111 and 123 add after native dash in " + string.Join("/", order));
                 }
 
                 Reset(Receptor, Bleed);
                 target = Enemy(origin + Vector3.right * 3.7f);
                 WoundEnemy(target, 8);
                 yield return Position(keyboard, origin);
-                yield return Walk(keyboard, Key.RightArrow, 10.55f, "eligible before F8 and save");
+                yield return Walk(keyboard, Key.RightArrow, 12f, "eligible before F8 and save");
                 Check(SaveService.TrySaveActiveRun(out _), "save 123 and 029 to the real Normal slot");
                 var panel = owner.GetComponent<PlayerItemTestPanel>();
                 Call(panel, "ShowPanel");
@@ -205,7 +205,7 @@ namespace NecrocisEditor
                 Equal(10, owner.MoveSpeed, "restored ownership does not create stale movement bonus");
                 if (target != null) target.gameObject.SetActive(false);
                 WoundEnemy(Enemy(origin + Vector3.right * 3.7f));
-                yield return Walk(keyboard, Key.RightArrow, 10.55f, "a fresh qualifying step works after restoration");
+                yield return Walk(keyboard, Key.RightArrow, 12f, "a fresh qualifying step works after restoration");
             }
             finally
             {
@@ -229,7 +229,7 @@ namespace NecrocisEditor
                 yield return Position(keyboard, origin);
                 Equal(10, owner.MoveSpeed, "fresh Continue has base speed when idle");
                 Inflict(foe, 10);
-                yield return Walk(keyboard, Key.RightArrow, 10.55f, "fresh Continue measures real pursuit with restored items");
+                yield return Walk(keyboard, Key.RightArrow, 12f, "fresh Continue measures real pursuit with restored items");
             }
             finally
             {
@@ -293,12 +293,12 @@ namespace NecrocisEditor
                         {
                             start = Time.fixedTimeAsDouble;
                             startX = Position().x;
-                            Equal(equipped ? 10.55f : 10f, owner.MoveSpeed, "field keyboard pursuit uses the expected stat");
+                            Equal(equipped ? 12f : 10f, owner.MoveSpeed, "field keyboard pursuit uses the expected stat");
                         }
                         if (frame == 24)
                         {
                             float speed = (Position().x - startX) / (float)(Time.fixedTimeAsDouble - start);
-                            Check(Mathf.Abs(speed - (equipped ? 10.55f : 10f)) < .08f, $"actual Intestine pursuit {speed:F3}m/s, equipped={equipped}");
+                            Check(Mathf.Abs(speed - (equipped ? 12f : 10f)) < .08f, $"actual Intestine pursuit {speed:F3}m/s, equipped={equipped}");
                         }
                         if (frame % 2 != 0) continue;
                         var screen = ScreenCapture.CaptureScreenshotAsTexture();

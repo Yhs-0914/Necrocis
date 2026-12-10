@@ -293,22 +293,19 @@ namespace Necrocis
                 float appliedDamage = itemHit.Damage;
                 var hitLife = new EnemyHitLife(enemy);
                 Vector3 hitPosition = enemy.transform.position;
-                var clot = itemEffects?.PrepareClotDisruptorHit(enemy, attackOrigin - enemy.MovementPosition) ?? default;
-                var seal = itemEffects?.PrepareAcidSealHit(enemy) ?? default;
+                var clot = itemEffects?.PrepareClotDisruptorHit(enemy) ?? default;
                 var wick = itemEffects?.PrepareNerveWickHit(enemy) ?? default;
                 var coagulum = extendedBleed ? default : coagulumCast.Prepare(enemy);
                 var directHit = enemy.TakeItemHit(itemHit, source);
-                itemEffects?.NotifyDirectBasicHit(enemy, hitLife.Generation, directHit);
                 clot.Resolve(directHit);
-                if (!IsCurrentVolley(volley)) return;
-                seal.Resolve(directHit);
                 if (!IsCurrentVolley(volley)) return;
                 extendedBleed |= coagulum.TryResolve(directHit);
                 if (!IsCurrentVolley(volley)) return;
                 if (directHit.IsUnblockedHit) canSwitchTarget = false;
                 itemEffects?.TryApplyPostDamageExecutionInstinct(enemy, appliedDamage, hitLife.Generation);
                 itemEffects?.ApplyCommonOnHitEffects(enemy, appliedDamage, hitPosition, hitLife.Generation, directHit: directHit, wick: wick);
-
+                if (!IsCurrentVolley(volley)) return;
+                itemEffects?.NotifyDirectBasicHit(enemy, hitLife.Generation, directHit);
             }
         }
 
@@ -699,12 +696,11 @@ namespace Necrocis
                 float appliedDamage = itemHit.Damage;
                 var hitLife = new EnemyHitLife(enemy);
                 Vector3 hitPosition = enemy.transform.position;
-                var clot = !auxiliary ? itemEffects?.PrepareClotDisruptorHit(enemy, -forward) ?? default : default;
+                var clot = !auxiliary ? itemEffects?.PrepareClotDisruptorHit(enemy) ?? default : default;
                 var wick = !auxiliary ? itemEffects?.PrepareNerveWickHit(enemy) ?? default : default;
                 var directHit = enemy.TakeItemHit(itemHit, source);
                 if (directHit.IsUnblockedHit) canSwitchTarget = false;
                 if (!IsCurrentVolley(volley)) return;
-                if (!auxiliary) itemEffects?.NotifyDirectBasicHit(enemy, hitLife.Generation, directHit);
                 clot.Resolve(directHit);
                 if (!IsCurrentVolley(volley)) return;
                 itemEffects?.TryApplyPostDamageExecutionInstinct(enemy, appliedDamage, hitLife.Generation);
@@ -720,6 +716,8 @@ namespace Necrocis
                         ItemExplosion.Apply(explosion, hitPosition, enemy, damage.Value, rangedTargetMask, itemEffects,
                             explosionVolleyIsCurrent ??= IsCurrentVolley, volley);
                 }
+                if (!IsCurrentVolley(volley)) return;
+                if (!auxiliary) itemEffects?.NotifyDirectBasicHit(enemy, hitLife.Generation, directHit);
             }
         }
 

@@ -327,7 +327,6 @@ namespace Necrocis
         private readonly FrozenFissureRuntime frozenFissure = new FrozenFissureRuntime();
         private readonly ClotDisruptorRuntime clotDisruptor = new ClotDisruptorRuntime();
         private readonly CompoundAntigenRuntime compoundAntigen = new CompoundAntigenRuntime();
-        private AcidSealRuntime acidSeal;
         private NerveWickRuntime nerveWick;
         private readonly SlowCoagulumRuntime slowCoagulum = new SlowCoagulumRuntime();
         private PlayerItemManager itemManager;
@@ -461,7 +460,6 @@ namespace Necrocis
             frozenFissure.Clear();
             clotDisruptor.Clear();
             compoundAntigen.Clear();
-            acidSeal?.Clear();
             nerveWick?.Clear();
             slowCoagulum.Clear();
             timed?.decayRuntime.Observe(Time.timeAsDouble, double.NegativeInfinity);
@@ -471,14 +469,13 @@ namespace Necrocis
             TrackFrictionMucus(false);
             TrackAfterimageFiber(false);
             TrackElasticJointWalking(false);
-            TrackEscapeVeinWalking(false);
+            TrackSteadyStepWalking(false);
             TrackPressurePouch(false);
-            TrackLandingPad(false);
             TrackCornerNerveWalking(false);
             TrackBloodtrailWalking(false);
             TrackTwinStep(false);
             timed?.SyncElasticJointMovement(Time.timeAsDouble);
-            timed?.RemoveEscapeVeinModifier();
+            timed?.SyncSteadyStepMovement(Time.timeAsDouble);
             if (unstableCoreOverlay != null) unstableCoreOverlay.enabled = false;
             attack?.Acid.Clear();
             attack?.InvalidateSession();
@@ -587,7 +584,6 @@ namespace Necrocis
 
         private void Update()
         {
-            acidSeal?.SyncScene();
             double now = Time.timeAsDouble;
             double deadline = CombatDeadline();
             Timed.decayRuntime.Observe(now, deadline);
@@ -621,8 +617,8 @@ namespace Necrocis
                 Timed.SyncCiliatedSoleMovement(now);
             if (elasticJointWalkingOwner != null)
                 Timed.SyncElasticJointMovement(now);
-            if (escapeVeinWalkingOwner != null)
-                Timed.SyncEscapeVeinMovement(now);
+            if (steadyStepWalkingOwner != null)
+                Timed.SyncSteadyStepMovement(now);
 
             if (Ownership.hasImperfectRegenItem)
             {
@@ -754,8 +750,6 @@ namespace Necrocis
             => Timed.GetIncomingDamageMultiplier();
         public float ProcessIncomingDamage(float damageAmount)
             => Timed.ProcessIncomingDamage(damageAmount);
-        internal float ProcessIncomingDamage(EnemyDamageRequest damage)
-            => Timed.ProcessIncomingDamage(damage.Amount, damage.Kind == EnemyDamageKind.DirectCombat);
         internal ItemDamageReflection CaptureDamageReflection()
             => Timed.CaptureDamageReflection();
         public bool TryConsumeSplitRegeneration(float currentHealth, float maxHealth, out float reviveHealth)
@@ -775,16 +769,19 @@ namespace Necrocis
             => Attack.TryApplyPostDamageExecutionInstinct(enemy, appliedDamage, expectedGeneration);
         public bool HasItem(string itemId)
             => Ownership.HasItem(itemId);
-        internal bool HasSteadyStep => isActiveAndEnabled && Ownership.HasCachedItem(PlayerItemIds.SteadyStepId);
-        internal void NotifyEscapeVeinDamage()
+        internal bool TryGuardSteadyStep(EnemyHitLife contact)
         {
-            if (!isActiveAndEnabled || playerStats == null || playerStats.IsDead
-                || !Ownership.HasCachedItem(PlayerItemIds.EscapeVeinId)) return;
+            if (!isActiveAndEnabled || !Ownership.HasCachedItem(PlayerItemIds.SteadyStepId)) return false;
             double now = Time.timeAsDouble;
-            if (!Timed.escapeVein.TryTrigger(now)) return;
-            Timed.SyncEscapeVeinMovement(now);
-            CombatVfx.PlayEscapeVein(transform.position);
+            if (!Timed.steadyStep.TryGuard(contact, now)) return false;
+            Timed.SyncSteadyStepMovement(now);
+            CombatVfx.PlaySteadyStep(playerController.MotorPosition);
+            return true;
         }
+
+        internal bool GuardsRepeatedSteadyStepContact(EnemyController enemy)
+            => isActiveAndEnabled && timed?.steadyStep.GuardsRepeatedContact(enemy, Time.timeAsDouble) == true;
+
         public void ApplyCommonOnHitEffects(
             EnemyController enemy,
             float hitDamage,
@@ -793,22 +790,15 @@ namespace Necrocis
             => Attack.ApplyCommonOnHitEffects(enemy, hitDamage, hitPosition, expectedGeneration, origin, directHit, wick);
 
         public AcidPuddle ApplyAcidOnDirectSkillHit(Vector3 hitPosition) => Attack.Acid.Spawn(hitPosition);
-        AcidSealHit IBasicAttackItemEffects.PrepareAcidSealHit(EnemyController target)
-        {
-            if (!isActiveAndEnabled || playerStats == null || playerStats.IsDead
-                || !Ownership.HasCachedItem(PlayerItemIds.AcidSealId)) return default;
-            return (acidSeal ??= new AcidSealRuntime(this)).Prepare(target);
-        }
-
         SlowCoagulumCast IBasicAttackItemEffects.BeginSlowCoagulumCast()
             => isActiveAndEnabled && playerStats != null && !playerStats.IsDead && Ownership.HasCachedItem(PlayerItemIds.SlowCoagulumId)
                 ? slowCoagulum.BeginCast() : default;
 
-        ClotDisruptorHit IProjectileItemEffects.PrepareClotDisruptorHit(EnemyController target, Vector3 towardSource)
+        ClotDisruptorHit IProjectileItemEffects.PrepareClotDisruptorHit(EnemyController target)
         {
             if (!isActiveAndEnabled || playerStats == null || playerStats.IsDead
                 || !Ownership.HasCachedItem(PlayerItemIds.ClotDisruptorId)) return default;
-            return clotDisruptor.Prepare(target, towardSource, Time.timeAsDouble);
+            return clotDisruptor.Prepare(target, Time.timeAsDouble);
         }
 
         NerveWickHit IProjectileItemEffects.PrepareNerveWickHit(EnemyController target) => CaptureNerveWick().Prepare(target);
@@ -851,7 +841,6 @@ namespace Necrocis
             frozenFissure.Clear();
             clotDisruptor.Clear();
             compoundAntigen.Clear();
-            acidSeal?.Clear();
             nerveWick?.Clear();
             slowCoagulum.Clear();
             SettleCornerNerveWalking(false);
@@ -1256,7 +1245,7 @@ namespace Necrocis
         private Coroutine walkingSteps;
         private bool trackRampageWalking;
         private PlayerController elasticJointWalkingOwner;
-        private PlayerController escapeVeinWalkingOwner;
+        private PlayerController steadyStepWalkingOwner;
         private PlayerController cornerNerveWalkingOwner;
         private CornerNerveWall cornerNerveWall;
         private bool cornerNervePresented;
@@ -1267,24 +1256,6 @@ namespace Necrocis
         private PlayerController frictionMucusOwner;
         private FrictionMucusField frictionMucus;
         private PlayerController pressurePouchOwner;
-        private PlayerController landingPadOwner;
-
-        void IItemCombatHost.TrackLandingPad(bool owned) => TrackLandingPad(owned);
-
-        private void TrackLandingPad(bool owned)
-        {
-            var next = owned && isActiveAndEnabled ? playerController : null;
-            if (ReferenceEquals(next, landingPadOwner)) return;
-            if (landingPadOwner != null) landingPadOwner.TerrainTraversalCompleted -= ArmLandingPad;
-            landingPadOwner = next;
-            if (next != null) next.TerrainTraversalCompleted += ArmLandingPad;
-        }
-
-        private void ArmLandingPad(double now)
-        {
-            if (landingPadOwner != null && !landingPadOwner.IsDead && Timed.landingPad.CompleteTraversal(now))
-                CombatVfx.PlayLandingPad(landingPadOwner.MotorPosition, false);
-        }
 
         void IItemCombatHost.TrackPressurePouch(bool owned) => TrackPressurePouch(owned);
 
@@ -1369,14 +1340,14 @@ namespace Necrocis
             TrackWalkingSteps();
         }
 
-        void IItemCombatHost.TrackEscapeVeinWalking(bool owned) => TrackEscapeVeinWalking(owned);
-        private void TrackEscapeVeinWalking(bool owned)
+        void IItemCombatHost.TrackSteadyStepWalking(bool owned) => TrackSteadyStepWalking(owned);
+        private void TrackSteadyStepWalking(bool owned)
         {
             var next = owned && isActiveAndEnabled ? playerController : null;
-            if (ReferenceEquals(next, escapeVeinWalkingOwner)) return;
-            if (escapeVeinWalkingOwner != null) escapeVeinWalkingOwner.BeforeWalkingStep -= Timed.SyncEscapeVeinMovement;
-            escapeVeinWalkingOwner = next;
-            if (next != null) next.BeforeWalkingStep += Timed.SyncEscapeVeinMovement;
+            if (ReferenceEquals(next, steadyStepWalkingOwner)) return;
+            if (steadyStepWalkingOwner != null) steadyStepWalkingOwner.BeforeWalkingStep -= Timed.SyncSteadyStepMovement;
+            steadyStepWalkingOwner = next;
+            if (next != null) next.BeforeWalkingStep += Timed.SyncSteadyStepMovement;
         }
 
         private void TrackWalkingSteps()
@@ -1420,8 +1391,7 @@ namespace Necrocis
                     Timed.elasticJoint.BreakWalk();
                 previousScene = scene;
                 previousContinuity = continuity;
-                if (Timed.elasticJoint.ObserveStep(walked ? playerController.AcceptedWalkDirection : Vector3.zero,
-                    Time.fixedDeltaTime, now))
+                if (Timed.elasticJoint.ObserveStep(walked ? playerController.AcceptedWalkDirection : Vector3.zero, now))
                 {
                     Timed.SyncElasticJointMovement(now);
                     CombatVfx.PlayElasticJoint(playerController.transform.position, playerController.AcceptedWalkDirection);
@@ -1476,7 +1446,6 @@ namespace Necrocis
                 frozenFissure.Clear();
                 clotDisruptor.Clear();
                 compoundAntigen.Clear();
-                acidSeal?.Clear();
                 nerveWick?.Clear();
                 slowCoagulum.Clear();
             }
@@ -1487,9 +1456,12 @@ namespace Necrocis
 
         private void LateUpdate()
         {
-            if (playerController != null && playerController.IsDead) frictionMucus?.Clear();
+            if (playerController != null && playerController.IsDead)
+            {
+                frictionMucus?.Clear();
+                Timed.afterimageFiber.Clear();
+            }
             else frictionMucus?.Update(Time.timeAsDouble);
-            UpdateAfterimageFiber();
             if (Ownership.hasUnstableCoreItem) UpdateUnstableCoreOverlay();
         }
 

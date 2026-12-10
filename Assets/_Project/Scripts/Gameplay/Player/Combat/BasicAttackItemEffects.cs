@@ -121,7 +121,7 @@ namespace Necrocis
             ItemHitOrigin origin = ItemHitOrigin.DirectAttack, DamageResult directHit = default, NerveWickHit wick = default);
         float ApplyPerTargetDamageModifiers(EnemyController enemy, float damage);
         void NotifyDirectBasicHit(EnemyController enemy, uint generation, DamageResult hit) { }
-        ClotDisruptorHit PrepareClotDisruptorHit(EnemyController enemy, Vector3 towardSource) => default;
+        ClotDisruptorHit PrepareClotDisruptorHit(EnemyController enemy) => default;
         NerveWickHit PrepareNerveWickHit(EnemyController enemy) => default;
         ItemTargetHit PrepareTargetHit(EnemyController enemy, float damage, bool canSwitch)
             => new ItemTargetHit(ApplyPerTargetDamageModifiers(enemy, damage));
@@ -159,7 +159,6 @@ namespace Necrocis
 
     public interface IBasicAttackItemEffects : IProjectileItemEffects, IBasicAttackReadModel
     {
-        AcidSealHit PrepareAcidSealHit(EnemyController enemy) => default;
         SlowCoagulumCast BeginSlowCoagulumCast() => default;
         BeamAttackProfile CaptureBeamProfile();
         float BeamDamageMultiplier { get; }

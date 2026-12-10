@@ -23,22 +23,6 @@ namespace NecrocisEditor
             PlayerItemIds.AfterimageFiberId, PlayerItemIds.ElasticJointId, PlayerItemIds.PressurePouchId };
         private static HealthEffectSource Source => HealthEffectSource.ForOwner(player, "116-test");
 
-        private sealed class Route : IPlayerTerrainQueries
-        {
-            internal bool lava, allows = true;
-            public bool IsReady => true;
-            public bool TryBindPlayer(UnityEngine.Object player, Action<Vector3> bindSpawn) => false;
-            public bool CanPlayerMove(Vector3 from, Vector3 to, Vector2 half) => false;
-            public bool CanStartTraversal(Vector3 from, Vector3 to, Vector2 half) => allows;
-            public bool TryGetClimbDestination(Vector3 from, Vector3 facing, out Vector3 destination)
-            { destination = from + Vector3.right * 2; return !lava; }
-            public bool TryGetLavaJumpDestination(Vector3 from, Vector3 facing, out Vector3 destination)
-            { destination = from + Vector3.right * 4; return lava; }
-            public bool TryGetClearTraversalLanding(Vector3 destination, Vector3 facing, Vector2 half, out Vector3 landing)
-            { landing = destination; return true; }
-            public int GetHeightLevel(Vector3 position) => lava ? 0 : 1;
-        }
-
         public static void Run() => HubItemPlayMode.Run("landing", new HubItemReport(), owner => Drive(Cases(owner)));
         public static void RunContinue()
         {
@@ -61,10 +45,10 @@ namespace NecrocisEditor
             Begin(owner);
             Reset();
             var entry = inv.ItemEntries.Single(item => item.ItemId == Pad);
-            Check(inv.ItemEntries.Count == 108, "Hub contains 108 items");
+            Check(inv.ItemEntries.Count == 105, "Hub contains 105 items");
             Check(entry.Icon != null && entry.Icon == Resources.Load<Sprite>("ItemIcons/" + Pad), "116 uses the original catalog sprite");
-            Check(entry.CardDescription.Contains("완료 후 2초") && entry.CardDescription.Contains("-20%")
-                && entry.CardDescription.Contains("10초"), "116 card shows duration, reduction and cooldown");
+            Check(entry.CardDescription.Contains("100%") && entry.CardDescription.Contains("15초"),
+                "116 card shows the block and cooldown");
             var catalog = inv.ItemEntries.Select(item => item.ItemId).ToArray();
             Check(CampaignRewardRules.Role(Pad) == CampaignRewardRole.Survival
                 && CampaignRewardRules.ChooseOffers(catalog, null, Pad, 3).Contains(Pad)
@@ -75,151 +59,85 @@ namespace NecrocisEditor
             Get<Transform>(ui, "cardContainer").GetComponentsInChildren<Button>().Single().onClick.Invoke();
             Check(inv.ContainsItem(Pad) && !inv.TryAcquireItem(Pad, out _), "reward grants one copy");
 
-            var motor = owner.GetComponent<ProceduralTerrainMotor>();
             Vector3 origin = owner.transform.position;
-            var keys = AddKeyboard(out var original, out var settings);
-            var route = new Route();
-            try
+            owner.Stats.RuntimeStats.SetBaseStat(CharacterStatType.MaxHealth, 20, true);
+            owner.HealthComponent.ResetHealth();
+            var foe = Enemy(origin + Vector3.forward * 6);
+            var direct = new EnemyDamageRequest(5, foe);
+            var hazard = new EnemyDamageRequest(2, null, Source, EnemyDamageKind.Environment);
+            var coordinator = owner.GetComponent<PlayerDamageCoordinator>();
+            owner.HealthComponent.GrantTemporaryInvincibility(.3f);
+            Check(owner.TryTakeDamage(direct).HpBlock == DamageBlockReason.Invincible
+                && State().landingPadCooldownRemaining == 0, "invincibility leaves protection ready");
+            Equal(1, ((DamageResult)Call(coordinator, "PayHealthCost", 1f, Source)).HpApplied,
+                "paying a health cost is separate from damage");
+            Check(State().landingPadCooldownRemaining == 0, "health cost does not consume the block");
+            Check(Hit(direct).HpBlock == DamageBlockReason.Absorbed && State().landingPadCooldownRemaining > 14.99,
+                "first direct hit is fully blocked in Hub with no preceding traversal");
+            Equal(19, owner.Stats.CurrentHealth, "fully blocked hit does not change HP");
+            Equal(5, Hit(direct).HpApplied, "second hit applies normally during cooldown");
+            while (State().landingPadCooldownRemaining > .08) yield return null;
+            Equal(2, Hit(hazard).HpApplied, "hazard still hurts immediately before expiry");
+            yield return new WaitForSeconds(.11f);
+            Check(Hit(hazard).HpBlock == DamageBlockReason.Absorbed && State().landingPadCooldownRemaining > 14.99,
+                "environmental hit is blocked when the 15 second cooldown has elapsed");
+
+            Reset(Pad);
+            owner.HealthComponent.ResetHealth();
+            foe = Enemy(origin + Vector3.forward * 6);
+            var status = owner.GetComponent<PlayerStatusEffectController>()
+                ?? owner.gameObject.AddComponent<PlayerStatusEffectController>();
+            Call(owner.HealthComponent, "StopInvincibilityRoutine");
+            status.ApplyDamageOverTime(.07f, .07f, new EnemyDamageRequest(1, foe));
+            yield return new WaitForSeconds(.11f);
+            Equal(20, owner.Stats.CurrentHealth, "first real periodic tick is fully blocked");
+            Check(State().landingPadCooldownRemaining > 14.75, "periodic tick consumes the charge");
+
+            foreach (var order in new[] { new[] { Pad, Armor, Shield, Skin }, new[] { Skin, Shield, Armor, Pad } })
             {
-                yield return new WaitForSeconds(.7f);
-                owner.FaceDirection(PlayerController.Direction.Right);
-                Set(owner, "lastDashTime", float.NegativeInfinity);
-                Keys(keys, Key.Space);
-                yield return null;
-                Check(Get<bool>(owner, "isDashing"), "Space starts native dash in Hub");
-                Keys(keys);
-                yield return new WaitForSeconds(.21f);
-                Check(State().landingPadCooldownRemaining == 0, "normal dash does not arm 116");
-                Check(owner.BeginBossDisplacement(), "boss displacement can move the player");
-                owner.SetBossDisplacementPosition(origin);
-                owner.EndBossDisplacement();
-                Check(State().landingPadCooldownRemaining == 0, "boss displacement and spawn do not arm 116");
-
-                motor.SetTerrainContext(route);
-                Set(motor, "baseWorldY", origin.y);
-                owner.UnlockY();
-                route.allows = false;
-                Keys(keys, Key.Space);
-                yield return new WaitForSeconds(2.12f);
-                Check(!motor.IsTraversing && State().landingPadCooldownRemaining == 0, "a refused route cannot arm 116");
-                yield return Release(keys);
-                route.allows = true;
-                yield return StartTraversal(keys, motor);
-                motor.SetTerrainContext(null);
-                yield return new WaitForSeconds(.22f);
-                Check(State().landingPadCooldownRemaining == 0, "cancelling during traversal grants no guard");
-                motor.SetTerrainContext(route);
-                owner.SpawnAt(origin);
-                yield return Land(keys, motor);
-                Check(State().landingPadGuardRemaining > 1.9 && State().landingPadCooldownRemaining > 9.9,
-                    "normal climb starts the 2 second guard and 10 second cooldown");
-                player.Stats.RuntimeStats.SetBaseStat(CharacterStatType.MaxHealth, 20, true);
+                Reset(order);
+                owner.Stats.RuntimeStats.SetBaseStat(CharacterStatType.MaxHealth, 20, true);
                 owner.HealthComponent.ResetHealth();
-                var foe = Enemy(origin + Vector3.forward * 6);
-                owner.HealthComponent.GrantTemporaryInvincibility(.3f);
-                Check(owner.TryTakeDamage(new EnemyDamageRequest(5, foe)).HpBlock == DamageBlockReason.Invincible
-                    && State().landingPadGuardRemaining > 0, "invincible direct hit leaves the guard intact");
-                Equal(2, Hit(new EnemyDamageRequest(2, null, Source, EnemyDamageKind.Environment).WithAmount(2).WithEffect("hazard")).HpApplied,
-                    "environment damage keeps its amount through request copies");
-                Check(State().landingPadGuardRemaining > 0, "environment does not consume guard");
-                var status = owner.GetComponent<PlayerStatusEffectController>()
-                    ?? owner.gameObject.AddComponent<PlayerStatusEffectController>();
-                Call(owner.HealthComponent, "StopInvincibilityRoutine");
-                status.ApplyDamageOverTime(.07f, .07f, new EnemyDamageRequest(1, foe));
-                yield return new WaitForSeconds(.1f);
-                Equal(17, owner.Stats.CurrentHealth, "real periodic effect applies its full damage");
-                Check(State().landingPadGuardRemaining > 0, "periodic damage does not consume guard");
-                var damage = owner.GetComponent<PlayerDamageCoordinator>();
-                Equal(1, damage.ApplyBypassDamage(1, Source).HpApplied, "bypass damage stays unchanged");
-                Equal(1, ((DamageResult)Call(damage, "PayHealthCost", 1f, Source)).HpApplied, "health cost stays unchanged");
-                Check(State().landingPadGuardRemaining > 0, "bypass and cost leave guard intact");
-                Equal(4, Hit(new EnemyDamageRequest(5, foe)).HpApplied, "first direct combat hit goes from 5 to 4");
-                Equal(5, Hit(new EnemyDamageRequest(5, foe)).HpApplied, "second direct combat hit is unreduced");
-                double ready = Time.timeAsDouble + State().landingPadCooldownRemaining;
-                route.lava = true;
-                yield return Land(keys, motor);
-                Check(State().landingPadGuardRemaining == 0 && Math.Abs(Time.timeAsDouble + State().landingPadCooldownRemaining - ready) < .03,
-                    "new terrain completion during cooldown does not refresh either timer");
-                while (Time.timeAsDouble <= ready) yield return null;
-                yield return Land(keys, motor);
-                Check(State().landingPadGuardRemaining > 1.9, "lava crossing rearms after cooldown");
-                yield return new WaitForSeconds(2.04f);
-                owner.HealthComponent.ResetHealth();
-                Equal(5, Hit(new EnemyDamageRequest(5, foe)).HpApplied, "unused guard expires before damage after 2 seconds");
-
-                foreach (var order in new[] { new[] { Pad, Armor, Shield, Skin }, new[] { Skin, Shield, Armor, Pad } })
-                {
-                    Reset(order);
-                    owner.Stats.RuntimeStats.SetBaseStat(CharacterStatType.MaxHealth, 20, true);
-                    owner.HealthComponent.ResetHealth();
-                    foe = Enemy(origin + Vector3.forward * 6);
-                    owner.SpawnAt(origin);
-                    yield return Land(keys, motor);
-                    Equal(8, Hit(new EnemyDamageRequest(15, foe)).HpApplied, "armor and 116 reduce 15 to 9 before shield absorbs 1");
-                    Equal(994, foe.Stats.CurrentHealth, "reflection is based on the final 8 HP loss");
-                }
-                Reset(Pad, Shield);
-                owner.HealthComponent.ResetHealth();
-                yield return Land(keys, motor);
-                var absorbed = Hit(new EnemyDamageRequest(1, null, Source));
-                Check(absorbed.HpBlock == DamageBlockReason.Absorbed && State().landingPadGuardRemaining == 0,
-                    "eligible hit consumes guard even when shield absorbs the result");
-                Equal(.2f, inv.CaptureSavedItems().Single(x => x.itemId == Shield).plateletMembraneShield,
-                    "guard reduction is applied before shield");
-
-                foreach (var order in new[] { new[] { Pad }.Concat(Movement).ToArray(), Movement.Reverse().Append(Pad).ToArray() })
-                {
-                    Reset(order);
-                    owner.SpawnAt(origin);
-                    yield return Land(keys, motor);
-                    var items = inv.CaptureSavedItems();
-                    Check(State().landingPadGuardRemaining > 1.9
-                        && items.Single(x => x.itemId == Movement[0]).ciliatedSoleBuffRemaining == 0
-                        && items.Single(x => x.itemId == Movement[2]).afterimageFiberWindowRemaining == 0
-                        && items.Single(x => x.itemId == Movement[3]).elasticJointBuffRemaining == 0
-                        && items.Single(x => x.itemId == Movement[4]).pressurePouchCooldownRemaining == 0
-                        && GameObject.Find("FrictionMucusTrace") == null, "terrain event arms only 116 with " + string.Join("/", order));
-                }
-                owner.HealthComponent.ResetHealth();
-                var saved = State();
-                Check(SaveService.TrySaveActiveRun(out _), "save an active 116 guard and cooldown");
-                var panel = owner.GetComponent<PlayerItemTestPanel>();
-                Call(panel, "ShowPanel");
-                Get<InputField>(panel, "searchField").text = Pad;
-                Get<Transform>(panel, "acquiredContent").GetComponentsInChildren<Button>().Single().onClick.Invoke();
-                Get<GameObject>(panel, "panelObject").transform.Find("RemoveButton").GetComponent<Button>().onClick.Invoke();
-                Call(panel, "HidePanel");
-                Check(!inv.ContainsItem(Pad) && Movement.All(inv.ContainsItem), "F8 removes only 116");
-                Equal(5, Hit(new EnemyDamageRequest(5, null, Source)).HpApplied, "F8 removal clears active protection");
-                Check(SaveService.TryContinue(GameDifficulty.Normal, out _) && SaveService.TryRestorePendingSession(out _, out _),
-                    "restore an actual Normal slot");
-                var restored = State();
-                Check(Math.Abs(saved.landingPadGuardRemaining - restored.landingPadGuardRemaining) < .04
-                    && Math.Abs(saved.landingPadCooldownRemaining - restored.landingPadCooldownRemaining) < .04,
-                    "both timers restore with their remaining time");
-                Equal(4, Hit(new EnemyDamageRequest(5, null, Source)).HpApplied, "restored guard mitigates the first hit");
-                // The normal application-quit autosave must also capture an unused guard for the next process.
-                yield return new WaitForSeconds((float)State().landingPadCooldownRemaining + .05f);
-                owner.HealthComponent.ResetHealth();
-                owner.SpawnAt(origin);
-                yield return Land(keys, motor);
-                Check(State().landingPadGuardRemaining > 1.9 && SaveService.TrySaveActiveRun(out _),
-                    "leave the normal slot armed for a cold Continue");
+                foe = Enemy(origin + Vector3.forward * 6);
+                float shieldBefore = inv.CaptureSavedItems().Single(x => x.itemId == Shield).plateletMembraneShield;
+                Check(Hit(new EnemyDamageRequest(15, foe)).HpBlock == DamageBlockReason.Absorbed,
+                    "116 absorbs the entire armored hit in either acquisition order");
+                Equal(shieldBefore, inv.CaptureSavedItems().Single(x => x.itemId == Shield).plateletMembraneShield,
+                    "first-hit block preserves the shield reserve");
+                Equal(1000, foe.Stats.CurrentHealth, "no damage is reflected from a fully blocked hit");
+                Check(Hit(new EnemyDamageRequest(15, foe)).HpApplied > 0 && foe.Stats.CurrentHealth < 1000,
+                    "the next hit reaches the ordinary shield and reflection path");
             }
-            finally { motor.SetTerrainContext(null); ReleaseKeyboard(keys, original, settings); }
+
+            Reset(new[] { Pad }.Concat(Movement).ToArray());
+            owner.HealthComponent.ResetHealth();
+            Check(Hit(hazard).HpBlock == DamageBlockReason.Absorbed, "new charge ready before saving");
+            double saved = State().landingPadCooldownRemaining;
+            Check(SaveService.TrySaveActiveRun(out _), "save an actual Normal slot with 116 cooling down");
+            var panel = owner.GetComponent<PlayerItemTestPanel>();
+            Call(panel, "ShowPanel");
+            Get<InputField>(panel, "searchField").text = Pad;
+            Get<Transform>(panel, "acquiredContent").GetComponentsInChildren<Button>().Single().onClick.Invoke();
+            Get<GameObject>(panel, "panelObject").transform.Find("RemoveButton").GetComponent<Button>().onClick.Invoke();
+            Call(panel, "HidePanel");
+            Check(!inv.ContainsItem(Pad) && Movement.All(inv.ContainsItem), "F8 removes only 116");
+            Equal(2, Hit(hazard).HpApplied, "removed item no longer blocks damage");
+            Check(SaveService.TryContinue(GameDifficulty.Normal, out _) && SaveService.TryRestorePendingSession(out _, out _),
+                "restore the actual Normal slot");
+            Check(Math.Abs(saved - State().landingPadCooldownRemaining) < .04, "the saved cooldown restores");
+            Equal(2, Hit(hazard).HpApplied, "restoring a cooling-down item does not grant a charge");
         }
 
         private static IEnumerator Continue(PlayerController owner)
         {
             Begin(owner);
-            Check(inv.ContainsItem(Pad) && Movement.All(inv.ContainsItem), "fresh MainMenu Continue restores all six movement items");
-            var state = State();
-            Check(state.landingPadCooldownRemaining > 0 && state.landingPadGuardRemaining > 0,
-                $"fresh process restores the still-active guard ({state.landingPadGuardRemaining:F3}s) and cooldown ({state.landingPadCooldownRemaining:F3}s)");
-            Equal(4, Hit(new EnemyDamageRequest(5, null, Source)).HpApplied, "guard works in fresh process");
-            Check(State().landingPadGuardRemaining == 0 && State().landingPadCooldownRemaining > 0,
-                "first hit consumes guard while keeping the cooldown");
-            yield return null;
+            Check(inv.ContainsItem(Pad) && Movement.All(inv.ContainsItem), "fresh MainMenu Continue restores six movement items");
+            double remaining = State().landingPadCooldownRemaining;
+            Check(remaining > 10 && remaining <= 15, $"fresh process restores {remaining:F3}s of cooldown");
+            var hit = new EnemyDamageRequest(2, null, Source);
+            Equal(2, Hit(hit).HpApplied, "fresh process respects the restored cooldown");
+            yield return new WaitForSeconds((float)State().landingPadCooldownRemaining + .05f);
+            Check(Hit(hit).HpBlock == DamageBlockReason.Absorbed, "fresh process recharges after remaining cooldown");
         }
 
         private static IEnumerator Visual(PlayerController owner)
@@ -274,14 +192,14 @@ namespace NecrocisEditor
                         Vector3 delta = owner.transform.position - route.destination;
                         delta.y = 0;
                         Check(delta.sqrMagnitude < .01f, "normal traversal reaches the validated landing");
-                        Check(State().landingPadGuardRemaining > 1.9 && State().landingPadCooldownRemaining > 9.9,
-                            "actual map landing opens the 2 second protection window");
+                        Check(State().landingPadCooldownRemaining == 0,
+                            "actual map landing leaves first-hit protection ready");
                         landedAt = Time.timeAsDouble;
                     }
-                    // Let the landing accent show before delivering a controlled direct combat hit.
                     if (!hit && Time.timeAsDouble >= landedAt + .12)
                     {
-                        Equal(4, Hit(new EnemyDamageRequest(5, null, Source)).HpApplied, "real map landing reduces a 5 HP direct hit to 4");
+                        Check(Hit(new EnemyDamageRequest(5, null, Source)).HpBlock == DamageBlockReason.Absorbed,
+                            "first hit on the real map is fully blocked");
                         hit = true;
                     }
                     if (frame % 2 != 0) continue;
@@ -289,7 +207,7 @@ namespace NecrocisEditor
                     try { File.WriteAllBytes(Path.Combine(frames, (frame / 2).ToString("D3") + ".jpg"), screen.EncodeToJPG(94)); }
                     finally { UnityEngine.Object.Destroy(screen); }
                 }
-                Check(moved && hit && State().landingPadGuardRemaining == 0, "map capture includes traversal, landing and first-hit consumption");
+                Check(moved && hit && State().landingPadCooldownRemaining > 0, "map capture includes traversal, landing and first-hit consumption");
                 if (!lava)
                 {
                     yield return new WaitForSeconds((float)State().landingPadCooldownRemaining + .05f);
@@ -298,8 +216,9 @@ namespace NecrocisEditor
                     owner.FaceDirection(descent.facing);
                     Set(owner, "lastDashTime", Time.time);
                     yield return Land(keys, motor);
-                    Check(State().landingPadGuardRemaining > 1.9, "actual Intestine descent arms the guard");
-                    Equal(4, Hit(new EnemyDamageRequest(5, null, Source)).HpApplied, "descent also reduces the first 5 HP hit to 4");
+                    Check(State().landingPadCooldownRemaining == 0, "actual Intestine descent spends no charge");
+                    Check(Hit(new EnemyDamageRequest(5, null, Source)).HpBlock == DamageBlockReason.Absorbed,
+                        "the recharged protection blocks the first hit after descent");
                 }
             }
             finally { ReleaseKeyboard(keys, original, settings); }
@@ -357,11 +276,6 @@ namespace NecrocisEditor
             double deadline = Time.timeAsDouble + .8;
             while (motor.IsTraversing && Time.timeAsDouble < deadline) yield return null;
             Check(!motor.IsTraversing, "native terrain traversal completes");
-        }
-        private static IEnumerator Release(Keyboard keys)
-        {
-            Keys(keys);
-            yield return null;
         }
         private static IEnumerator Drive(IEnumerator scenario)
         {

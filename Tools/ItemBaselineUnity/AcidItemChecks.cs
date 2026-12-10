@@ -222,7 +222,7 @@ namespace NecrocisEditor
                 bool rejected=false;try{new AcidItemCatalog.Definition("invalid","Invalid",1,1.5f,invalid,4,1,.5f);}catch(ArgumentException){rejected=true;}
                 Check(rejected,"invalid acid field cap rejected "+invalid);
             }
-            Check(ItemDefinitions.All.Count==108 && inventory.ItemEntries.Count==108,"catalog includes recovery stages (108 total)");
+            Check(ItemDefinitions.All.Count==105 && inventory.ItemEntries.Count==105,"catalog includes recovery stages (105 total)");
             string[] names={"산성 누출","산성 파열","위산 낭종"};
             string[] text={
                 "Q/W/E/R 직접 적중·분열탄 적중 지점에 4초 산성 장판 (반경 1.5m, 최대 1개). 1초마다 장판별 0.5 피해, 근처 재적중은 지속시간만 갱신. 파생 공격 재발동 없음",

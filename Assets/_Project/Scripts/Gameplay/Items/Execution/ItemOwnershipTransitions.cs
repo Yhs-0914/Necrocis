@@ -246,14 +246,12 @@ namespace Necrocis
                 timed.elasticJoint.Restore(savedJoint, Time.timeAsDouble);
             host.TrackElasticJointWalking(hasElasticJoint);
             timed.SyncElasticJointMovement(Time.timeAsDouble);
-            bool hasEscapeVein = HasCachedItem(EscapeVeinId);
-            if (!hasEscapeVein) timed.escapeVein.Clear();
-            else if (host.TakeRestoringItemState(EscapeVeinId) is SavedItemStateData savedVein)
-                timed.escapeVein.Restore(savedVein, Time.timeAsDouble);
-            host.TrackEscapeVeinWalking(hasEscapeVein);
-            timed.SyncEscapeVeinMovement(Time.timeAsDouble);
-            if (HasCachedItem(InfectiousMucusId) && host.TakeRestoringItemState(InfectiousMucusId) is SavedItemStateData savedMucus)
-                host.KillState.infectiousMucus.Restore(savedMucus, Time.timeAsDouble);
+            bool hasSteadyStep = HasCachedItem(SteadyStepId);
+            if (!hasSteadyStep) timed.steadyStep.Clear();
+            else if (host.TakeRestoringItemState(SteadyStepId) is SavedItemStateData savedSteadyStep)
+                timed.steadyStep.Restore(savedSteadyStep, Time.timeAsDouble);
+            host.TrackSteadyStepWalking(hasSteadyStep);
+            timed.SyncSteadyStepMovement(Time.timeAsDouble);
             if (HasCachedItem(SerumLeechId) && host.TakeRestoringItemState(SerumLeechId) is SavedItemStateData savedLeech)
                 host.KillState.serumLeech.Restore(savedLeech, Time.timeAsDouble);
             if (HasCachedItem(ColdBloomId) && host.TakeRestoringItemState(ColdBloomId) is SavedItemStateData savedBloom)
@@ -267,7 +265,6 @@ namespace Necrocis
             if (!hasLandingPad) timed.landingPad.Clear();
             else if (host.TakeRestoringItemState(LandingPadId) is SavedItemStateData savedLanding)
                 timed.landingPad.Restore(savedLanding, Time.timeAsDouble);
-            host.TrackLandingPad(hasLandingPad);
             host.TrackCornerNerveWalking(HasCachedItem(CornerNerveId));
             host.TrackBloodtrailWalking(HasCachedItem(BloodtrailReceptorId));
             bool hasTwinStep = HasCachedItem(TwinStepId);

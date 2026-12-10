@@ -4,8 +4,8 @@ namespace Necrocis
 {
     internal sealed class CornerNerveWall
     {
-        internal const float MoveSpeedBonus = .35f;
-        private const float Range = .6f;
+        internal const float MoveSpeedBonus = 2f;
+        private const float Range = 2f;
         private const float ProbeHalfHeight = .12f;
         private Collider[] nearby = new Collider[12];
 
@@ -26,24 +26,42 @@ namespace Necrocis
             for (int i = 0; i < count; i++)
             {
                 Collider wall = nearby[i];
-                if (wall.attachedRigidbody != null || wall.bounds.size.y < .35f
-                    || !Projectile.IsObstacleCollider(wall, null, player.transform)
-                    || wall.GetComponentInParent<ResidueRubble>() != null)
+                if (!Projectile.IsObstacleCollider(wall, null, player.transform)
+                    || wall.GetComponentInParent<PlayerController>() != null
+                    || wall.GetComponentInParent<Projectile>() != null)
                     continue;
                 Vector3 center = wall.bounds.center;
                 Vector3 edge = new Vector3(Mathf.Clamp(center.x, probe.x - half.x, probe.x + half.x),
                     probe.y, Mathf.Clamp(center.z, probe.z - half.y, probe.z + half.y));
-                if (wall is MeshCollider mesh && !mesh.convex)
+                if (wall is TerrainCollider || wall is MeshCollider { convex: false })
                 {
-                    Vector3 direction = center - edge;
-                    direction.y = 0f;
-                    if (wall.Raycast(new Ray(edge, direction.normalized), out _, Range)) return true;
+                    if (HasNearbySurface(wall, probe, edge, half)) return true;
                     continue;
                 }
                 if (wall is not (BoxCollider or SphereCollider or CapsuleCollider or MeshCollider)) continue;
                 Vector3 delta = wall.ClosestPoint(edge) - edge;
                 if (Mathf.Abs(delta.y) <= ProbeHalfHeight && delta.x * delta.x + delta.z * delta.z <= Range * Range + .00001f)
                     return true;
+            }
+            return false;
+        }
+
+        private static bool HasNearbySurface(Collider wall, Vector3 probe, Vector3 edge, Vector2 half)
+        {
+            Vector3 towardCenter = wall.bounds.center - edge;
+            towardCenter.y = 0f;
+            if (wall.Raycast(new Ray(edge, towardCenter.normalized), out _, Range)) return true;
+
+            // A large mesh can have a nearby face even when its bounds center lies on the player's side.
+            const int directions = 16;
+            for (int i = 0; i < directions; i++)
+            {
+                float angle = i * (2f * Mathf.PI / directions);
+                var direction = new Vector3(Mathf.Cos(angle), 0f, Mathf.Sin(angle));
+                float fromX = half.x / Mathf.Max(.0001f, Mathf.Abs(direction.x));
+                float fromZ = half.y / Mathf.Max(.0001f, Mathf.Abs(direction.z));
+                Vector3 start = probe + direction * Mathf.Min(fromX, fromZ);
+                if (wall.Raycast(new Ray(start, direction), out _, Range)) return true;
             }
             return false;
         }

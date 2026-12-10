@@ -60,9 +60,9 @@ namespace NecrocisEditor
             Reset();
             Vector3 spawn = owner.transform.position;
             var entry = inv.ItemEntries.Single(item => item.ItemId == Pouch);
-            Check(inv.ItemEntries.Count == 108, "Hub contains 108 items");
+            Check(inv.ItemEntries.Count == 105, "Hub contains 105 items");
             Check(entry.Icon != null && entry.Icon == Resources.Load<Sprite>("ItemIcons/" + Pouch), "115 uses the original catalog sprite");
-            Check(entry.CardDescription.Contains("1.1m") && entry.CardDescription.Contains("0.55m") && entry.CardDescription.Contains("3초"),
+            Check(entry.CardDescription.Contains("3m") && entry.CardDescription.Contains("반경 밖") && entry.CardDescription.Contains("3초"),
                 "115 card shows range, displacement and cooldown");
             var catalog = inv.ItemEntries.Select(item => item.ItemId).ToArray();
             Check(CampaignRewardRules.Role(Pouch) == CampaignRewardRole.Utility
@@ -76,8 +76,8 @@ namespace NecrocisEditor
 
             var isolated = new Vector3(0f, 25f, 0f);
             owner.SpawnAt(isolated);
-            var edge = Target(isolated + Vector3.right * 1.1f);
-            var outside = Target(isolated + Vector3.left * 1.11f);
+            var edge = Target(isolated + Vector3.right * 3f);
+            var outside = Target(isolated + Vector3.left * 3.01f);
             var coincident = Target(isolated);
             var elite = Target(isolated + Vector3.forward * .75f, elite: true);
             var boss = Target(isolated - Vector3.forward * .75f, role: EnemyEncounterRole.Boss);
@@ -85,9 +85,9 @@ namespace NecrocisEditor
             locked.SetPatternPositionLocked(true);
             owner.FaceDirection(PlayerController.Direction.Right);
             PulseNow();
-            Equal(.55f, Position(edge).x - 1.1f, "the exact 1.1m edge receives the full push");
-            Equal(-1.11f, Position(outside).x, "outside the 1.1m edge stays put");
-            Equal(.55f, Position(coincident).x, "coincident enemy is pushed along facing");
+            Equal(3.2f, Position(edge).x, "the exact 3m edge receives the outward push");
+            Equal(-3.01f, Position(outside).x, "outside the 3m edge stays put");
+            Equal(3.2f, Position(coincident).x, "coincident enemy is pushed along facing");
             Equal(.75f, Position(elite).z, "elite is excluded");
             Equal(-.75f, Position(boss).z, "encounter boss is excluded");
             Equal(-.6f, Position(locked).x, "position-locked enemy is excluded");
@@ -100,7 +100,7 @@ namespace NecrocisEditor
             var cliff = Target(isolated + Vector3.back * .68f, world: new Cliff(-1f));
             PulseNow();
             float wallPush = Position(beforeWall).x - .65f;
-            Check(wallPush > .1f && wallPush < .5f, $"collider sweep shortens an otherwise 0.55m push to {wallPush:F3}m");
+            Check(wallPush > .1f && wallPush < .5f, $"collider sweep shortens the push to {wallPush:F3}m");
             Equal(.84f, Position(occluded).z, "a wall between player and enemy stops the pressure");
             Check(Position(cliff).z <= -.94f && Position(cliff).z >= -1.0001f, "lower ledge ends the push on the original floor");
 
@@ -120,8 +120,7 @@ namespace NecrocisEditor
                 Check(Remaining() == 0, "an interrupted dash spends no cooldown");
                 yield return StartDash(keyboard, spawn);
                 yield return FinishDash();
-                float distance = Vector3.Distance(Position(target), destination);
-                Check(Mathf.Abs(distance - .55f) < .001f && Remaining() > 2.9, "native dash completion pushes 0.55m and starts the cooldown");
+                Check(DistanceFromPlayer(target) > 3f && Remaining() > 2.9, "native dash completion pushes past 3m and starts the cooldown");
                 var retained = Target(destination);
                 var before = Position(retained);
                 yield return StartDash(keyboard, spawn);
@@ -146,12 +145,12 @@ namespace NecrocisEditor
                     Equal(7.5f, slowed.Stats.MoveSpeed, "112 works at dash start in " + string.Join("/", order));
                     yield return FinishDash();
                     Equal(13f, owner.MoveSpeed, "111 still starts its walking buff at dash completion");
-                    Check(Mathf.Abs(Vector3.Distance(Position(target), destination) - .55f) < .001f, "115 pushes at dash completion");
+                    Check(DistanceFromPlayer(target) > 3f, "115 pushes at dash completion");
                     Check(inv.CaptureSavedItems().Single(item => item.itemId == Joint).elasticJointCooldownRemaining == 0,
                         "dash doesn't arm 114's walking bonus");
                     Inflict(target, 20);
                     yield return new WaitForSeconds(.19f);
-                    Equal(968f, target.Stats.CurrentHealth, "113 echoes the first direct hit after the same dash");
+                    Equal(970f, target.Stats.CurrentHealth, "113 echoes the first direct hit after the same dash");
                 }
                 double saved = Remaining();
                 Check(saved > 2.6 && SaveService.TrySaveActiveRun(out _), "save the Normal slot during cooldown");
@@ -188,7 +187,7 @@ namespace NecrocisEditor
                 var target = Target(destination);
                 yield return StartDash(keyboard, spawn);
                 yield return FinishDash();
-                Check(Mathf.Abs(Vector3.Distance(Position(target), destination) - .55f) < .001f, "restored 115 pushes on a new dash");
+                Check(DistanceFromPlayer(target) > 3f, "restored 115 pushes on a new dash");
             }
             finally { ReleaseKeyboard(keyboard, original, settings); }
         }
@@ -252,10 +251,17 @@ namespace NecrocisEditor
                 }
                 Check(sawPulse && GameObject.Find("PressurePouchPulse") == null, "field ring expands and disappears");
                 float push = Vector3.Distance(Position(foe), destination);
-                Check(Mathf.Abs(push - .55f) < .001f, $"visible normal enemy was pushed {push:F3}m in Intestine");
+                Check(push > .1f, $"visible normal enemy was pushed {push:F3}m in Intestine");
                 CheckArenaBoundary(biome, origin);
             }
             finally { ReleaseKeyboard(keyboard, original, settings); }
+        }
+
+        private static float DistanceFromPlayer(EnemyController target)
+        {
+            Vector3 offset = Position(target) - player.GetComponent<Rigidbody>().position;
+            offset.y = 0f;
+            return offset.magnitude;
         }
 
         private static void CheckArenaBoundary(BiomeManager biome, Vector3 origin)

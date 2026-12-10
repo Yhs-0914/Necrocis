@@ -46,7 +46,7 @@ namespace NecrocisEditor
             Setup(owner);
             Clear();
             var entry = inv.ItemEntries.Single(item => item.ItemId == Item);
-            Check(inv.ItemEntries.Count == 108 && entry.Icon != null && entry.Icon == Resources.Load<Sprite>("ItemIcons/" + Item),
+            Check(inv.ItemEntries.Count == 105 && entry.Icon != null && entry.Icon == Resources.Load<Sprite>("ItemIcons/" + Item),
                 "Hub registers 127 with its own sprite");
             Check(entry.CardDescription.Contains("첫 중독") && entry.CardDescription.Contains("25%")
                 && entry.Description.Contains("모든 독") && entry.Description.Contains("5초"), "card and details match the contract");
@@ -221,8 +221,8 @@ namespace NecrocisEditor
             Check(target.StatusEffects.IsPoisoned && target.StatusEffects.IsBleeding && Ignitions(gate) == 0,
                 "Archer E cannot use its own same-hit item bleed as the prerequisite");
 
-            string seal = PlayerItemIds.AcidSealId;
-            foreach (var order in new[] { new[] { Item, seal, Poison }, new[] { seal, Poison, Item } })
+            const string acid = PlayerItemIds.AcidicRuptureId;
+            foreach (var order in new[] { new[] { Item, acid, Poison }, new[] { acid, Poison, Item } })
             {
                 Clear(order);
                 target = Target();
@@ -231,11 +231,11 @@ namespace NecrocisEditor
                 using (target.BindDamageGate(gate))
                 {
                     Melee();
-                    Check(Ignitions(gate) == 1 && GameObject.Find("AcidSealPuddle") == null,
-                        "127 uses the new poison while 126 awaits a later Q");
+                    Check(Ignitions(gate) == 1 && GameObject.Find("AcidPuddle") != null,
+                        "Q creates the 017 pool and 127 ignites the new poison");
                     Melee();
-                    Check(Ignitions(gate) == 1 && GameObject.Find("AcidSealPuddle") != null,
-                        "later Q spawns 126 while 127 sees an active poison " + string.Join("/", order));
+                    Check(Ignitions(gate) == 1 && GameObject.Find("AcidPuddle") != null,
+                        "later Q refreshes 017 while 127 sees active poison " + string.Join("/", order));
                 }
             }
 

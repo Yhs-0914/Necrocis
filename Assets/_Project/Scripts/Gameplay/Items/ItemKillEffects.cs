@@ -37,11 +37,6 @@ namespace Necrocis
             processingKillEffects = true;
             try
             {
-                // Read the defeated enemy's remaining course before any other kill effect applies new poison.
-                if (actions.IsActiveAndEnabled && actions.HasStatsOwner && !actions.Recipient.IsDead
-                    && actions.HasItem(PlayerItemIds.InfectiousMucusId)
-                    && state.infectiousMucus.TryTransfer(enemy, out var recipient))
-                    actions.SpawnInfectionTransferVisual(enemy.transform.position, recipient.transform.position);
                 if (dualStatusLife != null && actions.IsActiveAndEnabled && actions.HasItem(PlayerItemIds.SerumLeechId))
                     state.serumLeech.RecordKill(dualStatusLife, actions, Time.timeAsDouble);
                 if (enemy != null && enemy.DefeatStatus.ColdBloomOrigin is Vector3 origin
