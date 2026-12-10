@@ -126,28 +126,74 @@ namespace Necrocis
             return warning;
         }
 
+        private readonly struct DashLane
+        {
+            public readonly Vector3 Origin;
+            public readonly Vector3 Direction;
+            public readonly float MaxLength;
+            public readonly float FullWidth;
+
+            public DashLane(Vector3 origin, Vector3 direction, float maxLength, float fullWidth)
+            {
+                Origin = origin;
+                Direction = direction;
+                MaxLength = maxLength;
+                FullWidth = fullWidth;
+            }
+
+            public bool ContainsTraversedPoint(Vector3 point, Vector3 before, Vector3 after)
+            {
+                float start = Mathf.Max(0f, Vector3.Dot(before - Origin, Direction));
+                float end = Mathf.Min(MaxLength, Vector3.Dot(after - Origin, Direction));
+                // Preserve the inclusive lateral edge after subtracting world-space positions.
+                const float lateralRoundingTolerance = .00001f;
+                return InLane(point, Origin, Direction, start, end, FullWidth * .5f + lateralRoundingTolerance);
+            }
+        }
+
         private IEnumerator DashRain()
         {
             Announce("NEURAL RUSH", "LEAVE THE DASH LANE / WATCH THE SKY");
-            Vector3 origin = Position, direction = DirectionToPlayer();
-            const float distance = 12f, windup = 1.15f;
-            var lane = Lane(origin, direction, distance, 3.2f, windup);
+            var lane = new DashLane(Position, DirectionToPlayer(), 12f, 3.2f);
+            const float windup = 1.15f, dashDuration = .55f;
+            var warning = Lane(lane.Origin, lane.Direction, lane.MaxLength, lane.FullWidth, windup);
             yield return Windup(windup);
-            lane.Dismiss();
+            warning.Dismiss();
             AudioManager.Instance?.PlaySFX("IntestineBossImpact", .7f);
             bool hit = false;
             float nextEcho = 0f;
-            bodyLean = -Mathf.Sign(Vector3.Dot(direction, Vector3.right)) * 12f;
-            for (float t = 0f; t < .55f; t += Time.deltaTime)
+            bodyLean = -Mathf.Sign(Vector3.Dot(lane.Direction, Vector3.right)) * 12f;
+            for (float elapsed = 0f; elapsed < dashDuration;)
             {
+                float deltaTime = Time.deltaTime;
+                if (Time.timeScale <= 0f || deltaTime <= 0f)
+                {
+                    yield return null;
+                    continue;
+                }
+
+                float nextElapsed = Mathf.Min(elapsed + deltaTime, dashDuration);
+                float distance = lane.MaxLength * (nextElapsed / dashDuration);
+                Vector3 destination = lane.Origin + lane.Direction * distance;
                 Vector3 before = Position;
-                if (!TryMove(before, direction * (distance / .55f) * Time.deltaTime)) break;
-                if (t >= nextEcho) { StartCoroutine(DashEcho()); nextEcho = t + .075f; }
+                if (!TryMove(before, Flat(destination - before))) break;
+                if (elapsed >= nextEcho)
+                {
+                    StartCoroutine(DashEcho());
+                    nextEcho = elapsed + .075f;
+                }
+
                 PlayerController player = PlayerController.Instance;
-                if (!hit && player != null && SegmentDistance(player.transform.position, before, Position) < 1.8f)
-                { player.TakeDamage(FinalBossArena.CreateDamage(arena.Balance.phaseThree.dashDamage, "phase3/dash")); hit = true; }
+                if (!hit && player != null && lane.ContainsTraversedPoint(player.transform.position, before, Position))
+                {
+                    hit = true;
+                    player.TakeDamage(FinalBossArena.CreateDamage(arena.Balance.phaseThree.dashDamage, "phase3/dash"));
+                }
+                elapsed = nextElapsed;
                 yield return null;
             }
+            // The final movement frame can yield just as the pause menu opens.
+            while (Time.timeScale <= 0f) yield return null;
             bodyLean = 0f;
             DontStarveCamera.Instance?.AddCombatImpulse(.2f, .18f);
             for (int wave = 0; wave < 3; wave++)
@@ -487,17 +533,13 @@ namespace Necrocis
         }
 
         private static bool InLane(Vector3 point, Vector3 origin, Vector3 direction, float length, float halfWidth)
+            => InLane(point, origin, direction, 0f, length, halfWidth);
+
+        private static bool InLane(Vector3 point, Vector3 origin, Vector3 direction, float start, float end, float halfWidth)
         {
             Vector3 delta = Flat(point - origin);
             float along = Vector3.Dot(delta, direction);
-            return along >= 0f && along <= length && (delta - direction * along).magnitude <= halfWidth;
-        }
-
-        private static float SegmentDistance(Vector3 point, Vector3 start, Vector3 end)
-        {
-            Vector3 delta = Flat(end - start);
-            float t = delta.sqrMagnitude > .0001f ? Mathf.Clamp01(Vector3.Dot(Flat(point - start), delta) / delta.sqrMagnitude) : 0f;
-            return Flat(point - start - delta * t).magnitude;
+            return along >= start && along <= end && (delta - direction * along).magnitude <= halfWidth;
         }
 
         private void UpdateCollapse()
