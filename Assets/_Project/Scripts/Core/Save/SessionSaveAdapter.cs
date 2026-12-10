@@ -53,6 +53,8 @@ namespace Necrocis
             {
                 run.player.items = source.Items.CaptureSavedItems();
                 run.player.splitRegenerationUsed = source.Items.SplitRegenerationUsedForRun;
+                if (source.Player != null)
+                    run.player.splitRevivalProtectionSecondsRemaining = source.Player.HealthComponent?.RevivalProtectionRemaining ?? 0d;
             }
 
             source.GameManager?.CaptureToSave(run);
@@ -127,6 +129,8 @@ namespace Necrocis
             playerStats.RuntimeStats.SetCurrentHealth(
                 progress.currentHealth < 0f ? playerStats.MaxHealth : progress.currentHealth);
             player.ReviveRuntimeStateAfterLoad();
+            player.HealthComponent?.RestoreRevivalProtection(itemManager.SplitRegenerationUsedForRun
+                ? progress.splitRevivalProtectionSecondsRemaining : 0d);
             playerStats.RuntimeStats.RestorePersistentHealthDeltas(progress.healthDeltas,
                 key => playerStats.ResolvePersistentHealthEffectSource(key)
                     ?? source.ItemEffects?.ResolvePersistentItemHealthEffectSource(key));

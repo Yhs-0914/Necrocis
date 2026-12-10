@@ -1,0 +1,1808 @@
+{
+    "status": "PASS",
+    "failure": "",
+    "unityVersion": "6000.3.9f1",
+    "projectRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/focused-nerve-083-OsArvb/project",
+    "saveRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/focused-nerve-083-OsArvb/project/tmp/focusField-saves-ca272419a1bc4a0492a6cbfb2533487c",
+    "menuFrame": 6,
+    "hubFrame": 314,
+    "finalFrame": 344,
+    "checks": [
+        "actual MainMenu scene is active",
+        "fresh isolated save has no continue slot",
+        "New Game opens difficulty selection",
+        "Hub advances at least 30 frames",
+        "exactly one active player",
+        "Normal session restoration completed",
+        "opened real 083 field reward",
+        "native reward acquired",
+        "four W hits at each tier and two solo Q hits",
+        "fractional contributions committed to real integer HP expected=940 actual=940",
+        "acquire infected_host None",
+        "acquire spore_colony None",
+        "live allied host and spore",
+        "two allied summons do not count expected=4.5 actual=4.5",
+        "an enemy summoned by the intestine boss counts expected=4.25 actual=4.25",
+        "three boss parasites and one target end the bonus expected=4 actual=4"
+    ],
+    "consoleErrors": [],
+    "captures": [],
+    "frames": [
+        {
+            "time": 0.025000092120181617,
+            "key": "W",
+            "enemies": 1,
+            "hits": 0,
+            "hp": 1000.0,
+            "damage": 4.5
+        },
+        {
+            "time": 0.0750002763605444,
+            "key": "W",
+            "enemies": 1,
+            "hits": 0,
+            "hp": 1000.0,
+            "damage": 4.5
+        },
+        {
+            "time": 0.1250004606009072,
+            "key": "W",
+            "enemies": 1,
+            "hits": 0,
+            "hp": 1000.0,
+            "damage": 4.5
+        },
+        {
+            "time": 0.17500064484126999,
+            "key": "W",
+            "enemies": 1,
+            "hits": 0,
+            "hp": 1000.0,
+            "damage": 4.5
+        },
+        {
+            "time": 0.22500082908163278,
+            "key": "W",
+            "enemies": 1,
+            "hits": 0,
+            "hp": 1000.0,
+            "damage": 4.5
+        },
+        {
+            "time": 0.27500101332199558,
+            "key": "W",
+            "enemies": 1,
+            "hits": 0,
+            "hp": 1000.0,
+            "damage": 4.5
+        },
+        {
+            "time": 0.32500119756235837,
+            "key": "W",
+            "enemies": 1,
+            "hits": 0,
+            "hp": 1000.0,
+            "damage": 4.5
+        },
+        {
+            "time": 0.37500138180272116,
+            "key": "W",
+            "enemies": 1,
+            "hits": 1,
+            "hp": 996.0,
+            "damage": 4.5
+        },
+        {
+            "time": 0.4250015660430839,
+            "key": "W",
+            "enemies": 1,
+            "hits": 1,
+            "hp": 996.0,
+            "damage": 4.5
+        },
+        {
+            "time": 0.4750017502834467,
+            "key": "W",
+            "enemies": 1,
+            "hits": 1,
+            "hp": 996.0,
+            "damage": 4.5
+        },
+        {
+            "time": 0.5250019345238095,
+            "key": "W",
+            "enemies": 1,
+            "hits": 1,
+            "hp": 996.0,
+            "damage": 4.5
+        },
+        {
+            "time": 0.5750021187641723,
+            "key": "W",
+            "enemies": 1,
+            "hits": 1,
+            "hp": 996.0,
+            "damage": 4.5
+        },
+        {
+            "time": 0.6250023030045351,
+            "key": "W",
+            "enemies": 1,
+            "hits": 1,
+            "hp": 996.0,
+            "damage": 4.5
+        },
+        {
+            "time": 0.6750024872448979,
+            "key": "W",
+            "enemies": 1,
+            "hits": 1,
+            "hp": 996.0,
+            "damage": 4.5
+        },
+        {
+            "time": 0.7250026714852611,
+            "key": "W",
+            "enemies": 1,
+            "hits": 1,
+            "hp": 996.0,
+            "damage": 4.5
+        },
+        {
+            "time": 0.7750028557256239,
+            "key": "W",
+            "enemies": 1,
+            "hits": 1,
+            "hp": 996.0,
+            "damage": 4.5
+        },
+        {
+            "time": 0.8250030399659867,
+            "key": "W",
+            "enemies": 1,
+            "hits": 1,
+            "hp": 996.0,
+            "damage": 4.5
+        },
+        {
+            "time": 0.8750032242063495,
+            "key": "W",
+            "enemies": 1,
+            "hits": 1,
+            "hp": 996.0,
+            "damage": 4.5
+        },
+        {
+            "time": 0.9250034084467123,
+            "key": "W",
+            "enemies": 1,
+            "hits": 1,
+            "hp": 996.0,
+            "damage": 4.5
+        },
+        {
+            "time": 0.975003592687075,
+            "key": "W",
+            "enemies": 1,
+            "hits": 1,
+            "hp": 996.0,
+            "damage": 4.5
+        },
+        {
+            "time": 1.0250037769274379,
+            "key": "W",
+            "enemies": 1,
+            "hits": 1,
+            "hp": 996.0,
+            "damage": 4.5
+        },
+        {
+            "time": 1.0750039611678007,
+            "key": "W",
+            "enemies": 1,
+            "hits": 1,
+            "hp": 996.0,
+            "damage": 4.5
+        },
+        {
+            "time": 1.1250041454081635,
+            "key": "W",
+            "enemies": 1,
+            "hits": 1,
+            "hp": 996.0,
+            "damage": 4.5
+        },
+        {
+            "time": 1.1750043296485263,
+            "key": "W",
+            "enemies": 1,
+            "hits": 2,
+            "hp": 991.0,
+            "damage": 4.5
+        },
+        {
+            "time": 1.225004513888889,
+            "key": "W",
+            "enemies": 1,
+            "hits": 2,
+            "hp": 991.0,
+            "damage": 4.5
+        },
+        {
+            "time": 1.2750046981292518,
+            "key": "W",
+            "enemies": 1,
+            "hits": 2,
+            "hp": 991.0,
+            "damage": 4.5
+        },
+        {
+            "time": 1.3250048823696146,
+            "key": "W",
+            "enemies": 1,
+            "hits": 2,
+            "hp": 991.0,
+            "damage": 4.5
+        },
+        {
+            "time": 1.3750050666099774,
+            "key": "W",
+            "enemies": 1,
+            "hits": 2,
+            "hp": 991.0,
+            "damage": 4.5
+        },
+        {
+            "time": 1.4250052508503402,
+            "key": "W",
+            "enemies": 1,
+            "hits": 2,
+            "hp": 991.0,
+            "damage": 4.5
+        },
+        {
+            "time": 1.475005435090703,
+            "key": "W",
+            "enemies": 1,
+            "hits": 2,
+            "hp": 991.0,
+            "damage": 4.5
+        },
+        {
+            "time": 1.5250056193310658,
+            "key": "W",
+            "enemies": 1,
+            "hits": 2,
+            "hp": 991.0,
+            "damage": 4.5
+        },
+        {
+            "time": 1.5750058035714286,
+            "key": "W",
+            "enemies": 1,
+            "hits": 2,
+            "hp": 991.0,
+            "damage": 4.5
+        },
+        {
+            "time": 1.6250059878117913,
+            "key": "W",
+            "enemies": 1,
+            "hits": 2,
+            "hp": 991.0,
+            "damage": 4.5
+        },
+        {
+            "time": 1.675006172052154,
+            "key": "W",
+            "enemies": 1,
+            "hits": 2,
+            "hp": 991.0,
+            "damage": 4.5
+        },
+        {
+            "time": 1.7250063562925169,
+            "key": "W",
+            "enemies": 1,
+            "hits": 2,
+            "hp": 991.0,
+            "damage": 4.5
+        },
+        {
+            "time": 1.77500654053288,
+            "key": "W",
+            "enemies": 1,
+            "hits": 2,
+            "hp": 991.0,
+            "damage": 4.5
+        },
+        {
+            "time": 1.8250067247732429,
+            "key": "W",
+            "enemies": 1,
+            "hits": 2,
+            "hp": 991.0,
+            "damage": 4.5
+        },
+        {
+            "time": 1.8750069090136057,
+            "key": "W",
+            "enemies": 1,
+            "hits": 2,
+            "hp": 991.0,
+            "damage": 4.5
+        },
+        {
+            "time": 1.925007093253968,
+            "key": "W",
+            "enemies": 1,
+            "hits": 2,
+            "hp": 991.0,
+            "damage": 4.5
+        },
+        {
+            "time": 1.9750072774943313,
+            "key": "W",
+            "enemies": 1,
+            "hits": 3,
+            "hp": 987.0,
+            "damage": 4.5
+        },
+        {
+            "time": 2.0250074617346938,
+            "key": "W",
+            "enemies": 1,
+            "hits": 3,
+            "hp": 987.0,
+            "damage": 4.5
+        },
+        {
+            "time": 2.075007645975057,
+            "key": "W",
+            "enemies": 1,
+            "hits": 3,
+            "hp": 987.0,
+            "damage": 4.5
+        },
+        {
+            "time": 2.125007830215419,
+            "key": "W",
+            "enemies": 1,
+            "hits": 3,
+            "hp": 987.0,
+            "damage": 4.5
+        },
+        {
+            "time": 2.1750080144557826,
+            "key": "W",
+            "enemies": 1,
+            "hits": 3,
+            "hp": 987.0,
+            "damage": 4.5
+        },
+        {
+            "time": 2.2250081986961449,
+            "key": "W",
+            "enemies": 1,
+            "hits": 3,
+            "hp": 987.0,
+            "damage": 4.5
+        },
+        {
+            "time": 2.275008382936508,
+            "key": "W",
+            "enemies": 1,
+            "hits": 3,
+            "hp": 987.0,
+            "damage": 4.5
+        },
+        {
+            "time": 2.325008567176871,
+            "key": "W",
+            "enemies": 1,
+            "hits": 3,
+            "hp": 987.0,
+            "damage": 4.5
+        },
+        {
+            "time": 2.3750087514172337,
+            "key": "W",
+            "enemies": 1,
+            "hits": 3,
+            "hp": 987.0,
+            "damage": 4.5
+        },
+        {
+            "time": 2.425008935657597,
+            "key": "W",
+            "enemies": 1,
+            "hits": 3,
+            "hp": 987.0,
+            "damage": 4.5
+        },
+        {
+            "time": 2.475009119897959,
+            "key": "W",
+            "enemies": 1,
+            "hits": 3,
+            "hp": 987.0,
+            "damage": 4.5
+        },
+        {
+            "time": 2.5250093041383225,
+            "key": "W",
+            "enemies": 1,
+            "hits": 3,
+            "hp": 987.0,
+            "damage": 4.5
+        },
+        {
+            "time": 2.5750094883786849,
+            "key": "W",
+            "enemies": 1,
+            "hits": 3,
+            "hp": 987.0,
+            "damage": 4.5
+        },
+        {
+            "time": 2.625009672619048,
+            "key": "W",
+            "enemies": 1,
+            "hits": 3,
+            "hp": 987.0,
+            "damage": 4.5
+        },
+        {
+            "time": 2.6750098568594105,
+            "key": "W",
+            "enemies": 1,
+            "hits": 3,
+            "hp": 987.0,
+            "damage": 4.5
+        },
+        {
+            "time": 2.7250100410997737,
+            "key": "W",
+            "enemies": 1,
+            "hits": 3,
+            "hp": 987.0,
+            "damage": 4.5
+        },
+        {
+            "time": 2.775010225340136,
+            "key": "W",
+            "enemies": 1,
+            "hits": 4,
+            "hp": 982.0,
+            "damage": 4.5
+        },
+        {
+            "time": 2.825010409580499,
+            "key": "W",
+            "enemies": 1,
+            "hits": 4,
+            "hp": 982.0,
+            "damage": 4.5
+        },
+        {
+            "time": 2.8750105938208616,
+            "key": "W",
+            "enemies": 1,
+            "hits": 4,
+            "hp": 982.0,
+            "damage": 4.5
+        },
+        {
+            "time": 2.9250107780612248,
+            "key": "W",
+            "enemies": 1,
+            "hits": 4,
+            "hp": 982.0,
+            "damage": 4.5
+        },
+        {
+            "time": 2.975010962301587,
+            "key": "W",
+            "enemies": 1,
+            "hits": 4,
+            "hp": 982.0,
+            "damage": 4.5
+        },
+        {
+            "time": 3.0250111465419504,
+            "key": "W",
+            "enemies": 1,
+            "hits": 4,
+            "hp": 982.0,
+            "damage": 4.5
+        },
+        {
+            "time": 3.0750113307823128,
+            "key": "W",
+            "enemies": 1,
+            "hits": 4,
+            "hp": 982.0,
+            "damage": 4.5
+        },
+        {
+            "time": 3.125011515022676,
+            "key": "W",
+            "enemies": 1,
+            "hits": 4,
+            "hp": 982.0,
+            "damage": 4.5
+        },
+        {
+            "time": 3.175011699263038,
+            "key": "W",
+            "enemies": 1,
+            "hits": 4,
+            "hp": 982.0,
+            "damage": 4.5
+        },
+        {
+            "time": 3.2250118835034016,
+            "key": "W",
+            "enemies": 3,
+            "hits": 4,
+            "hp": 982.0,
+            "damage": 4.25
+        },
+        {
+            "time": 3.2750120677437639,
+            "key": "W",
+            "enemies": 3,
+            "hits": 4,
+            "hp": 982.0,
+            "damage": 4.25
+        },
+        {
+            "time": 3.325012251984127,
+            "key": "W",
+            "enemies": 3,
+            "hits": 4,
+            "hp": 982.0,
+            "damage": 4.25
+        },
+        {
+            "time": 3.37501243622449,
+            "key": "W",
+            "enemies": 3,
+            "hits": 4,
+            "hp": 982.0,
+            "damage": 4.25
+        },
+        {
+            "time": 3.4250126204648527,
+            "key": "W",
+            "enemies": 3,
+            "hits": 4,
+            "hp": 982.0,
+            "damage": 4.25
+        },
+        {
+            "time": 3.475012804705216,
+            "key": "W",
+            "enemies": 3,
+            "hits": 4,
+            "hp": 982.0,
+            "damage": 4.25
+        },
+        {
+            "time": 3.525012988945578,
+            "key": "W",
+            "enemies": 3,
+            "hits": 4,
+            "hp": 982.0,
+            "damage": 4.25
+        },
+        {
+            "time": 3.5750131731859415,
+            "key": "W",
+            "enemies": 3,
+            "hits": 5,
+            "hp": 978.0,
+            "damage": 4.25
+        },
+        {
+            "time": 3.6250133574263039,
+            "key": "W",
+            "enemies": 3,
+            "hits": 5,
+            "hp": 978.0,
+            "damage": 4.25
+        },
+        {
+            "time": 3.675013541666667,
+            "key": "W",
+            "enemies": 3,
+            "hits": 5,
+            "hp": 978.0,
+            "damage": 4.25
+        },
+        {
+            "time": 3.7250137259070295,
+            "key": "W",
+            "enemies": 3,
+            "hits": 5,
+            "hp": 978.0,
+            "damage": 4.25
+        },
+        {
+            "time": 3.7750139101473927,
+            "key": "W",
+            "enemies": 3,
+            "hits": 5,
+            "hp": 978.0,
+            "damage": 4.25
+        },
+        {
+            "time": 3.825014094387755,
+            "key": "W",
+            "enemies": 3,
+            "hits": 5,
+            "hp": 978.0,
+            "damage": 4.25
+        },
+        {
+            "time": 3.875014278628118,
+            "key": "W",
+            "enemies": 3,
+            "hits": 5,
+            "hp": 978.0,
+            "damage": 4.25
+        },
+        {
+            "time": 3.9250144628684806,
+            "key": "W",
+            "enemies": 3,
+            "hits": 5,
+            "hp": 978.0,
+            "damage": 4.25
+        },
+        {
+            "time": 3.9750146471088438,
+            "key": "W",
+            "enemies": 3,
+            "hits": 5,
+            "hp": 978.0,
+            "damage": 4.25
+        },
+        {
+            "time": 4.025014831349206,
+            "key": "W",
+            "enemies": 3,
+            "hits": 5,
+            "hp": 978.0,
+            "damage": 4.25
+        },
+        {
+            "time": 4.075015015589569,
+            "key": "W",
+            "enemies": 3,
+            "hits": 5,
+            "hp": 978.0,
+            "damage": 4.25
+        },
+        {
+            "time": 4.125015199829932,
+            "key": "W",
+            "enemies": 3,
+            "hits": 5,
+            "hp": 978.0,
+            "damage": 4.25
+        },
+        {
+            "time": 4.175015384070295,
+            "key": "W",
+            "enemies": 3,
+            "hits": 5,
+            "hp": 978.0,
+            "damage": 4.25
+        },
+        {
+            "time": 4.225015568310657,
+            "key": "W",
+            "enemies": 3,
+            "hits": 5,
+            "hp": 978.0,
+            "damage": 4.25
+        },
+        {
+            "time": 4.27501575255102,
+            "key": "W",
+            "enemies": 3,
+            "hits": 5,
+            "hp": 978.0,
+            "damage": 4.25
+        },
+        {
+            "time": 4.325015936791384,
+            "key": "W",
+            "enemies": 3,
+            "hits": 5,
+            "hp": 978.0,
+            "damage": 4.25
+        },
+        {
+            "time": 4.375016121031746,
+            "key": "W",
+            "enemies": 3,
+            "hits": 6,
+            "hp": 974.0,
+            "damage": 4.25
+        },
+        {
+            "time": 4.425016305272109,
+            "key": "W",
+            "enemies": 3,
+            "hits": 6,
+            "hp": 974.0,
+            "damage": 4.25
+        },
+        {
+            "time": 4.4750164895124719,
+            "key": "W",
+            "enemies": 3,
+            "hits": 6,
+            "hp": 974.0,
+            "damage": 4.25
+        },
+        {
+            "time": 4.525016673752835,
+            "key": "W",
+            "enemies": 3,
+            "hits": 6,
+            "hp": 974.0,
+            "damage": 4.25
+        },
+        {
+            "time": 4.575016857993197,
+            "key": "W",
+            "enemies": 3,
+            "hits": 6,
+            "hp": 974.0,
+            "damage": 4.25
+        },
+        {
+            "time": 4.62501704223356,
+            "key": "W",
+            "enemies": 3,
+            "hits": 6,
+            "hp": 974.0,
+            "damage": 4.25
+        },
+        {
+            "time": 4.675017226473923,
+            "key": "W",
+            "enemies": 3,
+            "hits": 6,
+            "hp": 974.0,
+            "damage": 4.25
+        },
+        {
+            "time": 4.725017410714286,
+            "key": "W",
+            "enemies": 3,
+            "hits": 6,
+            "hp": 974.0,
+            "damage": 4.25
+        },
+        {
+            "time": 4.775017594954648,
+            "key": "W",
+            "enemies": 3,
+            "hits": 6,
+            "hp": 974.0,
+            "damage": 4.25
+        },
+        {
+            "time": 4.8250177791950119,
+            "key": "W",
+            "enemies": 3,
+            "hits": 6,
+            "hp": 974.0,
+            "damage": 4.25
+        },
+        {
+            "time": 4.875017963435374,
+            "key": "W",
+            "enemies": 3,
+            "hits": 6,
+            "hp": 974.0,
+            "damage": 4.25
+        },
+        {
+            "time": 4.925018147675737,
+            "key": "W",
+            "enemies": 3,
+            "hits": 6,
+            "hp": 974.0,
+            "damage": 4.25
+        },
+        {
+            "time": 4.975018331916099,
+            "key": "W",
+            "enemies": 3,
+            "hits": 6,
+            "hp": 974.0,
+            "damage": 4.25
+        },
+        {
+            "time": 5.025018516156463,
+            "key": "W",
+            "enemies": 3,
+            "hits": 6,
+            "hp": 974.0,
+            "damage": 4.25
+        },
+        {
+            "time": 5.075018700396825,
+            "key": "W",
+            "enemies": 3,
+            "hits": 6,
+            "hp": 974.0,
+            "damage": 4.25
+        },
+        {
+            "time": 5.125018884637188,
+            "key": "W",
+            "enemies": 3,
+            "hits": 6,
+            "hp": 974.0,
+            "damage": 4.25
+        },
+        {
+            "time": 5.175019068877551,
+            "key": "W",
+            "enemies": 3,
+            "hits": 7,
+            "hp": 970.0,
+            "damage": 4.25
+        },
+        {
+            "time": 5.225019253117914,
+            "key": "W",
+            "enemies": 3,
+            "hits": 7,
+            "hp": 970.0,
+            "damage": 4.25
+        },
+        {
+            "time": 5.275019437358276,
+            "key": "W",
+            "enemies": 3,
+            "hits": 7,
+            "hp": 970.0,
+            "damage": 4.25
+        },
+        {
+            "time": 5.325019621598639,
+            "key": "W",
+            "enemies": 3,
+            "hits": 7,
+            "hp": 970.0,
+            "damage": 4.25
+        },
+        {
+            "time": 5.375019805839003,
+            "key": "W",
+            "enemies": 3,
+            "hits": 7,
+            "hp": 970.0,
+            "damage": 4.25
+        },
+        {
+            "time": 5.425019990079365,
+            "key": "W",
+            "enemies": 3,
+            "hits": 7,
+            "hp": 970.0,
+            "damage": 4.25
+        },
+        {
+            "time": 5.475020174319728,
+            "key": "W",
+            "enemies": 3,
+            "hits": 7,
+            "hp": 970.0,
+            "damage": 4.25
+        },
+        {
+            "time": 5.5250203585600909,
+            "key": "W",
+            "enemies": 3,
+            "hits": 7,
+            "hp": 970.0,
+            "damage": 4.25
+        },
+        {
+            "time": 5.575020542800454,
+            "key": "W",
+            "enemies": 3,
+            "hits": 7,
+            "hp": 970.0,
+            "damage": 4.25
+        },
+        {
+            "time": 5.625020727040816,
+            "key": "W",
+            "enemies": 3,
+            "hits": 7,
+            "hp": 970.0,
+            "damage": 4.25
+        },
+        {
+            "time": 5.675020911281179,
+            "key": "W",
+            "enemies": 3,
+            "hits": 7,
+            "hp": 970.0,
+            "damage": 4.25
+        },
+        {
+            "time": 5.725021095521542,
+            "key": "W",
+            "enemies": 3,
+            "hits": 7,
+            "hp": 970.0,
+            "damage": 4.25
+        },
+        {
+            "time": 5.775021279761905,
+            "key": "W",
+            "enemies": 3,
+            "hits": 7,
+            "hp": 970.0,
+            "damage": 4.25
+        },
+        {
+            "time": 5.825021464002267,
+            "key": "W",
+            "enemies": 3,
+            "hits": 7,
+            "hp": 970.0,
+            "damage": 4.25
+        },
+        {
+            "time": 5.87502164824263,
+            "key": "W",
+            "enemies": 3,
+            "hits": 7,
+            "hp": 970.0,
+            "damage": 4.25
+        },
+        {
+            "time": 5.925021832482994,
+            "key": "W",
+            "enemies": 3,
+            "hits": 7,
+            "hp": 970.0,
+            "damage": 4.25
+        },
+        {
+            "time": 5.975022016723356,
+            "key": "W",
+            "enemies": 3,
+            "hits": 8,
+            "hp": 965.0,
+            "damage": 4.25
+        },
+        {
+            "time": 6.025022200963718,
+            "key": "W",
+            "enemies": 3,
+            "hits": 8,
+            "hp": 965.0,
+            "damage": 4.25
+        },
+        {
+            "time": 6.075022385204081,
+            "key": "W",
+            "enemies": 3,
+            "hits": 8,
+            "hp": 965.0,
+            "damage": 4.25
+        },
+        {
+            "time": 6.125022569444445,
+            "key": "W",
+            "enemies": 3,
+            "hits": 8,
+            "hp": 965.0,
+            "damage": 4.25
+        },
+        {
+            "time": 6.175022753684807,
+            "key": "W",
+            "enemies": 3,
+            "hits": 8,
+            "hp": 965.0,
+            "damage": 4.25
+        },
+        {
+            "time": 6.22502293792517,
+            "key": "W",
+            "enemies": 3,
+            "hits": 8,
+            "hp": 965.0,
+            "damage": 4.25
+        },
+        {
+            "time": 6.275023122165532,
+            "key": "W",
+            "enemies": 3,
+            "hits": 8,
+            "hp": 965.0,
+            "damage": 4.25
+        },
+        {
+            "time": 6.325023306405896,
+            "key": "W",
+            "enemies": 3,
+            "hits": 8,
+            "hp": 965.0,
+            "damage": 4.25
+        },
+        {
+            "time": 6.375023490646258,
+            "key": "W",
+            "enemies": 3,
+            "hits": 8,
+            "hp": 965.0,
+            "damage": 4.25
+        },
+        {
+            "time": 6.425023674886621,
+            "key": "W",
+            "enemies": 4,
+            "hits": 8,
+            "hp": 965.0,
+            "damage": 4.0
+        },
+        {
+            "time": 6.475023859126985,
+            "key": "W",
+            "enemies": 4,
+            "hits": 8,
+            "hp": 965.0,
+            "damage": 4.0
+        },
+        {
+            "time": 6.525024043367347,
+            "key": "W",
+            "enemies": 4,
+            "hits": 8,
+            "hp": 965.0,
+            "damage": 4.0
+        },
+        {
+            "time": 6.5750242276077099,
+            "key": "W",
+            "enemies": 4,
+            "hits": 8,
+            "hp": 965.0,
+            "damage": 4.0
+        },
+        {
+            "time": 6.625024411848072,
+            "key": "W",
+            "enemies": 4,
+            "hits": 8,
+            "hp": 965.0,
+            "damage": 4.0
+        },
+        {
+            "time": 6.675024596088436,
+            "key": "W",
+            "enemies": 4,
+            "hits": 8,
+            "hp": 965.0,
+            "damage": 4.0
+        },
+        {
+            "time": 6.725024780328798,
+            "key": "W",
+            "enemies": 4,
+            "hits": 8,
+            "hp": 965.0,
+            "damage": 4.0
+        },
+        {
+            "time": 6.775024964569161,
+            "key": "W",
+            "enemies": 4,
+            "hits": 9,
+            "hp": 961.0,
+            "damage": 4.0
+        },
+        {
+            "time": 6.825025148809523,
+            "key": "W",
+            "enemies": 4,
+            "hits": 9,
+            "hp": 961.0,
+            "damage": 4.0
+        },
+        {
+            "time": 6.875025333049887,
+            "key": "W",
+            "enemies": 4,
+            "hits": 9,
+            "hp": 961.0,
+            "damage": 4.0
+        },
+        {
+            "time": 6.9250255172902499,
+            "key": "W",
+            "enemies": 4,
+            "hits": 9,
+            "hp": 961.0,
+            "damage": 4.0
+        },
+        {
+            "time": 6.975025701530612,
+            "key": "W",
+            "enemies": 4,
+            "hits": 9,
+            "hp": 961.0,
+            "damage": 4.0
+        },
+        {
+            "time": 7.025025885770974,
+            "key": "W",
+            "enemies": 4,
+            "hits": 9,
+            "hp": 961.0,
+            "damage": 4.0
+        },
+        {
+            "time": 7.075026070011338,
+            "key": "W",
+            "enemies": 4,
+            "hits": 9,
+            "hp": 961.0,
+            "damage": 4.0
+        },
+        {
+            "time": 7.125026254251701,
+            "key": "W",
+            "enemies": 4,
+            "hits": 9,
+            "hp": 961.0,
+            "damage": 4.0
+        },
+        {
+            "time": 7.175026438492063,
+            "key": "W",
+            "enemies": 4,
+            "hits": 9,
+            "hp": 961.0,
+            "damage": 4.0
+        },
+        {
+            "time": 7.225026622732425,
+            "key": "W",
+            "enemies": 4,
+            "hits": 9,
+            "hp": 961.0,
+            "damage": 4.0
+        },
+        {
+            "time": 7.2750268069727899,
+            "key": "W",
+            "enemies": 4,
+            "hits": 9,
+            "hp": 961.0,
+            "damage": 4.0
+        },
+        {
+            "time": 7.325026991213152,
+            "key": "W",
+            "enemies": 4,
+            "hits": 9,
+            "hp": 961.0,
+            "damage": 4.0
+        },
+        {
+            "time": 7.375027175453514,
+            "key": "W",
+            "enemies": 4,
+            "hits": 9,
+            "hp": 961.0,
+            "damage": 4.0
+        },
+        {
+            "time": 7.425027359693878,
+            "key": "W",
+            "enemies": 4,
+            "hits": 9,
+            "hp": 961.0,
+            "damage": 4.0
+        },
+        {
+            "time": 7.475027543934241,
+            "key": "W",
+            "enemies": 4,
+            "hits": 9,
+            "hp": 961.0,
+            "damage": 4.0
+        },
+        {
+            "time": 7.525027728174603,
+            "key": "W",
+            "enemies": 4,
+            "hits": 9,
+            "hp": 961.0,
+            "damage": 4.0
+        },
+        {
+            "time": 7.575027912414965,
+            "key": "W",
+            "enemies": 4,
+            "hits": 10,
+            "hp": 957.0,
+            "damage": 4.0
+        },
+        {
+            "time": 7.625028096655329,
+            "key": "W",
+            "enemies": 4,
+            "hits": 10,
+            "hp": 957.0,
+            "damage": 4.0
+        },
+        {
+            "time": 7.675028280895692,
+            "key": "W",
+            "enemies": 4,
+            "hits": 10,
+            "hp": 957.0,
+            "damage": 4.0
+        },
+        {
+            "time": 7.725028465136054,
+            "key": "W",
+            "enemies": 4,
+            "hits": 10,
+            "hp": 957.0,
+            "damage": 4.0
+        },
+        {
+            "time": 7.7750286493764169,
+            "key": "W",
+            "enemies": 4,
+            "hits": 10,
+            "hp": 957.0,
+            "damage": 4.0
+        },
+        {
+            "time": 7.825028833616781,
+            "key": "W",
+            "enemies": 4,
+            "hits": 10,
+            "hp": 957.0,
+            "damage": 4.0
+        },
+        {
+            "time": 7.875029017857143,
+            "key": "W",
+            "enemies": 4,
+            "hits": 10,
+            "hp": 957.0,
+            "damage": 4.0
+        },
+        {
+            "time": 7.925029202097505,
+            "key": "W",
+            "enemies": 4,
+            "hits": 10,
+            "hp": 957.0,
+            "damage": 4.0
+        },
+        {
+            "time": 7.975029386337868,
+            "key": "W",
+            "enemies": 4,
+            "hits": 10,
+            "hp": 957.0,
+            "damage": 4.0
+        },
+        {
+            "time": 8.025029570578232,
+            "key": "W",
+            "enemies": 4,
+            "hits": 10,
+            "hp": 957.0,
+            "damage": 4.0
+        },
+        {
+            "time": 8.075029754818594,
+            "key": "W",
+            "enemies": 4,
+            "hits": 10,
+            "hp": 957.0,
+            "damage": 4.0
+        },
+        {
+            "time": 8.125029939058957,
+            "key": "W",
+            "enemies": 4,
+            "hits": 10,
+            "hp": 957.0,
+            "damage": 4.0
+        },
+        {
+            "time": 8.175030123299319,
+            "key": "W",
+            "enemies": 4,
+            "hits": 10,
+            "hp": 957.0,
+            "damage": 4.0
+        },
+        {
+            "time": 8.225030307539683,
+            "key": "W",
+            "enemies": 4,
+            "hits": 10,
+            "hp": 957.0,
+            "damage": 4.0
+        },
+        {
+            "time": 8.275030491780046,
+            "key": "W",
+            "enemies": 4,
+            "hits": 10,
+            "hp": 957.0,
+            "damage": 4.0
+        },
+        {
+            "time": 8.325030676020408,
+            "key": "W",
+            "enemies": 4,
+            "hits": 10,
+            "hp": 957.0,
+            "damage": 4.0
+        },
+        {
+            "time": 8.37503086026077,
+            "key": "W",
+            "enemies": 4,
+            "hits": 11,
+            "hp": 953.0,
+            "damage": 4.0
+        },
+        {
+            "time": 8.425031044501134,
+            "key": "W",
+            "enemies": 4,
+            "hits": 11,
+            "hp": 953.0,
+            "damage": 4.0
+        },
+        {
+            "time": 8.475031228741497,
+            "key": "W",
+            "enemies": 4,
+            "hits": 11,
+            "hp": 953.0,
+            "damage": 4.0
+        },
+        {
+            "time": 8.525031412981859,
+            "key": "W",
+            "enemies": 4,
+            "hits": 11,
+            "hp": 953.0,
+            "damage": 4.0
+        },
+        {
+            "time": 8.575031597222223,
+            "key": "W",
+            "enemies": 4,
+            "hits": 11,
+            "hp": 953.0,
+            "damage": 4.0
+        },
+        {
+            "time": 8.625031781462586,
+            "key": "W",
+            "enemies": 4,
+            "hits": 11,
+            "hp": 953.0,
+            "damage": 4.0
+        },
+        {
+            "time": 8.675031965702948,
+            "key": "W",
+            "enemies": 4,
+            "hits": 11,
+            "hp": 953.0,
+            "damage": 4.0
+        },
+        {
+            "time": 8.72503214994331,
+            "key": "W",
+            "enemies": 4,
+            "hits": 11,
+            "hp": 953.0,
+            "damage": 4.0
+        },
+        {
+            "time": 8.775032334183674,
+            "key": "W",
+            "enemies": 4,
+            "hits": 11,
+            "hp": 953.0,
+            "damage": 4.0
+        },
+        {
+            "time": 8.825032518424037,
+            "key": "W",
+            "enemies": 4,
+            "hits": 11,
+            "hp": 953.0,
+            "damage": 4.0
+        },
+        {
+            "time": 8.875032702664399,
+            "key": "W",
+            "enemies": 4,
+            "hits": 11,
+            "hp": 953.0,
+            "damage": 4.0
+        },
+        {
+            "time": 8.925032886904761,
+            "key": "W",
+            "enemies": 4,
+            "hits": 11,
+            "hp": 953.0,
+            "damage": 4.0
+        },
+        {
+            "time": 8.975033071145126,
+            "key": "W",
+            "enemies": 4,
+            "hits": 11,
+            "hp": 953.0,
+            "damage": 4.0
+        },
+        {
+            "time": 9.025033255385488,
+            "key": "W",
+            "enemies": 4,
+            "hits": 11,
+            "hp": 953.0,
+            "damage": 4.0
+        },
+        {
+            "time": 9.07503343962585,
+            "key": "W",
+            "enemies": 4,
+            "hits": 11,
+            "hp": 953.0,
+            "damage": 4.0
+        },
+        {
+            "time": 9.125033623866213,
+            "key": "W",
+            "enemies": 4,
+            "hits": 11,
+            "hp": 953.0,
+            "damage": 4.0
+        },
+        {
+            "time": 9.175033808106577,
+            "key": "W",
+            "enemies": 4,
+            "hits": 12,
+            "hp": 949.0,
+            "damage": 4.0
+        },
+        {
+            "time": 9.225033992346939,
+            "key": "W",
+            "enemies": 4,
+            "hits": 12,
+            "hp": 949.0,
+            "damage": 4.0
+        },
+        {
+            "time": 9.275034176587301,
+            "key": "W",
+            "enemies": 4,
+            "hits": 12,
+            "hp": 949.0,
+            "damage": 4.0
+        },
+        {
+            "time": 9.325034360827664,
+            "key": "W",
+            "enemies": 4,
+            "hits": 12,
+            "hp": 949.0,
+            "damage": 4.0
+        },
+        {
+            "time": 9.375034545068028,
+            "key": "W",
+            "enemies": 4,
+            "hits": 12,
+            "hp": 949.0,
+            "damage": 4.0
+        },
+        {
+            "time": 9.42503472930839,
+            "key": "W",
+            "enemies": 4,
+            "hits": 12,
+            "hp": 949.0,
+            "damage": 4.0
+        },
+        {
+            "time": 9.475034913548753,
+            "key": "W",
+            "enemies": 4,
+            "hits": 12,
+            "hp": 949.0,
+            "damage": 4.0
+        },
+        {
+            "time": 9.525035097789117,
+            "key": "W",
+            "enemies": 4,
+            "hits": 12,
+            "hp": 949.0,
+            "damage": 4.0
+        },
+        {
+            "time": 9.575035282029479,
+            "key": "W",
+            "enemies": 4,
+            "hits": 12,
+            "hp": 949.0,
+            "damage": 4.0
+        },
+        {
+            "time": 9.625035466269841,
+            "key": "Q",
+            "enemies": 1,
+            "hits": 12,
+            "hp": 949.0,
+            "damage": 4.5
+        },
+        {
+            "time": 9.675035650510204,
+            "key": "Q",
+            "enemies": 1,
+            "hits": 12,
+            "hp": 949.0,
+            "damage": 4.5
+        },
+        {
+            "time": 9.725035834750568,
+            "key": "Q",
+            "enemies": 1,
+            "hits": 12,
+            "hp": 949.0,
+            "damage": 4.5
+        },
+        {
+            "time": 9.77503601899093,
+            "key": "Q",
+            "enemies": 1,
+            "hits": 12,
+            "hp": 949.0,
+            "damage": 4.5
+        },
+        {
+            "time": 9.825036203231293,
+            "key": "Q",
+            "enemies": 1,
+            "hits": 12,
+            "hp": 949.0,
+            "damage": 4.5
+        },
+        {
+            "time": 9.875036387471655,
+            "key": "Q",
+            "enemies": 1,
+            "hits": 12,
+            "hp": 949.0,
+            "damage": 4.5
+        },
+        {
+            "time": 9.925036571712019,
+            "key": "Q",
+            "enemies": 1,
+            "hits": 13,
+            "hp": 945.0,
+            "damage": 4.5
+        },
+        {
+            "time": 9.975036755952381,
+            "key": "Q",
+            "enemies": 1,
+            "hits": 13,
+            "hp": 945.0,
+            "damage": 4.5
+        },
+        {
+            "time": 10.025036940192744,
+            "key": "Q",
+            "enemies": 1,
+            "hits": 13,
+            "hp": 945.0,
+            "damage": 4.5
+        },
+        {
+            "time": 10.075037124433106,
+            "key": "Q",
+            "enemies": 1,
+            "hits": 13,
+            "hp": 945.0,
+            "damage": 4.5
+        },
+        {
+            "time": 10.12503730867347,
+            "key": "Q",
+            "enemies": 1,
+            "hits": 13,
+            "hp": 945.0,
+            "damage": 4.5
+        },
+        {
+            "time": 10.175037492913832,
+            "key": "Q",
+            "enemies": 1,
+            "hits": 13,
+            "hp": 945.0,
+            "damage": 4.5
+        },
+        {
+            "time": 10.225037677154195,
+            "key": "Q",
+            "enemies": 1,
+            "hits": 13,
+            "hp": 945.0,
+            "damage": 4.5
+        },
+        {
+            "time": 10.275037861394557,
+            "key": "Q",
+            "enemies": 1,
+            "hits": 13,
+            "hp": 945.0,
+            "damage": 4.5
+        },
+        {
+            "time": 10.325038045634921,
+            "key": "Q",
+            "enemies": 1,
+            "hits": 13,
+            "hp": 945.0,
+            "damage": 4.5
+        },
+        {
+            "time": 10.375038229875284,
+            "key": "Q",
+            "enemies": 1,
+            "hits": 13,
+            "hp": 945.0,
+            "damage": 4.5
+        },
+        {
+            "time": 10.425038414115646,
+            "key": "Q",
+            "enemies": 1,
+            "hits": 13,
+            "hp": 945.0,
+            "damage": 4.5
+        },
+        {
+            "time": 10.475038598356008,
+            "key": "Q",
+            "enemies": 1,
+            "hits": 13,
+            "hp": 945.0,
+            "damage": 4.5
+        },
+        {
+            "time": 10.525038782596372,
+            "key": "Q",
+            "enemies": 1,
+            "hits": 14,
+            "hp": 940.0,
+            "damage": 4.5
+        },
+        {
+            "time": 10.575038966836735,
+            "key": "Q",
+            "enemies": 1,
+            "hits": 14,
+            "hp": 940.0,
+            "damage": 4.5
+        },
+        {
+            "time": 10.625039151077097,
+            "key": "Q",
+            "enemies": 1,
+            "hits": 14,
+            "hp": 940.0,
+            "damage": 4.5
+        },
+        {
+            "time": 10.67503933531746,
+            "key": "Q",
+            "enemies": 1,
+            "hits": 14,
+            "hp": 940.0,
+            "damage": 4.5
+        },
+        {
+            "time": 10.725039519557824,
+            "key": "Q",
+            "enemies": 1,
+            "hits": 14,
+            "hp": 940.0,
+            "damage": 4.5
+        },
+        {
+            "time": 10.775039703798186,
+            "key": "Q",
+            "enemies": 1,
+            "hits": 14,
+            "hp": 940.0,
+            "damage": 4.5
+        },
+        {
+            "time": 10.825039888038548,
+            "key": "Q",
+            "enemies": 1,
+            "hits": 14,
+            "hp": 940.0,
+            "damage": 4.5
+        },
+        {
+            "time": 10.875040072278912,
+            "key": "Q",
+            "enemies": 1,
+            "hits": 14,
+            "hp": 940.0,
+            "damage": 4.5
+        },
+        {
+            "time": 10.925040256519275,
+            "key": "Q",
+            "enemies": 1,
+            "hits": 14,
+            "hp": 940.0,
+            "damage": 4.5
+        },
+        {
+            "time": 10.975040440759637,
+            "key": "Q",
+            "enemies": 1,
+            "hits": 14,
+            "hp": 940.0,
+            "damage": 4.5
+        }
+    ],
+    "hitDamage": [
+        4.5,
+        4.5,
+        4.5,
+        4.5,
+        4.25,
+        4.25,
+        4.25,
+        4.25,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.5,
+        4.5
+    ]
+}

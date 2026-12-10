@@ -41,6 +41,8 @@ namespace Necrocis
                 if (biome.HasValue) GameManager.Instance.CollectRelic(biome.Value);
                 GameManager.Instance.SetGameState(GameState.InBiome);
             }
+            public void BeginBossCombat(BiomeType? region) =>
+                PlayerController.Instance?.GetComponent<PlayerItemCombatEffects>()?.OnBossCombatStarted(region);
             public void EnterFinalBoss() => GameManager.Instance?.SetGameState(GameState.InFinalBoss);
             public bool TryCompleteFinalBoss(out string error) => SaveService.TryMarkFinalBossDefeated(out error);
         }

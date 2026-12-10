@@ -1,0 +1,41 @@
+{
+    "status": "PASS",
+    "failure": "",
+    "unityVersion": "6000.3.9f1",
+    "projectRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/grotesque-growth-087-78EhCB/project",
+    "saveRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/grotesque-growth-087-78EhCB/project/tmp/growthWalk-saves-a06e97d0645141f49846aa744ddafe10",
+    "menuFrame": 6,
+    "hubFrame": 187,
+    "finalFrame": 217,
+    "checks": [
+        "actual MainMenu scene is active",
+        "fresh isolated save has no continue slot",
+        "New Game opens difficulty selection",
+        "Hub advances at least 30 frames",
+        "exactly one active player",
+        "Normal session restoration completed",
+        "native arrow-key displacement matches None speed 9.999851",
+        "acquire grotesque_growth None",
+        "native arrow-key displacement matches Small speed 11.00006",
+        "native arrow-key displacement matches Large speed 9.500126",
+        "locked real regional arena",
+        "locate actual closed arena wall",
+        "small form reaches and stops at arena wall",
+        "growth at the wall leaves player inside",
+        "large form moves away after growing at wall: 3.800049"
+    ],
+    "consoleErrors": [],
+    "captures": [],
+    "frames": [],
+    "hits": [],
+    "hitForms": [],
+    "walk": [
+        9.99985122680664,
+        11.000064849853516,
+        9.500125885009766
+    ],
+    "wallRetreat": 3.800048828125,
+    "changeTime": 0.0,
+    "normalWidth": 0.0,
+    "firstForm": 0
+}

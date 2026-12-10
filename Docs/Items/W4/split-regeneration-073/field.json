@@ -1,0 +1,582 @@
+{
+    "status": "PASS",
+    "failure": "",
+    "unityVersion": "6000.3.9f1",
+    "projectRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/split-regeneration-073-b9e8HT/project",
+    "saveRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/split-regeneration-073-b9e8HT/project/tmp/revivalField-saves-4ae249930523410c8ea9b877dc08b8c6",
+    "menuFrame": 6,
+    "hubFrame": 349,
+    "finalFrame": 379,
+    "checks": [
+        "actual MainMenu scene is active",
+        "fresh isolated save has no continue slot",
+        "New Game opens difficulty selection",
+        "Hub advances at least 30 frames",
+        "exactly one active player",
+        "Normal session restoration completed",
+        "open 073 reward on terrain",
+        "normal reward button acquired 073",
+        "ordinary BCell attack power expected=1 actual=1",
+        "fire real projectile 12",
+        "fire real projectile 44",
+        "fire real projectile 94",
+        "all three projectiles hit the stationary player",
+        "lethal hit revives, protected hit ignored, post-protection hit costs one",
+        "impacts straddle revival deadline",
+        "visible revival window is 1.5 game seconds to frame precision"
+    ],
+    "consoleErrors": [],
+    "captures": [],
+    "frames": [
+        {
+            "hp": 1.0,
+            "seconds": 0.03125,
+            "used": false,
+            "invincible": false,
+            "impacts": 0
+        },
+        {
+            "hp": 1.0,
+            "seconds": 0.09375,
+            "used": false,
+            "invincible": false,
+            "impacts": 0
+        },
+        {
+            "hp": 1.0,
+            "seconds": 0.15625,
+            "used": false,
+            "invincible": false,
+            "impacts": 0
+        },
+        {
+            "hp": 1.0,
+            "seconds": 0.21875,
+            "used": false,
+            "invincible": false,
+            "impacts": 0
+        },
+        {
+            "hp": 1.0,
+            "seconds": 0.28125,
+            "used": false,
+            "invincible": false,
+            "impacts": 0
+        },
+        {
+            "hp": 1.0,
+            "seconds": 0.34375,
+            "used": false,
+            "invincible": false,
+            "impacts": 0
+        },
+        {
+            "hp": 1.0,
+            "seconds": 0.40625,
+            "used": false,
+            "invincible": false,
+            "impacts": 0
+        },
+        {
+            "hp": 1.0,
+            "seconds": 0.46875,
+            "used": false,
+            "invincible": false,
+            "impacts": 0
+        },
+        {
+            "hp": 1.0,
+            "seconds": 0.53125,
+            "used": false,
+            "invincible": false,
+            "impacts": 0
+        },
+        {
+            "hp": 1.0,
+            "seconds": 0.59375,
+            "used": false,
+            "invincible": false,
+            "impacts": 0
+        },
+        {
+            "hp": 1.0,
+            "seconds": 0.65625,
+            "used": false,
+            "invincible": false,
+            "impacts": 0
+        },
+        {
+            "hp": 1.0,
+            "seconds": 0.71875,
+            "used": false,
+            "invincible": false,
+            "impacts": 0
+        },
+        {
+            "hp": 1.0,
+            "seconds": 0.78125,
+            "used": false,
+            "invincible": false,
+            "impacts": 0
+        },
+        {
+            "hp": 1.0,
+            "seconds": 0.84375,
+            "used": false,
+            "invincible": false,
+            "impacts": 0
+        },
+        {
+            "hp": 1.0,
+            "seconds": 0.90625,
+            "used": false,
+            "invincible": false,
+            "impacts": 0
+        },
+        {
+            "hp": 1.0,
+            "seconds": 0.96875,
+            "used": false,
+            "invincible": false,
+            "impacts": 0
+        },
+        {
+            "hp": 1.0,
+            "seconds": 1.03125,
+            "used": false,
+            "invincible": false,
+            "impacts": 0
+        },
+        {
+            "hp": 1.0,
+            "seconds": 1.09375,
+            "used": false,
+            "invincible": false,
+            "impacts": 0
+        },
+        {
+            "hp": 1.0,
+            "seconds": 1.15625,
+            "used": false,
+            "invincible": false,
+            "impacts": 0
+        },
+        {
+            "hp": 1.0,
+            "seconds": 1.21875,
+            "used": false,
+            "invincible": false,
+            "impacts": 0
+        },
+        {
+            "hp": 1.0,
+            "seconds": 1.28125,
+            "used": false,
+            "invincible": false,
+            "impacts": 0
+        },
+        {
+            "hp": 1.0,
+            "seconds": 1.34375,
+            "used": false,
+            "invincible": false,
+            "impacts": 0
+        },
+        {
+            "hp": 1.0,
+            "seconds": 1.40625,
+            "used": false,
+            "invincible": false,
+            "impacts": 0
+        },
+        {
+            "hp": 1.0,
+            "seconds": 1.46875,
+            "used": false,
+            "invincible": false,
+            "impacts": 0
+        },
+        {
+            "hp": 1.0,
+            "seconds": 1.53125,
+            "used": false,
+            "invincible": false,
+            "impacts": 0
+        },
+        {
+            "hp": 1.0,
+            "seconds": 1.59375,
+            "used": false,
+            "invincible": false,
+            "impacts": 0
+        },
+        {
+            "hp": 1.0,
+            "seconds": 1.65625,
+            "used": false,
+            "invincible": false,
+            "impacts": 0
+        },
+        {
+            "hp": 1.0,
+            "seconds": 1.71875,
+            "used": false,
+            "invincible": false,
+            "impacts": 0
+        },
+        {
+            "hp": 4.0,
+            "seconds": 1.78125,
+            "used": true,
+            "invincible": true,
+            "impacts": 1
+        },
+        {
+            "hp": 4.0,
+            "seconds": 1.84375,
+            "used": true,
+            "invincible": true,
+            "impacts": 1
+        },
+        {
+            "hp": 4.0,
+            "seconds": 1.90625,
+            "used": true,
+            "invincible": true,
+            "impacts": 1
+        },
+        {
+            "hp": 4.0,
+            "seconds": 1.96875,
+            "used": true,
+            "invincible": true,
+            "impacts": 1
+        },
+        {
+            "hp": 4.0,
+            "seconds": 2.03125,
+            "used": true,
+            "invincible": true,
+            "impacts": 1
+        },
+        {
+            "hp": 4.0,
+            "seconds": 2.09375,
+            "used": true,
+            "invincible": true,
+            "impacts": 1
+        },
+        {
+            "hp": 4.0,
+            "seconds": 2.15625,
+            "used": true,
+            "invincible": true,
+            "impacts": 1
+        },
+        {
+            "hp": 4.0,
+            "seconds": 2.21875,
+            "used": true,
+            "invincible": true,
+            "impacts": 1
+        },
+        {
+            "hp": 4.0,
+            "seconds": 2.28125,
+            "used": true,
+            "invincible": true,
+            "impacts": 1
+        },
+        {
+            "hp": 4.0,
+            "seconds": 2.34375,
+            "used": true,
+            "invincible": true,
+            "impacts": 1
+        },
+        {
+            "hp": 4.0,
+            "seconds": 2.40625,
+            "used": true,
+            "invincible": true,
+            "impacts": 1
+        },
+        {
+            "hp": 4.0,
+            "seconds": 2.46875,
+            "used": true,
+            "invincible": true,
+            "impacts": 1
+        },
+        {
+            "hp": 4.0,
+            "seconds": 2.53125,
+            "used": true,
+            "invincible": true,
+            "impacts": 1
+        },
+        {
+            "hp": 4.0,
+            "seconds": 2.59375,
+            "used": true,
+            "invincible": true,
+            "impacts": 1
+        },
+        {
+            "hp": 4.0,
+            "seconds": 2.65625,
+            "used": true,
+            "invincible": true,
+            "impacts": 1
+        },
+        {
+            "hp": 4.0,
+            "seconds": 2.71875,
+            "used": true,
+            "invincible": true,
+            "impacts": 1
+        },
+        {
+            "hp": 4.0,
+            "seconds": 2.78125,
+            "used": true,
+            "invincible": true,
+            "impacts": 2
+        },
+        {
+            "hp": 4.0,
+            "seconds": 2.84375,
+            "used": true,
+            "invincible": true,
+            "impacts": 2
+        },
+        {
+            "hp": 4.0,
+            "seconds": 2.90625,
+            "used": true,
+            "invincible": true,
+            "impacts": 2
+        },
+        {
+            "hp": 4.0,
+            "seconds": 2.96875,
+            "used": true,
+            "invincible": true,
+            "impacts": 2
+        },
+        {
+            "hp": 4.0,
+            "seconds": 3.03125,
+            "used": true,
+            "invincible": true,
+            "impacts": 2
+        },
+        {
+            "hp": 4.0,
+            "seconds": 3.09375,
+            "used": true,
+            "invincible": true,
+            "impacts": 2
+        },
+        {
+            "hp": 4.0,
+            "seconds": 3.15625,
+            "used": true,
+            "invincible": true,
+            "impacts": 2
+        },
+        {
+            "hp": 4.0,
+            "seconds": 3.21875,
+            "used": true,
+            "invincible": true,
+            "impacts": 2
+        },
+        {
+            "hp": 4.0,
+            "seconds": 3.28125,
+            "used": true,
+            "invincible": false,
+            "impacts": 2
+        },
+        {
+            "hp": 4.0,
+            "seconds": 3.34375,
+            "used": true,
+            "invincible": false,
+            "impacts": 2
+        },
+        {
+            "hp": 4.0,
+            "seconds": 3.40625,
+            "used": true,
+            "invincible": false,
+            "impacts": 2
+        },
+        {
+            "hp": 4.0,
+            "seconds": 3.46875,
+            "used": true,
+            "invincible": false,
+            "impacts": 2
+        },
+        {
+            "hp": 4.0,
+            "seconds": 3.53125,
+            "used": true,
+            "invincible": false,
+            "impacts": 2
+        },
+        {
+            "hp": 4.0,
+            "seconds": 3.59375,
+            "used": true,
+            "invincible": false,
+            "impacts": 2
+        },
+        {
+            "hp": 4.0,
+            "seconds": 3.65625,
+            "used": true,
+            "invincible": false,
+            "impacts": 2
+        },
+        {
+            "hp": 4.0,
+            "seconds": 3.71875,
+            "used": true,
+            "invincible": false,
+            "impacts": 2
+        },
+        {
+            "hp": 4.0,
+            "seconds": 3.78125,
+            "used": true,
+            "invincible": false,
+            "impacts": 2
+        },
+        {
+            "hp": 4.0,
+            "seconds": 3.84375,
+            "used": true,
+            "invincible": false,
+            "impacts": 2
+        },
+        {
+            "hp": 4.0,
+            "seconds": 3.90625,
+            "used": true,
+            "invincible": false,
+            "impacts": 2
+        },
+        {
+            "hp": 4.0,
+            "seconds": 3.96875,
+            "used": true,
+            "invincible": false,
+            "impacts": 2
+        },
+        {
+            "hp": 4.0,
+            "seconds": 4.03125,
+            "used": true,
+            "invincible": false,
+            "impacts": 2
+        },
+        {
+            "hp": 4.0,
+            "seconds": 4.09375,
+            "used": true,
+            "invincible": false,
+            "impacts": 2
+        },
+        {
+            "hp": 4.0,
+            "seconds": 4.15625,
+            "used": true,
+            "invincible": false,
+            "impacts": 2
+        },
+        {
+            "hp": 4.0,
+            "seconds": 4.21875,
+            "used": true,
+            "invincible": false,
+            "impacts": 2
+        },
+        {
+            "hp": 4.0,
+            "seconds": 4.28125,
+            "used": true,
+            "invincible": false,
+            "impacts": 2
+        },
+        {
+            "hp": 3.0,
+            "seconds": 4.34375,
+            "used": true,
+            "invincible": true,
+            "impacts": 3
+        },
+        {
+            "hp": 3.0,
+            "seconds": 4.40625,
+            "used": true,
+            "invincible": true,
+            "impacts": 3
+        },
+        {
+            "hp": 3.0,
+            "seconds": 4.46875,
+            "used": true,
+            "invincible": true,
+            "impacts": 3
+        },
+        {
+            "hp": 3.0,
+            "seconds": 4.53125,
+            "used": true,
+            "invincible": true,
+            "impacts": 3
+        },
+        {
+            "hp": 3.0,
+            "seconds": 4.59375,
+            "used": true,
+            "invincible": true,
+            "impacts": 3
+        },
+        {
+            "hp": 3.0,
+            "seconds": 4.65625,
+            "used": true,
+            "invincible": true,
+            "impacts": 3
+        }
+    ],
+    "impacts": [
+        {
+            "hp": 4.0,
+            "seconds": 1.78125,
+            "used": true,
+            "invincible": true,
+            "impacts": 1
+        },
+        {
+            "hp": 4.0,
+            "seconds": 2.78125,
+            "used": true,
+            "invincible": true,
+            "impacts": 2
+        },
+        {
+            "hp": 3.0,
+            "seconds": 4.34375,
+            "used": true,
+            "invincible": true,
+            "impacts": 3
+        }
+    ],
+    "observedRevivalSeconds": 1.5,
+    "playerMaxHealth": 10.0
+}

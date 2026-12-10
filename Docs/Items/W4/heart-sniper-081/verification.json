@@ -1,0 +1,186 @@
+{
+  "status": "PASS",
+  "dateKST": "2026-12-07",
+  "number": 81,
+  "id": "heart_sniper",
+  "unity": "6000.3.9f1",
+  "notion": "https://app.notion.com/p/Necrocis-160-41480f66dafa80a28368e3eda16a12ca#278b6201dcc146b3b87dcd9adcef86de",
+  "thresholdInclusive": 0.6,
+  "directDamageMultiplier": 1.25,
+  "affectedClassSkills": [
+    "warrior/E",
+    "warrior/R",
+    "mage/E",
+    "mage/R",
+    "archer/E",
+    "archer/R"
+  ],
+  "combatAcquisitionOrders": 24,
+  "savedAcquisitionOrders": 6,
+  "savedMacrophageStacks": 3,
+  "coldStackSeconds": 3.4692976332199548,
+  "coldHits": [
+    3.25,
+    2.5999999046325684
+  ],
+  "legacyHits": [
+    2.5,
+    2.0
+  ],
+  "fieldHpAtExact": [
+    60,
+    50,
+    42
+  ],
+  "fieldHpAcrossThreshold": [
+    66,
+    56,
+    48
+  ],
+  "fieldHpWithFiveStacks": [
+    60,
+    49,
+    40
+  ],
+  "reports": {
+    "checks.json": {
+      "status": "PASS",
+      "checks": 813,
+      "playModeConsoleErrors": 0
+    },
+    "continue.json": {
+      "status": "PASS",
+      "checks": 14,
+      "playModeConsoleErrors": 0
+    },
+    "continue-legacy.json": {
+      "status": "PASS",
+      "checks": 11,
+      "playModeConsoleErrors": 0
+    },
+    "field.json": {
+      "status": "PASS",
+      "checks": 34,
+      "playModeConsoleErrors": 0
+    },
+    "card-1366x768.json": {
+      "status": "PASS",
+      "checks": 47,
+      "playModeConsoleErrors": 0
+    },
+    "card-1920x1080.json": {
+      "status": "PASS",
+      "checks": 47,
+      "playModeConsoleErrors": 0
+    },
+    "before.json": {
+      "status": "PASS",
+      "checks": 25,
+      "playModeConsoleErrors": 0
+    }
+  },
+  "relatedRegressionChecks": {
+    "macroItem": {
+      "status": "PASS",
+      "checks": 501,
+      "playModeConsoleErrors": 0
+    },
+    "electricItem": {
+      "status": "PASS",
+      "checks": 1268,
+      "playModeConsoleErrors": 0
+    },
+    "infectionItem": {
+      "status": "PASS",
+      "checks": 425,
+      "playModeConsoleErrors": 0
+    },
+    "poison": {
+      "status": "PASS",
+      "checks": 6006,
+      "playModeConsoleErrors": 0
+    },
+    "bleed": {
+      "status": "PASS",
+      "checks": 784,
+      "playModeConsoleErrors": 0
+    },
+    "splitCombat": {
+      "status": "PASS",
+      "checks": 1900,
+      "playModeConsoleErrors": 0
+    },
+    "explosiveItem": {
+      "status": "PASS",
+      "checks": 591,
+      "playModeConsoleErrors": 0
+    },
+    "tentacleItem": {
+      "status": "PASS",
+      "checks": 919,
+      "playModeConsoleErrors": 0
+    },
+    "overheatItem": {
+      "status": "PASS",
+      "checks": 542,
+      "playModeConsoleErrors": 0
+    },
+    "resItem": {
+      "status": "PASS",
+      "checks": 527,
+      "playModeConsoleErrors": 0
+    }
+  },
+  "artifacts": {
+    "card.png": {
+      "dimensions": [
+        360,
+        510
+      ],
+      "frames": 1,
+      "sha256": "0001db2b5ccb86de5beaedf8c1f5dcd593b06b268004484f458c60bfdab16af7"
+    },
+    "heart-sniper-full.gif": {
+      "dimensions": [
+        728,
+        552
+      ],
+      "frames": 186,
+      "sha256": "df9b24ffa7397c2a7c005a3a7b22ff7ae50167c18ba8125516808847137ca73f",
+      "durationMs": 11620
+    },
+    "heart-sniper.gif": {
+      "dimensions": [
+        728,
+        552
+      ],
+      "frames": 266,
+      "sha256": "2142b4fb20c22975c0f25ff92cb62c175768ca467ae36940688c0602d7d8ad5d",
+      "durationMs": 8310
+    },
+    "inventory.png": {
+      "dimensions": [
+        1366,
+        768
+      ],
+      "frames": 1,
+      "sha256": "e4d344f9a1d4da3c6458fc11d911790939d9a633c3a56342b973037e74993ba1"
+    },
+    "selection-1366x768.png": {
+      "dimensions": [
+        1366,
+        768
+      ],
+      "frames": 1,
+      "sha256": "ee6e99a4994fe5359ef850158000d39a953dbb38669836ed6efebbeedcd79033"
+    },
+    "selection-1920x1080.png": {
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "frames": 1,
+      "sha256": "9c8b638ee91760a97ca2864c9cbdcaaeb2768afea19efd43aa060efda6b95204"
+    }
+  }
+}

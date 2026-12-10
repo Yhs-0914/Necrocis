@@ -1,0 +1,193 @@
+{
+  "status": "PASS",
+  "number": 88,
+  "dateKST": "2026-12-09",
+  "unity": "6000.3.9f1",
+  "id": "mutation_rampage",
+  "source": "https://app.notion.com/p/Necrocis-160-41480f66dafa80a28368e3eda16a12ca#01de283f0e1343aabd7541f9a734f775",
+  "intervalSeconds": 15,
+  "effectSeconds": 7,
+  "restSeconds": 8,
+  "buffChance": 0.6,
+  "debuffChance": 0.4,
+  "statOrder": [
+    "AttackPower",
+    "MoveSpeed",
+    "AttackSpeed (PercentAdd)"
+  ],
+  "buffs": [
+    1,
+    1,
+    0.5
+  ],
+  "debuffs": [
+    -0.5,
+    -0.75,
+    -0.25
+  ],
+  "countsBuff": [
+    209,
+    207,
+    202
+  ],
+  "countsDebuff": [
+    138,
+    119,
+    149
+  ],
+  "acquisitionOrders": 24,
+  "outcomesAcrossOrders": 144,
+  "restoredBuff": [
+    2.969498044217687,
+    10.969498044217687
+  ],
+  "restoredDebuff": [
+    2.9698241709183675,
+    10.969824170918368
+  ],
+  "restoredRest": [
+    0,
+    2.9692810870181408
+  ],
+  "reports": {
+    "checks.json": {
+      "status": "PASS",
+      "checks": 6472,
+      "playModeConsoleErrors": 0
+    },
+    "continue-active.json": {
+      "status": "PASS",
+      "checks": 494,
+      "playModeConsoleErrors": 0
+    },
+    "continue-debuff.json": {
+      "status": "PASS",
+      "checks": 494,
+      "playModeConsoleErrors": 0
+    },
+    "rest-slot.json": {
+      "status": "PASS",
+      "checks": 19,
+      "playModeConsoleErrors": 0
+    },
+    "buff-slot.json": {
+      "status": "PASS",
+      "checks": 19,
+      "playModeConsoleErrors": 0
+    },
+    "continue-rest.json": {
+      "status": "PASS",
+      "checks": 158,
+      "playModeConsoleErrors": 0
+    },
+    "legacy.json": {
+      "status": "PASS",
+      "checks": 7,
+      "playModeConsoleErrors": 0
+    },
+    "old-ten.json": {
+      "status": "PASS",
+      "checks": 8,
+      "playModeConsoleErrors": 0
+    },
+    "field.json": {
+      "status": "PASS",
+      "checks": 12,
+      "playModeConsoleErrors": 0
+    },
+    "field-reverse.json": {
+      "status": "PASS",
+      "checks": 12,
+      "playModeConsoleErrors": 0
+    },
+    "card-1366x768.json": {
+      "status": "PASS",
+      "checks": 47,
+      "playModeConsoleErrors": 0
+    },
+    "card-1920x1080.json": {
+      "status": "PASS",
+      "checks": 47,
+      "playModeConsoleErrors": 0
+    }
+  },
+  "regressions": {
+    "growthItem": {
+      "status": "PASS",
+      "checks": 1817,
+      "playModeConsoleErrors": 0
+    },
+    "glutItem": {
+      "status": "PASS",
+      "checks": 3617,
+      "playModeConsoleErrors": 0
+    },
+    "macroItem": {
+      "status": "PASS",
+      "checks": 501,
+      "playModeConsoleErrors": 0
+    },
+    "bloodflowItem": {
+      "status": "PASS",
+      "checks": 3028,
+      "playModeConsoleErrors": 0
+    },
+    "armor": {
+      "status": "PASS",
+      "checks": 1921,
+      "playModeConsoleErrors": 0
+    }
+  },
+  "media": {
+    "card.png": {
+      "size": [
+        360,
+        510
+      ],
+      "frames": 1,
+      "sha256": "3271383e42d44f19447094aac73481660a969c20124c816bd76186498159f0f8"
+    },
+    "inventory.png": {
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1,
+      "sha256": "30fa21c25089e6be2b5ce8f4e981ab73a2b1b7d92a53d1114d36b8150be9a97d"
+    },
+    "mutation-rampage-full.gif": {
+      "size": [
+        600,
+        338
+      ],
+      "frames": 511,
+      "sha256": "9f590e2b14883f0e8132957307881a1d5e5cc25df176a230b8b4b5012ae81984",
+      "durationMs": 32500
+    },
+    "mutation-rampage.gif": {
+      "size": [
+        680,
+        425
+      ],
+      "frames": 153,
+      "sha256": "627524aa9add3de6ba615f1f65f8c89b61af169a8f7716527970922d194fcbd6",
+      "durationMs": 8600
+    },
+    "selection-1366x768.png": {
+      "size": [
+        1366,
+        768
+      ],
+      "frames": 1,
+      "sha256": "b3383289edb1bce1fbacfa2be314d52fe6b622adb6c5e3e504c751d4fc737b37"
+    },
+    "selection-1920x1080.png": {
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1,
+      "sha256": "1e02fcb44d3ec115f46c0193198e191c8c437189674778c7a46462705855d881"
+    }
+  }
+}

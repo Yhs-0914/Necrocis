@@ -137,9 +137,9 @@ namespace NecrocisEditor
             {
                 for (int i = 0; i < 3; i++)
                     HitBy(enemy, 4);
-                Equal(4, HitBy(enemy, 4).HpApplied, "fourth armored hit adds one after the 25 percent reduction");
+                Equal(1, HitBy(enemy, 4).HpApplied, "fourth armored hit stays at one HP");
             }
-            Equal(3, g.Hits.Last().damage, "reflection uses actual fourth hit HP loss");
+            Equal(.75f, g.Hits.Last().damage, "reflection uses actual fourth hit HP loss");
             Start(10, 10, Contract, "overheated_organ");
             enemy = EnemyAt(9);
             PrimeThree(enemy);

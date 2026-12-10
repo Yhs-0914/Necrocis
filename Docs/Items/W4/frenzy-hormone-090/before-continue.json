@@ -1,0 +1,25 @@
+{
+    "status": "PASS",
+    "failure": "",
+    "unityVersion": "6000.3.9f1",
+    "projectRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/frenzy-hormone-090-O4gYaL74/project",
+    "saveRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/frenzy-hormone-090-O4gYaL74/project/tmp/frenzyBeforeCold-saves-bfcf78159fdd4bb4872203cba8fe5c90",
+    "menuFrame": 6,
+    "hubFrame": 4201,
+    "finalFrame": 4231,
+    "checks": [
+        "actual MainMenu scene is active",
+        "prior process Normal slot available",
+        "Hub advances at least 30 frames",
+        "exactly one active player",
+        "Normal session restoration completed",
+        "90 owned after new process"
+    ],
+    "consoleErrors": [],
+    "captures": [],
+    "measured": [
+        "cold active=True cooldown=7.968748 stats=(1.00, 11.50, 1.00)"
+    ],
+    "duration": 0.0,
+    "cooldown": 0.0
+}

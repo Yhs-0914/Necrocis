@@ -1,0 +1,27 @@
+{
+    "status": "PASS",
+    "failure": "",
+    "unityVersion": "6000.3.9f1",
+    "projectRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/split-regeneration-073-b9e8HT/project",
+    "saveRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/split-regeneration-073-b9e8HT/project/tmp/oldRevival-saves-25aa5fac83004022a7de023a8b73b685",
+    "menuFrame": 6,
+    "hubFrame": 3943,
+    "finalFrame": 3973,
+    "checks": [
+        "actual MainMenu scene is active",
+        "fresh isolated save has no continue slot",
+        "New Game opens difficulty selection",
+        "Hub advances at least 30 frames",
+        "exactly one active player",
+        "Normal session restoration completed",
+        "acquire split_regeneration None",
+        "lethal hit revives",
+        "save during revival ",
+        "read slot "
+    ],
+    "consoleErrors": [],
+    "captures": [],
+    "overlappedSeconds": 1.15625,
+    "protectedAfterRestore": false,
+    "slotUsed": true
+}

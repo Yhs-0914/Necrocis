@@ -1,0 +1,166 @@
+{
+  "status": "PASS",
+  "dateKST": "2026-12-09",
+  "number": 85,
+  "id": "berserk_cell",
+  "unity": "6000.3.9f1",
+  "notion": "https://app.notion.com/p/Necrocis-160-41480f66dafa80a28368e3eda16a12ca#9dc23bbe432b4e4da878302a32925603",
+  "durationSeconds": 15,
+  "attackPower": 0.5,
+  "moveSpeed": 0.5,
+  "attackSpeedMultiplier": 1.25,
+  "acquisitionOrders": 24,
+  "slotOrders": 24,
+  "coldSecondsRemaining": 11.967727756519283,
+  "walkSpeedMeasured": [
+    9.99985122680664,
+    10.50033950805664
+  ],
+  "wIntervalsMeasured": [
+    0.6000022108843539,
+    0.750002763605444
+  ],
+  "wHitsDuring": 25,
+  "wHitsAfter": 3,
+  "finalPhasesRemaining": [
+    15.0,
+    11.649999999999999,
+    11.649999999999999
+  ],
+  "reports": {
+    "before-field.json": {
+      "status": "PASS",
+      "checks": 10,
+      "playModeConsoleErrors": 0
+    },
+    "before-slots.json": {
+      "status": "PASS",
+      "checks": 201,
+      "playModeConsoleErrors": 0
+    },
+    "before-continue.json": {
+      "status": "PASS",
+      "checks": 6,
+      "playModeConsoleErrors": 0
+    },
+    "checks.json": {
+      "status": "PASS",
+      "checks": 930,
+      "playModeConsoleErrors": 0
+    },
+    "continue.json": {
+      "status": "PASS",
+      "checks": 20,
+      "playModeConsoleErrors": 0
+    },
+    "legacy.json": {
+      "status": "PASS",
+      "checks": 9,
+      "playModeConsoleErrors": 0
+    },
+    "field.json": {
+      "status": "PASS",
+      "checks": 181,
+      "playModeConsoleErrors": 0
+    },
+    "walk.json": {
+      "status": "PASS",
+      "checks": 12,
+      "playModeConsoleErrors": 0
+    },
+    "final.json": {
+      "status": "PASS",
+      "checks": 15,
+      "playModeConsoleErrors": 0
+    },
+    "final-late.json": {
+      "status": "PASS",
+      "checks": 15,
+      "playModeConsoleErrors": 0
+    },
+    "card-1366x768.json": {
+      "status": "PASS",
+      "checks": 47,
+      "playModeConsoleErrors": 0
+    },
+    "card-1920x1080.json": {
+      "status": "PASS",
+      "checks": 47,
+      "playModeConsoleErrors": 0
+    }
+  },
+  "regressions": {
+    "glutItem": {
+      "status": "PASS",
+      "checks": 3617,
+      "playModeConsoleErrors": 0
+    },
+    "macroItem": {
+      "status": "PASS",
+      "checks": 501,
+      "playModeConsoleErrors": 0
+    },
+    "bloodflowItem": {
+      "status": "PASS",
+      "checks": 3028,
+      "playModeConsoleErrors": 0
+    },
+    "executionItem": {
+      "status": "PASS",
+      "checks": 1553,
+      "playModeConsoleErrors": 0
+    }
+  },
+  "media": {
+    "berserk-cell-full.gif": {
+      "size": [
+        640,
+        360
+      ],
+      "frames": 355,
+      "sha256": "265528515e867f59f1ef81a435ea798c922e9b49072f72dfedcda0f5608e7b57",
+      "durationMs": 22550
+    },
+    "berserk-cell.gif": {
+      "size": [
+        700,
+        456
+      ],
+      "frames": 150,
+      "sha256": "719fcd8882f47d587062cfde7a1fe70b617a3e8833fe9c979fafb6cf5f0c9702",
+      "durationMs": 8350
+    },
+    "card.png": {
+      "size": [
+        360,
+        510
+      ],
+      "frames": 1,
+      "sha256": "37de10883e098e02b9a4a4b3f8e145d1761ba1b0f2b0f4c231a21cddb764d2bc"
+    },
+    "inventory.png": {
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1,
+      "sha256": "5a27edf97432e2a2fcfec6eaeb0ad80f12d6e26e6f4142b9d61b90ffca9f2e50"
+    },
+    "selection-1366x768.png": {
+      "size": [
+        1366,
+        768
+      ],
+      "frames": 1,
+      "sha256": "6f3e14f6050f0d0f3d178e33b5234ef038e71a4ae402c5f378bd10e8eaac3c64"
+    },
+    "selection-1920x1080.png": {
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1,
+      "sha256": "90aec6f5b13baa679292db7bd373548aeadbb3113cb2e9d0e022f3db68f7e938"
+    }
+  }
+}

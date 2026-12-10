@@ -113,10 +113,7 @@ namespace NecrocisEditor
                     var e = Enemy(player.transform.position + Vector3.left * 4);
                     if (other == "exoskeleton")
                     {
-                        var first = Incoming(e, 1);
-                        Check(first.IsUnblockedHit && first.HpApplied == 0, "075 after reduction accumulates");
-                        Period(1, "fractional armor damage");
-                        Equal(1, Incoming(e, 1).HpApplied, "second armor hit loses one HP");
+                        Equal(1, Incoming(e, .25f).HpApplied, "fractional armored hit immediately loses one HP");
                     }
                     else if (other == "reflective_skin")
                     {

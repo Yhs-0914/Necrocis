@@ -151,7 +151,7 @@ namespace Necrocis
                 enemyMask,
                 false,
                 default(SkillProjectileDebuff),
-                (enemy, position) => TriggerArcherSkill2VirusExplosionFromSource(enemy, position, source), source, ApplyDirectSkillItemEffects, needsPriorPoison: true);
+                (enemy, position) => TriggerArcherSkill2VirusExplosionFromSource(enemy, position, source), source, ApplyDirectSkillItemEffects, needsPriorPoison: true, resolveDirectDamage: ResolveDirectSkillDamage);
         }
 
 

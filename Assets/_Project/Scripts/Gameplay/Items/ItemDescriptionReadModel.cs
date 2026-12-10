@@ -68,29 +68,47 @@ namespace Necrocis
                 case PlayerItemIds.RuptureMuscleId: return $"Q·W 기본 공격 2회마다 다음 기본 공격 피해 +{F(values.ruptureMuscleAttackBonusPerStack)}, 이동속도 -{F(values.ruptureMuscleMovePenaltyPerStack)}(최대 {values.ruptureMuscleMaxStacks}중첩). 마지막 기본 공격 후 {F(values.ruptureMuscleDecayDelay)}초마다 1중첩 감소한다. 다중탄은 한 묶음, 유지형 광선은 일반 W 주기마다 1회로 센다.";
                 case PlayerItemIds.ImperfectRegenerationId: return $"최대 HP -{F(values.imperfectRegenMaxHealthPenalty)}(최소 1). 피격으로 HP가 줄면 {F(values.imperfectRegenDelay)}초 뒤 HP {F(values.imperfectRegenHealPerTrigger)} 회복. 연속 피격은 예약을 갱신하지 않으며, 회복 예정 시각부터 {F(values.imperfectRegenCooldownDuration)}초 동안 다시 발동하지 않는다.";
                 case PlayerItemIds.SeveranceReflexId: return $"피격으로 HP가 줄면 {F(values.severanceReflexDuration)}초간 Q·W 기본 피해 +{F(values.severanceReflexFlatAttackBonus)}. 다시 맞으면 지속시간만 갱신된다.";
-                case PlayerItemIds.ExoskeletonId: return $"받는 피해 {P(Mathf.Clamp01(values.exoskeletonDamageReductionRatio))}% 감소, 이동속도 -{F(Mathf.Max(0f,values.exoskeletonMoveSpeedPenalty))}";
-                case PlayerItemIds.ReflectiveSkinId: return $"피격 시 실제로 감소한 체력의 {P(Mathf.Max(0f,values.reflectiveSkinDamageRatio))}%를 공격자에게 반사";
+                case PlayerItemIds.ExoskeletonId: return $"피격 피해를 하트 반 칸(1 HP)으로 고정한다. 이동속도 {P(Mathf.Clamp01(values.exoskeletonMoveSpeedPenaltyRatio))}% 감소.";
+                case PlayerItemIds.ReflectiveSkinId: return $"피격으로 실제 잃은 체력의 {P(Mathf.Max(0f,values.reflectiveSkinDamageRatio))}%를 공격자에게 반사한다.";
                 case PlayerItemIds.BioBarrierId: return $"정지 {F(Mathf.Max(.1f,values.bioBarrierIdleSecondsPerStep))}초마다 받는 피해 {P(Mathf.Max(0f,values.bioBarrierReductionPerStep))}% 감소 (최대 {P(Mathf.Clamp01(values.bioBarrierMaxReduction))}%)";
                 case PlayerItemIds.SplitRegenerationId: return approved;
-                case PlayerItemIds.InfectedHostId: return $"일반 적 처치 시 {P(Mathf.Clamp01(values.infectedHostChance))}% 확률로 {F(Mathf.Max(.1f,values.infectedHostLifetime))}초간 공격력의 {P(Mathf.Max(.05f,values.infectedHostDamageMultiplier))}% 피해를 주는 아군 생성 (최대 {F(Mathf.Max(1,values.infectedHostMaxAllies))}명)";
-                case PlayerItemIds.SporeColonyId: return $"{F(Mathf.Max(.1f,values.sporeSpawnInterval))}초마다 적에게 달려드는 포자 소환 ({F(Mathf.Max(.1f,values.sporeLifetime))}초 유지, 공격력의 {P(Mathf.Max(.05f,values.sporeDamageMultiplier))}% 피해)";
+                case PlayerItemIds.InfectedHostId: return $"일반 적 처치 시 {P(Mathf.Clamp01(values.infectedHostChance))}% 확률로 {F(values.infectedHostLifetime)}초간 숙주를 소환한다(최대 {F(values.infectedHostMaxAllies)}명). 숙주는 소환 시 공격력의 {P(values.infectedHostDamageMultiplier)}%로 근접 공격한다.";
+                case PlayerItemIds.SporeColonyId: return $"{F(values.sporeSpawnInterval)}초마다 포자 한 마리를 소환한다. 포자는 최대 {F(values.sporeLifetime)}초 동안 적을 쫓고, 적 하나에 닿으면 소환 시 공격력의 {P(values.sporeDamageMultiplier)}% 피해를 한 번 주고 사라진다.";
                 case PlayerItemIds.BloodDroneId: return $"{F(Mathf.Max(.1f,values.bloodDroneFireInterval))}초마다 가까운 적에게 공격력의 {P(Mathf.Max(.05f,values.bloodDroneDamageMultiplier))}% 피해";
                 case PlayerItemIds.GuardianOrganId: return $"플레이어 주변을 맴돌며 {F(Mathf.Max(.1f,values.guardianOrganCooldown))}초마다 적 투사체 하나 방어";
-                case PlayerItemIds.TentacleColonyId: return $"{F(Mathf.Max(.1f,values.tentacleBindInterval))}초마다 적 {F(Mathf.Max(1,values.tentacleMaxTargets))}명에게 {F(Mathf.Max(.1f,values.tentacleBindDuration))}초간 {P(Mathf.Clamp01(values.tentacleSlowRatio))}% 둔화와 공격력의 {P(Mathf.Max(0f,values.tentacleDamageMultiplier))}% 피해";
-                case PlayerItemIds.ElectricNeuralNetworkId: return approved;
-                case PlayerItemIds.InfectionTransferenceId: return approved;
-                case PlayerItemIds.MacrophageId: return $"적 처치 시 {F(Mathf.Max(.1f,values.macrophageDuration))}초간 공격력 +{F(Mathf.Max(0f,values.macrophageAttackBonusPerStack))} (최대 {F(Mathf.Max(1,values.macrophageMaxStacks))}중첩)";
-                case PlayerItemIds.GluttonousOrganId: return $"적 처치 시 {F(Mathf.Max(.1f,values.gluttonousOrganDuration))}초간 이동속도 +{F(Mathf.Max(0f,values.gluttonousOrganMoveBonusPerStack))} (최대 {F(Mathf.Max(1,values.gluttonousOrganMaxStacks))}중첩)";
-                case PlayerItemIds.HeartSniperId: return $"체력 {P(Mathf.Clamp01(values.heartSniperHealthThreshold))}% 이상인 적에게 직접 공격 피해 {P(Mathf.Max(0f,values.heartSniperDamageBonusRatio))}% 증가 (분열탄 포함)";
-                case PlayerItemIds.BloodflowAccelerationId: return $"반경 {F(Mathf.Max(.1f,values.bloodflowAccelerationRadius))} 내 보스·엘리트 근처에서 기본 공격속도 {P(Mathf.Max(0f,values.bloodflowAccelerationAttackSpeedBonus))}% 증가";
-                case PlayerItemIds.FocusedNerveId: return $"반경 {F(Mathf.Max(.1f,values.focusedNerveRadius))} 내 적 1명 이하일 때 기본 공격 피해 +{F(Mathf.Max(0f,values.focusedNerveHighAttackBonus))}, 2~3명일 때 +{F(Mathf.Max(0f,values.focusedNerveLowAttackBonus))}";
-                case PlayerItemIds.ExecutionInstinctId: return $"체력 {P(Mathf.Clamp01(values.executionInstinctHealthThreshold))}% 미만인 적을 {P(Mathf.Clamp01(values.executionInstinctChance))}% 확률로 처형 (처형 제한 대상은 피해 {F(Mathf.Max(1f,values.executionInstinctBossDamageMultiplier))}배)";
-                case PlayerItemIds.BerserkCellId: return $"보스 접근 시 {F(Mathf.Max(.1f,values.berserkCellDuration))}초간 공격력 +{F(Mathf.Max(0f,values.berserkCellAttackBonus))}, 이동속도 +{F(Mathf.Max(0f,values.berserkCellMoveBonus))}, 기본 공격속도 +{P(Mathf.Max(0f,values.berserkCellAttackSpeedBonus))}%";
-                case PlayerItemIds.UnstableCellId: return approved;
-                case PlayerItemIds.GrotesqueGrowthId: return $"{F(Mathf.Max(.1f,values.grotesqueGrowthInterval))}초마다 소형화·이동속도 +{F(Mathf.Max(0f,values.grotesqueGrowthSmallMoveBonus))} 또는 대형화·공격력 +{F(Mathf.Max(0f,values.grotesqueGrowthLargeAttackBonus))}·이동속도 -{F(Mathf.Max(0f,values.grotesqueGrowthLargeMovePenalty))}";
-                case PlayerItemIds.MutationRampageId: return approved;
-                case PlayerItemIds.ParasiticBombId: return approved;
-                case PlayerItemIds.FrenzyHormoneId: return approved;
+                case PlayerItemIds.TentacleColonyId: return $"{F(values.tentacleBindInterval)}초마다 {F(values.tentacleBindRadius)}m 안의 가까운 적 최대 {F(values.tentacleMaxTargets)}명에게 {F(values.tentacleBindDuration)}초간 {P(Mathf.Clamp01(values.tentacleSlowRatio))}% 둔화를 걸고, 발동 시 공격력의 {P(values.tentacleDamageMultiplier)}% 피해를 한 번씩 준다.";
+                case PlayerItemIds.ElectricNeuralNetworkId: return $"적 처치 시 {F(values.electricChainRadius)}m 안의 가까운 적에게 전류가 옮겨 가며 최대 {F(values.electricChainMaxHits)}명에게 각각 고정 피해 {F(values.electricChainDamage)}을 준다. 대기시간 {F(values.electricChainCooldown)}초.";
+                case PlayerItemIds.InfectionTransferenceId: return $"적 처치 시 {F(values.infectionTransferRadius)}m 안의 가까운 적 최대 {F(values.infectionTransferMaxTargets)}명을 감염시킨다. {F(values.infectionTransferDuration)}초간 {F(values.infectionTransferTickInterval)}초마다 고정 피해 {F(values.infectionTransferTickDamage)}. 대기시간 {F(values.infectionTransferCooldown)}초.";
+                case PlayerItemIds.MacrophageId: return $"유효 처치마다 공격력 +{F(Mathf.Max(0f,values.macrophageAttackBonusPerStack))}, 최대 {F(Mathf.Max(1,values.macrophageMaxStacks))}중첩. 처치할 때마다 전체 중첩의 남은 시간이 {F(Mathf.Max(.1f,values.macrophageDuration))}초로 갱신된다.";
+                case PlayerItemIds.GluttonousOrganId: return $"유효 처치마다 이동속도 +{F(Mathf.Max(0f,values.gluttonousOrganMoveBonusPerStack))}, 최대 {F(Mathf.Max(1,values.gluttonousOrganMaxStacks))}중첩. 처치할 때마다 전체 이속 중첩의 남은 시간이 {F(Mathf.Max(.1f,values.gluttonousOrganDuration))}초로 갱신된다.";
+                case PlayerItemIds.HeartSniperId: return $"적중 직전 적 체력이 {P(Mathf.Clamp01(values.heartSniperHealthThreshold))}% 이상이면 Q·W와 직업 E·R 직접 피해가 {P(Mathf.Max(0f,values.heartSniperDamageBonusRatio))}% 증가한다. 분열탄도 맞힌 적의 체력으로 판정한다.";
+                case PlayerItemIds.BloodflowAccelerationId: return $"수평 거리 {F(Mathf.Max(.1f,values.bloodflowAccelerationRadius))}m 이내에 살아 있는 보스 또는 엘리트가 있으면 Q·W 기본 공격속도가 {P(Mathf.Max(0f,values.bloodflowAccelerationAttackSpeedBonus))}% 증가한다. 여러 마리가 있어도 한 번만 적용된다.";
+                case PlayerItemIds.FocusedNerveId: return $"Q 사용 또는 W 발사 시 수평 {F(Mathf.Max(.1f,values.focusedNerveRadius))}m 이내의 살아 있는 적이 0~1명이면 기본 공격 피해 +{F(Mathf.Max(0f,values.focusedNerveHighAttackBonus))}, 2~3명이면 +{F(Mathf.Max(0f,values.focusedNerveLowAttackBonus))}. 4명 이상이면 추가 피해가 없다.";
+                case PlayerItemIds.ExecutionInstinctId: return $"기본 공격 또는 그 파생 타격이 막히지 않고 적의 남은 체력이 {P(Mathf.Clamp01(values.executionInstinctHealthThreshold))}% 미만이면 {P(Mathf.Clamp01(values.executionInstinctChance))}% 확률로 처형한다. 보스·엘리트에게는 발동한 타격 피해의 {P(Mathf.Max(0f,values.executionInstinctBossDamageMultiplier-1f))}%를 추가한다.";
+                case PlayerItemIds.BerserkCellId: return $"보스 전투 시작 시 보유하고 있으면 전투당 한 번, {F(Mathf.Max(.1f,values.berserkCellDuration))}초간 공격력 +{F(Mathf.Max(0f,values.berserkCellAttackBonus))}, 이동속도 +{F(Mathf.Max(0f,values.berserkCellMoveBonus))}, 기본 공격속도 +{P(Mathf.Max(0f,values.berserkCellAttackSpeedBonus))}%.";
+                case PlayerItemIds.UnstableCellId:
+                    float minSpeed = Mathf.Max(.05f, values.unstableCellMinProjectileSpeedMultiplier);
+                    float maxSpeed = Mathf.Max(minSpeed, values.unstableCellMaxProjectileSpeedMultiplier);
+                    return $"W 일반탄은 탄마다 기본 탄속의 {P(minSpeed)}~{P(maxSpeed)}%로 발사된다. " +
+                        $"탄속 {P(Mathf.Max(.01f, values.unstableCellSlowThreshold))}% 이하면 그 탄의 피해가 {P(Mathf.Max(1f, values.unstableCellSlowDamageMultiplier))}%가 된다. " +
+                        "광선은 피해 주기마다 한 번 추첨해 모든 줄이 결과를 공유하고, 증식 광선은 원래 결과를 유지한다.";
+                case PlayerItemIds.GrotesqueGrowthId:
+                    return $"획득 즉시, 이후 {F(Mathf.Max(.1f,values.grotesqueGrowthInterval))}초마다 소형 또는 대형을 각각 50% 확률로 뽑는다. " +
+                        $"소형은 몸 크기 {P(Mathf.Max(.1f,values.grotesqueGrowthSmallScale))}%·이동속도 +{F(Mathf.Max(0f,values.grotesqueGrowthSmallMoveBonus))}, " +
+                        $"대형은 몸 크기 {P(Mathf.Max(.1f,values.grotesqueGrowthLargeScale))}%·공격력 +{F(Mathf.Max(0f,values.grotesqueGrowthLargeAttackBonus))}·이동속도 -{F(Mathf.Max(0f,values.grotesqueGrowthLargeMovePenalty))}.";
+                case PlayerItemIds.MutationRampageId:
+                    float cycle = Mathf.Max(.1f, values.mutationRampageInterval);
+                    float duration = Mathf.Clamp(values.mutationRampageDuration, .1f, cycle);
+                    float chance = Mathf.Clamp01(values.mutationRampageBuffChance);
+                    return $"획득 즉시, 이후 {F(cycle)}초마다 공격력·이동속도·공격속도 중 하나가 {F(duration)}초간 변한다. " +
+                        $"강화 {P(chance)}%(+{F(values.mutationRampageAttackBuff)}·+{F(values.mutationRampageMoveBuff)}·+{P(values.mutationRampageAttackSpeedBuff)}%), " +
+                        $"약화 {P(1f-chance)}%(-{F(values.mutationRampageAttackDebuff)}·-{F(values.mutationRampageMoveDebuff)}·-{P(values.mutationRampageAttackSpeedDebuff)}%).";
+                case PlayerItemIds.ParasiticBombId:
+                    return $"적 처치 시 {P(Mathf.Clamp01(values.parasiticBombChance))}% 확률로 처치 위치에서 폭발해 " +
+                        $"반경 {F(Mathf.Max(.1f,values.parasiticBombRadius))}m 안의 적에게 현재 공격력의 {P(Mathf.Max(0f,values.parasiticBombDamageMultiplier))}% 피해를 준다. " +
+                        "폭발로 처치한 적은 피의 계약에만 집계한다.";
+                case PlayerItemIds.FrenzyHormoneId:
+                    return $"HP를 잃고 생존하면 공격력 +{F(values.frenzyHormoneAttackBonus)}·이동속도 +{F(values.frenzyHormoneMoveBonus)}·공격속도 +{P(values.frenzyHormoneAttackSpeedBonus)}% 중 하나가 같은 확률로 {F(values.frenzyHormoneDuration)}초간 적용된다. 발동한 피격부터 대기시간 {F(values.frenzyHormoneCooldown)}초.";
                 default: return null;
             }
         }

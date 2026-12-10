@@ -156,7 +156,7 @@ namespace NecrocisEditor
                 "actual Hub damage and item bindings exist");
             Check(inventory.ItemCount == 0, "fresh Hub inventory is empty");
             Check(ItemDefinitions.TryGet("reflective_skin", out var definition)
-                && definition.LegacyDescription == "피격 시 실제 받은 피해의 75% 반사", "canonical reflection description is unchanged");
+                && definition.LegacyDescription == "피격으로 실제 잃은 체력의 75%를 공격자에게 반사한다.", "description names committed HP loss, ratio, and attacker");
             Check(Get<float>(effects, "reflectiveSkinDamageRatio") == .75f, "actual Hub reflection ratio remains 75 percent");
             CheckFractional();
             CheckExoskeleton();
@@ -193,16 +193,11 @@ namespace NecrocisEditor
             using (var target = new Target(player.transform.position))
             {
                 var source = effects.GetItemHealthEffectSource("reflective_skin", "reflection");
-                var losses = new[] { 0, 1, 1, 1 };
-                var pending = new[] { .75f, .5f, .25f, 0f };
-                for (int i = 0; i < losses.Length; i++)
-                {
-                    Hit(target, 1f, losses[i], losses[i] * .75f, "exoskeleton step " + (i + 1));
-                    Equal(pending[i], stats.RuntimeStats.DamageRemainder(target.Enemy.GetHealthEffectSource("attack")), "exoskeleton pending " + i);
-                    AssertReflectedTotal(target, source, i * .75f, "exoskeleton total " + i);
-                }
-                Equal(7, stats.CurrentHealth, "four reduced incoming HP remove three actual HP");
-                Check(target.Probe.Calls == 3, "fractional first exoskeleton hit does not reflect");
+                foreach (float incoming in new[] { .25f, 1f, 3f, 4f })
+                    Hit(target, incoming, 1, .75f, "armor fixes each hit to one HP");
+                Equal(6, stats.CurrentHealth, "four exposed hits each remove half a heart");
+                Equal(0, stats.RuntimeStats.DamageRemainder(target.Enemy.GetHealthEffectSource("attack")), "no fractional damage created");
+                AssertReflectedTotal(target, source, 3, "four actual HP lost");
             }
             report.scenarios++;
         }
@@ -240,17 +235,12 @@ namespace NecrocisEditor
                 using (var target = new Target(player.transform.position))
                 {
                     var source = effects.GetItemHealthEffectSource(a, "reflection");
-                    var losses = new[] { 0, 0, 1, 1 };
-                    var pending = new[] { 0f, .5f, .25f, 0f };
-                    for (int i = 0; i < losses.Length; i++)
-                    {
-                        Hit(target, 1f, losses[i], losses[i] * .75f, string.Join(" > ", order) + " step " + (i + 1));
-                        Equal(pending[i], stats.RuntimeStats.DamageRemainder(target.Enemy.GetHealthEffectSource("attack")), "combined pending step " + i);
-                        if (i == 0) Equal(.25f, Shield(), "damage reduction precedes shield consumption");
-                    }
-                    Equal(8, stats.CurrentHealth, "combined four hits remove two HP regardless of item order");
-                    AssertReflectedTotal(target, source, 1.5f, "combined order final reflection");
-                    Check(target.Probe.Calls == 2, "combined order reflects exactly twice");
+                    Hit(target, 4f, 0, 0, "shield absorbs the fixed hit");
+                    Equal(0, Shield(), "the fixed hit depletes one shield point");
+                    foreach (float amount in new[] { .25f, 1f, 3f })
+                        Hit(target, amount, 1, .75f, string.Join(" > ", order) + " unshielded");
+                    Equal(7, stats.CurrentHealth, "one absorbed and three exposed hits");
+                    AssertReflectedTotal(target, source, 2.25f, "combined order final reflection");
                 }
                 report.acquisitionOrders++; report.scenarios++;
             }

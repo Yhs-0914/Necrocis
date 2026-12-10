@@ -61,6 +61,7 @@ namespace Necrocis
         private readonly HashSet<long> hitEnemyIds = new HashSet<long>();
         private Action<EnemyController, Vector3> onEnemyHit;
         private DirectSkillHitHandler onDirectPlayerHit;
+        private Func<EnemyController, float, float> resolveDirectDamage;
         private bool needsPriorPoison;
         private int propAttackToken;
 
@@ -75,7 +76,8 @@ namespace Necrocis
             Action<EnemyController, Vector3> onEnemyHit = null,
             HealthEffectSource? source = null,
             DirectSkillHitHandler onDirectPlayerHit = null,
-            bool needsPriorPoison = false)
+            bool needsPriorPoison = false,
+            Func<EnemyController, float, float> resolveDirectDamage = null)
         {
             unchecked { launchGeneration++; }
             moveDirection = direction.sqrMagnitude > 0.0001f ? direction.normalized : Vector3.forward;
@@ -91,6 +93,7 @@ namespace Necrocis
             this.onEnemyHit = onEnemyHit;
             this.onDirectPlayerHit = onDirectPlayerHit;
             this.needsPriorPoison = needsPriorPoison;
+            this.resolveDirectDamage = resolveDirectDamage;
             hitCollider = GetComponent<Collider>();
             propAttackToken = ResidueRubble.NextAttackToken();
             despawnTime = Time.time + lifeTime;
@@ -235,9 +238,10 @@ namespace Necrocis
             try
             {
                 bool allowCallback = !needsPriorPoison || (enemy.StatusEffects != null && enemy.StatusEffects.IsPoisoned);
-                var directHit = enemy.TryTakeDamage(damage, damageSource);
+                float impactDamage = resolveDirectDamage != null ? resolveDirectDamage(enemy, damage) : damage;
+                var directHit = enemy.TryTakeDamage(impactDamage, damageSource);
                 if (!IsCurrentFlight(generation)) return HitResult.Terminated;
-                onDirectPlayerHit?.Invoke(enemy, hitLife.Generation, damage, directHitPosition, directHit);
+                onDirectPlayerHit?.Invoke(enemy, hitLife.Generation, impactDamage, directHitPosition, directHit);
                 if (!IsCurrentFlight(generation)) return HitResult.Terminated;
                 EnemyStatusEffectController status = hitLife.IsCurrent ? EnsureStatusController(enemy) : null;
                 if (!IsCurrentFlight(generation)) return HitResult.Terminated;
@@ -384,6 +388,7 @@ namespace Necrocis
             initialized = false;
             onEnemyHit = null;
             onDirectPlayerHit = null;
+            resolveDirectDamage = null;
             hitEnemyIds.Clear();
         }
     }

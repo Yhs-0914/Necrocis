@@ -9,8 +9,12 @@ namespace Necrocis
         private readonly IItemCombatHost host;
         private IItemCombatSettings settings => host.Settings;
         private readonly IItemOwnershipView ownership;
-        private readonly ItemCombatQueries queries;
-        internal ItemTimedModifiers(IItemCombatHost host,IItemOwnershipView ownership,ItemCombatQueries queries){this.host=host;this.ownership=ownership;this.queries=queries;}
+        internal ItemTimedModifiers(IItemCombatHost host, IItemOwnershipView ownership)
+        {
+            this.host = host;
+            this.ownership = ownership;
+        }
+
         internal readonly OrganTentacleClock tentacleClock = new OrganTentacleClock();
         internal readonly UnstableCoreRuntime unstableCore = new UnstableCoreRuntime();
         internal readonly OverheatItemRuntime overheatRuntime = new OverheatItemRuntime();
@@ -53,27 +57,25 @@ namespace Necrocis
         internal readonly object imperfectRegenModifierSource = new object();
         internal readonly object ruptureMovePenaltyModifierSource = new object();
         internal readonly object exoskeletonModifierSource = new object();
-        internal int focusedNerveEnemyCount = int.MaxValue;
-        internal float focusedNerveNextScanTime;
-        internal float berserkCellExpireTime = float.NegativeInfinity;
-        internal int berserkCellActiveBossId;
-        internal int berserkCellLastTriggeredBossId;
-        private readonly HashSet<string> berserkEncounterKeys = new HashSet<string>();
+        internal double berserkCellExpireTime = double.NegativeInfinity;
+        private readonly HashSet<string> previewBerserkEncounters = new HashSet<string>();
         internal bool berserkCellModifierApplied;
-        internal float grotesqueGrowthNextRollTime;
-        internal bool grotesqueGrowthModifierApplied;
-        internal bool grotesqueGrowthScaleCached;
-        internal Vector3 grotesqueGrowthBaseScale = Vector3.one;
-        internal float mutationRampageNextRollTime;
-        internal float mutationRampageExpireTime = float.NegativeInfinity;
-        internal bool mutationRampageModifierApplied;
-        internal float frenzyHormoneCooldownUntil = float.NegativeInfinity;
-        internal float frenzyHormoneExpireTime = float.NegativeInfinity;
-        internal bool frenzyHormoneModifierApplied;
+        private double grotesqueGrowthNextRollTime;
+        private GrotesqueGrowthForm grotesqueGrowthForm;
+        private Vector3 grotesqueGrowthBaseScale;
+        private double mutationRampageNextRollTime;
+        private double mutationRampageExpireTime;
+        private MutationRampageStat mutationRampageStat;
+        private bool mutationRampageIsDebuff;
+        private bool mutationRampageModifierApplied;
+        private const double FrenzyDeadlineTolerance = 1e-9;
+        private double frenzyHormoneCooldownUntil;
+        private double frenzyHormoneExpireTime;
+        private CharacterStatType? frenzyHormoneStat;
         internal readonly object berserkCellModifierSource = new object();
         internal readonly object grotesqueGrowthModifierSource = new object();
-        internal readonly object mutationRampageModifierSource = new object();
-        internal readonly object frenzyHormoneModifierSource = new object();
+        private readonly object mutationRampageModifierSource = new object();
+        private readonly object frenzyHormoneModifierSource = new object();
 
         public void UpdateDefensiveStates()
         {
@@ -97,21 +99,10 @@ namespace Necrocis
 
         public float GetIncomingDamageMultiplier()
         {
-            float multiplier = 1f;
-            if (ownership.HasExoskeleton)
-            {
-                float reduction = Mathf.Clamp01(settings.exoskeletonDamageReductionRatio);
-                multiplier *= 1f - reduction;
-            }
-
-            if (ownership.HasBioBarrier)
-            {
-                int steps = Mathf.FloorToInt(bioBarrierIdleTime / Mathf.Max(0.1f, settings.bioBarrierIdleSecondsPerStep));
-                float reduction = Mathf.Clamp(steps * Mathf.Max(0f, settings.bioBarrierReductionPerStep), 0f, Mathf.Clamp01(settings.bioBarrierMaxReduction));
-                multiplier *= 1f - reduction;
-            }
-
-            return Mathf.Max(0.01f, multiplier);
+            if (ownership.HasExoskeleton || !ownership.HasBioBarrier) return 1f;
+            int steps = Mathf.FloorToInt(bioBarrierIdleTime / Mathf.Max(0.1f, settings.bioBarrierIdleSecondsPerStep));
+            float reduction = Mathf.Clamp(steps * Mathf.Max(0f, settings.bioBarrierReductionPerStep), 0f, Mathf.Clamp01(settings.bioBarrierMaxReduction));
+            return Mathf.Max(0.01f, 1f - reduction);
         }
 
         public float ProcessIncomingDamage(float damageAmount)
@@ -122,8 +113,8 @@ namespace Necrocis
                 return 0f;
             }
 
-            damage *= GetIncomingDamageMultiplier();
-            damage = Mathf.Max(0f, damage);
+            bool fixedDamage = ownership.HasExoskeleton;
+            damage = fixedDamage ? 1f : damage * GetIncomingDamageMultiplier();
 
             if (shieldRuntime.Stage != null)
             {
@@ -133,7 +124,10 @@ namespace Necrocis
 
             if (damage > 0f && ownership.HasBloodContract &&
                 bloodRuntime.RecordHit(settings.bloodContractHitsPerPenalty, settings.bloodContractMaxHealthGainCount))
-                damage += settings.bloodContractExtraDamage;
+            {
+                // Exposed armored hits advance the contract cycle, including its fourth hit.
+                if (!fixedDamage) damage += settings.bloodContractExtraDamage;
+            }
 
             return Mathf.Max(0f, damage);
         }
@@ -163,6 +157,14 @@ namespace Necrocis
             return reviveHealth > 0f;
         }
 
+        internal void RestoreMacrophage(SavedItemStateData saved) =>
+            host.KillState.Macrophage.Restore(host.Recipient, saved.macrophageStacks, saved.macrophageSecondsRemaining,
+                settings.macrophageMaxStacks, settings.macrophageDuration, settings.macrophageAttackBonusPerStack);
+
+        internal void RestoreGluttonousOrgan(SavedItemStateData saved) =>
+            host.KillState.GluttonousOrgan.Restore(host.Recipient, saved.gluttonousOrganStacks, saved.gluttonousOrganSecondsRemaining,
+                settings.gluttonousOrganMaxStacks, settings.gluttonousOrganDuration, settings.gluttonousOrganMoveBonusPerStack);
+
         public void CapturePersistentItemState(SavedItemStateData target)
         {
             if(target==null || string.IsNullOrWhiteSpace(target.itemId))return;
@@ -180,6 +182,43 @@ namespace Necrocis
                 rupture.Capture(target, Time.timeAsDouble);
             else if (string.Equals(target.itemId, OverheatedOrganId, StringComparison.OrdinalIgnoreCase))
                 overheatRuntime.Capture(target, Time.timeAsDouble);
+            else if (string.Equals(target.itemId, MacrophageId, StringComparison.OrdinalIgnoreCase))
+                host.KillState.Macrophage.Capture(out target.macrophageStacks, out target.macrophageSecondsRemaining);
+            else if (string.Equals(target.itemId, GluttonousOrganId, StringComparison.OrdinalIgnoreCase))
+                host.KillState.GluttonousOrgan.Capture(out target.gluttonousOrganStacks, out target.gluttonousOrganSecondsRemaining);
+            else if (string.Equals(target.itemId, FrenzyHormoneId, StringComparison.OrdinalIgnoreCase))
+            {
+                UpdateFrenzyHormoneState();
+                double now = Time.timeAsDouble;
+                target.frenzyHormoneStat = frenzyHormoneStat.GetValueOrDefault();
+                target.frenzyHormoneEffectRemaining = Math.Max(0d, frenzyHormoneExpireTime - now);
+                target.frenzyHormoneCooldownRemaining = Math.Max(0d, frenzyHormoneCooldownUntil - now);
+            }
+            else if (string.Equals(target.itemId, MutationRampageId, StringComparison.OrdinalIgnoreCase))
+            {
+                UpdateMutationRampageState();
+                double now = Time.timeAsDouble;
+                target.mutationRampageStat = mutationRampageStat;
+                target.mutationRampageIsDebuff = mutationRampageIsDebuff;
+                target.mutationRampageEffectRemaining = Math.Max(0d, mutationRampageExpireTime - now);
+                target.mutationRampageRollRemaining = Math.Max(0d, mutationRampageNextRollTime - now);
+            }
+            else if (string.Equals(target.itemId, GrotesqueGrowthId, StringComparison.OrdinalIgnoreCase))
+            {
+                UpdateGrotesqueGrowthState();
+                target.grotesqueGrowthForm = grotesqueGrowthForm;
+                target.grotesqueGrowthSecondsRemaining = Math.Max(0d, grotesqueGrowthNextRollTime - Time.timeAsDouble);
+            }
+            else if (string.Equals(target.itemId, BerserkCellId, StringComparison.OrdinalIgnoreCase))
+                target.berserkCellSecondsRemaining = Math.Max(0d, berserkCellExpireTime - Time.timeAsDouble);
+            else if (string.Equals(target.itemId, ElectricNeuralNetworkId, StringComparison.OrdinalIgnoreCase))
+                target.electricChainCooldownRemaining = Math.Max(0d, host.KillState.electricChainNextReadyTime - Time.timeAsDouble);
+            else if (string.Equals(target.itemId, InfectionTransferenceId, StringComparison.OrdinalIgnoreCase))
+                target.infectionTransferCooldownRemaining = Math.Max(0d, host.KillState.infectionTransferNextReadyTime - Time.timeAsDouble);
+            else if (string.Equals(target.itemId, TentacleColonyId, StringComparison.OrdinalIgnoreCase))
+                host.Companions.CaptureBindTimer(target);
+            else if (string.Equals(target.itemId, SporeColonyId, StringComparison.OrdinalIgnoreCase))
+                host.Companions.CaptureSporeTimer(target);
             else if (string.Equals(target.itemId, OrganTentacleId, StringComparison.OrdinalIgnoreCase))
                 tentacleClock.Capture(target, Time.timeAsDouble);
             else if (string.Equals(target.itemId, RampageBloodFlowId, StringComparison.OrdinalIgnoreCase))
@@ -195,6 +234,18 @@ namespace Necrocis
         {
             if (!restoredDuringAcquisition)
             {
+                ResetFrenzyHormone();
+                ClearMutationRampageState();
+                ClearGrotesqueGrowthState();
+                ClearBerserkCellBuff();
+                host.KillState.Macrophage.Clear(host.Recipient);
+                host.KillState.GluttonousOrgan.Clear(host.Recipient);
+                host.KillState.electricChainNextReadyTime = 0d;
+                host.KillState.infectionTransferNextReadyTime = 0d;
+                host.Companions.SetTentacleOwned(false, null);
+                host.Companions.SetTentacleOwned(ownership.hasTentacleColonyItem, null);
+                host.Companions.SetSporeOwned(false, null);
+                host.Companions.SetSporeOwned(ownership.hasSporeColonyItem, null);
                 overheatRuntime.Clear();
                 severance.Clear();
                 imperfectRegen.Clear();
@@ -231,6 +282,26 @@ namespace Necrocis
                     if (!restoredDuringAcquisition && ownership.HasOverheatedOrgan
                         && string.Equals(state.itemId, OverheatedOrganId, StringComparison.OrdinalIgnoreCase))
                         overheatRuntime.Restore(state, Time.timeAsDouble, settings.overheatStackWindow, settings.overheatMaxStacks);
+                    if (!restoredDuringAcquisition && ownership.hasFrenzyHormoneItem && string.Equals(state.itemId, FrenzyHormoneId, StringComparison.OrdinalIgnoreCase))
+                        RestoreFrenzyHormone(state);
+                    if (!restoredDuringAcquisition && ownership.hasMutationRampageItem && string.Equals(state.itemId, MutationRampageId, StringComparison.OrdinalIgnoreCase))
+                        SyncMutationRampage(state);
+                    if (!restoredDuringAcquisition && ownership.hasGrotesqueGrowthItem && string.Equals(state.itemId, GrotesqueGrowthId, StringComparison.OrdinalIgnoreCase))
+                        SyncGrotesqueGrowth(state);
+                    if (!restoredDuringAcquisition && ownership.hasBerserkCellItem && string.Equals(state.itemId, BerserkCellId, StringComparison.OrdinalIgnoreCase))
+                        RestoreBerserkCell(state.berserkCellSecondsRemaining);
+                    if (!restoredDuringAcquisition && ownership.hasMacrophageItem && string.Equals(state.itemId, MacrophageId, StringComparison.OrdinalIgnoreCase))
+                        RestoreMacrophage(state);
+                    if (!restoredDuringAcquisition && ownership.hasGluttonousOrganItem && string.Equals(state.itemId, GluttonousOrganId, StringComparison.OrdinalIgnoreCase))
+                        RestoreGluttonousOrgan(state);
+                    if (!restoredDuringAcquisition && ownership.HasElectricNeuralNetwork && string.Equals(state.itemId, ElectricNeuralNetworkId, StringComparison.OrdinalIgnoreCase))
+                        host.KillState.RestoreElectricCooldown(state, settings.electricChainCooldown);
+                    if (!restoredDuringAcquisition && ownership.HasInfectionTransference && string.Equals(state.itemId, InfectionTransferenceId, StringComparison.OrdinalIgnoreCase))
+                        host.KillState.RestoreInfectionCooldown(state, settings.infectionTransferCooldown);
+                    if (!restoredDuringAcquisition && ownership.hasTentacleColonyItem && string.Equals(state.itemId, TentacleColonyId, StringComparison.OrdinalIgnoreCase))
+                        host.Companions.SetTentacleOwned(true, state);
+                    if (!restoredDuringAcquisition && ownership.hasSporeColonyItem && string.Equals(state.itemId, SporeColonyId, StringComparison.OrdinalIgnoreCase))
+                        host.Companions.SetSporeOwned(true, state);
                     if (!restoredDuringAcquisition && ownership.HasOrganTentacle
                         && string.Equals(state.itemId, OrganTentacleId, StringComparison.OrdinalIgnoreCase))
                         tentacleClock.SetOwned(true, Time.timeAsDouble, settings.organTentacleAutoAttackInterval, state);
@@ -265,12 +336,6 @@ namespace Necrocis
             host.UpdatePlateletMembraneOutline();
         }
 
-        public void UpdateBossFightItemStates()
-        {
-            UpdateFocusedNerveScan();
-            UpdateBerserkCellState();
-        }
-
         public void UpdateMutationChaosItems()
         {
             UpdateGrotesqueGrowthState();
@@ -278,264 +343,277 @@ namespace Necrocis
             UpdateFrenzyHormoneState();
         }
 
-        public void UpdateGrotesqueGrowthState()
+        internal void SyncGrotesqueGrowth(SavedItemStateData saved)
         {
-            if (!grotesqueGrowthScaleCached)
-            {
-                grotesqueGrowthBaseScale = host.Transform.localScale;
-                grotesqueGrowthScaleCached = true;
-            }
-
             if (!ownership.hasGrotesqueGrowthItem)
             {
                 ClearGrotesqueGrowthState();
-                grotesqueGrowthNextRollTime = 0f;
                 return;
             }
 
-            if (Time.time < grotesqueGrowthNextRollTime)
+            if (saved == null)
             {
+                UpdateGrotesqueGrowthState();
                 return;
             }
 
-            grotesqueGrowthNextRollTime = Time.time + Mathf.Max(0.1f, settings.grotesqueGrowthInterval);
-            bool rollSmall = UnityEngine.Random.value < 0.5f;
+            double remaining = saved.grotesqueGrowthSecondsRemaining;
+            if ((saved.grotesqueGrowthForm == GrotesqueGrowthForm.Small || saved.grotesqueGrowthForm == GrotesqueGrowthForm.Large)
+                && remaining > 0 && !double.IsInfinity(remaining))
+            {
+                grotesqueGrowthNextRollTime = Time.timeAsDouble + Math.Min(remaining, GrotesqueGrowthInterval);
+                ApplyGrotesqueGrowth(saved.grotesqueGrowthForm);
+                return;
+            }
+
+            // An item-only legacy slot or an already due roll starts a fresh window.
+            grotesqueGrowthNextRollTime = Time.timeAsDouble;
+            UpdateGrotesqueGrowthState();
+        }
+
+        private double GrotesqueGrowthInterval => Mathf.Max(.1f, settings.grotesqueGrowthInterval);
+
+        public void UpdateGrotesqueGrowthState()
+        {
+            if (!ownership.hasGrotesqueGrowthItem) return;
+            double now = Time.timeAsDouble;
+            if (grotesqueGrowthForm == GrotesqueGrowthForm.None) grotesqueGrowthNextRollTime = now;
+            if (now < grotesqueGrowthNextRollTime) return;
+
+            GrotesqueGrowthForm next;
+            do
+            {
+                next = UnityEngine.Random.value < .5f ? GrotesqueGrowthForm.Small : GrotesqueGrowthForm.Large;
+                grotesqueGrowthNextRollTime += GrotesqueGrowthInterval;
+            } while (now >= grotesqueGrowthNextRollTime);
+            ApplyGrotesqueGrowth(next);
+        }
+
+        private void ApplyGrotesqueGrowth(GrotesqueGrowthForm next)
+        {
+            if (next == grotesqueGrowthForm) return;
+            if (grotesqueGrowthForm == GrotesqueGrowthForm.None)
+                grotesqueGrowthBaseScale = host.Transform.localScale;
+
+            grotesqueGrowthForm = next;
+            bool small = next == GrotesqueGrowthForm.Small;
+            host.Transform.localScale = grotesqueGrowthBaseScale * Mathf.Max(.1f,
+                small ? settings.grotesqueGrowthSmallScale : settings.grotesqueGrowthLargeScale);
             host.Recipient?.RemoveModifiersFromSource(grotesqueGrowthModifierSource);
-            grotesqueGrowthModifierApplied = true;
-
-            if (rollSmall)
-            {
-                host.Transform.localScale = grotesqueGrowthBaseScale * Mathf.Max(0.1f, settings.grotesqueGrowthSmallScale);
-                host.Recipient?.AddModifier(
-                    CharacterStatType.MoveSpeed,
-                    Mathf.Max(0f, settings.grotesqueGrowthSmallMoveBonus),
-                    CharacterStatModifierMode.Flat,
-                    grotesqueGrowthModifierSource);
-                return;
-            }
-
-            host.Transform.localScale = grotesqueGrowthBaseScale * Mathf.Max(0.1f, settings.grotesqueGrowthLargeScale);
-            host.Recipient?.AddModifier(
-                CharacterStatType.AttackPower,
-                Mathf.Max(0f, settings.grotesqueGrowthLargeAttackBonus),
-                CharacterStatModifierMode.Flat,
-                grotesqueGrowthModifierSource);
-            host.Recipient?.AddModifier(
-                CharacterStatType.MoveSpeed,
-                -Mathf.Max(0f, settings.grotesqueGrowthLargeMovePenalty),
-                CharacterStatModifierMode.Flat,
-                grotesqueGrowthModifierSource);
+            if (!small)
+                host.Recipient?.AddModifier(CharacterStatType.AttackPower, Mathf.Max(0f, settings.grotesqueGrowthLargeAttackBonus),
+                    CharacterStatModifierMode.Flat, grotesqueGrowthModifierSource);
+            float move = small ? Mathf.Max(0f, settings.grotesqueGrowthSmallMoveBonus)
+                               : -Mathf.Max(0f, settings.grotesqueGrowthLargeMovePenalty);
+            host.Recipient?.AddModifier(CharacterStatType.MoveSpeed, move, CharacterStatModifierMode.Flat, grotesqueGrowthModifierSource);
         }
 
         public void ClearGrotesqueGrowthState()
         {
-            if (grotesqueGrowthModifierApplied && host.HasStatsOwner && host.Recipient != null)
-            {
-                host.Recipient.RemoveModifiersFromSource(grotesqueGrowthModifierSource);
-            }
-
-            if (grotesqueGrowthScaleCached)
-            {
-                host.Transform.localScale = grotesqueGrowthBaseScale;
-            }
-
-            grotesqueGrowthModifierApplied = false;
+            if (grotesqueGrowthForm == GrotesqueGrowthForm.None) return;
+            host.Transform.localScale = grotesqueGrowthBaseScale;
+            grotesqueGrowthForm = GrotesqueGrowthForm.None;
+            grotesqueGrowthNextRollTime = 0;
+            host.Recipient?.RemoveModifiersFromSource(grotesqueGrowthModifierSource);
         }
 
-        public void UpdateMutationRampageState()
+        private double MutationRampageInterval => Mathf.Max(.1f, settings.mutationRampageInterval);
+        private double MutationRampageDuration => Math.Min(MutationRampageInterval, Mathf.Max(.1f, settings.mutationRampageDuration));
+
+        public void SyncMutationRampage(SavedItemStateData saved)
         {
             if (!ownership.hasMutationRampageItem)
             {
                 ClearMutationRampageState();
-                mutationRampageNextRollTime = 0f;
                 return;
             }
 
-            if (mutationRampageModifierApplied && Time.time >= mutationRampageExpireTime)
+            if (saved != null)
             {
                 ClearMutationRampageState();
+                double next = saved.mutationRampageRollRemaining;
+                double active = saved.mutationRampageEffectRemaining;
+                if (saved.mutationRampageStat >= MutationRampageStat.AttackPower && saved.mutationRampageStat <= MutationRampageStat.AttackSpeed
+                    && next > 0 && !double.IsInfinity(next) && active >= 0 && !double.IsInfinity(active))
+                {
+                    double now = Time.timeAsDouble;
+                    next = Math.Min(next, MutationRampageInterval);
+                    mutationRampageStat = saved.mutationRampageStat;
+                    mutationRampageIsDebuff = saved.mutationRampageIsDebuff;
+                    mutationRampageNextRollTime = now + next;
+                    // A previous ten-second buff may overlap the new eight-second rest.
+                    double activeBudget = Math.Max(0d, next - (MutationRampageInterval - MutationRampageDuration));
+                    mutationRampageExpireTime = now + Math.Min(active, activeBudget);
+                }
             }
-
-            if (Time.time < mutationRampageNextRollTime)
-            {
-                return;
-            }
-
-            mutationRampageNextRollTime = Time.time + Mathf.Max(0.1f, settings.mutationRampageInterval);
-            mutationRampageExpireTime = Time.time + Mathf.Max(0.1f, settings.mutationRampageDuration);
-            ApplyRandomMutationRampageModifier();
+            UpdateMutationRampageState();
         }
 
-        public void ApplyRandomMutationRampageModifier()
+        public void UpdateMutationRampageState()
         {
-            if (!host.HasStatsOwner || host.Recipient == null)
+            if (!ownership.hasMutationRampageItem) return;
+            double now = Time.timeAsDouble;
+            if (mutationRampageStat == MutationRampageStat.None) mutationRampageNextRollTime = now;
+            // Align restored fractional deadlines with the same scaled game-time tick.
+            double boundary = now + 1e-9;
+            if (boundary >= mutationRampageNextRollTime)
             {
+                RemoveMutationRampageModifier();
+                do
+                {
+                    float roll = UnityEngine.Random.value;
+                    float buffChance = Mathf.Clamp01(settings.mutationRampageBuffChance);
+                    mutationRampageIsDebuff = buffChance < 1f && roll >= buffChance;
+                    mutationRampageStat = (MutationRampageStat)UnityEngine.Random.Range(1, 4);
+                    mutationRampageExpireTime = mutationRampageNextRollTime + MutationRampageDuration;
+                    mutationRampageNextRollTime += MutationRampageInterval;
+                } while (boundary >= mutationRampageNextRollTime);
+            }
+
+            if (boundary >= mutationRampageExpireTime)
+            {
+                mutationRampageExpireTime = 0d;
+                RemoveMutationRampageModifier();
                 return;
             }
-
-            host.Recipient.RemoveModifiersFromSource(mutationRampageModifierSource);
-            int statRoll = UnityEngine.Random.Range(0, 3);
-            CharacterStatType statType;
-            float value;
-
-            if (statRoll == 0)
+            if (mutationRampageModifierApplied || host.Recipient == null) return;
+            switch (mutationRampageStat)
             {
-                statType = CharacterStatType.AttackPower;
-                value = Mathf.Max(0f, settings.mutationRampageAttackBuff);
+                case MutationRampageStat.AttackPower:
+                    host.Recipient.AddModifier(CharacterStatType.AttackPower, RampageChange(settings.mutationRampageAttackBuff, settings.mutationRampageAttackDebuff),
+                        CharacterStatModifierMode.Flat, mutationRampageModifierSource);
+                    break;
+                case MutationRampageStat.MoveSpeed:
+                    host.Recipient.AddModifier(CharacterStatType.MoveSpeed, RampageChange(settings.mutationRampageMoveBuff, settings.mutationRampageMoveDebuff),
+                        CharacterStatModifierMode.Flat, mutationRampageModifierSource);
+                    break;
+                case MutationRampageStat.AttackSpeed:
+                    host.Recipient.AddModifier(CharacterStatType.AttackSpeed, RampageChange(settings.mutationRampageAttackSpeedBuff, settings.mutationRampageAttackSpeedDebuff),
+                        CharacterStatModifierMode.PercentAdd, mutationRampageModifierSource);
+                    break;
             }
-            else if (statRoll == 1)
-            {
-                statType = CharacterStatType.MoveSpeed;
-                value = Mathf.Max(0f, settings.mutationRampageMoveBuff);
-            }
-            else
-            {
-                statType = CharacterStatType.AttackSpeed;
-                value = Mathf.Max(0f, settings.mutationRampageAttackSpeedBuff);
-            }
-
-            host.Recipient.AddModifier(statType, value, statType == CharacterStatType.AttackSpeed ? CharacterStatModifierMode.PercentAdd : CharacterStatModifierMode.Flat, mutationRampageModifierSource);
             mutationRampageModifierApplied = true;
         }
 
-        public void ClearMutationRampageState()
-        {
-            if (mutationRampageModifierApplied && host.HasStatsOwner && host.Recipient != null)
-            {
-                host.Recipient.RemoveModifiersFromSource(mutationRampageModifierSource);
-            }
+        private float RampageChange(float buff, float debuff) => mutationRampageIsDebuff ? -Mathf.Max(0f, debuff) : Mathf.Max(0f, buff);
 
+        public void RemoveMutationRampageModifier()
+        {
+            if (!mutationRampageModifierApplied) return;
             mutationRampageModifierApplied = false;
-            mutationRampageExpireTime = float.NegativeInfinity;
+            host.Recipient?.RemoveModifiersFromSource(mutationRampageModifierSource);
         }
 
-        public void UpdateFrenzyHormoneState()
+        private void ClearMutationRampageState()
         {
-            if (!ownership.hasFrenzyHormoneItem)
-            {
-                ClearFrenzyHormoneState();
-                frenzyHormoneCooldownUntil = float.NegativeInfinity;
-                return;
-            }
+            RemoveMutationRampageModifier();
+            mutationRampageStat = MutationRampageStat.None;
+            mutationRampageIsDebuff = false;
+            mutationRampageNextRollTime = mutationRampageExpireTime = 0d;
+        }
 
-            if (frenzyHormoneModifierApplied && Time.time >= frenzyHormoneExpireTime)
+        private void UpdateFrenzyHormoneState()
+        {
+            double boundary = Time.timeAsDouble + FrenzyDeadlineTolerance;
+            if (frenzyHormoneExpireTime > 0d && boundary >= frenzyHormoneExpireTime)
+                RemoveFrenzyHormoneModifier();
+            if (boundary >= frenzyHormoneCooldownUntil)
             {
-                ClearFrenzyHormoneState();
+                frenzyHormoneCooldownUntil = 0d;
+                frenzyHormoneStat = null;
             }
         }
 
-        public void ApplyFrenzyHormoneBuff()
+        private void ApplyFrenzyHormoneBuff()
         {
-            if (!ownership.HasFrenzyHormone || !host.HasStatsOwner || host.Recipient == null)
-            {
-                return;
-            }
+            double now = Time.timeAsDouble;
+            if (now + FrenzyDeadlineTolerance < frenzyHormoneCooldownUntil) return;
 
-            if (Time.time < frenzyHormoneCooldownUntil)
-            {
-                return;
-            }
-
-            host.Recipient.RemoveModifiersFromSource(frenzyHormoneModifierSource);
-            int statRoll = UnityEngine.Random.Range(0, 3);
-            CharacterStatType statType = statRoll == 0
-                ? CharacterStatType.AttackPower
-                : statRoll == 1 ? CharacterStatType.MoveSpeed : CharacterStatType.AttackSpeed;
-            float bonus = statRoll == 0 ? settings.frenzyHormoneAttackBonus : statRoll == 1 ? settings.frenzyHormoneMoveBonus : settings.frenzyHormoneAttackSpeedBonus;
-            host.Recipient.AddModifier(statType, bonus, statRoll == 2 ? CharacterStatModifierMode.PercentAdd : CharacterStatModifierMode.Flat, frenzyHormoneModifierSource);
-            frenzyHormoneModifierApplied = true;
-            frenzyHormoneExpireTime = Time.time + Mathf.Max(0.1f, settings.frenzyHormoneDuration);
-            frenzyHormoneCooldownUntil = Time.time + Mathf.Max(0f, settings.frenzyHormoneCooldown);
+            int roll = UnityEngine.Random.Range(0, 3);
+            var stat = roll == 0 ? CharacterStatType.AttackPower :
+                roll == 1 ? CharacterStatType.MoveSpeed : CharacterStatType.AttackSpeed;
+            RemoveFrenzyHormoneModifier();
+            frenzyHormoneCooldownUntil = now + settings.frenzyHormoneCooldown;
+            SetFrenzyHormoneBuff(stat, settings.frenzyHormoneDuration);
         }
 
-        public void ClearFrenzyHormoneState()
+        private void SetFrenzyHormoneBuff(CharacterStatType stat, double duration)
         {
-            if (frenzyHormoneModifierApplied && host.HasStatsOwner && host.Recipient != null)
+            float bonus;
+            switch (stat)
             {
-                host.Recipient.RemoveModifiersFromSource(frenzyHormoneModifierSource);
+                case CharacterStatType.AttackPower: bonus = settings.frenzyHormoneAttackBonus; break;
+                case CharacterStatType.MoveSpeed: bonus = settings.frenzyHormoneMoveBonus; break;
+                case CharacterStatType.AttackSpeed: bonus = settings.frenzyHormoneAttackSpeedBonus; break;
+                default: return;
             }
-
-            frenzyHormoneModifierApplied = false;
-            frenzyHormoneExpireTime = float.NegativeInfinity;
+            frenzyHormoneStat = stat;
+            if (duration <= 0d) return;
+            frenzyHormoneExpireTime = Time.timeAsDouble + duration;
+            var mode = stat == CharacterStatType.AttackSpeed ? CharacterStatModifierMode.PercentAdd : CharacterStatModifierMode.Flat;
+            host.Recipient.SetSourceModifier(stat, bonus, mode, frenzyHormoneModifierSource);
         }
 
-        public void UpdateFocusedNerveScan()
+        internal void RestoreFrenzyHormone(SavedItemStateData saved)
         {
-            if (!ownership.hasFocusedNerveItem)
-            {
-                focusedNerveEnemyCount = int.MaxValue;
-                focusedNerveNextScanTime = 0f;
-                return;
-            }
+            ResetFrenzyHormone();
+            double now = Time.timeAsDouble;
+            double cooldown = saved.frenzyHormoneCooldownRemaining;
+            if (double.IsNaN(cooldown) || double.IsInfinity(cooldown) || cooldown <= 0d) return;
+            cooldown = Math.Min(cooldown, settings.frenzyHormoneCooldown);
+            frenzyHormoneCooldownUntil = now + cooldown;
 
-            if (Time.time < focusedNerveNextScanTime)
-            {
-                return;
-            }
+            double active = saved.frenzyHormoneEffectRemaining;
+            // Both clocks start at the hit. The effect cannot occupy the last five seconds of the cooldown.
+            double activeBudget = cooldown - (settings.frenzyHormoneCooldown - settings.frenzyHormoneDuration);
+            if (double.IsNaN(active) || double.IsInfinity(active)) active = 0d;
+            SetFrenzyHormoneBuff(saved.frenzyHormoneStat, Math.Max(0d, Math.Min(active, activeBudget)));
+        }
 
-            focusedNerveNextScanTime = Time.time + 0.2f;
-            focusedNerveEnemyCount = queries.CountEnemiesWithinRadius(host.Transform.position, Mathf.Max(0.1f, settings.focusedNerveRadius));
+        private void RemoveFrenzyHormoneModifier()
+        {
+            if (frenzyHormoneExpireTime > 0d)
+                host.Recipient?.RemoveModifiersFromSource(frenzyHormoneModifierSource);
+            frenzyHormoneExpireTime = 0d;
+        }
+
+        internal void ResetFrenzyHormone()
+        {
+            RemoveFrenzyHormoneModifier();
+            frenzyHormoneStat = null;
+            frenzyHormoneCooldownUntil = 0d;
+        }
+
+        public void OnBossCombatStarted(BiomeType? region)
+        {
+            string key = region.HasValue ? "region." + region.Value : "final." + SaveService.ActiveRunId;
+            if (SaveService.HasActiveSession)
+                SaveService.TryUseBerserkEncounter(key, ApplyAtStart);
+            else if (previewBerserkEncounters.Add(key))
+                ApplyAtStart();
+
+            void ApplyAtStart()
+            {
+                if (ownership.HasBerserkCell)
+                    RestoreBerserkCell(settings.berserkCellDuration);
+            }
         }
 
         public void UpdateBerserkCellState()
         {
-            if (!ownership.hasBerserkCellItem)
-            {
+            if (berserkCellModifierApplied && Time.timeAsDouble >= berserkCellExpireTime)
                 ClearBerserkCellBuff();
-                berserkCellLastTriggeredBossId = 0;
-                return;
-            }
-
-            EnemyController boss = queries.FindNearestBossLikeEnemy(Mathf.Max(0.1f, settings.berserkCellBossDetectionRadius));
-            if (boss != null)
-            {
-                int bossId = boss.GetInstanceID();
-                berserkCellActiveBossId = bossId;
-                if (berserkCellLastTriggeredBossId != bossId)
-                {
-                    berserkCellLastTriggeredBossId = bossId;
-                    var biome = BiomeManager.Active;
-                    string encounter = FinalBossArena.Instance != null ? "final." + SaveService.ActiveRunId
-                        : biome != null ? "region." + biome.BiomeType + "." + biome.MonsterVisit.VisitId
-                        : "actor." + bossId + "." + boss.SpawnGeneration;
-                    if (CampaignRewardRules.TryUseEncounter(berserkEncounterKeys, encounter)
-                        && SaveService.TryUseBerserkEncounter(encounter)) ActivateBerserkCellBuff();
-                }
-            }
-            else
-            {
-                berserkCellActiveBossId = 0;
-            }
-
-            if (berserkCellModifierApplied && Time.time >= berserkCellExpireTime)
-            {
-                ClearBerserkCellBuff();
-            }
         }
 
-        public float GetFocusedNerveAttackBonus()
+        public void RestoreBerserkCell(double remaining)
         {
-            if (focusedNerveEnemyCount <= 1)
-            {
-                return Mathf.Max(0f, settings.focusedNerveHighAttackBonus);
-            }
-
-            if (focusedNerveEnemyCount <= 3)
-            {
-                return Mathf.Max(0f, settings.focusedNerveLowAttackBonus);
-            }
-
-            return 0f;
-        }
-
-        public void ActivateBerserkCellBuff()
-        {
+            ClearBerserkCellBuff();
+            if (!(remaining > 0d) || double.IsInfinity(remaining)) return;
             if (!host.HasStatsOwner || host.Recipient == null)
             {
                 return;
             }
 
-            host.Recipient.RemoveModifiersFromSource(berserkCellModifierSource);
             host.Recipient.AddModifier(
                 CharacterStatType.AttackPower,
                 Mathf.Max(0f, settings.berserkCellAttackBonus),
@@ -546,7 +624,7 @@ namespace Necrocis
                 Mathf.Max(0f, settings.berserkCellMoveBonus),
                 CharacterStatModifierMode.Flat,
                 berserkCellModifierSource);
-            berserkCellExpireTime = Time.time + Mathf.Max(0.1f, settings.berserkCellDuration);
+            berserkCellExpireTime = Time.timeAsDouble + Math.Min(remaining, Mathf.Max(0.1f, settings.berserkCellDuration));
             berserkCellModifierApplied = true;
         }
 
@@ -557,13 +635,13 @@ namespace Necrocis
                 host.Recipient.RemoveModifiersFromSource(berserkCellModifierSource);
             }
 
-            berserkCellExpireTime = float.NegativeInfinity;
+            berserkCellExpireTime = double.NegativeInfinity;
             berserkCellModifierApplied = false;
         }
 
         public bool IsBerserkCellActive()
         {
-            return berserkCellModifierApplied && Time.time < berserkCellExpireTime;
+            return berserkCellModifierApplied && Time.timeAsDouble < berserkCellExpireTime;
         }
 
         public Vector3 GetMovementAnchorPosition()
@@ -618,6 +696,7 @@ namespace Necrocis
 
         internal void OnNonlethalDamageTaken()
         {
+            if (ownership.hasFrenzyHormoneItem) ApplyFrenzyHormoneBuff();
             if (ownership.hasSeveranceReflexItem)
                 severance.OnHit(Time.timeAsDouble, settings.severanceReflexDuration, host.LastActiveChannelPulse);
             if (ownership.hasImperfectRegenItem)
@@ -653,7 +732,7 @@ namespace Necrocis
                 ownership.HasExoskeleton,
                 ref exoskeletonModifierApplied,
                 exoskeletonModifierSource,
-                new CharacterStatModifier(CharacterStatType.MoveSpeed, -Mathf.Max(0f, settings.exoskeletonMoveSpeedPenalty), CharacterStatModifierMode.Flat, exoskeletonModifierSource));
+                new CharacterStatModifier(CharacterStatType.MoveSpeed, -Mathf.Clamp01(settings.exoskeletonMoveSpeedPenaltyRatio), CharacterStatModifierMode.PercentMultiply, exoskeletonModifierSource));
         }
 
         private void SyncHealthPenalty(bool equipped, ref bool applied, object source,
@@ -705,24 +784,8 @@ namespace Necrocis
             {
                 imperfectRegen.Clear();
                 severance.Clear();
+                ResetFrenzyHormone();
             }
-            if (args.IsHealthCost || args.CurrentValue >= args.PreviousValue)
-            {
-                return;
-            }
-
-            if (!Mathf.Approximately(args.MaxValue, args.PreviousMaxValue))
-            {
-                return;
-            }
-
-            float damageTaken = Mathf.Max(0f, args.PreviousValue - args.CurrentValue);
-            if (damageTaken <= 0f)
-            {
-                return;
-            }
-
-            ApplyFrenzyHormoneBuff();
         }
     }
 }

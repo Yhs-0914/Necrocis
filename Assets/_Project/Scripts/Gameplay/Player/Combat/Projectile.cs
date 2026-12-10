@@ -397,7 +397,7 @@ namespace Necrocis
 
                 if (effects != null && effects.IsAvailable)
                 {
-                    effects.TryApplyPostDamageExecutionInstinct(enemy, appliedDamage, hitLife.Generation);
+                    effects.TryApplyPostDamageExecutionInstinct(enemy, appliedDamage, directHit, hitLife.Generation);
                     if (!IsCurrentFlight(generation)) return HitResult.Terminated;
                     ItemHitOrigin origin = spawnKind == SpawnKind.SplitChild ? ItemHitOrigin.SplitProjectile
                         : spawnKind == SpawnKind.VoidCellChild ? ItemHitOrigin.VoidProjectile : ItemHitOrigin.DirectAttack;

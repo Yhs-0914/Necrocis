@@ -251,6 +251,7 @@ namespace Necrocis
             }
 
             SetBossEncounterActive(true);
+            WorldProgressBindings.Encounters.BeginBossCombat(biome.BiomeType);
             PlayBossEncounterVfx();
             AudioManager.Instance?.PlayTimedSFX("BossSpawn", 5f);
             PlayBossEncounterImpactSfx();

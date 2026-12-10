@@ -115,7 +115,7 @@ namespace Necrocis
             float searchRadius,
             float attackRadius,
             float attackInterval,
-            bool destroyOnAttack)
+            bool destroyOnAttack, Sprite[] moveFrames = null)
         {
             GameObject summonObject = RuntimePool.Acquire(BioSummonPoolName, CreateBioSummonFunc);
             if (summonObject == null || !summonObject.TryGetComponent(out PlayerBioSummon summon))
@@ -126,7 +126,11 @@ namespace Necrocis
 
             summonObject.name = kind == PlayerBioSummon.SummonKind.Spore ? "SporeSummon" : "InfectedHostAlly";
             summonObject.transform.position = position;
-            summon.Initialize(owner, kind, sprite, attackSprites, visualScale, color, damage, lifetime, searchRadius, attackRadius, attackInterval, destroyOnAttack);
+            // Consecutive one-hit spores share this acquisition's fractional damage on each target.
+            HealthEffectSource? source = kind == PlayerBioSummon.SummonKind.Spore && host.HasStatsOwner
+                ? host.GetItemHealthEffectSource(SporeColonyId, "impact") : (HealthEffectSource?)null;
+            summon.Initialize(owner, kind, sprite, attackSprites, visualScale, color, damage, lifetime,
+                searchRadius, attackRadius, attackInterval, destroyOnAttack, moveFrames, source);
             activeBioSummons.Add(summon);
         }
 
@@ -147,13 +151,22 @@ namespace Necrocis
             int count = 0;
             for (int i = 0; i < activeBioSummons.Count; i++)
             {
-                if (activeBioSummons[i] != null && activeBioSummons[i].Kind == kind)
+                if (activeBioSummons[i] != null && activeBioSummons[i].Kind == kind && !activeBioSummons[i].HasExpired)
                 {
                     count++;
                 }
             }
 
             return count;
+        }
+
+        internal void ClearInfectedHosts() => ClearSummons(PlayerBioSummon.SummonKind.InfectedHost);
+
+        internal void ClearSummons(PlayerBioSummon.SummonKind kind)
+        {
+            for (int i = activeBioSummons.Count - 1; i >= 0; i--)
+                if (activeBioSummons[i] != null && activeBioSummons[i].Kind == kind)
+                    activeBioSummons[i].ReleaseToPool();
         }
 
         internal void ClearBioCompanions()
@@ -217,8 +230,67 @@ namespace Necrocis
             obj.AddComponent<PlayerBioSummon>();
             return obj;
         }
-        internal float nextSporeSpawnTime;
-        internal float tentacleNextBindTime;
+        // Both colony clocks store scaled game time and advance before any combat callbacks.
+        private sealed class ColonyClock
+        {
+            private double next = double.PositiveInfinity;
+            internal bool Owned => !double.IsPositiveInfinity(next);
+            internal void Set(bool owned, double period, SavedItemStateData row, double remaining)
+            {
+                if (!owned) next = double.PositiveInfinity;
+                else if (!Owned || row != null)
+                    next = Time.timeAsDouble + (double.IsFinite(remaining) ? Math.Clamp(remaining, 0, period) : period);
+            }
+            internal double Remaining(double period) => Math.Clamp(next - Time.timeAsDouble, 0, period);
+            internal bool TakeDue(double period)
+            {
+                double overdue = Time.timeAsDouble + 1e-7 - next;
+                if (overdue < 0) return false;
+                next += (Math.Floor(overdue / period) + 1) * period;
+                return true;
+            }
+        }
+
+        private readonly ColonyClock sporeClock = new ColonyClock();
+        private readonly ColonyClock bindClock = new ColonyClock();
+        private StatusItemAcquisition bindOwner;
+        private double SporePeriod => Mathf.Max(.1f, settings.sporeSpawnInterval);
+        private double BindPeriod => Mathf.Max(.1f, settings.tentacleBindInterval);
+
+        internal void SetSporeOwned(bool owned, SavedItemStateData saved)
+        {
+            if (!owned && sporeClock.Owned) ClearSummons(PlayerBioSummon.SummonKind.Spore);
+            sporeClock.Set(owned, SporePeriod, saved, saved?.hasSporeSpawnTimer == true ? saved.sporeSpawnSecondsRemaining : SporePeriod);
+        }
+
+        internal void CaptureSporeTimer(SavedItemStateData state)
+        {
+            state.hasSporeSpawnTimer = sporeClock.Owned;
+            state.sporeSpawnSecondsRemaining = sporeClock.Remaining(SporePeriod);
+        }
+
+        internal void SetTentacleOwned(bool owned, SavedItemStateData saved)
+        {
+            if (!owned || saved != null) ClearTentacleBindings();
+            bindClock.Set(owned, BindPeriod, saved, saved?.hasTentacleBindTimer == true ? saved.tentacleBindSecondsRemaining : BindPeriod);
+        }
+
+        internal void CaptureBindTimer(SavedItemStateData state)
+        {
+            state.hasTentacleBindTimer = bindClock.Owned;
+            state.tentacleBindSecondsRemaining = bindClock.Remaining(BindPeriod);
+        }
+
+        internal void ClearTentacleBindings()
+        {
+            if (bindOwner == null) return;
+            var retired = bindOwner;
+            bindOwner = null;
+            retired.Retire();
+            using var targets = EnemyHitLife.CaptureOwned(EnemyController.ActiveEnemyControllers);
+            for (int i = 0; i < targets.Length; i++)
+                if (targets[i].IsCurrent) targets[i].Enemy.StatusEffects?.RemoveItemSlow(retired);
+        }
 
         public void UpdateBioCompanionItems()
         {
@@ -231,36 +303,14 @@ namespace Necrocis
 
         public void UpdateSporeColony()
         {
-            if (!ownership.hasSporeColonyItem)
-            {
-                nextSporeSpawnTime = Time.time + Mathf.Max(0.1f, settings.sporeSpawnInterval);
-                return;
-            }
-
-            if (Time.time < nextSporeSpawnTime)
-            {
-                return;
-            }
-
-            nextSporeSpawnTime = Time.time + Mathf.Max(0.1f, settings.sporeSpawnInterval);
-            SpawnSporeSummon();
+            if (ownership.hasSporeColonyItem && !host.IsDead && Time.timeScale > 0 && sporeClock.TakeDue(SporePeriod))
+                SpawnSporeSummon();
         }
 
         public void UpdateTentacleColony()
         {
-            if (!ownership.hasTentacleColonyItem)
-            {
-                tentacleNextBindTime = Time.time + Mathf.Max(0.1f, settings.tentacleBindInterval);
-                return;
-            }
-
-            if (Time.time < tentacleNextBindTime)
-            {
-                return;
-            }
-
-            tentacleNextBindTime = Time.time + Mathf.Max(0.1f, settings.tentacleBindInterval);
-            ApplyTentacleBind();
+            if (ownership.hasTentacleColonyItem && !host.IsDead && Time.timeScale > 0 && bindClock.TakeDue(BindPeriod))
+                ApplyTentacleBind();
         }
 
         public void TrySpawnInfectedHost(EnemyController defeatedEnemy)
@@ -275,7 +325,8 @@ namespace Necrocis
                 return;
             }
 
-            if (UnityEngine.Random.value > Mathf.Clamp01(settings.infectedHostChance))
+            float chance = Mathf.Clamp01(settings.infectedHostChance);
+            if (chance <= 0 || (chance < 1 && UnityEngine.Random.value >= chance))
             {
                 return;
             }
@@ -283,20 +334,20 @@ namespace Necrocis
             Sprite enemySprite = queries.FindEnemySprite(defeatedEnemy);
             Sprite[] attackSprites = queries.FindEnemyAttackSprites(defeatedEnemy);
             Vector3 visualScale = queries.FindEnemyVisualScale(defeatedEnemy, Vector3.one * 0.9f);
-            float damage = queries.GetCompanionBaseDamage() * Mathf.Max(0.05f, settings.infectedHostDamageMultiplier);
+            float damage = host.HasStatsOwner ? Mathf.Max(0f, host.AttackPower) * Mathf.Max(0f, settings.infectedHostDamageMultiplier) : 0f;
             SpawnBioSummon(
                 PlayerBioSummon.SummonKind.InfectedHost,
                 defeatedEnemy.transform.position,
                 enemySprite,
                 attackSprites,
                 visualScale,
-                new Color(1f, 0.28f, 0.22f, 0.9f),
+                new Color(.70f, 1f, .90f, 1f),
                 damage,
                 Mathf.Max(0.1f, settings.infectedHostLifetime),
                 Mathf.Max(0.1f, settings.infectedHostSearchRadius),
                 Mathf.Max(0.1f, settings.infectedHostAttackRadius),
                 Mathf.Max(0.1f, settings.infectedHostAttackInterval),
-                false);
+                false, defeatedEnemy.Config?.moveSprites);
         }
 
         public void SpawnSporeSummon()
@@ -309,8 +360,8 @@ namespace Necrocis
 
             Vector3 desiredPosition = host.Transform.position + new Vector3(offset2D.x, 0f, offset2D.y).normalized * 1.2f;
             Vector3 spawnPosition = queries.ResolveGroundSpawnPosition(desiredPosition, 0.15f);
-            float damage = queries.GetCompanionBaseDamage() * Mathf.Max(0.05f, settings.sporeDamageMultiplier);
-            Sprite sporeSprite = TextureSpriteCache.LoadResourceSprite(SporeColonyEffectPath);
+            float damage = host.HasStatsOwner ? Mathf.Max(0, host.AttackPower) * Mathf.Max(0, settings.sporeDamageMultiplier) : 0;
+            Sprite sporeSprite = TextureSpriteCache.LoadResourceSprite(SporeJumperPath);
             if (sporeSprite == null)
             {
                 sporeSprite = TextureSpriteCache.GetCircleSprite();
@@ -321,7 +372,7 @@ namespace Necrocis
                 spawnPosition,
                 sporeSprite,
                 null,
-                Vector3.one * TextureSpriteCache.GetUniformScaleForWorldSize(sporeSprite, 0.65f),
+                Vector3.one * TextureSpriteCache.GetUniformScaleForWorldSize(sporeSprite, .85f),
                 Color.white,
                 damage,
                 Mathf.Max(0.1f, settings.sporeLifetime),
@@ -333,39 +384,30 @@ namespace Necrocis
 
         public void ApplyTentacleBind()
         {
-            host.SharedTargets.Clear();
-            int targetCount = Mathf.Max(1, settings.tentacleMaxTargets);
-            Vector3 center = host.Transform.position;
-
-            for (int i = 0; i < targetCount; i++)
+            if (!ownership.hasTentacleColonyItem || !host.HasStatsOwner || host.IsDead || Time.timeScale <= 0) return;
+            var selected = host.SharedTargets;
+            selected.Clear();
+            for (int i = 0; i < Mathf.Max(1, settings.tentacleMaxTargets); i++)
             {
-                EnemyController enemy = queries.FindClosestEnemy(center, Mathf.Max(0.1f, settings.tentacleBindRadius), host.SharedTargets);
-                if (enemy == null)
-                {
-                    break;
-                }
-
-                host.SharedTargets.Add(enemy);
+                var enemy = queries.FindClosestEnemy(host.Transform.position, Mathf.Max(.1f, settings.tentacleBindRadius), selected);
+                if (enemy == null) break;
+                selected.Add(enemy);
             }
+            if (selected.Count == 0) return;
 
-            float damage = queries.GetCompanionBaseDamage() * Mathf.Max(0f, settings.tentacleDamageMultiplier);
-            HealthEffectSource source = host.GetItemHealthEffectSource(TentacleColonyId, "bind");
-            for (int i = 0; i < host.SharedTargets.Count; i++)
+            // Kills and stat callbacks can change the shared list, recycle a target, or remove this item.
+            using var targets = EnemyHitLife.CaptureOwned(selected);
+            var source = host.GetItemHealthEffectSource(TentacleColonyId, "bind");
+            var acquisition = bindOwner ??= new StatusItemAcquisition(tentacleBind: true);
+            float damage = Mathf.Max(0, host.AttackPower) * Mathf.Max(0, settings.tentacleDamageMultiplier);
+            for (int i = 0; i < targets.Length && !acquisition.Retired; i++)
             {
-                EnemyController enemy = host.SharedTargets[i];
-                if (!queries.IsEnemyTargetable(enemy))
-                {
-                    continue;
-                }
-
-                EnemyStatusEffectController status = queries.EnsureStatusController(enemy);
-                status?.ApplyMoveSpeedSlow(Mathf.Clamp01(settings.tentacleSlowRatio), Mathf.Max(0.1f, settings.tentacleBindDuration), source);
-                if (damage > 0f)
-                {
-                    enemy.TakeDamage(damage, source);
-                }
-
-                host.SpawnTentacleBindVisual(enemy.transform.position, Mathf.Max(0.1f, settings.tentacleBindDuration));
+                var life = targets[i];
+                if (!life.IsActiveCandidate || !queries.IsEnemyTargetable(life.Enemy)) continue;
+                queries.EnsureStatusController(life.Enemy)?.ApplyItemSlow(Mathf.Clamp01(settings.tentacleSlowRatio),
+                    Mathf.Max(.1f, settings.tentacleBindDuration), acquisition);
+                if (damage > 0 && !acquisition.Retired && life.IsActiveCandidate)
+                    life.Enemy.TakeCompanionDamage(damage, source);
             }
         }
     }

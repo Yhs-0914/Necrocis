@@ -45,6 +45,7 @@ namespace Necrocis
         public float damageRemainder;
         public float healingRemainder;
         public bool splitRegenerationUsed;
+        public double splitRevivalProtectionSecondsRemaining;
         public int pendingLevelUpChoices;
         public bool hasOpenLevelUpChoice;
         public List<LevelUpRewardType> openStatChoices;
@@ -62,6 +63,9 @@ namespace Necrocis
         public CharacterStatModifierMode mode;
         public float value;
     }
+
+    public enum GrotesqueGrowthForm { None = 0, Small = 1, Large = 2 }
+    public enum MutationRampageStat { None = 0, AttackPower = 1, MoveSpeed = 2, AttackSpeed = 3 }
 
     [Serializable]
     public sealed class SavedItemStateData
@@ -92,6 +96,26 @@ namespace Necrocis
         public float rampageRestSeconds;
         public int overheatStacks;
         public float overheatSecondsRemaining;
+        public double electricChainCooldownRemaining;
+        public double infectionTransferCooldownRemaining;
+        public int macrophageStacks;
+        public double macrophageSecondsRemaining;
+        public int gluttonousOrganStacks;
+        public double gluttonousOrganSecondsRemaining;
+        public double berserkCellSecondsRemaining;
+        public CharacterStatType frenzyHormoneStat;
+        public double frenzyHormoneEffectRemaining;
+        public double frenzyHormoneCooldownRemaining;
+        public GrotesqueGrowthForm grotesqueGrowthForm;
+        public double grotesqueGrowthSecondsRemaining;
+        public MutationRampageStat mutationRampageStat;
+        public bool mutationRampageIsDebuff;
+        public double mutationRampageEffectRemaining;
+        public double mutationRampageRollRemaining;
+        public bool hasTentacleBindTimer;
+        public double tentacleBindSecondsRemaining;
+        public bool hasSporeSpawnTimer;
+        public double sporeSpawnSecondsRemaining;
         public bool hasOrganTentacleTimer;
         public float organTentacleSecondsRemaining;
     }

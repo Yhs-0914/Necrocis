@@ -1,0 +1,136 @@
+{
+  "status": "PASS",
+  "dateKST": "2026-12-05",
+  "unity": "6000.3.9f1",
+  "number": 73,
+  "id": "split_regeneration",
+  "notion": "한 런에 한 번, 체력이 0이 되기 직전 체력 4로 부활하고 1.5초 무적.",
+  "acquisitionOrders": 120,
+  "savedOrders": 6,
+  "mergedProtectionEndSeconds": [
+    1.5000000000000002,
+    2.1250000000000004
+  ],
+  "savedProtectionSeconds": 1.0,
+  "coldContinueCases": [
+    "unused",
+    "used",
+    "removed",
+    "legacy"
+  ],
+  "fieldHpOnImpacts": [
+    4.0,
+    4.0,
+    3.0
+  ],
+  "fieldProtectionSeconds": 1.5,
+  "reports": {
+    "before.json": {
+      "status": "PASS",
+      "checks": 10,
+      "consoleErrors": 0
+    },
+    "checks.json": {
+      "status": "PASS",
+      "checks": 1551,
+      "consoleErrors": 0
+    },
+    "field.json": {
+      "status": "PASS",
+      "checks": 16,
+      "consoleErrors": 0
+    },
+    "continue-unused.json": {
+      "status": "PASS",
+      "checks": 8,
+      "consoleErrors": 0
+    },
+    "continue-used.json": {
+      "status": "PASS",
+      "checks": 12,
+      "consoleErrors": 0
+    },
+    "continue-removed.json": {
+      "status": "PASS",
+      "checks": 13,
+      "consoleErrors": 0
+    },
+    "continue-legacy.json": {
+      "status": "PASS",
+      "checks": 10,
+      "consoleErrors": 0
+    },
+    "card-1366x768.json": {
+      "status": "PASS",
+      "checks": 47,
+      "consoleErrors": 0
+    },
+    "card-1920x1080.json": {
+      "status": "PASS",
+      "checks": 47,
+      "consoleErrors": 0
+    }
+  },
+  "regressions": {
+    "health": {
+      "status": "PASS",
+      "checks": 1312,
+      "consoleErrors": 0
+    },
+    "reflection": {
+      "status": "PASS",
+      "checks": 533,
+      "consoleErrors": 0
+    },
+    "imperfectItem": {
+      "status": "PASS",
+      "checks": 4228,
+      "consoleErrors": 0
+    },
+    "overheatItem": {
+      "status": "PASS",
+      "checks": 542,
+      "consoleErrors": 0
+    },
+    "severanceItem": {
+      "status": "PASS",
+      "checks": 3069,
+      "consoleErrors": 0
+    }
+  },
+  "staticAuditTests": 57,
+  "media": {
+    "card.png": {
+      "dimensions": [
+        360,
+        510
+      ],
+      "frames": 1,
+      "sha256": "44a4c48a96c9a7794203d0ee1deb38ea95c8698a56d1ae0d4eb032e97184e72c"
+    },
+    "selection-1366x768.png": {
+      "dimensions": [
+        1366,
+        768
+      ],
+      "frames": 1,
+      "sha256": "01da04c9573fe58d310c899160917b4addb48a79f07a7cb818d18c751e2318dd"
+    },
+    "selection-1920x1080.png": {
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "frames": 1,
+      "sha256": "f81f9e01f8b68236f00a3ed74dd0e09496b40f42b721ba1d165fe32b459a9939"
+    },
+    "split-regeneration.gif": {
+      "dimensions": [
+        940,
+        426
+      ],
+      "frames": 75,
+      "sha256": "9ad69f1d3a7758495ae3726a8e39448276854b45d5dda6d42cd181eeb86d3b42"
+    }
+  }
+}

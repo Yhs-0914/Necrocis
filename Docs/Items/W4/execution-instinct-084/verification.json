@@ -1,0 +1,198 @@
+{
+  "status": "PASS",
+  "dateKST": "2026-12-07",
+  "number": 84,
+  "id": "execution_instinct",
+  "unity": "6000.3.9f1",
+  "notion": "https://app.notion.com/p/Necrocis-160-41480f66dafa80a28368e3eda16a12ca#9907a2d96aaf4c29a24e94431a6f76f5",
+  "notionThreshold": 0.2,
+  "approvedStrictPostHitThreshold": 0.1,
+  "approvedChance": 0.2,
+  "protectedBonusRatio": 0.5,
+  "inputSamples": 1024,
+  "matchingSuccesses": 206,
+  "fourItemAcquisitionOrders": 24,
+  "resonanceAcquisitionOrders": 6,
+  "slotOrders": 24,
+  "coldMacrophageSeconds": 3.968322590702948,
+  "coldGluttonousSeconds": 1.968322590702948,
+  "fieldShots": [
+    {
+      "stage": 0,
+      "before": 14,
+      "after": 10.0,
+      "damage": [
+        4.0
+      ],
+      "sources": [
+        "basic/ranged"
+      ]
+    },
+    {
+      "stage": 1,
+      "before": 13,
+      "after": 9.0,
+      "damage": [
+        4.0
+      ],
+      "sources": [
+        "basic/ranged"
+      ]
+    },
+    {
+      "stage": 2,
+      "before": 13,
+      "after": 0.0,
+      "damage": [
+        4.0,
+        9.0
+      ],
+      "sources": [
+        "basic/ranged",
+        "item/execution_instinct/acquisition:0/execution"
+      ]
+    },
+    {
+      "stage": 3,
+      "before": 13,
+      "after": 7.0,
+      "damage": [
+        4.0,
+        2.0
+      ],
+      "sources": [
+        "basic/ranged",
+        "item/execution_instinct/acquisition:0/bonus"
+      ]
+    },
+    {
+      "stage": 4,
+      "before": 13,
+      "after": 7.0,
+      "damage": [
+        4.0,
+        2.0
+      ],
+      "sources": [
+        "basic/ranged",
+        "item/execution_instinct/acquisition:0/bonus"
+      ]
+    }
+  ],
+  "reports": {
+    "before.json": {
+      "status": "PASS",
+      "checks": 16,
+      "playModeConsoleErrors": 0
+    },
+    "checks.json": {
+      "status": "PASS",
+      "checks": 1553,
+      "playModeConsoleErrors": 0
+    },
+    "slots.json": {
+      "status": "PASS",
+      "checks": 442,
+      "playModeConsoleErrors": 0
+    },
+    "continue.json": {
+      "status": "PASS",
+      "checks": 12,
+      "playModeConsoleErrors": 0
+    },
+    "field.json": {
+      "status": "PASS",
+      "checks": 24,
+      "playModeConsoleErrors": 0
+    },
+    "card-1366x768.json": {
+      "status": "PASS",
+      "checks": 47,
+      "playModeConsoleErrors": 0
+    },
+    "card-1920x1080.json": {
+      "status": "PASS",
+      "checks": 47,
+      "playModeConsoleErrors": 0
+    }
+  },
+  "regressions": {
+    "resItem": {
+      "status": "PASS",
+      "checks": 527,
+      "playModeConsoleErrors": 0
+    },
+    "focusItem": {
+      "status": "PASS",
+      "checks": 851,
+      "playModeConsoleErrors": 0
+    },
+    "bloodflowItem": {
+      "status": "PASS",
+      "checks": 3028,
+      "playModeConsoleErrors": 0
+    },
+    "heartItem": {
+      "status": "PASS",
+      "checks": 813,
+      "playModeConsoleErrors": 0
+    },
+    "infectionItem": {
+      "status": "PASS",
+      "checks": 425,
+      "playModeConsoleErrors": 0
+    }
+  },
+  "media": {
+    "card.png": {
+      "size": [
+        360,
+        510
+      ],
+      "frames": 1,
+      "sha256": "6662b78ead380ee5c142b2adbb62cb26d89953e001623ed82d32181fbb6ed426"
+    },
+    "execution-instinct-full.gif": {
+      "size": [
+        656,
+        369
+      ],
+      "frames": 142,
+      "sha256": "aa6fef8712e3b12db03d50738577a0f62c4d116badff80c7a8a91af830c3d90a",
+      "durationMs": 9500
+    },
+    "execution-instinct.gif": {
+      "size": [
+        700,
+        428
+      ],
+      "frames": 132,
+      "sha256": "98db182881fce7013e6e753b345138bf8fa05fe1c204a87d3ae610919cd2d64b",
+      "durationMs": 9500
+    },
+    "inventory.png": {
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1,
+      "sha256": "11b0284cbc86110da479df0ca782e94f8a142cca052c381764457d9304d338b1"
+    },
+    "selection-1366x768.png": {
+      "size": [
+        1366,
+        768
+      ],
+      "frames": 1,
+      "sha256": "d249dd567da8adce085dab7477ab4a00c38b297339543454cf1f382291097685"
+    },
+    "selection-1920x1080.png": {
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1,
+      "sha256": "92756b4996b40c551ddee77665f55a4deaa01fec7c17f33854eb3f29a1b16a78"
+    }
+  }
+}

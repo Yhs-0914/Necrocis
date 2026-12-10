@@ -1,0 +1,140 @@
+{
+  "status": "PASS",
+  "dateKST": "2026-12-07",
+  "number": 82,
+  "id": "bloodflow_acceleration",
+  "unity": "6000.3.9f1",
+  "notion": "https://app.notion.com/p/Necrocis-160-41480f66dafa80a28368e3eda16a12ca#eb84db933d504757b1a58e9a2843136c",
+  "inclusiveHorizontalRadiusMetres": 9,
+  "attackSpeedMultiplier": 1.25,
+  "targetPriority": [
+    "boss encounter role",
+    "official monster tier (Boss or Elite)",
+    "legacy elite flag, boss pattern or name only when no tier exists"
+  ],
+  "fieldSamples": {
+    "wAttackCount": 13,
+    "qAttackCount": 12,
+    "landedHits": 25,
+    "samples": 293
+  },
+  "beamPulseSeconds": {
+    "outside": 0.25000494718551636,
+    "inside": 0.2000039666891098
+  },
+  "combatAcquisitionOrders": 120,
+  "savedAcquisitionOrders": 24,
+  "saved79Seconds": 3.5,
+  "cold79Seconds": 3.4596556335034014,
+  "checks": {
+    "checks.json": {
+      "status": "PASS",
+      "assertions": 3028,
+      "playModeConsoleErrors": 0
+    },
+    "continue.json": {
+      "status": "PASS",
+      "assertions": 15,
+      "playModeConsoleErrors": 0
+    },
+    "field.json": {
+      "status": "PASS",
+      "assertions": 34,
+      "playModeConsoleErrors": 0
+    },
+    "before.json": {
+      "status": "PASS",
+      "assertions": 11,
+      "playModeConsoleErrors": 0
+    },
+    "card-1366x768.json": {
+      "status": "PASS",
+      "assertions": 47,
+      "playModeConsoleErrors": 0
+    },
+    "card-1920x1080.json": {
+      "status": "PASS",
+      "assertions": 47,
+      "playModeConsoleErrors": 0
+    }
+  },
+  "regressions": {
+    "052 overheated organ": {
+      "status": "PASS",
+      "assertions": 542,
+      "playModeConsoleErrors": 0
+    },
+    "056 muscle spasm": {
+      "status": "PASS",
+      "assertions": 1347,
+      "playModeConsoleErrors": 0
+    },
+    "059 blood pressure burst": {
+      "status": "PASS",
+      "assertions": 1180,
+      "playModeConsoleErrors": 0
+    },
+    "079 macrophage": {
+      "status": "PASS",
+      "assertions": 501,
+      "playModeConsoleErrors": 0
+    },
+    "081 heart sniper": {
+      "status": "PASS",
+      "assertions": 813,
+      "playModeConsoleErrors": 0
+    }
+  },
+  "media": {
+    "bloodflow-acceleration.gif": {
+      "size": [
+        680,
+        612
+      ],
+      "frames": 92,
+      "sha256": "3e85cbd4c8c6f123e616f0f39da56a6968687650c7c47f6fe3022f41d1eac29c",
+      "durationMs": 5200
+    },
+    "bloodflow-full.gif": {
+      "size": [
+        768,
+        476
+      ],
+      "frames": 293,
+      "sha256": "49ef5032f52d87490478d356abdc3f3dba9daa7ac52a6c5ec177da5e0b39ece8",
+      "durationMs": 14650
+    },
+    "card.png": {
+      "size": [
+        360,
+        510
+      ],
+      "frames": 1,
+      "sha256": "bbf17c85e8d4d44d4357633a564b73548fa615069e3adbd1c1a37e19f1ca61e2"
+    },
+    "inventory.png": {
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1,
+      "sha256": "3843665899f426c9a21dc92a26a8e073fa0dbf7a5e978f8f2851c4b5e08d1730"
+    },
+    "selection-1366x768.png": {
+      "size": [
+        1366,
+        768
+      ],
+      "frames": 1,
+      "sha256": "808ba730bef6f0b6b7b27e2dc06f2d7c06ee7f0c0359f71d91bc2f8c58928129"
+    },
+    "selection-1920x1080.png": {
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1,
+      "sha256": "18af3a31a15520513a45f341f5feaf5698e957d5a7481d30f4b71dc719649ba9"
+    }
+  }
+}

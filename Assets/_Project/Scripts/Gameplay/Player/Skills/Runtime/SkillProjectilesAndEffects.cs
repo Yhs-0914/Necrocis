@@ -46,7 +46,13 @@ namespace Necrocis
             }
 
             projectile.ConfigureVisualSorting(skillEffectSortingOrder);
-            projectile.Launch(direction, damage, speed, lifeTime, enemyMask, shouldDisableOnHit, debuff, null, source, ApplyDirectSkillItemEffects);
+            projectile.Launch(direction, damage, speed, lifeTime, enemyMask, shouldDisableOnHit, debuff, null, source, ApplyDirectSkillItemEffects, resolveDirectDamage: ResolveDirectSkillDamage);
+        }
+
+        private float ResolveDirectSkillDamage(EnemyController target, float damage)
+        {
+            var items = playerController != null ? playerController.GetComponent<PlayerItemCombatEffects>() : null;
+            return items != null ? items.GetDirectSkillImpactDamage(target, damage) : damage;
         }
 
         // Only the primary skill hit enters this route. Skill DOTs and conditional
@@ -55,8 +61,9 @@ namespace Necrocis
         {
             Vector3 position = target.transform.position;
             uint generation = target.SpawnGeneration;
-            var hit = target.TryTakeDamage(damage, source);
-            ApplyDirectSkillItemEffects(target, generation, damage, position, hit);
+            float impactDamage = ResolveDirectSkillDamage(target, damage);
+            var hit = target.TryTakeDamage(impactDamage, source);
+            ApplyDirectSkillItemEffects(target, generation, impactDamage, position, hit);
         }
 
         private void ApplyDirectSkillItemEffects(EnemyController target, uint generation, float damage, Vector3 position, DamageResult hit)

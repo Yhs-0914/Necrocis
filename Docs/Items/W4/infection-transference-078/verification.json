@@ -1,0 +1,188 @@
+{
+  "dateKST": "2026-12-06",
+  "status": "PASS",
+  "unity": "6000.3.9f1",
+  "number": 78,
+  "id": "infection_transference",
+  "notion": "https://app.notion.com/p/Necrocis-160-41480f66dafa80a28368e3eda16a12ca#826bac03a7994bbdaaf42c91c7219650",
+  "radiusMeters": 4.5,
+  "maxTargets": 3,
+  "durationSeconds": 3,
+  "intervalSeconds": 1,
+  "damagePerTick": 0.5,
+  "cooldownSeconds": 5,
+  "attackPowerTested": [
+    0,
+    10,
+    40
+  ],
+  "twoCoursesSameTargetHP": [
+    20,
+    19.0,
+    17.0
+  ],
+  "combatAcquisitionOrders": 24,
+  "savedOrders": 6,
+  "remainingAtSave": {
+    "77": 2.5,
+    "78": 3.5
+  },
+  "remainingAtColdObservation": {
+    "77": 2.4686491709183676,
+    "78": 3.468649170918367
+  },
+  "legacy78Remaining": 0.0,
+  "fieldPrimaryKills": [
+    0.46875,
+    5.78125,
+    9.65625
+  ],
+  "fieldInfectionKills": [
+    2.46875,
+    11.65625
+  ],
+  "field77Discharges": [
+    0.46875,
+    5.78125,
+    11.65625
+  ],
+  "reports": {
+    "checks.json": {
+      "status": "PASS",
+      "checks": 425,
+      "playModeConsoleErrors": 0
+    },
+    "continue.json": {
+      "status": "PASS",
+      "checks": 14,
+      "playModeConsoleErrors": 0
+    },
+    "continue-legacy.json": {
+      "status": "PASS",
+      "checks": 9,
+      "playModeConsoleErrors": 0
+    },
+    "field.json": {
+      "status": "PASS",
+      "checks": 26,
+      "playModeConsoleErrors": 0
+    },
+    "card-1366x768.json": {
+      "status": "PASS",
+      "checks": 47,
+      "playModeConsoleErrors": 0
+    },
+    "card-1920x1080.json": {
+      "status": "PASS",
+      "checks": 47,
+      "playModeConsoleErrors": 0
+    }
+  },
+  "relatedRegressionChecks": {
+    "electricItem": {
+      "status": "PASS",
+      "checks": 1268,
+      "playModeConsoleErrors": 0
+    },
+    "hostItem": {
+      "status": "PASS",
+      "checks": 863,
+      "playModeConsoleErrors": 0
+    },
+    "contractItem": {
+      "status": "PASS",
+      "checks": 2284,
+      "playModeConsoleErrors": 0
+    },
+    "poison": {
+      "status": "PASS",
+      "checks": 6006,
+      "playModeConsoleErrors": 0
+    },
+    "bleed": {
+      "status": "PASS",
+      "checks": 784,
+      "playModeConsoleErrors": 0
+    }
+  },
+  "artifacts": {
+    "card.png": {
+      "dimensions": [
+        360,
+        510
+      ],
+      "frames": 1,
+      "sha256": "a34086ce18feec746555e228e7a2048822c88cf88c63d808223d220ed9adc73a"
+    },
+    "infection-transfer.gif": {
+      "dimensions": [
+        780,
+        474
+      ],
+      "frames": 403,
+      "sha256": "f0700fadc67cd4537949d865f29f308c6d8defbd4b0f9809fa8dd54015cd1ce6",
+      "durationMs": 12590
+    },
+    "inventory.png": {
+      "dimensions": [
+        1366,
+        768
+      ],
+      "frames": 1,
+      "sha256": "091ad7feffbd56aa8b43f9cdf831c9876239aaaeedc0ed125f6ad8a9973aec61"
+    },
+    "selection-1366x768.png": {
+      "dimensions": [
+        1366,
+        768
+      ],
+      "frames": 1,
+      "sha256": "4a9f836e329b2433691d69d43ecca2f058629e74b16386752489dd1a9968deb6"
+    },
+    "selection-1920x1080.png": {
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "frames": 1,
+      "sha256": "4ef5adf4abff28c50dbacc1268a93f85318e2632c5051e1c881d0e6d110255a0"
+    },
+    "cysts-and-lightning.gif": {
+      "dimensions": [
+        754,
+        377
+      ],
+      "frames": 139,
+      "sha256": "7655d001ad9b95d5ece72dbf1bfe956bb4c0f02bf3aa67b3dc4e318154bdf48a",
+      "durationMs": 5730
+    }
+  },
+  "visual": {
+    "variant": "A · 낭포 파열",
+    "combinedFramesAt32fps": 9,
+    "firstFightVisibleCysts": [
+      [
+        3,
+        3,
+        3
+      ],
+      [
+        2,
+        2,
+        2
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "transferSeconds": 0.8,
+    "burstSeconds": 0.37
+  }
+}

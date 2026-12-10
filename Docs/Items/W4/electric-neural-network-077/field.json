@@ -1,0 +1,3232 @@
+{
+    "status": "PASS",
+    "failure": "",
+    "unityVersion": "6000.3.9f1",
+    "projectRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/electric-neural-077-b0WtQJ/project",
+    "saveRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/electric-neural-077-b0WtQJ/project/tmp/electricField-saves-652452477cb340a18fe65342ed33aa6e",
+    "menuFrame": 6,
+    "hubFrame": 272,
+    "finalFrame": 302,
+    "checks": [
+        "actual MainMenu scene is active",
+        "fresh isolated save has no continue slot",
+        "New Game opens difficulty selection",
+        "Hub advances at least 30 frames",
+        "exactly one active player",
+        "Normal session restoration completed",
+        "show 077 reward in the biome",
+        "selected actual 077 reward",
+        "rendered next arc in path order",
+        "rendered next impact in path order",
+        "rendered next arc in path order",
+        "rendered next impact in path order",
+        "rendered next arc in path order",
+        "rendered next impact in path order",
+        "rendered next arc in path order",
+        "rendered next impact in path order",
+        "rendered next arc in path order",
+        "rendered next impact in path order",
+        "rendered next arc in path order",
+        "rendered next impact in path order",
+        "three real ranged kills, two actual discharges",
+        "chain-only item hits on IntestineKnottedEel",
+        "native HP after two discharges expected=6 actual=6",
+        "chain-only item hits on Macrophage",
+        "native HP after two discharges expected=4 actual=4",
+        "chain-only item hits on IntestineVillusHand",
+        "native HP after two discharges expected=4 actual=4",
+        "chain-only item hits on NKCell",
+        "native HP after two discharges expected=6 actual=6",
+        "three rendered arcs and impacts per discharge",
+        "arc onset within one rendered frame",
+        "impact onset within one rendered frame",
+        "arc onset within one rendered frame",
+        "impact onset within one rendered frame",
+        "arc onset within one rendered frame",
+        "impact onset within one rendered frame",
+        "arc onset within one rendered frame",
+        "impact onset within one rendered frame",
+        "arc onset within one rendered frame",
+        "impact onset within one rendered frame",
+        "arc onset within one rendered frame",
+        "impact onset within one rendered frame",
+        "no flash at middle kill during cooldown",
+        "last impact has cleared",
+        "clear the previous acquisition",
+        "acquire electric_neural_network None",
+        "target now represents a different spawn",
+        "spark appears at original contact after target is recycled",
+        "no geometry follows the recycled target",
+        "pause holds the exact bolt geometry",
+        "retire the active discharge",
+        "removal clears the in-flight flash"
+    ],
+    "consoleErrors": [],
+    "captures": [],
+    "frames": [
+        {
+            "elapsed": 0.0,
+            "cooldown": 0.0,
+            "links": 0,
+            "kills": 0,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                8.0,
+                6.0,
+                6.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 0.03125,
+            "cooldown": 0.0,
+            "links": 0,
+            "kills": 0,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                8.0,
+                6.0,
+                6.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 0.0625,
+            "cooldown": 0.0,
+            "links": 0,
+            "kills": 0,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                8.0,
+                6.0,
+                6.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 0.09375,
+            "cooldown": 0.0,
+            "links": 0,
+            "kills": 0,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                8.0,
+                6.0,
+                6.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 0.125,
+            "cooldown": 0.0,
+            "links": 0,
+            "kills": 0,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                8.0,
+                6.0,
+                6.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 0.15625,
+            "cooldown": 0.0,
+            "links": 0,
+            "kills": 0,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                8.0,
+                6.0,
+                6.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 0.1875,
+            "cooldown": 0.0,
+            "links": 0,
+            "kills": 0,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                8.0,
+                6.0,
+                6.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 0.21875,
+            "cooldown": 0.0,
+            "links": 0,
+            "kills": 0,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                8.0,
+                6.0,
+                6.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 0.25,
+            "cooldown": 0.0,
+            "links": 0,
+            "kills": 0,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                8.0,
+                6.0,
+                6.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 0.28125,
+            "cooldown": 0.0,
+            "links": 0,
+            "kills": 0,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                8.0,
+                6.0,
+                6.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 0.3125,
+            "cooldown": 0.0,
+            "links": 0,
+            "kills": 0,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                8.0,
+                6.0,
+                6.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 0.34375,
+            "cooldown": 0.0,
+            "links": 0,
+            "kills": 0,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                8.0,
+                6.0,
+                6.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 0.375,
+            "cooldown": 0.0,
+            "links": 0,
+            "kills": 0,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                8.0,
+                6.0,
+                6.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 0.40625,
+            "cooldown": 0.0,
+            "links": 0,
+            "kills": 0,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                8.0,
+                6.0,
+                6.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 0.4375,
+            "cooldown": 0.0,
+            "links": 0,
+            "kills": 0,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                8.0,
+                6.0,
+                6.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 0.46875,
+            "cooldown": 0.0,
+            "links": 0,
+            "kills": 0,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                8.0,
+                6.0,
+                6.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 0.5,
+            "cooldown": 4.984375,
+            "links": 0,
+            "kills": 1,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 0.53125,
+            "cooldown": 4.953125,
+            "links": 1,
+            "kills": 1,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 0.5625,
+            "cooldown": 4.921875,
+            "links": 1,
+            "kills": 1,
+            "arcMask": 1,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 0.59375,
+            "cooldown": 4.890625,
+            "links": 1,
+            "kills": 1,
+            "arcMask": 1,
+            "sparkMask": 1,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 0.625,
+            "cooldown": 4.859375,
+            "links": 2,
+            "kills": 1,
+            "arcMask": 3,
+            "sparkMask": 1,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 0.65625,
+            "cooldown": 4.828125,
+            "links": 2,
+            "kills": 1,
+            "arcMask": 3,
+            "sparkMask": 3,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 0.6875,
+            "cooldown": 4.796875,
+            "links": 2,
+            "kills": 1,
+            "arcMask": 3,
+            "sparkMask": 3,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 0.71875,
+            "cooldown": 4.765625,
+            "links": 3,
+            "kills": 1,
+            "arcMask": 6,
+            "sparkMask": 7,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 0.75,
+            "cooldown": 4.734375,
+            "links": 2,
+            "kills": 1,
+            "arcMask": 6,
+            "sparkMask": 6,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 0.78125,
+            "cooldown": 4.703125,
+            "links": 2,
+            "kills": 1,
+            "arcMask": 4,
+            "sparkMask": 6,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 0.8125,
+            "cooldown": 4.671875,
+            "links": 1,
+            "kills": 1,
+            "arcMask": 4,
+            "sparkMask": 4,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 0.84375,
+            "cooldown": 4.640625,
+            "links": 1,
+            "kills": 1,
+            "arcMask": 0,
+            "sparkMask": 4,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 0.875,
+            "cooldown": 4.609375,
+            "links": 0,
+            "kills": 1,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 0.90625,
+            "cooldown": 4.578125,
+            "links": 0,
+            "kills": 1,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 0.9375,
+            "cooldown": 4.546875,
+            "links": 0,
+            "kills": 1,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 0.96875,
+            "cooldown": 4.515625,
+            "links": 0,
+            "kills": 1,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 1.0,
+            "cooldown": 4.484375,
+            "links": 0,
+            "kills": 1,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 1.03125,
+            "cooldown": 4.453125,
+            "links": 0,
+            "kills": 1,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 1.0625,
+            "cooldown": 4.421875,
+            "links": 0,
+            "kills": 1,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 1.09375,
+            "cooldown": 4.390625,
+            "links": 0,
+            "kills": 1,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 1.125,
+            "cooldown": 4.359375,
+            "links": 0,
+            "kills": 1,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 1.15625,
+            "cooldown": 4.328125,
+            "links": 0,
+            "kills": 1,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 1.1875,
+            "cooldown": 4.296875,
+            "links": 0,
+            "kills": 1,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 1.21875,
+            "cooldown": 4.265625,
+            "links": 0,
+            "kills": 1,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 1.25,
+            "cooldown": 4.234375,
+            "links": 0,
+            "kills": 1,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 1.28125,
+            "cooldown": 4.203125,
+            "links": 0,
+            "kills": 1,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 1.3125,
+            "cooldown": 4.171875,
+            "links": 0,
+            "kills": 1,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 1.34375,
+            "cooldown": 4.140625,
+            "links": 0,
+            "kills": 1,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 1.375,
+            "cooldown": 4.109375,
+            "links": 0,
+            "kills": 1,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 1.40625,
+            "cooldown": 4.078125,
+            "links": 0,
+            "kills": 1,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 1.4375,
+            "cooldown": 4.046875,
+            "links": 0,
+            "kills": 1,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 1.46875,
+            "cooldown": 4.015625,
+            "links": 0,
+            "kills": 1,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 1.5,
+            "cooldown": 3.984375,
+            "links": 0,
+            "kills": 1,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 1.53125,
+            "cooldown": 3.953125,
+            "links": 0,
+            "kills": 1,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 1.5625,
+            "cooldown": 3.921875,
+            "links": 0,
+            "kills": 1,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 1.59375,
+            "cooldown": 3.890625,
+            "links": 0,
+            "kills": 1,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 1.625,
+            "cooldown": 3.859375,
+            "links": 0,
+            "kills": 1,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 1.65625,
+            "cooldown": 3.828125,
+            "links": 0,
+            "kills": 1,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 1.6875,
+            "cooldown": 3.796875,
+            "links": 0,
+            "kills": 1,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 1.71875,
+            "cooldown": 3.765625,
+            "links": 0,
+            "kills": 1,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 1.75,
+            "cooldown": 3.734375,
+            "links": 0,
+            "kills": 1,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 1.78125,
+            "cooldown": 3.703125,
+            "links": 0,
+            "kills": 1,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 1.8125,
+            "cooldown": 3.671875,
+            "links": 0,
+            "kills": 1,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 1.84375,
+            "cooldown": 3.640625,
+            "links": 0,
+            "kills": 1,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 1.875,
+            "cooldown": 3.609375,
+            "links": 0,
+            "kills": 1,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 1.90625,
+            "cooldown": 3.578125,
+            "links": 0,
+            "kills": 1,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 1.9375,
+            "cooldown": 3.546875,
+            "links": 0,
+            "kills": 1,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 1.96875,
+            "cooldown": 3.515625,
+            "links": 0,
+            "kills": 1,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 2.0,
+            "cooldown": 3.484375,
+            "links": 0,
+            "kills": 1,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 2.03125,
+            "cooldown": 3.453125,
+            "links": 0,
+            "kills": 1,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 2.0625,
+            "cooldown": 3.421875,
+            "links": 0,
+            "kills": 1,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 2.09375,
+            "cooldown": 3.390625,
+            "links": 0,
+            "kills": 1,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 2.125,
+            "cooldown": 3.359375,
+            "links": 0,
+            "kills": 1,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 2.15625,
+            "cooldown": 3.328125,
+            "links": 0,
+            "kills": 1,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 2.1875,
+            "cooldown": 3.296875,
+            "links": 0,
+            "kills": 1,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 2.21875,
+            "cooldown": 3.265625,
+            "links": 0,
+            "kills": 1,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 2.25,
+            "cooldown": 3.234375,
+            "links": 0,
+            "kills": 1,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 2.28125,
+            "cooldown": 3.203125,
+            "links": 0,
+            "kills": 1,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 2.3125,
+            "cooldown": 3.171875,
+            "links": 0,
+            "kills": 1,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 2.34375,
+            "cooldown": 3.140625,
+            "links": 0,
+            "kills": 1,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 2.375,
+            "cooldown": 3.109375,
+            "links": 0,
+            "kills": 1,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 2.40625,
+            "cooldown": 3.078125,
+            "links": 0,
+            "kills": 1,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 2.4375,
+            "cooldown": 3.046875,
+            "links": 0,
+            "kills": 1,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 2.46875,
+            "cooldown": 3.015625,
+            "links": 0,
+            "kills": 1,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 2.5,
+            "cooldown": 2.984375,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 2.53125,
+            "cooldown": 2.953125,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 2.5625,
+            "cooldown": 2.921875,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 2.59375,
+            "cooldown": 2.890625,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 2.625,
+            "cooldown": 2.859375,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 2.65625,
+            "cooldown": 2.828125,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 2.6875,
+            "cooldown": 2.796875,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 2.71875,
+            "cooldown": 2.765625,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 2.75,
+            "cooldown": 2.734375,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 2.78125,
+            "cooldown": 2.703125,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 2.8125,
+            "cooldown": 2.671875,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 2.84375,
+            "cooldown": 2.640625,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 2.875,
+            "cooldown": 2.609375,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 2.90625,
+            "cooldown": 2.578125,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 2.9375,
+            "cooldown": 2.546875,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 2.96875,
+            "cooldown": 2.515625,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 3.0,
+            "cooldown": 2.484375,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 3.03125,
+            "cooldown": 2.453125,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 3.0625,
+            "cooldown": 2.421875,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 3.09375,
+            "cooldown": 2.390625,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 3.125,
+            "cooldown": 2.359375,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 3.15625,
+            "cooldown": 2.328125,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 3.1875,
+            "cooldown": 2.296875,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 3.21875,
+            "cooldown": 2.265625,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 3.25,
+            "cooldown": 2.234375,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 3.28125,
+            "cooldown": 2.203125,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 3.3125,
+            "cooldown": 2.171875,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 3.34375,
+            "cooldown": 2.140625,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 3.375,
+            "cooldown": 2.109375,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 3.40625,
+            "cooldown": 2.078125,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 3.4375,
+            "cooldown": 2.046875,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 3.46875,
+            "cooldown": 2.015625,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 3.5,
+            "cooldown": 1.984375,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 3.53125,
+            "cooldown": 1.953125,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 3.5625,
+            "cooldown": 1.921875,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 3.59375,
+            "cooldown": 1.890625,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 3.625,
+            "cooldown": 1.859375,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 3.65625,
+            "cooldown": 1.828125,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 3.6875,
+            "cooldown": 1.796875,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 3.71875,
+            "cooldown": 1.765625,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 3.75,
+            "cooldown": 1.734375,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 3.78125,
+            "cooldown": 1.703125,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 3.8125,
+            "cooldown": 1.671875,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 3.84375,
+            "cooldown": 1.640625,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 3.875,
+            "cooldown": 1.609375,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 3.90625,
+            "cooldown": 1.578125,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 3.9375,
+            "cooldown": 1.546875,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 3.96875,
+            "cooldown": 1.515625,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 4.0,
+            "cooldown": 1.484375,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 4.03125,
+            "cooldown": 1.453125,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 4.0625,
+            "cooldown": 1.421875,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 4.09375,
+            "cooldown": 1.390625,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 4.125,
+            "cooldown": 1.359375,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 4.15625,
+            "cooldown": 1.328125,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 4.1875,
+            "cooldown": 1.296875,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 4.21875,
+            "cooldown": 1.265625,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 4.25,
+            "cooldown": 1.234375,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 4.28125,
+            "cooldown": 1.203125,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 4.3125,
+            "cooldown": 1.171875,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 4.34375,
+            "cooldown": 1.140625,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 4.375,
+            "cooldown": 1.109375,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 4.40625,
+            "cooldown": 1.078125,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 4.4375,
+            "cooldown": 1.046875,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 4.46875,
+            "cooldown": 1.015625,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 4.5,
+            "cooldown": 0.984375,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 4.53125,
+            "cooldown": 0.953125,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 4.5625,
+            "cooldown": 0.921875,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 4.59375,
+            "cooldown": 0.890625,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 4.625,
+            "cooldown": 0.859375,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 4.65625,
+            "cooldown": 0.828125,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 4.6875,
+            "cooldown": 0.796875,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 4.71875,
+            "cooldown": 0.765625,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 4.75,
+            "cooldown": 0.734375,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 4.78125,
+            "cooldown": 0.703125,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 4.8125,
+            "cooldown": 0.671875,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 4.84375,
+            "cooldown": 0.640625,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 4.875,
+            "cooldown": 0.609375,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 4.90625,
+            "cooldown": 0.578125,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 4.9375,
+            "cooldown": 0.546875,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 4.96875,
+            "cooldown": 0.515625,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 5.0,
+            "cooldown": 0.484375,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 5.03125,
+            "cooldown": 0.453125,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 5.0625,
+            "cooldown": 0.421875,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 5.09375,
+            "cooldown": 0.390625,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 5.125,
+            "cooldown": 0.359375,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 5.15625,
+            "cooldown": 0.328125,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 5.1875,
+            "cooldown": 0.296875,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 5.21875,
+            "cooldown": 0.265625,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 5.25,
+            "cooldown": 0.234375,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 5.28125,
+            "cooldown": 0.203125,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 5.3125,
+            "cooldown": 0.171875,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 5.34375,
+            "cooldown": 0.140625,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 5.375,
+            "cooldown": 0.109375,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 5.40625,
+            "cooldown": 0.078125,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 5.4375,
+            "cooldown": 0.046875,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 5.46875,
+            "cooldown": 0.015625,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 5.5,
+            "cooldown": 0.0,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 5.53125,
+            "cooldown": 0.0,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 5.562499999999999,
+            "cooldown": 0.0,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 5.593749999999999,
+            "cooldown": 0.0,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 5.624999999999999,
+            "cooldown": 0.0,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 5.656249999999999,
+            "cooldown": 0.0,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 5.687499999999999,
+            "cooldown": 0.0,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 5.718749999999999,
+            "cooldown": 0.0,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 5.749999999999999,
+            "cooldown": 0.0,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 5.781249999999999,
+            "cooldown": 0.0,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 5.812499999999999,
+            "cooldown": 0.0,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 5.843749999999999,
+            "cooldown": 0.0,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 5.874999999999999,
+            "cooldown": 0.0,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 5.906249999999999,
+            "cooldown": 0.0,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 5.937499999999999,
+            "cooldown": 0.0,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 5.968749999999999,
+            "cooldown": 0.0,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 5.999999999999999,
+            "cooldown": 0.0,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 6.031249999999999,
+            "cooldown": 0.0,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 6.062499999999999,
+            "cooldown": 0.0,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 6.093749999999999,
+            "cooldown": 0.0,
+            "links": 0,
+            "kills": 2,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                7.0,
+                5.0,
+                5.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 6.124999999999999,
+            "cooldown": 4.984375,
+            "links": 0,
+            "kills": 3,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                6.0,
+                4.0,
+                4.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 6.156249999999999,
+            "cooldown": 4.953125,
+            "links": 1,
+            "kills": 3,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                6.0,
+                4.0,
+                4.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 6.187499999999999,
+            "cooldown": 4.921875,
+            "links": 1,
+            "kills": 3,
+            "arcMask": 1,
+            "sparkMask": 0,
+            "hp": [
+                6.0,
+                4.0,
+                4.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 6.218749999999999,
+            "cooldown": 4.890625,
+            "links": 1,
+            "kills": 3,
+            "arcMask": 1,
+            "sparkMask": 1,
+            "hp": [
+                6.0,
+                4.0,
+                4.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 6.249999999999999,
+            "cooldown": 4.859375,
+            "links": 2,
+            "kills": 3,
+            "arcMask": 3,
+            "sparkMask": 1,
+            "hp": [
+                6.0,
+                4.0,
+                4.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 6.281249999999999,
+            "cooldown": 4.828125,
+            "links": 2,
+            "kills": 3,
+            "arcMask": 3,
+            "sparkMask": 3,
+            "hp": [
+                6.0,
+                4.0,
+                4.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 6.312499999999999,
+            "cooldown": 4.796875,
+            "links": 2,
+            "kills": 3,
+            "arcMask": 3,
+            "sparkMask": 3,
+            "hp": [
+                6.0,
+                4.0,
+                4.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 6.343749999999999,
+            "cooldown": 4.765625,
+            "links": 3,
+            "kills": 3,
+            "arcMask": 6,
+            "sparkMask": 7,
+            "hp": [
+                6.0,
+                4.0,
+                4.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 6.374999999999999,
+            "cooldown": 4.734375,
+            "links": 2,
+            "kills": 3,
+            "arcMask": 6,
+            "sparkMask": 6,
+            "hp": [
+                6.0,
+                4.0,
+                4.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 6.406249999999999,
+            "cooldown": 4.703125,
+            "links": 2,
+            "kills": 3,
+            "arcMask": 4,
+            "sparkMask": 6,
+            "hp": [
+                6.0,
+                4.0,
+                4.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 6.437499999999999,
+            "cooldown": 4.671875,
+            "links": 1,
+            "kills": 3,
+            "arcMask": 4,
+            "sparkMask": 4,
+            "hp": [
+                6.0,
+                4.0,
+                4.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 6.468749999999999,
+            "cooldown": 4.640625,
+            "links": 1,
+            "kills": 3,
+            "arcMask": 0,
+            "sparkMask": 4,
+            "hp": [
+                6.0,
+                4.0,
+                4.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 6.499999999999999,
+            "cooldown": 4.609375,
+            "links": 0,
+            "kills": 3,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                6.0,
+                4.0,
+                4.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 6.531249999999999,
+            "cooldown": 4.578125,
+            "links": 0,
+            "kills": 3,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                6.0,
+                4.0,
+                4.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 6.562499999999999,
+            "cooldown": 4.546875,
+            "links": 0,
+            "kills": 3,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                6.0,
+                4.0,
+                4.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 6.593749999999999,
+            "cooldown": 4.515625,
+            "links": 0,
+            "kills": 3,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                6.0,
+                4.0,
+                4.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 6.624999999999999,
+            "cooldown": 4.484375,
+            "links": 0,
+            "kills": 3,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                6.0,
+                4.0,
+                4.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 6.656249999999999,
+            "cooldown": 4.453125,
+            "links": 0,
+            "kills": 3,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                6.0,
+                4.0,
+                4.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 6.687499999999999,
+            "cooldown": 4.421875,
+            "links": 0,
+            "kills": 3,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                6.0,
+                4.0,
+                4.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 6.718749999999999,
+            "cooldown": 4.390625,
+            "links": 0,
+            "kills": 3,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                6.0,
+                4.0,
+                4.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 6.749999999999999,
+            "cooldown": 4.359375,
+            "links": 0,
+            "kills": 3,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                6.0,
+                4.0,
+                4.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 6.781249999999999,
+            "cooldown": 4.328125,
+            "links": 0,
+            "kills": 3,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                6.0,
+                4.0,
+                4.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 6.812499999999999,
+            "cooldown": 4.296875,
+            "links": 0,
+            "kills": 3,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                6.0,
+                4.0,
+                4.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 6.843749999999999,
+            "cooldown": 4.265625,
+            "links": 0,
+            "kills": 3,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                6.0,
+                4.0,
+                4.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 6.874999999999999,
+            "cooldown": 4.234375,
+            "links": 0,
+            "kills": 3,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                6.0,
+                4.0,
+                4.0,
+                6.0
+            ]
+        },
+        {
+            "elapsed": 6.906249999999999,
+            "cooldown": 4.203125,
+            "links": 0,
+            "kills": 3,
+            "arcMask": 0,
+            "sparkMask": 0,
+            "hp": [
+                6.0,
+                4.0,
+                4.0,
+                6.0
+            ]
+        }
+    ],
+    "primaryKillTimes": [
+        0.484375,
+        2.484375,
+        6.109374999999999
+    ],
+    "arcOnsets": [
+        0.5625,
+        0.625,
+        0.703125,
+        6.187499999999999,
+        6.249999999999999,
+        6.328124999999999
+    ],
+    "impactOnsets": [
+        0.578125,
+        0.65625,
+        0.71875,
+        6.203124999999999,
+        6.281249999999999,
+        6.343749999999999
+    ],
+    "dischargeTimes": [
+        0.484375,
+        6.109374999999999
+    ],
+    "targetSpecies": [
+        "IntestineKnottedEel",
+        "Macrophage",
+        "IntestineVillusHand",
+        "NKCell"
+    ],
+    "initialHP": [
+        8.0,
+        6.0,
+        6.0,
+        6.0
+    ],
+    "screenPositions": [
+        {
+            "x": 898.0398559570313,
+            "y": 313.4052429199219
+        },
+        {
+            "x": 706.0399169921875,
+            "y": 275.3912658691406
+        },
+        {
+            "x": 521.719482421875,
+            "y": 316.12060546875
+        },
+        {
+            "x": 345.0811767578125,
+            "y": 432.8780822753906
+        }
+    ],
+    "power": 10.0
+}

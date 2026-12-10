@@ -1,0 +1,30 @@
+{
+    "status": "PASS",
+    "failure": "",
+    "unityVersion": "6000.3.9f1",
+    "projectRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/split-regeneration-073-b9e8HT/project",
+    "saveRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/split-regeneration-073-b9e8HT/project/tmp/revivalContinue-saves-8f7d6be55943446fa035654ee9cf318d",
+    "menuFrame": 6,
+    "hubFrame": 3895,
+    "finalFrame": 3925,
+    "checks": [
+        "actual MainMenu scene is active",
+        "prior process Normal slot available",
+        "Hub advances at least 30 frames",
+        "exactly one active player",
+        "Normal session restoration completed",
+        "unused 073 restored",
+        "restored unused ticket rescues once",
+        "next lethal hit really kills"
+    ],
+    "consoleErrors": [],
+    "captures": [],
+    "defenseOrders": 0,
+    "savedOrders": 0,
+    "readySave": "",
+    "spentSave": "",
+    "removedSave": "",
+    "savedProtection": 0.0,
+    "resumedProtection": 0.0,
+    "overlappedDeadlines": []
+}

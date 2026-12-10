@@ -1,0 +1,1668 @@
+{
+    "status": "PASS",
+    "failure": "",
+    "unityVersion": "6000.3.9f1",
+    "projectRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/reflective-skin-071-UGboJX/project",
+    "saveRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/reflective-skin-071-UGboJX/project/tmp/skinField-saves-cf36f454fee34ba58bb3f562e2462270",
+    "menuFrame": 6,
+    "hubFrame": 267,
+    "finalFrame": 297,
+    "checks": [
+        "actual MainMenu scene is active",
+        "fresh isolated save has no continue slot",
+        "New Game opens difficulty selection",
+        "Hub advances at least 30 frames",
+        "exactly one active player",
+        "Normal session restoration completed",
+        "native opening BCell projectile power expected=1 actual=1",
+        "BCell fires a real projectile",
+        "BCell fires a real projectile",
+        "BCell fires a real projectile",
+        "BCell fires a real projectile",
+        "four projectiles cost four player HP expected=4 actual=4",
+        "only the equipped attacker receives four 0.75 reflections",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "offer 071 on terrain",
+        "select the actual skin reward",
+        "native opening BCell projectile power expected=1 actual=1",
+        "BCell fires a real projectile",
+        "BCell fires a real projectile",
+        "BCell fires a real projectile",
+        "BCell fires a real projectile",
+        "four projectiles cost four player HP expected=4 actual=4",
+        "only the equipped attacker receives four 0.75 reflections",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0 actual=0",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0.75 actual=0.75",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0.75 actual=0.75",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0.75 actual=0.75",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0.75 actual=0.75",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0.75 actual=0.75",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0.75 actual=0.75",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0.75 actual=0.75",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0.75 actual=0.75",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0.75 actual=0.75",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0.75 actual=0.75",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0.75 actual=0.75",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0.75 actual=0.75",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0.75 actual=0.75",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0.75 actual=0.75",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0.75 actual=0.75",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0.75 actual=0.75",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0.75 actual=0.75",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0.75 actual=0.75",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0.75 actual=0.75",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0.75 actual=0.75",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0.75 actual=0.75",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0.75 actual=0.75",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0.75 actual=0.75",
+        "whole reflected HP expected=0 actual=0",
+        "attacker fractional balance expected=0.75 actual=0.75",
+        "whole reflected HP expected=1 actual=1",
+        "attacker fractional balance expected=0.5 actual=0.5",
+        "whole reflected HP expected=1 actual=1",
+        "attacker fractional balance expected=0.5 actual=0.5",
+        "whole reflected HP expected=1 actual=1",
+        "attacker fractional balance expected=0.5 actual=0.5",
+        "whole reflected HP expected=1 actual=1",
+        "attacker fractional balance expected=0.5 actual=0.5",
+        "whole reflected HP expected=1 actual=1",
+        "attacker fractional balance expected=0.5 actual=0.5",
+        "whole reflected HP expected=1 actual=1",
+        "attacker fractional balance expected=0.5 actual=0.5",
+        "whole reflected HP expected=1 actual=1",
+        "attacker fractional balance expected=0.5 actual=0.5",
+        "whole reflected HP expected=1 actual=1",
+        "attacker fractional balance expected=0.5 actual=0.5",
+        "whole reflected HP expected=1 actual=1",
+        "attacker fractional balance expected=0.5 actual=0.5",
+        "whole reflected HP expected=1 actual=1",
+        "attacker fractional balance expected=0.5 actual=0.5",
+        "whole reflected HP expected=1 actual=1",
+        "attacker fractional balance expected=0.5 actual=0.5",
+        "whole reflected HP expected=1 actual=1",
+        "attacker fractional balance expected=0.5 actual=0.5",
+        "whole reflected HP expected=1 actual=1",
+        "attacker fractional balance expected=0.5 actual=0.5",
+        "whole reflected HP expected=1 actual=1",
+        "attacker fractional balance expected=0.5 actual=0.5",
+        "whole reflected HP expected=1 actual=1",
+        "attacker fractional balance expected=0.5 actual=0.5",
+        "whole reflected HP expected=1 actual=1",
+        "attacker fractional balance expected=0.5 actual=0.5",
+        "whole reflected HP expected=1 actual=1",
+        "attacker fractional balance expected=0.5 actual=0.5",
+        "whole reflected HP expected=1 actual=1",
+        "attacker fractional balance expected=0.5 actual=0.5",
+        "whole reflected HP expected=1 actual=1",
+        "attacker fractional balance expected=0.5 actual=0.5",
+        "whole reflected HP expected=1 actual=1",
+        "attacker fractional balance expected=0.5 actual=0.5",
+        "whole reflected HP expected=1 actual=1",
+        "attacker fractional balance expected=0.5 actual=0.5",
+        "whole reflected HP expected=1 actual=1",
+        "attacker fractional balance expected=0.5 actual=0.5",
+        "whole reflected HP expected=1 actual=1",
+        "attacker fractional balance expected=0.5 actual=0.5",
+        "whole reflected HP expected=1 actual=1",
+        "attacker fractional balance expected=0.5 actual=0.5",
+        "whole reflected HP expected=2 actual=2",
+        "attacker fractional balance expected=0.25 actual=0.25",
+        "whole reflected HP expected=2 actual=2",
+        "attacker fractional balance expected=0.25 actual=0.25",
+        "whole reflected HP expected=2 actual=2",
+        "attacker fractional balance expected=0.25 actual=0.25",
+        "whole reflected HP expected=2 actual=2",
+        "attacker fractional balance expected=0.25 actual=0.25",
+        "whole reflected HP expected=2 actual=2",
+        "attacker fractional balance expected=0.25 actual=0.25",
+        "whole reflected HP expected=2 actual=2",
+        "attacker fractional balance expected=0.25 actual=0.25",
+        "whole reflected HP expected=2 actual=2",
+        "attacker fractional balance expected=0.25 actual=0.25",
+        "whole reflected HP expected=2 actual=2",
+        "attacker fractional balance expected=0.25 actual=0.25",
+        "whole reflected HP expected=2 actual=2",
+        "attacker fractional balance expected=0.25 actual=0.25",
+        "whole reflected HP expected=2 actual=2",
+        "attacker fractional balance expected=0.25 actual=0.25",
+        "whole reflected HP expected=2 actual=2",
+        "attacker fractional balance expected=0.25 actual=0.25",
+        "whole reflected HP expected=2 actual=2",
+        "attacker fractional balance expected=0.25 actual=0.25",
+        "whole reflected HP expected=2 actual=2",
+        "attacker fractional balance expected=0.25 actual=0.25",
+        "whole reflected HP expected=2 actual=2",
+        "attacker fractional balance expected=0.25 actual=0.25",
+        "whole reflected HP expected=2 actual=2",
+        "attacker fractional balance expected=0.25 actual=0.25",
+        "whole reflected HP expected=2 actual=2",
+        "attacker fractional balance expected=0.25 actual=0.25",
+        "whole reflected HP expected=2 actual=2",
+        "attacker fractional balance expected=0.25 actual=0.25",
+        "whole reflected HP expected=2 actual=2",
+        "attacker fractional balance expected=0.25 actual=0.25",
+        "whole reflected HP expected=2 actual=2",
+        "attacker fractional balance expected=0.25 actual=0.25",
+        "whole reflected HP expected=2 actual=2",
+        "attacker fractional balance expected=0.25 actual=0.25",
+        "whole reflected HP expected=2 actual=2",
+        "attacker fractional balance expected=0.25 actual=0.25",
+        "whole reflected HP expected=2 actual=2",
+        "attacker fractional balance expected=0.25 actual=0.25",
+        "whole reflected HP expected=2 actual=2",
+        "attacker fractional balance expected=0.25 actual=0.25",
+        "whole reflected HP expected=2 actual=2",
+        "attacker fractional balance expected=0.25 actual=0.25",
+        "whole reflected HP expected=3 actual=3",
+        "attacker fractional balance expected=0 actual=0"
+    ],
+    "consoleErrors": [],
+    "captures": [],
+    "trials": [
+        {
+            "playerStart": 10.0,
+            "enemyStart": 4.0,
+            "attackPower": 1.0,
+            "frames": [
+                {
+                    "playerHp": 10.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 10.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 10.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 10.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 10.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 10.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 10.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 10.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 10.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 10.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 10.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 10.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 10.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 10.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 10.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 10.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 10.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 10.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 10.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 10.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 10.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 10.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 10.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 10.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 10.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 10.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 10.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 10.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 9.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 9.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 9.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 9.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 9.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 9.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 9.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 9.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 9.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 9.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 9.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 9.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 9.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 9.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 9.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 9.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 9.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 9.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 9.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 9.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 9.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 9.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 9.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 9.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 8.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 8.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 8.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 8.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 8.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 8.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 8.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 8.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 8.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 8.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 8.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 8.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 8.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 8.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 8.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 8.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 8.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 8.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 8.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 8.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 8.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 8.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 8.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 8.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 7.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 7.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 7.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 7.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 7.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 7.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 7.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 7.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 7.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 7.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 7.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 7.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 7.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 7.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 7.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 7.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 7.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 7.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 7.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 7.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 7.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 7.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 7.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 7.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 6.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                }
+            ]
+        },
+        {
+            "playerStart": 10.0,
+            "enemyStart": 4.0,
+            "attackPower": 1.0,
+            "frames": [
+                {
+                    "playerHp": 10.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 10.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 10.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 10.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 10.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 10.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 10.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 10.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 10.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 10.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 10.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 10.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 10.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 10.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 10.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 10.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 10.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 10.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 10.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 10.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 10.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 10.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 10.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 10.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 10.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 10.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 10.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 10.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.0,
+                    "reflections": 0
+                },
+                {
+                    "playerHp": 9.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.75,
+                    "reflections": 1
+                },
+                {
+                    "playerHp": 9.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.75,
+                    "reflections": 1
+                },
+                {
+                    "playerHp": 9.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.75,
+                    "reflections": 1
+                },
+                {
+                    "playerHp": 9.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.75,
+                    "reflections": 1
+                },
+                {
+                    "playerHp": 9.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.75,
+                    "reflections": 1
+                },
+                {
+                    "playerHp": 9.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.75,
+                    "reflections": 1
+                },
+                {
+                    "playerHp": 9.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.75,
+                    "reflections": 1
+                },
+                {
+                    "playerHp": 9.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.75,
+                    "reflections": 1
+                },
+                {
+                    "playerHp": 9.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.75,
+                    "reflections": 1
+                },
+                {
+                    "playerHp": 9.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.75,
+                    "reflections": 1
+                },
+                {
+                    "playerHp": 9.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.75,
+                    "reflections": 1
+                },
+                {
+                    "playerHp": 9.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.75,
+                    "reflections": 1
+                },
+                {
+                    "playerHp": 9.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.75,
+                    "reflections": 1
+                },
+                {
+                    "playerHp": 9.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.75,
+                    "reflections": 1
+                },
+                {
+                    "playerHp": 9.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.75,
+                    "reflections": 1
+                },
+                {
+                    "playerHp": 9.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.75,
+                    "reflections": 1
+                },
+                {
+                    "playerHp": 9.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.75,
+                    "reflections": 1
+                },
+                {
+                    "playerHp": 9.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.75,
+                    "reflections": 1
+                },
+                {
+                    "playerHp": 9.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.75,
+                    "reflections": 1
+                },
+                {
+                    "playerHp": 9.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.75,
+                    "reflections": 1
+                },
+                {
+                    "playerHp": 9.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.75,
+                    "reflections": 1
+                },
+                {
+                    "playerHp": 9.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.75,
+                    "reflections": 1
+                },
+                {
+                    "playerHp": 9.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.75,
+                    "reflections": 1
+                },
+                {
+                    "playerHp": 9.0,
+                    "attackerHp": 4.0,
+                    "pending": 0.75,
+                    "reflections": 1
+                },
+                {
+                    "playerHp": 8.0,
+                    "attackerHp": 3.0,
+                    "pending": 0.5,
+                    "reflections": 2
+                },
+                {
+                    "playerHp": 8.0,
+                    "attackerHp": 3.0,
+                    "pending": 0.5,
+                    "reflections": 2
+                },
+                {
+                    "playerHp": 8.0,
+                    "attackerHp": 3.0,
+                    "pending": 0.5,
+                    "reflections": 2
+                },
+                {
+                    "playerHp": 8.0,
+                    "attackerHp": 3.0,
+                    "pending": 0.5,
+                    "reflections": 2
+                },
+                {
+                    "playerHp": 8.0,
+                    "attackerHp": 3.0,
+                    "pending": 0.5,
+                    "reflections": 2
+                },
+                {
+                    "playerHp": 8.0,
+                    "attackerHp": 3.0,
+                    "pending": 0.5,
+                    "reflections": 2
+                },
+                {
+                    "playerHp": 8.0,
+                    "attackerHp": 3.0,
+                    "pending": 0.5,
+                    "reflections": 2
+                },
+                {
+                    "playerHp": 8.0,
+                    "attackerHp": 3.0,
+                    "pending": 0.5,
+                    "reflections": 2
+                },
+                {
+                    "playerHp": 8.0,
+                    "attackerHp": 3.0,
+                    "pending": 0.5,
+                    "reflections": 2
+                },
+                {
+                    "playerHp": 8.0,
+                    "attackerHp": 3.0,
+                    "pending": 0.5,
+                    "reflections": 2
+                },
+                {
+                    "playerHp": 8.0,
+                    "attackerHp": 3.0,
+                    "pending": 0.5,
+                    "reflections": 2
+                },
+                {
+                    "playerHp": 8.0,
+                    "attackerHp": 3.0,
+                    "pending": 0.5,
+                    "reflections": 2
+                },
+                {
+                    "playerHp": 8.0,
+                    "attackerHp": 3.0,
+                    "pending": 0.5,
+                    "reflections": 2
+                },
+                {
+                    "playerHp": 8.0,
+                    "attackerHp": 3.0,
+                    "pending": 0.5,
+                    "reflections": 2
+                },
+                {
+                    "playerHp": 8.0,
+                    "attackerHp": 3.0,
+                    "pending": 0.5,
+                    "reflections": 2
+                },
+                {
+                    "playerHp": 8.0,
+                    "attackerHp": 3.0,
+                    "pending": 0.5,
+                    "reflections": 2
+                },
+                {
+                    "playerHp": 8.0,
+                    "attackerHp": 3.0,
+                    "pending": 0.5,
+                    "reflections": 2
+                },
+                {
+                    "playerHp": 8.0,
+                    "attackerHp": 3.0,
+                    "pending": 0.5,
+                    "reflections": 2
+                },
+                {
+                    "playerHp": 8.0,
+                    "attackerHp": 3.0,
+                    "pending": 0.5,
+                    "reflections": 2
+                },
+                {
+                    "playerHp": 8.0,
+                    "attackerHp": 3.0,
+                    "pending": 0.5,
+                    "reflections": 2
+                },
+                {
+                    "playerHp": 8.0,
+                    "attackerHp": 3.0,
+                    "pending": 0.5,
+                    "reflections": 2
+                },
+                {
+                    "playerHp": 8.0,
+                    "attackerHp": 3.0,
+                    "pending": 0.5,
+                    "reflections": 2
+                },
+                {
+                    "playerHp": 8.0,
+                    "attackerHp": 3.0,
+                    "pending": 0.5,
+                    "reflections": 2
+                },
+                {
+                    "playerHp": 8.0,
+                    "attackerHp": 3.0,
+                    "pending": 0.5,
+                    "reflections": 2
+                },
+                {
+                    "playerHp": 7.0,
+                    "attackerHp": 2.0,
+                    "pending": 0.25,
+                    "reflections": 3
+                },
+                {
+                    "playerHp": 7.0,
+                    "attackerHp": 2.0,
+                    "pending": 0.25,
+                    "reflections": 3
+                },
+                {
+                    "playerHp": 7.0,
+                    "attackerHp": 2.0,
+                    "pending": 0.25,
+                    "reflections": 3
+                },
+                {
+                    "playerHp": 7.0,
+                    "attackerHp": 2.0,
+                    "pending": 0.25,
+                    "reflections": 3
+                },
+                {
+                    "playerHp": 7.0,
+                    "attackerHp": 2.0,
+                    "pending": 0.25,
+                    "reflections": 3
+                },
+                {
+                    "playerHp": 7.0,
+                    "attackerHp": 2.0,
+                    "pending": 0.25,
+                    "reflections": 3
+                },
+                {
+                    "playerHp": 7.0,
+                    "attackerHp": 2.0,
+                    "pending": 0.25,
+                    "reflections": 3
+                },
+                {
+                    "playerHp": 7.0,
+                    "attackerHp": 2.0,
+                    "pending": 0.25,
+                    "reflections": 3
+                },
+                {
+                    "playerHp": 7.0,
+                    "attackerHp": 2.0,
+                    "pending": 0.25,
+                    "reflections": 3
+                },
+                {
+                    "playerHp": 7.0,
+                    "attackerHp": 2.0,
+                    "pending": 0.25,
+                    "reflections": 3
+                },
+                {
+                    "playerHp": 7.0,
+                    "attackerHp": 2.0,
+                    "pending": 0.25,
+                    "reflections": 3
+                },
+                {
+                    "playerHp": 7.0,
+                    "attackerHp": 2.0,
+                    "pending": 0.25,
+                    "reflections": 3
+                },
+                {
+                    "playerHp": 7.0,
+                    "attackerHp": 2.0,
+                    "pending": 0.25,
+                    "reflections": 3
+                },
+                {
+                    "playerHp": 7.0,
+                    "attackerHp": 2.0,
+                    "pending": 0.25,
+                    "reflections": 3
+                },
+                {
+                    "playerHp": 7.0,
+                    "attackerHp": 2.0,
+                    "pending": 0.25,
+                    "reflections": 3
+                },
+                {
+                    "playerHp": 7.0,
+                    "attackerHp": 2.0,
+                    "pending": 0.25,
+                    "reflections": 3
+                },
+                {
+                    "playerHp": 7.0,
+                    "attackerHp": 2.0,
+                    "pending": 0.25,
+                    "reflections": 3
+                },
+                {
+                    "playerHp": 7.0,
+                    "attackerHp": 2.0,
+                    "pending": 0.25,
+                    "reflections": 3
+                },
+                {
+                    "playerHp": 7.0,
+                    "attackerHp": 2.0,
+                    "pending": 0.25,
+                    "reflections": 3
+                },
+                {
+                    "playerHp": 7.0,
+                    "attackerHp": 2.0,
+                    "pending": 0.25,
+                    "reflections": 3
+                },
+                {
+                    "playerHp": 7.0,
+                    "attackerHp": 2.0,
+                    "pending": 0.25,
+                    "reflections": 3
+                },
+                {
+                    "playerHp": 7.0,
+                    "attackerHp": 2.0,
+                    "pending": 0.25,
+                    "reflections": 3
+                },
+                {
+                    "playerHp": 7.0,
+                    "attackerHp": 2.0,
+                    "pending": 0.25,
+                    "reflections": 3
+                },
+                {
+                    "playerHp": 7.0,
+                    "attackerHp": 2.0,
+                    "pending": 0.25,
+                    "reflections": 3
+                },
+                {
+                    "playerHp": 6.0,
+                    "attackerHp": 1.0,
+                    "pending": 0.0,
+                    "reflections": 4
+                }
+            ]
+        }
+    ]
+}

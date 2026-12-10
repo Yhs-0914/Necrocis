@@ -60,7 +60,7 @@ namespace Necrocis
             return bestEnemy;
         }
 
-        public int CountEnemiesWithinRadius(Vector3 center, float radius)
+        public int CountEnemiesWithinRadius(Vector3 center, float radius, int limit = int.MaxValue)
         {
             var enemies = EnemyController.ActiveEnemyControllers;
             if (enemies == null || enemies.Count == 0)
@@ -84,6 +84,7 @@ namespace Necrocis
                 if (toEnemy.sqrMagnitude <= radiusSqr)
                 {
                     count++;
+                    if (count >= limit) return count;
                 }
             }
 
@@ -104,14 +105,14 @@ namespace Necrocis
             for (int i = 0; i < enemies.Count; i++)
             {
                 EnemyController enemy = enemies[i];
-                if (!IsEnemyTargetable(enemy) || (!enemy.IsElite && !IsBossLikeEnemy(enemy)))
+                if (!IsEnemyTargetable(enemy))
                 {
                     continue;
                 }
 
                 Vector3 toEnemy = enemy.transform.position - center;
                 toEnemy.y = 0f;
-                if (toEnemy.sqrMagnitude <= radiusSqr)
+                if (toEnemy.sqrMagnitude <= radiusSqr && IsBossOrElite(enemy))
                 {
                     return true;
                 }
@@ -120,40 +121,12 @@ namespace Necrocis
             return false;
         }
 
-        public EnemyController FindNearestBossLikeEnemy(float radius)
+        public bool IsBossOrElite(EnemyController enemy)
         {
-            var enemies = EnemyController.ActiveEnemyControllers;
-            if (enemies == null || enemies.Count == 0)
-            {
-                return null;
-            }
-
-            Vector3 center = host.GlobalPlayerPosition;
-            float radiusSqr = Mathf.Max(0.1f, radius);
-            radiusSqr *= radiusSqr;
-            float bestDistanceSqr = float.PositiveInfinity;
-            EnemyController bestEnemy = null;
-            for (int i = 0; i < enemies.Count; i++)
-            {
-                EnemyController enemy = enemies[i];
-                if (!IsEnemyTargetable(enemy) || !IsBossLikeEnemy(enemy))
-                {
-                    continue;
-                }
-
-                Vector3 toEnemy = enemy.transform.position - center;
-                toEnemy.y = 0f;
-                float distanceSqr = toEnemy.sqrMagnitude;
-                if (distanceSqr > radiusSqr || distanceSqr >= bestDistanceSqr)
-                {
-                    continue;
-                }
-
-                bestDistanceSqr = distanceSqr;
-                bestEnemy = enemy;
-            }
-
-            return bestEnemy;
+            if (enemy.IsBossEncounter) return true;
+            MonsterTier? tier = enemy.Balance?.Current.Tier ?? enemy.Config?.monsterDefinition?.tier;
+            if (tier.HasValue) return tier == MonsterTier.Boss || tier == MonsterTier.Elite;
+            return enemy.IsElite || IsBossLikeEnemy(enemy);
         }
 
         public bool IsEnemyAboveHealthRatio(EnemyController enemy, float ratio)
@@ -209,24 +182,9 @@ namespace Necrocis
 
         public Sprite FindEnemySprite(EnemyController enemy)
         {
-            if (enemy == null)
-            {
-                return null;
-            }
-
-            SpriteRenderer[] renderers = enemy.GetComponentsInChildren<SpriteRenderer>(true);
-            for (int i = 0; i < renderers.Length; i++)
-            {
-                SpriteRenderer renderer = renderers[i];
-                if (renderer == null || renderer.sprite == null || renderer.gameObject.name.Contains("Overlay"))
-                {
-                    continue;
-                }
-
-                return renderer.sprite;
-            }
-
-            return TextureSpriteCache.GetCircleSprite();
+            var idle = enemy?.Config?.idleSprites;
+            if (idle != null && idle.Length > 0 && idle[0] != null) return idle[0];
+            return enemy != null && enemy.StatusBody != null ? enemy.StatusBody.sprite : null;
         }
 
         public Sprite[] FindEnemyAttackSprites(EnemyController enemy)
@@ -257,24 +215,7 @@ namespace Necrocis
 
         public Vector3 FindEnemyVisualScale(EnemyController enemy, Vector3 fallback)
         {
-            if (enemy == null)
-            {
-                return fallback;
-            }
-
-            SpriteRenderer[] renderers = enemy.GetComponentsInChildren<SpriteRenderer>(true);
-            for (int i = 0; i < renderers.Length; i++)
-            {
-                SpriteRenderer renderer = renderers[i];
-                if (renderer == null || renderer.gameObject.name.Contains("Overlay"))
-                {
-                    continue;
-                }
-
-                return renderer.transform.lossyScale;
-            }
-
-            return fallback;
+            return enemy != null && enemy.StatusBody != null ? enemy.StatusBody.transform.lossyScale : fallback;
         }
 
         public Vector3 ResolveGroundSpawnPosition(Vector3 desiredPosition, float heightOffset)

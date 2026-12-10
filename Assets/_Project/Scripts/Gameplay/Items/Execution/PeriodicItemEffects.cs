@@ -24,18 +24,32 @@ namespace Necrocis
             IPeriodicDamageItem definition = kind == PeriodicStatus.Poison ? ownership.PoisonDefinition : ownership.BleedDefinition;
             if (definition == null || !hit.HitAccepted || hit.HpBlock != DamageBlockReason.None || damage <= 0f
                 || enemy == null || enemy.IsDead || enemy.SpawnGeneration != generation || !host.Enabled || !host.HasStatsOwner) return;
-            var source = host.GetItemHealthEffectSource(definition.Id, kind == PeriodicStatus.Poison ? "poison" : "bleed");
+            var token = AcquisitionFor(definition.Id);
+            ApplyOwned(enemy, token, definition.DurationSeconds, definition.IntervalSeconds, definition.TickDamage(damage));
+        }
+
+        internal bool Owns(HealthEffectSource source) => acquisition != null && acquisition.Source == source;
+
+        internal StatusItemAcquisition AcquisitionFor(string itemId)
+        {
+            var source = host.GetItemHealthEffectSource(itemId, kind == PeriodicStatus.Poison ? "poison" : "bleed");
             if (acquisition == null || source != acquisition.Source)
             {
                 Clear();
-                acquisition = new StatusItemAcquisition(source);
-                currentId = definition.Id;
+                acquisition = new StatusItemAcquisition(source, infectionCysts: itemId == PlayerItemIds.InfectionTransferenceId);
+                currentId = itemId;
             }
+            return acquisition;
+        }
+
+        internal void ApplyOwned(EnemyController enemy, StatusItemAcquisition token, double duration, double interval, float damage, UnityEngine.Vector3? origin = null)
+        {
+            if (token.Retired) return;
             var status = ItemEnemyQueries.EnsureStatusController(enemy);
             if (status == null) return;
             if (enemy.LogicalLife != null && recipients.Add(enemy.LogicalLife) && recipients.Count % 64 == 0)
                 recipients.RemoveWhere(life => life.IsRetired);
-            status.ApplyItemDot(kind, definition.DurationSeconds, definition.IntervalSeconds, definition.TickDamage(damage), acquisition);
+            status.ApplyItemDot(kind, duration, interval, damage, token, origin);
         }
 
         internal void RetireItem(string id)

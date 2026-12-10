@@ -245,6 +245,9 @@ namespace Necrocis
         public void TakeDamage(float damage, HealthEffectSource source) => TryTakeDamage(damage, source);
         public DamageResult TryTakeDamage(float damage, HealthEffectSource source) => ApplyIncomingDamage(damage, true, source);
 
+        internal DamageResult TakeDamageWithCustomImpact(float damage, HealthEffectSource source)
+            => ApplyIncomingDamage(damage, true, source, customImpact: true);
+
         internal DamageResult TakeBasicProjectileDamage(float damage, HealthEffectSource source)
             => ApplyIncomingDamage(damage, true, source, bodyFlashOnly: true);
 
@@ -252,7 +255,7 @@ namespace Necrocis
             => ApplyIncomingDamage(hit.Damage, true, source, bodyFlashOnly: bodyFlashOnly, itemHit: hit);
 
         private DamageResult ApplyIncomingDamage(float damage, bool fromPlayer, HealthEffectSource source,
-            bool allowHostSpawn = true, bool bodyFlashOnly = false, ItemTargetHit itemHit = default)
+            bool allowHostSpawn = true, bool bodyFlashOnly = false, ItemTargetHit itemHit = default, bool customImpact = false)
         {
             if (IsDead || IsRetiringLifetime || stats == null || damage <= 0f) return DamageResult.Invalid;
             uint expectedGeneration = SpawnGeneration;
@@ -305,7 +308,7 @@ namespace Necrocis
                 if (SpawnGeneration != expectedGeneration || !gameObject.activeInHierarchy) return result;
             }
             // An accepted fractional W hit still flashes the body while its HP remainder accumulates.
-            if (appliedDamage > 0f || bodyFlashOnly)
+            if (!customImpact && (appliedDamage > 0f || bodyFlashOnly))
                 CombatVfx.PlayEnemyHit(this, appliedDamage, stats.IsDead, bodyFlashOnly);
             if (fromPlayer && logDamageToConsole && config != null && !config.isElite)
             {
@@ -318,7 +321,7 @@ namespace Necrocis
                 if (defeatEventRaised) return new DamageResult(true, appliedDamage, died: true);
                 suppressKillCredit = !fromPlayer && !hitByPlayer;
                 if (!IsBossEncounter) AudioManager.Instance?.PlaySFX("EnemyDeath");
-                if (!suppressKillCredit) EnemyDefeatBindings.NotifyPlayerKill(this, allowHostSpawn);
+                if (!suppressKillCredit) EnemyDefeatBindings.NotifyPlayerKill(this, allowHostSpawn, source);
                 if (SpawnGeneration != expectedGeneration || !gameObject.activeInHierarchy) return result;
                 RaiseDefeated();
                 if (SpawnGeneration == expectedGeneration && gameObject.activeInHierarchy) ChangeState(EnemyDeadState.Instance);

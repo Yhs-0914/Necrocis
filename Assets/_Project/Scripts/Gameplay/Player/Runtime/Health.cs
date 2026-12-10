@@ -20,6 +20,8 @@ namespace Necrocis
 
         private bool isInvincible; // 현재 무적 상태인지
         private Coroutine invincibilityRoutine;
+        private double protectionEndsAt;
+        private bool includesRevivalProtection;
         private readonly List<SpriteRenderer> cachedSpriteRenderers = new List<SpriteRenderer>();
         private readonly List<Color> cachedSpriteColors = new List<Color>();
         private PlayerController playerController;
@@ -33,7 +35,9 @@ namespace Necrocis
         public float CurrentHealth => Stats?.CurrentHealth ?? 0f;
         public float MaxHealth => Stats?.MaxHealth ?? 0f;
         public bool IsDead => Stats?.IsDead ?? false;
-        public bool IsInvincible => isInvincible;
+        public bool IsInvincible => isInvincible && Time.timeAsDouble < protectionEndsAt;
+        internal double RevivalProtectionRemaining => includesRevivalProtection && IsInvincible
+            ? protectionEndsAt - Time.timeAsDouble : 0d;
 
         public event Action<float, float> OnHealthChanged; // HP 변경 시 (현재HP, 최대HP)
         public event Action OnDeath;                         // 사망 시
@@ -106,7 +110,14 @@ namespace Necrocis
 
         internal void NotifyResolvedDeath() => OnDeath?.Invoke();
         internal void BeginHitProtection() => StartInvincibility(invincibilityDuration, true);
-        internal void BeginRevivalProtection() => StartInvincibility(revivalInvincibilityDuration, true);
+        internal void BeginRevivalProtection() => StartInvincibility(revivalInvincibilityDuration, true, revival: true);
+
+        internal void RestoreRevivalProtection(double remaining)
+        {
+            bool resume = double.IsFinite(remaining) && remaining > 0 && !IsDead;
+            if (includesRevivalProtection || resume) StopInvincibilityRoutine();
+            if (resume) StartInvincibility(remaining, true, revival: true);
+        }
 
         public void TakeDamage(float damageAmount, EnemyController sourceEnemy = null)
         {
@@ -145,56 +156,52 @@ namespace Necrocis
             StartInvincibility(duration, false);
         }
 
-        private void StartInvincibility(float duration, bool flash)
+        private void StartInvincibility(double duration, bool flash, bool revival = false)
         {
-            StopInvincibilityRoutine();
-
-            if (duration <= 0f)
+            double end = Time.timeAsDouble + duration;
+            if (IsInvincible && (revival || includesRevivalProtection))
             {
-                isInvincible = false;
-                RestoreSpriteColors();
-                return;
+                includesRevivalProtection = true;
+                if (end <= protectionEndsAt) return;
+                revival = true;
             }
 
-            invincibilityRoutine = StartCoroutine(InvincibilityCoroutine(duration, flash));
+            StopInvincibilityRoutine();
+            if (duration <= 0) return;
+
+            protectionEndsAt = end;
+            includesRevivalProtection = revival;
+            isInvincible = true;
+            invincibilityRoutine = StartCoroutine(InvincibilityCoroutine(end, flash));
         }
 
-        private IEnumerator InvincibilityCoroutine(float duration, bool flash)
+        private IEnumerator InvincibilityCoroutine(double end, bool flash)
         {
-            isInvincible = true;
-
-            if (!flash)
+            if (flash)
             {
-                yield return new WaitForSeconds(duration);
-                RestoreSpriteColors();
-                isInvincible = false;
-                invincibilityRoutine = null;
-                yield break;
-            }
-
-            CacheSpriteRenderers();
-            float elapsed = 0f;
-            float nextFlashTime = 0f;
-            bool flashOn = true;
-            float interval = Mathf.Max(0.03f, hitFlashInterval);
-
-            while (elapsed < duration && !IsDead)
-            {
-                if (elapsed >= nextFlashTime)
+                CacheSpriteRenderers();
+                double nextFlashTime = Time.timeAsDouble;
+                bool flashOn = true;
+                float interval = Mathf.Max(0.03f, hitFlashInterval);
+                while (Time.timeAsDouble < end)
                 {
-                    if (flashOn)
-                        ApplySpriteColor(hitFlashColor);
-                    else
-                        ApplyOriginalSpriteColors();
-
-                    flashOn = !flashOn;
-                    nextFlashTime += interval;
+                    if (Time.timeAsDouble >= nextFlashTime)
+                    {
+                        if (flashOn) ApplySpriteColor(hitFlashColor);
+                        else ApplyOriginalSpriteColors();
+                        flashOn = !flashOn;
+                        nextFlashTime += interval;
+                    }
+                    yield return null;
+                    if (IsDead) break;
                 }
-
-                yield return null;
-                elapsed += Time.deltaTime;
+            }
+            else
+            {
+                yield return new WaitForSeconds((float)(end - Time.timeAsDouble));
             }
 
+            includesRevivalProtection = false;
             RestoreSpriteColors();
             isInvincible = false;
             invincibilityRoutine = null;
@@ -202,6 +209,8 @@ namespace Necrocis
 
         private void StopInvincibilityRoutine()
         {
+            includesRevivalProtection = false;
+            protectionEndsAt = 0;
             if (invincibilityRoutine != null)
             {
                 StopCoroutine(invincibilityRoutine);

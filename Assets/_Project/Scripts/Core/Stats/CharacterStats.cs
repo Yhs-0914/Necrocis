@@ -378,9 +378,11 @@ namespace Necrocis
             => healthDeltas.PreviewPreciseDamage(damage, source);
 
         // A revival replaces the lethal outcome without publishing an intermediate HP-zero event.
-        public bool TryApplyDamage(HealthDeltaPreview preview, out float applied, float? revivalHealth = null, bool isHealthCost = false)
+        public bool TryApplyDamage(HealthDeltaPreview preview, out float applied, float? revivalHealth = null, bool isHealthCost = false,
+            Action onRevivalCommitted = null)
         {
             if (!TryCommitDamage(preview, out applied, out float previous, revivalHealth)) return false;
+            if (revivalHealth.HasValue) onRevivalCommitted?.Invoke();
             PublishDamageChange(previous, isHealthCost, revivalHealth.HasValue);
             return true;
         }

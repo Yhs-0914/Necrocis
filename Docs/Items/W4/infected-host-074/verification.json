@@ -1,0 +1,90 @@
+{
+  "status": "PASS",
+  "dateKST": "2026-12-05",
+  "unity": "6000.3.9f1",
+  "retiredReward": "bio_barrier",
+  "item": 74,
+  "id": "infected_host",
+  "liveNotion": "074 감염 숙주 — 잡몹 처치 시 15% 확률로 6초간 30% 피해의 아군 생성. 최대 2명.",
+  "probabilityTrials": 512,
+  "successfulRolls": 77,
+  "acquisitionOrders": 24,
+  "savedOrders": 6,
+  "coldContinue": true,
+  "fieldDemoSeed": 821,
+  "playerAttackPower": 5.0,
+  "hostDamageDealtPerAttack": [
+    1.5,
+    1.5,
+    1.5
+  ],
+  "measuredLifetimeSeconds": 6.0,
+  "staticAuditTests": 57,
+  "regressionChecks": {
+    "refluxItem": 271,
+    "armor": 1921,
+    "contractItem": 2284,
+    "campaignAssertions": 433
+  },
+  "reports": {
+    "checks.json": {
+      "checks": 863,
+      "status": "PASS",
+      "consoleErrors": 0
+    },
+    "continue.json": {
+      "checks": 12,
+      "status": "PASS",
+      "consoleErrors": 0
+    },
+    "field.json": {
+      "checks": 239,
+      "status": "PASS",
+      "consoleErrors": 0
+    },
+    "card-1366x768.json": {
+      "checks": 47,
+      "status": "PASS",
+      "consoleErrors": 0
+    },
+    "card-1920x1080.json": {
+      "checks": 47,
+      "status": "PASS",
+      "consoleErrors": 0
+    }
+  },
+  "media": {
+    "card.png": {
+      "dimensions": [
+        360,
+        510
+      ],
+      "frames": 1,
+      "sha256": "e3e79793a4721f979e9be8ad174cf578897824aaf6d8b57e8ba01fedfe3d583a"
+    },
+    "infected-host.gif": {
+      "dimensions": [
+        976,
+        432
+      ],
+      "frames": 112,
+      "sha256": "c7b0458c3877536460b741a6e91019e576f0d392b8f1f791a4676e5b6b4e8cd1"
+    },
+    "selection-1366x768.png": {
+      "dimensions": [
+        1366,
+        768
+      ],
+      "frames": 1,
+      "sha256": "cea147fbd8d3d921715742649f0eae55ec70b199b3034c72ba6a49eb1bf5eac1"
+    },
+    "selection-1920x1080.png": {
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "frames": 1,
+      "sha256": "439e550090b8df093f8131684a4de09211b69d51e7f9a3d83f37dcac4421a1ff"
+    }
+  }
+}

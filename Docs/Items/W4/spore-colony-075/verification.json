@@ -1,0 +1,94 @@
+{
+  "status": "PASS",
+  "dateKST": "2026-12-05",
+  "unity": "6000.3.9f1",
+  "number": 75,
+  "id": "spore_colony",
+  "notion": "일정 시간마다 적에게 달려드는 작은 포자 생명체 소환. Unity 참고값 8초마다, 수명 6초, 피해 공격력 100%.",
+  "combatAcquisitionOrders": 24,
+  "diskAcquisitionOrders": 6,
+  "firstTwoSpawnTimes": [
+    8.0,
+    16.0
+  ],
+  "naturalLifetime": 6.0,
+  "coldSaveSeconds": 3.25,
+  "coldContinueObservedSeconds": 3.218949333900227,
+  "legacyContinueObservedSeconds": 7.968183255385487,
+  "fieldSpawnAt": 8.0,
+  "fieldImpactAt": 8.6875,
+  "fieldHit": 4.0,
+  "reports": {
+    "checks.json": {
+      "status": "PASS",
+      "checks": 409,
+      "consoleErrors": 0
+    },
+    "continue.json": {
+      "status": "PASS",
+      "checks": 12,
+      "consoleErrors": 0
+    },
+    "continue-legacy.json": {
+      "status": "PASS",
+      "checks": 12,
+      "consoleErrors": 0
+    },
+    "field.json": {
+      "status": "PASS",
+      "checks": 39,
+      "consoleErrors": 0
+    },
+    "card-1366x768.json": {
+      "status": "PASS",
+      "checks": 47,
+      "consoleErrors": 0
+    },
+    "card-1920x1080.json": {
+      "status": "PASS",
+      "checks": 47,
+      "consoleErrors": 0
+    }
+  },
+  "regressionChecks": {
+    "hostItem": 863,
+    "hostContinue": 12,
+    "contractItem": 2284,
+    "campaign": 433
+  },
+  "staticAuditTests": 57,
+  "media": {
+    "card.png": {
+      "dimensions": [
+        360,
+        510
+      ],
+      "frames": 1,
+      "sha256": "47d1717403fe2970adf939ee4335b4cba35c1d939d7b40c63fd18d0fe848fcb1"
+    },
+    "selection-1366x768.png": {
+      "dimensions": [
+        1366,
+        768
+      ],
+      "frames": 1,
+      "sha256": "2b18ff11eda7a006be9082e87aed9c12781f4e478ef2b583a107afbb57bef601"
+    },
+    "selection-1920x1080.png": {
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "frames": 1,
+      "sha256": "c703c3828804f7c9099cbf017a78bc3219d85970bef60a89d650516d8112e73c"
+    },
+    "spore-colony.gif": {
+      "dimensions": [
+        976,
+        432
+      ],
+      "frames": 215,
+      "sha256": "fa99dce9b1a31aedc91ef3ab2789a02490ea0eee3b45697b879cec6d84c0e575"
+    }
+  }
+}

@@ -260,10 +260,10 @@ namespace NecrocisEditor
                 Check(result.HitAccepted && result.HpBlock == DamageBlockReason.None, "reflection observation accepts incoming hit");
                 float reflected = enemy.Stats.DamageRemainder(effects.GetItemHealthEffectSource("reflective_skin", "reflection"));
                 float pending = stats.RuntimeStats.DamageRemainder(request.EffectSource);
-                AssertState(stats, health, hud, 10, 10, "first reduced fractional hit does not remove a half-heart yet");
-                Equal(0, result.HpApplied, "observed actual HP loss after first reduced hit");
-                Equal(.75f, pending, "observed reduced player damage remainder");
-                Equal(0, reflected, "no reflection accumulates when actual HP loss is zero");
+                AssertState(stats, health, hud, 9, 10, "one exposed hit removes half a heart");
+                Equal(1, result.HpApplied, "armored hit loses one HP");
+                Equal(0, pending, "fixed incoming damage has no fraction");
+                Equal(.75f, reflected, "reflection uses one HP loss");
             }
             finally { UnityEngine.Object.Destroy(go); }
         }

@@ -1,0 +1,95 @@
+{
+    "status": "PASS",
+    "failure": "",
+    "unityVersion": "6000.3.9f1",
+    "projectRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/mutation-rampage-088-4JVXGs/project",
+    "saveRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/mutation-rampage-088-4JVXGs/project/tmp/rampageBefore-saves-7ed196fbce324a3a87151e136ee50672",
+    "menuFrame": 6,
+    "hubFrame": 4482,
+    "finalFrame": 4512,
+    "checks": [
+        "actual MainMenu scene is active",
+        "fresh isolated save has no continue slot",
+        "New Game opens difficulty selection",
+        "Hub advances at least 30 frames",
+        "exactly one active player",
+        "Normal session restoration completed",
+        "acquire mutation_rampage None",
+        "save real in-effect Normal slot "
+    ],
+    "consoleErrors": [],
+    "captures": [],
+    "samples": [
+        {
+            "label": "before",
+            "power": 1.0,
+            "move": 10.0,
+            "speed": 1.0,
+            "wHit": 1.0,
+            "wInterval": 0.75,
+            "activeLeft": 0.0,
+            "nextLeft": 0.0
+        },
+        {
+            "label": "first updates",
+            "power": 1.0,
+            "move": 10.0,
+            "speed": 1.2999999523162842,
+            "wHit": 1.0,
+            "wInterval": 0.5769230723381043,
+            "activeLeft": 9.9375,
+            "nextLeft": 14.9375
+        },
+        {
+            "label": "roll 0",
+            "power": 3.0,
+            "move": 10.0,
+            "speed": 1.0,
+            "wHit": 3.0,
+            "wInterval": 0.75,
+            "activeLeft": 10.0,
+            "nextLeft": 15.0
+        },
+        {
+            "label": "roll 1",
+            "power": 1.0,
+            "move": 11.5,
+            "speed": 1.0,
+            "wHit": 1.0,
+            "wInterval": 0.75,
+            "activeLeft": 10.0,
+            "nextLeft": 15.0
+        },
+        {
+            "label": "roll 2",
+            "power": 1.0,
+            "move": 10.0,
+            "speed": 1.2999999523162842,
+            "wHit": 1.0,
+            "wInterval": 0.5769230723381043,
+            "activeLeft": 10.0,
+            "nextLeft": 15.0
+        },
+        {
+            "label": "roll 0",
+            "power": 3.0,
+            "move": 10.0,
+            "speed": 1.0,
+            "wHit": 3.0,
+            "wInterval": 0.75,
+            "activeLeft": 10.0,
+            "nextLeft": 15.0
+        },
+        {
+            "label": "seven seconds after attack draw",
+            "power": 3.0,
+            "move": 10.0,
+            "speed": 1.0,
+            "wHit": 3.0,
+            "wInterval": 0.75,
+            "activeLeft": 3.0,
+            "nextLeft": 8.0
+        }
+    ],
+    "savedItem": "{\"itemId\":\"mutation_rampage\",\"hasRecordedCapacity\":false,\"recordedCapacity\":0.0,\"bloodContractKillProgress\":0,\"bloodContractHitProgress\":0,\"bloodContractHealthGainCount\":0,\"splitRegenerationUsed\":false,\"decayOrganElapsedSeconds\":0.0,\"ruptureMuscleAttacks\":0,\"ruptureMuscleDecayRemaining\":0.0,\"imperfectRegenHealPending\":false,\"imperfectRegenHealRemaining\":0.0,\"imperfectRegenCooldownRemaining\":0.0,\"severanceReflexSecondsRemaining\":0.0,\"plateletMembraneShield\":0.0,\"plateletMembraneCooldownRemaining\":0.0,\"recoveryFactorCooldownRemaining\":0.0,\"hasUnstableCoreRoll\":false,\"unstableCoreMultiplier\":0.0,\"unstableCoreSecondsRemaining\":0.0,\"rampageStacks\":0,\"rampageWalkSeconds\":0.0,\"rampageRestSeconds\":0.0,\"overheatStacks\":0,\"overheatSecondsRemaining\":0.0,\"electricChainCooldownRemaining\":0.0,\"infectionTransferCooldownRemaining\":0.0,\"macrophageStacks\":0,\"macrophageSecondsRemaining\":0.0,\"gluttonousOrganStacks\":0,\"gluttonousOrganSecondsRemaining\":0.0,\"berserkCellSecondsRemaining\":0.0,\"grotesqueGrowthForm\":0,\"grotesqueGrowthSecondsRemaining\":0.0,\"hasTentacleBindTimer\":false,\"tentacleBindSecondsRemaining\":0.0,\"hasSporeSpawnTimer\":false,\"sporeSpawnSecondsRemaining\":0.0,\"hasOrganTentacleTimer\":false,\"organTentacleSecondsRemaining\":0.0}"
+}

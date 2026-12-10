@@ -151,7 +151,7 @@ namespace Necrocis
         float RollUnstableCellProjectileSpeedMultiplier(out float damageMultiplier);
         void SpawnSplitProjectiles(Vector3 origin, Vector3 forwardDirection, float damage, LayerMask mask, float range);
         void SpawnCapturedSplitProjectiles(Vector3 origin, Vector3 forwardDirection, float damage, LayerMask mask, float range, SplitAttackProfile profile);
-        void TryApplyPostDamageExecutionInstinct(EnemyController enemy, float appliedDamage, uint? expectedGeneration = null);
+        void TryApplyPostDamageExecutionInstinct(EnemyController enemy, float appliedDamage, DamageResult hit, uint expectedGeneration);
     }
 
     public interface IBasicAttackItemEffects : IProjectileItemEffects, IBasicAttackReadModel

@@ -1,0 +1,152 @@
+{
+  "status": "PASS",
+  "dateKST": "2026-12-06",
+  "item": 77,
+  "id": "electric_neural_network",
+  "unity": "6000.3.9f1",
+  "notion": "https://app.notion.com/p/Necrocis-160-41480f66dafa80a28368e3eda16a12ca#36b4960a0eee4ab285bd930a354c2fd3",
+  "fixedDamage": 1,
+  "maxTargets": 3,
+  "hopRadiusMeters": 6,
+  "cooldownSeconds": 5,
+  "playerAttackTested": [
+    0,
+    1,
+    10,
+    40
+  ],
+  "fullKillItemOrders": 120,
+  "companionKillOrders": 4,
+  "tentacleKillOrders": 6,
+  "infectionBombOrders": 2,
+  "savedOrders": 6,
+  "coldSaveSeconds": 2.0,
+  "coldObservedRemaining": 1.9613413407029476,
+  "coldFirstHitAfterObservation": 1.96875,
+  "legacyRemaining": 0.0,
+  "fieldKills": [
+    0.484375,
+    2.484375,
+    6.109374999999999
+  ],
+  "fieldDischarges": [
+    0.484375,
+    6.109374999999999
+  ],
+  "reports": {
+    "checks.json": {
+      "status": "PASS",
+      "checks": 1268,
+      "playModeConsoleErrors": 0
+    },
+    "continue.json": {
+      "status": "PASS",
+      "checks": 13,
+      "playModeConsoleErrors": 0
+    },
+    "continue-legacy.json": {
+      "status": "PASS",
+      "checks": 8,
+      "playModeConsoleErrors": 0
+    },
+    "field.json": {
+      "status": "PASS",
+      "checks": 52,
+      "playModeConsoleErrors": 0
+    },
+    "card-1366x768.json": {
+      "status": "PASS",
+      "checks": 47,
+      "playModeConsoleErrors": 0
+    },
+    "card-1920x1080.json": {
+      "status": "PASS",
+      "checks": 47,
+      "playModeConsoleErrors": 0
+    }
+  },
+  "relatedRegressionChecks": {
+    "hostItem": {
+      "status": "PASS",
+      "checks": 863,
+      "playModeConsoleErrors": 0
+    },
+    "contractItem": {
+      "status": "PASS",
+      "checks": 2284,
+      "playModeConsoleErrors": 0
+    }
+  },
+  "artifacts": {
+    "card.png": {
+      "dimensions": [
+        360,
+        510
+      ],
+      "frames": 1,
+      "sha256": "ea529a18c4b74db67dbb36bdfdbb374c63a59a7568ee1b16197089f094bd8b61"
+    },
+    "electric-network.gif": {
+      "dimensions": [
+        800,
+        480
+      ],
+      "frames": 222,
+      "durationMilliseconds": 6940,
+      "sha256": "384c2aa740d9dbb869fff4f6dbc0b0cda897411253d27c838609070a0bdadaa3"
+    },
+    "inventory.png": {
+      "dimensions": [
+        1366,
+        768
+      ],
+      "frames": 1,
+      "sha256": "5cb67d238f601fb2adf40d2da53cfb7f204d2030a3af2f07f778d9cffb702283"
+    },
+    "selection-1366x768.png": {
+      "dimensions": [
+        1366,
+        768
+      ],
+      "frames": 1,
+      "sha256": "1b6bf37fec238ef017688e2746c6584ecb4634369e62d9cca596a6d7c27ed85a"
+    },
+    "selection-1920x1080.png": {
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "frames": 1,
+      "sha256": "33941495f2099fad1037c570ec4beb4f7eb3d73e3aed9fa46b50730f93571a4a"
+    },
+    "chain-flash.gif": {
+      "dimensions": [
+        780,
+        435
+      ],
+      "frames": 52,
+      "durationMilliseconds": 3840,
+      "sha256": "b8533d548964fcd3dda8dba8e30c01646e8d6452e1ec2c574c8de1fdec4c318e"
+    }
+  },
+  "visual": {
+    "variant": "A · 연쇄 섬광",
+    "hopSpacingSeconds": 0.071,
+    "arcOnsets": [
+      0.5625,
+      0.625,
+      0.703125,
+      6.187499999999999,
+      6.249999999999999,
+      6.328124999999999
+    ],
+    "sparkOnsets": [
+      0.578125,
+      0.65625,
+      0.71875,
+      6.203124999999999,
+      6.281249999999999,
+      6.343749999999999
+    ]
+  }
+}

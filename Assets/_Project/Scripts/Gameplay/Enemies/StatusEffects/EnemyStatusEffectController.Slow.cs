@@ -7,6 +7,8 @@ namespace Necrocis
 {
     public partial class EnemyStatusEffectController
     {
+        private const double SlowClockTolerance = 1e-7;
+
         // Times are absolute while active and relative to capture time in a chunk snapshot.
         internal readonly struct SlowCourse
         {
@@ -23,25 +25,27 @@ namespace Necrocis
                 End = end;
             }
 
-            internal bool AliveAt(double now) => Owner?.Retired != true && End > now;
+            internal bool AliveAt(double now) => Owner?.Retired != true && End > now + SlowClockTolerance;
             internal SlowCourse WithEnd(double end) => new SlowCourse(Owner, External, Ratio, end);
         }
 
         private readonly List<SlowCourse> slows = new List<SlowCourse>();
         private float appliedSlowRatio;
+        internal float ColdSlowRatio { get; private set; }
+        private TentacleColonyBindVisual bindVisual;
         private double nextSlowExpiry = double.PositiveInfinity;
         private Coroutine slowClock;
         private uint slowEpoch;
 
         public bool IsSlowed => ActiveSlowRatio > 0f;
         // Kept for existing presentation clients. A slow does not set IsStunned.
-        public bool IsFrozenVisualActive => IsSlowed;
+        public bool IsFrozenVisualActive => ColdSlowRatio > 0;
         public float ActiveSlowRatio
         {
             get
             {
                 double now = Time.timeAsDouble;
-                if (now < nextSlowExpiry) return appliedSlowRatio;
+                if (now + SlowClockTolerance < nextSlowExpiry) return appliedSlowRatio;
                 float strongest = 0f;
                 foreach (var slow in slows)
                     if (slow.AliveAt(now)) strongest = Mathf.Max(strongest, slow.Ratio);
@@ -87,15 +91,25 @@ namespace Necrocis
 
         private void ReconcileSlows(double now)
         {
-            float strongest = 0f;
+            float strongest = 0f, cold = 0f;
+            double bindEnd = 0;
             nextSlowExpiry = double.PositiveInfinity;
             for (int i = slows.Count - 1; i >= 0; i--)
             {
                 var course = slows[i];
                 if (!course.AliveAt(now)) { slows.RemoveAt(i); continue; }
                 strongest = Mathf.Max(strongest, course.Ratio);
+                if (course.Owner?.TentacleBind == true) bindEnd = Math.Max(bindEnd, course.End);
+                else cold = Mathf.Max(cold, course.Ratio);
                 nextSlowExpiry = Math.Min(nextSlowExpiry, course.End);
             }
+            ColdSlowRatio = cold;
+            if (bindEnd > now)
+            {
+                if (bindVisual == null) bindVisual = TentacleColonyBindVisual.Create(enemy);
+                bindVisual.ShowUntil(bindEnd);
+            }
+            else if (bindVisual != null) bindVisual.Hide();
             if (appliedSlowRatio != strongest)
             {
                 // Set the cached value before notifying observers through the stat change.
@@ -118,7 +132,7 @@ namespace Necrocis
             {
                 yield return null;
                 double now = Time.timeAsDouble;
-                if (epoch == slowEpoch && now >= nextSlowExpiry) ReconcileSlows(now);
+                if (epoch == slowEpoch && now + SlowClockTolerance >= nextSlowExpiry) ReconcileSlows(now);
             }
             if (epoch == slowEpoch) slowClock = null;
         }
@@ -129,6 +143,8 @@ namespace Necrocis
             if (slowClock != null) StopCoroutine(slowClock);
             slowClock = null;
             slows.Clear();
+            ColdSlowRatio = 0;
+            if (bindVisual != null) bindVisual.Hide();
             appliedSlowRatio = 0f;
             nextSlowExpiry = double.PositiveInfinity;
         }

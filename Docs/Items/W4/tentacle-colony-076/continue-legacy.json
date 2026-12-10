@@ -1,0 +1,32 @@
+{
+    "status": "PASS",
+    "failure": "",
+    "unityVersion": "6000.3.9f1",
+    "projectRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/tentacle-colony-076-6XsHmZ/project",
+    "saveRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/tentacle-colony-076-6XsHmZ/project/tmp/bindContinue-saves-42729fcbcd224fd1afd9e8a404891893",
+    "menuFrame": 6,
+    "hubFrame": 3885,
+    "finalFrame": 3915,
+    "checks": [
+        "actual MainMenu scene is active",
+        "prior process Normal slot available",
+        "Hub advances at least 30 frames",
+        "exactly one active player",
+        "Normal session restoration completed",
+        "new process restores exact inventory order",
+        "resumed wait consistent with saved format",
+        "cold load starts with no binding",
+        "first resumed pulse binds once",
+        "resumed pulse at its original deadline",
+        "new pulse uses restored actual attack power expected=0.100000001490116 actual=0.100000001490116"
+    ],
+    "consoleErrors": [],
+    "captures": [],
+    "combatOrders": 0,
+    "slotOrders": 0,
+    "firstPulse": 0.0,
+    "secondPulse": 0.0,
+    "slowSeconds": 0.0,
+    "savedRemaining": 0.0,
+    "resumedRemaining": 2.9682837159863948
+}

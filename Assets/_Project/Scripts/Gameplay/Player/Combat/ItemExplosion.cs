@@ -54,9 +54,9 @@ namespace Necrocis
                 var life = new EnemyHitLife(enemy);
                 var hitEffect = effects.PrepareTargetHit(enemy, damage, false);
                 float adjusted = hitEffect.Damage;
-                enemy.TakeItemHit(hitEffect, profile.Source);
+                var directHit = enemy.TakeItemHit(hitEffect, profile.Source);
                 if (!IsCurrent()) return;
-                effects.TryApplyPostDamageExecutionInstinct(enemy, adjusted, life.Generation);
+                effects.TryApplyPostDamageExecutionInstinct(enemy, adjusted, directHit, life.Generation);
                 if (!IsCurrent()) return;
                 effects.ApplyCommonOnHitEffects(enemy, adjusted, center, life.Generation, ItemHitOrigin.IndirectItem);
             }

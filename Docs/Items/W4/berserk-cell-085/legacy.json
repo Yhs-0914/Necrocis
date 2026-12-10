@@ -1,0 +1,32 @@
+{
+    "status": "PASS",
+    "failure": "",
+    "unityVersion": "6000.3.9f1",
+    "projectRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/berserk-cell-085-pIJNw1/project",
+    "saveRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/berserk-cell-085-pIJNw1/project/tmp/berserkLegacy-saves-be2066e416c44f30a46cb10e1fcd2950",
+    "menuFrame": 6,
+    "hubFrame": 4003,
+    "finalFrame": 4033,
+    "checks": [
+        "actual MainMenu scene is active",
+        "prior process Normal slot available",
+        "Hub advances at least 30 frames",
+        "exactly one active player",
+        "Normal session restoration completed",
+        "new process keeps acquisition order",
+        "older slot without a timer restores 085 inactive expected=0 actual=0",
+        "old visit key prevents replay after restart expected=0 actual=0",
+        "fresh regional fight works with older slot expected=15 actual=15"
+    ],
+    "consoleErrors": [],
+    "captures": [],
+    "orders": [],
+    "slotOrders": 0,
+    "combinedW": 0.0,
+    "combinedQ": 0.0,
+    "hit": 0.0,
+    "savedRemaining": 0.0,
+    "coldRemaining": 0.0,
+    "loadedMacro": 0.0,
+    "loadedSpeed": 0.0
+}

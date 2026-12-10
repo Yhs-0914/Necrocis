@@ -1,20 +1,20 @@
 {
   "documentRevision": {
-    "dateKST": "2026-11-28",
-    "scope": "069 level-up stat gain odds, unmodified experience and item order, actual 0/1/2 rolls, shared pending choices and cross-process continue",
-    "result": "W4_BIO_GAMBLE_069_VERIFIED",
+    "dateKST": "2026-12-09",
+    "scope": "090 Notion entry, nonlethal HP loss, 3-second stat buff and 8-second cooldown, acquisition order, shield and revival priority, real slots and cold continues, in-game GIF and two-line cards",
+    "result": "W4_FRENZY_HORMONE_090_VERIFIED",
     "failures": [],
     "sourceItems": 160,
-    "activeReviewItems": 121,
-    "confirmedKeep": 120,
+    "activeReviewItems": 123,
+    "confirmedKeep": 122,
     "redesign": 1,
-    "excludedItems": 39,
-    "activeMainMatched": 59,
+    "excludedItems": 37,
+    "activeMainMatched": 61,
     "activeNotRegistered": 62,
     "mainOnly": 2,
-    "planningTotalIncludingMainOnly": 123,
+    "planningTotalIncludingMainOnly": 125,
     "designDecisions": {
-      "keepUserConfirmed": 120,
+      "keepUserConfirmed": 122,
       "redesign": 1
     },
     "groups": {
@@ -29,8 +29,8 @@
         "unregistered": 20
       },
       "기존 독립형": {
-        "total": 43,
-        "existing": 43,
+        "total": 45,
+        "existing": 45,
         "unregistered": 0
       },
       "공격 궤도": {
@@ -101,19 +101,9 @@
         "name": "맥동 탄환"
       },
       {
-        "number": 74,
-        "id": "infected_host",
-        "name": "감염 숙주"
-      },
-      {
-        "number": 75,
-        "id": "spore_colony",
-        "name": "포자 군집"
-      },
-      {
-        "number": 76,
-        "id": "tentacle_colony",
-        "name": "촉수 군체"
+        "number": 72,
+        "id": "bio_barrier",
+        "name": "생체 장막"
       },
       {
         "number": 91,
@@ -785,7 +775,7 @@
       "gameCodeChanged": false
     },
     "clarification": "60 is differing numeric fields,not60items orslots; unlimitedinventory explicitly confirmed",
-    "lastFollowupDateKST": "2026-11-28",
+    "lastFollowupDateKST": "2026-12-07",
     "gameSceneChanged": true,
     "descriptionSync": {
       "dateKST": "2026-11-16",
@@ -1087,7 +1077,7 @@
       "evidence": "W1/reflection-fix-2026-11-16/verification-summary.json"
     },
     "currentGameCatalogCount": 88,
-    "currentWorktreeMaintainedRegistered": 79,
+    "currentWorktreeMaintainedRegistered": 81,
     "currentWorktreeMaintainedUnregistered": 42,
     "w3Started": true,
     "w2": {
@@ -2752,7 +2742,7 @@
         "../../../../Tools/ItemBaselineUnity/README.md": "0690592e188520ea3e328b49c459cdd5d5c1bfc79d1414eff4e21797d7c06a3c"
       }
     },
-    "lastImplementedItemNumber": 69,
+    "lastImplementedItemNumber": 90,
     "updatedExistingIconThisFollowup": "Assets/_Project/Art/Images/Item/Icon/bio_gamble.png",
     "w3WallReflection": {
       "dateKST": "2026-11-19",
@@ -3536,6 +3526,27 @@
     "w4ImperfectRegeneration": "W4/imperfect-regeneration-067/verification.json",
     "w4SeveranceReflex": "W4/severance-reflex-068/verification.json",
     "w4BioGamble": "W4/bio-gamble-069/verification.json",
+    "w4Exoskeleton": "W4/exoskeleton-070/verification.json",
+    "w4ReflectiveSkin": "W4/reflective-skin-071/verification.json",
+    "w4SplitRegeneration": "W4/split-regeneration-073/verification.json",
+    "w4InfectedHost": "W4/infected-host-074/verification.json",
+    "w4SporeColony": "W4/spore-colony-075/verification.json",
+    "w4TentacleColony": "W4/tentacle-colony-076/verification.json",
+    "w4ElectricNeuralNetwork": "W4/electric-neural-network-077/verification.json",
+    "w4InfectionTransference": "W4/infection-transference-078/verification.json",
+    "w4Macrophage": "W4/macrophage-079/verification.json",
+    "w4GluttonousOrgan": "W4/gluttonous-organ-080/verification.json",
+    "w4HeartSniper": "W4/heart-sniper-081/verification.json",
+    "w4BloodflowAcceleration": "W4/bloodflow-acceleration-082/verification.json",
+    "w4FocusedNerve": "W4/focused-nerve-083/verification.json",
+    "w4ExecutionInstinct": "W4/execution-instinct-084/verification.json",
+    "w4BerserkCell": "W4/berserk-cell-085/verification.json",
+    "w4UnstableCell": "W4/unstable-cell-086/verification.json",
+    "w4GrotesqueGrowth": "W4/grotesque-growth-087/verification.json",
+    "w4FrenzyHormone": "W4/frenzy-hormone-090/verification.json",
+    "w4ParasiticBomb": "W4/parasitic-bomb-089/verification.json",
+    "w4MutationRampage": "W4/mutation-rampage-088/verification.json",
+    "w4ColonyMonsterRoster": "W4/colony-monster-roster/verification.json",
     "w4HealthCapacityAndHealing": "../../outputs/health-capacity-healing-2026-11-28/checks.json",
     "hpSplitReview": "../../outputs/levelup-hp-split-review-2026-11-28/checks.json",
     "hpCapAndCompactHud": "W4/player-hp-cap-20/verification.json",

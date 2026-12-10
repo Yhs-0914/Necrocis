@@ -1,0 +1,104 @@
+{
+  "status": "PASS",
+  "dateKST": "2026-12-06",
+  "unity": "6000.3.9f1",
+  "number": 76,
+  "id": "tentacle_colony",
+  "notion": "3초마다 적 2명에게 1.2초간 50% 둔화와 10% 피해.",
+  "combatAcquisitionOrders": 24,
+  "savedAcquisitionOrders": 6,
+  "fieldPulseSeconds": [
+    2.9999999999999996,
+    6.0
+  ],
+  "bindDuration": 1.1999999999999997,
+  "measuredDistanceRatio": 0.4996186117467582,
+  "simultaneousTrioFrames": 17,
+  "savedSeconds": 2.25,
+  "currentContinueSecondsAtObservation": 2.2193178429705216,
+  "legacyContinueSecondsAtObservation": 2.9682837159863946,
+  "reports": {
+    "checks.json": {
+      "status": "PASS",
+      "checks": 407,
+      "consoleErrors": 0
+    },
+    "continue.json": {
+      "status": "PASS",
+      "checks": 11,
+      "consoleErrors": 0
+    },
+    "continue-legacy.json": {
+      "status": "PASS",
+      "checks": 11,
+      "consoleErrors": 0
+    },
+    "field.json": {
+      "status": "PASS",
+      "checks": 22,
+      "consoleErrors": 0
+    },
+    "card-1366x768.json": {
+      "status": "PASS",
+      "checks": 47,
+      "consoleErrors": 0
+    },
+    "card-1920x1080.json": {
+      "status": "PASS",
+      "checks": 47,
+      "consoleErrors": 0
+    }
+  },
+  "regressionChecks": {
+    "sporeItem": 409,
+    "sporeContinue": 12,
+    "hostItem": 863,
+    "hostContinue": 12,
+    "slow": 13780,
+    "tentacleItem": 919,
+    "campaign": 433
+  },
+  "staticAuditTests": 57,
+  "media": {
+    "card.png": {
+      "dimensions": [
+        360,
+        510
+      ],
+      "frames": 1,
+      "sha256": "8fb1399b523f292022f4441cc402e7e6690dbf2342987b9988e13e4372ea6771"
+    },
+    "selection-1366x768.png": {
+      "dimensions": [
+        1366,
+        768
+      ],
+      "frames": 1,
+      "sha256": "3e531e81b5a6584910c8f68672163c956ff925ba3a44b5621683e9f1b265c0f9"
+    },
+    "selection-1920x1080.png": {
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "frames": 1,
+      "sha256": "a5fecd6b102869bd85e5c73cd3bd0b1b32e4a23c8c7c2db31ca6d44928ddebb7"
+    },
+    "tentacle-colony.gif": {
+      "dimensions": [
+        982,
+        434
+      ],
+      "frames": 159,
+      "sha256": "0ebd63f2680e07224d943709199d53952514f3679d1d09b5de63c8f949f24363"
+    },
+    "three-colonies.jpg": {
+      "dimensions": [
+        1366,
+        768
+      ],
+      "frames": 1,
+      "sha256": "e178cca0a4f39ac0e822446cc32dbcefe3a2ed7ba9e713af7cdcff33a28617d9"
+    }
+  }
+}

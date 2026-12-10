@@ -98,13 +98,11 @@ namespace Necrocis
                 revivalHealth = reviveHealth;
             if (showHit && preview.WholeUnits >= 1f && !revivalHealth.HasValue)
                 AudioManager.Instance?.PlaySFX("PlayerHit");
-            if (!stats.TryApplyDamage(preview, out float applied, revivalHealth, isHealthCost)) return DamageResult.Invalid;
+            if (!stats.TryApplyDamage(preview, out float applied, revivalHealth, isHealthCost,
+                onRevivalCommitted: revivalHealth.HasValue ? CommitRevival : null)) return DamageResult.Invalid;
             if (applied > 0f) SaveService.RecordPlayerHit(applied, stats.IsDead);
             if (revivalHealth.HasValue)
             {
-                ownerStats?.AdvanceHealthEffectGeneration();
-                deathNotified = false;
-                health?.BeginRevivalProtection();
                 return new DamageResult(true, applied, revived: true);
             }
             if (showHit && applied >= 1f)
@@ -113,6 +111,14 @@ namespace Necrocis
                 if (!stats.IsDead) health?.BeginHitProtection();
             }
             return new DamageResult(true, applied, died: stats.IsDead);
+        }
+
+        // A save or another incoming hit from an HP callback must observe the revived life.
+        private void CommitRevival()
+        {
+            ownerStats?.AdvanceHealthEffectGeneration();
+            deathNotified = false;
+            health?.BeginRevivalProtection();
         }
 
         private void HandleHealthChanged(CharacterStats sender, CharacterHealthChangedEventArgs args)
@@ -134,8 +140,8 @@ namespace Necrocis
                 {
                     if (ownerStats != null) ownerStats.BeginHealthLifetime();
                     else stats.BeginHealthLifetime();
-                    stats.AdjustCurrentHealth(Mathf.Clamp(reviveHealth, Mathf.Min(1f, stats.MaxHealth), stats.MaxHealth));
                     health?.BeginRevivalProtection();
+                    stats.AdjustCurrentHealth(Mathf.Clamp(reviveHealth, Mathf.Min(1f, stats.MaxHealth), stats.MaxHealth));
                     return true;
                 }
                 deathNotified = true;

@@ -1,0 +1,155 @@
+{
+  "status": "PASS",
+  "dateKST": "2026-12-09",
+  "number": 86,
+  "id": "unstable_cell",
+  "unity": "6000.3.9f1",
+  "notion": "https://app.notion.com/p/Necrocis-160-41480f66dafa80a28368e3eda16a12ca#e3facf592f4b47d09016bb25dc010331",
+  "speedRange": [
+    0.5,
+    1.5
+  ],
+  "inclusiveSlowThreshold": 0.8,
+  "slowDamageMultiplier": 1.3,
+  "combatOrders": 24,
+  "additionalHealthOrders": 6,
+  "slotOrders": 24,
+  "randomTrials": 1024,
+  "boostedDraws": 306,
+  "slowFieldShot": {
+    "speed": 8.038816452026367,
+    "baseSpeed": 15.0,
+    "ratio": 0.5359210968017578,
+    "physicalSpeed": 8.0382661819458,
+    "damage": 13.0,
+    "initialHP": 990.0,
+    "endHP": 977.0,
+    "range": 8.0,
+    "launch": 1.2125096230158732,
+    "hit": 1.8000142857142858,
+    "first": 44,
+    "last": 87
+  },
+  "fastFieldShot": {
+    "speed": 21.113948822021484,
+    "baseSpeed": 15.0,
+    "ratio": 1.4075965881347656,
+    "physicalSpeed": 21.114334106445312,
+    "damage": 10.0,
+    "initialHP": 954.0,
+    "endHP": 944.0,
+    "range": 8.0,
+    "launch": 4.512535813492064,
+    "hit": 4.737537599206349,
+    "first": 176,
+    "last": 219
+  },
+  "restoredCoreSeconds": 2.467848504818594,
+  "heldBeamPulses": 21,
+  "reports": {
+    "checks.json": {
+      "status": "PASS",
+      "assertions": 1982,
+      "playModeConsoleErrors": 0
+    },
+    "interactions.json": {
+      "status": "PASS",
+      "assertions": 250,
+      "playModeConsoleErrors": 0
+    },
+    "continue.json": {
+      "status": "PASS",
+      "assertions": 21,
+      "playModeConsoleErrors": 0
+    },
+    "field.json": {
+      "status": "PASS",
+      "assertions": 29,
+      "playModeConsoleErrors": 0
+    },
+    "card-1366x768.json": {
+      "status": "PASS",
+      "assertions": 47,
+      "playModeConsoleErrors": 0
+    },
+    "card-1920x1080.json": {
+      "status": "PASS",
+      "assertions": 47,
+      "playModeConsoleErrors": 0
+    }
+  },
+  "regressions": {
+    "unstableItem": {
+      "status": "PASS",
+      "assertions": 740,
+      "playModeConsoleErrors": 0
+    },
+    "proliferationItem": {
+      "status": "PASS",
+      "assertions": 872,
+      "playModeConsoleErrors": 0
+    },
+    "voidItem": {
+      "status": "PASS",
+      "assertions": 645,
+      "playModeConsoleErrors": 0
+    },
+    "focusItem": {
+      "status": "PASS",
+      "assertions": 851,
+      "playModeConsoleErrors": 0
+    }
+  },
+  "media": {
+    "card.png": {
+      "size": [
+        360,
+        510
+      ],
+      "frames": 1,
+      "sha256": "fdd4ddf728589773f14ee60a392a37dafe056116a581c9a97e301640e8a4279f"
+    },
+    "inventory.png": {
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1,
+      "sha256": "a9ff418ba0f29571047ff237a6b6e7eb47047d7f0139b36decc054b254f6a43f"
+    },
+    "selection-1366x768.png": {
+      "size": [
+        1366,
+        768
+      ],
+      "frames": 1,
+      "sha256": "d1a03fcb71b4a47355a1b06fdca2c131a618f497bb671d80ced96fcd20bd4935"
+    },
+    "selection-1920x1080.png": {
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1,
+      "sha256": "6069255749c379a7405ae9710120e62b6079a40c75e85fe01916cc851d5d798a"
+    },
+    "unstable-cell-full.gif": {
+      "size": [
+        640,
+        360
+      ],
+      "frames": 142,
+      "sha256": "a4bb728ccbc5c2344fad5def41b9d773e6feb161bea8cc7c4327a1b12efef666",
+      "durationMs": 5500
+    },
+    "unstable-cell.gif": {
+      "size": [
+        650,
+        458
+      ],
+      "frames": 33,
+      "sha256": "06f0a68da7f9544be77d0cae881220a98f08bf82dfda293572c86f1257554190",
+      "durationMs": 2800
+    }
+  }
+}

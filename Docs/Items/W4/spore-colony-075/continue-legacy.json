@@ -1,0 +1,33 @@
+{
+    "status": "PASS",
+    "failure": "",
+    "unityVersion": "6000.3.9f1",
+    "projectRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/spore-colony-075-jwYSVl/project",
+    "saveRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/spore-colony-075-jwYSVl/project/tmp/sporeContinue-saves-4d30c542de394648854be59742ab95a7",
+    "menuFrame": 6,
+    "hubFrame": 3946,
+    "finalFrame": 3976,
+    "checks": [
+        "actual MainMenu scene is active",
+        "prior process Normal slot available",
+        "Hub advances at least 30 frames",
+        "exactly one active player",
+        "Normal session restoration completed",
+        "new process restores exact order",
+        "no old creatures after main-menu Continue",
+        "old slot with no timer starts a fresh eight-second cycle",
+        "exactly one live spore on schedule",
+        "first resumed spore follows saved deadline",
+        "new spore fully functional after Continue expected=19 actual=19",
+        "resumed cadence after first impact expected=7.93693325538549 actual=7.93693325538548"
+    ],
+    "consoleErrors": [],
+    "captures": [],
+    "combatOrders": 0,
+    "slotOrders": 0,
+    "firstSpawn": 0.0,
+    "secondSpawn": 0.0,
+    "liveSeconds": 0.0,
+    "savedRemaining": 0.0,
+    "continueRemaining": 7.968183255385487
+}

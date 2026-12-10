@@ -1,0 +1,31 @@
+{
+    "status": "PASS",
+    "failure": "",
+    "unityVersion": "6000.3.9f1",
+    "projectRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/infected-host-074-I4sr6J/project",
+    "saveRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/infected-host-074-I4sr6J/project/tmp/hostContinue-saves-db6429c87a3f4b20b206ab00fd459c28",
+    "menuFrame": 6,
+    "hubFrame": 4062,
+    "finalFrame": 4092,
+    "checks": [
+        "actual MainMenu scene is active",
+        "prior process Normal slot available",
+        "Hub advances at least 30 frames",
+        "exactly one active player",
+        "Normal session restoration completed",
+        "existing 072 and 074 retained in cold Continue",
+        "old host not respawned on load",
+        "production chance after restart expected=0.15 actual=0.15",
+        "old unopened box restored from disk",
+        "remove legacy ownership to test exclusion independent of ownership",
+        "pickup refresh replaces stale 072 and retains its valid neighbor",
+        "new eligible kill can summon at the normal 15% after Continue"
+    ],
+    "consoleErrors": [],
+    "captures": [],
+    "probabilityTrials": 0,
+    "successfulRolls": 0,
+    "acquisitionOrders": 0,
+    "slotOrders": 0,
+    "activeSeconds": 0.0
+}

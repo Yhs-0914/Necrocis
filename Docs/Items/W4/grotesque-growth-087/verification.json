@@ -1,0 +1,163 @@
+{
+  "status": "PASS",
+  "dateKST": "2026-12-09",
+  "number": 87,
+  "id": "grotesque_growth",
+  "unity": "6000.3.9f1",
+  "notion": "https://app.notion.com/p/Necrocis-160-41480f66dafa80a28368e3eda16a12ca#84f39da432004cb09805ffc35f7bb23c",
+  "intervalSeconds": 10,
+  "forms": {
+    "small": {
+      "bodyScale": 0.75,
+      "moveBonus": 1
+    },
+    "large": {
+      "bodyScale": 1.35,
+      "attackBonus": 0.5,
+      "moveBonus": -0.5
+    }
+  },
+  "drawCounts": {
+    "small": 495,
+    "large": 529,
+    "sameAsPrevious": 517
+  },
+  "slotOrders": 24,
+  "armorOrders": 2,
+  "unstableCellOrders": 2,
+  "savedSeconds": 3.0,
+  "coldSeconds": 2.9692849702380952,
+  "coldFirstW": 2.5999999046325684,
+  "realWalkingSpeedNormalSmallLarge": [
+    9.99985122680664,
+    11.000064849853516,
+    9.500125885009766
+  ],
+  "retreatAfterGrowthAtWall": 3.800048828125,
+  "regressions": {
+    "berserkItem": {
+      "status": "PASS",
+      "assertions": 930,
+      "playModeConsoleErrors": 0
+    },
+    "armor": {
+      "status": "PASS",
+      "assertions": 1921,
+      "playModeConsoleErrors": 0
+    },
+    "glutItem": {
+      "status": "PASS",
+      "assertions": 3617,
+      "playModeConsoleErrors": 0
+    },
+    "macroItem": {
+      "status": "PASS",
+      "assertions": 501,
+      "playModeConsoleErrors": 0
+    },
+    "unstableCellItem": {
+      "status": "PASS",
+      "assertions": 1982,
+      "playModeConsoleErrors": 0
+    }
+  },
+  "reports": {
+    "before.json": {
+      "status": "PASS",
+      "assertions": 8,
+      "playModeConsoleErrors": 0
+    },
+    "before-continue.json": {
+      "status": "PASS",
+      "assertions": 6,
+      "playModeConsoleErrors": 0
+    },
+    "checks.json": {
+      "status": "PASS",
+      "assertions": 1817,
+      "playModeConsoleErrors": 0
+    },
+    "continue.json": {
+      "status": "PASS",
+      "assertions": 191,
+      "playModeConsoleErrors": 0
+    },
+    "legacy.json": {
+      "status": "PASS",
+      "assertions": 7,
+      "playModeConsoleErrors": 0
+    },
+    "walk.json": {
+      "status": "PASS",
+      "assertions": 15,
+      "playModeConsoleErrors": 0
+    },
+    "field.json": {
+      "status": "PASS",
+      "assertions": 19,
+      "playModeConsoleErrors": 0
+    },
+    "card-1366x768.json": {
+      "status": "PASS",
+      "assertions": 47,
+      "playModeConsoleErrors": 0
+    },
+    "card-1920x1080.json": {
+      "status": "PASS",
+      "assertions": 47,
+      "playModeConsoleErrors": 0
+    }
+  },
+  "media": {
+    "card.png": {
+      "size": [
+        360,
+        510
+      ],
+      "frames": 1,
+      "sha256": "d0b8b7617ce78d3c06b4d4e5f66ce252231587f77b18f619770e1e7d44ed4fed"
+    },
+    "grotesque-growth-full.gif": {
+      "size": [
+        640,
+        360
+      ],
+      "frames": 189,
+      "sha256": "5eb041adacf5da8f34cc185553ec13dbc9494330038de8a13145404ea35ed6b7",
+      "durationMs": 14000
+    },
+    "grotesque-growth.gif": {
+      "size": [
+        672,
+        414
+      ],
+      "frames": 86,
+      "sha256": "88c6f408470cdf9aba912a33d69dfae667f82b2cb56c5abeb1fd1f469676557e",
+      "durationMs": 6750
+    },
+    "inventory.png": {
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1,
+      "sha256": "43690d0f496ff76d80597fb8fa9281b4cbee383bec522f25880ef9b2e5d6a350"
+    },
+    "selection-1366x768.png": {
+      "size": [
+        1366,
+        768
+      ],
+      "frames": 1,
+      "sha256": "7e45daa0435d5f1a1c5c227f2e4235482c8f882725a46a43d1773ebec9a78f50"
+    },
+    "selection-1920x1080.png": {
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1,
+      "sha256": "ab63f6a809b7e6746bb2529848f79b9bc5c623a48dd4ab164eb859d70d26b5b8"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+    "status": "PASS",
+    "failure": "",
+    "unityVersion": "6000.3.9f1",
+    "projectRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/electric-neural-077-b0WtQJ/project",
+    "saveRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/electric-neural-077-b0WtQJ/project/tmp/electricContinue-saves-55d306d8fad04bb397c62ed8e93a1a98",
+    "menuFrame": 6,
+    "hubFrame": 3919,
+    "finalFrame": 3949,
+    "checks": [
+        "actual MainMenu scene is active",
+        "prior process Normal slot available",
+        "Hub advances at least 30 frames",
+        "exactly one active player",
+        "Normal session restoration completed",
+        "Continue button restored all three items in order",
+        "legacy slot with no cooldown field starts ready expected=0 actual=0",
+        "legacy first eligible kill chains expected=19 actual=19"
+    ],
+    "consoleErrors": [],
+    "captures": [],
+    "combatOrders": 0,
+    "companionOrders": 0,
+    "poisonBombOrders": 0,
+    "slotOrders": 0,
+    "savedOrders": [],
+    "savedRemaining": 0.0,
+    "resumedRemaining": 0.0,
+    "elapsedUntilHit": 0.0
+}

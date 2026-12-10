@@ -27,6 +27,7 @@ namespace Necrocis
         List<EnemyController> SharedTargets { get; }
         ItemKillEffectState KillState { get; }
         ItemCompanionRuntime Companions { get; }
+        void ClearInfectedHosts();
         int ExistingCompanionCount { get; }
         SpriteRenderer UnstableCoreOverlay { get; }
         bool Enabled { get; set; }
@@ -43,9 +44,7 @@ namespace Necrocis
         Vector3 GetPlayerVisualCenter();
         void PlayOrganTentacleStrike(EnemyController enemy);
         void SpawnOverheatExplosionVisual();
-        void SpawnTentacleBindVisual(Vector3 position,float duration);
         void ClearPlateletMembraneOutline();
         void UpdatePlateletMembraneOutline();
-        void ClearKillChainStatBuff(object source,ref float value);
     }
 }

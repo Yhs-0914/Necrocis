@@ -1,0 +1,31 @@
+{
+    "status": "PASS",
+    "failure": "",
+    "unityVersion": "6000.3.9f1",
+    "projectRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/infection-transference-078-ffEPro/project",
+    "saveRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/infection-transference-078-ffEPro/project/tmp/infectionContinue-saves-68fe39eb035341ebb39384759a981649",
+    "menuFrame": 6,
+    "hubFrame": 3892,
+    "finalFrame": 3922,
+    "checks": [
+        "actual MainMenu scene is active",
+        "prior process Normal slot available",
+        "Hub advances at least 30 frames",
+        "exactly one active player",
+        "Normal session restoration completed",
+        "new process restores all three items in order",
+        "cold 77 remaining",
+        "old slot without new field starts 78 ready expected=0 actual=0",
+        "legacy first eligible kill infects; 77 remains cooling"
+    ],
+    "consoleErrors": [],
+    "captures": [],
+    "combatOrders": 0,
+    "slotOrders": 0,
+    "restoredOrders": [],
+    "savedChain": 0.0,
+    "savedInfection": 0.0,
+    "resumedChain": 2.468942637471655,
+    "resumedInfection": 0.0,
+    "courseHealth": []
+}

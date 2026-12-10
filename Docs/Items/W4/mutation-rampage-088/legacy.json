@@ -1,0 +1,44 @@
+{
+    "status": "PASS",
+    "failure": "",
+    "unityVersion": "6000.3.9f1",
+    "projectRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/mutation-rampage-notion-088-Lj9Rke/project",
+    "saveRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/mutation-rampage-notion-088-Lj9Rke/project/tmp/rampageLegacy-saves-5006c968b4fa4b23a76759f3a2722ecb",
+    "menuFrame": 6,
+    "hubFrame": 3901,
+    "finalFrame": 3931,
+    "checks": [
+        "actual MainMenu scene is active",
+        "prior process Normal slot available",
+        "Hub advances at least 30 frames",
+        "exactly one active player",
+        "Normal session restoration completed",
+        "fresh Unity process restored order",
+        "old item-only slot starts one fresh cycle"
+    ],
+    "consoleErrors": [],
+    "captures": [],
+    "orders": [],
+    "slotOrders": 0,
+    "speedOrders": 0,
+    "armorOrders": 0,
+    "combinationCases": 0,
+    "draws": [
+        0,
+        0,
+        0,
+        0
+    ],
+    "weakDraws": [
+        0,
+        0,
+        0,
+        0
+    ],
+    "repeats": 0,
+    "savedEffect": 0.0,
+    "savedNext": 0.0,
+    "coldEffect": 6.9695182610544219,
+    "coldNext": 14.969518261054422,
+    "coldW": 0.0
+}

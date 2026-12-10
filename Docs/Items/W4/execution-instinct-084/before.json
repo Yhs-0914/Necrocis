@@ -1,0 +1,114 @@
+{
+    "status": "PASS",
+    "failure": "",
+    "unityVersion": "6000.3.9f1",
+    "projectRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/execution-instinct-084-VCXt6Z/project",
+    "saveRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/execution-instinct-084-VCXt6Z/project/tmp/executionBefore-saves-2085357958aa4d678373689c1b30a5ca",
+    "menuFrame": 6,
+    "hubFrame": 4668,
+    "finalFrame": 4698,
+    "checks": [
+        "actual MainMenu scene is active",
+        "fresh isolated save has no continue slot",
+        "New Game opens difficulty selection",
+        "Hub advances at least 30 frames",
+        "exactly one active player",
+        "Normal session restoration completed",
+        "acquire execution_instinct None",
+        "registered native hit W leaves exactly 30 percent",
+        "registered native hit W crosses below 30 percent",
+        "registered native hit W at 20 percent remaining",
+        "registered native hit elite bonus",
+        "registered native hit boss encounter bonus",
+        "registered native hit formal boss in field",
+        "registered native hit normal tier named boss",
+        "registered native hit immune W",
+        "registered native hit warrior E below threshold"
+    ],
+    "consoleErrors": [],
+    "captures": [],
+    "threshold": 0.30000001192092898,
+    "chance": 0.3499999940395355,
+    "bossScale": 2.0,
+    "samples": [
+        {
+            "name": "W leaves exactly 30 percent",
+            "startingHP": 34,
+            "finalHP": 30.0,
+            "contacts": [
+                4.0
+            ]
+        },
+        {
+            "name": "W crosses below 30 percent",
+            "startingHP": 33,
+            "finalHP": 0.0,
+            "contacts": [
+                4.0,
+                29.0
+            ]
+        },
+        {
+            "name": "W at 20 percent remaining",
+            "startingHP": 24,
+            "finalHP": 0.0,
+            "contacts": [
+                4.0,
+                20.0
+            ]
+        },
+        {
+            "name": "elite bonus",
+            "startingHP": 23,
+            "finalHP": 15.0,
+            "contacts": [
+                4.0,
+                4.0
+            ]
+        },
+        {
+            "name": "boss encounter bonus",
+            "startingHP": 23,
+            "finalHP": 15.0,
+            "contacts": [
+                4.0,
+                4.0
+            ]
+        },
+        {
+            "name": "formal boss in field",
+            "startingHP": 23,
+            "finalHP": 0.0,
+            "contacts": [
+                4.0,
+                19.0
+            ]
+        },
+        {
+            "name": "normal tier named boss",
+            "startingHP": 23,
+            "finalHP": 15.0,
+            "contacts": [
+                4.0,
+                4.0
+            ]
+        },
+        {
+            "name": "immune W",
+            "startingHP": 19,
+            "finalHP": 19.0,
+            "contacts": [
+                4.0,
+                19.0
+            ]
+        },
+        {
+            "name": "warrior E below threshold",
+            "startingHP": 22,
+            "finalHP": 17.0,
+            "contacts": [
+                5.050000190734863
+            ]
+        }
+    ]
+}

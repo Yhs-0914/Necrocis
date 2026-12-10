@@ -1,0 +1,1437 @@
+{
+    "status": "PASS",
+    "failure": "",
+    "unityVersion": "6000.3.9f1",
+    "projectRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/unstable-cell-086-szcUqq/project",
+    "saveRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/unstable-cell-086-szcUqq/project/tmp/unstableCellField-saves-f5adc6303d384fa4bcd94e825c00d00f",
+    "menuFrame": 6,
+    "hubFrame": 321,
+    "finalFrame": 351,
+    "checks": [
+        "actual MainMenu scene is active",
+        "fresh isolated save has no continue slot",
+        "New Game opens difficulty selection",
+        "Hub advances at least 30 frames",
+        "exactly one active player",
+        "Normal session restoration completed",
+        "real 086 field reward opened",
+        "picked 086 through reward card",
+        "one real travelling W reached fixed target",
+        "native collision uses its launch roll expected=10 actual=10",
+        "integer HP loss expected=10 actual=10",
+        "speed measured from native trajectory",
+        "one real travelling W reached fixed target",
+        "native collision uses its launch roll expected=13 actual=13",
+        "integer HP loss expected=13 actual=13",
+        "speed measured from native trajectory",
+        "one real travelling W reached fixed target",
+        "native collision uses its launch roll expected=13 actual=13",
+        "integer HP loss expected=13 actual=13",
+        "speed measured from native trajectory",
+        "one real travelling W reached fixed target",
+        "native collision uses its launch roll expected=10 actual=10",
+        "integer HP loss expected=10 actual=10",
+        "speed measured from native trajectory",
+        "one real travelling W reached fixed target",
+        "native collision uses its launch roll expected=10 actual=10",
+        "integer HP loss expected=10 actual=10",
+        "speed measured from native trajectory",
+        "both comparison speeds observed at original settings"
+    ],
+    "consoleErrors": [],
+    "captures": [],
+    "frames": [
+        {
+            "trial": 0,
+            "time": 0.012500099206349314,
+            "hp": 1000.0,
+            "flying": false
+        },
+        {
+            "trial": 0,
+            "time": 0.03750029761904772,
+            "hp": 1000.0,
+            "flying": false
+        },
+        {
+            "trial": 0,
+            "time": 0.06250049603174612,
+            "hp": 1000.0,
+            "flying": false
+        },
+        {
+            "trial": 0,
+            "time": 0.0875006944444443,
+            "hp": 1000.0,
+            "flying": false
+        },
+        {
+            "trial": 0,
+            "time": 0.11250089285714293,
+            "hp": 1000.0,
+            "flying": true
+        },
+        {
+            "trial": 0,
+            "time": 0.1375010912698411,
+            "hp": 1000.0,
+            "flying": true
+        },
+        {
+            "trial": 0,
+            "time": 0.16250128968253975,
+            "hp": 1000.0,
+            "flying": true
+        },
+        {
+            "trial": 0,
+            "time": 0.18750148809523838,
+            "hp": 1000.0,
+            "flying": true
+        },
+        {
+            "trial": 0,
+            "time": 0.21250168650793656,
+            "hp": 1000.0,
+            "flying": true
+        },
+        {
+            "trial": 0,
+            "time": 0.23750188492063518,
+            "hp": 1000.0,
+            "flying": true
+        },
+        {
+            "trial": 0,
+            "time": 0.26250208333333338,
+            "hp": 1000.0,
+            "flying": true
+        },
+        {
+            "trial": 0,
+            "time": 0.287502281746032,
+            "hp": 1000.0,
+            "flying": true
+        },
+        {
+            "trial": 0,
+            "time": 0.31250248015873019,
+            "hp": 1000.0,
+            "flying": true
+        },
+        {
+            "trial": 0,
+            "time": 0.3375026785714288,
+            "hp": 1000.0,
+            "flying": true
+        },
+        {
+            "trial": 0,
+            "time": 0.362502876984127,
+            "hp": 1000.0,
+            "flying": true
+        },
+        {
+            "trial": 0,
+            "time": 0.3875030753968256,
+            "hp": 1000.0,
+            "flying": true
+        },
+        {
+            "trial": 0,
+            "time": 0.4125032738095238,
+            "hp": 1000.0,
+            "flying": true
+        },
+        {
+            "trial": 0,
+            "time": 0.4375034722222224,
+            "hp": 1000.0,
+            "flying": true
+        },
+        {
+            "trial": 0,
+            "time": 0.4625036706349206,
+            "hp": 990.0,
+            "flying": false
+        },
+        {
+            "trial": 0,
+            "time": 0.4875038690476192,
+            "hp": 990.0,
+            "flying": false
+        },
+        {
+            "trial": 0,
+            "time": 0.5125040674603174,
+            "hp": 990.0,
+            "flying": false
+        },
+        {
+            "trial": 0,
+            "time": 0.537504265873016,
+            "hp": 990.0,
+            "flying": false
+        },
+        {
+            "trial": 0,
+            "time": 0.5625044642857142,
+            "hp": 990.0,
+            "flying": false
+        },
+        {
+            "trial": 0,
+            "time": 0.5875046626984128,
+            "hp": 990.0,
+            "flying": false
+        },
+        {
+            "trial": 0,
+            "time": 0.612504861111111,
+            "hp": 990.0,
+            "flying": false
+        },
+        {
+            "trial": 0,
+            "time": 0.6375050595238097,
+            "hp": 990.0,
+            "flying": false
+        },
+        {
+            "trial": 0,
+            "time": 0.6625052579365078,
+            "hp": 990.0,
+            "flying": false
+        },
+        {
+            "trial": 0,
+            "time": 0.6875054563492065,
+            "hp": 990.0,
+            "flying": false
+        },
+        {
+            "trial": 0,
+            "time": 0.7125056547619046,
+            "hp": 990.0,
+            "flying": false
+        },
+        {
+            "trial": 0,
+            "time": 0.7375058531746033,
+            "hp": 990.0,
+            "flying": false
+        },
+        {
+            "trial": 0,
+            "time": 0.7625060515873015,
+            "hp": 990.0,
+            "flying": false
+        },
+        {
+            "trial": 0,
+            "time": 0.7875062500000001,
+            "hp": 990.0,
+            "flying": false
+        },
+        {
+            "trial": 0,
+            "time": 0.8125064484126983,
+            "hp": 990.0,
+            "flying": false
+        },
+        {
+            "trial": 0,
+            "time": 0.8375066468253969,
+            "hp": 990.0,
+            "flying": false
+        },
+        {
+            "trial": 0,
+            "time": 0.8625068452380951,
+            "hp": 990.0,
+            "flying": false
+        },
+        {
+            "trial": 0,
+            "time": 0.8875070436507937,
+            "hp": 990.0,
+            "flying": false
+        },
+        {
+            "trial": 0,
+            "time": 0.9125072420634919,
+            "hp": 990.0,
+            "flying": false
+        },
+        {
+            "trial": 0,
+            "time": 0.9375074404761905,
+            "hp": 990.0,
+            "flying": false
+        },
+        {
+            "trial": 0,
+            "time": 0.9625076388888891,
+            "hp": 990.0,
+            "flying": false
+        },
+        {
+            "trial": 0,
+            "time": 0.9875078373015873,
+            "hp": 990.0,
+            "flying": false
+        },
+        {
+            "trial": 0,
+            "time": 1.012508035714286,
+            "hp": 990.0,
+            "flying": false
+        },
+        {
+            "trial": 0,
+            "time": 1.0375082341269842,
+            "hp": 990.0,
+            "flying": false
+        },
+        {
+            "trial": 0,
+            "time": 1.0625084325396828,
+            "hp": 990.0,
+            "flying": false
+        },
+        {
+            "trial": 0,
+            "time": 1.087508630952381,
+            "hp": 990.0,
+            "flying": false
+        },
+        {
+            "trial": 1,
+            "time": 1.1125088293650796,
+            "hp": 990.0,
+            "flying": false
+        },
+        {
+            "trial": 1,
+            "time": 1.1375090277777778,
+            "hp": 990.0,
+            "flying": false
+        },
+        {
+            "trial": 1,
+            "time": 1.1625092261904764,
+            "hp": 990.0,
+            "flying": false
+        },
+        {
+            "trial": 1,
+            "time": 1.1875094246031746,
+            "hp": 990.0,
+            "flying": false
+        },
+        {
+            "trial": 1,
+            "time": 1.2125096230158732,
+            "hp": 990.0,
+            "flying": true
+        },
+        {
+            "trial": 1,
+            "time": 1.2375098214285714,
+            "hp": 990.0,
+            "flying": true
+        },
+        {
+            "trial": 1,
+            "time": 1.26251001984127,
+            "hp": 990.0,
+            "flying": true
+        },
+        {
+            "trial": 1,
+            "time": 1.2875102182539682,
+            "hp": 990.0,
+            "flying": true
+        },
+        {
+            "trial": 1,
+            "time": 1.3125104166666669,
+            "hp": 990.0,
+            "flying": true
+        },
+        {
+            "trial": 1,
+            "time": 1.337510615079365,
+            "hp": 990.0,
+            "flying": true
+        },
+        {
+            "trial": 1,
+            "time": 1.3625108134920637,
+            "hp": 990.0,
+            "flying": true
+        },
+        {
+            "trial": 1,
+            "time": 1.3875110119047618,
+            "hp": 990.0,
+            "flying": true
+        },
+        {
+            "trial": 1,
+            "time": 1.4125112103174605,
+            "hp": 990.0,
+            "flying": true
+        },
+        {
+            "trial": 1,
+            "time": 1.4375114087301587,
+            "hp": 990.0,
+            "flying": true
+        },
+        {
+            "trial": 1,
+            "time": 1.4625116071428573,
+            "hp": 990.0,
+            "flying": true
+        },
+        {
+            "trial": 1,
+            "time": 1.4875118055555555,
+            "hp": 990.0,
+            "flying": true
+        },
+        {
+            "trial": 1,
+            "time": 1.512512003968254,
+            "hp": 990.0,
+            "flying": true
+        },
+        {
+            "trial": 1,
+            "time": 1.5375122023809523,
+            "hp": 990.0,
+            "flying": true
+        },
+        {
+            "trial": 1,
+            "time": 1.5625124007936509,
+            "hp": 990.0,
+            "flying": true
+        },
+        {
+            "trial": 1,
+            "time": 1.587512599206349,
+            "hp": 990.0,
+            "flying": true
+        },
+        {
+            "trial": 1,
+            "time": 1.6125127976190477,
+            "hp": 990.0,
+            "flying": true
+        },
+        {
+            "trial": 1,
+            "time": 1.6375129960317459,
+            "hp": 990.0,
+            "flying": true
+        },
+        {
+            "trial": 1,
+            "time": 1.6625131944444445,
+            "hp": 990.0,
+            "flying": true
+        },
+        {
+            "trial": 1,
+            "time": 1.6875133928571427,
+            "hp": 990.0,
+            "flying": true
+        },
+        {
+            "trial": 1,
+            "time": 1.7125135912698413,
+            "hp": 990.0,
+            "flying": true
+        },
+        {
+            "trial": 1,
+            "time": 1.7375137896825399,
+            "hp": 990.0,
+            "flying": true
+        },
+        {
+            "trial": 1,
+            "time": 1.762513988095238,
+            "hp": 990.0,
+            "flying": true
+        },
+        {
+            "trial": 1,
+            "time": 1.7875141865079368,
+            "hp": 990.0,
+            "flying": true
+        },
+        {
+            "trial": 1,
+            "time": 1.8125143849206349,
+            "hp": 977.0,
+            "flying": false
+        },
+        {
+            "trial": 1,
+            "time": 1.8375145833333336,
+            "hp": 977.0,
+            "flying": false
+        },
+        {
+            "trial": 1,
+            "time": 1.8625147817460317,
+            "hp": 977.0,
+            "flying": false
+        },
+        {
+            "trial": 1,
+            "time": 1.8875149801587304,
+            "hp": 977.0,
+            "flying": false
+        },
+        {
+            "trial": 1,
+            "time": 1.9125151785714286,
+            "hp": 977.0,
+            "flying": false
+        },
+        {
+            "trial": 1,
+            "time": 1.9375153769841272,
+            "hp": 977.0,
+            "flying": false
+        },
+        {
+            "trial": 1,
+            "time": 1.9625155753968254,
+            "hp": 977.0,
+            "flying": false
+        },
+        {
+            "trial": 1,
+            "time": 1.987515773809524,
+            "hp": 977.0,
+            "flying": false
+        },
+        {
+            "trial": 1,
+            "time": 2.0125159722222225,
+            "hp": 977.0,
+            "flying": false
+        },
+        {
+            "trial": 1,
+            "time": 2.0375161706349207,
+            "hp": 977.0,
+            "flying": false
+        },
+        {
+            "trial": 1,
+            "time": 2.0625163690476189,
+            "hp": 977.0,
+            "flying": false
+        },
+        {
+            "trial": 1,
+            "time": 2.0875165674603179,
+            "hp": 977.0,
+            "flying": false
+        },
+        {
+            "trial": 1,
+            "time": 2.112516765873016,
+            "hp": 977.0,
+            "flying": false
+        },
+        {
+            "trial": 1,
+            "time": 2.137516964285714,
+            "hp": 977.0,
+            "flying": false
+        },
+        {
+            "trial": 1,
+            "time": 2.162517162698413,
+            "hp": 977.0,
+            "flying": false
+        },
+        {
+            "trial": 1,
+            "time": 2.1875173611111116,
+            "hp": 977.0,
+            "flying": false
+        },
+        {
+            "trial": 2,
+            "time": 2.2125175595238097,
+            "hp": 977.0,
+            "flying": false
+        },
+        {
+            "trial": 2,
+            "time": 2.2375177579365079,
+            "hp": 977.0,
+            "flying": false
+        },
+        {
+            "trial": 2,
+            "time": 2.262517956349207,
+            "hp": 977.0,
+            "flying": false
+        },
+        {
+            "trial": 2,
+            "time": 2.287518154761905,
+            "hp": 977.0,
+            "flying": false
+        },
+        {
+            "trial": 2,
+            "time": 2.312518353174603,
+            "hp": 977.0,
+            "flying": true
+        },
+        {
+            "trial": 2,
+            "time": 2.3375185515873015,
+            "hp": 977.0,
+            "flying": true
+        },
+        {
+            "trial": 2,
+            "time": 2.3625187500000006,
+            "hp": 977.0,
+            "flying": true
+        },
+        {
+            "trial": 2,
+            "time": 2.3875189484126988,
+            "hp": 977.0,
+            "flying": true
+        },
+        {
+            "trial": 2,
+            "time": 2.412519146825397,
+            "hp": 977.0,
+            "flying": true
+        },
+        {
+            "trial": 2,
+            "time": 2.437519345238095,
+            "hp": 977.0,
+            "flying": true
+        },
+        {
+            "trial": 2,
+            "time": 2.462519543650794,
+            "hp": 977.0,
+            "flying": true
+        },
+        {
+            "trial": 2,
+            "time": 2.4875197420634924,
+            "hp": 977.0,
+            "flying": true
+        },
+        {
+            "trial": 2,
+            "time": 2.5125199404761906,
+            "hp": 977.0,
+            "flying": true
+        },
+        {
+            "trial": 2,
+            "time": 2.5375201388888897,
+            "hp": 977.0,
+            "flying": true
+        },
+        {
+            "trial": 2,
+            "time": 2.5625203373015879,
+            "hp": 977.0,
+            "flying": true
+        },
+        {
+            "trial": 2,
+            "time": 2.587520535714286,
+            "hp": 977.0,
+            "flying": true
+        },
+        {
+            "trial": 2,
+            "time": 2.612520734126984,
+            "hp": 977.0,
+            "flying": true
+        },
+        {
+            "trial": 2,
+            "time": 2.637520932539683,
+            "hp": 977.0,
+            "flying": true
+        },
+        {
+            "trial": 2,
+            "time": 2.6625211309523815,
+            "hp": 977.0,
+            "flying": true
+        },
+        {
+            "trial": 2,
+            "time": 2.6875213293650797,
+            "hp": 977.0,
+            "flying": true
+        },
+        {
+            "trial": 2,
+            "time": 2.7125215277777778,
+            "hp": 977.0,
+            "flying": true
+        },
+        {
+            "trial": 2,
+            "time": 2.7375217261904769,
+            "hp": 977.0,
+            "flying": true
+        },
+        {
+            "trial": 2,
+            "time": 2.762521924603175,
+            "hp": 964.0,
+            "flying": false
+        },
+        {
+            "trial": 2,
+            "time": 2.787522123015873,
+            "hp": 964.0,
+            "flying": false
+        },
+        {
+            "trial": 2,
+            "time": 2.8125223214285715,
+            "hp": 964.0,
+            "flying": false
+        },
+        {
+            "trial": 2,
+            "time": 2.8375225198412705,
+            "hp": 964.0,
+            "flying": false
+        },
+        {
+            "trial": 2,
+            "time": 2.8625227182539687,
+            "hp": 964.0,
+            "flying": false
+        },
+        {
+            "trial": 2,
+            "time": 2.8875229166666669,
+            "hp": 964.0,
+            "flying": false
+        },
+        {
+            "trial": 2,
+            "time": 2.912523115079365,
+            "hp": 964.0,
+            "flying": false
+        },
+        {
+            "trial": 2,
+            "time": 2.937523313492064,
+            "hp": 964.0,
+            "flying": false
+        },
+        {
+            "trial": 2,
+            "time": 2.962523511904762,
+            "hp": 964.0,
+            "flying": false
+        },
+        {
+            "trial": 2,
+            "time": 2.9875237103174605,
+            "hp": 964.0,
+            "flying": false
+        },
+        {
+            "trial": 2,
+            "time": 3.0125239087301587,
+            "hp": 964.0,
+            "flying": false
+        },
+        {
+            "trial": 2,
+            "time": 3.0375241071428578,
+            "hp": 964.0,
+            "flying": false
+        },
+        {
+            "trial": 2,
+            "time": 3.0625243055555559,
+            "hp": 964.0,
+            "flying": false
+        },
+        {
+            "trial": 2,
+            "time": 3.087524503968254,
+            "hp": 964.0,
+            "flying": false
+        },
+        {
+            "trial": 2,
+            "time": 3.112524702380952,
+            "hp": 964.0,
+            "flying": false
+        },
+        {
+            "trial": 2,
+            "time": 3.137524900793651,
+            "hp": 964.0,
+            "flying": false
+        },
+        {
+            "trial": 2,
+            "time": 3.1625250992063496,
+            "hp": 964.0,
+            "flying": false
+        },
+        {
+            "trial": 2,
+            "time": 3.1875252976190477,
+            "hp": 964.0,
+            "flying": false
+        },
+        {
+            "trial": 2,
+            "time": 3.2125254960317459,
+            "hp": 964.0,
+            "flying": false
+        },
+        {
+            "trial": 2,
+            "time": 3.237525694444445,
+            "hp": 964.0,
+            "flying": false
+        },
+        {
+            "trial": 2,
+            "time": 3.262525892857143,
+            "hp": 964.0,
+            "flying": false
+        },
+        {
+            "trial": 2,
+            "time": 3.287526091269841,
+            "hp": 964.0,
+            "flying": false
+        },
+        {
+            "trial": 3,
+            "time": 3.3125262896825404,
+            "hp": 964.0,
+            "flying": false
+        },
+        {
+            "trial": 3,
+            "time": 3.3375264880952386,
+            "hp": 964.0,
+            "flying": false
+        },
+        {
+            "trial": 3,
+            "time": 3.3625266865079368,
+            "hp": 964.0,
+            "flying": false
+        },
+        {
+            "trial": 3,
+            "time": 3.387526884920635,
+            "hp": 964.0,
+            "flying": false
+        },
+        {
+            "trial": 3,
+            "time": 3.412527083333334,
+            "hp": 964.0,
+            "flying": true
+        },
+        {
+            "trial": 3,
+            "time": 3.437527281746032,
+            "hp": 964.0,
+            "flying": true
+        },
+        {
+            "trial": 3,
+            "time": 3.4625274801587304,
+            "hp": 964.0,
+            "flying": true
+        },
+        {
+            "trial": 3,
+            "time": 3.4875276785714286,
+            "hp": 964.0,
+            "flying": true
+        },
+        {
+            "trial": 3,
+            "time": 3.5125278769841277,
+            "hp": 964.0,
+            "flying": true
+        },
+        {
+            "trial": 3,
+            "time": 3.5375280753968258,
+            "hp": 964.0,
+            "flying": true
+        },
+        {
+            "trial": 3,
+            "time": 3.562528273809524,
+            "hp": 964.0,
+            "flying": true
+        },
+        {
+            "trial": 3,
+            "time": 3.587528472222222,
+            "hp": 964.0,
+            "flying": true
+        },
+        {
+            "trial": 3,
+            "time": 3.612528670634921,
+            "hp": 964.0,
+            "flying": true
+        },
+        {
+            "trial": 3,
+            "time": 3.6375288690476195,
+            "hp": 964.0,
+            "flying": true
+        },
+        {
+            "trial": 3,
+            "time": 3.6625290674603176,
+            "hp": 964.0,
+            "flying": true
+        },
+        {
+            "trial": 3,
+            "time": 3.6875292658730158,
+            "hp": 964.0,
+            "flying": true
+        },
+        {
+            "trial": 3,
+            "time": 3.7125294642857149,
+            "hp": 964.0,
+            "flying": true
+        },
+        {
+            "trial": 3,
+            "time": 3.737529662698413,
+            "hp": 964.0,
+            "flying": true
+        },
+        {
+            "trial": 3,
+            "time": 3.762529861111111,
+            "hp": 954.0,
+            "flying": false
+        },
+        {
+            "trial": 3,
+            "time": 3.7875300595238094,
+            "hp": 954.0,
+            "flying": false
+        },
+        {
+            "trial": 3,
+            "time": 3.8125302579365085,
+            "hp": 954.0,
+            "flying": false
+        },
+        {
+            "trial": 3,
+            "time": 3.8375304563492067,
+            "hp": 954.0,
+            "flying": false
+        },
+        {
+            "trial": 3,
+            "time": 3.8625306547619049,
+            "hp": 954.0,
+            "flying": false
+        },
+        {
+            "trial": 3,
+            "time": 3.887530853174603,
+            "hp": 954.0,
+            "flying": false
+        },
+        {
+            "trial": 3,
+            "time": 3.912531051587302,
+            "hp": 954.0,
+            "flying": false
+        },
+        {
+            "trial": 3,
+            "time": 3.93753125,
+            "hp": 954.0,
+            "flying": false
+        },
+        {
+            "trial": 3,
+            "time": 3.9625314484126985,
+            "hp": 954.0,
+            "flying": false
+        },
+        {
+            "trial": 3,
+            "time": 3.9875316468253967,
+            "hp": 954.0,
+            "flying": false
+        },
+        {
+            "trial": 3,
+            "time": 4.012531845238096,
+            "hp": 954.0,
+            "flying": false
+        },
+        {
+            "trial": 3,
+            "time": 4.037532043650794,
+            "hp": 954.0,
+            "flying": false
+        },
+        {
+            "trial": 3,
+            "time": 4.062532242063492,
+            "hp": 954.0,
+            "flying": false
+        },
+        {
+            "trial": 3,
+            "time": 4.087532440476191,
+            "hp": 954.0,
+            "flying": false
+        },
+        {
+            "trial": 3,
+            "time": 4.112532638888889,
+            "hp": 954.0,
+            "flying": false
+        },
+        {
+            "trial": 3,
+            "time": 4.137532837301587,
+            "hp": 954.0,
+            "flying": false
+        },
+        {
+            "trial": 3,
+            "time": 4.162533035714286,
+            "hp": 954.0,
+            "flying": false
+        },
+        {
+            "trial": 3,
+            "time": 4.187533234126985,
+            "hp": 954.0,
+            "flying": false
+        },
+        {
+            "trial": 3,
+            "time": 4.212533432539683,
+            "hp": 954.0,
+            "flying": false
+        },
+        {
+            "trial": 3,
+            "time": 4.237533630952381,
+            "hp": 954.0,
+            "flying": false
+        },
+        {
+            "trial": 3,
+            "time": 4.262533829365079,
+            "hp": 954.0,
+            "flying": false
+        },
+        {
+            "trial": 3,
+            "time": 4.287534027777778,
+            "hp": 954.0,
+            "flying": false
+        },
+        {
+            "trial": 3,
+            "time": 4.312534226190476,
+            "hp": 954.0,
+            "flying": false
+        },
+        {
+            "trial": 3,
+            "time": 4.337534424603175,
+            "hp": 954.0,
+            "flying": false
+        },
+        {
+            "trial": 3,
+            "time": 4.362534623015873,
+            "hp": 954.0,
+            "flying": false
+        },
+        {
+            "trial": 3,
+            "time": 4.387534821428572,
+            "hp": 954.0,
+            "flying": false
+        },
+        {
+            "trial": 4,
+            "time": 4.41253501984127,
+            "hp": 954.0,
+            "flying": false
+        },
+        {
+            "trial": 4,
+            "time": 4.437535218253968,
+            "hp": 954.0,
+            "flying": false
+        },
+        {
+            "trial": 4,
+            "time": 4.462535416666666,
+            "hp": 954.0,
+            "flying": false
+        },
+        {
+            "trial": 4,
+            "time": 4.4875356150793659,
+            "hp": 954.0,
+            "flying": false
+        },
+        {
+            "trial": 4,
+            "time": 4.512535813492064,
+            "hp": 954.0,
+            "flying": true
+        },
+        {
+            "trial": 4,
+            "time": 4.537536011904762,
+            "hp": 954.0,
+            "flying": true
+        },
+        {
+            "trial": 4,
+            "time": 4.56253621031746,
+            "hp": 954.0,
+            "flying": true
+        },
+        {
+            "trial": 4,
+            "time": 4.587536408730159,
+            "hp": 954.0,
+            "flying": true
+        },
+        {
+            "trial": 4,
+            "time": 4.612536607142857,
+            "hp": 954.0,
+            "flying": true
+        },
+        {
+            "trial": 4,
+            "time": 4.6375368055555559,
+            "hp": 954.0,
+            "flying": true
+        },
+        {
+            "trial": 4,
+            "time": 4.662537003968254,
+            "hp": 954.0,
+            "flying": true
+        },
+        {
+            "trial": 4,
+            "time": 4.687537202380953,
+            "hp": 954.0,
+            "flying": true
+        },
+        {
+            "trial": 4,
+            "time": 4.712537400793651,
+            "hp": 954.0,
+            "flying": true
+        },
+        {
+            "trial": 4,
+            "time": 4.737537599206349,
+            "hp": 944.0,
+            "flying": false
+        },
+        {
+            "trial": 4,
+            "time": 4.762537797619047,
+            "hp": 944.0,
+            "flying": false
+        },
+        {
+            "trial": 4,
+            "time": 4.787537996031746,
+            "hp": 944.0,
+            "flying": false
+        },
+        {
+            "trial": 4,
+            "time": 4.8125381944444449,
+            "hp": 944.0,
+            "flying": false
+        },
+        {
+            "trial": 4,
+            "time": 4.837538392857143,
+            "hp": 944.0,
+            "flying": false
+        },
+        {
+            "trial": 4,
+            "time": 4.862538591269842,
+            "hp": 944.0,
+            "flying": false
+        },
+        {
+            "trial": 4,
+            "time": 4.88753878968254,
+            "hp": 944.0,
+            "flying": false
+        },
+        {
+            "trial": 4,
+            "time": 4.912538988095238,
+            "hp": 944.0,
+            "flying": false
+        },
+        {
+            "trial": 4,
+            "time": 4.937539186507936,
+            "hp": 944.0,
+            "flying": false
+        },
+        {
+            "trial": 4,
+            "time": 4.962539384920635,
+            "hp": 944.0,
+            "flying": false
+        },
+        {
+            "trial": 4,
+            "time": 4.987539583333334,
+            "hp": 944.0,
+            "flying": false
+        },
+        {
+            "trial": 4,
+            "time": 5.012539781746032,
+            "hp": 944.0,
+            "flying": false
+        },
+        {
+            "trial": 4,
+            "time": 5.03753998015873,
+            "hp": 944.0,
+            "flying": false
+        },
+        {
+            "trial": 4,
+            "time": 5.062540178571429,
+            "hp": 944.0,
+            "flying": false
+        },
+        {
+            "trial": 4,
+            "time": 5.087540376984127,
+            "hp": 944.0,
+            "flying": false
+        },
+        {
+            "trial": 4,
+            "time": 5.112540575396825,
+            "hp": 944.0,
+            "flying": false
+        },
+        {
+            "trial": 4,
+            "time": 5.137540773809524,
+            "hp": 944.0,
+            "flying": false
+        },
+        {
+            "trial": 4,
+            "time": 5.162540972222223,
+            "hp": 944.0,
+            "flying": false
+        },
+        {
+            "trial": 4,
+            "time": 5.187541170634921,
+            "hp": 944.0,
+            "flying": false
+        },
+        {
+            "trial": 4,
+            "time": 5.212541369047619,
+            "hp": 944.0,
+            "flying": false
+        },
+        {
+            "trial": 4,
+            "time": 5.237541567460317,
+            "hp": 944.0,
+            "flying": false
+        },
+        {
+            "trial": 4,
+            "time": 5.262541765873016,
+            "hp": 944.0,
+            "flying": false
+        },
+        {
+            "trial": 4,
+            "time": 5.287541964285714,
+            "hp": 944.0,
+            "flying": false
+        },
+        {
+            "trial": 4,
+            "time": 5.312542162698413,
+            "hp": 944.0,
+            "flying": false
+        },
+        {
+            "trial": 4,
+            "time": 5.337542361111111,
+            "hp": 944.0,
+            "flying": false
+        },
+        {
+            "trial": 4,
+            "time": 5.36254255952381,
+            "hp": 944.0,
+            "flying": false
+        },
+        {
+            "trial": 4,
+            "time": 5.387542757936508,
+            "hp": 944.0,
+            "flying": false
+        },
+        {
+            "trial": 4,
+            "time": 5.412542956349206,
+            "hp": 944.0,
+            "flying": false
+        },
+        {
+            "trial": 4,
+            "time": 5.437543154761904,
+            "hp": 944.0,
+            "flying": false
+        },
+        {
+            "trial": 4,
+            "time": 5.4625433531746039,
+            "hp": 944.0,
+            "flying": false
+        },
+        {
+            "trial": 4,
+            "time": 5.487543551587302,
+            "hp": 944.0,
+            "flying": false
+        }
+    ],
+    "shots": [
+        {
+            "speed": 13.480612754821778,
+            "baseSpeed": 15.0,
+            "ratio": 0.8987075090408325,
+            "physicalSpeed": 13.480116844177246,
+            "damage": 10.0,
+            "initialHP": 1000.0,
+            "endHP": 990.0,
+            "range": 8.0,
+            "launch": 0.11250089285714293,
+            "hit": 0.4625036706349206,
+            "first": 0,
+            "last": 43
+        },
+        {
+            "speed": 8.038816452026368,
+            "baseSpeed": 15.0,
+            "ratio": 0.5359210968017578,
+            "physicalSpeed": 8.0382661819458,
+            "damage": 13.0,
+            "initialHP": 990.0,
+            "endHP": 977.0,
+            "range": 8.0,
+            "launch": 1.2125096230158732,
+            "hit": 1.8000142857142858,
+            "first": 44,
+            "last": 87
+        },
+        {
+            "speed": 10.581849098205567,
+            "baseSpeed": 15.0,
+            "ratio": 0.7054566144943237,
+            "physicalSpeed": 10.582191467285157,
+            "damage": 13.0,
+            "initialHP": 977.0,
+            "endHP": 964.0,
+            "range": 8.0,
+            "launch": 2.312518353174603,
+            "hit": 2.762521924603175,
+            "first": 88,
+            "last": 131
+        },
+        {
+            "speed": 14.163724899291993,
+            "baseSpeed": 15.0,
+            "ratio": 0.9442483186721802,
+            "physicalSpeed": 14.163705825805664,
+            "damage": 10.0,
+            "initialHP": 964.0,
+            "endHP": 954.0,
+            "range": 8.0,
+            "launch": 3.412527083333334,
+            "hit": 3.750029761904762,
+            "first": 132,
+            "last": 175
+        },
+        {
+            "speed": 21.113948822021486,
+            "baseSpeed": 15.0,
+            "ratio": 1.4075965881347657,
+            "physicalSpeed": 21.114334106445314,
+            "damage": 10.0,
+            "initialHP": 954.0,
+            "endHP": 944.0,
+            "range": 8.0,
+            "launch": 4.512535813492064,
+            "hit": 4.737537599206349,
+            "first": 176,
+            "last": 219
+        }
+    ]
+}

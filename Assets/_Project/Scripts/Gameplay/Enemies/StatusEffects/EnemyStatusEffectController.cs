@@ -96,8 +96,8 @@ namespace Necrocis
 
         private void RefreshStatusVisuals()
         {
-            bool poisoned = IsPoisoned;
-            bool frozen = IsSlowed;
+            bool poisoned = poison.HasActive(includeCysts: false);
+            bool frozen = IsFrozenVisualActive;
             bool bleeding = IsBleeding;
             if (!poisoned && !frozen && !bleeding && statusVisualOverlay == null)
             {
@@ -219,8 +219,8 @@ namespace Necrocis
                 return;
             }
             SyncAnchor();
-            if (coldWake != null && owner.StatusEffects.IsSlowed)
-                coldWake.Update(sourceRenderer, owner.StatusEffects.ActiveSlowRatio);
+            if (coldWake != null && owner.StatusEffects.IsFrozenVisualActive)
+                coldWake.Update(sourceRenderer, owner.StatusEffects.ColdSlowRatio);
 
             if (poisonOverlay != null && poisonOverlay.enabled)
             {

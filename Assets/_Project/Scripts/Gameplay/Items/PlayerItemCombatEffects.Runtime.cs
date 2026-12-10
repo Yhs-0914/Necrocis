@@ -13,7 +13,7 @@ namespace Necrocis
             if(ownership!=null)return;
             ownership=new ItemOwnershipTransitions(this);
             queries=new ItemCombatQueries(this);
-            timed=new ItemTimedModifiers(this,ownership,queries);
+            timed=new ItemTimedModifiers(this,ownership);
             attack=new ItemAttackEffects(this,ownership,queries,timed);
             ownership.timed=timed;
             ownership.attack=attack;
@@ -43,6 +43,7 @@ namespace Necrocis
         List<EnemyController> IItemCombatHost.SharedTargets=>tempEnemyTargets;
         ItemKillEffectState IItemCombatHost.KillState=>killState;
         ItemCompanionRuntime IItemCombatHost.Companions=>Companions;
+        void IItemCombatHost.ClearInfectedHosts() => companionRuntime?.ClearInfectedHosts();
         int IItemCombatHost.ExistingCompanionCount=>companionRuntime!=null?companionRuntime.ActiveCount:0;
         SpriteRenderer IItemCombatHost.UnstableCoreOverlay=>unstableCoreOverlay;
         bool IItemCombatHost.Enabled{get=>enabled;set=>enabled=value;}
@@ -81,9 +82,7 @@ namespace Necrocis
         void IItemCombatHost.PlayOrganTentacleStrike(EnemyController enemy)
             => OrganTentacleStrikeVisual.Play(enemy, tentacleStrikes);
         void IItemCombatHost.SpawnOverheatExplosionVisual()=>SpawnOverheatExplosionVisual();
-        void IItemCombatHost.SpawnTentacleBindVisual(Vector3 position,float duration)=>SpawnTentacleBindVisual(position,duration);
         void IItemCombatHost.ClearPlateletMembraneOutline()=>ClearPlateletMembraneOutline();
         void IItemCombatHost.UpdatePlateletMembraneOutline()=>UpdatePlateletMembraneOutline();
-        void IItemCombatHost.ClearKillChainStatBuff(object source,ref float value)=>ClearKillChainStatBuff(source,ref value);
     }
 }

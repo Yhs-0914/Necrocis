@@ -7,20 +7,67 @@ namespace Necrocis
         internal readonly List<(EnemyController enemy, uint generation)> electricChainCandidates = new List<(EnemyController, uint)>();
         internal bool applyingElectricChain;
         internal uint electricChainLifetimeVersion;
-        internal readonly HashSet<EnemyController> tempParasiticBombEnemies = new HashSet<EnemyController>();
-        internal int macrophageStacks;
-        internal float macrophageExpireTime = float.NegativeInfinity;
-        internal float macrophageAppliedAttackBonus;
-        internal int gluttonousOrganStacks;
-        internal float gluttonousOrganExpireTime = float.NegativeInfinity;
-        internal float gluttonousOrganAppliedMoveBonus;
-        internal float electricChainNextReadyTime = float.NegativeInfinity;
-        internal float infectionTransferNextReadyTime = float.NegativeInfinity;
-        internal bool applyingParasiticBombDamage;
-        internal readonly object macrophageModifierSource = new object();
-        internal readonly object gluttonousOrganModifierSource = new object();
+        internal readonly KillStackBuff Macrophage = new KillStackBuff(CharacterStatType.AttackPower);
+        internal readonly KillStackBuff GluttonousOrgan = new KillStackBuff(CharacterStatType.MoveSpeed);
+        internal double electricChainNextReadyTime;
+        internal void RestoreElectricCooldown(SavedItemStateData saved, float cooldown)
+        {
+            electricChainNextReadyTime = RestoredDeadline(saved?.electricChainCooldownRemaining ?? 0d, cooldown);
+        }
+        internal void RestoreInfectionCooldown(SavedItemStateData saved, float cooldown)
+        {
+            infectionTransferNextReadyTime = RestoredDeadline(saved?.infectionTransferCooldownRemaining ?? 0d, cooldown);
+        }
+        private static double RestoredDeadline(double left, float cooldown) => Time.timeAsDouble
+            + (double.IsFinite(left) ? System.Math.Clamp(left, 0d, Mathf.Max(0f, cooldown)) : 0d);
+        internal double infectionTransferNextReadyTime;
         internal Collider[] parasiticBombHitBuffer = new Collider[32];
     }
+    // Each item owns its modifier and its scaled-game-time deadline independently.
+    internal sealed class KillStackBuff
+    {
+        private readonly CharacterStatType stat;
+        private int stacks;
+        private double expires;
+
+        internal KillStackBuff(CharacterStatType stat) { this.stat = stat; }
+        internal bool HasStacks => stacks > 0;
+
+        internal void RegisterKill(CharacterStats recipient, int cap, float duration, float perStack)
+        {
+            double now = Time.timeAsDouble;
+            int active = now < expires ? stacks : 0;
+            Apply(recipient, Mathf.Min(active + 1, Mathf.Max(1, cap)), now + Mathf.Max(.1f, duration), perStack);
+        }
+
+        internal void Expire(CharacterStats recipient, bool owned)
+        {
+            if (HasStacks && (!owned || Time.timeAsDouble >= expires)) Clear(recipient);
+        }
+
+        internal void Capture(out int active, out double remaining)
+        {
+            remaining = HasStacks ? System.Math.Max(0d, expires - Time.timeAsDouble) : 0d;
+            active = remaining > 0d ? stacks : 0;
+        }
+
+        internal void Restore(CharacterStats recipient, int count, double remaining, int cap, float duration, float perStack)
+        {
+            double left = double.IsFinite(remaining) ? System.Math.Clamp(remaining, 0d, Mathf.Max(.1f, duration)) : 0d;
+            int active = left > 0d ? Mathf.Clamp(count, 0, Mathf.Max(1, cap)) : 0;
+            Apply(recipient, active, Time.timeAsDouble + left, perStack);
+        }
+
+        internal void Clear(CharacterStats recipient) => Apply(recipient, 0, 0d, 0f);
+
+        private void Apply(CharacterStats recipient, int count, double until, float perStack)
+        {
+            stacks = count;
+            expires = count > 0 ? until : 0d;
+            recipient?.SetSourceModifier(stat, count * Mathf.Max(0f, perStack), CharacterStatModifierMode.Flat, this);
+        }
+    }
+
     internal readonly struct ItemKillEffectSettings
     {
         internal readonly float electricChainDamage;

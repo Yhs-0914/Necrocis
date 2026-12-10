@@ -13,6 +13,7 @@ namespace Necrocis
         private readonly ItemTimedModifiers timed;
         internal AcidItemEffects Acid { get; }
         internal PeriodicItemEffects Poison { get; }
+        internal PeriodicItemEffects Infection { get; }
         internal PeriodicItemEffects Bleed { get; }
         internal SlowItemEffects Slow { get; }
         internal ItemAttackEffects(IItemCombatHost host,IItemOwnershipView ownership,ItemCombatQueries queries,ItemTimedModifiers timed)
@@ -20,6 +21,7 @@ namespace Necrocis
             this.host=host;this.ownership=ownership;this.queries=queries;this.timed=timed;
             Acid=new AcidItemEffects(host,ownership);
             Poison = new PeriodicItemEffects(host, ownership, PeriodicStatus.Poison);
+            Infection = new PeriodicItemEffects(host, ownership, PeriodicStatus.Poison);
             Bleed = new PeriodicItemEffects(host, ownership, PeriodicStatus.Bleed);
             Slow = new SlowItemEffects(host, ownership);
         }
@@ -326,7 +328,11 @@ namespace Necrocis
 
             if (ownership.HasFocusedNerve)
             {
-                bonus += timed.GetFocusedNerveAttackBonus();
+                int count = queries.CountEnemiesWithinRadius(host.Transform.position, settings.focusedNerveRadius, limit: 4);
+                if (count <= 1)
+                    bonus += Mathf.Max(0f, settings.focusedNerveHighAttackBonus);
+                else if (count <= 3)
+                    bonus += Mathf.Max(0f, settings.focusedNerveLowAttackBonus);
             }
 
             return bonus;
@@ -391,19 +397,25 @@ namespace Necrocis
 
         public ItemTargetHit PrepareTargetHit(EnemyController enemy, BasicAttackDamage damage, bool canSwitch)
         {
-            BasicAttackDamage adjusted = damage.Value < 0f ? (BasicAttackDamage)0f : damage;
+            BasicAttackDamage adjusted = ApplyHeartSniper(enemy, damage.Value < 0f ? (BasicAttackDamage)0f : damage);
             if (enemy == null) return new ItemTargetHit(adjusted);
-            if (ownership.HasHeartSniper && queries.IsEnemyAboveHealthRatio(enemy, Mathf.Clamp01(settings.heartSniperHealthThreshold)))
-                adjusted = adjusted.Scale(1f + Mathf.Max(0f, settings.heartSniperDamageBonusRatio));
             return ownership.HasBioResonance
                 ? resonance.Prepare(enemy.LogicalLife, adjusted, canSwitch, Time.timeAsDouble,
                     settings.bioResonanceStackWindow, settings.bioResonanceMaxStacks, settings.bioResonanceStackDamageBonus)
                 : new ItemTargetHit(adjusted);
         }
 
-        public void TryApplyPostDamageExecutionInstinct(EnemyController enemy, float appliedDamage, uint? expectedGeneration = null)
+        internal BasicAttackDamage ApplyHeartSniper(EnemyController enemy, BasicAttackDamage damage)
         {
-            if (!ownership.HasExecutionInstinct || enemy == null || enemy.IsDead || (expectedGeneration.HasValue && enemy.SpawnGeneration != expectedGeneration.Value))
+            if (ownership.HasHeartSniper && queries.IsEnemyAboveHealthRatio(enemy, Mathf.Clamp01(settings.heartSniperHealthThreshold)))
+                return damage.Scale(1f + Mathf.Max(0f, settings.heartSniperDamageBonusRatio));
+            return damage;
+        }
+
+        public void TryApplyPostDamageExecutionInstinct(EnemyController enemy, float appliedDamage, DamageResult hit, uint expectedGeneration)
+        {
+            if (!ownership.HasExecutionInstinct || !hit.IsUnblockedHit || appliedDamage <= 0f ||
+                !queries.IsEnemyTargetable(enemy) || enemy.SpawnGeneration != expectedGeneration)
             {
                 return;
             }
@@ -413,12 +425,13 @@ namespace Necrocis
                 return;
             }
 
-            if (UnityEngine.Random.value > Mathf.Clamp01(settings.executionInstinctChance))
+            float chance = Mathf.Clamp01(settings.executionInstinctChance);
+            if (chance <= 0f || (chance < 1f && UnityEngine.Random.value >= chance))
             {
                 return;
             }
 
-            if (queries.IsBossLikeEnemy(enemy) || enemy.IsElite)
+            if (queries.IsBossOrElite(enemy))
             {
                 float bonusMultiplier = Mathf.Max(1f, settings.executionInstinctBossDamageMultiplier) - 1f;
                 float bonusDamage = Mathf.Max(0f, appliedDamage) * bonusMultiplier;
@@ -544,9 +557,10 @@ namespace Necrocis
 
                 var hit = PrepareTargetHit(enemy, damage, canSwitchTarget);
                 float adjusted = hit.Damage;
-                if (enemy.TakeItemHit(hit, explosionSource).IsUnblockedHit) canSwitchTarget = false;
+                var directHit = enemy.TakeItemHit(hit, explosionSource);
+                if (directHit.IsUnblockedHit) canSwitchTarget = false;
                 if (version != sessionVersion) return;
-                TryApplyPostDamageExecutionInstinct(enemy, adjusted, life.Generation);
+                TryApplyPostDamageExecutionInstinct(enemy, adjusted, directHit, life.Generation);
                 if (version != sessionVersion) return;
                 ApplyCommonOnHitEffects(enemy, adjusted, hitPosition, life.Generation, ItemHitOrigin.IndirectItem);
             }

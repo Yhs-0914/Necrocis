@@ -1,0 +1,198 @@
+{
+  "status": "PASS",
+  "number": 90,
+  "id": "frenzy_hormone",
+  "unity": "6000.3.9f1",
+  "dateKST": "2026-12-09",
+  "source": "https://app.notion.com/p/Necrocis-160-41480f66dafa80a28368e3eda16a12ca#a258ef86ebe14f4794b64f6d617ff79a",
+  "duration": 3,
+  "cooldownFromHit": 8,
+  "bonuses": {
+    "attack": 0.5,
+    "move": 1,
+    "attackSpeedPercent": 20
+  },
+  "rolls": [
+    134,
+    130,
+    120
+  ],
+  "orders": {
+    "orders": 24,
+    "restores": 48,
+    "offensiveOrders": 24,
+    "explosionOrders": 6,
+    "pairedTimers": 2,
+    "revivalCases": 6
+  },
+  "coldContinues": {
+    "attack": [
+      "AttackPower",
+      1.8444584608843537,
+      6.844458460884353
+    ],
+    "move": [
+      "MoveSpeed",
+      1.8439964640022675,
+      6.8439964640022675
+    ],
+    "speed": [
+      "AttackSpeed",
+      1.8439102182539688,
+      6.843910218253969
+    ],
+    "cooldown": [
+      "AttackPower",
+      0.0,
+      3.5943571286848073
+    ],
+    "legacy": [
+      "None",
+      0.0,
+      0.0
+    ]
+  },
+  "legacySlotActuallyPredatesFields": true,
+  "reports": {
+    "before.json": {
+      "checks": 30,
+      "sha256": "cbadb1f0cd907934e93fdda1ecddef2ce4cd7ca8ef744c72fef6239fb8daf628"
+    },
+    "before-continue.json": {
+      "checks": 6,
+      "sha256": "22dbbd9192f41a1f5cc67c3505078a4366f1a035bf799b8bfbb90b8f62021ddf"
+    },
+    "checks.json": {
+      "checks": 3104,
+      "sha256": "73c370699a1c206fd2b0d915d7971af60cd5af1bbdfc31cf58d9f6d6c8be56fa"
+    },
+    "field.json": {
+      "checks": 2374,
+      "sha256": "5db41cbf9dd454b41a5fcb365665bb68cbf97b96c3201d08fd5b3dc62ba53b22"
+    },
+    "continue-attack.json": {
+      "checks": 20,
+      "sha256": "cb9bbcf925ca4be79cab548f47c24792a292be3873751979fa77443f8cb5bee3"
+    },
+    "slot-attack.json": {
+      "checks": 11,
+      "sha256": "164c5991299e123f3f2754d25ab1447243cd47dea1ff708df0355f2c8ed84698"
+    },
+    "continue-move.json": {
+      "checks": 20,
+      "sha256": "1cb041e465294617f449cfe53632512fccfa4e7213b7ce4b004725d8360e70d9"
+    },
+    "slot-move.json": {
+      "checks": 11,
+      "sha256": "3382d7789b056ce0b7ce2ef7ee214de05836b1d7a14bf19158862ffc6936c52f"
+    },
+    "continue-speed.json": {
+      "checks": 20,
+      "sha256": "1468c58a935d7aaf538b4e1b71e520d88ffd198d789ad48322a7177cacb833eb"
+    },
+    "slot-speed.json": {
+      "checks": 11,
+      "sha256": "34356a8a164144eb541dbc09886d6b6451563b0b4dde5953503e12016e202fd4"
+    },
+    "continue-cooldown.json": {
+      "checks": 18,
+      "sha256": "e75d002b4f9f8eb5d73df9cc5b3a8f6bc54fa87863fe1892089e5205c2cadcff"
+    },
+    "slot-cooldown.json": {
+      "checks": 11,
+      "sha256": "d76a9ceeaae3dab70675dfe9566b6b7e43a605231368a491bf853d0f757cd96d"
+    },
+    "continue-legacy.json": {
+      "checks": 13,
+      "sha256": "cb77a0c48436d3969706402618573f0d0b82a259a9d5486445392cc96902a9e1"
+    },
+    "card-1366x768.json": {
+      "checks": 47,
+      "sha256": "83d8a91a5efc324cb86107bbbc059fcd3bb34cd70f92298c4c5d03fa6dda24bc"
+    },
+    "card-1920x1080.json": {
+      "checks": 47,
+      "sha256": "009525b2475c62d673fd9a606b989da0e93dd18dc085efd5b05f0b9c1481577d"
+    }
+  },
+  "regressions": {
+    "severanceItem": {
+      "status": "PASS",
+      "checks": 3069,
+      "consoleErrors": []
+    },
+    "armor": {
+      "status": "PASS",
+      "checks": 1921,
+      "consoleErrors": []
+    },
+    "revival": {
+      "status": "PASS",
+      "checks": 1551,
+      "consoleErrors": []
+    },
+    "rampageItem": {
+      "status": "PASS",
+      "checks": 6472,
+      "consoleErrors": []
+    },
+    "bombItem": {
+      "status": "PASS",
+      "checks": 1729,
+      "consoleErrors": []
+    }
+  },
+  "media": {
+    "card.png": {
+      "width": 256,
+      "height": 363,
+      "frames": 1,
+      "sha256": "60115409e125548bf2bba147e063a5bdc7eb77921c4bd0db05be127a34a34f4c"
+    },
+    "inventory.png": {
+      "width": 1366,
+      "height": 768,
+      "frames": 1,
+      "sha256": "d7e9dbb067700d3c81181ad7dab60bf00a4c8a16591ab9163028f27fd3cba2f5"
+    },
+    "frenzy-hormone.gif": {
+      "width": 700,
+      "height": 478,
+      "frames": 135,
+      "sha256": "d81ef9e324a53c4a42809ecefe6f396a28c81ddde8bf71dc1a950aaf9754793f",
+      "durationMs": 8520
+    },
+    "frenzy-hormone-full.gif": {
+      "width": 720,
+      "height": 405,
+      "frames": 197,
+      "sha256": "c323e78b3446ec5a4a803a83112811dc01286302c39866cbcdb5f2ed33084483",
+      "durationMs": 24620
+    },
+    "selection-1366x768.png": {
+      "width": 1366,
+      "height": 768,
+      "frames": 1,
+      "sha256": "5760638a6a9e82b1c89c6427e5e2ddb8200d4b7e647d9128e31c54edc4561474"
+    },
+    "selection-1920x1080.png": {
+      "width": 1920,
+      "height": 1080,
+      "frames": 1,
+      "sha256": "921b9afe9ca05495e9ecb851d07e182b911dd44f2dd5869d641de9ee9ce9b0a1"
+    }
+  },
+  "isolatedGameplaySources": {
+    "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemCombatSettings.cs": "0f3394953cab0031ccd387efea93b5b13edcca278d7ec01172826fcb08bb48c7",
+    "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemTimedModifiers.cs": "29c3504ee4d9ece3b6a9163e247e258cd2851e96bb429bf0c062bbdfdad163a5",
+    "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemOwnershipTransitions.cs": "7bd6437f34bab1dacb5c3129f80c1a19c0991aef833715a45e96e0a881e8e0ba",
+    "Assets/_Project/Scripts/Gameplay/Items/ItemDefinition.cs": "940c76c511cd70178fc88ea0952e92345c422e059b8ecdb739ca300dacaf8ecd",
+    "Assets/_Project/Scripts/Gameplay/Items/ItemDescriptionReadModel.cs": "f187cef16307af9eba2d76e9e6a72cce3ce96b4239615e99d114922da7f51619",
+    "Assets/_Project/Scripts/Gameplay/Items/ItemDescriptionValues.cs": "3ca12c0f8399b61dd9668806b2ee3f4de88f253ee7900904b6ca8260b67a996b",
+    "Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.cs": "32a24d62224af235b9362be8424792bc16b3539a39f53cc450a8dc9224e7b7c8",
+    "Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.Descriptions.cs": "d63e5c723c78069dda4ecd58989f5896832f1ebb49680de2526005a4b33df351",
+    "Assets/_Project/Scripts/Core/Contracts/SaveModels.cs": "398cdcc881bfdfc70b34bb71cb262021fa9261ecda2060ce829970357a7b9ea7",
+    "Assets/_Project/Scenes/Hub.unity": "d115e98a5ce58ccdcce228474a0f4a524ab8140ad5112938ef7438e855af464d",
+    "Assets/_Project/Art/Generated/FinalBoss/FinalBossPlayerFallback.prefab": "f91ab9bd0adca7ac7963c60b3c7a03390fccc6dbc39cc2a1285c914752d965e0"
+  }
+}

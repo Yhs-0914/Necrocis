@@ -69,11 +69,8 @@ namespace Necrocis
         public const string ParasiticBombId = PlayerItemIds.ParasiticBombId;
         public const string FrenzyHormoneId = PlayerItemIds.FrenzyHormoneId;
 
-        private const string ParasiticBombVisualPoolName = "PlayerItem.ParasiticBombVisual";
         private const string SporeBurstVisualPoolName = "PlayerItem.SporeBurstVisual";
         private const string GuardianBlockVisualPoolName = "PlayerItem.GuardianBlockVisual";
-        private const string TentacleBindVisualPoolName = "PlayerItem.TentacleBindVisual";
-        private const string LineVisualPoolName = "PlayerItem.LineVisual";
         private const string BloodDronePoolName = "PlayerItem.BloodDrone";
         private const string GuardianOrganPoolName = "PlayerItem.GuardianOrgan";
         private const string BloodDroneProjectilePoolName = "PlayerItem.BloodDroneProjectile";
@@ -82,11 +79,6 @@ namespace Necrocis
         private const string SporeColonyEffectPath = "ItemEffects/spore_colony_effect";
         private const string BloodDroneEffectPath = "ItemEffects/blood_drone_effect";
         private const string GuardianOrganEffectPath = "ItemEffects/guardian_organ_effect";
-        private const string TentacleColonyEffectPath = "ItemEffects/tentacle_colony_effect";
-        private const string TentacleColonyConnectionEffectPath = "ItemEffects/tentacle_colony_connection_effect";
-        private const string ElectricNeuralNetworkEffectPath = "ItemEffects/electric_neural_network_effect";
-        private const string InfectionTransferenceEffectPath = "ItemEffects/infection_transference_effect";
-        private const string ParasiticBombEffectPath = "ItemEffects/parasitic_bomb_effect";
 
         [Header("Multi Shot")]
         [SerializeField] private float doubleShotSpreadAngle = 7f;
@@ -213,8 +205,7 @@ namespace Necrocis
         [SerializeField] private float imperfectRegenCooldownDuration = 15f;
         [SerializeField] private float severanceReflexDuration = 3f;
         [SerializeField] private float severanceReflexFlatAttackBonus = 3f;
-        [SerializeField] private float exoskeletonDamageReductionRatio = 0.25f;
-        [SerializeField] private float exoskeletonMoveSpeedPenalty = 1.5f;
+        [SerializeField, Range(0f, 1f)] private float exoskeletonMoveSpeedPenaltyRatio = 0.4f;
 #pragma warning disable CS0414 // Retain legacy scene fields for baseline inspectors.
         [Tooltip("Legacy serialized value. See ShieldItemCatalog.")]
         [SerializeField] private float plateletMembraneInterval = 20f;
@@ -270,8 +261,8 @@ namespace Necrocis
         [SerializeField] private float infectionTransferTickDamage = 0.5f;
         [SerializeField] private float infectionTransferCooldown = 5f;
         [SerializeField] private float macrophageDuration = 5f;
-        [SerializeField] private float macrophageAttackBonusPerStack = 0.75f;
-        [SerializeField, Min(1)] private int macrophageMaxStacks = 3;
+        [SerializeField] private float macrophageAttackBonusPerStack = 0.2f;
+        [SerializeField, Min(1)] private int macrophageMaxStacks = 5;
         [SerializeField] private float gluttonousOrganDuration = 3f;
         [SerializeField] private float gluttonousOrganMoveBonusPerStack = 0.5f;
         [SerializeField, Min(1)] private int gluttonousOrganMaxStacks = 4;
@@ -282,16 +273,15 @@ namespace Necrocis
         [SerializeField] private float bloodflowAccelerationRadius = 9f;
         [SerializeField] private float bloodflowAccelerationAttackSpeedBonus = 0.25f;
         [SerializeField] private float focusedNerveRadius = 6f;
-        [SerializeField] private float focusedNerveHighAttackBonus = 2.5f;
-        [SerializeField] private float focusedNerveLowAttackBonus = 1.25f;
-        [SerializeField] private float executionInstinctHealthThreshold = 0.3f;
-        [SerializeField, Range(0f, 1f)] private float executionInstinctChance = 0.35f;
-        [SerializeField] private float executionInstinctBossDamageMultiplier = 2f;
+        [SerializeField] private float focusedNerveHighAttackBonus = 0.5f;
+        [SerializeField] private float focusedNerveLowAttackBonus = 0.25f;
+        [SerializeField] private float executionInstinctHealthThreshold = 0.1f;
+        [SerializeField, Range(0f, 1f)] private float executionInstinctChance = 0.2f;
+        [SerializeField] private float executionInstinctBossDamageMultiplier = 1.5f;
         [SerializeField] private float berserkCellDuration = 15f;
         [SerializeField] private float berserkCellAttackBonus = 0.5f;
         [SerializeField] private float berserkCellMoveBonus = 0.5f;
         [SerializeField] private float berserkCellAttackSpeedBonus = 0.25f;
-        [SerializeField] private float berserkCellBossDetectionRadius = 18f;
 
         [Header("Mutation Chaos Items")]
         [SerializeField] private float unstableCellMinProjectileSpeedMultiplier = 0.5f;
@@ -302,24 +292,22 @@ namespace Necrocis
         [SerializeField] private float grotesqueGrowthSmallScale = 0.75f;
         [SerializeField] private float grotesqueGrowthLargeScale = 1.35f;
         [SerializeField] private float grotesqueGrowthSmallMoveBonus = 1f;
-        [SerializeField] private float grotesqueGrowthLargeAttackBonus = 2f;
-        [SerializeField] private float grotesqueGrowthLargeMovePenalty = 0.25f;
+        [SerializeField] private float grotesqueGrowthLargeAttackBonus = 0.5f;
+        [SerializeField] private float grotesqueGrowthLargeMovePenalty = 0.5f;
         [SerializeField] private float mutationRampageInterval = 15f;
-        [SerializeField] private float mutationRampageDuration = 10f;
+        [SerializeField] private float mutationRampageDuration = 7f;
         [SerializeField, Range(0f, 1f)] private float mutationRampageBuffChance = 0.6f;
-        [SerializeField] private float mutationRampageAttackBuff = 2f;
-        [SerializeField] private float mutationRampageMoveBuff = 1.5f;
-        [SerializeField] private float mutationRampageAttackSpeedBuff = 0.3f;
         [SerializeField] private float mutationRampageAttackDebuff = 0.5f;
         [SerializeField] private float mutationRampageMoveDebuff = 0.75f;
         [SerializeField] private float mutationRampageAttackSpeedDebuff = 0.25f;
+        [SerializeField] private float mutationRampageAttackBuff = 1f;
+        [SerializeField] private float mutationRampageMoveBuff = 1f;
+        [SerializeField] private float mutationRampageAttackSpeedBuff = 0.5f;
         [SerializeField, Range(0f, 1f)] private float parasiticBombChance = 0.2f;
         [SerializeField] private float parasiticBombRadius = 4f;
         [SerializeField] private float parasiticBombDamageMultiplier = 1f;
-        [SerializeField] private float frenzyHormoneDuration = 5f;
+        [SerializeField] private float frenzyHormoneDuration = 3f;
         [SerializeField] private float frenzyHormoneCooldown = 8f;
-        [SerializeField] private float frenzyHormoneMinBonus = 0.5f;
-        [SerializeField] private float frenzyHormoneMaxBonus = 1f;
 
 
         private readonly ItemKillEffectState killState = new ItemKillEffectState();
@@ -333,8 +321,7 @@ namespace Necrocis
         private bool subscribedHealthEvents;
         private readonly List<EnemyController> tempEnemyTargets = new List<EnemyController>();
         private bool disablingForEmptyInventory;
-        private static Material runtimeLineMaterial;
-        private static readonly Func<GameObject> CreateLineVisualFunc = CreateLineVisualObject;
+        private bool applicationQuitting;
         public bool HasHomingCell => Ownership.HasHomingCell;
         public bool HasRefluxOrgan => Ownership.HasRefluxOrgan;
         public bool HasPiercingMucus => Ownership.HasPiercingMucus;
@@ -402,11 +389,11 @@ namespace Necrocis
 
         [SerializeField] private float decayOrganAttackBonusPerStack = 0.5f;
 
-        [SerializeField] private float frenzyHormoneAttackBonus = 2f;
+        [SerializeField] private float frenzyHormoneAttackBonus = 0.5f;
 
-        [SerializeField] private float frenzyHormoneMoveBonus = 1.5f;
+        [SerializeField] private float frenzyHormoneMoveBonus = 1f;
 
-        [SerializeField] private float frenzyHormoneAttackSpeedBonus = 0.3f;
+        [SerializeField] private float frenzyHormoneAttackSpeedBonus = 0.2f;
 
         private void Awake()
         {
@@ -449,6 +436,8 @@ namespace Necrocis
             if (Timed.decayRuntime.Owned) Timed.decayRuntime.Observe(Time.timeAsDouble, CombatDeadline());
         }
 
+        private void OnApplicationQuit() => applicationQuitting = true;
+
         private void OnDisable()
         {
             timed?.decayRuntime.Observe(Time.timeAsDouble, double.NegativeInfinity);
@@ -460,6 +449,7 @@ namespace Necrocis
             OverheatBurstVisual.ClearFor(this);
             ClearTentacleStrikes();
             attack?.Poison.Clear();
+            attack?.Infection.Clear();
             attack?.Bleed.Clear();
             attack?.Slow.Clear();
             unchecked { killState.electricChainLifetimeVersion++; }
@@ -473,7 +463,8 @@ namespace Necrocis
             ClearPlateletMembraneOutline();
             Ownership.ClearPersistentStatModifiers();
             Attack.resonance.Clear();
-            if (!disablingForEmptyInventory)
+            if (!applicationQuitting) companionRuntime?.ClearTentacleBindings();
+            if (!disablingForEmptyInventory && !applicationQuitting)
             {
                 ClearBioCompanions();
             }
@@ -611,9 +602,9 @@ namespace Necrocis
                 UpdateKillChainBuffs();
             }
 
-            if (Ownership.hasBossFightUpdateItems)
+            if (Ownership.hasBerserkCellItem)
             {
-                Timed.UpdateBossFightItemStates();
+                Timed.UpdateBerserkCellState();
             }
 
             if (Ownership.hasMutationChaosItems)
@@ -734,8 +725,8 @@ namespace Necrocis
             => Attack.PrepareTargetHit(enemy, damage, canSwitch);
         public ItemTargetHit PrepareBasicTargetHit(EnemyController enemy, BasicAttackDamage damage, bool canSwitch)
             => Attack.PrepareTargetHit(enemy, damage, canSwitch);
-        public void TryApplyPostDamageExecutionInstinct(EnemyController enemy, float appliedDamage, uint? expectedGeneration = null)
-            => Attack.TryApplyPostDamageExecutionInstinct(enemy, appliedDamage, expectedGeneration);
+        public void TryApplyPostDamageExecutionInstinct(EnemyController enemy, float appliedDamage, DamageResult hit, uint expectedGeneration)
+            => Attack.TryApplyPostDamageExecutionInstinct(enemy, appliedDamage, hit, expectedGeneration);
         public bool HasItem(string itemId)
             => Ownership.HasItem(itemId);
         public void ApplyCommonOnHitEffects(
@@ -745,6 +736,9 @@ namespace Necrocis
             => Attack.ApplyCommonOnHitEffects(enemy, hitDamage, hitPosition, expectedGeneration, origin, directHit);
 
         public AcidPuddle ApplyAcidOnDirectSkillHit(Vector3 hitPosition) => Attack.Acid.Spawn(hitPosition);
+        internal float GetDirectSkillImpactDamage(EnemyController target, float damage)
+            => isActiveAndEnabled ? Attack.ApplyHeartSniper(target, damage).Value : damage;
+
         internal void ApplyDirectSkillItemEffects(EnemyController target, uint generation, float damage, Vector3 position, DamageResult hit)
         {
             Attack.Acid.Spawn(position);
@@ -754,12 +748,16 @@ namespace Necrocis
         }
         internal void ClearItemStatusesForRestore()
         {
+            companionRuntime?.ClearTentacleBindings();
+            companionRuntime?.ClearInfectedHosts();
+            companionRuntime?.ClearSummons(PlayerBioSummon.SummonKind.Spore);
             timed?.unstableCore.Clear();
             attack?.resonance.Clear();
             attack?.InvalidateSession();
             OverheatBurstVisual.ClearFor(this);
             ClearTentacleStrikes();
             attack?.Poison.Clear();
+            attack?.Infection.Clear();
             attack?.Bleed.Clear();
             attack?.Slow.Clear();
         }
@@ -802,7 +800,11 @@ namespace Necrocis
         public void CapturePersistentItemState(SavedItemStateData target)
             => Timed.CapturePersistentItemState(target);
         public void RestorePersistentItemStates(IReadOnlyList<SavedItemStateData> savedItems)
-            => Timed.RestorePersistentItemStates(savedItems, itemManager != null && itemManager.IsRestoringSavedItems);
+        {
+            bool restoredDuringAcquisition = itemManager != null && itemManager.IsRestoringSavedItems;
+            if (!restoredDuringAcquisition) attack?.Infection.Clear();
+            Timed.RestorePersistentItemStates(savedItems, restoredDuringAcquisition);
+        }
         private bool HasCachedItem(string itemId)
             => Ownership.HasCachedItem(itemId);
         private void RefreshItemRuntimeFlags()
@@ -822,7 +824,9 @@ namespace Necrocis
 
 
         private void TriggerInfectionTransference(EnemyController defeatedEnemy)
-            => KillEffects.TriggerInfectionTransference(defeatedEnemy);
+        {
+            if (defeatedEnemy != null) KillEffects.TriggerInfectionTransference(defeatedEnemy.transform.position);
+        }
 
         private void TriggerMacrophageBuff()
             => KillEffects.TriggerMacrophageBuff();
@@ -830,90 +834,16 @@ namespace Necrocis
         private void TriggerGluttonousOrganBuff()
             => KillEffects.TriggerGluttonousOrganBuff();
 
-        private void TriggerParasiticBomb(EnemyController enemy)
-            => KillEffects.TriggerParasiticBomb(enemy);
 
         private void UpdateKillChainBuffs()
             => KillEffects.UpdateKillChainBuffs();
-        private void UpdateBossFightItemStates()
-            => Timed.UpdateBossFightItemStates();
         private void UpdateMutationChaosItems()
             => Timed.UpdateMutationChaosItems();
         private void UpdateGrotesqueGrowthState()
             => Timed.UpdateGrotesqueGrowthState();
         private void ClearGrotesqueGrowthState()
             => Timed.ClearGrotesqueGrowthState();
-        private void UpdateMutationRampageState()
-            => Timed.UpdateMutationRampageState();
-        private void ApplyRandomMutationRampageModifier()
-            => Timed.ApplyRandomMutationRampageModifier();
-        private void ClearMutationRampageState()
-            => Timed.ClearMutationRampageState();
-        private void UpdateFrenzyHormoneState()
-            => Timed.UpdateFrenzyHormoneState();
-        private void ApplyFrenzyHormoneBuff()
-            => Timed.ApplyFrenzyHormoneBuff();
-        private void ClearFrenzyHormoneState()
-            => Timed.ClearFrenzyHormoneState();
-        private void UpdateFocusedNerveScan()
-            => Timed.UpdateFocusedNerveScan();
-        private void UpdateBerserkCellState()
-            => Timed.UpdateBerserkCellState();
-        private float GetFocusedNerveAttackBonus()
-            => Timed.GetFocusedNerveAttackBonus();
-        private void ActivateBerserkCellBuff()
-            => Timed.ActivateBerserkCellBuff();
-        private void ClearBerserkCellBuff()
-            => Timed.ClearBerserkCellBuff();
-        private bool IsBerserkCellActive()
-            => Timed.IsBerserkCellActive();
-
-        private void ApplyKillChainStatBuff(object source, CharacterStatType statType, ref float appliedValue, float value)
-            => KillEffects.ApplyKillChainStatBuff(source, statType, ref appliedValue, value);
-
-        private void ClearKillChainStatBuff(object source, ref float appliedValue)
-            => KillEffects.ClearKillChainStatBuff(source, ref appliedValue);
-
-        private void SpawnElectricChainVisual(Vector3 start, Vector3 end)
-        {
-            SpawnLineVisual(
-                "ElectricChainVisual",
-                start + Vector3.up * 0.45f,
-                end + Vector3.up * 0.45f,
-                Color.white,
-                Color.white,
-                0.24f,
-                0.18f,
-                0.18f,
-                ElectricNeuralNetworkEffectPath);
-        }
-
-        private void SpawnInfectionTransferVisual(Vector3 start, Vector3 end)
-        {
-            SpawnLineVisual(
-                "InfectionTransferVisual",
-                start + Vector3.up * 0.35f,
-                end + Vector3.up * 0.35f,
-                Color.white,
-                Color.white,
-                0.2f,
-                0.14f,
-                0.25f,
-                InfectionTransferenceEffectPath);
-        }
-
-        private void SpawnParasiticBombVisual(Vector3 center, float radius)
-        {
-            SpawnPooledCircleVisual(
-                ParasiticBombVisualPoolName,
-                "ParasiticBombVisual",
-                new Vector3(center.x, center.y + 1.35f, center.z),
-                Mathf.Max(0.2f, radius * 2f),
-                Color.white,
-                1100,
-                0.22f,
-                TextureSpriteCache.LoadResourceSprite(ParasiticBombEffectPath));
-        }
+        public void OnBossCombatStarted(BiomeType? region) => Timed.OnBossCombatStarted(region);
 
         private readonly List<OrganTentacleStrikeVisual> tentacleStrikes = new List<OrganTentacleStrikeVisual>(2);
 
@@ -923,51 +853,6 @@ namespace Necrocis
                 RuntimePool.Release(tentacleStrikes[i].gameObject);
         }
 
-        private void SpawnLineVisual(
-            string objectName,
-            Vector3 start,
-            Vector3 end,
-            Color startColor,
-            Color endColor,
-            float startWidth,
-            float endWidth,
-            float duration,
-            string textureResourcePath = null,
-            int sortingOrder = 5230)
-        {
-            GameObject lineObject = RuntimePool.Acquire(LineVisualPoolName, CreateLineVisualFunc);
-            if (lineObject == null)
-            {
-                return;
-            }
-
-            lineObject.name = objectName;
-            LineRenderer line = GetOrAddLineRenderer(lineObject);
-            if (line == null)
-            {
-                RuntimePool.Release(lineObject);
-                return;
-            }
-
-            line.useWorldSpace = true;
-            line.positionCount = 2;
-            line.enabled = true;
-            line.SetPosition(0, start);
-            line.SetPosition(1, end);
-            line.startWidth = Mathf.Max(0.01f, startWidth);
-            line.endWidth = Mathf.Max(0.01f, endWidth);
-            line.sharedMaterial = string.IsNullOrWhiteSpace(textureResourcePath)
-                ? GetRuntimeLineMaterial()
-                : TextureSpriteCache.GetResourceSpriteMaterial(textureResourcePath);
-            line.textureMode = LineTextureMode.Stretch;
-            line.alignment = LineAlignment.View;
-            line.numCapVertices = 0;
-            line.startColor = startColor;
-            line.endColor = endColor;
-            line.sortingOrder = sortingOrder;
-
-            RuntimePool.EnsureAutoReturn(lineObject)?.Schedule(Mathf.Max(0.02f, duration));
-        }
         private void UpdateSporeColony()
             => Companions.UpdateSporeColony();
 
@@ -1006,34 +891,6 @@ namespace Necrocis
         private void ApplyTentacleBind()
             => Companions.ApplyTentacleBind();
 
-        private void SpawnTentacleBindVisual(Vector3 targetPosition, float duration)
-        {
-            Vector3 anchorPosition = GetPlayerVisualCenter() + Vector3.up * 0.15f;
-
-            SpawnPooledCircleVisual(
-                TentacleBindVisualPoolName,
-                "TentacleColonyBind",
-                targetPosition + Vector3.up * 0.4f,
-                1.45f,
-                Color.white,
-                5225,
-                duration,
-                TextureSpriteCache.LoadResourceSprite(TentacleColonyEffectPath));
-
-            SpawnLineVisual(
-                "TentacleColonyLine",
-                anchorPosition,
-                targetPosition + Vector3.up * 0.35f,
-                Color.white,
-                Color.white,
-                0.32f,
-                0.2f,
-                duration,
-                TentacleColonyConnectionEffectPath,
-                4900);
-
-        }
-
         private void CleanupBioSummonList()
             => Companions.CleanupBioSummonList();
 
@@ -1052,8 +909,6 @@ namespace Necrocis
             => Queries.CountEnemiesWithinRadius(center, radius);
         private bool IsBossOrEliteWithinRadius(float radius)
             => Queries.IsBossOrEliteWithinRadius(radius);
-        private EnemyController FindNearestBossLikeEnemy(float radius)
-            => Queries.FindNearestBossLikeEnemy(radius);
         private bool IsEnemyAboveHealthRatio(EnemyController enemy, float ratio)
             => Queries.IsEnemyAboveHealthRatio(enemy, ratio);
         private bool IsEnemyBelowHealthRatio(EnemyController enemy, float ratio)
@@ -1069,43 +924,11 @@ namespace Necrocis
         private Sprite[] FindEnemyAttackSprites(EnemyController enemy)
             => Queries.FindEnemyAttackSprites(enemy);
 
-        private static Material GetRuntimeLineMaterial()
-        {
-            if (runtimeLineMaterial != null)
-            {
-                return runtimeLineMaterial;
-            }
-
-            Shader shader = Shader.Find("Sprites/Default");
-            runtimeLineMaterial = new Material(shader != null ? shader : Shader.Find("Universal Render Pipeline/Unlit"))
-            {
-                name = "Runtime_TentacleColonyLine"
-            };
-            return runtimeLineMaterial;
-        }
-
-        internal static void SpawnPooledCircleVisual(
-            string poolName,
-            string objectName,
-            Vector3 position,
-            float scale,
-            Color color,
-            int sortingOrder,
-            float duration,
-            Sprite effectSprite = null)
-            => ItemEffectVisuals.SpawnPooledCircleVisual(poolName, objectName, position, scale, color, sortingOrder, duration, effectSprite);
 
 
 
-        private static GameObject CreateLineVisualObject()
-        {
-            GameObject obj = new GameObject("PlayerItemLineVisual");
-            LineRenderer line = obj.AddComponent<LineRenderer>();
-            line.useWorldSpace = true;
-            line.positionCount = 2;
-            line.sharedMaterial = GetRuntimeLineMaterial();
-            return obj;
-        }
+
+
 
 
 
@@ -1121,21 +944,6 @@ namespace Necrocis
         private static SpriteRenderer GetOrAddSpriteRenderer(GameObject obj)
             => ItemEffectVisuals.GetOrAddSpriteRenderer(obj);
 
-        private static LineRenderer GetOrAddLineRenderer(GameObject obj)
-        {
-            if (obj == null)
-            {
-                return null;
-            }
-
-            LineRenderer line = obj.GetComponent<LineRenderer>();
-            if (line == null)
-            {
-                line = obj.AddComponent<LineRenderer>();
-            }
-
-            return line;
-        }
         private Vector3 FindEnemyVisualScale(EnemyController enemy, Vector3 fallback)
             => Queries.FindEnemyVisualScale(enemy, fallback);
         private Vector3 ResolveGroundSpawnPosition(Vector3 desiredPosition, float heightOffset)

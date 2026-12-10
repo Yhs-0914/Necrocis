@@ -47,6 +47,9 @@ namespace Necrocis
         {
             if (!resumeWaitersReserved) return; // Reset/reconfigure during activation owns its new routines.
             resumeWaitersReserved=false;
+            foreach (var course in poison.Courses)
+                if (course.Valid && course.Owner?.InfectionCysts == true && course.HasScheduledTick)
+                    ShowCysts(course, null);
             StartDotClock(poison);
             StartDotClock(bleed);
             StartSlowClock();

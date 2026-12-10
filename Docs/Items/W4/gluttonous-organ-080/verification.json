@@ -1,0 +1,156 @@
+{
+  "dateKST": "2026-12-06",
+  "status": "PASS",
+  "unity": "6000.3.9f1",
+  "number": 80,
+  "id": "gluttonous_organ",
+  "notion": "https://app.notion.com/p/Necrocis-160-41480f66dafa80a28368e3eda16a12ca#3016f11691d045ce811fca052efb6f62",
+  "moveSpeedPerStack": 0.5,
+  "maximumStacks": 4,
+  "maximumFlatMoveSpeed": 2,
+  "sharedDurationSeconds": 3,
+  "expiryBeforeKill": true,
+  "combatAcquisitionOrders": 120,
+  "savedAcquisitionOrders": 24,
+  "atExactSpeedExpiry": {
+    "79Stacks": 3,
+    "80Stacks": 1
+  },
+  "stacksAtSave": {
+    "79": 5,
+    "80": 3
+  },
+  "secondsAtSave": {
+    "77": 2.75,
+    "78": 3.75,
+    "79": 4.25,
+    "80": 2.25
+  },
+  "coldObservedSeconds": {
+    "77": 2.709882964852608,
+    "78": 3.709882964852608,
+    "79": 4.209882964852608,
+    "80": 2.209882964852608
+  },
+  "walkComparison": {
+    "inputSeconds": 0.25,
+    "cappedMeters": 3.0,
+    "expiredMeters": 2.5
+  },
+  "reports": {
+    "checks.json": {
+      "status": "PASS",
+      "checks": 3617,
+      "playModeConsoleErrors": 0
+    },
+    "continue.json": {
+      "status": "PASS",
+      "checks": 15,
+      "playModeConsoleErrors": 0
+    },
+    "continue-legacy.json": {
+      "status": "PASS",
+      "checks": 11,
+      "playModeConsoleErrors": 0
+    },
+    "field.json": {
+      "status": "PASS",
+      "checks": 43,
+      "playModeConsoleErrors": 0
+    },
+    "card-1366x768.json": {
+      "status": "PASS",
+      "checks": 47,
+      "playModeConsoleErrors": 0
+    },
+    "card-1920x1080.json": {
+      "status": "PASS",
+      "checks": 47,
+      "playModeConsoleErrors": 0
+    }
+  },
+  "relatedRegressionChecks": {
+    "079": {
+      "status": "PASS",
+      "checks": 501,
+      "playModeConsoleErrors": 0
+    },
+    "079-continue": {
+      "status": "PASS",
+      "checks": 12,
+      "playModeConsoleErrors": 0
+    },
+    "078": {
+      "status": "PASS",
+      "checks": 425,
+      "playModeConsoleErrors": 0
+    },
+    "077": {
+      "status": "PASS",
+      "checks": 1268,
+      "playModeConsoleErrors": 0
+    },
+    "070": {
+      "status": "PASS",
+      "checks": 1921,
+      "playModeConsoleErrors": 0
+    },
+    "063": {
+      "status": "PASS",
+      "checks": 2284,
+      "playModeConsoleErrors": 0
+    }
+  },
+  "artifacts": {
+    "card.png": {
+      "dimensions": [
+        360,
+        510
+      ],
+      "frames": 1,
+      "sha256": "42523bef09b1d68edd410de87d3d21c7af1afd39b47c07459f2aa2668055cbdf"
+    },
+    "gluttonous-organ-full.gif": {
+      "dimensions": [
+        756,
+        509
+      ],
+      "frames": 372,
+      "sha256": "4b32ecfb74a268b8e6a5d43733f12bc41203a11d1d7231179b0a01b64c1d614e",
+      "durationMs": 23250
+    },
+    "gluttonous-organ-highlights.gif": {
+      "dimensions": [
+        756,
+        509
+      ],
+      "frames": 307,
+      "sha256": "29fd7436a689d16f25f32341653d1ddd32c0d98dd58c8361aef017111097554e",
+      "durationMs": 9590
+    },
+    "inventory.png": {
+      "dimensions": [
+        1366,
+        768
+      ],
+      "frames": 1,
+      "sha256": "7023a191486637aee34d8230213822a40deb7118298d8732e8951eb02e62fcbe"
+    },
+    "selection-1366x768.png": {
+      "dimensions": [
+        1366,
+        768
+      ],
+      "frames": 1,
+      "sha256": "07c492db77d6fec45dfab5aa8a691403e88c7cb16ef0266185332beaef16f5ba"
+    },
+    "selection-1920x1080.png": {
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "frames": 1,
+      "sha256": "17b5ce17ad1b4f478ac00dfde5a3994f38f4089a9dde9e117a8aa5c0ea33c731"
+    }
+  }
+}

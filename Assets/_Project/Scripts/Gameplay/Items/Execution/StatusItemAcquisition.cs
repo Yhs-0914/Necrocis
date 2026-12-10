@@ -6,7 +6,10 @@ namespace Necrocis
     {
         public readonly HealthEffectSource Source;
         public bool Retired { get; private set; }
-        public StatusItemAcquisition(HealthEffectSource source = default) => Source = source;
+        public readonly bool TentacleBind;
+        public readonly bool InfectionCysts;
+        public StatusItemAcquisition(HealthEffectSource source = default, bool tentacleBind = false, bool infectionCysts = false)
+        { Source = source; TentacleBind = tentacleBind; InfectionCysts = infectionCysts; }
         public void Retire() => Retired = true;
     }
 }

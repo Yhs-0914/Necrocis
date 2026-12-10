@@ -1,0 +1,33 @@
+{
+    "status": "PASS",
+    "failure": "",
+    "unityVersion": "6000.3.9f1",
+    "projectRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/mutation-rampage-088-4JVXGs/project",
+    "saveRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/mutation-rampage-088-4JVXGs/project/tmp/rampageBeforeCold-saves-20bf598a5e36440094db2d817d4b06f4",
+    "menuFrame": 6,
+    "hubFrame": 4001,
+    "finalFrame": 4031,
+    "checks": [
+        "actual MainMenu scene is active",
+        "prior process Normal slot available",
+        "Hub advances at least 30 frames",
+        "exactly one active player",
+        "Normal session restoration completed",
+        "item restored"
+    ],
+    "consoleErrors": [],
+    "captures": [],
+    "samples": [
+        {
+            "label": "fresh process",
+            "power": 1.0,
+            "move": 10.0,
+            "speed": 1.2999999523162842,
+            "wHit": 1.0,
+            "wInterval": 0.5769230723381043,
+            "activeLeft": 9.990911483764649,
+            "nextLeft": 14.990911483764649
+        }
+    ],
+    "savedItem": ""
+}

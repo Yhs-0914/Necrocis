@@ -1,0 +1,160 @@
+{
+  "status": "PASS",
+  "dateKST": "2026-12-07",
+  "number": 83,
+  "id": "focused_nerve",
+  "unity": "6000.3.9f1",
+  "notion": "https://app.notion.com/p/Necrocis-160-41480f66dafa80a28368e3eda16a12ca#2b89e2126579499bb8f03573d7c124ad",
+  "radiusMetresInclusive": 6,
+  "bonusForCounts0To5": [
+    0.5,
+    0.5,
+    0.25,
+    0.25,
+    0.0,
+    0.0
+  ],
+  "sampledAt": "Q swing / W launch, including individual beam pulses",
+  "field": [
+    {
+      "attack": "W",
+      "enemies": 1,
+      "damage": 4.5,
+      "startHP": 1000.0,
+      "endHP": 982.0,
+      "hits": 4
+    },
+    {
+      "attack": "W",
+      "enemies": 3,
+      "damage": 4.25,
+      "startHP": 982.0,
+      "endHP": 965.0,
+      "hits": 4
+    },
+    {
+      "attack": "W",
+      "enemies": 4,
+      "damage": 4.0,
+      "startHP": 965.0,
+      "endHP": 949.0,
+      "hits": 4
+    },
+    {
+      "attack": "Q",
+      "enemies": 1,
+      "damage": 4.5,
+      "startHP": 949.0,
+      "endHP": 940.0,
+      "hits": 2
+    }
+  ],
+  "combatOrders": 24,
+  "saveOrders": 24,
+  "saved79Seconds": 3.5,
+  "cold79Stacks": 3,
+  "cold79Seconds": 3.4676167091836736,
+  "coldSoloW": 2.0999999046325684,
+  "coldCrowdedW": 1.600000023841858,
+  "reports": {
+    "before.json": {
+      "status": "PASS",
+      "checks": 21,
+      "playModeConsoleErrors": 0
+    },
+    "checks.json": {
+      "status": "PASS",
+      "checks": 851,
+      "playModeConsoleErrors": 0
+    },
+    "continue.json": {
+      "status": "PASS",
+      "checks": 11,
+      "playModeConsoleErrors": 0
+    },
+    "field.json": {
+      "status": "PASS",
+      "checks": 16,
+      "playModeConsoleErrors": 0
+    },
+    "card-1366x768.json": {
+      "status": "PASS",
+      "checks": 47,
+      "playModeConsoleErrors": 0
+    },
+    "card-1920x1080.json": {
+      "status": "PASS",
+      "checks": 47,
+      "playModeConsoleErrors": 0
+    }
+  },
+  "regressions": {
+    "heartItem": {
+      "status": "PASS",
+      "checks": 813,
+      "playModeConsoleErrors": 0
+    },
+    "bloodflowItem": {
+      "status": "PASS",
+      "checks": 3028,
+      "playModeConsoleErrors": 0
+    },
+    "macroItem": {
+      "status": "PASS",
+      "checks": 501,
+      "playModeConsoleErrors": 0
+    }
+  },
+  "media": {
+    "card.png": {
+      "size": [
+        360,
+        510
+      ],
+      "frames": 1,
+      "sha256": "ddd1e39d71a35481d85e6af22c2ae70091e7cb83ae77544d8093a7a5b4079c99"
+    },
+    "focused-nerve-full.gif": {
+      "size": [
+        656,
+        369
+      ],
+      "frames": 166,
+      "sha256": "f1406f6fba3d998f628a7d4befdddc8c361e7b625e4499ba9b3be0abe0ad38da",
+      "durationMs": 11000
+    },
+    "focused-nerve.gif": {
+      "size": [
+        660,
+        449
+      ],
+      "frames": 167,
+      "sha256": "b68d6cb0d4777e258e19ab98ec533c841ea40dc3bddce97b1413269de2c7bcf2",
+      "durationMs": 11000
+    },
+    "inventory.png": {
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1,
+      "sha256": "4610c6640971a248f8242e88e41ef875f7c52e3eb2d03071d42ee76a74214b1a"
+    },
+    "selection-1366x768.png": {
+      "size": [
+        1366,
+        768
+      ],
+      "frames": 1,
+      "sha256": "52dee392bbb5742beb53dd7a03ea155daf922944a8b24c7816a18ed10b77a5f7"
+    },
+    "selection-1920x1080.png": {
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1,
+      "sha256": "5162b931a534a22ffe7fc8c34635f6b2cfcb6f74b789a70e0cf67237fc2a6474"
+    }
+  }
+}

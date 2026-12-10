@@ -1,0 +1,761 @@
+fileFormatVersion: 2
+guid: 517b68289e95b455f8f0e1f83818ebf1
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 25.625
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Rupture_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 432
+        width: 224
+        height: 144
+      alignment: 9
+      pivot: {x: 0.50223213, y: 0.4965278}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 919b85765f7b84a568ce84dbb81d365e
+      internalID: -2057126155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rupture_01
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 432
+        width: 224
+        height: 144
+      alignment: 9
+      pivot: {x: 0.50223213, y: 0.4965278}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d574748612f04d168bdddb9088ac91d
+      internalID: 795985104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rupture_02
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 432
+        width: 224
+        height: 144
+      alignment: 9
+      pivot: {x: 0.50223213, y: 0.4965278}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 85063ce161e894106bde21d947b60816
+      internalID: 80513492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rupture_03
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 432
+        width: 224
+        height: 144
+      alignment: 9
+      pivot: {x: 0.50223213, y: 0.4965278}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f667d204a55464c14a23e88d4a18cd8c
+      internalID: -1791558615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rupture_04
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 432
+        width: 224
+        height: 144
+      alignment: 9
+      pivot: {x: 0.50223213, y: 0.4965278}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4feb3bdc586a545179fd323e0c6d1f80
+      internalID: 846035186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rupture_05
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 432
+        width: 224
+        height: 144
+      alignment: 9
+      pivot: {x: 0.50223213, y: 0.4965278}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 324eb5c1b9805424797df3f76db0d6ed
+      internalID: 264024617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rupture_06
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 432
+        width: 224
+        height: 144
+      alignment: 9
+      pivot: {x: 0.50223213, y: 0.4965278}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68df0106a8ebd47b4885230b6ba0fa43
+      internalID: 113823110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rupture_07
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 288
+        width: 224
+        height: 144
+      alignment: 9
+      pivot: {x: 0.50223213, y: 0.4965278}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 752d3ec2f374742dc89dad57b0f5d84f
+      internalID: -26104157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rupture_08
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 288
+        width: 224
+        height: 144
+      alignment: 9
+      pivot: {x: 0.50223213, y: 0.4965278}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d07d5caaadc1846a18da878517f5408d
+      internalID: 726396975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rupture_09
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 288
+        width: 224
+        height: 144
+      alignment: 9
+      pivot: {x: 0.50223213, y: 0.4965278}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cd3a367a650ea4e649e4101a7af94216
+      internalID: 434111433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rupture_10
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 288
+        width: 224
+        height: 144
+      alignment: 9
+      pivot: {x: 0.50223213, y: 0.4965278}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f5529d7783fed46a8abfd16d1fe75392
+      internalID: -922476566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rupture_11
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 288
+        width: 224
+        height: 144
+      alignment: 9
+      pivot: {x: 0.50223213, y: 0.4965278}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 56e0d6c185fcd4a4b9dac2eed0b63afc
+      internalID: 682880939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rupture_12
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 288
+        width: 224
+        height: 144
+      alignment: 9
+      pivot: {x: 0.50223213, y: 0.4965278}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f5fdaa4f883d4856a7169e3d8825a94
+      internalID: -1041059082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rupture_13
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 288
+        width: 224
+        height: 144
+      alignment: 9
+      pivot: {x: 0.50223213, y: 0.4965278}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f2ea345eb4888442cab08688461b4671
+      internalID: -150143568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rupture_14
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 144
+        width: 224
+        height: 144
+      alignment: 9
+      pivot: {x: 0.50223213, y: 0.4965278}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f00f475057474c508a35e315c21eea3
+      internalID: -942643664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rupture_15
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 144
+        width: 224
+        height: 144
+      alignment: 9
+      pivot: {x: 0.50223213, y: 0.4965278}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aa37ebc50dcc9491b991bbee34bc5d7a
+      internalID: 448327646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rupture_16
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 144
+        width: 224
+        height: 144
+      alignment: 9
+      pivot: {x: 0.50223213, y: 0.4965278}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3bdd3017fa89246958f894150bb03ff0
+      internalID: 1646724233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rupture_17
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 144
+        width: 224
+        height: 144
+      alignment: 9
+      pivot: {x: 0.50223213, y: 0.4965278}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bb1a5ab88d0294201b0e76e757214969
+      internalID: -130723529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rupture_18
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 144
+        width: 224
+        height: 144
+      alignment: 9
+      pivot: {x: 0.50223213, y: 0.4965278}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 60267b819efaa4f49a13bc1a596215e9
+      internalID: -761502529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rupture_19
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 144
+        width: 224
+        height: 144
+      alignment: 9
+      pivot: {x: 0.50223213, y: 0.4965278}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5b1d4f749c728431c803387cd6869c7b
+      internalID: 1814102505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rupture_20
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 144
+        width: 224
+        height: 144
+      alignment: 9
+      pivot: {x: 0.50223213, y: 0.4965278}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2fc3ecc23918149b4a1563fd5f42b886
+      internalID: -735471912
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rupture_21
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 224
+        height: 144
+      alignment: 9
+      pivot: {x: 0.50223213, y: 0.4965278}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6f02c8cc06b7a412fb8342926db507c2
+      internalID: 204093363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rupture_22
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 0
+        width: 224
+        height: 144
+      alignment: 9
+      pivot: {x: 0.50223213, y: 0.4965278}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07b2180b391b24232b5f6159742457e6
+      internalID: 310542262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rupture_23
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 0
+        width: 224
+        height: 144
+      alignment: 9
+      pivot: {x: 0.50223213, y: 0.4965278}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 81369cf27ccf54145afc9c32a02836d0
+      internalID: -421065260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rupture_24
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 0
+        width: 224
+        height: 144
+      alignment: 9
+      pivot: {x: 0.50223213, y: 0.4965278}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c8ea8d1bd0f95464ea45e29ef77841ee
+      internalID: 1501051304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rupture_25
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 0
+        width: 224
+        height: 144
+      alignment: 9
+      pivot: {x: 0.50223213, y: 0.4965278}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9d45a61e5f3e948dcae69c71d5bce4e8
+      internalID: -2124463567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rupture_26
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 0
+        width: 224
+        height: 144
+      alignment: 9
+      pivot: {x: 0.50223213, y: 0.4965278}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a1a1ae361770447ca9a85652d2ad72ea
+      internalID: -1263579756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rupture_27
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 0
+        width: 224
+        height: 144
+      alignment: 9
+      pivot: {x: 0.50223213, y: 0.4965278}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b518344f9df3412ebcce5a74368f260
+      internalID: 109645352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 1264d2fe189d44b72be2e1ec47dbe445
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Rupture_00: -2057126155
+      Rupture_01: 795985104
+      Rupture_02: 80513492
+      Rupture_03: -1791558615
+      Rupture_04: 846035186
+      Rupture_05: 264024617
+      Rupture_06: 113823110
+      Rupture_07: -26104157
+      Rupture_08: 726396975
+      Rupture_09: 434111433
+      Rupture_10: -922476566
+      Rupture_11: 682880939
+      Rupture_12: -1041059082
+      Rupture_13: -150143568
+      Rupture_14: -942643664
+      Rupture_15: 448327646
+      Rupture_16: 1646724233
+      Rupture_17: -130723529
+      Rupture_18: -761502529
+      Rupture_19: 1814102505
+      Rupture_20: -735471912
+      Rupture_21: 204093363
+      Rupture_22: 310542262
+      Rupture_23: -421065260
+      Rupture_24: 1501051304
+      Rupture_25: -2124463567
+      Rupture_26: -1263579756
+      Rupture_27: 109645352
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

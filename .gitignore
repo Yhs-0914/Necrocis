@@ -154,3 +154,5 @@ output/share/*
 !/Docs/Items/W3/*.md
 /Docs/Items/W3/**/*.log
 /Docs/Items/W3/*.log
+
+!/Docs/Items/W4/*/RESULTS.md

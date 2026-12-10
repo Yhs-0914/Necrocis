@@ -292,7 +292,7 @@ namespace Necrocis
                 Vector3 hitPosition = enemy.transform.position;
                 var directHit = enemy.TakeItemHit(itemHit, source);
                 if (directHit.IsUnblockedHit) canSwitchTarget = false;
-                itemEffects?.TryApplyPostDamageExecutionInstinct(enemy, appliedDamage, hitLife.Generation);
+                itemEffects?.TryApplyPostDamageExecutionInstinct(enemy, appliedDamage, directHit, hitLife.Generation);
                 itemEffects?.ApplyCommonOnHitEffects(enemy, appliedDamage, hitPosition, hitLife.Generation, directHit: directHit);
 
             }
@@ -688,7 +688,7 @@ namespace Necrocis
                 var directHit = enemy.TakeItemHit(itemHit, source);
                 if (directHit.IsUnblockedHit) canSwitchTarget = false;
                 if (!IsCurrentVolley(volley)) return;
-                itemEffects?.TryApplyPostDamageExecutionInstinct(enemy, appliedDamage, hitLife.Generation);
+                itemEffects?.TryApplyPostDamageExecutionInstinct(enemy, appliedDamage, directHit, hitLife.Generation);
                 itemEffects?.ApplyCommonOnHitEffects(enemy, appliedDamage, hitPosition, hitLife.Generation, directHit: directHit);
                 if (HasItemEffects)
                 {

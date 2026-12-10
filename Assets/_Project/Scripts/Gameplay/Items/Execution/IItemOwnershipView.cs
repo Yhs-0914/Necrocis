@@ -70,10 +70,8 @@ namespace Necrocis
         bool hasBioCompanionUpdateItems { get; }
         bool hasBloodContractItem { get; }
         bool hasBloodDroneItem { get; }
-        bool hasBossFightUpdateItems { get; }
         bool hasDecayOrganItem { get; }
         bool hasDefensiveUpdateItems { get; }
-        bool hasFocusedNerveItem { get; }
         bool hasFrenzyHormoneItem { get; }
         bool hasGluttonousOrganItem { get; }
         bool hasGrotesqueGrowthItem { get; }

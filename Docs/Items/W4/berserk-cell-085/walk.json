@@ -1,0 +1,32 @@
+{
+    "status": "PASS",
+    "failure": "",
+    "unityVersion": "6000.3.9f1",
+    "projectRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/berserk-cell-085-pIJNw1/project",
+    "saveRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/berserk-cell-085-pIJNw1/project/tmp/berserkWalk-saves-4d93bf409f8048929d07cde89eb95107",
+    "menuFrame": 6,
+    "hubFrame": 147,
+    "finalFrame": 177,
+    "checks": [
+        "actual MainMenu scene is active",
+        "fresh isolated save has no continue slot",
+        "New Game opens difficulty selection",
+        "Hub advances at least 30 frames",
+        "exactly one active player",
+        "Normal session restoration completed",
+        "acquire berserk_cell None",
+        "walk trial starts in correct 085 state",
+        "native horizontal walking speed 9.999851",
+        "walk trial starts in correct 085 state",
+        "native horizontal walking speed 10.50034",
+        "actual movement gain is +0.5 m/s"
+    ],
+    "consoleErrors": [],
+    "captures": [],
+    "frames": [],
+    "damage": [],
+    "hits": [],
+    "activeDuration": 0.0,
+    "walkBefore": 9.99985122680664,
+    "walkActive": 10.50033950805664
+}

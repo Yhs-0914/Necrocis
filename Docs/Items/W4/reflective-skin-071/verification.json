@@ -1,0 +1,101 @@
+{
+  "status": "PASS",
+  "dateKST": "2026-12-05",
+  "unity": "6000.3.9f1",
+  "item": 71,
+  "id": "reflective_skin",
+  "notion": {
+    "page": "https://app.notion.com/p/Necrocis-160-41480f66dafa80a28368e3eda16a12ca#3351ca3199d94561a990d207984db27f",
+    "liveText": "071 반사 피부 — 피격 시 실제 받은 피해의 75% 반사."
+  },
+  "reflectionRatio": 0.75,
+  "defenseAcquisitionOrders": 120,
+  "slotAcquisitionOrders": 6,
+  "coldContinue": "separate Unity process via MainMenu Continue",
+  "field": [
+    {
+      "equipped": false,
+      "playerHpEnd": 6.0,
+      "enemyHpEnd": 4.0,
+      "reflections": 0
+    },
+    {
+      "equipped": true,
+      "playerHpEnd": 6.0,
+      "enemyHpEnd": 1.0,
+      "reflections": 4
+    }
+  ],
+  "staticAuditTests": 57,
+  "reports": {
+    "reflection.json": {
+      "status": "PASS",
+      "checks": 533,
+      "consoleErrors": 0
+    },
+    "defense-orders.json": {
+      "status": "PASS",
+      "checks": 1921,
+      "consoleErrors": 0
+    },
+    "slots.json": {
+      "status": "PASS",
+      "checks": 172,
+      "consoleErrors": 0
+    },
+    "continue.json": {
+      "status": "PASS",
+      "checks": 20,
+      "consoleErrors": 0
+    },
+    "field.json": {
+      "status": "PASS",
+      "checks": 426,
+      "consoleErrors": 0
+    },
+    "card-1366x768.json": {
+      "status": "PASS",
+      "checks": 47,
+      "consoleErrors": 0
+    },
+    "card-1920x1080.json": {
+      "status": "PASS",
+      "checks": 47,
+      "consoleErrors": 0
+    }
+  },
+  "media": {
+    "card.png": {
+      "size": [
+        360,
+        510
+      ],
+      "frames": 1,
+      "sha256": "01577d0ab47db4286b1efb5b55921d66fe7ecf3b0c866c4dd00ba3034d091fa1"
+    },
+    "reflective-skin.gif": {
+      "size": [
+        1040,
+        424
+      ],
+      "frames": 101,
+      "sha256": "0efebf1985bc8e100f36bf93d4b7595f4e16908efd8dea8e4a153d2b16b11ee8"
+    },
+    "selection-1366x768.png": {
+      "size": [
+        1366,
+        768
+      ],
+      "frames": 1,
+      "sha256": "ca26e4980abd06390d584578a5b944f1df68738d550dccb2a3633b717d8fe742"
+    },
+    "selection-1920x1080.png": {
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1,
+      "sha256": "4c928d6155cfd3e4d1c218eeb41176399722db604935a39bc1e2a409bb77bd26"
+    }
+  }
+}

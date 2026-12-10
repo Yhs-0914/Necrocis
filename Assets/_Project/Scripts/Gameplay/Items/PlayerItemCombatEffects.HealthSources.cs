@@ -57,6 +57,10 @@ namespace Necrocis
             }
             if (timed != null && timed.recoveryRuntime.Owns(itemId) && itemManager != null && !itemManager.ContainsItem(itemId))
                 timed.recoveryRuntime.SetStage(null, Time.timeAsDouble, null);
+            if (string.Equals(itemId, TentacleColonyId, StringComparison.OrdinalIgnoreCase) && itemManager != null && !itemManager.ContainsItem(itemId))
+                companionRuntime?.SetTentacleOwned(false, null);
+            if (string.Equals(itemId, SporeColonyId, StringComparison.OrdinalIgnoreCase) && itemManager != null && !itemManager.ContainsItem(itemId))
+                companionRuntime?.SetSporeOwned(false, null);
             if (string.Equals(itemId, OrganTentacleId, StringComparison.OrdinalIgnoreCase) && itemManager != null && !itemManager.ContainsItem(itemId))
             {
                 timed?.tentacleClock.SetOwned(false, Time.timeAsDouble, organTentacleAutoAttackInterval, null);
@@ -83,6 +87,7 @@ namespace Necrocis
             if (string.Equals(itemId, BioResonanceId, StringComparison.OrdinalIgnoreCase)) attack?.resonance.Clear();
             attack?.Acid.RetireItem(itemId);
             attack?.Poison.RetireItem(itemId);
+            attack?.Infection.RetireItem(itemId);
             attack?.Bleed.RetireItem(itemId);
             attack?.Slow.RetireItem(itemId);
             string id = itemId.ToLowerInvariant();

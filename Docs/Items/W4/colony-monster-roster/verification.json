@@ -1,0 +1,44 @@
+{
+  "dateKST": "2026-12-06",
+  "status": "PASS",
+  "unity": "6000.3.9f1",
+  "playerAttack": 10,
+  "regional": {
+    "species": 29,
+    "tiers": {
+      "Normal": 15,
+      "Elite": 10,
+      "Boss": 4
+    },
+    "hostChance": 0.15,
+    "convertedSpecies": 15,
+    "firstHostHitHP": 3,
+    "tentacleHitHP": 1,
+    "walkRatio": 0.5,
+    "regionalBossPhaseOneLocomotionRatio": 0.5,
+    "rangeRule": "horizontal enemy anchor within 5.5 m",
+    "edgeProbeAnchorM": 5.75
+  },
+  "finalBoss": {
+    "pillarsTested": 4,
+    "phaseTwoOpenHP": 1.0,
+    "phaseTwoReflectingHP": 0.0,
+    "detachingHP": 0.0,
+    "mobileOpenHP": 1.0,
+    "unboundPursuitMPerSecond": 3.0999755859375,
+    "boundPursuitMPerSecond": 3.0999755859375,
+    "mobileDefeated": true,
+    "mobileConverted": false
+  },
+  "checks": {
+    "roster": 518,
+    "finalBoss": 86,
+    "playModeConsoleErrors": 0
+  },
+  "reports": [
+    "roster.json",
+    "final-boss.json"
+  ],
+  "gifFrames": 45,
+  "regionalGameViews": 44
+}

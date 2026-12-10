@@ -1,0 +1,1317 @@
+{
+    "status": "PASS",
+    "failure": "",
+    "unityVersion": "6000.3.9f1",
+    "projectRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/parasitic-bomb-089-mxUkWx/project",
+    "saveRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/parasitic-bomb-089-mxUkWx/project/tmp/bombField-saves-d80c8a691d184fa79c9bd27046b5a1d2",
+    "menuFrame": 6,
+    "hubFrame": 334,
+    "finalFrame": 364,
+    "checks": [
+        "actual MainMenu scene is active",
+        "fresh isolated save has no continue slot",
+        "New Game opens difficulty selection",
+        "Hub advances at least 30 frames",
+        "exactly one active player",
+        "Normal session restoration completed",
+        "requested render pipeline asset exists",
+        "active play-mode pipeline: Mobile_RPAsset",
+        "open real 089 card",
+        "equip from the reward card",
+        "W killed the primary in stage 0",
+        "registered original kill 1",
+        "field health after roll 0 is 20/20",
+        "burst at original defeat point",
+        "authored front follows 4m radius expected=4 actual=4",
+        "paused rupture stays on the same animation frame",
+        "live frame refraction samples the neighbouring ground: 1200/1467",
+        "observed pixels moved by refraction alone: 7111",
+        "W killed the primary in stage 1",
+        "registered original kill 2",
+        "field health after roll 1 is 16/20",
+        "exactly one blast",
+        "native blast visible only on successful roll",
+        "distinct rupture poses at 40 fps: 19",
+        "completed blast returned to pool",
+        "next eligible kill reuses the same object from frame zero",
+        "two simultaneous blasts retain separate origins"
+    ],
+    "consoleErrors": [],
+    "captures": [],
+    "frames": [
+        {
+            "stage": 0,
+            "tick": 0,
+            "primaryHp": 1.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 0,
+            "tick": 1,
+            "primaryHp": 1.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 0,
+            "tick": 2,
+            "primaryHp": 1.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 0,
+            "tick": 3,
+            "primaryHp": 1.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 0,
+            "tick": 4,
+            "primaryHp": 1.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 0,
+            "tick": 5,
+            "primaryHp": 1.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 0,
+            "tick": 6,
+            "primaryHp": 1.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 0,
+            "tick": 7,
+            "primaryHp": 1.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 0,
+            "tick": 8,
+            "primaryHp": 1.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 0,
+            "tick": 9,
+            "primaryHp": 1.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 0,
+            "tick": 10,
+            "primaryHp": 1.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 0,
+            "tick": 11,
+            "primaryHp": 1.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 0,
+            "tick": 12,
+            "primaryHp": 1.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 0,
+            "tick": 13,
+            "primaryHp": 1.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 0,
+            "tick": 14,
+            "primaryHp": 1.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 0,
+            "tick": 15,
+            "primaryHp": 1.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 0,
+            "tick": 16,
+            "primaryHp": 1.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 0,
+            "tick": 17,
+            "primaryHp": 1.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 0,
+            "tick": 18,
+            "primaryHp": 1.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 0,
+            "tick": 19,
+            "primaryHp": 1.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 0,
+            "tick": 20,
+            "primaryHp": 1.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 0,
+            "tick": 21,
+            "primaryHp": 0.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 0,
+            "tick": 22,
+            "primaryHp": 0.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 0,
+            "tick": 23,
+            "primaryHp": 0.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 0,
+            "tick": 24,
+            "primaryHp": 0.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 0,
+            "tick": 25,
+            "primaryHp": 0.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 0,
+            "tick": 26,
+            "primaryHp": 0.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 0,
+            "tick": 27,
+            "primaryHp": 0.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 0,
+            "tick": 28,
+            "primaryHp": 0.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 0,
+            "tick": 29,
+            "primaryHp": 0.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 0,
+            "tick": 30,
+            "primaryHp": 0.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 0,
+            "tick": 31,
+            "primaryHp": 0.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 0,
+            "tick": 32,
+            "primaryHp": 0.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 0,
+            "tick": 33,
+            "primaryHp": 0.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 0,
+            "tick": 34,
+            "primaryHp": 0.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 0,
+            "tick": 35,
+            "primaryHp": 0.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 0,
+            "tick": 36,
+            "primaryHp": 0.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 0,
+            "tick": 37,
+            "primaryHp": 0.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 0,
+            "tick": 38,
+            "primaryHp": 0.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 0,
+            "tick": 39,
+            "primaryHp": 0.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 0,
+            "tick": 40,
+            "primaryHp": 0.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 0,
+            "tick": 41,
+            "primaryHp": 0.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 0,
+            "tick": 42,
+            "primaryHp": 0.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 0,
+            "tick": 43,
+            "primaryHp": 0.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 0,
+            "tick": 44,
+            "primaryHp": 0.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 0,
+            "tick": 45,
+            "primaryHp": 0.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 0,
+            "tick": 46,
+            "primaryHp": 0.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 0,
+            "tick": 47,
+            "primaryHp": 0.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 0,
+            "tick": 48,
+            "primaryHp": 0.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 0,
+            "tick": 49,
+            "primaryHp": 0.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 0,
+            "tick": 50,
+            "primaryHp": 0.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 0,
+            "tick": 51,
+            "primaryHp": 0.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 0,
+            "tick": 52,
+            "primaryHp": 0.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 0,
+            "tick": 53,
+            "primaryHp": 0.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 0,
+            "tick": 54,
+            "primaryHp": 0.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 0,
+            "tick": 55,
+            "primaryHp": 0.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 0,
+            "tick": 56,
+            "primaryHp": 0.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 0,
+            "tick": 57,
+            "primaryHp": 0.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 0,
+            "tick": 58,
+            "primaryHp": 0.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 0,
+            "tick": 59,
+            "primaryHp": 0.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 0,
+            "tick": 60,
+            "primaryHp": 0.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 0,
+            "tick": 61,
+            "primaryHp": 0.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 0,
+            "tick": 62,
+            "primaryHp": 0.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 0,
+            "tick": 63,
+            "primaryHp": 0.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 0,
+            "tick": 64,
+            "primaryHp": 0.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 0,
+            "tick": 65,
+            "primaryHp": 0.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 0,
+            "tick": 66,
+            "primaryHp": 0.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 0,
+            "tick": 67,
+            "primaryHp": 0.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 0,
+            "tick": 68,
+            "primaryHp": 0.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 0,
+            "tick": 69,
+            "primaryHp": 0.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 1,
+            "tick": 0,
+            "primaryHp": 1.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 1,
+            "tick": 1,
+            "primaryHp": 1.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 1,
+            "tick": 2,
+            "primaryHp": 1.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 1,
+            "tick": 3,
+            "primaryHp": 1.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 1,
+            "tick": 4,
+            "primaryHp": 1.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 1,
+            "tick": 5,
+            "primaryHp": 1.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 1,
+            "tick": 6,
+            "primaryHp": 1.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 1,
+            "tick": 7,
+            "primaryHp": 1.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 1,
+            "tick": 8,
+            "primaryHp": 1.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 1,
+            "tick": 9,
+            "primaryHp": 1.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 1,
+            "tick": 10,
+            "primaryHp": 1.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 1,
+            "tick": 11,
+            "primaryHp": 1.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 1,
+            "tick": 12,
+            "primaryHp": 1.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 1,
+            "tick": 13,
+            "primaryHp": 1.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 1,
+            "tick": 14,
+            "primaryHp": 1.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 1,
+            "tick": 15,
+            "primaryHp": 1.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 1,
+            "tick": 16,
+            "primaryHp": 1.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 1,
+            "tick": 17,
+            "primaryHp": 1.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 1,
+            "tick": 18,
+            "primaryHp": 1.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 1,
+            "tick": 19,
+            "primaryHp": 1.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 1,
+            "tick": 20,
+            "primaryHp": 1.0,
+            "innerHp": 20.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 1,
+            "tick": 21,
+            "primaryHp": 0.0,
+            "innerHp": 16.0,
+            "farHp": 20.0,
+            "visual": true,
+            "pose": "Rupture_00"
+        },
+        {
+            "stage": 1,
+            "tick": 22,
+            "primaryHp": 0.0,
+            "innerHp": 16.0,
+            "farHp": 20.0,
+            "visual": true,
+            "pose": "Rupture_01"
+        },
+        {
+            "stage": 1,
+            "tick": 23,
+            "primaryHp": 0.0,
+            "innerHp": 16.0,
+            "farHp": 20.0,
+            "visual": true,
+            "pose": "Rupture_03"
+        },
+        {
+            "stage": 1,
+            "tick": 24,
+            "primaryHp": 0.0,
+            "innerHp": 16.0,
+            "farHp": 20.0,
+            "visual": true,
+            "pose": "Rupture_04"
+        },
+        {
+            "stage": 1,
+            "tick": 25,
+            "primaryHp": 0.0,
+            "innerHp": 16.0,
+            "farHp": 20.0,
+            "visual": true,
+            "pose": "Rupture_06"
+        },
+        {
+            "stage": 1,
+            "tick": 26,
+            "primaryHp": 0.0,
+            "innerHp": 16.0,
+            "farHp": 20.0,
+            "visual": true,
+            "pose": "Rupture_07"
+        },
+        {
+            "stage": 1,
+            "tick": 27,
+            "primaryHp": 0.0,
+            "innerHp": 16.0,
+            "farHp": 20.0,
+            "visual": true,
+            "pose": "Rupture_09"
+        },
+        {
+            "stage": 1,
+            "tick": 28,
+            "primaryHp": 0.0,
+            "innerHp": 16.0,
+            "farHp": 20.0,
+            "visual": true,
+            "pose": "Rupture_10"
+        },
+        {
+            "stage": 1,
+            "tick": 29,
+            "primaryHp": 0.0,
+            "innerHp": 16.0,
+            "farHp": 20.0,
+            "visual": true,
+            "pose": "Rupture_12"
+        },
+        {
+            "stage": 1,
+            "tick": 30,
+            "primaryHp": 0.0,
+            "innerHp": 16.0,
+            "farHp": 20.0,
+            "visual": true,
+            "pose": "Rupture_13"
+        },
+        {
+            "stage": 1,
+            "tick": 31,
+            "primaryHp": 0.0,
+            "innerHp": 16.0,
+            "farHp": 20.0,
+            "visual": true,
+            "pose": "Rupture_15"
+        },
+        {
+            "stage": 1,
+            "tick": 32,
+            "primaryHp": 0.0,
+            "innerHp": 16.0,
+            "farHp": 20.0,
+            "visual": true,
+            "pose": "Rupture_16"
+        },
+        {
+            "stage": 1,
+            "tick": 33,
+            "primaryHp": 0.0,
+            "innerHp": 16.0,
+            "farHp": 20.0,
+            "visual": true,
+            "pose": "Rupture_18"
+        },
+        {
+            "stage": 1,
+            "tick": 34,
+            "primaryHp": 0.0,
+            "innerHp": 16.0,
+            "farHp": 20.0,
+            "visual": true,
+            "pose": "Rupture_19"
+        },
+        {
+            "stage": 1,
+            "tick": 35,
+            "primaryHp": 0.0,
+            "innerHp": 16.0,
+            "farHp": 20.0,
+            "visual": true,
+            "pose": "Rupture_21"
+        },
+        {
+            "stage": 1,
+            "tick": 36,
+            "primaryHp": 0.0,
+            "innerHp": 16.0,
+            "farHp": 20.0,
+            "visual": true,
+            "pose": "Rupture_22"
+        },
+        {
+            "stage": 1,
+            "tick": 37,
+            "primaryHp": 0.0,
+            "innerHp": 16.0,
+            "farHp": 20.0,
+            "visual": true,
+            "pose": "Rupture_24"
+        },
+        {
+            "stage": 1,
+            "tick": 38,
+            "primaryHp": 0.0,
+            "innerHp": 16.0,
+            "farHp": 20.0,
+            "visual": true,
+            "pose": "Rupture_25"
+        },
+        {
+            "stage": 1,
+            "tick": 39,
+            "primaryHp": 0.0,
+            "innerHp": 16.0,
+            "farHp": 20.0,
+            "visual": true,
+            "pose": "Rupture_27"
+        },
+        {
+            "stage": 1,
+            "tick": 40,
+            "primaryHp": 0.0,
+            "innerHp": 16.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 1,
+            "tick": 41,
+            "primaryHp": 0.0,
+            "innerHp": 16.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 1,
+            "tick": 42,
+            "primaryHp": 0.0,
+            "innerHp": 16.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 1,
+            "tick": 43,
+            "primaryHp": 0.0,
+            "innerHp": 16.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 1,
+            "tick": 44,
+            "primaryHp": 0.0,
+            "innerHp": 16.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 1,
+            "tick": 45,
+            "primaryHp": 0.0,
+            "innerHp": 16.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 1,
+            "tick": 46,
+            "primaryHp": 0.0,
+            "innerHp": 16.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 1,
+            "tick": 47,
+            "primaryHp": 0.0,
+            "innerHp": 16.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 1,
+            "tick": 48,
+            "primaryHp": 0.0,
+            "innerHp": 16.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 1,
+            "tick": 49,
+            "primaryHp": 0.0,
+            "innerHp": 16.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 1,
+            "tick": 50,
+            "primaryHp": 0.0,
+            "innerHp": 16.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 1,
+            "tick": 51,
+            "primaryHp": 0.0,
+            "innerHp": 16.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 1,
+            "tick": 52,
+            "primaryHp": 0.0,
+            "innerHp": 16.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 1,
+            "tick": 53,
+            "primaryHp": 0.0,
+            "innerHp": 16.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 1,
+            "tick": 54,
+            "primaryHp": 0.0,
+            "innerHp": 16.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 1,
+            "tick": 55,
+            "primaryHp": 0.0,
+            "innerHp": 16.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 1,
+            "tick": 56,
+            "primaryHp": 0.0,
+            "innerHp": 16.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 1,
+            "tick": 57,
+            "primaryHp": 0.0,
+            "innerHp": 16.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 1,
+            "tick": 58,
+            "primaryHp": 0.0,
+            "innerHp": 16.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 1,
+            "tick": 59,
+            "primaryHp": 0.0,
+            "innerHp": 16.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 1,
+            "tick": 60,
+            "primaryHp": 0.0,
+            "innerHp": 16.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 1,
+            "tick": 61,
+            "primaryHp": 0.0,
+            "innerHp": 16.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 1,
+            "tick": 62,
+            "primaryHp": 0.0,
+            "innerHp": 16.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 1,
+            "tick": 63,
+            "primaryHp": 0.0,
+            "innerHp": 16.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 1,
+            "tick": 64,
+            "primaryHp": 0.0,
+            "innerHp": 16.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 1,
+            "tick": 65,
+            "primaryHp": 0.0,
+            "innerHp": 16.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 1,
+            "tick": 66,
+            "primaryHp": 0.0,
+            "innerHp": 16.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 1,
+            "tick": 67,
+            "primaryHp": 0.0,
+            "innerHp": 16.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 1,
+            "tick": 68,
+            "primaryHp": 0.0,
+            "innerHp": 16.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        },
+        {
+            "stage": 1,
+            "tick": 69,
+            "primaryHp": 0.0,
+            "innerHp": 16.0,
+            "farHp": 20.0,
+            "visual": false,
+            "pose": ""
+        }
+    ],
+    "received": [
+        4.0
+    ],
+    "missSeed": 1,
+    "successSeed": 52,
+    "visiblePoses": 19,
+    "displacedPixels": 7111,
+    "pausedPoseHeld": true,
+    "pooledReplay": true,
+    "independentOverlap": true,
+    "visualRadius": 4.0,
+    "pipelineAsset": "Mobile_RPAsset",
+    "localSamples": 1467,
+    "matchedLocalSamples": 1200
+}

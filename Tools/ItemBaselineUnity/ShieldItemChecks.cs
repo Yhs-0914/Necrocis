@@ -120,12 +120,12 @@ namespace NecrocisEditor
                 using (enemy.BindDamageGate(gate))
                 {
                     float before = player.Stats.CurrentHealth;
-                    var hit = HitPlayer(enemy,4);
-                    float lost = 3-Capacity[tier];
-                    Equal(lost, hit.HpApplied,"4 incoming, 25% reduction, shield, whole HP loss");
-                    Equal(before-lost,player.Stats.CurrentHealth,"actual health");
-                    Equal(lost*.75f, gate.Hits.Single().damage,"75% of committed HP loss");
+                    for (int i = 0; i < Capacity[tier]; i++)
+                        Check(HitPlayer(enemy,4).HpBlock == DamageBlockReason.Absorbed, "one shield point per armored hit");
+                    Equal(before, player.Stats.CurrentHealth, "shield protects HP");
                     Expect(Ids[tier],0,Interval[tier],"last shield starts cooldown immediately");
+                    Equal(1, HitPlayer(enemy,.25f).HpApplied, "exposed armored hit loses one HP");
+                    Equal(.75f, gate.Hits.Single().damage, "reflect only actual loss");
                 }
                 report.mixedOrders++;
             }
@@ -133,16 +133,11 @@ namespace NecrocisEditor
             var target=Enemy(Origin); var probe=new Gate();
             using(target.BindDamageGate(probe))
             {
-                var blocked=HitPlayer(target,1);
-                Check(blocked.HpBlock==DamageBlockReason.Absorbed && probe.Hits.Count==0,"0.75 absorbed, no reflection");
-                Expect(Ids[1],.25f,0,"partial shield");
-                var half=HitPlayer(target,1);
-                Equal(0,half.HpApplied,"last .25 absorbed, .5 pending");
-                Equal(.5f,player.Stats.RuntimeStats.DamageRemainder(target.GetHealthEffectSource("attack")),"half damage in attacker's ledger");
-                Check(probe.Hits.Count==0,"pending HP loss does not reflect");
-                var next=HitPlayer(target,2f/3f);
-                Equal(1,next.HpApplied,"pending halves settle one HP");
-                Equal(.75f,probe.Hits.Single().damage,"single fractional reflection");
+                Check(HitPlayer(target,.25f).HpBlock==DamageBlockReason.Absorbed, "fractional incoming hit uses one shield point");
+                Expect(Ids[1],0,Interval[1],"fixed hit depletes shield");
+                Check(probe.Hits.Count==0,"full absorption does not reflect");
+                Equal(1,HitPlayer(target,4).HpApplied,"exposed heavy hit costs one HP");
+                Equal(.75f,probe.Hits.Single().damage,"single reflection");
             }
             StartCase(Ids[0],Skin);
             target=Enemy(Origin);
@@ -256,10 +251,11 @@ namespace NecrocisEditor
             foreach(bool empty in new[]{false,true})
             {
                 string id=Ids[tier];
-                StartCase(id,Armor,Skin);
+                StartCase(id,Skin);
                 var enemy=Enemy(Origin);
                 float expected=empty?0:Capacity[tier]-.75f;
-                HitPlayer(enemy,empty?4:1);
+                HitPlayer(enemy,empty?Capacity[tier]:.75f);
+                Acquire(Armor);
                 if(empty)
                 {
                     double saveAt = Time.timeAsDouble + Interval[tier] - 8.375;
@@ -296,7 +292,8 @@ namespace NecrocisEditor
                 else
                 {
                     HitPlayer(enemy,1f/6f);
-                    Expect(id,expected-.125f,0,"restored balance absorbs next hit after armor");
+                    float remaining = Mathf.Max(0, expected - 1);
+                    Expect(id,remaining,remaining == 0 ? Interval[tier] : 0,"restored partial shield absorbs the fixed hit");
                 }
                 report.diskRestores++;
             }

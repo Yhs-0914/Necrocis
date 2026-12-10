@@ -1,0 +1,95 @@
+{
+  "status": "PASS",
+  "dateKST": "2026-12-05",
+  "unity": "6000.3.9f1",
+  "item": 70,
+  "id": "exoskeleton",
+  "defenseAcquisitionOrders": 120,
+  "walkingAcquisitionOrders": 6,
+  "normalSlotColdContinue": true,
+  "mainChecks": 1921,
+  "continueChecks": 15,
+  "staticAuditTests": 57,
+  "regressions": {
+    "reflection": {
+      "status": "PASS",
+      "checks": 533,
+      "consoleErrors": 0
+    },
+    "shield": {
+      "status": "PASS",
+      "checks": 1077,
+      "consoleErrors": 0
+    },
+    "contractItem": {
+      "status": "PASS",
+      "checks": 2284,
+      "consoleErrors": 0
+    },
+    "health": {
+      "status": "PASS",
+      "checks": 1312,
+      "consoleErrors": 0
+    },
+    "pressureItem": {
+      "status": "PASS",
+      "checks": 1180,
+      "consoleErrors": 0
+    },
+    "severanceItem": {
+      "status": "PASS",
+      "checks": 3069,
+      "consoleErrors": 0
+    }
+  },
+  "fieldComparisons": [
+    {
+      "speed": 10.0,
+      "distance": 6.875,
+      "incoming": 4.0,
+      "hpBefore": 10.0,
+      "hpAfter": 6.0
+    },
+    {
+      "speed": 6.0,
+      "distance": 4.125,
+      "incoming": 4.0,
+      "hpBefore": 10.0,
+      "hpAfter": 9.0
+    }
+  ],
+  "media": {
+    "card.png": {
+      "dimensions": [
+        360,
+        510
+      ],
+      "frames": 1,
+      "sha256": "0a5a0a914de2063338964c316e118daa78c2284535a374a30d23af44481a8287"
+    },
+    "exoskeleton.gif": {
+      "dimensions": [
+        1024,
+        394
+      ],
+      "frames": 56,
+      "sha256": "ae7953d5a9c96d1a5c966e6b315d08bbb78ef050b60bc31363149b8b91ba1160"
+    },
+    "selection-1366x768.png": {
+      "dimensions": [
+        1366,
+        768
+      ],
+      "frames": 1,
+      "sha256": "cc40e99fbbc2043a6538038eb385e762d71e32ff5263371cbd1d0d0e87d69dfd"
+    },
+    "selection-1920x1080.png": {
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "frames": 1,
+      "sha256": "91c209d793b1adf87c8463191342ccc544c325bdca754ab76da08a77b61a7d14"
+    }
+  }
+}

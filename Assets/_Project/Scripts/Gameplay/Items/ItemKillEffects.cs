@@ -1,10 +1,12 @@
 using UnityEngine;
+using UnityEngine.Pool;
 namespace Necrocis
 {
     internal interface IItemKillActions
     {
         ItemKillEffectSettings Settings { get; }
         bool IsActiveAndEnabled { get; }
+        PeriodicItemEffects InfectionDots { get; }
         bool HasItem(string id);
         bool HasCachedMacrophage { get; }
         bool HasCachedGluttonous { get; }
@@ -12,8 +14,7 @@ namespace Necrocis
         System.Collections.Generic.List<EnemyController> SharedTargets { get; }
         EnemyController FindClosestEnemy(Vector3 center,float radius,System.Collections.Generic.List<EnemyController> excluded);
         HealthEffectSource GetItemHealthEffectSource(string id,string effect);
-        void SpawnElectricChainVisual(Vector3 from,Vector3 to);
-        void SpawnInfectionTransferVisual(Vector3 from,Vector3 to);
+        void SpawnElectricChainVisual(ElectricChainFlash.Contact from, ElectricChainFlash.Contact to, int hop);
         void SpawnParasiticBombVisual(Vector3 center,float radius);
         void SpawnInfectedHost(EnemyController enemy);
         bool CanGrowBloodContract { get; }
@@ -33,26 +34,29 @@ namespace Necrocis
         private bool processingKillEffects;
         internal void NotifyDefeated(EnemyController enemy, bool allowHostSpawn = true)
         {
+            Vector3? origin = enemy != null ? enemy.transform.position : (Vector3?)null;
             bool nestedKill = processingKillEffects;
             processingKillEffects = true;
             try
             {
-                // Every credited defeat counts. Only the outer kill may launch another chain.
+                // The contract counts both the primary defeat and any resulting item kills.
                 if (actions.CanGrowBloodContract && blood.RecordKill(actions.BloodContractPeriod, actions.BloodContractMaximum))
                     actions.GrantBloodContractHealth(actions.BloodContractGain);
-                if (!nestedKill) HandleDefeated(enemy, allowHostSpawn);
+                // A due infection tick can settle inside another status application.
+                if (!nestedKill || actions.InfectionDots.Owns(EnemyDefeatBindings.PlayerKillSource))
+                    HandleDefeated(enemy, origin, allowHostSpawn);
             }
             finally { processingKillEffects = nestedKill; }
         }
 
-        private void HandleDefeated(EnemyController enemy, bool allowHostSpawn)
+        private void HandleDefeated(EnemyController enemy, Vector3? origin, bool allowHostSpawn)
         {
             if (allowHostSpawn) actions.SpawnInfectedHost(enemy);
             TriggerElectricNeuralNetwork(enemy);
-            TriggerInfectionTransference(enemy);
+            if (origin.HasValue) TriggerInfectionTransference(origin.Value);
             TriggerMacrophageBuff();
             TriggerGluttonousOrganBuff();
-            TriggerParasiticBomb(enemy);
+            if (origin.HasValue) TriggerParasiticBomb(origin.Value);
         }
         internal void TriggerElectricNeuralNetwork(EnemyController defeatedEnemy)
         {
@@ -61,7 +65,7 @@ namespace Necrocis
                 return;
             }
 
-            if (Time.time < state.electricChainNextReadyTime)
+            if (Time.timeAsDouble < state.electricChainNextReadyTime)
             {
                 return;
             }
@@ -69,7 +73,7 @@ namespace Necrocis
             Vector3 previousPosition = defeatedEnemy.transform.position;
             int maxHits = Mathf.Max(1, actions.Settings.electricChainMaxHits);
             float radius = Mathf.Max(0.1f, actions.Settings.electricChainRadius);
-            float damage = Mathf.Max(actions.Settings.electricChainDamage, actions.Recipient.AttackPower * 0.4f);
+            float damage = actions.Settings.electricChainDamage;
             if (damage <= 0f)
             {
                 return;
@@ -93,6 +97,7 @@ namespace Necrocis
                 }
 
                 int hitCount = 0;
+                var previousContact = new ElectricChainFlash.Contact(defeatedEnemy);
                 while (hitCount < maxHits && lifetimeVersion == state.electricChainLifetimeVersion
                     && actions.IsActiveAndEnabled && actions.HasItem(PlayerItemIds.ElectricNeuralNetworkId))
                 {
@@ -118,14 +123,16 @@ namespace Necrocis
                     if (hitCount == 0)
                     {
                         // Reserve before damage can synchronously enter another kill callback.
-                        state.electricChainNextReadyTime = Time.time + Mathf.Max(0f, actions.Settings.electricChainCooldown);
+                        state.electricChainNextReadyTime = Time.timeAsDouble + Mathf.Max(0f, actions.Settings.electricChainCooldown);
                     }
+                    var contact = new ElectricChainFlash.Contact(target);
+                    actions.SpawnElectricChainVisual(previousContact, contact, hitCount);
                     hitCount++;
-                    actions.SpawnElectricChainVisual(previousPosition, targetPosition);
                     if (lifetimeVersion != state.electricChainLifetimeVersion || !actions.IsActiveAndEnabled || !actions.HasItem(PlayerItemIds.ElectricNeuralNetworkId)) break;
                     if (!IsElectricChainCandidateCurrent(targetSnapshot)) continue;
-                    target.TakeDamage(damage, source);
+                    target.TakeDamageWithCustomImpact(damage, source);
                     previousPosition = targetPosition;
+                    previousContact = contact;
                 }
             }
             finally
@@ -140,52 +147,34 @@ namespace Necrocis
             return ItemEnemyQueries.IsTargetable(candidate.enemy) && candidate.enemy.SpawnGeneration == candidate.generation;
         }
 
-        internal void TriggerInfectionTransference(EnemyController defeatedEnemy)
+        internal void TriggerInfectionTransference(Vector3 origin)
         {
-            if (!actions.HasItem(PlayerItemIds.InfectionTransferenceId) || defeatedEnemy == null)
+            if (!actions.IsActiveAndEnabled || !actions.HasItem(PlayerItemIds.InfectionTransferenceId)
+                || Time.timeAsDouble < state.infectionTransferNextReadyTime) return;
+
+            var settings = actions.Settings;
+            var selected = actions.SharedTargets;
+            selected.Clear();
+            for (int i = 0; i < Mathf.Max(1, settings.infectionTransferMaxTargets); i++)
             {
-                return;
+                var target = actions.FindClosestEnemy(origin, settings.infectionTransferRadius, selected);
+                if (target == null) break;
+                selected.Add(target);
             }
+            if (selected.Count == 0) return;
 
-            if (Time.time < state.infectionTransferNextReadyTime)
+            // Reserve the cooldown and snapshot the selected lives before a due tick can dispatch another kill.
+            using var targets = EnemyHitLife.CaptureOwned(selected);
+            selected.Clear();
+            state.infectionTransferNextReadyTime = Time.timeAsDouble + Mathf.Max(0f, settings.infectionTransferCooldown);
+            var dots = actions.InfectionDots;
+            var token = dots.AcquisitionFor(PlayerItemIds.InfectionTransferenceId);
+            for (int i = 0; i < targets.Length && !token.Retired; i++)
             {
-                return;
-            }
-
-            actions.SharedTargets.Clear();
-            int maxTargets = Mathf.Max(1, actions.Settings.infectionTransferMaxTargets);
-            Vector3 center = defeatedEnemy.transform.position;
-            for (int i = 0; i < maxTargets; i++)
-            {
-                EnemyController target = actions.FindClosestEnemy(center, Mathf.Max(0.1f, actions.Settings.infectionTransferRadius), actions.SharedTargets);
-                if (target == null)
-                {
-                    break;
-                }
-
-                actions.SharedTargets.Add(target);
-            }
-
-            HealthEffectSource source = actions.GetItemHealthEffectSource(PlayerItemIds.InfectionTransferenceId, "poison");
-            for (int i = 0; i < actions.SharedTargets.Count; i++)
-            {
-                EnemyController enemy = actions.SharedTargets[i];
-                if (!ItemEnemyQueries.IsTargetable(enemy))
-                {
-                    continue;
-                }
-
-                EnemyStatusEffectController status = ItemEnemyQueries.EnsureStatusController(enemy);
-                status?.ApplyPoison(
-                    Mathf.Max(0.1f, actions.Settings.infectionTransferDuration),
-                    Mathf.Max(0.1f, actions.Settings.infectionTransferTickInterval),
-                    Mathf.Max(actions.Settings.infectionTransferTickDamage, actions.Recipient.AttackPower * 0.15f), source);
-                actions.SpawnInfectionTransferVisual(center, enemy.transform.position);
-            }
-
-            if (actions.SharedTargets.Count > 0)
-            {
-                state.infectionTransferNextReadyTime = Time.time + Mathf.Max(0f, actions.Settings.infectionTransferCooldown);
+                var life = targets[i];
+                if (!life.IsActiveCandidate || life.Enemy.IsDead) continue;
+                dots.ApplyOwned(life.Enemy, token, settings.infectionTransferDuration,
+                    settings.infectionTransferTickInterval, settings.infectionTransferTickDamage, origin);
             }
         }
 
@@ -196,13 +185,9 @@ namespace Necrocis
                 return;
             }
 
-            state.macrophageStacks = Mathf.Clamp(state.macrophageStacks + 1, 1, Mathf.Max(1, actions.Settings.macrophageMaxStacks));
-            state.macrophageExpireTime = Time.time + Mathf.Max(0.1f, actions.Settings.macrophageDuration);
-            ApplyKillChainStatBuff(
-                state.macrophageModifierSource,
-                CharacterStatType.AttackPower,
-                ref state.macrophageAppliedAttackBonus,
-                Mathf.Max(0f, actions.Settings.macrophageAttackBonusPerStack) * state.macrophageStacks);
+            var settings = actions.Settings;
+            state.Macrophage.RegisterKill(actions.Recipient, settings.macrophageMaxStacks,
+                settings.macrophageDuration, settings.macrophageAttackBonusPerStack);
         }
 
         internal void TriggerGluttonousOrganBuff()
@@ -212,108 +197,45 @@ namespace Necrocis
                 return;
             }
 
-            state.gluttonousOrganStacks = Mathf.Clamp(state.gluttonousOrganStacks + 1, 1, Mathf.Max(1, actions.Settings.gluttonousOrganMaxStacks));
-            state.gluttonousOrganExpireTime = Time.time + Mathf.Max(0.1f, actions.Settings.gluttonousOrganDuration);
-            ApplyKillChainStatBuff(
-                state.gluttonousOrganModifierSource,
-                CharacterStatType.MoveSpeed,
-                ref state.gluttonousOrganAppliedMoveBonus,
-                Mathf.Max(0f, actions.Settings.gluttonousOrganMoveBonusPerStack) * state.gluttonousOrganStacks);
+            var settings = actions.Settings;
+            state.GluttonousOrgan.RegisterKill(actions.Recipient, settings.gluttonousOrganMaxStacks,
+                settings.gluttonousOrganDuration, settings.gluttonousOrganMoveBonusPerStack);
         }
 
-        internal void TriggerParasiticBomb(EnemyController defeatedEnemy)
+        private void TriggerParasiticBomb(Vector3 center)
         {
-            if (defeatedEnemy == null || state.applyingParasiticBombDamage || !actions.HasItem(PlayerItemIds.ParasiticBombId) || !actions.HasStatsOwner || actions.Recipient.IsDead)
-            {
+            if (!actions.HasItem(PlayerItemIds.ParasiticBombId) || !actions.HasStatsOwner || actions.Recipient.IsDead)
                 return;
-            }
 
-            if (UnityEngine.Random.value > Mathf.Clamp01(actions.Settings.parasiticBombChance))
+            var settings = actions.Settings;
+            float chance = Mathf.Clamp01(settings.parasiticBombChance);
+            if (chance <= 0f || (chance < 1f && UnityEngine.Random.value >= chance)) return;
+
+            float radius = Mathf.Max(0.1f, settings.parasiticBombRadius);
+            float damage = Mathf.Max(0f, actions.Recipient.AttackPower) * Mathf.Max(0f, settings.parasiticBombDamageMultiplier);
+            if (damage > 0f)
             {
-                return;
-            }
-
-            Vector3 center = defeatedEnemy.transform.position;
-            float radius = Mathf.Max(0.1f, actions.Settings.parasiticBombRadius);
-            float damage = Mathf.Max(0.1f, actions.Recipient.AttackPower * Mathf.Max(0f, actions.Settings.parasiticBombDamageMultiplier));
-            var hits=EnemyHitSnapshot.Sphere(center,radius,~0,
-                QueryTriggerInteraction.Collide,ref state.parasiticBombHitBuffer);
-            var hitData=hits;
-            int hitCount=hits.Length;
-
-            HealthEffectSource source = actions.GetItemHealthEffectSource(PlayerItemIds.ParasiticBombId, "explosion");
-            state.tempParasiticBombEnemies.Clear();
-            state.applyingParasiticBombDamage = true;
-            try
-            {
-                for (int i = 0; i < hitCount; i++)
+                using var hits = EnemyHitSnapshot.SphereOwned(center, radius, ~0, ref state.parasiticBombHitBuffer);
+                var source = actions.GetItemHealthEffectSource(PlayerItemIds.ParasiticBombId, "explosion");
+                using var recipients = HashSetPool<EnemyController>.Get(out var seen);
+                for (int i = 0; i < hits.Length; i++)
                 {
-                    if(!hitData[i].IsCurrent)continue;
-                    EnemyController enemy = hitData[i].Enemy;
-                    if (enemy == null || enemy.IsDead || !EnemyReceivingShape.IntersectsSphere(enemy,center,radius) || !state.tempParasiticBombEnemies.Add(enemy))
-                    {
+                    var hit = hits.Buffer[i];
+                    var enemy = hit.Enemy;
+                    if (!hit.IsCurrent || !hit.Collider.enabled || !hit.Collider.gameObject.activeInHierarchy
+                        || enemy == null || enemy.IsDead || !EnemyReceivingShape.IntersectsSphere(enemy, center, radius)
+                        || !seen.Add(enemy))
                         continue;
-                    }
-
                     enemy.TakeDamage(damage, source);
                 }
             }
-            finally
-            {
-                state.applyingParasiticBombDamage = false;
-                state.tempParasiticBombEnemies.Clear();
-            }
-
             actions.SpawnParasiticBombVisual(center, radius);
         }
 
         internal void UpdateKillChainBuffs()
         {
-            if ((!actions.HasCachedMacrophage || Time.time >= state.macrophageExpireTime) && state.macrophageStacks > 0)
-            {
-                state.macrophageStacks = 0;
-                state.macrophageExpireTime = float.NegativeInfinity;
-                ClearKillChainStatBuff(state.macrophageModifierSource, ref state.macrophageAppliedAttackBonus);
-            }
-
-            if ((!actions.HasCachedGluttonous || Time.time >= state.gluttonousOrganExpireTime) && state.gluttonousOrganStacks > 0)
-            {
-                state.gluttonousOrganStacks = 0;
-                state.gluttonousOrganExpireTime = float.NegativeInfinity;
-                ClearKillChainStatBuff(state.gluttonousOrganModifierSource, ref state.gluttonousOrganAppliedMoveBonus);
-            }
-        }
-
-        internal void ApplyKillChainStatBuff(object source, CharacterStatType statType, ref float appliedValue, float value)
-        {
-            if (!actions.HasStatsOwner || actions.Recipient == null)
-            {
-                appliedValue = value;
-                return;
-            }
-
-            actions.Recipient.RemoveModifiersFromSource(source);
-            appliedValue = Mathf.Max(0f, value);
-            if (appliedValue <= 0f)
-            {
-                return;
-            }
-
-            actions.Recipient.AddModifier(
-                statType,
-                appliedValue,
-                CharacterStatModifierMode.Flat,
-                source);
-        }
-
-        internal void ClearKillChainStatBuff(object source, ref float appliedValue)
-        {
-            if (actions.HasStatsOwner && actions.Recipient != null)
-            {
-                actions.Recipient.RemoveModifiersFromSource(source);
-            }
-
-            appliedValue = 0f;
+            state.Macrophage.Expire(actions.Recipient, actions.HasCachedMacrophage);
+            state.GluttonousOrgan.Expire(actions.Recipient, actions.HasCachedGluttonous);
         }
     }
 }

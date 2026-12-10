@@ -1,0 +1,31 @@
+{
+    "status": "PASS",
+    "failure": "",
+    "unityVersion": "6000.3.9f1",
+    "projectRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/exoskeleton-070-93M77l/project",
+    "saveRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/exoskeleton-070-93M77l/project/tmp/armorContinue-saves-a161b7bef30044ba9c30099616fdc201",
+    "menuFrame": 6,
+    "hubFrame": 3958,
+    "finalFrame": 3988,
+    "checks": [
+        "actual MainMenu scene is active",
+        "prior process Normal slot available",
+        "Hub advances at least 30 frames",
+        "exactly one active player",
+        "Normal session restoration completed",
+        "actual Continue restores acquisition order",
+        "restored movement bonus and armor multiplier expected=6.6 actual=6.6",
+        "restored max HP expected=10 actual=10",
+        "restored current HP expected=9 actual=9",
+        "shield stays spent expected=0 actual=0",
+        "contract count restored exactly once",
+        "fractional incoming fixed after cold restart expected=1 actual=1",
+        "remove after Continue",
+        "speed restored without leftover multiplier expected=11 actual=11",
+        "ordinary damage after removal expected=4 actual=4"
+    ],
+    "consoleErrors": [],
+    "captures": [],
+    "defenseOrders": 0,
+    "speedOrders": 0
+}

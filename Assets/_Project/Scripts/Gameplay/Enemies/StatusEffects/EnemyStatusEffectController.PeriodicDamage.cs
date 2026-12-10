@@ -77,15 +77,12 @@ namespace Necrocis
             public bool Processing;
             public uint Epoch;
 
-            public bool IsActive
+            public bool HasActive(bool includeCysts = true)
             {
-                get
-                {
-                    double now = Time.timeAsDouble;
-                    foreach (var course in Courses)
-                        if (course.Valid && now < course.End) return true;
-                    return false;
-                }
+                double now = Time.timeAsDouble;
+                foreach (var course in Courses)
+                    if (course.Valid && now < course.End && (includeCysts || course.Owner?.InfectionCysts != true)) return true;
+                return false;
             }
 
             public PeriodicDamageCourse Find(HealthEffectSource source)
@@ -105,8 +102,9 @@ namespace Necrocis
         private readonly DotState poison = new DotState();
         private readonly DotState bleed = new DotState();
 
-        public bool IsPoisoned => poison.IsActive;
-        public bool IsBleeding => bleed.IsActive;
+        private InfectionCystVisual cysts;
+        public bool IsPoisoned => poison.HasActive();
+        public bool IsBleeding => bleed.HasActive();
         public float GetPoisonTickDamage(HealthEffectSource source) => poison.DamageFor(source);
         public float GetBleedTickDamage(HealthEffectSource source) => bleed.DamageFor(source);
 
@@ -122,11 +120,11 @@ namespace Necrocis
         private HealthEffectSource LegacySource(string id) => enemy != null
             ? enemy.GetHealthEffectSource(id) : HealthEffectSource.ForOwner(this, id);
 
-        internal void ApplyItemDot(PeriodicStatus kind, double duration, double interval, float damage, StatusItemAcquisition owner)
-            => RefreshDot(kind == PeriodicStatus.Poison ? poison : bleed, duration, interval, damage, owner.Source, owner);
+        internal void ApplyItemDot(PeriodicStatus kind, double duration, double interval, float damage, StatusItemAcquisition owner, Vector3? origin = null)
+            => RefreshDot(kind == PeriodicStatus.Poison ? poison : bleed, duration, interval, damage, owner.Source, owner, origin);
 
         private void RefreshDot(DotState state, double duration, double interval, float damage,
-            HealthEffectSource source, StatusItemAcquisition owner)
+            HealthEffectSource source, StatusItemAcquisition owner, Vector3? origin = null)
         {
             if (!(duration > 0 && interval > 0 && damage > 0) || !double.IsFinite(duration)
                 || !double.IsFinite(interval) || !float.IsFinite(damage) || enemy == null || enemy.IsDead) return;
@@ -151,8 +149,15 @@ namespace Necrocis
                 state.Courses.Add(course);
             }
             else course.Renew(now, duration, interval, damage);
+            if (owner?.InfectionCysts == true) ShowCysts(course, origin);
             StartDotClock(state);
             RefreshStatusVisuals();
+        }
+
+        private void ShowCysts(PeriodicDamageCourse course, Vector3? origin)
+        {
+            if (cysts == null) cysts = InfectionCystVisual.Create(enemy);
+            cysts.Show(course, origin);
         }
 
         private void StartDotClock(DotState state)
@@ -191,13 +196,15 @@ namespace Necrocis
                         if (course.Valid && course.Next <= now + PeriodicDamageCourse.DeadlineTolerance && course.HasScheduledTick && (due == null || course.Next < due.Next))
                             due = course;
                     if (due == null) break;
+                    bool cystTick = due.Owner?.InfectionCysts == true;
+                    if (cystTick) cysts?.Rupture(due);
                     float amount = due.ClaimTick();
-                    var hit = enemy.TryTakeDamage(amount, due.Source);
+                    var hit = cystTick ? enemy.TakeDamageWithCustomImpact(amount, due.Source) : enemy.TryTakeDamage(amount, due.Source);
                     if (enemy == null || enemy.SpawnGeneration != generation || epoch != state.Epoch || enemy.IsDead) return;
                     if (hit.HitAccepted && hit.HpBlock == DamageBlockReason.None && due.Valid)
                     {
                         if (state == bleed) statusVisualOverlay?.PulseBleed();
-                        else statusVisualOverlay?.PulsePoison();
+                        else if (!cystTick) statusVisualOverlay?.PulsePoison();
                     }
                     if (Time.timeScale <= 0f) return;
                 }
@@ -206,6 +213,7 @@ namespace Necrocis
                     var course = state.Courses[i];
                     if (course.Valid && now < course.End) continue;
                     state.Courses.RemoveAt(i);
+                    if (course.Owner?.InfectionCysts == true) cysts?.Hide(course);
                     if (course.Owner == null) enemy.Stats?.RemoveHealthEffectSource(course.Source);
                     RefreshStatusVisuals();
                 }
@@ -219,12 +227,14 @@ namespace Necrocis
             var course = state.Find(source);
             if (course == null) return;
             state.Courses.Remove(course);
+            if (course.Owner?.InfectionCysts == true) cysts?.Hide(course);
             enemy?.Stats?.RemoveHealthEffectSource(source);
             RefreshStatusVisuals();
         }
 
         private void ResetDot(DotState state)
         {
+            if (state == poison) cysts?.Hide();
             ++state.Epoch;
             if (state.Clock != null) StopCoroutine(state.Clock);
             state.Clock = null;

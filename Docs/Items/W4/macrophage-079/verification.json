@@ -1,0 +1,150 @@
+{
+  "dateKST": "2026-12-06",
+  "status": "PASS",
+  "number": 79,
+  "id": "macrophage",
+  "unity": "6000.3.9f1",
+  "notion": "https://app.notion.com/p/Necrocis-160-41480f66dafa80a28368e3eda16a12ca#b808b16356be455ea317b54f7b916ae8",
+  "notionMaxStacks": 3,
+  "userApprovedMaxStacks": 5,
+  "attackPerStack": 0.2,
+  "maxAttackBonus": 1,
+  "sharedDurationSeconds": 5,
+  "combatAcquisitionOrders": 24,
+  "savedAcquisitionOrders": 6,
+  "electricKillClockBefore": 3.0,
+  "electricKillClockAfter": 3.0,
+  "savedStacks": 5,
+  "savedSeconds": 3.75,
+  "resumedStacks": 5,
+  "resumedSeconds": 3.718108170351474,
+  "resumedAttack": 3.0,
+  "expiredAttack": 2.0,
+  "fieldPrimaryKills": [
+    0.46875,
+    5.78125,
+    9.65625,
+    14.0625
+  ],
+  "fieldDelayedInfectionKills": [
+    2.46875,
+    11.65625
+  ],
+  "fieldDirectWDamage": [
+    10.0,
+    10.399999618530273,
+    10.600000381469727,
+    11.0
+  ],
+  "reports": {
+    "checks.json": {
+      "status": "PASS",
+      "checks": 501,
+      "playModeConsoleErrors": 0
+    },
+    "continue.json": {
+      "status": "PASS",
+      "checks": 12,
+      "playModeConsoleErrors": 0
+    },
+    "continue-legacy.json": {
+      "status": "PASS",
+      "checks": 9,
+      "playModeConsoleErrors": 0
+    },
+    "field.json": {
+      "status": "PASS",
+      "checks": 34,
+      "playModeConsoleErrors": 0
+    },
+    "card-1366x768.json": {
+      "status": "PASS",
+      "checks": 47,
+      "playModeConsoleErrors": 0
+    },
+    "card-1920x1080.json": {
+      "status": "PASS",
+      "checks": 47,
+      "playModeConsoleErrors": 0
+    }
+  },
+  "relatedRegressionChecks": {
+    "electricItem": {
+      "status": "PASS",
+      "checks": 1268,
+      "playModeConsoleErrors": 0
+    },
+    "infectionItem": {
+      "status": "PASS",
+      "checks": 425,
+      "playModeConsoleErrors": 0
+    },
+    "hostItem": {
+      "status": "PASS",
+      "checks": 863,
+      "playModeConsoleErrors": 0
+    },
+    "sporeItem": {
+      "status": "PASS",
+      "checks": 409,
+      "playModeConsoleErrors": 0
+    },
+    "contractItem": {
+      "status": "PASS",
+      "checks": 2284,
+      "playModeConsoleErrors": 0
+    }
+  },
+  "artifacts": {
+    "card.png": {
+      "dimensions": [
+        360,
+        510
+      ],
+      "frames": 1,
+      "sha256": "64fe72213e0c5e398264943da95682992e9ceab057356d937ace4c7e7369fbb8"
+    },
+    "inventory.png": {
+      "dimensions": [
+        1366,
+        768
+      ],
+      "frames": 1,
+      "sha256": "ad37b0f941920b13bb619abe338460e6d1b9d96a600f2d22794953d77ff10a2b"
+    },
+    "macrophage-full.gif": {
+      "dimensions": [
+        780,
+        488
+      ],
+      "frames": 313,
+      "sha256": "76d0b635d0e031fc530586d0c74f305881d95b73625e953fcea60b2f96f3ee54",
+      "durationMs": 19560
+    },
+    "macrophage-highlights.gif": {
+      "dimensions": [
+        780,
+        488
+      ],
+      "frames": 246,
+      "sha256": "f7965d1ed2ffedfbff1401fa0a9c5be16fa7d10c8e679d0fa94999de48c2284c",
+      "durationMs": 7690
+    },
+    "selection-1366x768.png": {
+      "dimensions": [
+        1366,
+        768
+      ],
+      "frames": 1,
+      "sha256": "d4d998f83b484f05e33140d891baf59ef2e7a21db19ac2a098aa58fc817cacd2"
+    },
+    "selection-1920x1080.png": {
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "frames": 1,
+      "sha256": "b8f1b19031156151ed511da873fdc12a66b513434adf8520aec6c035958a5cf6"
+    }
+  }
+}

@@ -97,8 +97,7 @@ namespace Necrocis
         float imperfectRegenCooldownDuration { get; }
         float severanceReflexDuration { get; }
         float severanceReflexFlatAttackBonus { get; }
-        float exoskeletonDamageReductionRatio { get; }
-        float exoskeletonMoveSpeedPenalty { get; }
+        float exoskeletonMoveSpeedPenaltyRatio { get; }
         float reflectiveSkinDamageRatio { get; }
         float bioBarrierIdleSecondsPerStep { get; }
         float bioBarrierReductionPerStep { get; }
@@ -159,7 +158,6 @@ namespace Necrocis
         float berserkCellAttackBonus { get; }
         float berserkCellMoveBonus { get; }
         float berserkCellAttackSpeedBonus { get; }
-        float berserkCellBossDetectionRadius { get; }
         float unstableCellMinProjectileSpeedMultiplier { get; }
         float unstableCellMaxProjectileSpeedMultiplier { get; }
         float unstableCellSlowThreshold { get; }
@@ -173,19 +171,17 @@ namespace Necrocis
         float mutationRampageInterval { get; }
         float mutationRampageDuration { get; }
         float mutationRampageBuffChance { get; }
-        float mutationRampageAttackBuff { get; }
-        float mutationRampageMoveBuff { get; }
-        float mutationRampageAttackSpeedBuff { get; }
         float mutationRampageAttackDebuff { get; }
         float mutationRampageMoveDebuff { get; }
         float mutationRampageAttackSpeedDebuff { get; }
+        float mutationRampageAttackBuff { get; }
+        float mutationRampageMoveBuff { get; }
+        float mutationRampageAttackSpeedBuff { get; }
         float parasiticBombChance { get; }
         float parasiticBombRadius { get; }
         float parasiticBombDamageMultiplier { get; }
         float frenzyHormoneDuration { get; }
         float frenzyHormoneCooldown { get; }
-        float frenzyHormoneMinBonus { get; }
-        float frenzyHormoneMaxBonus { get; }
     }
     public partial class PlayerItemCombatEffects : IItemCombatSettings
     {
@@ -278,8 +274,7 @@ namespace Necrocis
         float IItemCombatSettings.imperfectRegenCooldownDuration => imperfectRegenCooldownDuration;
         float IItemCombatSettings.severanceReflexDuration => severanceReflexDuration;
         float IItemCombatSettings.severanceReflexFlatAttackBonus => severanceReflexFlatAttackBonus;
-        float IItemCombatSettings.exoskeletonDamageReductionRatio => exoskeletonDamageReductionRatio;
-        float IItemCombatSettings.exoskeletonMoveSpeedPenalty => exoskeletonMoveSpeedPenalty;
+        float IItemCombatSettings.exoskeletonMoveSpeedPenaltyRatio => exoskeletonMoveSpeedPenaltyRatio;
         float IItemCombatSettings.reflectiveSkinDamageRatio => reflectiveSkinDamageRatio;
         float IItemCombatSettings.bioBarrierIdleSecondsPerStep => bioBarrierIdleSecondsPerStep;
         float IItemCombatSettings.bioBarrierReductionPerStep => bioBarrierReductionPerStep;
@@ -340,7 +335,6 @@ namespace Necrocis
         float IItemCombatSettings.berserkCellAttackBonus => berserkCellAttackBonus;
         float IItemCombatSettings.berserkCellMoveBonus => berserkCellMoveBonus;
         float IItemCombatSettings.berserkCellAttackSpeedBonus => berserkCellAttackSpeedBonus;
-        float IItemCombatSettings.berserkCellBossDetectionRadius => berserkCellBossDetectionRadius;
         float IItemCombatSettings.unstableCellMinProjectileSpeedMultiplier => unstableCellMinProjectileSpeedMultiplier;
         float IItemCombatSettings.unstableCellMaxProjectileSpeedMultiplier => unstableCellMaxProjectileSpeedMultiplier;
         float IItemCombatSettings.unstableCellSlowThreshold => unstableCellSlowThreshold;
@@ -354,19 +348,17 @@ namespace Necrocis
         float IItemCombatSettings.mutationRampageInterval => mutationRampageInterval;
         float IItemCombatSettings.mutationRampageDuration => mutationRampageDuration;
         float IItemCombatSettings.mutationRampageBuffChance => mutationRampageBuffChance;
-        float IItemCombatSettings.mutationRampageAttackBuff => mutationRampageAttackBuff;
-        float IItemCombatSettings.mutationRampageMoveBuff => mutationRampageMoveBuff;
-        float IItemCombatSettings.mutationRampageAttackSpeedBuff => mutationRampageAttackSpeedBuff;
         float IItemCombatSettings.mutationRampageAttackDebuff => mutationRampageAttackDebuff;
         float IItemCombatSettings.mutationRampageMoveDebuff => mutationRampageMoveDebuff;
         float IItemCombatSettings.mutationRampageAttackSpeedDebuff => mutationRampageAttackSpeedDebuff;
+        float IItemCombatSettings.mutationRampageAttackBuff => mutationRampageAttackBuff;
+        float IItemCombatSettings.mutationRampageMoveBuff => mutationRampageMoveBuff;
+        float IItemCombatSettings.mutationRampageAttackSpeedBuff => mutationRampageAttackSpeedBuff;
         float IItemCombatSettings.parasiticBombChance => parasiticBombChance;
         float IItemCombatSettings.parasiticBombRadius => parasiticBombRadius;
         float IItemCombatSettings.parasiticBombDamageMultiplier => parasiticBombDamageMultiplier;
         float IItemCombatSettings.frenzyHormoneDuration => frenzyHormoneDuration;
         float IItemCombatSettings.frenzyHormoneCooldown => frenzyHormoneCooldown;
-        float IItemCombatSettings.frenzyHormoneMinBonus => frenzyHormoneMinBonus;
-        float IItemCombatSettings.frenzyHormoneMaxBonus => frenzyHormoneMaxBonus;
         float IItemCombatSettings.rampageAttackBonusPerStack => rampageAttackBonusPerStack;
         float IItemCombatSettings.decayOrganAttackBonusPerStack => decayOrganAttackBonusPerStack;
         float IItemCombatSettings.frenzyHormoneAttackBonus => frenzyHormoneAttackBonus;

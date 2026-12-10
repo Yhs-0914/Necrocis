@@ -1,0 +1,52 @@
+{
+    "status": "PASS",
+    "failure": "",
+    "unityVersion": "6000.3.9f1",
+    "projectRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/grotesque-growth-087-78EhCB/project",
+    "saveRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/grotesque-growth-087-78EhCB/project/tmp/grotesqueBeforeCold-saves-24163957e6484c01be06f22b17d216a3",
+    "menuFrame": 6,
+    "hubFrame": 4368,
+    "finalFrame": 4398,
+    "checks": [
+        "actual MainMenu scene is active",
+        "prior process Normal slot available",
+        "Hub advances at least 30 frames",
+        "exactly one active player",
+        "Normal session restoration completed",
+        "87 restored"
+    ],
+    "consoleErrors": [],
+    "captures": [],
+    "original": {
+        "size": 0.0,
+        "width": 0.0,
+        "attack": 0.0,
+        "move": 0.0,
+        "wDamage": 0.0
+    },
+    "small": {
+        "size": 0.0,
+        "width": 0.0,
+        "attack": 0.0,
+        "move": 0.0,
+        "wDamage": 0.0
+    },
+    "large": {
+        "size": 0.0,
+        "width": 0.0,
+        "attack": 0.0,
+        "move": 0.0,
+        "wDamage": 0.0
+    },
+    "restored": {
+        "size": 6.75,
+        "width": 1.069199562072754,
+        "attack": 3.0,
+        "move": 9.75,
+        "wDamage": 3.0
+    },
+    "savedLeft": 0.0,
+    "coldLeft": 9.989176750183106,
+    "itemJson": "",
+    "gotImmediate": false
+}

@@ -138,7 +138,7 @@ namespace NecrocisEditor
             Start(Id);var enemy=Enemy(player.transform.position+Vector3.left*2);
             for(int i=0;i<3;i++){Take(.25f,enemy);Near(0,Remaining,"pending damage alone does not arm");}
             Near(1,Take(.25f,enemy).HpApplied,"fourth quarter commits HP");Near(3,Remaining,"real fractional loss arms");
-            Start(Id,"exoskeleton");Near(3,Take(4).HpApplied,"armored damage commits");Near(3,Remaining,"armor with loss arms");
+            Start(Id,"exoskeleton");Near(1,Take(4).HpApplied,"armored damage commits");Near(3,Remaining,"armor with loss arms");
             Start(Id,Heat);Cost();Near(9,Stats.CurrentHealth,"052 cost paid");Near(0,Remaining,"cost does not arm");
             Seed(1.25);Cost();Near(1.25,Remaining,"cost does not refresh");
             foreach(double remaining in new[]{0d,1.25d})

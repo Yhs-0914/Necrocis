@@ -25,15 +25,16 @@ namespace Necrocis
         Vector3 IItemCompanionOwner.GetPlayerVisualCenter() => GetPlayerVisualCenter();
         void IItemCompanionOwner.ReleaseBioSummon(PlayerBioSummon summon) => ReleaseBioSummon(summon);
         ItemKillEffectSettings IItemKillActions.Settings => new ItemKillEffectSettings(electricChainDamage,electricChainRadius,electricChainMaxHits,electricChainCooldown,infectionTransferRadius,infectionTransferMaxTargets,infectionTransferDuration,infectionTransferTickInterval,infectionTransferTickDamage,infectionTransferCooldown,macrophageDuration,macrophageAttackBonusPerStack,macrophageMaxStacks,gluttonousOrganDuration,gluttonousOrganMoveBonusPerStack,gluttonousOrganMaxStacks,parasiticBombChance,parasiticBombRadius,parasiticBombDamageMultiplier);
+        PeriodicItemEffects IItemKillActions.InfectionDots => Attack.Infection;
         bool IItemKillActions.IsActiveAndEnabled => this != null && isActiveAndEnabled;
         bool IItemKillActions.HasCachedMacrophage => Ownership.hasMacrophageItem;
         bool IItemKillActions.HasCachedGluttonous => Ownership.hasGluttonousOrganItem;
         Vector3 IItemKillActions.OwnerPosition => playerController != null ? playerController.transform.position : transform.position;
         System.Collections.Generic.List<EnemyController> IItemKillActions.SharedTargets => tempEnemyTargets;
         EnemyController IItemKillActions.FindClosestEnemy(Vector3 center,float radius,System.Collections.Generic.List<EnemyController> excluded) => Queries.FindClosestEnemy(center,radius,excluded);
-        void IItemKillActions.SpawnElectricChainVisual(Vector3 from,Vector3 to) => SpawnElectricChainVisual(from,to);
-        void IItemKillActions.SpawnInfectionTransferVisual(Vector3 from,Vector3 to) => SpawnInfectionTransferVisual(from,to);
-        void IItemKillActions.SpawnParasiticBombVisual(Vector3 center,float radius) => SpawnParasiticBombVisual(center,radius);
+        void IItemKillActions.SpawnElectricChainVisual(ElectricChainFlash.Contact from, ElectricChainFlash.Contact to, int hop)
+            => ElectricChainFlash.Play(from, to, hop, killState);
+        void IItemKillActions.SpawnParasiticBombVisual(Vector3 center,float radius) => ParasiticBombRupture.Play(center, radius);
         void IItemKillActions.SpawnInfectedHost(EnemyController enemy) => Companions.TrySpawnInfectedHost(enemy);
         bool IItemKillActions.CanGrowBloodContract => Ownership.HasBloodContract && playerStats != null && !playerStats.IsDead;
         int IItemKillActions.BloodContractPeriod => bloodContractKillsPerHeal;

@@ -1,0 +1,35 @@
+{
+    "status": "PASS",
+    "failure": "",
+    "unityVersion": "6000.3.9f1",
+    "projectRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/execution-instinct-084-VCXt6Z/project",
+    "saveRoot": "/Users/kjh/local_dev/Necrocis-item-plan/tmp/execution-instinct-084-VCXt6Z/project/tmp/executionCold-saves-b66d0c8c42e44a4493f6c2413c024f99",
+    "menuFrame": 6,
+    "hubFrame": 3928,
+    "finalFrame": 3958,
+    "checks": [
+        "actual MainMenu scene is active",
+        "prior process Normal slot available",
+        "Hub advances at least 30 frames",
+        "exactly one active player",
+        "Normal session restoration completed",
+        "exact item order after restore",
+        "84 remains unique",
+        "two restored buffs at 4 stacks",
+        "partial buff timers survive restart",
+        "first post-load W ends at exactly ten, no proc",
+        "next below-threshold W executes once after restore",
+        "one kill advances each buff up to its own cap"
+    ],
+    "consoleErrors": [],
+    "captures": [],
+    "orders": [
+        "execution_instinct/gluttonous_organ/macrophage/focused_nerve"
+    ],
+    "macroStacks": 4,
+    "speedStacks": 4,
+    "firstDamage": 2.299999952316284,
+    "executionDamage": 8.0,
+    "macroSeconds": 3.968322590702948,
+    "speedSeconds": 1.968322590702948
+}

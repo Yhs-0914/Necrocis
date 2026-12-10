@@ -54,9 +54,10 @@ namespace Necrocis
                 float adjusted = hit.Damage;
                 Vector3 hitPosition = enemy.transform.position;
                 host.PlayOrganTentacleStrike(enemy);
-                if (enemy.TakeItemHit(hit, source).IsUnblockedHit) canSwitchTarget = false;
+                var directHit = enemy.TakeItemHit(hit, source);
+                if (directHit.IsUnblockedHit) canSwitchTarget = false;
                 if (session != sessionVersion || equippedVersion != timed.tentacleClock.Version || host.IsDead) return;
-                TryApplyPostDamageExecutionInstinct(enemy, adjusted, life.Generation);
+                TryApplyPostDamageExecutionInstinct(enemy, adjusted, directHit, life.Generation);
                 if (session != sessionVersion || equippedVersion != timed.tentacleClock.Version || host.IsDead) return;
                 ApplyCommonOnHitEffects(enemy, adjusted, hitPosition, life.Generation, ItemHitOrigin.IndirectItem);
                 if (--remaining == 0) break;

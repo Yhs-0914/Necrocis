@@ -41,8 +41,6 @@ namespace Necrocis
         public bool hasKillChainBuffItems { get; private set; }
         public bool hasMacrophageItem { get; private set; }
         public bool hasGluttonousOrganItem { get; private set; }
-        public bool hasBossFightUpdateItems { get; private set; }
-        public bool hasFocusedNerveItem { get; private set; }
         public bool hasBerserkCellItem { get; private set; }
         public bool hasMutationChaosItems { get; private set; }
         public bool hasGrotesqueGrowthItem { get; private set; }
@@ -188,6 +186,7 @@ namespace Necrocis
         {
             acquiredItemIds.Clear();itemCacheInitialized=true;
             host.CopyItemIdsTo(acquiredItemIds);
+            if (!HasCachedItem(InfectedHostId)) host.ClearInfectedHosts();
             SlowDefinition = (SlowItemCatalog.Definition)ItemTierCatalog.FindHighest(SlowItemCatalog.FamilyId, acquiredItemIds);
             BleedDefinition = (BleedItemCatalog.Definition)ItemTierCatalog.FindHighest(BleedItemCatalog.FamilyId, acquiredItemIds);
             PoisonDefinition = (PoisonItemCatalog.Definition)ItemTierCatalog.FindHighest(PoisonItemCatalog.FamilyId, acquiredItemIds);
@@ -231,6 +230,15 @@ namespace Necrocis
             hasBioBarrierItem = HasCachedItem(BioBarrierId);
             hasSplitRegenerationItem = HasCachedItem(SplitRegenerationId);
 
+            if (!HasCachedItem(ElectricNeuralNetworkId))
+                host.KillState.electricChainNextReadyTime = 0d;
+            else if (host.TakeRestoringItemState(ElectricNeuralNetworkId) is SavedItemStateData savedChain)
+                host.KillState.RestoreElectricCooldown(savedChain, host.Settings.electricChainCooldown);
+            if (!HasCachedItem(InfectionTransferenceId))
+                host.KillState.infectionTransferNextReadyTime = 0d;
+            else if (host.TakeRestoringItemState(InfectionTransferenceId) is SavedItemStateData savedInfection)
+                host.KillState.RestoreInfectionCooldown(savedInfection, host.Settings.infectionTransferCooldown);
+
             hasBloodContractItem = HasCachedItem(BloodContractId);
             hasSeveranceReflexItem = HasCachedItem(SeveranceReflexId);
             if (hasSeveranceReflexItem && host.TakeRestoringItemState(SeveranceReflexId) is SavedItemStateData savedReflex)
@@ -254,19 +262,30 @@ namespace Necrocis
                 hasOrganTentacleItem ? host.TakeRestoringItemState(OrganTentacleId) : null);
 
             hasSporeColonyItem = HasCachedItem(SporeColonyId);
+            host.Companions.SetSporeOwned(hasSporeColonyItem, hasSporeColonyItem ? host.TakeRestoringItemState(SporeColonyId) : null);
             hasBloodDroneItem = HasCachedItem(BloodDroneId);
             hasGuardianOrganItem = HasCachedItem(GuardianOrganId);
             hasTentacleColonyItem = HasCachedItem(TentacleColonyId);
+            host.Companions.SetTentacleOwned(hasTentacleColonyItem, hasTentacleColonyItem ? host.TakeRestoringItemState(TentacleColonyId) : null);
 
             hasMacrophageItem = HasCachedItem(MacrophageId);
+            if (hasMacrophageItem && host.TakeRestoringItemState(MacrophageId) is SavedItemStateData savedMacrophage)
+                timed.RestoreMacrophage(savedMacrophage);
             hasGluttonousOrganItem = HasCachedItem(GluttonousOrganId);
+            if (hasGluttonousOrganItem && host.TakeRestoringItemState(GluttonousOrganId) is SavedItemStateData savedGluttony)
+                timed.RestoreGluttonousOrgan(savedGluttony);
 
-            hasFocusedNerveItem = HasCachedItem(FocusedNerveId);
             hasBerserkCellItem = HasCachedItem(BerserkCellId);
+            if (hasBerserkCellItem && host.TakeRestoringItemState(BerserkCellId) is SavedItemStateData savedBerserk)
+                timed.RestoreBerserkCell(savedBerserk.berserkCellSecondsRemaining);
 
             hasGrotesqueGrowthItem = HasCachedItem(GrotesqueGrowthId);
+            timed.SyncGrotesqueGrowth(hasGrotesqueGrowthItem ? host.TakeRestoringItemState(GrotesqueGrowthId) : null);
             hasMutationRampageItem = HasCachedItem(MutationRampageId);
+            timed.SyncMutationRampage(hasMutationRampageItem ? host.TakeRestoringItemState(MutationRampageId) : null);
             hasFrenzyHormoneItem = HasCachedItem(FrenzyHormoneId);
+            if (hasFrenzyHormoneItem && host.TakeRestoringItemState(FrenzyHormoneId) is SavedItemStateData savedFrenzy)
+                timed.RestoreFrenzyHormone(savedFrenzy);
 
             hasOverheatedOrganItem = HasCachedItem(OverheatedOrganId);
             var savedHeat = hasOverheatedOrganItem ? host.TakeRestoringItemState(OverheatedOrganId) : null;
@@ -301,16 +320,12 @@ namespace Necrocis
             hasKillChainBuffItems =
                 hasMacrophageItem
                 || hasGluttonousOrganItem
-                || host.KillState.macrophageStacks > 0
-                || host.KillState.gluttonousOrganStacks > 0;
-            hasBossFightUpdateItems = hasFocusedNerveItem || hasBerserkCellItem || timed.berserkCellModifierApplied;
+                || host.KillState.Macrophage.HasStacks
+                || host.KillState.GluttonousOrgan.HasStacks;
             hasMutationChaosItems =
                 hasGrotesqueGrowthItem
                 || hasMutationRampageItem
-                || hasFrenzyHormoneItem
-                || timed.grotesqueGrowthModifierApplied
-                || timed.mutationRampageModifierApplied
-                || timed.frenzyHormoneModifierApplied;
+                || hasFrenzyHormoneItem;
         }
 
         public void ResetInactiveItemRuntimeState()
@@ -351,11 +366,6 @@ namespace Necrocis
             }
 
 
-            if (!hasSporeColonyItem)
-            {
-                host.Companions.nextSporeSpawnTime = now + Mathf.Max(0.1f, settings.sporeSpawnInterval);
-            }
-
             if (!hasBloodDroneItem)
             {
                 host.Companions.ReleaseBloodDrone();
@@ -366,54 +376,19 @@ namespace Necrocis
                 host.Companions.ReleaseGuardianOrgan();
             }
 
-            if (!hasTentacleColonyItem)
-            {
-                host.Companions.tentacleNextBindTime = now + Mathf.Max(0.1f, settings.tentacleBindInterval);
-            }
+            if (!hasMacrophageItem && host.KillState.Macrophage.HasStacks)
+                host.KillState.Macrophage.Clear(host.Recipient);
 
-            if (!hasMacrophageItem && host.KillState.macrophageStacks > 0)
-            {
-                host.KillState.macrophageStacks = 0;
-                host.KillState.macrophageExpireTime = float.NegativeInfinity;
-                host.ClearKillChainStatBuff(host.KillState.macrophageModifierSource, ref host.KillState.macrophageAppliedAttackBonus);
-            }
-
-            if (!hasGluttonousOrganItem && host.KillState.gluttonousOrganStacks > 0)
-            {
-                host.KillState.gluttonousOrganStacks = 0;
-                host.KillState.gluttonousOrganExpireTime = float.NegativeInfinity;
-                host.ClearKillChainStatBuff(host.KillState.gluttonousOrganModifierSource, ref host.KillState.gluttonousOrganAppliedMoveBonus);
-            }
-
-            if (!hasFocusedNerveItem)
-            {
-                timed.focusedNerveEnemyCount = int.MaxValue;
-                timed.focusedNerveNextScanTime = 0f;
-            }
+            if (!hasGluttonousOrganItem && host.KillState.GluttonousOrgan.HasStacks)
+                host.KillState.GluttonousOrgan.Clear(host.Recipient);
 
             if (!hasBerserkCellItem)
             {
                 timed.ClearBerserkCellBuff();
-                timed.berserkCellLastTriggeredBossId = 0;
-            }
-
-            if (!hasGrotesqueGrowthItem)
-            {
-                timed.ClearGrotesqueGrowthState();
-                timed.grotesqueGrowthNextRollTime = 0f;
-            }
-
-            if (!hasMutationRampageItem)
-            {
-                timed.ClearMutationRampageState();
-                timed.mutationRampageNextRollTime = 0f;
             }
 
             if (!hasFrenzyHormoneItem)
-            {
-                timed.ClearFrenzyHormoneState();
-                timed.frenzyHormoneCooldownUntil = float.NegativeInfinity;
-            }
+                timed.ResetFrenzyHormone();
 
             if (!hasOverheatedOrganItem) timed.overheatRuntime.Clear();
 
@@ -443,29 +418,19 @@ namespace Necrocis
             host.Recipient.RemoveModifiersFromSource(timed.imperfectRegenModifierSource);
             host.Recipient.RemoveModifiersFromSource(timed.ruptureMovePenaltyModifierSource);
             host.Recipient.RemoveModifiersFromSource(timed.exoskeletonModifierSource);
-            host.Recipient.RemoveModifiersFromSource(host.KillState.macrophageModifierSource);
-            host.Recipient.RemoveModifiersFromSource(host.KillState.gluttonousOrganModifierSource);
+            host.KillState.Macrophage.Clear(host.Recipient);
+            host.KillState.GluttonousOrgan.Clear(host.Recipient);
             host.Recipient.RemoveModifiersFromSource(timed.berserkCellModifierSource);
-            host.Recipient.RemoveModifiersFromSource(timed.grotesqueGrowthModifierSource);
-            host.Recipient.RemoveModifiersFromSource(timed.mutationRampageModifierSource);
-            host.Recipient.RemoveModifiersFromSource(timed.frenzyHormoneModifierSource);
             timed.forbiddenGrowthModifierApplied = false;
             timed.overclockNerveModifierApplied = false;
             timed.imperfectRegenModifierApplied = false;
             timed.exoskeletonModifierApplied = false;
             timed.ClearGrotesqueGrowthState();
-            timed.ClearMutationRampageState();
-            timed.ClearFrenzyHormoneState();
+            timed.RemoveMutationRampageModifier();
+            timed.ResetFrenzyHormone();
             timed.ruptureAppliedMovePenalty = 0f;
-            host.KillState.macrophageStacks = 0;
-            host.KillState.macrophageAppliedAttackBonus = 0f;
-            host.KillState.macrophageExpireTime = float.NegativeInfinity;
-            host.KillState.gluttonousOrganStacks = 0;
-            host.KillState.gluttonousOrganAppliedMoveBonus = 0f;
-            host.KillState.gluttonousOrganExpireTime = float.NegativeInfinity;
             timed.berserkCellModifierApplied = false;
-            timed.berserkCellExpireTime = float.NegativeInfinity;
-            timed.berserkCellActiveBossId = 0;
+            timed.berserkCellExpireTime = double.NegativeInfinity;
         }
     }
 }

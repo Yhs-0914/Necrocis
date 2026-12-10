@@ -30,6 +30,7 @@ namespace Necrocis
     public interface IEncounterProgression
     {
         void EnterMidBoss();
+        void BeginBossCombat(BiomeType? region);
         void CompleteMidBoss(BiomeType? biome);
         void EnterFinalBoss();
         bool TryCompleteFinalBoss(out string error);

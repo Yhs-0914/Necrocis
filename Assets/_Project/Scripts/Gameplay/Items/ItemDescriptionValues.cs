@@ -40,13 +40,13 @@ namespace Necrocis
         public float decayOrganSecondsPerAttackBonus { get; internal set; }
         public float doubleShotDamageMultiplier { get; internal set; }
         public float electricChainCooldown { get; internal set; }
+        public float electricChainRadius { get; internal set; }
         public float electricChainDamage { get; internal set; }
         public int electricChainMaxHits { get; internal set; }
         public float executionInstinctBossDamageMultiplier { get; internal set; }
         public float executionInstinctChance { get; internal set; }
         public float executionInstinctHealthThreshold { get; internal set; }
-        public float exoskeletonDamageReductionRatio { get; internal set; }
-        public float exoskeletonMoveSpeedPenalty { get; internal set; }
+        public float exoskeletonMoveSpeedPenaltyRatio { get; internal set; }
         public float explosionRadius { get; internal set; }
         public float explosiveBloodCellRangedDamageMultiplier { get; internal set; }
         public float focusedNerveHighAttackBonus { get; internal set; }
@@ -58,14 +58,17 @@ namespace Necrocis
         public float freezeSlowRatio { get; internal set; }
         public float frenzyHormoneCooldown { get; internal set; }
         public float frenzyHormoneDuration { get; internal set; }
-        public float frenzyHormoneMaxBonus { get; internal set; }
-        public float frenzyHormoneMinBonus { get; internal set; }
+        public float frenzyHormoneAttackBonus { get; internal set; }
+        public float frenzyHormoneMoveBonus { get; internal set; }
+        public float frenzyHormoneAttackSpeedBonus { get; internal set; }
         public float gluttonousOrganDuration { get; internal set; }
         public int gluttonousOrganMaxStacks { get; internal set; }
         public float gluttonousOrganMoveBonusPerStack { get; internal set; }
         public float grotesqueGrowthInterval { get; internal set; }
         public float grotesqueGrowthLargeAttackBonus { get; internal set; }
         public float grotesqueGrowthLargeMovePenalty { get; internal set; }
+        public float grotesqueGrowthSmallScale { get; internal set; }
+        public float grotesqueGrowthLargeScale { get; internal set; }
         public float grotesqueGrowthSmallMoveBonus { get; internal set; }
         public float guardianOrganCooldown { get; internal set; }
         public float heartSniperDamageBonusRatio { get; internal set; }
@@ -82,6 +85,7 @@ namespace Necrocis
         public float infectedHostDamageMultiplier { get; internal set; }
         public float infectedHostLifetime { get; internal set; }
         public int infectedHostMaxAllies { get; internal set; }
+        public float infectionTransferRadius { get; internal set; }
         public float infectionTransferCooldown { get; internal set; }
         public float infectionTransferDuration { get; internal set; }
         public int infectionTransferMaxTargets { get; internal set; }
@@ -94,8 +98,14 @@ namespace Necrocis
         public float muscleSpasmMeleeRangeMultiplier { get; internal set; }
         public float mutantEyeAccuracyPenaltyAngle { get; internal set; }
         public float mutantEyeFlatDamageBonus { get; internal set; }
-        public float mutationRampageBuffChance { get; internal set; }
         public float mutationRampageDuration { get; internal set; }
+        public float mutationRampageBuffChance { get; internal set; }
+        public float mutationRampageAttackDebuff { get; internal set; }
+        public float mutationRampageMoveDebuff { get; internal set; }
+        public float mutationRampageAttackSpeedDebuff { get; internal set; }
+        public float mutationRampageAttackBuff { get; internal set; }
+        public float mutationRampageMoveBuff { get; internal set; }
+        public float mutationRampageAttackSpeedBuff { get; internal set; }
         public float mutationRampageInterval { get; internal set; }
         public float organTentacleAutoAttackDamageMultiplier { get; internal set; }
         public float organTentacleAutoAttackInterval { get; internal set; }
@@ -136,6 +146,7 @@ namespace Necrocis
         public float sporeLifetime { get; internal set; }
         public float sporeSpawnInterval { get; internal set; }
         public float tentacleBindDuration { get; internal set; }
+        public float tentacleBindRadius { get; internal set; }
         public float tentacleBindInterval { get; internal set; }
         public float tentacleDamageMultiplier { get; internal set; }
         public int tentacleMaxTargets { get; internal set; }

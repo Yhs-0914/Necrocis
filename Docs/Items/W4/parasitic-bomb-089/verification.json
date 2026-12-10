@@ -1,0 +1,165 @@
+{
+  "status": "PASS",
+  "number": 89,
+  "id": "parasitic_bomb",
+  "dateKST": "2026-12-09",
+  "unity": "6000.3.9f1",
+  "source": "https://app.notion.com/p/Necrocis-160-41480f66dafa80a28368e3eda16a12ca#db6308747f0b4ca79aa5018947eae235",
+  "chance": 0.2,
+  "radiusMeters": 4,
+  "attackMultiplier": 1,
+  "rolls": 1024,
+  "successes": 207,
+  "basicAcquisitionOrders": 24,
+  "sixItemAcquisitionOrders": 12,
+  "reports": {
+    "before.json": {
+      "assertions": 14,
+      "sha256": "861cbb359ce294816f6ea86a3f1312d914e9055529815de481c82b559c9eaf5e"
+    },
+    "checks.json": {
+      "assertions": 1729,
+      "sha256": "16ed5d905098d51acbfd77343a8e6210819d10db395d93393fb59f5c447013ac"
+    },
+    "continue.json": {
+      "assertions": 11,
+      "sha256": "7acece01632bce5aca5848966645cd1955d27d3b5e694e7d5fe7696a0850883b"
+    },
+    "field.json": {
+      "assertions": 27,
+      "sha256": "fc15141295e8fe41e4e361cfb46d6629df1234c15d2e2f648af79408f00430dc"
+    },
+    "card-1366x768.json": {
+      "assertions": 47,
+      "sha256": "e6529c3ad027a102930e35cf37773cf0c936deb92ea4c0df67a3e02e107f46f6"
+    },
+    "card-1920x1080.json": {
+      "assertions": 47,
+      "sha256": "167ece2fea29c4bb8470a8cbe0c67b51cca16e6c7c9731bbb7142680dc0373dd"
+    },
+    "field-mobile.json": {
+      "assertions": 27,
+      "sha256": "89fd0f0b7914316f1ca51967675c70ab3096ffd0a09618e7b6311d948f3e090b"
+    }
+  },
+  "regressions": {
+    "electricItem": {
+      "status": "PASS",
+      "assertions": 1268,
+      "consoleErrors": []
+    },
+    "infectionItem": {
+      "status": "PASS",
+      "assertions": 425,
+      "consoleErrors": []
+    },
+    "macroItem": {
+      "status": "PASS",
+      "assertions": 501,
+      "consoleErrors": []
+    },
+    "glutItem": {
+      "status": "PASS",
+      "assertions": 3617,
+      "consoleErrors": []
+    }
+  },
+  "media": {
+    "card.png": {
+      "width": 256,
+      "height": 363,
+      "frames": 1,
+      "sha256": "34d8580072c079b7192abde87d515dc03df351816c4815496d0f725234e95366"
+    },
+    "inventory.png": {
+      "width": 1366,
+      "height": 768,
+      "frames": 1,
+      "sha256": "033fa491c4c3267e313c005d46d6f6183c75e9b72fd1e05c72f95a872066d911"
+    },
+    "parasitic-bomb-full.gif": {
+      "width": 820,
+      "height": 461,
+      "frames": 61,
+      "sha256": "183b139223e321d5e164b3da9bedc38f4c9b1ee98ce2ef7132726c999efb7d1a",
+      "durationMs": 3500
+    },
+    "parasitic-bomb.gif": {
+      "width": 670,
+      "height": 520,
+      "frames": 54,
+      "sha256": "d380c6c8bfdfd817042b316eb1d09b69dcf9d1aa7eb79c82289c237d8e071fdd",
+      "durationMs": 3710
+    },
+    "selection-1366x768.png": {
+      "width": 1366,
+      "height": 768,
+      "frames": 1,
+      "sha256": "4d8cec8632b56d141d8bb1404250bfff03fa4fc3ccfea8c8ad185a78f824499d"
+    },
+    "selection-1920x1080.png": {
+      "width": 1920,
+      "height": 1080,
+      "frames": 1,
+      "sha256": "2429f798a609c9a173229d0f4875fa93ab5757361898a37cd7c98cabe66927b6"
+    },
+    "membrane-rupture-full.gif": {
+      "width": 820,
+      "height": 461,
+      "frames": 59,
+      "sha256": "092d6b6270230516e80ebb421a891aefac2c0d81b1618b5c3a23f42b20c38053",
+      "durationMs": 3500
+    },
+    "membrane-rupture.gif": {
+      "width": 720,
+      "height": 460,
+      "frames": 50,
+      "sha256": "21fe6a3c5eb8d340e74fa592cc646a2b8edcf60e0f21363ef484551e89267500",
+      "durationMs": 1750
+    }
+  },
+  "isolatedGameplaySourceHashes": {
+    "Assets/_Project/Scripts/Gameplay/Items/ItemKillEffects.cs": "8267e2ad366895813bc028dbddc23c7eb48750fd19f13a1a7af223d2c56317c3",
+    "Assets/_Project/Scripts/Gameplay/Items/ItemKillEffectState.cs": "bd3b6093fc5eebf4abfec77744c92f61f70377007263410acb30645dd26a2005",
+    "Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.cs": "8dbe5d8a1fd5a4f748a2774588d98bdf4d4a27ece4c4a027d25d7e7002afb358",
+    "Assets/_Project/Scripts/Gameplay/Items/ItemDefinition.cs": "615197c1c9f464d5c7458744f04a40b8c4fb0150bc011e409d7e3f34b0aa5642",
+    "Assets/_Project/Scripts/Gameplay/Items/ItemDescriptionReadModel.cs": "0478f6691335e2811f93537b5a8d48a8e465bfa3a5383dbcca456c76527505a4",
+    "Assets/_Project/Art/Generated/FinalBoss/FinalBossPlayerFallback.prefab": "68c0f5d9e7725650c15ffdeb95c2b47173776d1d828530a79834f915298fdd3d",
+    "Assets/_Project/Scenes/Hub.unity": "31bd457a22bbde9853b47841e99c5e6da01600edb50e59772a17e0d9486ad3f5",
+    "Assets/_Project/Scripts/Gameplay/Items/Companions/ItemCompanionResources.cs": "d2380955c6c5f3f630f4688c0f0c3fd50c53e04ae6d00ad00cefb941b11f6f9c",
+    "Assets/_Project/Scripts/Gameplay/Effects/ParasiticBombRupture.cs": "64cb7f204dee0ae9f301a8e81c8a7b8d8bb1685bd247b0a0c6b894f1db01e535",
+    "Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.Contexts.cs": "bdec4b691cd0f7565dc4de44f450d1f1730ebadc5651a2126393a3973d50c243",
+    "Assets/Resources/ItemEffects/parasitic_bomb_rupture.png.meta": "45d96d8b40a7f411aab2fe0e189a24bbb0346bdb28c7cc3c4bac91b89dc9c7e6",
+    "Assets/_Project/Scripts/Gameplay/Effects/ParasiticBombRipple.cs": "93ef2c08f799904def456001877515f069b11ad8bddc9f0134521447d6365b9d",
+    "Assets/Resources/ItemEffects/parasitic_bomb_rupture.png": "73122570ce5eaaf3bad95a8404e527a3c169f3f1b2c4a8a1865a994e697abe86",
+    "Assets/Resources/ItemEffects/ParasiticBombRipple.shader": "68539fcafbb5f604d00822beff9a842137c224320d6338183d523e1395792d06"
+  },
+  "visual": {
+    "name": "점막 폭발",
+    "poses": 28,
+    "fps": 60,
+    "fullRadiusSeconds": 0.12,
+    "refractionDurationSeconds": 0.17,
+    "renderedInUnityEditor": {
+      "PC_RPAsset": {
+        "visiblePoses": 19,
+        "displacedPixels": 6141,
+        "localSamples": 1556,
+        "matchedLocalSamples": 1380,
+        "pausedPoseHeld": true,
+        "pooledReplay": true,
+        "independentOverlap": true
+      },
+      "Mobile_RPAsset": {
+        "visiblePoses": 19,
+        "displacedPixels": 7111,
+        "localSamples": 1467,
+        "matchedLocalSamples": 1200,
+        "pausedPoseHeld": true,
+        "pooledReplay": true,
+        "independentOverlap": true
+      }
+    },
+    "gif": "membrane-rupture.gif"
+  }
+}

@@ -33,7 +33,7 @@ namespace Necrocis
         }
 
         private static readonly HashSet<string> survival = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
-        { "exoskeleton", "platelet_membrane", "recovery_factor", "reflective_skin", "bio_barrier",
+        { "exoskeleton", "platelet_membrane", "recovery_factor", "reflective_skin",
           "split_regeneration", "imperfect_regeneration", "blood_contract", "guardian_organ", "vital_cell", "vital_organ" };
         private static readonly HashSet<string> utility = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
         { "homing_cell", "hypertrophy_cell", "piercing_mucus", "pulse_bullet", "vascular_reflection",
@@ -84,7 +84,8 @@ namespace Necrocis
 
         // Retired items remain valid inventory entries when continuing an older run.
         public static bool IsRetiredReward(string id) =>
-            string.Equals(id, PlayerItemIds.RefluxOrganId, StringComparison.OrdinalIgnoreCase);
+            string.Equals(id, PlayerItemIds.RefluxOrganId, StringComparison.OrdinalIgnoreCase)
+            || string.Equals(id, PlayerItemIds.BioBarrierId, StringComparison.OrdinalIgnoreCase);
 
         private static IEnumerable<string> AvailableRewards(IEnumerable<string> catalog, IEnumerable<string> owned)
         {
