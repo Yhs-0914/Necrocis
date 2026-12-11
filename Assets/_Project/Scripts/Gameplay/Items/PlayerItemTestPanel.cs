@@ -14,6 +14,7 @@ namespace Necrocis
     [RequireComponent(typeof(PlayerItemManager))]
     public class PlayerItemTestPanel : MonoBehaviour
     {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
         [Header("Panel")]
         [SerializeField] private bool enablePanel = true;
         [SerializeField] private KeyCode toggleKey = KeyCode.F8;
@@ -35,6 +36,7 @@ namespace Necrocis
 
         private string selectedCatalogItemId;
         private string selectedAcquiredItemId;
+#endif
 
         public static bool IsAvailable
         {
@@ -48,6 +50,7 @@ namespace Necrocis
             }
         }
 
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
         private void Awake()
         {
             if (!IsAvailable) { enabled = false; return; }
@@ -176,6 +179,7 @@ namespace Necrocis
             CreateActionButton("SpawnButton", panelObject.transform, new Vector2(-120f, -365f), new Vector2(300f, 68f), "플레이어 위치 생성", SpawnSelectedCatalogItemAtPlayer, new Color(0.44f, 0.32f, 0.12f, 1f));
             CreateActionButton("RemoveButton", panelObject.transform, new Vector2(210f, -365f), new Vector2(260f, 68f), "선택 아이템 삭제", RemoveSelectedAcquiredItem, new Color(0.5f, 0.18f, 0.18f, 1f));
             CreateActionButton("ClearButton", panelObject.transform, new Vector2(500f, -365f), new Vector2(220f, 68f), "전체 삭제", ClearAllItems, new Color(0.41f, 0.14f, 0.14f, 1f));
+            CreateActionButton("LevelUpButton", panelObject.transform, new Vector2(760f, -365f), new Vector2(240f, 68f), "레벨업 +1", AddTestLevel, new Color(0.24f, 0.35f, 0.57f, 1f));
             CreateActionButton("AddGoldButton", panelObject.transform, new Vector2(-530f, -445f), new Vector2(340f, 58f), "골드 +100", AddTestGold, new Color(0.5f, 0.35f, 0.1f, 1f));
             CreateActionButton("HealButton", panelObject.transform, new Vector2(0f, -445f), new Vector2(340f, 58f), "플레이어 체력 전체 회복", RestorePlayerHealth, new Color(0.12f, 0.48f, 0.4f, 1f));
 
@@ -596,6 +600,20 @@ namespace Necrocis
             UpdateStatus($"골드 +{SaveService.CurrencyBalance - previous:N0} (보유 골드: {SaveService.CurrencyBalance:N0})");
         }
 
+        private void AddTestLevel()
+        {
+            if (inputScope?.CanInteract != true) return;
+            if (LevelUpManager.GetCurrentLevel() >= LevelUpManager.Config.MaxLevel)
+            {
+                UpdateStatus("이미 최대 레벨입니다.");
+                return;
+            }
+
+            // Release the test panel's modal input before opening the level-up or class selection UI.
+            HidePanel();
+            LevelUpManager.DebugLevelUp();
+        }
+
         private void RestorePlayerHealth()
         {
             if (!IsAvailable || inputScope?.CanInteract != true) return;
@@ -709,5 +727,8 @@ namespace Necrocis
             obj.transform.SetParent(parent, false);
             return obj;
         }
+#else
+        private void Awake() => enabled = false;
+#endif
     }
 }

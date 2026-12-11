@@ -133,15 +133,6 @@ namespace Necrocis
           ""initialStateCheck"": false
         },
         {
-          ""name"": ""DebugLevelUp"",
-          ""type"": ""Button"",
-          ""id"": ""ed3196b6-a03c-519f-a814-3739d58092cd"",
-          ""expectedControlType"": ""Button"",
-          ""processors"": """",
-          ""interactions"": """",
-          ""initialStateCheck"": false
-        },
-        {
           ""name"": ""TraversalHold"",
           ""type"": ""Button"",
           ""id"": ""ea427848-c3fd-5a23-8788-9fcf350c9e1a"",
@@ -276,12 +267,6 @@ namespace Necrocis
           ""id"": ""1878af90-c3b2-5ec1-8316-2d81f3fa9ecd"",
           ""path"": ""<Keyboard>/i"",
           ""action"": ""Inventory""
-        },
-        {
-          ""name"": """",
-          ""id"": ""ead1abd3-e1a0-5839-9c3c-90b64f758f4f"",
-          ""path"": ""<Keyboard>/p"",
-          ""action"": ""DebugLevelUp""
         },
         {
           ""name"": """",

@@ -47,7 +47,6 @@ namespace Necrocis
         public InputAction DashAction { get; private set; }
         public InputAction StatWindowAction { get; private set; }
         public InputAction InventoryAction { get; private set; }
-        public InputAction DebugLevelUpAction { get; private set; }
         public InputAction TraversalHoldAction { get; private set; }
         public InputAction MenuBackAction { get; private set; }
         public InputAction InteractAction { get; private set; }
@@ -130,7 +129,6 @@ namespace Necrocis
             DashAction = ownedActions.FindAction("Dash", true);
             StatWindowAction = ownedActions.FindAction("StatWindow", true);
             InventoryAction = ownedActions.FindAction("Inventory", true);
-            DebugLevelUpAction = ownedActions.FindAction("DebugLevelUp", true);
             TraversalHoldAction = ownedActions.FindAction("TraversalHold", true);
             MenuBackAction = ownedActions.FindAction("MenuBack", true);
             InteractAction = ownedActions.FindAction("Interact", true);

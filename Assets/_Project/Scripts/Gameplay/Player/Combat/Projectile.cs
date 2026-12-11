@@ -397,10 +397,10 @@ namespace Necrocis
             Vector3 capsuleTop = hitCenter + Vector3.up * halfHeight;
             Vector3 capsuleBottom = hitCenter - Vector3.up * halfHeight;
 
-            var hits=EnemyHitSnapshot.Capsule(capsuleTop,capsuleBottom,
+            using var hits = EnemyHitSnapshot.CapsuleOwned(capsuleTop, capsuleBottom,
                 radius,targetMask,QueryTriggerInteraction.Collide,ref hitBuffer);
-            var hitData=hits;
-            int count=hits.Length;
+            var hitData = hits.Buffer;
+            int count = hits.Length;
 
             for (int i = 0; i < count; i++)
             {
@@ -710,10 +710,10 @@ namespace Necrocis
             IProjectileItemEffects effects = HasItemEffects ? itemEffects : null;
             if (effects == null) return;
             float radius = effects.GetExplosionRadius();
-            var hits=EnemyHitSnapshot.Sphere(transform.position,radius,
+            using var hits = EnemyHitSnapshot.SphereOwned(transform.position, radius,
                 targetMask,QueryTriggerInteraction.Collide,ref explosionBuffer);
-            var hitData=hits;
-            int hitCount=hits.Length;
+            var hitData = hits.Buffer;
+            int hitCount = hits.Length;
             var explosionEnemies=new HashSet<EnemyController>();
 
             HealthEffectSource explosionSource = effects.GetItemHealthEffectSource(PlayerItemIds.ExplosiveBloodCellId, "explosion");
