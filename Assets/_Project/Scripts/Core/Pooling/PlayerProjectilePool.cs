@@ -1,204 +1,182 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
 namespace Necrocis
 {
-    /// <summary>
-    /// Shared projectile object pool.
-    /// </summary>
     public class PlayerProjectilePool : MonoBehaviour
     {
-        public static PlayerProjectilePool Instance; // 싱글톤 (씬에 하나만 존재)
+        public static PlayerProjectilePool Instance;
 
-        [SerializeField] private GameObject objectToPool;  // 풀링할 프리팹
-        [SerializeField] private int amountToPool = 10;    // 초기 풀 크기
+        [SerializeField] private GameObject objectToPool;
+        [SerializeField, Min(1), Tooltip("Projectiles created when the pool starts.")]
+        private int amountToPool = 25;
+        [SerializeField, Min(1), Tooltip("Maximum projectiles retained across scenes in one session.")]
+        private int maxCapacity = 66;
 
-        private List<GameObject> pooledObjects; // 풀에 생성된 오브젝트 목록
-        private bool initialized;
-        private string lastInitializationError;
+        internal sealed class Slot
+        {
+            internal readonly GameObject Object;
+            internal ulong Ticket;
+            internal bool Reserved;
+            internal Slot(GameObject obj) { Object = obj; }
+        }
 
+        // A copy of an older handle cannot release a later reservation of the same slot.
+        public readonly struct Rental : IDisposable
+        {
+            private readonly PlayerProjectilePool pool;
+            private readonly Slot slot;
+            private readonly ulong ticket;
+            internal Rental(PlayerProjectilePool pool, Slot slot)
+            {
+                this.pool = pool;
+                this.slot = slot;
+                ticket = ++slot.Ticket;
+                slot.Reserved = true;
+                pool.ReservedCount++;
+            }
+
+            public GameObject Object => slot != null && slot.Reserved && slot.Ticket == ticket ? slot.Object : null;
+            public void Dispose()
+            {
+                if (slot == null || !slot.Reserved || slot.Ticket != ticket) return;
+                slot.Reserved = false;
+                pool.ReservedCount--;
+            }
+        }
+
+        private List<Slot> slots;
+        private readonly HashSet<GameObject> returning = new HashSet<GameObject>();
+        private bool initialized, initializing;
+        private int creating;
+        private string initializationError;
         public GameObject PooledPrefab => objectToPool;
         public bool IsPrefabAssigned => objectToPool != null;
-        public int PooledCount => pooledObjects != null ? pooledObjects.Count : 0;
-
+        public int PooledCount => slots?.Count ?? 0;
+        public int MaxCapacity => maxCapacity;
+        public int ReservedCount { get; private set; }
+        public long CapacityRejectedProjectiles { get; private set; }
         public int InactiveCount
         {
             get
             {
-                if (pooledObjects == null)
-                {
-                    return 0;
-                }
-
                 int count = 0;
-                for (int i = 0; i < pooledObjects.Count; i++)
-                {
-                    GameObject pooled = pooledObjects[i];
-                    if (pooled != null && !pooled.activeInHierarchy)
-                    {
-                        count++;
-                    }
-                }
-
+                if (slots != null)
+                    foreach (var slot in slots) if (IsAvailable(slot)) count++;
                 return count;
             }
         }
 
         private void Awake()
         {
-            if (Instance != null && Instance != this)
-            {
-                Destroy(gameObject);
-                return;
-            }
-
+            if (Instance != null && Instance != this) { Destroy(gameObject); return; }
             Instance = this;
             DontDestroyOnLoad(gameObject);
             InitializePool();
         }
 
-        // 시작 시 프리팹을 미리 생성하여 비활성화 상태로 풀에 보관
-        private void Start()
-        {
-            if (!initialized)
-            {
-                InitializePool();
-            }
-        }
-
-        private void OnEnable()
-        {
-            if (Instance == this && !initialized)
-            {
-                InitializePool();
-            }
-        }
-
-        private void OnDestroy()
-        {
-            if (Instance == this)
-            {
-                Instance = null;
-            }
-        }
+        private void OnEnable() { if (Instance == this && !initialized) InitializePool(); }
+        private void Start() { if (!initialized && Instance == this) InitializePool(); }
+        private void OnDestroy() { if (Instance == this) Instance = null; }
 
         private bool InitializePool()
         {
-            if (initialized)
+            if (initialized) return true;
+            if (initializing) return false;
+            string error = objectToPool == null ? "objectToPool prefab is missing"
+                : amountToPool < 1 || maxCapacity < amountToPool ? "expected 1 <= initial capacity <= maximum capacity"
+                : null;
+            if (error != null)
             {
+                if (error != initializationError) Debug.LogError("[PlayerProjectilePool] " + error, this);
+                initializationError = error;
+                return false;
+            }
+
+            initializing = true;
+            try
+            {
+                slots ??= new List<Slot>(amountToPool);
+                while (slots.Count < amountToPool) CreateSlot();
+                initialized = true;
+                initializationError = null;
                 return true;
             }
+            finally { initializing = false; }
+        }
 
-            if (objectToPool == null)
-            {
-                lastInitializationError = "objectToPool prefab is missing";
-                Debug.LogError("[PlayerProjectilePool] objectToPool is not assigned.");
-                return false;
-            }
-
-            if (amountToPool <= 0)
-            {
-                lastInitializationError = "amountToPool must be greater than 0";
-                Debug.LogError($"[PlayerProjectilePool] amountToPool must be greater than 0. Current: {amountToPool}");
-                return false;
-            }
-
-            if (pooledObjects == null)
-            {
-                pooledObjects = new List<GameObject>(amountToPool);
-            }
-            else
-            {
-                pooledObjects.Clear();
-            }
-
-            for (int i = 0; i < amountToPool; i++)
+        private Slot CreateSlot()
+        {
+            // Awake/OnEnable of an active prefab can run inside Instantiate.
+            creating++;
+            try
             {
                 GameObject obj = Instantiate(objectToPool, transform);
-                obj.name = $"{objectToPool.name}_Pooled_{i}";
                 obj.SetActive(false);
-                pooledObjects.Add(obj);
+                obj.name = $"{objectToPool.name}_Pooled_{slots.Count}";
+                var slot = new Slot(obj);
+                slots.Add(slot);
+                return slot;
             }
+            finally { creating--; }
+        }
 
-            initialized = true;
-            lastInitializationError = null;
-            Debug.Log($"[PlayerProjectilePool] Initialized pool with {pooledObjects.Count} bullets.");
+        private bool IsAvailable(Slot slot) => !slot.Reserved && slot.Object != null &&
+            !slot.Object.activeSelf && !returning.Contains(slot.Object);
+
+        private Slot FindAvailableOrGrow()
+        {
+            foreach (var candidate in slots)
+                if (IsAvailable(candidate)) return candidate;
+
+            // Destroyed children are unusual. Reclaim their entries on the growth path only.
+            if (slots.Count + creating >= maxCapacity)
+                slots.RemoveAll(slot => slot.Object == null && !slot.Reserved);
+            if (slots.Count + creating >= maxCapacity) return null;
+            return CreateSlot();
+        }
+
+        public bool TryRent(out Rental rental)
+        {
+            rental = default;
+            if (!isActiveAndEnabled || !InitializePool()) return false;
+            var slot = FindAvailableOrGrow();
+            if (slot == null) { CapacityRejectedProjectiles++; return false; }
+            rental = new Rental(this, slot);
             return true;
         }
 
-        // 비활성화된 오브젝트를 찾아 반환 (없으면 null)
-        // 사용 후 SetActive(false)로 반환하면 재사용 가능
-        public GameObject GetPooledObject()
+        public bool TryRentPair(out Rental first, out Rental second)
         {
-            if (!initialized && !InitializePool())
+            second = default;
+            long rejectedBefore = CapacityRejectedProjectiles;
+            if (!TryRent(out first))
             {
-                Debug.LogWarning($"[PlayerProjectilePool] GetPooledObject failed: {GetDebugStatus()}");
-                return null;
+                if (CapacityRejectedProjectiles != rejectedBefore) CapacityRejectedProjectiles++;
+                return false;
             }
-
-            if (pooledObjects == null)
+            try
             {
-                Debug.LogWarning("[PlayerProjectilePool] pooledObjects is null.");
-                return null;
+                if (TryRent(out second)) return true;
+                CapacityRejectedProjectiles++;
+                return false;
             }
-
-            if (pooledObjects.Count == 0)
+            finally
             {
-                Debug.LogWarning("[PlayerProjectilePool] pooledObjects is empty.");
-                return null;
+                if (second.Object == null) first.Dispose();
             }
-
-            for (int i = 0; i < pooledObjects.Count; i++)
-            {
-                GameObject pooled = pooledObjects[i];
-
-                // Destroyed references can remain in the list if something removed a pooled object.
-                // Keep this guard so activeInHierarchy never throws MissingReferenceException.
-                if (pooled == null)
-                {
-                    continue;
-                }
-
-                if (!pooled.activeInHierarchy)
-                {
-                    return pooled;
-                }
-            }
-
-            Debug.LogWarning("[PlayerProjectilePool] no inactive pooled projectile available.");
-            return null; // 모든 오브젝트가 사용 중
         }
 
-        public string GetDebugStatus()
+        public void ReturnProjectile(GameObject obj)
         {
-            if (objectToPool == null)
-            {
-                return "objectToPool prefab is missing";
-            }
-
-            if (!initialized)
-            {
-                return string.IsNullOrEmpty(lastInitializationError)
-                    ? "pool is not initialized"
-                    : lastInitializationError;
-            }
-
-            if (pooledObjects == null)
-            {
-                return "pooledObjects is null";
-            }
-
-            if (pooledObjects.Count == 0)
-            {
-                return "pooledObjects is empty";
-            }
-
-            if (InactiveCount <= 0)
-            {
-                return "no inactive pooled projectile available";
-            }
-
-            return "pool is ready";
+            if (obj == null || !obj.activeSelf || !returning.Add(obj)) return;
+            try { obj.SetActive(false); }
+            finally { returning.Remove(obj); }
         }
+
+        public string GetDebugStatus() => initializationError ?? (!initialized ? "pool is not initialized"
+            : !isActiveAndEnabled ? "pool is disabled"
+            : InactiveCount == 0 && PooledCount >= maxCapacity ? "projectile capacity reached" : "pool is ready");
     }
 }

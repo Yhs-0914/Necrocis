@@ -574,41 +574,35 @@ namespace Necrocis
             float sideDamage = damage * GetSplitDamageMultiplier();
             float sideRange = range * GetSplitRangeMultiplier();
 
-            SpawnChildProjectile(origin, Quaternion.Euler(0f, angle, 0f) * forward, sideDamage, mask, sideRange, Projectile.SpawnKind.SplitChild, host.GetItemHealthEffectSource(SplitTissueId, "projectile"));
-            SpawnChildProjectile(origin, Quaternion.Euler(0f, -angle, 0f) * forward, sideDamage, mask, sideRange, Projectile.SpawnKind.SplitChild, host.GetItemHealthEffectSource(SplitTissueId, "projectile"));
+            var pool = queries.ResolvePool();
+            if (pool == null || !pool.TryRentPair(out var left, out var right)) return;
+            using (left)
+            using (right)
+            {
+                var source = host.GetItemHealthEffectSource(SplitTissueId, "projectile");
+                if (!left.Object.TryGetComponent(out Projectile first) || !right.Object.TryGetComponent(out Projectile second)) return;
+                first.LaunchPooled(pool, origin, Quaternion.Euler(0f, angle, 0f) * forward, sideDamage, mask, sideRange, host.ProjectileEffects, Projectile.SpawnKind.SplitChild, source);
+                try
+                {
+                    second.LaunchPooled(pool, origin, Quaternion.Euler(0f, -angle, 0f) * forward, sideDamage, mask, sideRange, host.ProjectileEffects, Projectile.SpawnKind.SplitChild, source);
+                }
+                catch
+                {
+                    pool.ReturnProjectile(left.Object);
+                    throw;
+                }
+            }
         }
 
         public void SpawnChildProjectile(Vector3 origin, Vector3 direction, float damage, LayerMask mask, float range, Projectile.SpawnKind spawnKind, HealthEffectSource source)
         {
             PlayerProjectilePool pool = queries.ResolvePool();
-            if (pool == null)
+            if (pool == null || !pool.TryRent(out var slot)) return;
+            using (slot)
             {
-                return;
+                if (slot.Object.TryGetComponent(out Projectile projectile))
+                    projectile.LaunchPooled(pool, origin, direction, damage, mask, range, host.ProjectileEffects, spawnKind, source);
             }
-
-            GameObject projectileObject = pool.GetPooledObject();
-            if (projectileObject == null)
-            {
-                return;
-            }
-
-            projectileObject.transform.position = origin;
-            projectileObject.SetActive(true);
-
-            Projectile projectile = projectileObject.GetComponent<Projectile>();
-            if (projectile == null)
-            {
-                return;
-            }
-
-            projectile.LaunchWithItemContext(direction, damage, mask, range, host.ProjectileEffects, spawnKind, source);
-            ProjectileDirectionalSprite directionalSprite = projectileObject.GetComponent<ProjectileDirectionalSprite>();
-            if (directionalSprite == null)
-            {
-                directionalSprite = projectileObject.AddComponent<ProjectileDirectionalSprite>();
-            }
-
-            directionalSprite.SetDirection(direction);
         }
 
         public void UpdateTentacleAutoAttack()

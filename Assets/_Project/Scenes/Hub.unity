@@ -725,7 +725,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Necrocis.Pooling::Necrocis.PlayerProjectilePool
   objectToPool: {fileID: 6400152538108438740, guid: 544f062a84149db41bd3fcd823def264, type: 3}
-  amountToPool: 10
+  amountToPool: 25
+  maxCapacity: 66
 --- !u!4 &499068867
 Transform:
   m_ObjectHideFlags: 0

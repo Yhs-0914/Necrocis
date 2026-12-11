@@ -84,6 +84,25 @@ namespace Necrocis
         public void Launch(Vector3 direction, float damage, LayerMask mask, float range, PlayerItemCombatEffects effects, SpawnKind kind = SpawnKind.Normal, HealthEffectSource? source = null)
             => LaunchWithItemContext(direction, damage, mask, range, effects, kind, source);
 
+        internal void LaunchPooled(PlayerProjectilePool pool, Vector3 origin, Vector3 direction, float damage,
+            LayerMask mask, float range, IProjectileItemEffects effects, SpawnKind kind, HealthEffectSource source)
+        {
+            try
+            {
+                transform.position = origin;
+                gameObject.SetActive(true);
+                LaunchWithItemContext(direction, damage, mask, range, effects, kind, source);
+                if (!TryGetComponent(out ProjectileDirectionalSprite sprite))
+                    sprite = gameObject.AddComponent<ProjectileDirectionalSprite>();
+                sprite.SetDirection(direction);
+            }
+            catch
+            {
+                pool.ReturnProjectile(gameObject);
+                throw;
+            }
+        }
+
         public void LaunchWithItemContext(Vector3 direction, float damage, LayerMask mask, float range, IProjectileItemEffects effects, SpawnKind kind = SpawnKind.Normal, HealthEffectSource? source = null)
         {
             unchecked { launchGeneration++; }
@@ -240,7 +259,9 @@ namespace Necrocis
         {
             if (!IsCurrentFlight(generation)) return;
             hasImpacted = true;
-            gameObject.SetActive(false);
+            var pool = PlayerProjectilePool.Instance;
+            if (pool != null && transform.parent == pool.transform) pool.ReturnProjectile(gameObject);
+            else gameObject.SetActive(false);
         }
 
         private void OnTriggerEnter(Collider other)
@@ -776,6 +797,8 @@ namespace Necrocis
 
             hitEnemyIds.Clear();
             itemEffects = null;
+            ownerTransform = null;
+            damageSource = default;
             lastEnemyHitTimes.Clear();
             returning = false;
             splitTriggered = false;

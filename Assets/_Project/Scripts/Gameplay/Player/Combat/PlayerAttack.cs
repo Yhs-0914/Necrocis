@@ -561,36 +561,25 @@ namespace Necrocis
                 return;
             }
 
-            GameObject projectile = pooler.GetPooledObject();
-            if (projectile == null)
+            if (!pooler.TryRent(out var slot))
             {
                 LogPoolUnavailableReason(pooler);
                 return;
             }
 
+            using var rental = slot;
+            GameObject projectile = rental.Object;
+            if (!projectile.TryGetComponent(out Projectile proj))
+            {
+                Debug.LogWarning("[PlayerAttack] Pooled projectile has no Projectile component.");
+                return;
+            }
             Vector3 forward = direction.sqrMagnitude > 0.0001f ? direction.normalized : Vector3.forward;
             Vector3 spawnOrigin = firePoint != null ? firePoint.position : transform.position;
             Vector3 spawnPos = spawnOrigin + forward * projectileSpawnOffset;
             spawnPos.y += projectileSpawnHeight + projectileSpawnExtraHeight;
 
-            projectile.transform.position = spawnPos;
-            projectile.SetActive(true);
-
-            Projectile proj = projectile.GetComponent<Projectile>();
-            if (proj == null)
-            {
-                Debug.LogWarning("[PlayerAttack] Pooled projectile has no Projectile component.");
-                return;
-            }
-
-            proj.LaunchWithItemContext(forward, damage, rangedTargetMask, range, itemEffects, spawnKind, source);
-            ProjectileDirectionalSprite directionalSprite = projectile.GetComponent<ProjectileDirectionalSprite>();
-            if (directionalSprite == null)
-            {
-                directionalSprite = projectile.AddComponent<ProjectileDirectionalSprite>();
-            }
-
-            directionalSprite.SetDirection(forward);
+            proj.LaunchPooled(pooler, spawnPos, forward, damage, rangedTargetMask, range, itemEffects, spawnKind, source);
         }
 
         private void FireBeam(Vector3 direction, float damage, float range)
