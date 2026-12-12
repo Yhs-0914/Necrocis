@@ -50,6 +50,8 @@ namespace Necrocis
                         // The old format wrapped one SDK override object per action name.
                         foreach (JProperty property in root.Properties())
                         {
+                            // Older saves included this retired action alongside the active bindings.
+                            if (property.Name == "DebugLevelUp") continue;
                             if (asset.FindAction(property.Name, false) == null)
                                 throw new FormatException("알 수 없는 이전 입력 액션입니다.");
                             if (property.Value.Type == JTokenType.Null

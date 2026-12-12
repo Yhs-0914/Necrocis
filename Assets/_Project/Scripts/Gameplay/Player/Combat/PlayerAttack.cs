@@ -139,12 +139,6 @@ namespace Necrocis
             }
             bool canAttack = Time.time >= lastAttackTime + effectiveAttackCooldown;
 
-            if (input.DebugLevelUpAction.WasPressedThisFrame())
-            {
-                LevelUpManager.DebugLevelUp();
-                return;
-            }
-
             if (input.MeleeAttackAction.WasPressedThisFrame())
             {
                 float effectiveMeleeCooldown = PlayerCombatCalculator.GetBasicAttackCooldown(meleeCooldown, stats);

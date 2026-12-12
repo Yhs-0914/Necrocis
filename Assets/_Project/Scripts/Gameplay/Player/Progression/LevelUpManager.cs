@@ -132,7 +132,8 @@ namespace Necrocis
             expRequirementInitialized = true;
         }
 
-        public static void DebugLevelUp()
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        internal static void DebugLevelUp()
         {
             EnsureExpRequirementInitialized();
             if (currentLevel >= Config.MaxLevel) return;
@@ -146,6 +147,7 @@ namespace Necrocis
                 OnLevelUp?.Invoke();
             }
         }
+#endif
 
         public static int GetCurrentLevel() => currentLevel;
         public static int GetCurrentExp() => currentExp;

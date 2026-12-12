@@ -168,6 +168,9 @@ namespace Necrocis
             CreateActionButton("SpawnButton", panelObject.transform, new Vector2(-120f, -365f), new Vector2(300f, 68f), "플레이어 위치 생성", SpawnSelectedCatalogItemAtPlayer, new Color(0.44f, 0.32f, 0.12f, 1f));
             CreateActionButton("RemoveButton", panelObject.transform, new Vector2(210f, -365f), new Vector2(260f, 68f), "선택 아이템 삭제", RemoveSelectedAcquiredItem, new Color(0.5f, 0.18f, 0.18f, 1f));
             CreateActionButton("ClearButton", panelObject.transform, new Vector2(500f, -365f), new Vector2(220f, 68f), "전체 삭제", ClearAllItems, new Color(0.41f, 0.14f, 0.14f, 1f));
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            CreateActionButton("LevelUpButton", panelObject.transform, new Vector2(760f, -365f), new Vector2(240f, 68f), "레벨업 +1", AddTestLevel, new Color(0.24f, 0.35f, 0.57f, 1f));
+#endif
             CreateActionButton("HealButton", panelObject.transform, new Vector2(0f, -445f), new Vector2(340f, 58f), "플레이어 체력 전체 회복", RestorePlayerHealth, new Color(0.12f, 0.48f, 0.4f, 1f));
 
             CreateActionButton("CompleteBiomeBossesButton", panelObject.transform, new Vector2(520f, -445f), new Vector2(620f, 58f), "4개 맵 보스 처치 완료 (저장 반영)", CompleteBiomeBosses, new Color(0.38f, 0.24f, 0.53f, 1f));
@@ -483,6 +486,22 @@ namespace Necrocis
             }
             UpdateStatus("보스 처치 및 부산물 4/4 완료. F8을 닫고 허브 중앙 포탈로 들어가세요. (현재 저장에 반영)");
         }
+
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        private void AddTestLevel()
+        {
+            if (inputScope?.CanInteract != true) return;
+            if (LevelUpManager.GetCurrentLevel() >= LevelUpManager.Config.MaxLevel)
+            {
+                UpdateStatus("이미 최대 레벨입니다.");
+                return;
+            }
+
+            // Release the test panel's modal input before opening level-up choices.
+            HidePanel();
+            LevelUpManager.DebugLevelUp();
+        }
+#endif
 
         private void RestorePlayerHealth()
         {
