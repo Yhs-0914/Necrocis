@@ -1,0 +1,26 @@
+{
+  "baseCommit": "39f3c4bc3c8e728770920d918ddf54be7296f5d4",
+  "branch": "songhoon_test",
+  "sha256": {
+    "Assets/_Project/Art/Generated/FinalBoss/FinalBossProjectilePoolFallback.prefab": "38e6ff884b6481942eb701b446741277a71251dd838e87685e51a4d66cfa4e54",
+    "Assets/_Project/Scenes/Hub.unity": "43096dc713708c7e4415fff65e308ae1917c0eb44771c8a3515354837b9d3d97",
+    "Assets/_Project/Scripts/Core/Pooling/PlayerProjectilePool.cs": "96a03763f4232d05a77efd140e79aae9e7670c0212073b2944bd8fb343954e9c",
+    "Assets/_Project/Scripts/Gameplay/Items/Execution/ItemAttackEffects.cs": "dfe9c2bea8506a7ec0f616a102c87c2e9c63be9ff2b42ab358fd722fd2de6910",
+    "Assets/_Project/Scripts/Gameplay/Player/Combat/PlayerAttack.cs": "4e54529b2bacb2a5cc118ba3e576cb28ef34cf6b6ae71cae3328cf71fc90ba98",
+    "Assets/_Project/Scripts/Gameplay/Player/Combat/Projectile.cs": "1af15189a4a3b0a2260cbbabfe5b9071d058ce339d248b685a41a61bb47a5595",
+    "Assets/_Project/Scripts/World/FinalBoss/FinalBossPhaseThreePatterns.cs": "63e8ff5e5e639cf1030a583a0d6cf67c6b3986f6f58492e032749411719c89b3",
+    "Assets/_Project/Editor/FinalBossDashRainChecks.cs": "aa3a9403b74239ceaeafbdbb902d099aa8c8882fa7788a29fdb745df16694c45",
+    "Assets/_Project/Editor/FinalBossDashRainChecks.cs.meta": "657ac22af5ae24c32f475969ae6ce6bd9d8e19376aa7edc11418e1265ca2ba82",
+    "tmp/pool4/release/Necrocis.exe": "a30757fdaced5b2b01a43651642425666cf958f9671c42aea4a5837369535d33",
+    "tmp/pool4/release/Necrocis_Data/Managed/Assembly-CSharp.dll": "85f6e42f5772b1987987b0d217e2dec7d074ca57b2b09320d2017233a1b659ae",
+    "tmp/pool4/release/Necrocis_Data/Managed/Necrocis.Pooling.dll": "0e8d61da89a24b1a5c72c2b2dd89c74a212bff28754f1fc4616ef030de2b46b0",
+    "tmp/pool4/player-after/ProjectileTrial_Data/Managed/Assembly-CSharp.dll": "ede6bba21a9aa9247669e53d44ce99093faa7663d25587f5baa9819b9c965a5b",
+    "tmp/pool4/player-demand/ProjectileTrial_Data/Managed/Assembly-CSharp.dll": "f5f022a9f721a2a0427bca6d8a276fef28b6b644d1cd5b7602077a715497e506",
+    "tmp\\pool4\\evidence\\compare-40.csv": "3dbee7f9eef43473108d8e22e29a94d436375da594dcd0c345f25ea2b92dfe23",
+    "tmp\\pool4\\evidence\\frame-summary.csv": "a5e2ae56dbc7559caf37f6df927524e56f8174842f8f175ae19160676e39f8f9",
+    "tmp\\pool4\\evidence\\editor-exits.txt": "9ff956cd45bcb6c9a6bde90a9e84540b8e5e3f6e31a0b75a9b3a6fbb8e017a72",
+    "tmp\\pool4\\evidence\\capture\\projectile.raw": "79c9f18dc606cb6d9478e33ba2509b095c196126a756666b8fb56df2b83fe019",
+    "tmp\\pool4\\evidence\\requests-launches.png": "1baa35a0cda37b48452fd359ac18ecbe1f72a3a20cbca3862f1e596dbf82d937",
+    "tmp\\pool4\\evidence\\extended\\cases.csv": "fa0472d6eda8e521c0d957d21f7a72d1cea1d28b863347e2e7b277772bd6fb68"
+  }
+}

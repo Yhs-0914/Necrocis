@@ -1,0 +1,12 @@
+{
+  "baseCommit": "551167dfe4ee313107fad486ad223ab67e081568",
+  "sha256": {
+    "Docs\\Necrocis-Stage5B-HitSnapshot-Optimization.md": "6116fc9cd2428214dd1e7ad03721a68d82dbb6bf97fc62f6d58c255a5b307ce0",
+    "tmp\\pool5b\\evidence\\build-checks-final.log": "09d548153a5f99e7af5c33bc06cd9c0a4c359e45f1a097907e0252d379d795d4",
+    "tmp\\pool5b\\evidence\\checks-final\\checks.txt": "7104542cf0cd982a00ab088c10683236519d590c289c28a9f1c6bb483d4839a6",
+    "tmp\\pool5b\\evidence\\profile-summary.csv": "a79ed59425dde46a558a746cd2cd1605afccfaf120469dbbbdb67e229954a681",
+    "tmp\\pool5b\\evidence\\combat-comparison.json": "a2e6758db49bed6b42cd998edc7ad7f52394b1dd9c3789a0ed1c440b040cfee1",
+    "tmp\\pool5b\\evidence\\before-matched\\steady-before-matched.raw": "3d6c6a0b6ea6c3bf1a382829075bc9353459bd32acfc5d5d3ac81a87d73ff031",
+    "tmp\\pool5b\\evidence\\after-matched\\steady-after-matched.raw": "247325eee3dc29811f08b240987a2ac91d2b8be4490f301f499a0b2c2e0bc8ba"
+  }
+}

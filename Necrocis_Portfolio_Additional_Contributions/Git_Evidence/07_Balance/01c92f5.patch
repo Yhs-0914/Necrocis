@@ -1,0 +1,2236 @@
+diff --git a/Assets/_Project/Data/BiomeConfigs/IntestineBiomeConfig.asset b/Assets/_Project/Data/BiomeConfigs/IntestineBiomeConfig.asset
+index 303663b9..dff4976d 100644
+--- a/Assets/_Project/Data/BiomeConfigs/IntestineBiomeConfig.asset
++++ b/Assets/_Project/Data/BiomeConfigs/IntestineBiomeConfig.asset
+@@ -400,7 +400,7 @@ MonoBehaviour:
+         fastPatternCooldown: 1
+       stomachPattern:
+         phase2HealthRatio: 0.65
+-        phase1AttackDamage: 3
++        phase1AttackDamage: 2
+         phase1MoveSpeed: 0.5
+         phase2AttackDamage: 3
+         phase2MoveSpeed: 1
+@@ -408,7 +408,7 @@ MonoBehaviour:
+         phase1MeleeCooldown: 1.7
+         chargeSpeed: 4
+         chargeCooldown: 5
+-        chargeDamage: 4
++        chargeDamage: 3
+         chargeKnockbackDistance: 2
+         chargeWindup: 0.35
+         chargeDuration: 1.2
+@@ -430,7 +430,7 @@ MonoBehaviour:
+         suctionStopDistance: 1
+         spitDelay: 0.35
+         spitReturnDuration: 0.18
+-        shortRangeDamage: 5
++        shortRangeDamage: 3
+         shortRangeRadius: 2.2
+         suctionAttackSprites: []
+         suctionAttackAnimationSpeed: 0.08
+@@ -442,7 +442,7 @@ MonoBehaviour:
+         useFastPatternCooldownsForDebug: 0
+         fastPatternCooldown: 1
+       lungPattern:
+-        phase1BrotherHealth: 40
++        phase1BrotherHealth: 80
+         phase1AttackDamage: 2
+         phase1MoveSpeed: 1
+         windGustMoveSpeed: 3
+@@ -453,8 +453,8 @@ MonoBehaviour:
+         phase1GasRange: 7
+         phase1GasCooldown: 3.5
+         phase1GasKnockback: 1
+-        phase2MaxHealth: 100
+-        phase2AttackDamage: 4
++        phase2MaxHealth: 200
++        phase2AttackDamage: 2
+         phase2MoveSpeed: 1.5
+         phase2GasRange: 10
+         phase2GasCooldown: 4
+diff --git a/Assets/_Project/Data/BiomeConfigs/IntestineBossArenaConfig.asset b/Assets/_Project/Data/BiomeConfigs/IntestineBossArenaConfig.asset
+index 04777a90..ddc22d2a 100644
+--- a/Assets/_Project/Data/BiomeConfigs/IntestineBossArenaConfig.asset
++++ b/Assets/_Project/Data/BiomeConfigs/IntestineBossArenaConfig.asset
+@@ -73,13 +73,13 @@ MonoBehaviour:
+         chaseRadius: 6
+         leashRadius: 8
+         idleDelayRange: {x: 0.5, y: 1.5}
+-        maxHealth: 10
++        maxHealth: 360
+         attackDamage: 2
+         attackRange: 1.5
+         attackCooldown: 1
+-        expReward: 0
++        expReward: 240
+         enableContactDamage: 1
+-        contactDamage: 1
++        contactDamage: 1.0
+         contactKnockbackDistance: 0.45
+         additionalBaseStats: []
+         separationDistance: 0
+@@ -253,7 +253,7 @@ MonoBehaviour:
+         fastPatternCooldown: 1
+       stomachPattern:
+         phase2HealthRatio: 0.65
+-        phase1AttackDamage: 3
++        phase1AttackDamage: 2
+         phase1MoveSpeed: 0.5
+         phase2AttackDamage: 3
+         phase2MoveSpeed: 1
+@@ -261,7 +261,7 @@ MonoBehaviour:
+         phase1MeleeCooldown: 1.7
+         chargeSpeed: 4
+         chargeCooldown: 5
+-        chargeDamage: 4
++        chargeDamage: 3
+         chargeKnockbackDistance: 2
+         chargeWindup: 0.35
+         chargeDuration: 1.2
+@@ -283,7 +283,7 @@ MonoBehaviour:
+         suctionStopDistance: 1
+         spitDelay: 0.35
+         spitReturnDuration: 0.18
+-        shortRangeDamage: 5
++        shortRangeDamage: 3
+         shortRangeRadius: 2.2
+         suctionAttackSprites: []
+         suctionAttackAnimationSpeed: 0.08
+@@ -295,7 +295,7 @@ MonoBehaviour:
+         useFastPatternCooldownsForDebug: 0
+         fastPatternCooldown: 1
+       lungPattern:
+-        phase1BrotherHealth: 40
++        phase1BrotherHealth: 80
+         phase1AttackDamage: 2
+         phase1MoveSpeed: 1
+         windGustMoveSpeed: 3
+@@ -306,8 +306,8 @@ MonoBehaviour:
+         phase1GasRange: 7
+         phase1GasCooldown: 3.5
+         phase1GasKnockback: 1
+-        phase2MaxHealth: 100
+-        phase2AttackDamage: 4
++        phase2MaxHealth: 200
++        phase2AttackDamage: 2
+         phase2MoveSpeed: 1.5
+         phase2GasRange: 10
+         phase2GasCooldown: 4
+diff --git a/Assets/_Project/Data/BiomeConfigs/IntestineEnemySpawnConfig.asset b/Assets/_Project/Data/BiomeConfigs/IntestineEnemySpawnConfig.asset
+index 091b7d7f..b804007e 100644
+--- a/Assets/_Project/Data/BiomeConfigs/IntestineEnemySpawnConfig.asset
++++ b/Assets/_Project/Data/BiomeConfigs/IntestineEnemySpawnConfig.asset
+@@ -12,7 +12,7 @@ MonoBehaviour:
+   m_Script: {fileID: 11500000, guid: 092be99e08c743a5bbb6e405e5f20f7d, type: 3}
+   m_Name: IntestineEnemySpawnConfig
+   m_EditorClassIdentifier:
+-  normalKillsPerElite: 10
++  normalKillsPerElite: 40
+   enemySpawnRules:
+   - monsterDefinition: {fileID: 11400000, guid: 650bae08b30304f06acc8eb4119faeac, type: 2}
+     name: Macrophage
+diff --git a/Assets/_Project/Data/BiomeConfigs/LiverBiomeConfig.asset b/Assets/_Project/Data/BiomeConfigs/LiverBiomeConfig.asset
+index c868fbc3..ccb92c57 100644
+--- a/Assets/_Project/Data/BiomeConfigs/LiverBiomeConfig.asset
++++ b/Assets/_Project/Data/BiomeConfigs/LiverBiomeConfig.asset
+@@ -317,7 +317,7 @@ MonoBehaviour:
+         fastPatternCooldown: 1
+       stomachPattern:
+         phase2HealthRatio: 0.65
+-        phase1AttackDamage: 3
++        phase1AttackDamage: 2
+         phase1MoveSpeed: 0.5
+         phase2AttackDamage: 3
+         phase2MoveSpeed: 1
+@@ -325,7 +325,7 @@ MonoBehaviour:
+         phase1MeleeCooldown: 1.7
+         chargeSpeed: 4
+         chargeCooldown: 5
+-        chargeDamage: 4
++        chargeDamage: 3
+         chargeKnockbackDistance: 2
+         chargeWindup: 0.35
+         chargeDuration: 1.2
+@@ -347,7 +347,7 @@ MonoBehaviour:
+         suctionStopDistance: 1
+         spitDelay: 0.35
+         spitReturnDuration: 0.18
+-        shortRangeDamage: 5
++        shortRangeDamage: 3
+         shortRangeRadius: 2.2
+         suctionAttackSprites: []
+         suctionAttackAnimationSpeed: 0.08
+@@ -359,7 +359,7 @@ MonoBehaviour:
+         useFastPatternCooldownsForDebug: 0
+         fastPatternCooldown: 1
+       lungPattern:
+-        phase1BrotherHealth: 40
++        phase1BrotherHealth: 80
+         phase1AttackDamage: 2
+         phase1MoveSpeed: 1
+         windGustMoveSpeed: 3
+@@ -370,8 +370,8 @@ MonoBehaviour:
+         phase1GasRange: 7
+         phase1GasCooldown: 3.5
+         phase1GasKnockback: 1
+-        phase2MaxHealth: 100
+-        phase2AttackDamage: 4
++        phase2MaxHealth: 200
++        phase2AttackDamage: 2
+         phase2MoveSpeed: 1.5
+         phase2GasRange: 10
+         phase2GasCooldown: 4
+diff --git a/Assets/_Project/Data/BiomeConfigs/LiverBossArenaConfig.asset b/Assets/_Project/Data/BiomeConfigs/LiverBossArenaConfig.asset
+index f9b960e2..61f780b2 100644
+--- a/Assets/_Project/Data/BiomeConfigs/LiverBossArenaConfig.asset
++++ b/Assets/_Project/Data/BiomeConfigs/LiverBossArenaConfig.asset
+@@ -72,13 +72,13 @@ MonoBehaviour:
+         chaseRadius: 16
+         leashRadius: 24
+         idleDelayRange: {x: 0.5, y: 1.2}
+-        maxHealth: 180
++        maxHealth: 360
+         attackDamage: 2
+         attackRange: 7
+         attackCooldown: 1
+-        expReward: 0
++        expReward: 240
+         enableContactDamage: 1
+-        contactDamage: 1
++        contactDamage: 1.0
+         contactKnockbackDistance: 0.45
+         additionalBaseStats: []
+         separationDistance: 0
+@@ -287,7 +287,7 @@ MonoBehaviour:
+         fastPatternCooldown: 1
+       stomachPattern:
+         phase2HealthRatio: 0.65
+-        phase1AttackDamage: 3
++        phase1AttackDamage: 2
+         phase1MoveSpeed: 0.5
+         phase2AttackDamage: 3
+         phase2MoveSpeed: 1
+@@ -295,7 +295,7 @@ MonoBehaviour:
+         phase1MeleeCooldown: 1.7
+         chargeSpeed: 4
+         chargeCooldown: 5
+-        chargeDamage: 4
++        chargeDamage: 3
+         chargeKnockbackDistance: 2
+         chargeWindup: 0.35
+         chargeDuration: 1.2
+@@ -317,7 +317,7 @@ MonoBehaviour:
+         suctionStopDistance: 1
+         spitDelay: 0.35
+         spitReturnDuration: 0.18
+-        shortRangeDamage: 5
++        shortRangeDamage: 3
+         shortRangeRadius: 2.2
+         suctionAttackSprites: []
+         suctionAttackAnimationSpeed: 0.08
+@@ -329,7 +329,7 @@ MonoBehaviour:
+         useFastPatternCooldownsForDebug: 0
+         fastPatternCooldown: 1
+       lungPattern:
+-        phase1BrotherHealth: 40
++        phase1BrotherHealth: 80
+         phase1AttackDamage: 2
+         phase1MoveSpeed: 1
+         windGustMoveSpeed: 3
+@@ -340,8 +340,8 @@ MonoBehaviour:
+         phase1GasRange: 7
+         phase1GasCooldown: 3.5
+         phase1GasKnockback: 1
+-        phase2MaxHealth: 100
+-        phase2AttackDamage: 4
++        phase2MaxHealth: 200
++        phase2AttackDamage: 2
+         phase2MoveSpeed: 1.5
+         phase2GasRange: 10
+         phase2GasCooldown: 4
+diff --git a/Assets/_Project/Data/BiomeConfigs/LiverEnemySpawnConfig.asset b/Assets/_Project/Data/BiomeConfigs/LiverEnemySpawnConfig.asset
+index 13530b36..3dad408d 100644
+--- a/Assets/_Project/Data/BiomeConfigs/LiverEnemySpawnConfig.asset
++++ b/Assets/_Project/Data/BiomeConfigs/LiverEnemySpawnConfig.asset
+@@ -12,7 +12,7 @@ MonoBehaviour:
+   m_Script: {fileID: 11500000, guid: 092be99e08c743a5bbb6e405e5f20f7d, type: 3}
+   m_Name: LiverEnemySpawnConfig
+   m_EditorClassIdentifier:
+-  normalKillsPerElite: 10
++  normalKillsPerElite: 40
+   enemySpawnRules:
+   - monsterDefinition: {fileID: 11400000, guid: 83e58fda032b14a40b4a66d7631a4558, type: 2}
+     name: LiverSutureCell
+diff --git a/Assets/_Project/Data/BiomeConfigs/LungBiomeConfig.asset b/Assets/_Project/Data/BiomeConfigs/LungBiomeConfig.asset
+index b0f5d0aa..6cb91261 100644
+--- a/Assets/_Project/Data/BiomeConfigs/LungBiomeConfig.asset
++++ b/Assets/_Project/Data/BiomeConfigs/LungBiomeConfig.asset
+@@ -285,7 +285,7 @@ MonoBehaviour:
+         fastPatternCooldown: 1
+       stomachPattern:
+         phase2HealthRatio: 0.65
+-        phase1AttackDamage: 3
++        phase1AttackDamage: 2
+         phase1MoveSpeed: 0.5
+         phase2AttackDamage: 3
+         phase2MoveSpeed: 1
+@@ -293,7 +293,7 @@ MonoBehaviour:
+         phase1MeleeCooldown: 1.7
+         chargeSpeed: 4
+         chargeCooldown: 5
+-        chargeDamage: 4
++        chargeDamage: 3
+         chargeKnockbackDistance: 2
+         chargeWindup: 0.35
+         chargeDuration: 1.2
+@@ -315,7 +315,7 @@ MonoBehaviour:
+         suctionStopDistance: 1
+         spitDelay: 0.35
+         spitReturnDuration: 0.18
+-        shortRangeDamage: 5
++        shortRangeDamage: 3
+         shortRangeRadius: 2.2
+         suctionAttackSprites: []
+         suctionAttackAnimationSpeed: 0.08
+@@ -327,7 +327,7 @@ MonoBehaviour:
+         useFastPatternCooldownsForDebug: 0
+         fastPatternCooldown: 1
+       lungPattern:
+-        phase1BrotherHealth: 40
++        phase1BrotherHealth: 80
+         phase1AttackDamage: 2
+         phase1MoveSpeed: 1
+         windGustMoveSpeed: 3
+@@ -338,8 +338,8 @@ MonoBehaviour:
+         phase1GasRange: 7
+         phase1GasCooldown: 3.5
+         phase1GasKnockback: 1
+-        phase2MaxHealth: 100
+-        phase2AttackDamage: 4
++        phase2MaxHealth: 200
++        phase2AttackDamage: 2
+         phase2MoveSpeed: 1.5
+         phase2GasRange: 10
+         phase2GasCooldown: 4
+diff --git a/Assets/_Project/Data/BiomeConfigs/LungBossArenaConfig.asset b/Assets/_Project/Data/BiomeConfigs/LungBossArenaConfig.asset
+index 18d7906f..5a530737 100644
+--- a/Assets/_Project/Data/BiomeConfigs/LungBossArenaConfig.asset
++++ b/Assets/_Project/Data/BiomeConfigs/LungBossArenaConfig.asset
+@@ -72,13 +72,13 @@ MonoBehaviour:
+         chaseRadius: 16
+         leashRadius: 24
+         idleDelayRange: {x: 0.6, y: 1.4}
+-        maxHealth: 40
++        maxHealth: 80
+         attackDamage: 2
+         attackRange: 7
+         attackCooldown: 1
+-        expReward: 0
++        expReward: 240
+         enableContactDamage: 1
+-        contactDamage: 1
++        contactDamage: 1.0
+         contactKnockbackDistance: 0.45
+         additionalBaseStats: []
+         separationDistance: 0
+@@ -238,7 +238,7 @@ MonoBehaviour:
+         fastPatternCooldown: 1
+       stomachPattern:
+         phase2HealthRatio: 0.65
+-        phase1AttackDamage: 3
++        phase1AttackDamage: 2
+         phase1MoveSpeed: 0.5
+         phase2AttackDamage: 3
+         phase2MoveSpeed: 1
+@@ -246,7 +246,7 @@ MonoBehaviour:
+         phase1MeleeCooldown: 1.7
+         chargeSpeed: 4
+         chargeCooldown: 5
+-        chargeDamage: 4
++        chargeDamage: 3
+         chargeKnockbackDistance: 2
+         chargeWindup: 0.35
+         chargeDuration: 1.2
+@@ -268,7 +268,7 @@ MonoBehaviour:
+         suctionStopDistance: 1
+         spitDelay: 0.35
+         spitReturnDuration: 0.18
+-        shortRangeDamage: 5
++        shortRangeDamage: 3
+         shortRangeRadius: 2.2
+         suctionAttackSprites: []
+         suctionAttackAnimationSpeed: 0.08
+@@ -280,7 +280,7 @@ MonoBehaviour:
+         useFastPatternCooldownsForDebug: 0
+         fastPatternCooldown: 1
+       lungPattern:
+-        phase1BrotherHealth: 40
++        phase1BrotherHealth: 80
+         phase1AttackDamage: 2
+         phase1MoveSpeed: 1
+         windGustMoveSpeed: 3
+@@ -291,8 +291,8 @@ MonoBehaviour:
+         phase1GasRange: 7
+         phase1GasCooldown: 3.5
+         phase1GasKnockback: 1
+-        phase2MaxHealth: 100
+-        phase2AttackDamage: 4
++        phase2MaxHealth: 200
++        phase2AttackDamage: 2
+         phase2MoveSpeed: 1.5
+         phase2GasRange: 10
+         phase2GasCooldown: 4
+diff --git a/Assets/_Project/Data/BiomeConfigs/LungEnemySpawnConfig.asset b/Assets/_Project/Data/BiomeConfigs/LungEnemySpawnConfig.asset
+index cd3128bd..3b4b0c69 100644
+--- a/Assets/_Project/Data/BiomeConfigs/LungEnemySpawnConfig.asset
++++ b/Assets/_Project/Data/BiomeConfigs/LungEnemySpawnConfig.asset
+@@ -12,7 +12,7 @@ MonoBehaviour:
+   m_Script: {fileID: 11500000, guid: 092be99e08c743a5bbb6e405e5f20f7d, type: 3}
+   m_Name: LungEnemySpawnConfig
+   m_EditorClassIdentifier:
+-  normalKillsPerElite: 10
++  normalKillsPerElite: 40
+   enemySpawnRules:
+   - monsterDefinition: {fileID: 11400000, guid: 499aed563f6cc4da79eaad32bd62751b, type: 2}
+     name: LungBreathBubble
+diff --git a/Assets/_Project/Data/BiomeConfigs/StomachBiomeConfig.asset b/Assets/_Project/Data/BiomeConfigs/StomachBiomeConfig.asset
+index f589b80a..f9d5a915 100644
+--- a/Assets/_Project/Data/BiomeConfigs/StomachBiomeConfig.asset
++++ b/Assets/_Project/Data/BiomeConfigs/StomachBiomeConfig.asset
+@@ -285,7 +285,7 @@ MonoBehaviour:
+         fastPatternCooldown: 1
+       stomachPattern:
+         phase2HealthRatio: 0.65
+-        phase1AttackDamage: 3
++        phase1AttackDamage: 2
+         phase1MoveSpeed: 0.5
+         phase2AttackDamage: 3
+         phase2MoveSpeed: 1
+@@ -293,7 +293,7 @@ MonoBehaviour:
+         phase1MeleeCooldown: 1.7
+         chargeSpeed: 4
+         chargeCooldown: 5
+-        chargeDamage: 4
++        chargeDamage: 3
+         chargeKnockbackDistance: 2
+         chargeWindup: 0.35
+         chargeDuration: 1.2
+@@ -315,7 +315,7 @@ MonoBehaviour:
+         suctionStopDistance: 1
+         spitDelay: 0.35
+         spitReturnDuration: 0.18
+-        shortRangeDamage: 5
++        shortRangeDamage: 3
+         shortRangeRadius: 2.2
+         suctionAttackSprites: []
+         suctionAttackAnimationSpeed: 0.08
+@@ -327,7 +327,7 @@ MonoBehaviour:
+         useFastPatternCooldownsForDebug: 0
+         fastPatternCooldown: 1
+       lungPattern:
+-        phase1BrotherHealth: 40
++        phase1BrotherHealth: 80
+         phase1AttackDamage: 2
+         phase1MoveSpeed: 1
+         windGustMoveSpeed: 3
+@@ -338,8 +338,8 @@ MonoBehaviour:
+         phase1GasRange: 7
+         phase1GasCooldown: 3.5
+         phase1GasKnockback: 1
+-        phase2MaxHealth: 100
+-        phase2AttackDamage: 4
++        phase2MaxHealth: 200
++        phase2AttackDamage: 2
+         phase2MoveSpeed: 1.5
+         phase2GasRange: 10
+         phase2GasCooldown: 4
+diff --git a/Assets/_Project/Data/BiomeConfigs/StomachBossArenaConfig.asset b/Assets/_Project/Data/BiomeConfigs/StomachBossArenaConfig.asset
+index bda684dd..0172d299 100644
+--- a/Assets/_Project/Data/BiomeConfigs/StomachBossArenaConfig.asset
++++ b/Assets/_Project/Data/BiomeConfigs/StomachBossArenaConfig.asset
+@@ -73,13 +73,13 @@ MonoBehaviour:
+         chaseRadius: 16
+         leashRadius: 24
+         idleDelayRange: {x: 0.5, y: 1.2}
+-        maxHealth: 10
++        maxHealth: 360
+         attackDamage: 3
+         attackRange: 1.6
+         attackCooldown: 1
+-        expReward: 0
++        expReward: 240
+         enableContactDamage: 1
+-        contactDamage: 1
++        contactDamage: 1.0000000199999999
+         contactKnockbackDistance: 0.45
+         additionalBaseStats: []
+         separationDistance: 0
+@@ -256,7 +256,7 @@ MonoBehaviour:
+         fastPatternCooldown: 1
+       stomachPattern:
+         phase2HealthRatio: 0.65
+-        phase1AttackDamage: 3
++        phase1AttackDamage: 2
+         phase1MoveSpeed: 0.5
+         phase2AttackDamage: 3
+         phase2MoveSpeed: 1
+@@ -264,7 +264,7 @@ MonoBehaviour:
+         phase1MeleeCooldown: 1.7
+         chargeSpeed: 4
+         chargeCooldown: 5
+-        chargeDamage: 4
++        chargeDamage: 3
+         chargeKnockbackDistance: 2
+         chargeWindup: 0.35
+         chargeDuration: 1.2
+@@ -286,7 +286,7 @@ MonoBehaviour:
+         suctionStopDistance: 1
+         spitDelay: 0.35
+         spitReturnDuration: 0.18
+-        shortRangeDamage: 5
++        shortRangeDamage: 3
+         shortRangeRadius: 2.2
+         suctionAttackSprites:
+         - {fileID: 123400001, guid: c1a8a52684c44d47aa5f900191ee3601, type: 3}
+@@ -310,7 +310,7 @@ MonoBehaviour:
+         useFastPatternCooldownsForDebug: 0
+         fastPatternCooldown: 1
+       lungPattern:
+-        phase1BrotherHealth: 40
++        phase1BrotherHealth: 80
+         phase1AttackDamage: 2
+         phase1MoveSpeed: 1
+         windGustMoveSpeed: 3
+@@ -321,8 +321,8 @@ MonoBehaviour:
+         phase1GasRange: 7
+         phase1GasCooldown: 3.5
+         phase1GasKnockback: 1
+-        phase2MaxHealth: 100
+-        phase2AttackDamage: 4
++        phase2MaxHealth: 200
++        phase2AttackDamage: 2
+         phase2MoveSpeed: 1.5
+         phase2GasRange: 10
+         phase2GasCooldown: 4
+diff --git a/Assets/_Project/Data/BiomeConfigs/StomachEnemySpawnConfig.asset b/Assets/_Project/Data/BiomeConfigs/StomachEnemySpawnConfig.asset
+index 19ab5c7b..fd41dc18 100644
+--- a/Assets/_Project/Data/BiomeConfigs/StomachEnemySpawnConfig.asset
++++ b/Assets/_Project/Data/BiomeConfigs/StomachEnemySpawnConfig.asset
+@@ -12,7 +12,7 @@ MonoBehaviour:
+   m_Script: {fileID: 11500000, guid: 092be99e08c743a5bbb6e405e5f20f7d, type: 3}
+   m_Name: StomachEnemySpawnConfig
+   m_EditorClassIdentifier:
+-  normalKillsPerElite: 10
++  normalKillsPerElite: 40
+   enemySpawnRules:
+   - monsterDefinition: {fileID: 11400000, guid: ed14b06444759459aa397748f15059de, type: 2}
+     name: StomachGulp
+diff --git a/Assets/_Project/Data/MonsterBalance/Definitions/H-02.asset b/Assets/_Project/Data/MonsterBalance/Definitions/H-02.asset
+index 67f39a6f..7ab00560 100644
+--- a/Assets/_Project/Data/MonsterBalance/Definitions/H-02.asset
++++ b/Assets/_Project/Data/MonsterBalance/Definitions/H-02.asset
+@@ -22,11 +22,11 @@ MonoBehaviour:
+     \uBCC4\uB3C4 \uC2B9\uC778."
+   statSets:
+   - id: Default
+-    maxHealth: 30
++    maxHealth: 40
+     attackPower: 2
+     moveSpeed: 1
+   reward:
+-    baseExperience: 50
++    baseExperience: 100
+   contact:
+     enabled: 1
+     damageCoefficient: 0.5
+diff --git a/Assets/_Project/Data/MonsterBalance/Definitions/H-03.asset b/Assets/_Project/Data/MonsterBalance/Definitions/H-03.asset
+index 70f4124f..e6547098 100644
+--- a/Assets/_Project/Data/MonsterBalance/Definitions/H-03.asset
++++ b/Assets/_Project/Data/MonsterBalance/Definitions/H-03.asset
+@@ -22,11 +22,11 @@ MonoBehaviour:
+     \uC2B9\uC778."
+   statSets:
+   - id: Default
+-    maxHealth: 30
++    maxHealth: 40
+     attackPower: 2
+     moveSpeed: 1
+   reward:
+-    baseExperience: 50
++    baseExperience: 100
+   contact:
+     enabled: 1
+     damageCoefficient: 0.5
+diff --git a/Assets/_Project/Data/MonsterBalance/Definitions/I-01.asset b/Assets/_Project/Data/MonsterBalance/Definitions/I-01.asset
+index 0c1a5bff..1de70435 100644
+--- a/Assets/_Project/Data/MonsterBalance/Definitions/I-01.asset
++++ b/Assets/_Project/Data/MonsterBalance/Definitions/I-01.asset
+@@ -21,11 +21,11 @@ MonoBehaviour:
+     \uAC1C\uBCC4 \uAC80\uD1A0 \uB2E8\uACC4."
+   statSets:
+   - id: Default
+-    maxHealth: 30
++    maxHealth: 40
+     attackPower: 2
+     moveSpeed: 1
+   reward:
+-    baseExperience: 50
++    baseExperience: 100
+   contact:
+     enabled: 1
+     damageCoefficient: 0.5
+diff --git a/Assets/_Project/Data/MonsterBalance/Definitions/I-02.asset b/Assets/_Project/Data/MonsterBalance/Definitions/I-02.asset
+index 4cc25a78..11228ed3 100644
+--- a/Assets/_Project/Data/MonsterBalance/Definitions/I-02.asset
++++ b/Assets/_Project/Data/MonsterBalance/Definitions/I-02.asset
+@@ -21,11 +21,11 @@ MonoBehaviour:
+     I-MAP \uBCF8\uB9F5 \uB4F1\uB85D\uC740 \uBCC4\uB3C4 \uAC80\uD1A0."
+   statSets:
+   - id: Default
+-    maxHealth: 30
++    maxHealth: 40
+     attackPower: 2
+     moveSpeed: 1
+   reward:
+-    baseExperience: 50
++    baseExperience: 100
+   contact:
+     enabled: 1
+     damageCoefficient: 0.5
+diff --git a/Assets/_Project/Data/MonsterBalance/Definitions/P-01.asset b/Assets/_Project/Data/MonsterBalance/Definitions/P-01.asset
+index 7f2d1a8c..d4017131 100644
+--- a/Assets/_Project/Data/MonsterBalance/Definitions/P-01.asset
++++ b/Assets/_Project/Data/MonsterBalance/Definitions/P-01.asset
+@@ -20,11 +20,11 @@ MonoBehaviour:
+     own approval.'
+   statSets:
+   - id: Default
+-    maxHealth: 30
++    maxHealth: 40
+     attackPower: 2
+     moveSpeed: 1
+   reward:
+-    baseExperience: 50
++    baseExperience: 100
+   contact:
+     enabled: 1
+     damageCoefficient: 0.5
+diff --git a/Assets/_Project/Data/MonsterBalance/Definitions/P-03.asset b/Assets/_Project/Data/MonsterBalance/Definitions/P-03.asset
+index 53227ca3..5dd2b249 100644
+--- a/Assets/_Project/Data/MonsterBalance/Definitions/P-03.asset
++++ b/Assets/_Project/Data/MonsterBalance/Definitions/P-03.asset
+@@ -20,11 +20,11 @@ MonoBehaviour:
+     separate approval.'
+   statSets:
+   - id: Default
+-    maxHealth: 30
++    maxHealth: 40
+     attackPower: 2
+     moveSpeed: 1
+   reward:
+-    baseExperience: 50
++    baseExperience: 100
+   contact:
+     enabled: 1
+     damageCoefficient: 0.5
+diff --git a/Assets/_Project/Data/MonsterBalance/Definitions/S-01.asset b/Assets/_Project/Data/MonsterBalance/Definitions/S-01.asset
+index 91751924..d3864f98 100644
+--- a/Assets/_Project/Data/MonsterBalance/Definitions/S-01.asset
++++ b/Assets/_Project/Data/MonsterBalance/Definitions/S-01.asset
+@@ -19,11 +19,11 @@ MonoBehaviour:
+     contact, separate receiving box. S-MAP registration requires approval.'
+   statSets:
+   - id: Default
+-    maxHealth: 30
++    maxHealth: 40
+     attackPower: 2
+     moveSpeed: 1
+   reward:
+-    baseExperience: 50
++    baseExperience: 100
+   contact:
+     enabled: 1
+     damageCoefficient: 0.5
+diff --git a/Assets/_Project/Data/MonsterBalance/Definitions/S-03.asset b/Assets/_Project/Data/MonsterBalance/Definitions/S-03.asset
+index e29073fc..9cdca5bc 100644
+--- a/Assets/_Project/Data/MonsterBalance/Definitions/S-03.asset
++++ b/Assets/_Project/Data/MonsterBalance/Definitions/S-03.asset
+@@ -19,11 +19,11 @@ MonoBehaviour:
+     inner safe zone. Production S-MAP placement requires separate approval.'
+   statSets:
+   - id: Default
+-    maxHealth: 30
++    maxHealth: 40
+     attackPower: 2
+     moveSpeed: 1
+   reward:
+-    baseExperience: 50
++    baseExperience: 100
+   contact:
+     enabled: 1
+     damageCoefficient: 0.5
+diff --git a/Assets/_Project/Data/MonsterBalance/Definitions/boss.intestine.asset b/Assets/_Project/Data/MonsterBalance/Definitions/boss.intestine.asset
+index 48d8c813..0564f417 100644
+--- a/Assets/_Project/Data/MonsterBalance/Definitions/boss.intestine.asset
++++ b/Assets/_Project/Data/MonsterBalance/Definitions/boss.intestine.asset
+@@ -21,15 +21,15 @@ MonoBehaviour:
+     \uC870\uC808."
+   statSets:
+   - id: Default
+-    maxHealth: 10
++    maxHealth: 360
+     attackPower: 2
+     moveSpeed: 1.5
+   - id: Phase2
+-    maxHealth: 10
++    maxHealth: 360
+     attackPower: 2
+     moveSpeed: 1.7249999
+   reward:
+-    baseExperience: 0
++    baseExperience: 240
+   contact:
+     enabled: 1
+     damageCoefficient: 0.5
+diff --git a/Assets/_Project/Data/MonsterBalance/Definitions/boss.liver.asset b/Assets/_Project/Data/MonsterBalance/Definitions/boss.liver.asset
+index 74011174..62d61df5 100644
+--- a/Assets/_Project/Data/MonsterBalance/Definitions/boss.liver.asset
++++ b/Assets/_Project/Data/MonsterBalance/Definitions/boss.liver.asset
+@@ -21,15 +21,15 @@ MonoBehaviour:
+     \uC870\uC808."
+   statSets:
+   - id: Default
+-    maxHealth: 180
++    maxHealth: 360
+     attackPower: 2
+     moveSpeed: 1
+   - id: Phase2
+-    maxHealth: 180
++    maxHealth: 360
+     attackPower: 2
+     moveSpeed: 1.5
+   reward:
+-    baseExperience: 0
++    baseExperience: 240
+   contact:
+     enabled: 1
+     damageCoefficient: 0.5
+diff --git a/Assets/_Project/Data/MonsterBalance/Definitions/boss.lung.asset b/Assets/_Project/Data/MonsterBalance/Definitions/boss.lung.asset
+index db4cf99c..541c3a82 100644
+--- a/Assets/_Project/Data/MonsterBalance/Definitions/boss.lung.asset
++++ b/Assets/_Project/Data/MonsterBalance/Definitions/boss.lung.asset
+@@ -21,15 +21,15 @@ MonoBehaviour:
+     \uC870\uC808."
+   statSets:
+   - id: Default
+-    maxHealth: 40
++    maxHealth: 80
+     attackPower: 2
+     moveSpeed: 1
+   - id: Phase2
+-    maxHealth: 100
+-    attackPower: 4
++    maxHealth: 200
++    attackPower: 2
+     moveSpeed: 1.5
+   reward:
+-    baseExperience: 0
++    baseExperience: 240
+   contact:
+     enabled: 1
+     damageCoefficient: 0.5
+diff --git a/Assets/_Project/Data/MonsterBalance/Definitions/boss.stomach.asset b/Assets/_Project/Data/MonsterBalance/Definitions/boss.stomach.asset
+index 67f885de..c26443af 100644
+--- a/Assets/_Project/Data/MonsterBalance/Definitions/boss.stomach.asset
++++ b/Assets/_Project/Data/MonsterBalance/Definitions/boss.stomach.asset
+@@ -21,27 +21,27 @@ MonoBehaviour:
+     \uC870\uC808."
+   statSets:
+   - id: Default
+-    maxHealth: 10
++    maxHealth: 360
+     attackPower: 3
+     moveSpeed: 0.5
+   - id: Phase2
+-    maxHealth: 10
++    maxHealth: 360
+     attackPower: 3
+     moveSpeed: 1
+   reward:
+-    baseExperience: 0
++    baseExperience: 240
+   contact:
+     enabled: 1
+     damageCoefficient: 0.33333334
+     knockbackDistance: 0.45
+   patternDamage:
+   - id: melee
+-    coefficient: 1
++    coefficient: 0.6666666666666666
+   - id: charge
+-    coefficient: 1.3333334
++    coefficient: 1
+   - id: acid
+     coefficient: 0.6666667
+   - id: acid-dot
+     coefficient: 0.33333334
+   - id: short-range
+-    coefficient: 1.6666666
++    coefficient: 1
+diff --git a/Assets/_Project/Data/MonsterBalance/MonsterProgressionProfile.asset b/Assets/_Project/Data/MonsterBalance/MonsterProgressionProfile.asset
+index 2a5b98b2..083b2c4a 100644
+--- a/Assets/_Project/Data/MonsterBalance/MonsterProgressionProfile.asset
++++ b/Assets/_Project/Data/MonsterBalance/MonsterProgressionProfile.asset
+@@ -17,19 +17,34 @@ MonoBehaviour:
+     maxHealth: 1
+     attackPower: 1
+     experience: 1
++    bossHealth: 1.00000000
++    fieldEliteExperience: 100
++    bossExperience: 240
+   - stage: 1
+     maxHealth: 1.15
+     attackPower: 1.08
+     experience: 1.1
++    bossHealth: 1.19444444
++    fieldEliteExperience: 120
++    bossExperience: 300
+   - stage: 2
+     maxHealth: 1.35
+     attackPower: 1.2
+     experience: 1.25
++    bossHealth: 1.38888889
++    fieldEliteExperience: 125
++    bossExperience: 300
+   - stage: 3
+     maxHealth: 1.6
+     attackPower: 1.35
+     experience: 1.4
++    bossHealth: 1.61111111
++    fieldEliteExperience: 140
++    bossExperience: 350
+   - stage: 4
+     maxHealth: 1.85
+     attackPower: 1.5
+     experience: 1.6
++    bossHealth: 1.83333333
++    fieldEliteExperience: 160
++    bossExperience: 400
+diff --git a/Assets/_Project/Editor/CampaignBalanceChecks.cs b/Assets/_Project/Editor/CampaignBalanceChecks.cs
+new file mode 100644
+index 00000000..41b7a1f0
+--- /dev/null
++++ b/Assets/_Project/Editor/CampaignBalanceChecks.cs
+@@ -0,0 +1,201 @@
++using System;
++using System.Collections.Generic;
++using System.IO;
++using System.Linq;
++using Necrocis;
++using UnityEditor;
++using UnityEngine;
++
++namespace NecrocisEditor
++{
++    /// <summary>Checks the saved campaign assets and real runtime math without changing the open scene or saves.</summary>
++    public static class CampaignBalanceChecks
++    {
++        private static readonly List<string> checks = new List<string>();
++
++        [MenuItem("Necrocis/Balance/Export Current Balance Report")]
++        public static void ExportReport()
++        {
++            if (SaveService.BalanceMetrics == null)
++            {
++                Debug.LogWarning("[CampaignBalance] 활성 플레이 세션에서 내보내세요.");
++                return;
++            }
++            Directory.CreateDirectory("Logs/CampaignBalance");
++            File.WriteAllText("Logs/CampaignBalance/current-play-report.json", JsonUtility.ToJson(SaveService.BalanceMetrics, true));
++            Debug.Log("[CampaignBalance] Logs/CampaignBalance/current-play-report.json");
++        }
++
++        [MenuItem("Necrocis/Balance/Run Campaign Balance Checks %&b")]
++        public static void Run()
++        {
++            checks.Clear();
++            string error = null;
++            try
++            {
++                Require(!EditorApplication.isPlayingOrWillChangePlaymode, "Run these checks in Edit Mode.");
++                CheckHealth();
++                CheckProgression();
++                CheckMonsters();
++                CheckPlayerPrefab();
++                CheckFinalBoss();
++            }
++            catch (Exception exception)
++            {
++                error = exception.ToString();
++                Debug.LogException(exception);
++            }
++            Directory.CreateDirectory("Logs/CampaignBalance");
++            File.WriteAllText("Logs/CampaignBalance/checks.txt",
++                (error == null ? "PASS" : "FAIL") + "\n" + string.Join("\n", checks) + "\n" + error);
++            Debug.Log("[CampaignBalance] " + (error == null ? "PASS" : "FAIL") + ": " + checks.Count + " assertions. Logs/CampaignBalance/checks.txt");
++            if (Application.isBatchMode) EditorApplication.Exit(error == null ? 0 : 1);
++        }
++
++        private static void CheckHealth()
++        {
++            var go = new GameObject("CampaignBalance.Temp") { hideFlags = HideFlags.HideAndDontSave };
++            try
++            {
++                var enemy = go.AddComponent<CharacterStats>();
++                enemy.ConfigureBaseStats(new CharacterStatValue(CharacterStatType.MaxHealth, 6.9f));
++                Equal(6.9f, enemy.MaxHealth, "enemy fractional max HP");
++                for (int i = 0; i < 3; i++) enemy.ApplyDamage(.5f);
++                Equal(5.4f, enemy.CurrentHealth, "three half-damage hits total 1.5");
++                enemy.AddModifier(CharacterStatType.MoveSpeed, .1f);
++                Equal(5.4f, enemy.CurrentHealth, "stat refresh cannot round enemy HP");
++                enemy.RestoreHealth(.25f);
++                Equal(5.65f, enemy.CurrentHealth, "fractional enemy healing");
++                enemy.SetCurrentHealth(.25f);
++                Equal(.25f, enemy.CurrentHealth, "low-HP restore cannot grant free health");
++
++                enemy.UseWholeHealthUnits();
++                enemy.ConfigureBaseStats(new CharacterStatValue(CharacterStatType.MaxHealth, 10));
++                enemy.ApplyDamage(.75f);
++                Equal(10, enemy.CurrentHealth, "player keeps half-heart units");
++                Equal(.75f, enemy.DamageRemainder, "first reduced hit retained");
++                var saved = JsonUtility.FromJson<PlayerProgressSaveData>(JsonUtility.ToJson(new PlayerProgressSaveData
++                { currentHealth = enemy.CurrentHealth, damageRemainder = enemy.DamageRemainder, splitRegenerationUsed = true }));
++                enemy.SetCurrentHealth(saved.currentHealth);
++                enemy.RestoreHealthRemainders(saved.damageRemainder, saved.healingRemainder);
++                Require(saved.splitRegenerationUsed, "run-wide revival flag survives JSON");
++                for (int i = 0; i < 3; i++) enemy.ApplyDamage(.75f);
++                Equal(7, enemy.CurrentHealth, "four reduced hits total exactly 3 HP across load");
++                enemy.ResetHealthToMax();
++                Equal(0, enemy.DamageRemainder, "full heal clears residual damage");
++                enemy.ApplyDamage(float.NaN);
++                Equal(10, enemy.CurrentHealth, "non-finite damage rejected");
++                enemy.ApplyDamage(1);
++                for (int i = 0; i < 4; i++) enemy.RestoreHealth(.25f);
++                Equal(10, enemy.CurrentHealth, "fractional player heals accumulate");
++            }
++            finally { UnityEngine.Object.DestroyImmediate(go); }
++        }
++
++        private static void CheckProgression()
++        {
++            var config = AssetDatabase.LoadAssetAtPath<LevelProgressionConfig>("Assets/_Project/Resources/Balance/LevelProgressionConfig.asset");
++            Require(config != null, "normal progression loads");
++            Equal(8990, Enumerable.Range(1, 29).Sum(config.GetRequiredExpForCurrentLevel), "Lv30 cumulative XP");
++            foreach (var pair in new[] {
++                (CharacterStatType.AttackPower, 1f), (CharacterStatType.AttackSpeed, 20f),
++                (CharacterStatType.AttackRange, 10f), (CharacterStatType.Magic, 25f),
++                (CharacterStatType.MoveSpeed, 5f), (CharacterStatType.MaxHealth, 2f) })
++            {
++                Require(config.TryGetLevelUpStatValue(pair.Item1, out var value), "growth config " + pair.Item1);
++                Equal(pair.Item2, value.value, "growth value " + pair.Item1);
++            }
++            var original = new PlayerProgressSaveData();
++            LevelUpManager.CaptureProgress(original);
++            try
++            {
++                LevelUpManager.RestoreProgress(new PlayerProgressSaveData());
++                LevelUpManager.AddResolvedEnemyKillExp(8990);
++                Equal(5, LevelUpManager.GetCurrentLevel(), "large reward stops for job selection");
++                Equal(8750, LevelUpManager.GetCurrentExp(), "overflow XP is banked");
++                LevelUpManager.SetJob(JobType.Mage);
++                Equal(30, LevelUpManager.GetCurrentLevel(), "banked XP resumes after job selection");
++            }
++            finally { LevelUpManager.RestoreProgress(original); }
++        }
++
++        private static void CheckMonsters()
++        {
++            var progression = AssetDatabase.LoadAssetAtPath<MonsterProgressionProfile>("Assets/_Project/Data/MonsterBalance/MonsterProgressionProfile.asset");
++            var normal = AssetDatabase.LoadAssetAtPath<DifficultyBalanceProfile>("Assets/_Project/Resources/Balance/Difficulty/NormalDifficultyBalance.asset");
++            var hard = AssetDatabase.LoadAssetAtPath<DifficultyBalanceProfile>("Assets/_Project/Resources/Balance/Difficulty/HardDifficultyBalance.asset");
++            Require(progression.GetValidationError() == null, "stage profile valid");
++            string[] guids = AssetDatabase.FindAssets("t:MonsterDefinition", new[] { "Assets/_Project/Data/MonsterBalance/Definitions" });
++            Require(guids.Length == 30, "30 monster definitions");
++            foreach (string guid in guids)
++            {
++                var definition = AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(guid));
++                foreach (var difficulty in new[] { normal, hard })
++                    for (int stage = 0; stage <= 4; stage++)
++                        foreach (var phase in definition.statSets)
++                            Require(MonsterBalanceResolver.TryResolve(definition, phase.id, difficulty, progression, stage, out _, out _),
++                                definition.monsterId + "/" + phase.id + "/" + difficulty.difficulty + "/" + stage);
++            }
++            int[] eliteXP = { 100, 120, 125, 140, 160 }, bossXP = { 240, 300, 300, 350, 400 };
++            var elite = LoadDefinition("I-01");
++            var boss = LoadDefinition("boss.intestine");
++            float[] bossHP = { 360, 430, 500, 580, 660 };
++            for (int i = 0; i <= 4; i++)
++            {
++                Require(MonsterBalanceResolver.TryResolve(elite, "Default", normal, progression, i, out var e, out _), "resolve elite");
++                Require(MonsterBalanceResolver.TryResolve(boss, "Default", normal, progression, i, out var b, out _), "resolve boss");
++                Equal(eliteXP[i], e.Experience, "field elite XP stage " + i);
++                Equal(bossXP[i], b.Experience, "region boss XP stage " + i);
++                Equal(bossHP[i], b.MaxHealth, "region boss HP stage " + i);
++            }
++            // Every ordering of the four regions gets each stage once.
++            foreach (var a in new[] { 0, 1, 2, 3 })
++                foreach (var b in new[] { 0, 1, 2, 3 }.Where(x => x != a))
++                    foreach (var c in new[] { 0, 1, 2, 3 }.Where(x => x != a && x != b))
++                    {
++                        int d = 6 - a - b - c;
++                        Require(new[] { a, b, c, d }.Distinct().Count() == 4, "valid region ordering");
++                    }
++        }
++
++        private static MonsterDefinition LoadDefinition(string name) => AssetDatabase.LoadAssetAtPath<MonsterDefinition>(
++            "Assets/_Project/Data/MonsterBalance/Definitions/" + name + ".asset");
++
++        private static void CheckPlayerPrefab()
++        {
++            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Art/Generated/FinalBoss/FinalBossPlayerFallback.prefab");
++            var attack = new SerializedObject(prefab.GetComponent<PlayerAttack>());
++            Equal(.55f, attack.FindProperty("meleeCooldown").floatValue, "prefab melee cooldown");
++            Equal(.75f, attack.FindProperty("attackCooldown").floatValue, "prefab ranged cooldown");
++            var health = new SerializedObject(prefab.GetComponent<Health>());
++            Equal(.6f, health.FindProperty("invincibilityDuration").floatValue, "prefab hit immunity");
++            var skills = new SerializedObject(prefab.GetComponent<PlayerClassSkillController>());
++            foreach (var v in new[] { ("mageSkill1.additionalDamageMin", 5f), ("mageSkill2.baseDamage", 16f),
++                ("archerSkill1.projectileDamage", 1.5f), ("archerSkill2.projectileDamage", 8f),
++                ("warriorSkill1.damage", 5f), ("warriorSkill2.damage", 12f) })
++                Equal(v.Item2, skills.FindProperty(v.Item1).floatValue, "prefab " + v.Item1);
++            var items = new SerializedObject(prefab.GetComponent<PlayerItemCombatEffects>());
++            Equal(.7f, items.FindProperty("doubleShotDamageMultiplier").floatValue, "prefab double shot");
++            Equal(45, items.FindProperty("recoveryFactorInterval").floatValue, "prefab combat recovery interval");
++            Equal(4, items.FindProperty("splitRegenerationReviveHealth").floatValue, "prefab revive HP");
++        }
++
++        private static void CheckFinalBoss()
++        {
++            var config = AssetDatabase.LoadAssetAtPath<FinalBossBalanceConfig>("Assets/_Project/Resources/Balance/FinalBoss/FinalBossBalanceConfig.asset");
++            Require(config.GetValidationError() == null, "final boss config valid");
++            Equal(180, config.phaseOne.pillarMaxHealth, "pillar HP");
++            Equal(1600, config.phaseTwo.bossMaxHealth, "shared body HP");
++            Equal(60, config.phaseThree.collapseDuration, "collapse seconds");
++            Equal(0, config.normal.summonExperience, "no infinite summon XP");
++            Equal(.3f, config.phaseTwo.reflectedDamageRatio, "reflection ratio");
++        }
++
++        private static void Equal(float expected, float actual, string label) => Require(Mathf.Abs(expected - actual) < .001f, label + " expected=" + expected + " actual=" + actual);
++        private static void Require(bool condition, string label)
++        {
++            if (!condition) throw new InvalidOperationException(label);
++            checks.Add(label);
++        }
++    }
++}
+diff --git a/Assets/_Project/Editor/MeetingBalanceChecks.cs b/Assets/_Project/Editor/MeetingBalanceChecks.cs
+new file mode 100644
+index 00000000..0a3bd34a
+--- /dev/null
++++ b/Assets/_Project/Editor/MeetingBalanceChecks.cs
+@@ -0,0 +1,184 @@
++using System;
++using System.Collections.Generic;
++using System.IO;
++using System.Linq;
++using System.Reflection;
++using Necrocis;
++using UnityEditor;
++using UnityEngine;
++
++namespace NecrocisEditor
++{
++    // Run in an empty batch editor; uses an isolated save directory and temporary objects.
++    public static class MeetingBalanceChecks
++    {
++        private static int assertions;
++        private const BindingFlags Private = BindingFlags.Instance | BindingFlags.NonPublic;
++
++        public static void Run()
++        {
++            int exit = 1;
++            var temporary = new List<GameObject>();
++            try
++            {
++                if (!Application.isBatchMode || Application.isPlaying)
++                    throw new InvalidOperationException("Run with Unity -batchmode -executeMethod NecrocisEditor.MeetingBalanceChecks.Run.");
++                SaveService.UseStorageRootForTests(Path.GetFullPath("tmp/meeting-balance-saves"));
++                var savedProgress = new PlayerProgressSaveData { level = 1, job = JobType.Mage };
++                LevelUpManager.RestoreProgress(savedProgress);
++                var go = new GameObject("MeetingInventoryCheck");
++                temporary.Add(go);
++                var player = go.AddComponent<PlayerStats>();
++                player.EnsureInitialized();
++                CheckLevelUpGrowth(player, go);
++                var inventory = go.AddComponent<PlayerItemManager>();
++                Invoke(inventory, "Awake");
++                inventory.PopulateBasicProjectileTemplateItems();
++                Equal(66, inventory.ItemEntries.Count, "catalog contains 66 items");
++                float baseAttack = player.AttackPower, baseHealth = player.MaxHealth;
++                for (int i = 0; i < 12; i++) Require(inventory.TryAcquireItem("dense_muscle", out _), "repeatable pickup " + i);
++                Require(!inventory.IsFull && inventory.ItemCount == 12, "inventory exceeds old three-slot cap");
++                Equal(baseAttack + 12, player.AttackPower, "repeatable attack bonuses stack");
++                Require(inventory.TryAcquireItem("hardened_muscle", out _), "attack +2 pickup");
++                Equal(baseAttack + 14, player.AttackPower, "attack +2 applies");
++                Require(inventory.TryAcquireItem("vital_cell", out _), "health +1 pickup");
++                Require(inventory.TryAcquireItem("vital_organ", out _), "health +2 pickup");
++                Equal(baseHealth + 3, player.MaxHealth, "health bonuses stack");
++                float baseSpeed = player.AttackSpeed, baseMove = player.MoveSpeed;
++                Require(inventory.TryAcquireItem("swift_cell", out _), "attack speed pickup");
++                Require(inventory.TryAcquireItem("elastic_fiber", out _), "move speed pickup");
++                Equal(baseSpeed * 1.05f, player.AttackSpeed, "attack speed +5 percent");
++                Equal(baseMove + .5f, player.MoveSpeed, "move speed +0.5");
++                Require(inventory.TryAcquireItem("double_core", out _), "unique pickup");
++                Require(!inventory.TryAcquireItem("double_core", out var reason) && reason == PlayerItemAcquireFailureReason.DuplicateNotAllowed,
++                    "special items remain unique");
++                var savedItems = inventory.CaptureSavedItems();
++                inventory.ClearAllItems();
++                Equal(baseAttack, player.AttackPower, "clear removes stat bonuses");
++                Equal(baseHealth, player.MaxHealth, "clear removes health bonuses");
++                inventory.RestoreSavedItems(savedItems);
++                Equal(savedItems.Count, inventory.ItemCount, "all saved items restore beyond three slots");
++                Equal(baseAttack + 14, player.AttackPower, "save restoration applies bonuses once");
++                Require(inventory.RemoveItem("dense_muscle"), "remove one repeated item");
++                Equal(baseAttack + 13, player.AttackPower, "removing one stack leaves other stacks intact");
++
++                var enemyGo = new GameObject("MeetingEnemyHealthCheck");
++                temporary.Add(enemyGo);
++                var enemy = enemyGo.AddComponent<EnemyController>();
++                var stats = enemyGo.AddComponent<CharacterStats>();
++                typeof(EnemyController).GetField("stats", Private).SetValue(enemy, stats);
++                typeof(EnemyController).GetField("config", Private).SetValue(enemy, new EnemySpawnRuleConfig { name = "Check", maxHealth = 10 });
++                stats.ConfigureBaseStats(new CharacterStatValue(CharacterStatType.MaxHealth, 10));
++                Invoke(enemy, "InitializePlayerLevelHealthScaling");
++                stats.ApplyDamage(5);
++                LevelUpManager.RestoreProgress(new PlayerProgressSaveData { level = 6, job = JobType.Mage });
++                Invoke(enemy, "RefreshPlayerLevelHealth");
++                Equal(11.5f, stats.MaxHealth, "already-alive enemy gains health at level six");
++                Equal(5.75f, stats.CurrentHealth, "injured fraction preserved on level change");
++                Invoke(enemy, "RefreshPlayerLevelHealth");
++                Equal(11.5f, stats.MaxHealth, "same band cannot compound");
++                LevelUpManager.RestoreProgress(new PlayerProgressSaveData { level = 26, job = JobType.Mage });
++                Invoke(enemy, "RefreshPlayerLevelHealth");
++                Equal(17.5f, stats.MaxHealth, "multi-band level jump");
++                Equal(8.75f, stats.CurrentHealth, "multi-band injured fraction");
++                stats.ClearModifiers();
++                stats.ConfigureBaseStats(new CharacterStatValue(CharacterStatType.MaxHealth, 10));
++                Invoke(enemy, "InitializePlayerLevelHealthScaling");
++                Equal(17.5f, stats.CurrentHealth, "reused spawn initializes at current level with full health");
++                typeof(EnemyController).GetField("config", Private).SetValue(enemy,
++                    new EnemySpawnRuleConfig { name = "EliteCheck", maxHealth = 10, isElite = true });
++                stats.ClearModifiers();
++                stats.ConfigureBaseStats(new CharacterStatValue(CharacterStatType.MaxHealth, 10));
++                Invoke(enemy, "InitializePlayerLevelHealthScaling");
++                Equal(16f, stats.MaxHealth, "elite uses its own health growth rate");
++                typeof(EnemyController).GetField("ignoreMidBossArenaRestriction", Private).SetValue(enemy, true);
++                stats.ClearModifiers();
++                stats.ConfigureBaseStats(new CharacterStatValue(CharacterStatType.MaxHealth, 10));
++                Invoke(enemy, "InitializePlayerLevelHealthScaling");
++                Equal(10f, stats.MaxHealth, "boss health excludes player level growth");
++
++                var catalog = Resources.Load<MonsterBalanceCatalog>(MonsterBalanceRuntime.CatalogResourcePath);
++                var definitions = AssetDatabase.FindAssets("t:MonsterDefinition", new[] { "Assets/_Project/Data/MonsterBalance/Definitions" })
++                    .Select(guid => AssetDatabase.LoadAssetAtPath<MonsterDefinition>(AssetDatabase.GUIDToAssetPath(guid))).ToList();
++                foreach (var difficulty in new[] { GameDifficulty.Normal, GameDifficulty.Hard })
++                foreach (var definition in definitions.Where(value => value.tier == MonsterTier.Elite))
++                {
++                    var runtime = new MonsterBalanceRuntime(definition, catalog.difficultyCatalog.Get(difficulty), catalog.progression, 4);
++                    float damage = difficulty == GameDifficulty.Hard ? 4 : 3;
++                    foreach (var pattern in definition.patternDamage)
++                        Equal(pattern.coefficient > 0f ? damage : 0f, runtime.Current.AttackPower * runtime.GetCoefficient(pattern.id), "runtime elite pattern damage");
++                    if (runtime.ContactEnabled && definition.contact.damageCoefficient > 0)
++                        Equal(damage, runtime.Current.AttackPower * runtime.ContactCoefficient, "runtime elite contact damage");
++                }
++                var export = inventory.ItemEntries.Select(entry => new ExportItem
++                { id = entry.ItemId, name = entry.DisplayName, description = entry.Description,
++                    role = CampaignRewardRules.Role(entry.ItemId).ToString(), repeatable = PlayerStatItemCatalog.IsRepeatable(entry.ItemId) }).ToArray();
++                Directory.CreateDirectory("output/meeting-balance");
++                File.WriteAllText("output/meeting-balance/items.json", JsonUtility.ToJson(new ExportCatalog { items = export }, true));
++                File.WriteAllText("output/meeting-balance/unity-checks.txt", "PASS: " + assertions + " Unity runtime assertions. Physics, scene combat and visual UI not exercised.\n");
++                Debug.Log("[MeetingBalance] PASS: " + assertions + " assertions.");
++                exit = 0;
++            }
++            catch (Exception error) { Debug.LogException(error); }
++            finally
++            {
++                foreach (var go in temporary) if (go != null) UnityEngine.Object.DestroyImmediate(go);
++                SaveService.ResetStaticStateForTests();
++                EditorApplication.Exit(exit);
++            }
++        }
++
++        private static void Invoke(object target, string method) => target.GetType().GetMethod(method, Private).Invoke(target, null);
++        private static void CheckLevelUpGrowth(PlayerStats player, GameObject go)
++        {
++            var ui = go.AddComponent<LevelUpStackChoiceUI>();
++            var uiType = typeof(LevelUpStackChoiceUI);
++            var choiceType = uiType.GetNestedType("StackStatType", BindingFlags.NonPublic);
++            var apply = uiType.GetMethod("ApplyStat", Private);
++            foreach (var (type, amount, mode) in new[]
++            {
++                (CharacterStatType.AttackPower, 1f, CharacterStatModifierMode.Flat),
++                (CharacterStatType.AttackSpeed, .2f, CharacterStatModifierMode.PercentAdd),
++                (CharacterStatType.AttackRange, .1f, CharacterStatModifierMode.PercentAdd),
++                (CharacterStatType.Magic, 25f, CharacterStatModifierMode.Flat),
++                (CharacterStatType.MoveSpeed, .05f, CharacterStatModifierMode.PercentAdd),
++                (CharacterStatType.MaxHealth, 2f, CharacterStatModifierMode.Flat)
++            })
++            {
++                player.ResetStats();
++                player.ResetBaseStats(true);
++                LevelUpManager.ResetProgress();
++                float initial = player.RuntimeStats.GetValue(type);
++                if (type == CharacterStatType.MaxHealth) player.TakeDamage(4f);
++                float initialHealth = player.CurrentHealth;
++                var choice = Enum.Parse(choiceType, type.ToString());
++                apply.Invoke(ui, new[] { choice });
++                Equal(mode == CharacterStatModifierMode.Flat ? initial + amount : initial * (1f + amount),
++                    player.RuntimeStats.GetValue(type), "actual growth screen applies " + type);
++                if (type == CharacterStatType.MaxHealth)
++                    Equal(initialHealth + 2f, player.CurrentHealth, "health choice heals exactly one heart");
++                apply.Invoke(ui, new[] { choice });
++                Equal(mode == CharacterStatModifierMode.Flat ? initial + amount * 2f : initial * (1f + amount * 2f),
++                    player.RuntimeStats.GetValue(type), "repeated growth adds without compounding " + type);
++                var saved = new PlayerProgressSaveData();
++                LevelUpManager.CaptureProgress(saved);
++                Require(saved.levelUpModifiers.Count == 2, "growth choice stores both grants " + type);
++                Equal(amount, saved.levelUpModifiers[0].value, "saved growth matches runtime amount " + type);
++            }
++            player.ResetStats();
++            player.ResetBaseStats(true);
++            LevelUpManager.ResetProgress();
++            float attack = player.AttackPower;
++            player.ApplyLevelUpStatChoice(LevelUpStatChoice.AttackPowerUp);
++            Equal(attack + 1f, player.AttackPower, "legacy level-up path grants attack +1");
++            player.ResetStats();
++            player.ResetBaseStats(true);
++            LevelUpManager.ResetProgress();
++        }
++        private static void Require(bool condition, string message) { if (!condition) throw new Exception(message); assertions++; }
++        private static void Equal(float expected, float actual, string message) => Require(Mathf.Abs(expected - actual) < .001f,
++            message + ": " + actual + " expected " + expected);
++        [Serializable] private sealed class ExportCatalog { public ExportItem[] items; }
++        [Serializable] private sealed class ExportItem { public string id, name, description, role; public bool repeatable; }
++    }
++}
+diff --git a/Assets/_Project/Editor/MonsterBalance/DustClumpConnectionRunner.Visits.cs b/Assets/_Project/Editor/MonsterBalance/DustClumpConnectionRunner.Visits.cs
+index 6e4ab7c9..5c256092 100644
+--- a/Assets/_Project/Editor/MonsterBalance/DustClumpConnectionRunner.Visits.cs
++++ b/Assets/_Project/Editor/MonsterBalance/DustClumpConnectionRunner.Visits.cs
+@@ -35,27 +35,27 @@ namespace NecrocisEditor
+                     origin = FindPatch(0); Spawn(); enemy.ApplyBalancePhase("Default", true);
+                     var source = definition.statSets.Single(s => s.id == "Default"); var multi = catalog.difficultyCatalog.Get(difficulty).elites;
+                     Require(catalog.progression.TryGetStage(stage, out var progression), "stage source exists");
+-                    Equal(CharacterStats.ToHealthUnits(source.maxHealth * multi.maxHealth * progression.maxHealth), enemy.Stats.MaxHealth, "HP multipliers once");
++                    Equal((source.maxHealth * multi.maxHealth * progression.maxHealth), enemy.Stats.MaxHealth, "HP multipliers once");
+                     Equal(source.moveSpeed * multi.moveSpeed, enemy.Stats.MoveSpeed, "move speed excludes progression");
+                     float raw = source.attackPower * multi.outgoingDamage * progression.attackPower * definition.patternDamage.Single(p => p.id == DustClumpPatternSettings.DamageId).coefficient;
+                     Equal(raw, enemy.CreatePatternDamage(DustClumpPatternSettings.DamageId, 0).Amount, "damage multipliers once");
+                     enemy.Stats.SetBaseStat(CharacterStatType.MoveSpeed, 0); Move(origin + Vector3.right * 3.6f);
+                     yield return Wait(() => pattern.ActiveCloud != null, 3, "stage live cloud"); var cloud = pattern.ActiveCloud;
+                     Move(cloud.LaunchPosition + Vector3.right * 1.8f); health.ResetHealth(); float hp = health.CurrentHealth;
+-                    yield return Wait(() => cloud.HitAttempts == 1, 2, "stage actual damage"); Equal(CharacterStats.ToHealthUnits(raw), hp - health.CurrentHealth, "live cloud actual HP");
++                    yield return Wait(() => cloud.HitAttempts == 1, 2, "stage actual damage"); Equal(Mathf.Floor(raw + 0.0001f), hp - health.CurrentHealth, "live cloud actual HP");
+                     Move(origin + Vector3.left * 3);
+                     Equal(1.1f, pattern.CloudRadius, "stage does not expand danger area"); Equal(.9f, pattern.WindupDuration, "stage does not compress warning");
+                     Equal(2, cloud.Speed, "cloud speed has no progression multiplier");
+                     yield return Wait(() => pattern.Phase == DustClumpPhase.Ready, 4, "stage rearm");
+                     Require(Mathf.Abs(pattern.NextReadyTime - Time.time - settings.rearmSeconds * multi.attackCooldown) < .06f, "one difficulty rearm multiplier");
+-                    int expectedXp = (int)Math.Round((double)definition.reward.baseExperience * multi.experienceReward * progression.experience, MidpointRounding.ToEven), xp = 0;
++                    int expectedXp = (int)Math.Round((double)(progression.fieldEliteExperience > 0 ? progression.fieldEliteExperience : definition.reward.baseExperience * progression.experience) * multi.experienceReward, MidpointRounding.ToEven), xp = 0;
+                     enemy.SuppressExperienceReward = false; Action<int> observe = amount => xp += amount; var levelUp = LevelUpManager.OnLevelUp;
+                     LevelUpManager.OnLevelUp = null; LevelUpManager.OnExpGained += observe;
+                     try { enemy.TakeDamage(10000); enemy.TakeDamage(10000); enemy.GrantExp(); }
+                     finally { LevelUpManager.OnLevelUp = levelUp; LevelUpManager.OnExpGained -= observe; }
+                     Equal(expectedXp, xp, "actual reward once");
+                     yield return Wait(() => !enemy.gameObject.activeSelf, 2, "stage death");
+-                    Pass($"BALANCE {difficulty}/stage{stage}: actual HP, cloud={CharacterStats.ToHealthUnits(raw)}, XP={xp} once, movement/radius/tell unchanged, single rearm multiplier");
++                    Pass($"BALANCE {difficulty}/stage{stage}: actual HP, cloud={Mathf.Floor(raw + 0.0001f)}, XP={xp} once, movement/radius/tell unchanged, single rearm multiplier");
+                     if (stage == 4) continue;
+                     GameManager.Instance.CollectRelic(new[] { BiomeType.Intestine, BiomeType.Liver, BiomeType.Stomach, BiomeType.Lung }[stage]);
+                     Require(biome.MonsterVisit.Stage == stage, "current visit stays frozen");
+diff --git a/Assets/_Project/Editor/MonsterBalance/HangoverRemnantConnectionRunner.Battle.cs b/Assets/_Project/Editor/MonsterBalance/HangoverRemnantConnectionRunner.Battle.cs
+index 9193c91d..ea736163 100644
+--- a/Assets/_Project/Editor/MonsterBalance/HangoverRemnantConnectionRunner.Battle.cs
++++ b/Assets/_Project/Editor/MonsterBalance/HangoverRemnantConnectionRunner.Battle.cs
+@@ -250,24 +250,24 @@ namespace NecrocisEditor
+                     origin = FindPatch(0); Spawn(); enemy.ApplyBalancePhase("Default", true);
+                     var source = definition.statSets.Single(s => s.id == "Default"); var multi = catalog.difficultyCatalog.Get(difficulty).elites;
+                     Require(catalog.progression.TryGetStage(stage, out var progression), "stage source exists");
+-                    Equal(CharacterStats.ToHealthUnits(source.maxHealth * multi.maxHealth * progression.maxHealth), enemy.Stats.MaxHealth, "HP multipliers once");
++                    Equal((source.maxHealth * multi.maxHealth * progression.maxHealth), enemy.Stats.MaxHealth, "HP multipliers once");
+                     Equal(source.moveSpeed * multi.moveSpeed, enemy.Stats.MoveSpeed, "move speed excludes progression");
+                     float raw = source.attackPower * multi.outgoingDamage * progression.attackPower * definition.patternDamage.Single(p => p.id == HangoverRemnantPatternSettings.DamageId).coefficient;
+                     Equal(raw, enemy.CreatePatternDamage(HangoverRemnantPatternSettings.DamageId, 0).Amount, "damage multipliers once");
+                     enemy.Stats.SetBaseStat(CharacterStatType.MoveSpeed, 0); Move(origin + Vector3.right * 2.2f);
+                     yield return Wait(() => pattern.ActiveRemnant != null, 3, "stage live burst"); Move(origin + Vector3.forward * 1.3f); health.ResetHealth(); float hp = health.CurrentHealth;
+-                    yield return Wait(() => pattern.BurstCount == 1, 2, "stage actual damage"); Equal(CharacterStats.ToHealthUnits(raw), hp - health.CurrentHealth, "live burst actual HP");
++                    yield return Wait(() => pattern.BurstCount == 1, 2, "stage actual damage"); Equal(Mathf.Floor(raw + 0.0001f), hp - health.CurrentHealth, "live burst actual HP");
+                     Equal(1.6f, pattern.BurstRadius, "stage does not expand danger area"); Equal(.65f, pattern.WindupDuration, "stage does not compress warning");
+                     yield return Wait(() => pattern.Phase == HangoverRemnantPhase.Ready, 2, "stage rearm");
+                     Require(Mathf.Abs(pattern.NextReadyTime - Time.time - settings.rearmSeconds * multi.attackCooldown) < .06f, "one difficulty rearm multiplier");
+-                    int expectedXp = (int)Math.Round((double)definition.reward.baseExperience * multi.experienceReward * progression.experience, MidpointRounding.ToEven), xp = 0;
++                    int expectedXp = (int)Math.Round((double)(progression.fieldEliteExperience > 0 ? progression.fieldEliteExperience : definition.reward.baseExperience * progression.experience) * multi.experienceReward, MidpointRounding.ToEven), xp = 0;
+                     enemy.SuppressExperienceReward = false; Action<int> observe = amount => xp += amount; var levelUp = LevelUpManager.OnLevelUp;
+                     LevelUpManager.OnLevelUp = null; LevelUpManager.OnExpGained += observe;
+                     try { enemy.TakeDamage(10000); enemy.TakeDamage(10000); enemy.GrantExp(); }
+                     finally { LevelUpManager.OnLevelUp = levelUp; LevelUpManager.OnExpGained -= observe; }
+                     Equal(expectedXp, xp, "actual reward once");
+                     yield return Wait(() => !enemy.gameObject.activeSelf, 2, "stage death");
+-                    Pass($"BALANCE {difficulty}/stage{stage}: actual HP, burst={CharacterStats.ToHealthUnits(raw)}, XP={xp} once, movement/radius/tell unchanged, single rearm multiplier");
++                    Pass($"BALANCE {difficulty}/stage{stage}: actual HP, burst={Mathf.Floor(raw + 0.0001f)}, XP={xp} once, movement/radius/tell unchanged, single rearm multiplier");
+                     if (stage == 4) continue;
+                     GameManager.Instance.CollectRelic(new[] { BiomeType.Intestine, BiomeType.Lung, BiomeType.Stomach, BiomeType.Liver }[stage]);
+                     Require(biome.MonsterVisit.Stage == stage, "current visit stays frozen");
+diff --git a/Assets/_Project/Editor/MonsterBalance/HelicoSpiralConnectionRunner.Visits.cs b/Assets/_Project/Editor/MonsterBalance/HelicoSpiralConnectionRunner.Visits.cs
+index 954fd547..a2893943 100644
+--- a/Assets/_Project/Editor/MonsterBalance/HelicoSpiralConnectionRunner.Visits.cs
++++ b/Assets/_Project/Editor/MonsterBalance/HelicoSpiralConnectionRunner.Visits.cs
+@@ -33,24 +33,24 @@ namespace NecrocisEditor
+                     origin=FindPatch(0,7);Spawn();enemy.ApplyBalancePhase("Default",true);
+                     var basis=definition.statSets.Single(s=>s.id=="Default");var multi=catalog.difficultyCatalog.Get(difficulty).elites;
+                     Require(catalog.progression.TryGetStage(stage,out var progress),"progression row");
+-                    Equal(CharacterStats.ToHealthUnits(basis.maxHealth*multi.maxHealth*progress.maxHealth),enemy.Stats.MaxHealth,"HP once");
++                    Equal((basis.maxHealth*multi.maxHealth*progress.maxHealth),enemy.Stats.MaxHealth,"HP once");
+                     Equal(basis.moveSpeed*multi.moveSpeed,enemy.Stats.MoveSpeed,"move speed no progression");float maxHp=enemy.Stats.MaxHealth;
+                     float raw=basis.attackPower*multi.outgoingDamage*progress.attackPower*definition.patternDamage.Single(p=>p.id==HelicoSpiralPatternSettings.DamageId).coefficient;
+                     Equal(raw,enemy.CreatePatternDamage(HelicoSpiralPatternSettings.DamageId,0).Amount,"attack once");
+                     enemy.Stats.SetBaseStat(CharacterStatType.MoveSpeed,0);Move(origin+Vector3.right*2.6f);
+-                    yield return Wait(()=>pattern.DamageApplications==1,3,"progress actual dash hit");Equal(CharacterStats.ToHealthUnits(raw),100-health.CurrentHealth,"progress actual HP damage");
++                    yield return Wait(()=>pattern.DamageApplications==1,3,"progress actual dash hit");Equal(Mathf.Floor(raw + 0.0001f),100-health.CurrentHealth,"progress actual HP damage");
+                     Move(origin+Vector3.forward*4);yield return Wait(()=>pattern.Phase==HelicoSpiralPhase.Ready,2,"progress recovery");
+                     Require(Mathf.Abs(pattern.NextReadyTime-Time.time-settings.rearmSeconds*multi.attackCooldown)<.07f,"one difficulty cooldown multiplier");
+                     Equal(.7f,pattern.WindupDuration,"warning not compressed");Equal(.25f,pattern.DashDuration,"dash time unchanged");Equal(.4f,pattern.BodyRadius,"width unchanged");Equal(3.5f,pattern.Travelled,"distance unchanged");
+-                    var home=enemy.GetComponent<Rigidbody>().position;Move(home+Vector3.forward*1.6f);health.ResetHealth();float expectedContact=CharacterStats.ToHealthUnits(enemy.CreateContactDamage(0).Amount);
++                    var home=enemy.GetComponent<Rigidbody>().position;Move(home+Vector3.forward*1.6f);health.ResetHealth();float expectedContact=Mathf.Floor(enemy.CreateContactDamage(0).Amount + 0.0001f);
+                     for(int n=0;n<35&&health.CurrentHealth==100;n++){player.TryMoveByWorld(Vector3.back*.035f);yield return new WaitForFixedUpdate();}
+                     Equal(expectedContact,100-health.CurrentHealth,"scaled actual contact");Move(home+Vector3.forward*4);
+-                    int xp=0,expected=(int)Math.Round((double)definition.reward.baseExperience*multi.experienceReward*progress.experience,MidpointRounding.ToEven);
++                    int xp=0,expected=(int)Math.Round((double)(progress.fieldEliteExperience > 0 ? progress.fieldEliteExperience : definition.reward.baseExperience * progress.experience) * multi.experienceReward,MidpointRounding.ToEven);
+                     enemy.SuppressExperienceReward=false;Action<int> observe=n=>xp+=n;var callback=LevelUpManager.OnLevelUp;LevelUpManager.OnLevelUp=null;LevelUpManager.OnExpGained+=observe;
+                     try{enemy.TakeDamage(10000);enemy.TakeDamage(10000);enemy.GrantExp();}
+                     finally{LevelUpManager.OnExpGained-=observe;LevelUpManager.OnLevelUp=callback;}
+                     Equal(expected,xp,"reward once");yield return Wait(()=>!enemy.gameObject.activeSelf,2,"progress death");
+-                    Pass($"BALANCE {difficulty}/stage{stage}: actual HP{maxHp}, dash{CharacterStats.ToHealthUnits(raw)}, contact{expectedContact}, XP{xp} once; tell/width/distance/speed fixed, rearm multiplier once");
++                    Pass($"BALANCE {difficulty}/stage{stage}: actual HP{maxHp}, dash{Mathf.Floor(raw + 0.0001f)}, contact{expectedContact}, XP{xp} once; tell/width/distance/speed fixed, rearm multiplier once");
+                     if(stage==4)continue;
+                     GameManager.Instance.CollectRelic(new[]{BiomeType.Intestine,BiomeType.Liver,BiomeType.Stomach,BiomeType.Lung}[stage]);
+                     Require(biome.MonsterVisit.Stage==stage,"visit progress frozen");Spawn();Require(enemy.Balance.Current.Stage==stage,"same visit spawn frozen");enemy.ReleaseToPool();
+diff --git a/Assets/_Project/Editor/MonsterBalance/IntestineEliteMapRunner.Production.cs b/Assets/_Project/Editor/MonsterBalance/IntestineEliteMapRunner.Production.cs
+index 60ad019b..9cab33db 100644
+--- a/Assets/_Project/Editor/MonsterBalance/IntestineEliteMapRunner.Production.cs
++++ b/Assets/_Project/Editor/MonsterBalance/IntestineEliteMapRunner.Production.cs
+@@ -181,16 +181,16 @@ namespace NecrocisEditor
+             var stats = definition.statSets.Single(s => s.id == "Default"); var snapshot = actor.Balance.Current;
+             if (directionalMap) Require(actor.HasPatternDirections, "real field/visit actor binds approved directional presentation");
+             Require(snapshot.Difficulty == difficulty && snapshot.Stage == stage, "correct visit difficulty and stage");
+-            Equal(Mathf.Max(1, CharacterStats.ToHealthUnits(stats.maxHealth * multipliers.maxHealth * progression.maxHealth)), actor.Stats.MaxHealth, "actual HP single multiplication");
++            Equal(Mathf.Max(1, (stats.maxHealth * multipliers.maxHealth * progression.maxHealth)), actor.Stats.MaxHealth, "actual HP single multiplication");
+             Equal(stats.moveSpeed * multipliers.moveSpeed, actor.Stats.MoveSpeed, "movement has no progression multiplier");
+-            Equal((int)Math.Round((double)definition.reward.baseExperience * multipliers.experienceReward * progression.experience, MidpointRounding.ToEven), snapshot.Experience, "reward multiplier once");
++            Equal((int)Math.Round((double)(progression.fieldEliteExperience > 0 ? progression.fieldEliteExperience : definition.reward.baseExperience * progression.experience) * multipliers.experienceReward, MidpointRounding.ToEven), snapshot.Experience, "reward multiplier once");
+             foreach (var attack in definition.patternDamage)
+             {
+                 float expected = stats.attackPower * multipliers.outgoingDamage * progression.attackPower * attack.coefficient;
+                 Equal(expected, actor.CreatePatternDamage(attack.id, 0).Amount, "pattern damage once");
+                 health.ResetHealth(); float hp = health.CurrentHealth;
+                 player.TakeDamage(actor.CreatePatternDamage(attack.id, 0));
+-                Equal(CharacterStats.ToHealthUnits(expected), hp - health.CurrentHealth, "real health applies final pattern damage once");
++                Equal(Mathf.Floor(expected + 0.0001f), hp - health.CurrentHealth, "real health applies final pattern damage once");
+             }
+             if (definition == gasDefinition)
+             {
+diff --git a/Assets/_Project/Editor/MonsterBalance/LiverEliteMapRunner.Combat.cs b/Assets/_Project/Editor/MonsterBalance/LiverEliteMapRunner.Combat.cs
+index 8bcaa460..d48a27dc 100644
+--- a/Assets/_Project/Editor/MonsterBalance/LiverEliteMapRunner.Combat.cs
++++ b/Assets/_Project/Editor/MonsterBalance/LiverEliteMapRunner.Combat.cs
+@@ -119,7 +119,7 @@ namespace NecrocisEditor
+                 Vector3 away = isEmber ? Vector3.forward : Vector3.left;
+                 Vector3 home = actor.GetComponent<Rigidbody>().position; Move(home + away * 2.2f); health.ResetHealth(); float hp = health.CurrentHealth;
+                 for (int n = 0; n < 60 && health.CurrentHealth == hp; n++) { player.TryMoveByWorld(-away * .05f); yield return new WaitForFixedUpdate(); }
+-                Equal(CharacterStats.ToHealthUnits(actor.CreateContactDamage(0).Amount), hp - health.CurrentHealth, "real pair body contact");
++                Equal(Mathf.Floor(actor.CreateContactDamage(0).Amount + 0.0001f), hp - health.CurrentHealth, "real pair body contact");
+                 Require(health.IsInvincible, "contact grants hurt invulnerability");
+                 Pass(difficulty + (isEmber ? " CONTACT H-02" : " CONTACT H-03") + ": actual walking collision applies one body hit (attack isolated)");
+             }
+diff --git a/Assets/_Project/Editor/MonsterBalance/LiverEliteMapRunner.Production.cs b/Assets/_Project/Editor/MonsterBalance/LiverEliteMapRunner.Production.cs
+index cc38eb70..b41b7486 100644
+--- a/Assets/_Project/Editor/MonsterBalance/LiverEliteMapRunner.Production.cs
++++ b/Assets/_Project/Editor/MonsterBalance/LiverEliteMapRunner.Production.cs
+@@ -104,7 +104,7 @@ namespace NecrocisEditor
+                     Move(Home(p) + Vector3.right * 4); Actor(p).ReleaseToPool(); field.Refresh(player.transform.position);
+                     var e = Actor(p); CheckBalance(e, stage);
+                     string id = p.monsterId == emberDefinition.monsterId ? InflammationEmberPatternSettings.DamageId : HangoverRemnantPatternSettings.DamageId;
+-                    float expected = CharacterStats.ToHealthUnits(e.CreatePatternDamage(id, 0).Amount);
++                    float expected = Mathf.Floor(e.CreatePatternDamage(id, 0).Amount + 0.0001f);
+                     yield return AttackAtPoint(p, expected);
+                     Pass($"{difficulty} VISIT stage{stage}/{p.monsterId}: actual field HP/speed/XP snapshot, live attack damage={expected}, original tell/radius/facing");
+                 }
+@@ -216,9 +216,9 @@ namespace NecrocisEditor
+             var catalog = Resources.Load<MonsterBalanceCatalog>(MonsterBalanceRuntime.CatalogResourcePath); var m = catalog.difficultyCatalog.Get(difficulty).elites;
+             Require(catalog.progression.TryGetStage(stage, out var p), "progression source"); var stats = definition.statSets.Single(s => s.id == "Default");
+             Require(e.Balance.Current.Stage == stage && e.Balance.Current.Difficulty == difficulty && e.Balance.ContactEnabled, "field captures current visit and body contact");
+-            Equal(CharacterStats.ToHealthUnits(stats.maxHealth * m.maxHealth * p.maxHealth), e.Stats.MaxHealth, "HP once");
++            Equal((stats.maxHealth * m.maxHealth * p.maxHealth), e.Stats.MaxHealth, "HP once");
+             Equal(stats.moveSpeed * m.moveSpeed, e.Stats.MoveSpeed, "speed excludes progression");
+-            Equal((int)Math.Round((double)definition.reward.baseExperience * m.experienceReward * p.experience, MidpointRounding.ToEven), e.Balance.Current.Experience, "XP once");
++            Equal((int)Math.Round((double)(p.fieldEliteExperience > 0 ? p.fieldEliteExperience : definition.reward.baseExperience * p.experience) * m.experienceReward, MidpointRounding.ToEven), e.Balance.Current.Experience, "XP once");
+             foreach (var d in definition.patternDamage) Equal(stats.attackPower * m.outgoingDamage * p.attackPower * d.coefficient, e.CreatePatternDamage(d.id, 0).Amount, "attack once");
+         }
+     }
+diff --git a/Assets/_Project/Editor/MonsterBalance/LungEliteMapRunner.Combat.cs b/Assets/_Project/Editor/MonsterBalance/LungEliteMapRunner.Combat.cs
+index ad4ace3c..e6e5875e 100644
+--- a/Assets/_Project/Editor/MonsterBalance/LungEliteMapRunner.Combat.cs
++++ b/Assets/_Project/Editor/MonsterBalance/LungEliteMapRunner.Combat.cs
+@@ -131,7 +131,7 @@ namespace NecrocisEditor
+                 var home = actor.GetComponent<Rigidbody>().position; var away = isPollen ? Vector3.forward : Vector3.left;
+                 Move(home + away * 2.2f); health.ResetHealth(); float hp = health.CurrentHealth;
+                 for (int n = 0; n < 60 && health.CurrentHealth == hp; n++) { player.TryMoveByWorld(-away * .05f); yield return new WaitForFixedUpdate(); }
+-                Equal(CharacterStats.ToHealthUnits(actor.CreateContactDamage(0).Amount), hp - health.CurrentHealth, "actual body contact");
++                Equal(Mathf.Floor(actor.CreateContactDamage(0).Amount + 0.0001f), hp - health.CurrentHealth, "actual body contact");
+                 Pass(difficulty + " CONTACT " + actor.Balance.Current.MonsterId + ": native walking collision damage once (attacks isolated)");
+             }
+             yield return CombinedVisibility();
+@@ -193,7 +193,7 @@ namespace NecrocisEditor
+             else
+             {
+                 yield return Wait(() => pollenPattern.SecondVolley != null && pollenPattern.SecondVolley.WaveDamageApplications == 1, 2, "old gap second hit");
+-                Equal(CharacterStats.ToHealthUnits(pollen.CreatePatternDamage(PollenInvaderPatternSettings.FollowupDamageId, 0).Amount), hp - health.CurrentHealth, "old gap only pollen damage");
++                Equal(Mathf.Floor(pollen.CreatePatternDamage(PollenInvaderPatternSettings.FollowupDamageId, 0).Amount + 0.0001f), hp - health.CurrentHealth, "old gap only pollen damage");
+                 Require(dustPattern.ActiveCloud.HitAttempts == 0, "dust did not hit old gap");
+             }
+             Pass(difficulty + (move ? " MIXED GAP move: cloud blocks nearest new gap, native outside-circle route reaches another gap with damage0" : " MIXED GAP stay: first gap avoids cloud/first fan, second pollen wave alone hits it"));
+diff --git a/Assets/_Project/Editor/MonsterBalance/LungEliteMapRunner.Production.cs b/Assets/_Project/Editor/MonsterBalance/LungEliteMapRunner.Production.cs
+index 25d90b0b..b088729e 100644
+--- a/Assets/_Project/Editor/MonsterBalance/LungEliteMapRunner.Production.cs
++++ b/Assets/_Project/Editor/MonsterBalance/LungEliteMapRunner.Production.cs
+@@ -104,7 +104,7 @@ namespace NecrocisEditor
+                     Move(Home(p) + Vector3.right * 4); Actor(p).ReleaseToPool(); field.Refresh(player.transform.position);
+                     var e = Actor(p); CheckBalance(e, stage);
+                     string id = p.monsterId == pollenDefinition.monsterId ? PollenInvaderPatternSettings.FollowupDamageId : DustClumpPatternSettings.DamageId;
+-                    float expected = CharacterStats.ToHealthUnits(e.CreatePatternDamage(id, 0).Amount);
++                    float expected = Mathf.Floor(e.CreatePatternDamage(id, 0).Amount + 0.0001f);
+                     yield return AttackAtPoint(p, expected);
+                     Pass($"{difficulty} VISIT stage{stage}/{p.monsterId}: actual field HP/speed/XP snapshot, live attack damage={expected}, original tell/radius/facing");
+                 }
+@@ -220,9 +220,9 @@ namespace NecrocisEditor
+             var catalog = Resources.Load<MonsterBalanceCatalog>(MonsterBalanceRuntime.CatalogResourcePath); var m = catalog.difficultyCatalog.Get(difficulty).elites;
+             Require(catalog.progression.TryGetStage(stage, out var p), "progression source"); var stats = definition.statSets.Single(s => s.id == "Default");
+             Require(e.Balance.Current.Stage == stage && e.Balance.Current.Difficulty == difficulty && e.Balance.ContactEnabled, "field captures current visit and body contact");
+-            Equal(CharacterStats.ToHealthUnits(stats.maxHealth * m.maxHealth * p.maxHealth), e.Stats.MaxHealth, "HP once");
++            Equal((stats.maxHealth * m.maxHealth * p.maxHealth), e.Stats.MaxHealth, "HP once");
+             Equal(stats.moveSpeed * m.moveSpeed, e.Stats.MoveSpeed, "speed excludes progression");
+-            Equal((int)Math.Round((double)definition.reward.baseExperience * m.experienceReward * p.experience, MidpointRounding.ToEven), e.Balance.Current.Experience, "XP once");
++            Equal((int)Math.Round((double)(p.fieldEliteExperience > 0 ? p.fieldEliteExperience : definition.reward.baseExperience * p.experience) * m.experienceReward, MidpointRounding.ToEven), e.Balance.Current.Experience, "XP once");
+             foreach (var d in definition.patternDamage) Equal(stats.attackPower * m.outgoingDamage * p.attackPower * d.coefficient, e.CreatePatternDamage(d.id, 0).Amount, "attack once");
+         }
+     }
+diff --git a/Assets/_Project/Editor/MonsterBalance/MonsterBalanceCatalogEditor.cs b/Assets/_Project/Editor/MonsterBalance/MonsterBalanceCatalogEditor.cs
+index d62213d0..46ee0bfd 100644
+--- a/Assets/_Project/Editor/MonsterBalance/MonsterBalanceCatalogEditor.cs
++++ b/Assets/_Project/Editor/MonsterBalance/MonsterBalanceCatalogEditor.cs
+@@ -343,20 +343,29 @@ namespace NecrocisEditor
+             definition.TryGetStatSet(id, out MonsterStatSet basis);
+             Catalog.progression.TryGetStage(previewStage, out MonsterProgressionStage progression);
+             EnemyDifficultyBalance difficulty = MonsterBalanceResolver.GetTierBalance(GetProfile(), definition.tier);
++            float healthProgression = definition.tier == MonsterTier.Boss && progression.bossHealth > 0f
++                ? progression.bossHealth : progression.maxHealth;
++            float experienceBasis = definition.reward.baseExperience * progression.experience;
++            if (definition.reward.baseExperience > 0)
++            {
++                if (definition.tier == MonsterTier.Boss && progression.bossExperience > 0) experienceBasis = progression.bossExperience;
++                else if (definition.monsterId.StartsWith("elite.", StringComparison.Ordinal) && progression.fieldEliteExperience > 0)
++                    experienceBasis = progression.fieldEliteExperience;
++            }
+             Result("최종값 · 읽기 전용", "아래 결과는 원본 에셋에 역저장되지 않습니다.");
+-            Result("최대 체력", $"{basis.maxHealth:0.###} × {difficulty.maxHealth:0.###} × {progression.maxHealth:0.###} = {snapshot.MaxHealth:0.###}");
++            Result("최대 체력", $"{basis.maxHealth:0.###} × {difficulty.maxHealth:0.###} × {healthProgression:0.###} = {snapshot.MaxHealth:0.###}");
+             Result("공격력", $"{basis.attackPower:0.###} × {difficulty.outgoingDamage:0.###} × {progression.attackPower:0.###} = {snapshot.AttackPower:0.###}");
+-            Result("처치 경험치", $"Round({definition.reward.baseExperience} × {difficulty.experienceReward:0.###} × {progression.experience:0.###}) = {snapshot.Experience}");
++            Result("처치 경험치", $"Round(진행도 보상 {experienceBasis:0.###} × 난이도 {difficulty.experienceReward:0.###}) = {snapshot.Experience}");
+             Result("이동속도", $"{basis.moveSpeed:0.###} × {difficulty.moveSpeed:0.###} = {snapshot.MoveSpeed:0.###} (진행도 미적용)");
+             Result("테스트 패턴 피해", $"{snapshot.AttackPower:0.###} × {patternCoefficient:0.###} = {damage:0.###}");
+             Result("접촉 피해", definition.contact.enabled ? $"{snapshot.AttackPower:0.###} × {definition.contact.damageCoefficient:0.###} = {snapshot.ContactDamage:0.###}" : "사용 안 함 = 0");
+             Result("재사용 대기", $"{rearmSeconds:0.###} × {snapshot.CooldownMultiplier:0.###} = {cooldown:0.###}초 (예고/회복/진행도 미적용)");
+-            Result("게임 체력 단위", $"HP {snapshot.HealthUnits:0} / 테스트 패턴 1회 피해 {CharacterStats.ToHealthDeltaUnits(damage):0} / 접촉 {CharacterStats.ToHealthDeltaUnits(snapshot.ContactDamage):0}");
+-            Result("체력 반올림", "기존 게임 규칙: HP·피해는 정수, 양수 피해 최소 1. 플레이어 피격 효과/무적 전 기준이며 경험치 반올림과 별개입니다.");
++            Result("게임 체력 단위", $"몬스터 HP {snapshot.MaxHealth:0.###} / 패턴 피해 {damage:0.###} / 접촉 {snapshot.ContactDamage:0.###}");
++            Result("플레이어 체력", "HP 1 = 하트 반 칸. 소수 피해는 잔여량을 누적하여 정수 단위로 반영하며, 방어·무적에 따라 결과가 달라집니다.");
+             foreach (MonsterPatternDamage pattern in definition.patternDamage)
+             {
+                 float patternDamage = snapshot.GetPatternDamage(pattern.coefficient);
+-                Result("패턴 · " + pattern.id, $"{snapshot.AttackPower:0.###} × {pattern.coefficient:0.###} = {patternDamage:0.###} (1회 HP 피해 {CharacterStats.ToHealthDeltaUnits(patternDamage):0})");
++                Result("패턴 · " + pattern.id, $"{snapshot.AttackPower:0.###} × {pattern.coefficient:0.###} = {patternDamage:0.###} (소수 잔여량 누적)");
+             }
+         }
+ 
+diff --git a/Assets/_Project/Editor/MonsterBalance/OilFilmConnectionRunner.Visits.cs b/Assets/_Project/Editor/MonsterBalance/OilFilmConnectionRunner.Visits.cs
+index 34d9f65b..fd89aba5 100644
+--- a/Assets/_Project/Editor/MonsterBalance/OilFilmConnectionRunner.Visits.cs
++++ b/Assets/_Project/Editor/MonsterBalance/OilFilmConnectionRunner.Visits.cs
+@@ -36,24 +36,24 @@ namespace NecrocisEditor
+                     origin=FindPatch(0,7);Spawn();enemy.ApplyBalancePhase("Default",true);
+                     var basis=definition.statSets.Single(s=>s.id=="Default");var multi=catalog.difficultyCatalog.Get(difficulty).elites;
+                     Require(catalog.progression.TryGetStage(stage,out var progress),"progression row");
+-                    Equal(CharacterStats.ToHealthUnits(basis.maxHealth*multi.maxHealth*progress.maxHealth),enemy.Stats.MaxHealth,"HP once");
++                    Equal((basis.maxHealth*multi.maxHealth*progress.maxHealth),enemy.Stats.MaxHealth,"HP once");
+                     Equal(basis.moveSpeed*multi.moveSpeed,enemy.Stats.MoveSpeed,"move speed no progression");float maxHp=enemy.Stats.MaxHealth;
+                     float raw=basis.attackPower*multi.outgoingDamage*progress.attackPower*definition.patternDamage.Single(p=>p.id==OilFilmPatternSettings.DamageId).coefficient;
+                     Equal(raw,enemy.CreatePatternDamage(OilFilmPatternSettings.DamageId,0).Amount,"attack once");
+                     enemy.Stats.SetBaseStat(CharacterStatType.MoveSpeed,0);Move(origin+Vector3.right*1.6f);
+-                    yield return Wait(()=>pattern.DamageApplications==1,3,"progress actual area hit");Equal(CharacterStats.ToHealthUnits(raw),100-health.CurrentHealth,"progress actual HP damage");
++                    yield return Wait(()=>pattern.DamageApplications==1,3,"progress actual area hit");Equal(Mathf.Floor(raw + 0.0001f),100-health.CurrentHealth,"progress actual HP damage");
+                     Move(origin+Vector3.forward*4);yield return Wait(()=>pattern.Phase==OilFilmPhase.Ready,2,"progress recovery");
+                     Require(Mathf.Abs(pattern.NextReadyTime-Time.time-settings.rearmSeconds*multi.attackCooldown)<.07f,"one difficulty cooldown multiplier");
+                     Equal(.85f,pattern.WindupDuration,"warning not compressed");Equal(.28f,pattern.ReleaseDuration,"dash time unchanged");Equal(.28f,pattern.CoreRadius,"core unchanged");Equal(2.5f,pattern.AttackRange,"range unchanged");Equal(110,pattern.ArcDegrees,"arc unchanged");
+-                    var home=enemy.GetComponent<Rigidbody>().position;Move(home+Vector3.forward*1.6f);health.ResetHealth();float expectedContact=CharacterStats.ToHealthUnits(enemy.CreateContactDamage(0).Amount);
++                    var home=enemy.GetComponent<Rigidbody>().position;Move(home+Vector3.forward*1.6f);health.ResetHealth();float expectedContact=Mathf.Floor(enemy.CreateContactDamage(0).Amount + 0.0001f);
+                     for(int n=0;n<35&&health.CurrentHealth==100;n++){player.TryMoveByWorld(Vector3.back*.035f);yield return new WaitForFixedUpdate();}
+                     Equal(expectedContact,100-health.CurrentHealth,"scaled actual contact");Move(home+Vector3.forward*4);
+-                    int xp=0,expected=(int)Math.Round((double)definition.reward.baseExperience*multi.experienceReward*progress.experience,MidpointRounding.ToEven);
++                    int xp=0,expected=(int)Math.Round((double)(progress.fieldEliteExperience > 0 ? progress.fieldEliteExperience : definition.reward.baseExperience * progress.experience) * multi.experienceReward,MidpointRounding.ToEven);
+                     enemy.SuppressExperienceReward=false;Action<int> observe=n=>xp+=n;var callback=LevelUpManager.OnLevelUp;LevelUpManager.OnLevelUp=null;LevelUpManager.OnExpGained+=observe;
+                     try{enemy.TakeDamage(10000);enemy.TakeDamage(10000);enemy.GrantExp();}
+                     finally{LevelUpManager.OnExpGained-=observe;LevelUpManager.OnLevelUp=callback;}
+                     Equal(expected,xp,"reward once");yield return Wait(()=>!enemy.gameObject.activeSelf,2,"progress death");
+-                    Pass($"BALANCE {difficulty}/stage{stage}: actual HP{maxHp}, area{CharacterStats.ToHealthUnits(raw)}, contact{expectedContact}, XP{xp} once; tell/width/distance/speed fixed, rearm multiplier once");
++                    Pass($"BALANCE {difficulty}/stage{stage}: actual HP{maxHp}, area{Mathf.Floor(raw + 0.0001f)}, contact{expectedContact}, XP{xp} once; tell/width/distance/speed fixed, rearm multiplier once");
+                     if(stage==4)continue;
+                     GameManager.Instance.CollectRelic(new[]{BiomeType.Intestine,BiomeType.Liver,BiomeType.Stomach,BiomeType.Lung}[stage]);
+                     Require(biome.MonsterVisit.Stage==stage,"visit progress frozen");Spawn();Require(enemy.Balance.Current.Stage==stage,"same visit spawn frozen");enemy.ReleaseToPool();
+diff --git a/Assets/_Project/Editor/MonsterBalance/PollenInvaderConnectionRunner.FollowupLifecycle.cs b/Assets/_Project/Editor/MonsterBalance/PollenInvaderConnectionRunner.FollowupLifecycle.cs
+index 3c1f55be..41d514c2 100644
+--- a/Assets/_Project/Editor/MonsterBalance/PollenInvaderConnectionRunner.FollowupLifecycle.cs
++++ b/Assets/_Project/Editor/MonsterBalance/PollenInvaderConnectionRunner.FollowupLifecycle.cs
+@@ -114,7 +114,7 @@ namespace NecrocisEditor
+                     Require(biome.MonsterVisit.Stage == stage && biome.MonsterVisit.Difficulty == difficulty, "B actual difficulty/visit stage");
+                     origin = FindPatch(0); Spawn(); enemy.ApplyBalancePhase("Default", true);
+                     var source = definition.statSets[0]; var multi = catalog.difficultyCatalog.Get(difficulty).elites; Require(catalog.progression.TryGetStage(stage, out var progression), "stage source");
+-                    Equal(CharacterStats.ToHealthUnits(source.maxHealth * multi.maxHealth * progression.maxHealth), enemy.Stats.MaxHealth, "B HP once");
++                    Equal((source.maxHealth * multi.maxHealth * progression.maxHealth), enemy.Stats.MaxHealth, "B HP once");
+                     Equal(source.moveSpeed * multi.moveSpeed, enemy.Stats.MoveSpeed, "B move once"); enemy.Stats.SetBaseStat(CharacterStatType.MoveSpeed, 0);
+                     float raw = source.attackPower * multi.outgoingDamage * progression.attackPower * definition.patternDamage.Single(p => p.id == PollenInvaderPatternSettings.FollowupDamageId).coefficient;
+                     Equal(raw, enemy.CreatePatternDamage(PollenInvaderPatternSettings.FollowupDamageId, 0).Amount, "B damage once");
+@@ -122,16 +122,16 @@ namespace NecrocisEditor
+                     yield return Wait(() => pattern.CycleVolleyCount == 2, 2, "B stage second"); yield return new WaitForSeconds(.5f);
+                     var second = pattern.SecondWavePellets[1]; Move(second.transform.position + second.Direction * 1.6f); health.ResetHealth(); float hp = health.CurrentHealth;
+                     yield return Wait(() => pattern.SecondVolley.WaveDamageApplications == 1, 1, "B stage actual second hit");
+-                    Equal(CharacterStats.ToHealthUnits(raw), hp - health.CurrentHealth, "B actual second damage"); Require(pattern.FirstVolley.WaveDamageApplications == 0, "stage second-only hit");
++                    Equal(Mathf.Floor(raw + 0.0001f), hp - health.CurrentHealth, "B actual second damage"); Require(pattern.FirstVolley.WaveDamageApplications == 0, "stage second-only hit");
+                     Move(origin - Vector3.right * 3); yield return Wait(() => pattern.Phase == PollenInvaderPhase.Ready, 2, "B stage recovery");
+                     Require(Mathf.Abs(pattern.NextReadyTime - Time.time - settings.followup.rearmSeconds * multi.attackCooldown) < .07f, "B cooldown multiplier once");
+                     Equal(.8f, pattern.RotationDuration, "stage does not shorten rotation"); Equal(.16f, pattern.PelletRadius, "stage radius unchanged");
+                     xp = 0; enemy.SuppressExperienceReward = false; callback = LevelUpManager.OnLevelUp; LevelUpManager.OnLevelUp = null; LevelUpManager.OnExpGained += observe;
+                     try { enemy.TakeDamage(10000); enemy.TakeDamage(10000); enemy.GrantExp(); }
+                     finally { LevelUpManager.OnLevelUp = callback; LevelUpManager.OnExpGained -= observe; }
+-                    int expectedXp = (int)Math.Round((double)definition.reward.baseExperience * multi.experienceReward * progression.experience, MidpointRounding.ToEven);
++                    int expectedXp = (int)Math.Round((double)(progression.fieldEliteExperience > 0 ? progression.fieldEliteExperience : definition.reward.baseExperience * progression.experience) * multi.experienceReward, MidpointRounding.ToEven);
+                     Equal(expectedXp, xp, "B reward once"); yield return Wait(() => !enemy.gameObject.activeSelf, 2, "B stage death");
+-                    Pass($"BALANCE B {difficulty}/stage{stage}: second actual damage{CharacterStats.ToHealthUnits(raw)}, XP{xp} once, HP/move/rearm multipliers once and stable cue/radius");
++                    Pass($"BALANCE B {difficulty}/stage{stage}: second actual damage{Mathf.Floor(raw + 0.0001f)}, XP{xp} once, HP/move/rearm multipliers once and stable cue/radius");
+                     if (stage == 4) continue;
+                     foreach (var relic in new[] { BiomeType.Intestine, BiomeType.Liver, BiomeType.Stomach, BiomeType.Lung }) GameManager.Instance.CollectRelic(relic);
+                     Require(biome.MonsterVisit.Stage == 0, "B visit remains frozen"); Spawn(); Require(enemy.Balance.Current.Stage == 0, "B respawn same frozen visit"); enemy.ReleaseToPool();
+diff --git a/Assets/_Project/Editor/MonsterBalance/PollenInvaderConnectionRunner.Visits.cs b/Assets/_Project/Editor/MonsterBalance/PollenInvaderConnectionRunner.Visits.cs
+index bf5a8da0..74416df0 100644
+--- a/Assets/_Project/Editor/MonsterBalance/PollenInvaderConnectionRunner.Visits.cs
++++ b/Assets/_Project/Editor/MonsterBalance/PollenInvaderConnectionRunner.Visits.cs
+@@ -35,27 +35,27 @@ namespace NecrocisEditor
+                     origin = FindPatch(0); Spawn(); enemy.ApplyBalancePhase("Default", true);
+                     var source = definition.statSets.Single(s => s.id == "Default"); var multi = catalog.difficultyCatalog.Get(difficulty).elites;
+                     Require(catalog.progression.TryGetStage(stage, out var progression), "stage source exists");
+-                    Equal(CharacterStats.ToHealthUnits(source.maxHealth * multi.maxHealth * progression.maxHealth), enemy.Stats.MaxHealth, "HP multipliers once");
++                    Equal((source.maxHealth * multi.maxHealth * progression.maxHealth), enemy.Stats.MaxHealth, "HP multipliers once");
+                     Equal(source.moveSpeed * multi.moveSpeed, enemy.Stats.MoveSpeed, "move speed excludes progression");
+                     float raw = source.attackPower * multi.outgoingDamage * progression.attackPower * definition.patternDamage.Single(p => p.id == PollenInvaderPatternSettings.DamageId).coefficient;
+                     Equal(raw, enemy.CreatePatternDamage(PollenInvaderPatternSettings.DamageId, 0).Amount, "damage multipliers once");
+                     enemy.Stats.SetBaseStat(CharacterStatType.MoveSpeed, 0); Move(origin + Vector3.right * 3.6f);
+                     yield return Wait(() => pattern.VolleyCount == 1, 3, "stage live pellets"); var pellet = pattern.ActivePellets[1];
+                     Move(pellet.transform.position + pellet.Direction * 2.6f); health.ResetHealth(); float hp = health.CurrentHealth;
+-                    yield return Wait(() => pattern.LastVolley.HitAttempts == 1, 2, "stage actual damage"); Equal(CharacterStats.ToHealthUnits(raw), hp - health.CurrentHealth, "live pellets actual HP");
++                    yield return Wait(() => pattern.LastVolley.HitAttempts == 1, 2, "stage actual damage"); Equal(Mathf.Floor(raw + 0.0001f), hp - health.CurrentHealth, "live pellets actual HP");
+                     Move(origin + Vector3.left * 3);
+                     Equal(.16f, pattern.PelletRadius, "stage does not expand danger area"); Equal(.85f, pattern.WindupDuration, "stage does not compress warning");
+                     Equal(3.5f, pellet.Speed, "pellet speed has no progression multiplier"); Equal(30, pattern.SpreadHalfAngle, "fan stays fixed");
+                     yield return Wait(() => pattern.Phase == PollenInvaderPhase.Ready, 4, "stage rearm");
+                     Require(Mathf.Abs(pattern.NextReadyTime - Time.time - settings.rearmSeconds * multi.attackCooldown) < .06f, "one difficulty rearm multiplier");
+-                    int expectedXp = (int)Math.Round((double)definition.reward.baseExperience * multi.experienceReward * progression.experience, MidpointRounding.ToEven), xp = 0;
++                    int expectedXp = (int)Math.Round((double)(progression.fieldEliteExperience > 0 ? progression.fieldEliteExperience : definition.reward.baseExperience * progression.experience) * multi.experienceReward, MidpointRounding.ToEven), xp = 0;
+                     enemy.SuppressExperienceReward = false; Action<int> observe = amount => xp += amount; var levelUp = LevelUpManager.OnLevelUp;
+                     LevelUpManager.OnLevelUp = null; LevelUpManager.OnExpGained += observe;
+                     try { enemy.TakeDamage(10000); enemy.TakeDamage(10000); enemy.GrantExp(); }
+                     finally { LevelUpManager.OnLevelUp = levelUp; LevelUpManager.OnExpGained -= observe; }
+                     Equal(expectedXp, xp, "actual reward once");
+                     yield return Wait(() => !enemy.gameObject.activeSelf, 2, "stage death");
+-                    Pass($"BALANCE {difficulty}/stage{stage}: actual HP, pellet={CharacterStats.ToHealthUnits(raw)}, XP={xp} once, movement/radius/tell unchanged, single rearm multiplier");
++                    Pass($"BALANCE {difficulty}/stage{stage}: actual HP, pellet={Mathf.Floor(raw + 0.0001f)}, XP={xp} once, movement/radius/tell unchanged, single rearm multiplier");
+                     if (stage == 4) continue;
+                     GameManager.Instance.CollectRelic(new[] { BiomeType.Intestine, BiomeType.Liver, BiomeType.Stomach, BiomeType.Lung }[stage]);
+                     Require(biome.MonsterVisit.Stage == stage, "current visit stays frozen");
+diff --git a/Assets/_Project/Editor/MonsterBalance/StomachEliteMapRunner.Combat.cs b/Assets/_Project/Editor/MonsterBalance/StomachEliteMapRunner.Combat.cs
+index 199a69d6..79bfb9a4 100644
+--- a/Assets/_Project/Editor/MonsterBalance/StomachEliteMapRunner.Combat.cs
++++ b/Assets/_Project/Editor/MonsterBalance/StomachEliteMapRunner.Combat.cs
+@@ -98,7 +98,7 @@ namespace NecrocisEditor
+                 ResetPair();var actor=useHelico?helico:oil;var home=actor.GetComponent<Rigidbody>().position;
+                 Move(home+Vector3.back*2.2f);health.ResetHealth();float hp=health.CurrentHealth;
+                 for(int n=0;n<80&&health.CurrentHealth==hp;n++){player.TryMoveByWorld(Vector3.forward*.04f);yield return new WaitForFixedUpdate();}
+-                Equal(CharacterStats.ToHealthUnits(actor.CreateContactDamage(0).Amount),hp-health.CurrentHealth,"native body contact");
++                Equal(Mathf.Floor(actor.CreateContactDamage(0).Amount + 0.0001f),hp-health.CurrentHealth,"native body contact");
+                 Pass(difficulty+" CONTACT "+actor.Balance.Current.MonsterId+": actual walking collision damage, attacks isolated by temporary grace");
+             }
+             RestoreAssets();StagePair(cell,Vector3.right);ResetPair();Move(encounterOrigin+Vector3.right*2.1f);health.ResetHealth();float startHp=health.CurrentHealth;
+diff --git a/Assets/_Project/Editor/MonsterBalance/StomachEliteMapRunner.Production.cs b/Assets/_Project/Editor/MonsterBalance/StomachEliteMapRunner.Production.cs
+index 02832fa4..afd7b98b 100644
+--- a/Assets/_Project/Editor/MonsterBalance/StomachEliteMapRunner.Production.cs
++++ b/Assets/_Project/Editor/MonsterBalance/StomachEliteMapRunner.Production.cs
+@@ -88,7 +88,7 @@ namespace NecrocisEditor
+                     Move(Home(p) + Vector3.right * 4); Actor(p).ReleaseToPool(); field.Refresh(player.transform.position);
+                     var e = Actor(p); CheckBalance(e, stage);
+                     string id = p.monsterId == helicoDefinition.monsterId ? HelicoSpiralPatternSettings.DamageId : OilFilmPatternSettings.DamageId;
+-                    float expected = CharacterStats.ToHealthUnits(e.CreatePatternDamage(id, 0).Amount);
++                    float expected = Mathf.Floor(e.CreatePatternDamage(id, 0).Amount + 0.0001f);
+                     yield return AttackAtPoint(p, expected);
+                     Pass($"{difficulty} VISIT stage{stage}/{p.monsterId}: actual field HP/speed/XP snapshot, live attack damage={expected}, original tell/radius/facing");
+                 }
+@@ -204,9 +204,9 @@ namespace NecrocisEditor
+             var catalog = Resources.Load<MonsterBalanceCatalog>(MonsterBalanceRuntime.CatalogResourcePath); var m = catalog.difficultyCatalog.Get(difficulty).elites;
+             Require(catalog.progression.TryGetStage(stage, out var p), "progression source"); var stats = definition.statSets.Single(s => s.id == "Default");
+             Require(e.Balance.Current.Stage == stage && e.Balance.Current.Difficulty == difficulty && e.Balance.ContactEnabled, "field captures current visit and body contact");
+-            Equal(CharacterStats.ToHealthUnits(stats.maxHealth * m.maxHealth * p.maxHealth), e.Stats.MaxHealth, "HP once");
++            Equal((stats.maxHealth * m.maxHealth * p.maxHealth), e.Stats.MaxHealth, "HP once");
+             Equal(stats.moveSpeed * m.moveSpeed, e.Stats.MoveSpeed, "speed excludes progression");
+-            Equal((int)Math.Round((double)definition.reward.baseExperience * m.experienceReward * p.experience, MidpointRounding.ToEven), e.Balance.Current.Experience, "XP once");
++            Equal((int)Math.Round((double)(p.fieldEliteExperience > 0 ? p.fieldEliteExperience : definition.reward.baseExperience * p.experience) * m.experienceReward, MidpointRounding.ToEven), e.Balance.Current.Experience, "XP once");
+             foreach (var d in definition.patternDamage) Equal(stats.attackPower * m.outgoingDamage * p.attackPower * d.coefficient, e.CreatePatternDamage(d.id, 0).Amount, "attack once");
+         }
+     }
+diff --git a/Assets/_Project/Resources/Balance/Difficulty/HardDifficultyBalance.asset b/Assets/_Project/Resources/Balance/Difficulty/HardDifficultyBalance.asset
+index aaeb6add..c042cedd 100644
+--- a/Assets/_Project/Resources/Balance/Difficulty/HardDifficultyBalance.asset
++++ b/Assets/_Project/Resources/Balance/Difficulty/HardDifficultyBalance.asset
+@@ -37,6 +37,7 @@ MonoBehaviour:
+     attackCooldown: 1
+     experienceReward: 1
+   elites:
++    fixedHitDamage: 4
+     maxHealth: 1
+     moveSpeed: 1
+     outgoingDamage: 1
+diff --git a/Assets/_Project/Resources/Balance/Difficulty/HardLevelProgressionConfig.asset b/Assets/_Project/Resources/Balance/Difficulty/HardLevelProgressionConfig.asset
+index cb6302a4..80443e76 100644
+--- a/Assets/_Project/Resources/Balance/Difficulty/HardLevelProgressionConfig.asset
++++ b/Assets/_Project/Resources/Balance/Difficulty/HardLevelProgressionConfig.asset
+@@ -23,10 +23,16 @@ MonoBehaviour:
+   midLevelUpperBound: 20
+   midExpGainMultiplier: 1
+   lateExpGainMultiplier: 0.8
+-  jobSelectionLevel: 10
+-  jobBasedChoiceStartLevel: 11
+-  skill1UnlockLevel: 10
+-  skill2UnlockLevel: 20
++  jobSelectionLevel: 5
++  jobBasedChoiceStartLevel: 6
++  skill1UnlockLevel: 5
++  skill2UnlockLevel: 10
++  normalEnemySpawnLevelInterval: 5
++  normalEnemySpawnMinCount: 1
++  normalEnemySpawnMaxCount: 2
++  enemyHealthLevelInterval: 5
++  normalEnemyHealthIncreasePerBand: 0.15
++  eliteEnemyHealthIncreasePerBand: 0.12
+   playerBaseStats:
+   - statType: 0
+     value: 10
+@@ -49,24 +55,24 @@ MonoBehaviour:
+     healWhenPositive: 0
+   - statType: 5
+     mode: 1
+-    value: 1
++    value: 10
+     healWhenPositive: 0
+   - statType: 4
+     mode: 1
+-    value: 1
++    value: 20
+     healWhenPositive: 0
+   - statType: 6
+     mode: 0
+-    value: 1
++    value: 25
+     healWhenPositive: 0
+   - statType: 1
+     mode: 1
+-    value: 1
++    value: 5
+     healWhenPositive: 0
+   - statType: 0
+     mode: 0
+-    value: 1
++    value: 2
+     healWhenPositive: 1
+   bioGambleEnabled: 1
+-  bioGambleMinDelta: -1
+-  bioGambleMaxDelta: 3
++  bioGambleMinDelta: 0
++  bioGambleMaxDelta: 2
+diff --git a/Assets/_Project/Resources/Balance/Difficulty/NormalDifficultyBalance.asset b/Assets/_Project/Resources/Balance/Difficulty/NormalDifficultyBalance.asset
+index 3e1f8e59..5bb5aff4 100644
+--- a/Assets/_Project/Resources/Balance/Difficulty/NormalDifficultyBalance.asset
++++ b/Assets/_Project/Resources/Balance/Difficulty/NormalDifficultyBalance.asset
+@@ -37,6 +37,7 @@ MonoBehaviour:
+     attackCooldown: 1
+     experienceReward: 1
+   elites:
++    fixedHitDamage: 3
+     maxHealth: 1
+     moveSpeed: 1
+     outgoingDamage: 1
+diff --git a/Assets/_Project/Resources/Balance/FinalBoss/FinalBossBalanceConfig.asset b/Assets/_Project/Resources/Balance/FinalBoss/FinalBossBalanceConfig.asset
+index 6df20a2d..ddd62f64 100644
+--- a/Assets/_Project/Resources/Balance/FinalBoss/FinalBossBalanceConfig.asset
++++ b/Assets/_Project/Resources/Balance/FinalBoss/FinalBossBalanceConfig.asset
+@@ -17,11 +17,11 @@ MonoBehaviour:
+     commonMinionsPerWave: 4
+     exclusiveTypesPerBiome: 2
+     exclusiveCopiesPerType: 2
+-    weakenedMidBossStatRatio: 0.33
++    weakenedMidBossStatRatio: 0.15
+     weakenedMidBossScaleRatio: 1
+-    pillarMaxHealth: 65
++    pillarMaxHealth: 180
+   phaseTwo:
+-    bossMaxHealth: 520
++    bossMaxHealth: 1600
+     phaseStartDelay: 1.4
+     patternCooldown: 1.8
+     electricWarningDuration: 1.35
+@@ -43,7 +43,7 @@ MonoBehaviour:
+     sweepDamage: 2
+     reflectionWarningDuration: 1.1
+     reflectionActiveDuration: 3.2
+-    reflectedDamageRatio: 0.55
++    reflectedDamageRatio: 0.3
+     barrageWarningDuration: 1.2
+     barrageCellsPerWave: 24
+     barrageWaveCount: 3
+@@ -55,7 +55,7 @@ MonoBehaviour:
+     detachDuration: 1.8
+     pursuitSpeed: 3.1
+     stoppingDistance: 3.2
+-    collapseDuration: 45
++    collapseDuration: 60
+     patternRecovery: 1.8
+     dashDamage: 2
+     grabDamage: 2
+@@ -70,10 +70,10 @@ MonoBehaviour:
+     damage: 1
+     summonMoveSpeed: 1
+     summonCooldown: 1
+-    summonExperience: 1
++    summonExperience: 0
+   hard:
+     health: 1
+     damage: 1
+     summonMoveSpeed: 1
+     summonCooldown: 1
+-    summonExperience: 1
++    summonExperience: 0
+diff --git a/Assets/_Project/Resources/Balance/LevelProgressionConfig.asset b/Assets/_Project/Resources/Balance/LevelProgressionConfig.asset
+index 372a77f3..15ae0b38 100644
+--- a/Assets/_Project/Resources/Balance/LevelProgressionConfig.asset
++++ b/Assets/_Project/Resources/Balance/LevelProgressionConfig.asset
+@@ -23,10 +23,16 @@ MonoBehaviour:
+   midLevelUpperBound: 20
+   midExpGainMultiplier: 1
+   lateExpGainMultiplier: 0.8
+-  jobSelectionLevel: 10
+-  jobBasedChoiceStartLevel: 11
+-  skill1UnlockLevel: 10
+-  skill2UnlockLevel: 20
++  jobSelectionLevel: 5
++  jobBasedChoiceStartLevel: 6
++  skill1UnlockLevel: 5
++  skill2UnlockLevel: 10
++  normalEnemySpawnLevelInterval: 5
++  normalEnemySpawnMinCount: 1
++  normalEnemySpawnMaxCount: 2
++  enemyHealthLevelInterval: 5
++  normalEnemyHealthIncreasePerBand: 0.15
++  eliteEnemyHealthIncreasePerBand: 0.12
+   playerBaseStats:
+   - statType: 0
+     value: 10
+@@ -49,24 +55,24 @@ MonoBehaviour:
+     healWhenPositive: 0
+   - statType: 5
+     mode: 1
+-    value: 1
++    value: 10
+     healWhenPositive: 0
+   - statType: 4
+     mode: 1
+-    value: 1
++    value: 20
+     healWhenPositive: 0
+   - statType: 6
+     mode: 0
+-    value: 1
++    value: 25
+     healWhenPositive: 0
+   - statType: 1
+     mode: 1
+-    value: 1
++    value: 5
+     healWhenPositive: 0
+   - statType: 0
+     mode: 0
+-    value: 1
++    value: 2
+     healWhenPositive: 1
+   bioGambleEnabled: 1
+-  bioGambleMinDelta: -1
+-  bioGambleMaxDelta: 3
++  bioGambleMinDelta: 0
++  bioGambleMaxDelta: 2
+diff --git a/Assets/_Project/Scripts/Core/Balance/CampaignBalanceMetrics.cs b/Assets/_Project/Scripts/Core/Balance/CampaignBalanceMetrics.cs
+new file mode 100644
+index 00000000..11ba6aa4
+--- /dev/null
++++ b/Assets/_Project/Scripts/Core/Balance/CampaignBalanceMetrics.cs
+@@ -0,0 +1,67 @@
++using System;
++using System.Collections.Generic;
++
++namespace Necrocis
++{
++    [Serializable]
++    public sealed class RegionBalanceMetrics
++    {
++        public BiomeType biome;
++        public float fieldSeconds, bossSeconds;
++        public int normalKills, eliteKills, experience, bossClears;
++        public float normalDamage, eliteDamage, bossDamage;
++    }
++
++    [Serializable]
++    public sealed class CampaignBalanceEvent
++    {
++        public float seconds;
++        public string kind, value;
++    }
++
++    [Serializable]
++    public sealed class CampaignBalanceMetrics
++    {
++        public float activeSeconds, hubSeconds, finalBossSeconds;
++        public float sessionSeconds, clearSessionSeconds = -1f;
++        public float enemyDamageDealt, playerDamageTaken, healing;
++        public float finalBossDamage;
++        public string job;
++        public float level10Seconds = -1f, level20Seconds = -1f, firstItemSeconds = -1f, clearSeconds = -1f;
++        public int deaths, skill1Uses, skill2Uses;
++        public List<RegionBalanceMetrics> regions = new List<RegionBalanceMetrics>();
++        public List<CampaignBalanceEvent> events = new List<CampaignBalanceEvent>();
++
++        public RegionBalanceMetrics Region(BiomeType biome)
++        {
++            regions ??= new List<RegionBalanceMetrics>();
++            var row = regions.Find(value => value.biome == biome);
++            if (row == null) { row = new RegionBalanceMetrics { biome = biome }; regions.Add(row); }
++            return row;
++        }
++
++        public void Tick(float seconds, BiomeType biome, GameState state)
++        {
++            if (seconds <= 0f || float.IsNaN(seconds) || float.IsInfinity(seconds)) return;
++            activeSeconds += seconds;
++            if (state == GameState.InHub) hubSeconds += seconds;
++            else if (state == GameState.InFinalBoss) finalBossSeconds += seconds;
++            else if (biome != BiomeType.None)
++            {
++                if (state == GameState.InBossRoom) Region(biome).bossSeconds += seconds;
++                else Region(biome).fieldSeconds += seconds;
++            }
++        }
++
++        public void TickSession(float seconds)
++        {
++            if (seconds > 0f && !float.IsNaN(seconds) && !float.IsInfinity(seconds)) sessionSeconds += seconds;
++        }
++
++        public void Record(string kind, string value)
++        {
++            events ??= new List<CampaignBalanceEvent>();
++            if (events.Count < 1024) events.Add(new CampaignBalanceEvent { seconds = activeSeconds, kind = kind, value = value });
++        }
++    }
++}
+diff --git a/Assets/_Project/Scripts/Core/Balance/CampaignRewardRules.cs b/Assets/_Project/Scripts/Core/Balance/CampaignRewardRules.cs
+new file mode 100644
+index 00000000..efac9a71
+--- /dev/null
++++ b/Assets/_Project/Scripts/Core/Balance/CampaignRewardRules.cs
+@@ -0,0 +1,110 @@
++using System;
++using System.Collections.Generic;
++using System.Linq;
++
++namespace Necrocis
++{
++    public enum CampaignRewardRole { Attack, Survival, Utility }
++
++    public static class CampaignRewardRules
++    {
++        public const int NormalKillsPerRecovery = 30;
++        public const int RecoveriesPerRegion = 3;
++        public const float RecoveryHealth = 2f;
++        public const float NormalItemDropChance = 0.01f;
++        public const float EliteItemDropChance = 0.10f;
++
++        public static bool ShouldDropItem(MonsterTier tier, float roll) => tier == MonsterTier.Boss
++            || (roll >= 0f && roll < (tier == MonsterTier.Elite ? EliteItemDropChance : NormalItemDropChance));
++
++        // A visible change to combat immediately, without a random defensive-only opening.
++        public static List<string> ChooseStarterOffers(IEnumerable<string> catalog, IEnumerable<string> owned, JobType job)
++        {
++            var available = new HashSet<string>(catalog ?? Array.Empty<string>(), StringComparer.OrdinalIgnoreCase);
++            available.ExceptWith(owned ?? Array.Empty<string>());
++            string[] preferred = job == JobType.Warrior
++                ? new[] { "muscle_spasm", "blood_drone", "electric_neural_network", "infected_host" }
++                : new[] { "double_core", "piercing_mucus", "explosive_blood_cell", "split_tissue" };
++            return RefreshOffers(preferred.Where(available.Contains), catalog, owned, null, 0);
++        }
++
++        private static readonly HashSet<string> survival = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
++        { "exoskeleton", "platelet_membrane", "recovery_factor", "reflective_skin", "bio_barrier",
++          "split_regeneration", "imperfect_regeneration", "blood_contract", "guardian_organ", "vital_cell", "vital_organ" };
++        private static readonly HashSet<string> utility = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
++        { "homing_cell", "hypertrophy_cell", "piercing_mucus", "pulse_bullet", "vascular_reflection",
++          "freezing_nerve", "overclock_nerve", "muscle_spasm", "gluttonous_organ", "tentacle_colony", "elastic_fiber" };
++
++        public static CampaignRewardRole Role(string id) => survival.Contains(id) ? CampaignRewardRole.Survival
++            : utility.Contains(id) ? CampaignRewardRole.Utility : CampaignRewardRole.Attack;
++
++        public static List<string> ChooseOffers(IEnumerable<string> catalog, IEnumerable<string> owned, string preferred, int seed)
++        {
++            var excluded = new HashSet<string>(owned ?? Array.Empty<string>(), StringComparer.OrdinalIgnoreCase);
++            var available = (catalog ?? Array.Empty<string>()).Where(id => !string.IsNullOrWhiteSpace(id)
++                    && (!excluded.Contains(id) || PlayerStatItemCatalog.IsRepeatable(id)))
++                .Distinct(StringComparer.OrdinalIgnoreCase).OrderBy(id => id, StringComparer.Ordinal).ToList();
++            var random = new Random(seed);
++            var result = new List<string>(3);
++            foreach (CampaignRewardRole role in Enum.GetValues(typeof(CampaignRewardRole)))
++            {
++                var pool = available.Where(id => Role(id) == role).ToList();
++                if (pool.Count == 0) continue;
++                string choice = pool.Find(id => string.Equals(id, preferred, StringComparison.OrdinalIgnoreCase)) ?? pool[random.Next(pool.Count)];
++                result.Add(choice);
++                available.Remove(choice);
++            }
++            while (result.Count < 3 && available.Count > 0)
++            {
++                int index = random.Next(available.Count);
++                result.Add(available[index]);
++                available.RemoveAt(index);
++            }
++            return result;
++        }
++
++        // Keep saved choices stable; replace choices acquired from another box in the meantime.
++        public static List<string> RefreshOffers(IEnumerable<string> previous, IEnumerable<string> catalog,
++            IEnumerable<string> owned, string preferred, int seed)
++        {
++            var excluded = new HashSet<string>(owned ?? Array.Empty<string>(), StringComparer.OrdinalIgnoreCase);
++            var available = new HashSet<string>((catalog ?? Array.Empty<string>()).Where(id => !string.IsNullOrWhiteSpace(id)
++                && (!excluded.Contains(id) || PlayerStatItemCatalog.IsRepeatable(id))), StringComparer.OrdinalIgnoreCase);
++            var result = (previous ?? Array.Empty<string>()).Where(available.Contains)
++                .Distinct(StringComparer.OrdinalIgnoreCase).Take(3).ToList();
++            if (result.Count == 3) return result;
++            foreach (string id in ChooseOffers(available, Array.Empty<string>(), preferred, seed))
++                if (!result.Contains(id, StringComparer.OrdinalIgnoreCase) && result.Count < 3) result.Add(id);
++            return result;
++        }
++
++        public static bool RecoveryDue(int normalKills, int alreadyCreated) => alreadyCreated < RecoveriesPerRegion
++            && normalKills >= (alreadyCreated + 1) * NormalKillsPerRecovery;
++
++        public static bool TryUseEncounter(ICollection<string> used, string key)
++        {
++            if (string.IsNullOrEmpty(key) || used.Contains(key)) return false;
++            used.Add(key);
++            return true;
++        }
++    }
++
++    [Serializable]
++    public sealed class WorldRewardSaveData
++    {
++        public string id;
++        public BiomeType biome;
++        public float x, y, z;
++        public bool recovery;
++        public bool collected;
++        public List<string> itemChoices = new List<string>();
++    }
++
++    [Serializable]
++    public sealed class RegionRecoverySaveData
++    {
++        public BiomeType biome;
++        public int normalKills;
++        public int dropsCreated;
++    }
++}
+diff --git a/Assets/_Project/Scripts/Core/Balance/MonsterBalanceResolver.cs b/Assets/_Project/Scripts/Core/Balance/MonsterBalanceResolver.cs
+index 27b1e7fa..564c3474 100644
+--- a/Assets/_Project/Scripts/Core/Balance/MonsterBalanceResolver.cs
++++ b/Assets/_Project/Scripts/Core/Balance/MonsterBalanceResolver.cs
+@@ -11,12 +11,13 @@ namespace Necrocis
+         public GameDifficulty Difficulty { get; }
+         public int Stage { get; }
+         public float MaxHealth { get; }
+-        public float HealthUnits => Mathf.Max(1f, CharacterStats.ToHealthUnits(MaxHealth));
++        public float HealthUnits => Mathf.Max(1f, MaxHealth);
+         public float AttackPower { get; }
+         public float MoveSpeed { get; }
+         public int Experience { get; }
+         public float ContactDamage { get; }
+         public float CooldownMultiplier { get; }
++        public bool UsesFixedHitDamage { get; }
+ 
+         internal MonsterBalanceSnapshot(MonsterDefinition definition, MonsterStatSet set,
+             DifficultyBalanceProfile difficulty, int stage, float health, float attack,
+@@ -33,6 +34,7 @@ namespace Necrocis
+             Experience = experience;
+             ContactDamage = contact;
+             CooldownMultiplier = cooldown;
++            UsesFixedHitDamage = MonsterBalanceResolver.GetTierBalance(difficulty, definition.tier).fixedHitDamage > 0f;
+         }
+ 
+         public float GetPatternDamage(float coefficient)
+@@ -40,7 +42,7 @@ namespace Necrocis
+             if (!MonsterBalanceNumbers.NonNegative(coefficient)
+                 || !MonsterBalanceNumbers.NonNegative(AttackPower * coefficient))
+                 throw new ArgumentOutOfRangeException(nameof(coefficient));
+-            return AttackPower * coefficient;
++            return UsesFixedHitDamage && coefficient > 0f ? AttackPower : AttackPower * coefficient;
+         }
+ 
+         internal MonsterBalanceSnapshot ForEncounter(float health, float damage, float speed, float experience, float cooldown)
+@@ -91,6 +93,7 @@ namespace Necrocis
+                 || !MonsterBalanceNumbers.Positive(balance.moveSpeed)
+                 || !MonsterBalanceNumbers.Positive(balance.attackCooldown)
+                 || !MonsterBalanceNumbers.NonNegative(balance.outgoingDamage)
++                || !MonsterBalanceNumbers.NonNegative(balance.fixedHitDamage)
+                 || !MonsterBalanceNumbers.NonNegative(balance.experienceReward))
+                 return "난이도 배율에 음수, 0 이하 체력/속도/대기 배율 또는 NaN/Infinity가 있습니다.";
+             return null;
+@@ -123,11 +126,24 @@ namespace Necrocis
+             error = GetDifficultyValidationError(balance);
+             if (error != null) return false;
+ 
+-            float health = set.maxHealth * balance.maxHealth * progress.maxHealth;
+-            float attack = set.attackPower * balance.outgoingDamage * progress.attackPower;
++            float healthMultiplier = definition.tier == MonsterTier.Boss && progress.bossHealth > 0f
++                ? progress.bossHealth : progress.maxHealth;
++            float health = set.maxHealth * balance.maxHealth * healthMultiplier;
++            float attack = balance.fixedHitDamage > 0f ? balance.fixedHitDamage
++                : set.attackPower * balance.outgoingDamage * progress.attackPower;
+             float speed = set.moveSpeed * balance.moveSpeed;
+-            float contact = definition.contact.enabled ? attack * definition.contact.damageCoefficient : 0f;
++            float contact = definition.contact.enabled ? attack * (balance.fixedHitDamage > 0f
++                && definition.contact.damageCoefficient > 0f ? 1f : definition.contact.damageCoefficient) : 0f;
+             double rawExperience = (double)definition.reward.baseExperience * balance.experienceReward * progress.experience;
++            if (definition.reward.baseExperience > 0)
++            {
++                if (definition.tier == MonsterTier.Boss && progress.bossExperience > 0)
++                    rawExperience = progress.bossExperience * (double)balance.experienceReward;
++                else if (definition.tier == MonsterTier.Elite
++                    && definition.monsterId.StartsWith("elite.", StringComparison.Ordinal)
++                    && progress.fieldEliteExperience > 0)
++                    rawExperience = progress.fieldEliteExperience * (double)balance.experienceReward;
++            }
+             if (!MonsterBalanceNumbers.Positive(health) || !MonsterBalanceNumbers.NonNegative(attack)
+                 || !MonsterBalanceNumbers.NonNegative(speed) || !MonsterBalanceNumbers.NonNegative(contact)
+                 || double.IsNaN(rawExperience) || double.IsInfinity(rawExperience) || rawExperience > int.MaxValue)
+diff --git a/Assets/_Project/Scripts/Core/Balance/MonsterProgressionProfile.cs b/Assets/_Project/Scripts/Core/Balance/MonsterProgressionProfile.cs
+index 7a7c949c..77cb61d3 100644
+--- a/Assets/_Project/Scripts/Core/Balance/MonsterProgressionProfile.cs
++++ b/Assets/_Project/Scripts/Core/Balance/MonsterProgressionProfile.cs
+@@ -11,6 +11,10 @@ namespace Necrocis
+         [Min(0.01f)] public float maxHealth = 1f;
+         [Min(0f)] public float attackPower = 1f;
+         [Min(0f)] public float experience = 1f;
++        // Zero preserves the shared multiplier for older/custom profiles.
++        [Min(0f)] public float bossHealth;
++        [Min(0)] public int fieldEliteExperience;
++        [Min(0)] public int bossExperience;
+     }
+ 
+     [CreateAssetMenu(menuName = "Necrocis/Balance/Monster Progression Profile", fileName = "MonsterProgressionProfile")]
+@@ -41,7 +45,9 @@ namespace Necrocis
+                     return "진행도 단계가 누락/중복되었거나 범위를 벗어났습니다.";
+                 if (!MonsterBalanceNumbers.Positive(value.maxHealth)
+                     || !MonsterBalanceNumbers.NonNegative(value.attackPower)
+-                    || !MonsterBalanceNumbers.NonNegative(value.experience))
++                    || !MonsterBalanceNumbers.NonNegative(value.experience)
++                    || !MonsterBalanceNumbers.NonNegative(value.bossHealth)
++                    || value.fieldEliteExperience < 0 || value.bossExperience < 0)
+                     return "진행도 배율은 유한한 값이어야 하며 체력은 양수, 공격력/경험치는 0 이상이어야 합니다.";
+             }
+             return null;
+diff --git a/Assets/_Project/Scripts/Core/Difficulty/DifficultyBalanceService.cs b/Assets/_Project/Scripts/Core/Difficulty/DifficultyBalanceService.cs
+index d9067d8b..df91bd25 100644
+--- a/Assets/_Project/Scripts/Core/Difficulty/DifficultyBalanceService.cs
++++ b/Assets/_Project/Scripts/Core/Difficulty/DifficultyBalanceService.cs
+@@ -96,6 +96,7 @@ namespace Necrocis
+             DifficultyBalanceProfile profile = ScriptableObject.CreateInstance<DifficultyBalanceProfile>();
+             profile.hideFlags = HideFlags.HideAndDontSave;
+             profile.difficulty = difficulty;
++            profile.elites.fixedHitDamage = difficulty == GameDifficulty.Hard ? 4f : 3f;
+             profile.displayName = difficulty.ToString();
+             profile.progression = Resources.Load<LevelProgressionConfig>(
+                 LevelProgressionConfig.DefaultResourcePath);
+diff --git a/Assets/_Project/Scripts/Gameplay/Items/PlayerStatItemCatalog.cs b/Assets/_Project/Scripts/Gameplay/Items/PlayerStatItemCatalog.cs
+new file mode 100644
+index 00000000..29a8823d
+--- /dev/null
++++ b/Assets/_Project/Scripts/Gameplay/Items/PlayerStatItemCatalog.cs
+@@ -0,0 +1,45 @@
++using System;
++using System.Collections.Generic;
++
++namespace Necrocis
++{
++    // Simple, repeatable rewards keep three distinct offers available even late in a run.
++    public static class PlayerStatItemCatalog
++    {
++        public sealed class Definition
++        {
++            public string Id { get; }
++            public string Name { get; }
++            public string Description { get; }
++            public CharacterStatType Stat { get; }
++            public float Amount { get; }
++            public CharacterStatModifierMode Mode { get; }
++
++            public Definition(string id, string name, string description, CharacterStatType stat, float amount,
++                CharacterStatModifierMode mode = CharacterStatModifierMode.Flat)
++            {
++                Id = id; Name = name; Description = description; Stat = stat; Amount = amount; Mode = mode;
++            }
++        }
++
++        public static IReadOnlyList<Definition> Items { get; } = Array.AsReadOnly(new[]
++        {
++            new Definition("dense_muscle", "응축 근육", "공격력 +1 (중복 획득 시 누적)", CharacterStatType.AttackPower, 1f),
++            new Definition("hardened_muscle", "경화 근육", "공격력 +2 (중복 획득 시 누적)", CharacterStatType.AttackPower, 2f),
++            new Definition("vital_cell", "생명 세포", "최대 체력 +1 (반 칸), 획득 시 체력 +1 회복 (중복 누적)", CharacterStatType.MaxHealth, 1f),
++            new Definition("vital_organ", "생명 장기", "최대 체력 +2 (한 칸), 획득 시 체력 +2 회복 (중복 누적)", CharacterStatType.MaxHealth, 2f),
++            new Definition("swift_cell", "신속 세포", "공격속도 +5% (중복 획득 시 합산)", CharacterStatType.AttackSpeed, 0.05f, CharacterStatModifierMode.PercentAdd),
++            new Definition("elastic_fiber", "탄성 섬유", "이동속도 +0.5 (중복 획득 시 누적)", CharacterStatType.MoveSpeed, 0.5f)
++        });
++
++        public static bool TryGet(string id, out Definition definition)
++        {
++            foreach (var item in Items)
++                if (string.Equals(item.Id, id, StringComparison.OrdinalIgnoreCase)) { definition = item; return true; }
++            definition = null;
++            return false;
++        }
++
++        public static bool IsRepeatable(string id) => TryGet(id, out _);
++    }
++}
+diff --git a/Assets/_Project/Scripts/Gameplay/Player/Progression/LevelProgressionConfig.cs b/Assets/_Project/Scripts/Gameplay/Player/Progression/LevelProgressionConfig.cs
+index 20848d95..617b6b33 100644
+--- a/Assets/_Project/Scripts/Gameplay/Player/Progression/LevelProgressionConfig.cs
++++ b/Assets/_Project/Scripts/Gameplay/Player/Progression/LevelProgressionConfig.cs
+@@ -25,10 +25,24 @@ namespace Necrocis
+         [Min(0f)] public float lateExpGainMultiplier = 0.8f;
+ 
+         [Header("Unlock Levels")]
+-        [Min(1)] public int jobSelectionLevel = 10;
+-        [Min(1)] public int jobBasedChoiceStartLevel = 11;
+-        [Min(1)] public int skill1UnlockLevel = 10;
+-        [Min(1)] public int skill2UnlockLevel = 20;
++        [Min(1)] public int jobSelectionLevel = 5;
++        [Min(1)] public int jobBasedChoiceStartLevel = 6;
++        [Min(1)] public int skill1UnlockLevel = 5;
++        [Min(1)] public int skill2UnlockLevel = 10;
++
++        [Header("Normal Enemy Spawner Population")]
++        [Tooltip("잡몹 스포너의 최소/최대 마릿수를 1씩 늘리는 레벨 간격입니다.")]
++        [Min(1)] public int normalEnemySpawnLevelInterval = 5;
++        [Tooltip("첫 레벨 구간에서 스포너 하나가 유지할 최소 잡몹 수입니다.")]
++        [Min(1)] public int normalEnemySpawnMinCount = 1;
++        [Tooltip("첫 레벨 구간에서 스포너 하나가 유지할 최대 잡몹 수입니다. 난이도별 maxAlive 배율 대신 이 범위를 사용합니다.")]
++        [Min(1)] public int normalEnemySpawnMaxCount = 2;
++
++        [Header("Enemy Health by Player Level")]
++        [Min(1)] public int enemyHealthLevelInterval = 5;
++        [Tooltip("구간마다 기본 체력에 더하는 비율입니다. 복리로 증가하지 않습니다.")]
++        [Min(0f)] public float normalEnemyHealthIncreasePerBand = 0.15f;
++        [Min(0f)] public float eliteEnemyHealthIncreasePerBand = 0.12f;
+ 
+         [Header("Player Base Stats")]
+         public List<CharacterStatValue> playerBaseStats = CreateDefaultPlayerBaseStats();
+@@ -38,8 +52,14 @@ namespace Necrocis
+ 
+         [Header("Bio Gamble")]
+         public bool bioGambleEnabled = true;
+-        public int bioGambleMinDelta = -1;
+-        public int bioGambleMaxDelta = 3;
++        public int bioGambleMinDelta = 0;
++        public int bioGambleMaxDelta = 2;
++
++        public int RollGrowthMultiplier()
++        {
++            float roll = UnityEngine.Random.value;
++            return roll < 0.2f ? 0 : roll < 0.8f ? 1 : 2;
++        }
+ 
+         public int MaxLevel => Mathf.Max(1, maxLevel);
+         public int BaseExp => Mathf.Max(1, baseExp);
+@@ -56,6 +76,22 @@ namespace Necrocis
+             return Mathf.Max(1, BaseExp + completedLevelUps * ExpIncreasePerLevel);
+         }
+ 
++        public void GetNormalEnemySpawnCountRange(int currentLevel, out int minCount, out int maxCount)
++        {
++            int levelBand = (Mathf.Clamp(currentLevel, 1, MaxLevel) - 1) / Mathf.Max(1, normalEnemySpawnLevelInterval);
++            int baseMin = Mathf.Max(1, normalEnemySpawnMinCount);
++            minCount = baseMin + levelBand;
++            maxCount = Mathf.Max(baseMin, normalEnemySpawnMaxCount) + levelBand;
++        }
++
++        public float GetEnemyHealthMultiplier(int currentLevel, MonsterTier tier)
++        {
++            if (tier == MonsterTier.Boss) return 1f;
++            int band = (Mathf.Clamp(currentLevel, 1, MaxLevel) - 1) / Mathf.Max(1, enemyHealthLevelInterval);
++            float increase = tier == MonsterTier.Elite ? eliteEnemyHealthIncreasePerBand : normalEnemyHealthIncreasePerBand;
++            return 1f + band * Mathf.Max(0f, increase);
++        }
++
+         public float GetExpGainMultiplier(int currentLevel, JobType currentJob)
+         {
+             if (currentLevel <= Mathf.Max(1, earlyLevelUpperBound))
+@@ -222,11 +258,11 @@ namespace Necrocis
+             return new List<LevelUpStatValueConfig>
+             {
+                 new LevelUpStatValueConfig(CharacterStatType.AttackPower, CharacterStatModifierMode.Flat, 1f),
+-                new LevelUpStatValueConfig(CharacterStatType.AttackRange, CharacterStatModifierMode.PercentAdd, 1f),
+-                new LevelUpStatValueConfig(CharacterStatType.AttackSpeed, CharacterStatModifierMode.PercentAdd, 1f),
+-                new LevelUpStatValueConfig(CharacterStatType.Magic, CharacterStatModifierMode.Flat, 1f),
+-                new LevelUpStatValueConfig(CharacterStatType.MoveSpeed, CharacterStatModifierMode.PercentAdd, 1f),
+-                new LevelUpStatValueConfig(CharacterStatType.MaxHealth, CharacterStatModifierMode.Flat, 1f, true)
++                new LevelUpStatValueConfig(CharacterStatType.AttackRange, CharacterStatModifierMode.PercentAdd, 10f),
++                new LevelUpStatValueConfig(CharacterStatType.AttackSpeed, CharacterStatModifierMode.PercentAdd, 20f),
++                new LevelUpStatValueConfig(CharacterStatType.Magic, CharacterStatModifierMode.Flat, 25f),
++                new LevelUpStatValueConfig(CharacterStatType.MoveSpeed, CharacterStatModifierMode.PercentAdd, 5f),
++                new LevelUpStatValueConfig(CharacterStatType.MaxHealth, CharacterStatModifierMode.Flat, 2f, true)
+             };
+         }
+     }

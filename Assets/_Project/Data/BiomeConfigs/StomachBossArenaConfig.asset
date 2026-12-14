@@ -235,8 +235,8 @@ MonoBehaviour:
         attackPowerDebuffRatio: 0.15
         attackPowerDebuffDuration: 5
         bloodBombArcHeight: 1.4
-        bloodBombProjectileScale: 4
-        bloodBombSprite: {fileID: 473467103, guid: a71f4732a4349ab45b4b1d038597c5f8, type: 3}
+        bloodBombProjectileScale: 1.15
+        bloodBombSprite: {fileID: 0}
         healingPosePreDelay: 1
         healingPoseCooldown: 15
         healingPoseDuration: 5

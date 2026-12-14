@@ -1,0 +1,34 @@
+diff --git a/Assets/_Project/Scripts/World/Biomes/Runtime/ProceduralBiomeBridge.cs b/Assets/_Project/Scripts/World/Biomes/Runtime/ProceduralBiomeBridge.cs
+index 95176dd..b4e7d60 100644
+--- a/Assets/_Project/Scripts/World/Biomes/Runtime/ProceduralBiomeBridge.cs
++++ b/Assets/_Project/Scripts/World/Biomes/Runtime/ProceduralBiomeBridge.cs
+@@ -29,6 +29,7 @@ namespace Necrocis
+ 
+         private MapGenerator mapGenerator;
+         private readonly List<EnemySpawnRuleConfig> normalEnemyRules = new List<EnemySpawnRuleConfig>();
++        private IEnemyRuleCatalog enemyRuleCatalog;
+         private MidBossArenaController bossArena;
+         private static readonly System.Func<GameObject> CreateSpawnerNode = CreateInactiveSpawnerNode;
+         protected override bool CreatesChunkTilemaps => false;
+@@ -44,11 +45,12 @@ namespace Necrocis
+         public void Configure(BiomeConfig biomeConfig)
+         {
+             config = biomeConfig;
++            enemyRuleCatalog = null;
+         }
+ 
+         public BiomeConfig GetBiomeConfig() => config;
+         public IEnemyRuleCatalog GetEnemyRuleCatalog()
+-            => new BiomeEnemyRuleCatalog(config != null ? config.GetEnemySpawnRules() : null);
++            => enemyRuleCatalog ?? new BiomeEnemyRuleCatalog(config != null ? config.GetEnemySpawnRules() : null);
+ 
+         protected override void Awake()
+         {
+@@ -183,6 +185,7 @@ namespace Necrocis
+                     : 10);
+ 
+             IReadOnlyList<EnemySpawnRuleConfig> rules = config.GetEnemySpawnRules();
++            enemyRuleCatalog = new BiomeEnemyRuleCatalog(rules);
+             for (int i = 0; i < rules.Count; i++)
+             {
+                 EnemySpawnRuleConfig rule = rules[i];

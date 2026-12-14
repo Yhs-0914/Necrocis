@@ -1,0 +1,42 @@
+{
+  "before": {
+    "attacks": "8",
+    "procs": "5",
+    "splitParents": "65",
+    "returned": "195",
+    "full": "0",
+    "peak": "58",
+    "enemyHits": "355",
+    "enemyDamage": "355"
+  },
+  "after": {
+    "attacks": "8",
+    "procs": "0",
+    "splitParents": "40",
+    "returned": "120",
+    "full": "0",
+    "peak": "32",
+    "enemyHits": "249",
+    "enemyDamage": "249"
+  },
+  "before-matched": {
+    "attacks": "8",
+    "procs": "0",
+    "splitParents": "40",
+    "returned": "120",
+    "full": "0",
+    "peak": "32",
+    "enemyHits": "249",
+    "enemyDamage": "249"
+  },
+  "after-matched": {
+    "attacks": "8",
+    "procs": "0",
+    "splitParents": "40",
+    "returned": "120",
+    "full": "0",
+    "peak": "32",
+    "enemyHits": "250",
+    "enemyDamage": "250"
+  }
+}

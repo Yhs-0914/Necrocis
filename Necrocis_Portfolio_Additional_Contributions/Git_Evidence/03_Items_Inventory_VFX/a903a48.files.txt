@@ -1,0 +1,46 @@
+a903a48ece6bd741401dba7a6328bce797ddc04b
+2026-11-25
+HOON3771
+Map_Update + Item_Update
+
+A	Assets/Resources/ItemEffects/guardian_membrane.png
+A	Assets/Resources/ItemEffects/guardian_membrane.png.meta
+A	Assets/_Project/Resources/GoldenClot.png
+A	Assets/_Project/Resources/GoldenClot.png.meta
+A	Assets/_Project/Scripts/Gameplay/Effects/ExplosiveBloodCellVfx.cs
+A	Assets/_Project/Scripts/Gameplay/Effects/ExplosiveBloodCellVfx.cs.meta
+A	Assets/_Project/Scripts/Gameplay/Effects/GuardianBlockVfx.cs
+A	Assets/_Project/Scripts/Gameplay/Effects/GuardianBlockVfx.cs.meta
+A	Assets/_Project/Scripts/Gameplay/Effects/ItemTentacleVfx.cs
+A	Assets/_Project/Scripts/Gameplay/Effects/ItemTentacleVfx.cs.meta
+M	Assets/_Project/Scripts/Gameplay/Enemies/BiomeElites/ResidueRubble.cs
+M	Assets/_Project/Scripts/Gameplay/Enemies/Combat/EnemyProjectile.cs
+M	Assets/_Project/Scripts/Gameplay/Items/Companions/IItemCompanionOwner.cs
+M	Assets/_Project/Scripts/Gameplay/Items/Companions/ItemCompanionResources.cs
+M	Assets/_Project/Scripts/Gameplay/Items/Companions/ItemCompanionRuntime.cs
+M	Assets/_Project/Scripts/Gameplay/Items/Companions/PlayerBioProjectile.cs
+M	Assets/_Project/Scripts/Gameplay/Items/Companions/PlayerBloodDrone.cs
+M	Assets/_Project/Scripts/Gameplay/Items/Companions/PlayerGuardianOrgan.cs
+M	Assets/_Project/Scripts/Gameplay/Items/Execution/IItemCombatHost.cs
+M	Assets/_Project/Scripts/Gameplay/Items/Execution/ItemAttackEffects.cs
+M	Assets/_Project/Scripts/Gameplay/Items/Execution/ItemCombatQueries.cs
+M	Assets/_Project/Scripts/Gameplay/Items/ItemDefinition.cs
+M	Assets/_Project/Scripts/Gameplay/Items/ItemDescriptionReadModel.cs
+M	Assets/_Project/Scripts/Gameplay/Items/ItemDescriptionValues.cs
+M	Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.Contexts.cs
+M	Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.Descriptions.cs
+M	Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.Runtime.cs
+M	Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.cs
+M	Assets/_Project/Scripts/Gameplay/Items/WorldItemSpawner.Rewards.cs
+M	Assets/_Project/Scripts/Gameplay/Player/Combat/BasicAttackItemEffects.cs
+M	Assets/_Project/Scripts/Gameplay/Player/Combat/PlayerAttack.cs
+M	Assets/_Project/Scripts/Gameplay/Player/Combat/Projectile.cs
+A	Assets/_Project/Scripts/World/Biomes/Runtime/GoldenVessel.cs
+A	Assets/_Project/Scripts/World/Biomes/Runtime/GoldenVessel.cs.meta
+M	Assets/_Project/Scripts/World/Biomes/Runtime/ProceduralBiomeBridge.cs
+A	outputs/blood-drone-2026-11-25/blood-drone.gif
+A	outputs/explosive-blood-cell-2026-11-25/blood-cell-burst.gif
+A	outputs/guardian-organ-2026-11-25/guardian-block.gif
+A	outputs/guardian-organ-2026-11-25/image-prompt.txt
+A	outputs/item-visual-review-2026-11-22/item-art.png
+A	outputs/tentacle-vfx-2026-11-22/tentacles.gif

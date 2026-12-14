@@ -1,0 +1,1512 @@
+diff --git a/Assets/_Project/Scripts/Player/ExpBarUI.cs b/Assets/_Project/Scripts/Player/ExpBarUI.cs
+index 2f53d7a9..c421d09f 100644
+--- a/Assets/_Project/Scripts/Player/ExpBarUI.cs
++++ b/Assets/_Project/Scripts/Player/ExpBarUI.cs
+@@ -1,136 +1,372 @@
+-using UnityEngine;
++﻿using UnityEngine;
++using UnityEngine.SceneManagement;
+ using UnityEngine.UI;
+ 
+ namespace Necrocis
+ {
+     /// <summary>
+-    /// 화면 하단 경험치 바 + 레벨 표시.
+-    /// Canvas가 없으면 자동 생성.
++    /// EXP 바 UI 표시 및 레벨/경험치 텍스트 동기화.
++    /// 수동으로 바인딩한 UI가 있으면 우선 사용하고, 없으면 런타임 기본 UI를 생성한다.
+     /// </summary>
+     public class ExpBarUI : MonoBehaviour
+     {
+-        [Header("바 색상")]
+-        [SerializeField] private Color barColor = new Color(0.3f, 0.7f, 1f, 1f);   // 경험치 채움 색상 (하늘색)
+-        [SerializeField] private Color bgColor = new Color(0.15f, 0.15f, 0.15f, 0.8f); // 배경 색상 (어두운 회색)
++        private enum FillVisualMode
++        {
++            FillAmount = 0,
++            SpriteByStep = 1
++        }
++
++        [Header("Auto Setup")]
++        [SerializeField] private bool autoCreateRuntimeUI = true;
++        [SerializeField] private bool keepCanvasAcrossScenes = true;
++
++        [Header("References")]
++        [SerializeField] private Image fillImage;
++        [SerializeField] private Text levelText;
++        [SerializeField] private Text expText;
++
++        [Header("Fill Visual")]
++        [SerializeField] private FillVisualMode fillVisualMode = FillVisualMode.FillAmount;
++        [SerializeField] private Sprite[] progressSprites;
++        [SerializeField] private bool applyFillAmountWhenUsingSprites = false;
+ 
+-        private Image fillImage;  // 경험치 채움 이미지 (Filled 모드)
+-        private Text levelText;   // 레벨 텍스트 (바 왼쪽)
+-        private Text expText;     // 경험치 수치 텍스트 (바 중앙)
+-        private int lastLevel;    // 마지막으로 표시한 레벨
++        [Header("Runtime Fallback Colors")]
++        [SerializeField] private Color barColor = new Color(0.3f, 0.7f, 1f, 1f);
++        [SerializeField] private Color bgColor = new Color(0.15f, 0.15f, 0.15f, 0.8f);
++
++        private static GameObject persistentCanvas;
++        private bool runtimeUIBuilt;
++
++        private void Awake()
++        {
++            EnsureUIReady();
++        }
+ 
+         private void Start()
+         {
+-            BuildUI();
+-            lastLevel = LevelUpManager.GetCurrentLevel();
++            EnsureUIReady();
+             UpdateDisplay();
+         }
+ 
+-        // LevelUpManager 이벤트 구독 (경험치 획득, 레벨업)
+         private void OnEnable()
+         {
++            EnsureUIReady();
+             LevelUpManager.OnExpGained += OnExpGained;
+             LevelUpManager.OnLevelUp += OnLevelUp;
++            SceneManager.sceneLoaded += HandleSceneLoaded;
++            UpdateDisplay();
+         }
+ 
+         private void OnDisable()
+         {
+             LevelUpManager.OnExpGained -= OnExpGained;
+             LevelUpManager.OnLevelUp -= OnLevelUp;
++            SceneManager.sceneLoaded -= HandleSceneLoaded;
++        }
++
++        private void OnExpGained(int amount)
++        {
++            UpdateDisplay();
+         }
+ 
+-        private void OnExpGained(int amount) => UpdateDisplay();
+-        private void OnLevelUp() => UpdateDisplay();
++        private void OnLevelUp()
++        {
++            UpdateDisplay();
++        }
++
++        private void HandleSceneLoaded(Scene _, LoadSceneMode __)
++        {
++            EnsureUIReady();
++            UpdateDisplay();
++        }
++
++        private void EnsureUIReady()
++        {
++            if (fillImage != null && levelText != null && expText != null)
++            {
++                EnsureCanvasPersistence();
++                return;
++            }
++
++            TryAutoBindExistingUI();
++            if (fillImage != null && levelText != null && expText != null)
++            {
++                EnsureCanvasPersistence();
++                return;
++            }
++
++            if (!autoCreateRuntimeUI || runtimeUIBuilt)
++            {
++                return;
++            }
++
++            BuildRuntimeUI();
++            runtimeUIBuilt = true;
++            EnsureCanvasPersistence();
++        }
++
++        private void TryAutoBindExistingUI()
++        {
++            Transform expBarRoot = null;
++            GameObject expBarCanvas = GameObject.Find("ExpBarCanvas");
++            if (expBarCanvas != null)
++            {
++                expBarRoot = expBarCanvas.transform;
++            }
++
++            if (fillImage == null)
++            {
++                if (expBarRoot != null)
++                {
++                    Transform fill = expBarRoot.Find("ExpBar/Fill");
++                    if (fill != null)
++                    {
++                        fillImage = fill.GetComponent<Image>();
++                    }
++                }
++            }
++
++            if (levelText == null)
++            {
++                if (expBarRoot != null)
++                {
++                    Transform level = expBarRoot.Find("Level");
++                    if (level != null)
++                    {
++                        levelText = level.GetComponent<Text>();
++                    }
++                }
++            }
++
++            if (expText == null)
++            {
++                if (expBarRoot != null)
++                {
++                    Transform exp = expBarRoot.Find("ExpBar/ExpText");
++                    if (exp != null)
++                    {
++                        expText = exp.GetComponent<Text>();
++                    }
++                }
++            }
++
++            if (fillImage != null && levelText != null && expText != null)
++            {
++                return;
++            }
++
++            Text[] texts = FindObjectsByType<Text>(FindObjectsInactive.Include, FindObjectsSortMode.None);
++            Image[] images = FindObjectsByType<Image>(FindObjectsInactive.Include, FindObjectsSortMode.None);
++
++            if (fillImage == null)
++            {
++                for (int i = 0; i < images.Length; i++)
++                {
++                    Image candidate = images[i];
++                    if (candidate == null) continue;
++
++                    string lowerName = candidate.name.ToLowerInvariant();
++                    if (lowerName.Contains("expfill") || lowerName == "fill" || lowerName.Contains("exp_fill"))
++                    {
++                        fillImage = candidate;
++                        break;
++                    }
++                }
++            }
++
++            if (levelText == null)
++            {
++                for (int i = 0; i < texts.Length; i++)
++                {
++                    Text candidate = texts[i];
++                    if (candidate == null) continue;
++
++                    string lowerName = candidate.name.ToLowerInvariant();
++                    if (lowerName.Contains("level") || lowerName.Contains("lv"))
++                    {
++                        levelText = candidate;
++                        break;
++                    }
++                }
++            }
++
++            if (expText == null)
++            {
++                for (int i = 0; i < texts.Length; i++)
++                {
++                    Text candidate = texts[i];
++                    if (candidate == null || candidate == levelText) continue;
++
++                    string lowerName = candidate.name.ToLowerInvariant();
++                    if (lowerName.Contains("exp"))
++                    {
++                        expText = candidate;
++                        break;
++                    }
++                }
++            }
++        }
+ 
+-        // 경험치 바와 텍스트를 현재 상태로 갱신
+         private void UpdateDisplay()
+         {
+             int level = LevelUpManager.GetCurrentLevel();
+-            float progress = LevelUpManager.GetExpProgress();
++            int currentExp = LevelUpManager.GetCurrentExp();
++            int expRequired = Mathf.Max(1, LevelUpManager.GetExpRequired());
++            float progress = Mathf.Clamp01((float)currentExp / expRequired);
+ 
+-            if (fillImage != null)
+-                fillImage.fillAmount = progress; // 0~1 비율로 채움
++            UpdateFill(progress);
+ 
+             if (levelText != null)
++            {
+                 levelText.text = $"Lv.{level}";
++            }
+ 
+             if (expText != null)
+-                expText.text = $"{LevelUpManager.GetCurrentExp()} / {LevelUpManager.GetExpRequired()}";
++            {
++                expText.text = $"{currentExp}/{expRequired}";
++            }
++        }
++
++        private void UpdateFill(float progress)
++        {
++            if (fillImage == null)
++            {
++                return;
++            }
++
++            if (fillVisualMode == FillVisualMode.SpriteByStep && progressSprites != null && progressSprites.Length > 0)
++            {
++                int index = Mathf.Clamp(Mathf.FloorToInt(progress * progressSprites.Length), 0, progressSprites.Length - 1);
++                fillImage.sprite = progressSprites[index];
++
++                if (applyFillAmountWhenUsingSprites)
++                {
++                    fillImage.fillAmount = progress;
++                }
++
++                return;
++            }
++
++            fillImage.fillAmount = progress;
+         }
+ 
+-        // UI를 코드로 동적 생성 (Canvas → 바 → 텍스트)
+-        private void BuildUI()
++        private void BuildRuntimeUI()
+         {
+-            // 전용 Canvas 생성 (ScreenSpaceOverlay, sortingOrder=50으로 항상 위에 표시)
++            if (persistentCanvas == null)
++            {
++                persistentCanvas = GameObject.Find("ExpBarCanvas");
++            }
++
++            if (persistentCanvas != null)
++            {
++                runtimeUIBuilt = true;
++                return;
++            }
++
+             GameObject canvasObj = new GameObject("ExpBarCanvas");
+-            canvasObj.transform.SetParent(transform);
++            canvasObj.transform.SetParent(null);
++
+             Canvas canvas = canvasObj.AddComponent<Canvas>();
+             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+             canvas.sortingOrder = 50;
++
+             CanvasScaler scaler = canvasObj.AddComponent<CanvasScaler>();
+             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+             scaler.referenceResolution = new Vector2(1920, 1080);
++
+             canvasObj.AddComponent<GraphicRaycaster>();
+ 
+-            // 바 컨테이너 — 화면 하단 중앙 (앵커 20%~80%)
+             GameObject barRoot = CreateUIElement("ExpBar", canvasObj.transform);
+             RectTransform barRect = barRoot.GetComponent<RectTransform>();
+             barRect.anchorMin = new Vector2(0.2f, 0f);
+             barRect.anchorMax = new Vector2(0.8f, 0f);
+             barRect.pivot = new Vector2(0.5f, 0f);
+-            barRect.anchoredPosition = new Vector2(0, 20);
+-            barRect.sizeDelta = new Vector2(0, 25);
++            barRect.anchoredPosition = new Vector2(0f, 20f);
++            barRect.sizeDelta = new Vector2(0f, 25f);
+ 
+-            // 배경 이미지
+             Image bgImage = barRoot.AddComponent<Image>();
+             bgImage.color = bgColor;
+ 
+-            // 채움 이미지 — Filled 모드로 좌→우 방향 채움
+-            GameObject fill = CreateUIElement("Fill", barRoot.transform);
+-            RectTransform fillRect = fill.GetComponent<RectTransform>();
++            GameObject fillObject = CreateUIElement("Fill", barRoot.transform);
++            RectTransform fillRect = fillObject.GetComponent<RectTransform>();
+             fillRect.anchorMin = Vector2.zero;
+             fillRect.anchorMax = Vector2.one;
+             fillRect.offsetMin = Vector2.zero;
+             fillRect.offsetMax = Vector2.zero;
+-            fillImage = fill.AddComponent<Image>();
++
++            fillImage = fillObject.AddComponent<Image>();
+             fillImage.color = barColor;
+             fillImage.type = Image.Type.Filled;
+             fillImage.fillMethod = Image.FillMethod.Horizontal;
+             fillImage.fillAmount = 0f;
+ 
+-            // 레벨 텍스트 — 바 왼쪽 (앵커 10%~20%)
+-            GameObject lvlObj = CreateUIElement("Level", canvasObj.transform);
+-            RectTransform lvlRect = lvlObj.GetComponent<RectTransform>();
+-            lvlRect.anchorMin = new Vector2(0.1f, 0f);
+-            lvlRect.anchorMax = new Vector2(0.2f, 0f);
+-            lvlRect.pivot = new Vector2(0.5f, 0f);
+-            lvlRect.anchoredPosition = new Vector2(0, 20);
+-            lvlRect.sizeDelta = new Vector2(0, 25);
++            GameObject levelObject = CreateUIElement("Level", canvasObj.transform);
++            RectTransform levelRect = levelObject.GetComponent<RectTransform>();
++            levelRect.anchorMin = new Vector2(0.1f, 0f);
++            levelRect.anchorMax = new Vector2(0.2f, 0f);
++            levelRect.pivot = new Vector2(0.5f, 0f);
++            levelRect.anchoredPosition = new Vector2(0f, 20f);
++            levelRect.sizeDelta = new Vector2(0f, 25f);
+ 
+-            levelText = lvlObj.AddComponent<Text>();
++            levelText = levelObject.AddComponent<Text>();
+             levelText.text = "Lv.1";
+             levelText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+             levelText.fontSize = 18;
+             levelText.color = Color.white;
+             levelText.alignment = TextAnchor.MiddleCenter;
+ 
+-            // EXP 텍스트 — 바 중앙에 겹쳐서 표시
+-            GameObject expObj = CreateUIElement("ExpText", barRoot.transform);
+-            RectTransform expRect = expObj.GetComponent<RectTransform>();
++            GameObject expObject = CreateUIElement("ExpText", barRoot.transform);
++            RectTransform expRect = expObject.GetComponent<RectTransform>();
+             expRect.anchorMin = Vector2.zero;
+             expRect.anchorMax = Vector2.one;
+             expRect.offsetMin = Vector2.zero;
+             expRect.offsetMax = Vector2.zero;
+ 
+-            expText = expObj.AddComponent<Text>();
+-            expText.text = "0 / 100";
++            expText = expObject.AddComponent<Text>();
++            expText.text = "0/100";
+             expText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+             expText.fontSize = 14;
+             expText.color = Color.white;
+             expText.alignment = TextAnchor.MiddleCenter;
++
++            persistentCanvas = canvasObj;
++            EnsureCanvasPersistence();
++        }
++
++        private void EnsureCanvasPersistence()
++        {
++            if (!keepCanvasAcrossScenes)
++            {
++                return;
++            }
++
++            Canvas canvas = null;
++            if (fillImage != null)
++            {
++                canvas = fillImage.GetComponentInParent<Canvas>(true);
++            }
++
++            if (canvas == null && levelText != null)
++            {
++                canvas = levelText.GetComponentInParent<Canvas>(true);
++            }
++
++            if (canvas == null && expText != null)
++            {
++                canvas = expText.GetComponentInParent<Canvas>(true);
++            }
++
++            if (canvas == null)
++            {
++                return;
++            }
++
++            GameObject canvasObject = canvas.gameObject;
++            persistentCanvas = canvasObject;
++            DontDestroyOnLoad(canvasObject);
+         }
+ 
+-        // UI 요소 생성 헬퍼 (RectTransform 포함)
+-        private GameObject CreateUIElement(string name, Transform parent)
++        private static GameObject CreateUIElement(string name, Transform parent)
+         {
+             GameObject obj = new GameObject(name, typeof(RectTransform));
+             obj.transform.SetParent(parent, false);
+diff --git a/Assets/_Project/Scripts/Player/LevelUpManager.cs b/Assets/_Project/Scripts/Player/LevelUpManager.cs
+index 9e5e53c8..986ff888 100644
+--- a/Assets/_Project/Scripts/Player/LevelUpManager.cs
++++ b/Assets/_Project/Scripts/Player/LevelUpManager.cs
+@@ -27,6 +27,7 @@ namespace Necrocis
+         private const int MAX_LEVEL = 30;          // 최대 레벨
+         private const int BASE_EXP = 100;          // 기본 필요 경험치
+         private const float EXP_MULTIPLIER = 1.25f; // 레벨당 필요 경험치 증가 배율
++        private const int ENEMY_KILL_EXP = 10;     // 잡몹 처치 고정 경험치
+ 
+         public static Action OnLevelUp;       // 레벨업 이벤트 (LevelUpUI가 구독)
+         public static Action OnJobSelect;     // 직업 선택 이벤트 (레벨 10에서 발생)
+@@ -47,6 +48,18 @@ namespace Necrocis
+             CheckLevelUp();
+         }
+ 
++        // 적 처치 시 고정 경험치 지급 (배율/개별 보상값 미적용)
++        public static void AddEnemyKillExp()
++        {
++            if (currentLevel >= MAX_LEVEL) return;
++            if (currentLevel == 10 && currentJob == JobType.None) return;
++
++            currentExp += ENEMY_KILL_EXP;
++            OnExpGained?.Invoke(ENEMY_KILL_EXP);
++
++            CheckLevelUp();
++        }
++
+         // 레벨 구간별 경험치 배율
+         // 1~9: 2배 (초반 빠른 성장), 10: 0배 (직업 선택 전 경험치 차단)
+         // 11~20: 1배 (기본), 21+: 0.8배 (후반 성장 둔화)
+diff --git a/Assets/_Project/Scripts/Player/PlayerHeartUI.cs b/Assets/_Project/Scripts/Player/PlayerHeartUI.cs
+new file mode 100644
+index 00000000..7e32a352
+--- /dev/null
++++ b/Assets/_Project/Scripts/Player/PlayerHeartUI.cs
+@@ -0,0 +1,429 @@
++using System.Collections.Generic;
++using UnityEngine;
++using UnityEngine.SceneManagement;
++using UnityEngine.UI;
++
++namespace Necrocis
++{
++    /// <summary>
++    /// Player health heart HUD.
++    /// Creates a top-left heart row and syncs it with Health.
++    /// </summary>
++    [DisallowMultipleComponent]
++    public class PlayerHeartUI : MonoBehaviour
++    {
++        [Header("Auto Setup")]
++        [SerializeField] private bool autoCreateRuntimeUI = true;
++        [SerializeField] private bool keepCanvasAcrossScenes = true;
++        [SerializeField] private bool autoFindHealth = true;
++
++        [Header("References")]
++        [SerializeField] private Health health;
++        [SerializeField] private RectTransform heartContainer;
++
++        [Header("Sprites")]
++        [SerializeField] private Sprite fullHeartSprite;
++        [SerializeField] private Sprite halfHeartSprite;
++        [SerializeField] private Sprite emptyHeartSprite;
++
++        [Header("Layout")]
++        [SerializeField] private string canvasName = "PlayerHudCanvas";
++        [SerializeField] private string heartContainerName = "HeartContainer";
++        [SerializeField] private int canvasSortingOrder = 60;
++        [SerializeField] private Vector2 canvasReferenceResolution = new Vector2(1920f, 1080f);
++        [SerializeField] private Vector2 anchoredPosition = new Vector2(36f, -36f);
++        [SerializeField] private Vector2 heartSize = new Vector2(48f, 48f);
++        [SerializeField] private float spacing = 6f;
++
++        [Header("Heart Mapping")]
++        [SerializeField] private float healthPerHeart = 2f;
++        [SerializeField] private int maxVisibleHearts = 12;
++        [SerializeField] private Color emptyHeartTint = new Color(1f, 1f, 1f, 0.35f);
++
++        private static GameObject persistentCanvas;
++        private readonly List<Image> heartImages = new List<Image>();
++
++        private bool subscribed;
++        private int cachedHeartCount = -1;
++        private Vector2 cachedAppliedHeartSize = new Vector2(-1f, -1f);
++        private float cachedAppliedSpacing = -1f;
++        private Vector2 cachedAppliedAnchorPos = new Vector2(float.MinValue, float.MinValue);
++
++        private void Awake()
++        {
++            EnsureUIReady();
++            ResolveHealth();
++        }
++
++        private void OnEnable()
++        {
++            EnsureUIReady();
++            ResolveHealth();
++            TrySubscribeHealth();
++            SceneManager.sceneLoaded += HandleSceneLoaded;
++            RefreshNow();
++        }
++
++        private void OnValidate()
++        {
++            if (heartContainer == null)
++            {
++                return;
++            }
++
++            ApplyContainerLayoutSettings();
++            ApplyHeartSizeToExisting(force: true);
++        }
++
++        private void OnDisable()
++        {
++            SceneManager.sceneLoaded -= HandleSceneLoaded;
++            TryUnsubscribeHealth();
++        }
++
++        private void HandleSceneLoaded(Scene _, LoadSceneMode __)
++        {
++            EnsureUIReady();
++            ResolveHealth();
++            TrySubscribeHealth();
++            RefreshNow();
++        }
++
++        private void ResolveHealth()
++        {
++            if (health != null)
++            {
++                return;
++            }
++
++            if (!autoFindHealth)
++            {
++                return;
++            }
++
++            health = GetComponent<Health>();
++            if (health == null)
++            {
++                health = FindFirstObjectByType<Health>();
++            }
++        }
++
++        private void TrySubscribeHealth()
++        {
++            if (subscribed || health == null)
++            {
++                return;
++            }
++
++            health.OnHealthChanged += HandleHealthChanged;
++            subscribed = true;
++        }
++
++        private void TryUnsubscribeHealth()
++        {
++            if (!subscribed || health == null)
++            {
++                subscribed = false;
++                return;
++            }
++
++            health.OnHealthChanged -= HandleHealthChanged;
++            subscribed = false;
++        }
++
++        private void HandleHealthChanged(float current, float max)
++        {
++            RefreshHearts(current, max);
++        }
++
++        private void RefreshNow()
++        {
++            if (health == null)
++            {
++                return;
++            }
++
++            RefreshHearts(health.CurrentHealth, health.MaxHealth);
++        }
++
++        private void EnsureUIReady()
++        {
++            if (heartContainer != null)
++            {
++                ApplyContainerLayoutSettings();
++                EnsureCanvasPersistence();
++                return;
++            }
++
++            TryBindExistingUI();
++            if (heartContainer != null)
++            {
++                ApplyContainerLayoutSettings();
++                EnsureCanvasPersistence();
++                return;
++            }
++
++            if (!autoCreateRuntimeUI)
++            {
++                return;
++            }
++
++            BuildRuntimeUI();
++            ApplyContainerLayoutSettings();
++            EnsureCanvasPersistence();
++        }
++
++        private void TryBindExistingUI()
++        {
++            GameObject canvasObject = GameObject.Find(canvasName);
++            if (canvasObject == null)
++            {
++                return;
++            }
++
++            Transform existingContainer = canvasObject.transform.Find(heartContainerName);
++            if (existingContainer != null)
++            {
++                heartContainer = existingContainer as RectTransform;
++            }
++        }
++
++        private void BuildRuntimeUI()
++        {
++            if (persistentCanvas == null)
++            {
++                persistentCanvas = GameObject.Find(canvasName);
++            }
++
++            if (persistentCanvas == null)
++            {
++                persistentCanvas = new GameObject(
++                    canvasName,
++                    typeof(RectTransform),
++                    typeof(Canvas),
++                    typeof(CanvasScaler),
++                    typeof(GraphicRaycaster));
++
++                Canvas canvas = persistentCanvas.GetComponent<Canvas>();
++                canvas.renderMode = RenderMode.ScreenSpaceOverlay;
++                canvas.sortingOrder = canvasSortingOrder;
++
++                CanvasScaler scaler = persistentCanvas.GetComponent<CanvasScaler>();
++                scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
++                scaler.referenceResolution = canvasReferenceResolution;
++            }
++
++            Transform existing = persistentCanvas.transform.Find(heartContainerName);
++            if (existing != null)
++            {
++                heartContainer = existing as RectTransform;
++                ApplyContainerLayoutSettings();
++                return;
++            }
++
++            GameObject containerObject = new GameObject(heartContainerName, typeof(RectTransform));
++            containerObject.transform.SetParent(persistentCanvas.transform, false);
++            heartContainer = containerObject.GetComponent<RectTransform>();
++
++            heartContainer.anchorMin = new Vector2(0f, 1f);
++            heartContainer.anchorMax = new Vector2(0f, 1f);
++            heartContainer.pivot = new Vector2(0f, 1f);
++            heartContainer.anchoredPosition = anchoredPosition;
++            heartContainer.localScale = Vector3.one;
++
++            HorizontalLayoutGroup layout = containerObject.AddComponent<HorizontalLayoutGroup>();
++            layout.childAlignment = TextAnchor.UpperLeft;
++            layout.spacing = spacing;
++            layout.childControlWidth = true;
++            layout.childControlHeight = true;
++            layout.childForceExpandWidth = false;
++            layout.childForceExpandHeight = false;
++
++            ContentSizeFitter fitter = containerObject.AddComponent<ContentSizeFitter>();
++            fitter.horizontalFit = ContentSizeFitter.FitMode.PreferredSize;
++            fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
++
++            ApplyContainerLayoutSettings();
++        }
++
++        private void EnsureCanvasPersistence()
++        {
++            if (!keepCanvasAcrossScenes || heartContainer == null)
++            {
++                return;
++            }
++
++            Canvas canvas = heartContainer.GetComponentInParent<Canvas>(true);
++            if (canvas == null)
++            {
++                return;
++            }
++
++            persistentCanvas = canvas.gameObject;
++            DontDestroyOnLoad(persistentCanvas);
++        }
++
++        private void RefreshHearts(float currentHealth, float maxHealth)
++        {
++            if (heartContainer == null || maxHealth <= 0f)
++            {
++                return;
++            }
++
++            float valuePerHeart = Mathf.Max(1f, healthPerHeart);
++            int totalHearts = Mathf.Clamp(Mathf.CeilToInt(maxHealth / valuePerHeart), 1, Mathf.Max(1, maxVisibleHearts));
++            EnsureHeartImageCount(totalHearts);
++            ApplyContainerLayoutSettings();
++            ApplyHeartSizeToExisting(force: false);
++
++            float halfUnit = valuePerHeart * 0.5f;
++            int filledHalfUnits = Mathf.Clamp(
++                Mathf.FloorToInt((Mathf.Max(0f, currentHealth) + 0.001f) / halfUnit),
++                0,
++                totalHearts * 2);
++
++            for (int i = 0; i < totalHearts; i++)
++            {
++                int units = Mathf.Clamp(filledHalfUnits - (i * 2), 0, 2);
++                ApplyHeartState(heartImages[i], units);
++            }
++        }
++
++        private void EnsureHeartImageCount(int count)
++        {
++            if (count == cachedHeartCount && heartImages.Count == count)
++            {
++                return;
++            }
++
++            for (int i = heartContainer.childCount - 1; i >= 0; i--)
++            {
++                Destroy(heartContainer.GetChild(i).gameObject);
++            }
++
++            heartImages.Clear();
++            for (int i = 0; i < count; i++)
++            {
++                GameObject heartObject = new GameObject($"Heart_{i + 1}", typeof(RectTransform), typeof(Image), typeof(LayoutElement));
++                heartObject.transform.SetParent(heartContainer, false);
++
++                RectTransform rect = heartObject.GetComponent<RectTransform>();
++                rect.sizeDelta = heartSize;
++                rect.localScale = Vector3.one;
++
++                LayoutElement layout = heartObject.GetComponent<LayoutElement>();
++                layout.minWidth = heartSize.x;
++                layout.minHeight = heartSize.y;
++                layout.preferredWidth = heartSize.x;
++                layout.preferredHeight = heartSize.y;
++                layout.flexibleWidth = 0f;
++                layout.flexibleHeight = 0f;
++
++                Image image = heartObject.GetComponent<Image>();
++                image.preserveAspect = true;
++                heartImages.Add(image);
++            }
++
++            cachedHeartCount = count;
++            cachedAppliedHeartSize = new Vector2(-1f, -1f);
++            LayoutRebuilder.ForceRebuildLayoutImmediate(heartContainer);
++        }
++
++        private void ApplyContainerLayoutSettings()
++        {
++            if (heartContainer == null)
++            {
++                return;
++            }
++
++            if (cachedAppliedAnchorPos != anchoredPosition)
++            {
++                heartContainer.anchoredPosition = anchoredPosition;
++                cachedAppliedAnchorPos = anchoredPosition;
++            }
++
++            HorizontalLayoutGroup layout = heartContainer.GetComponent<HorizontalLayoutGroup>();
++            if (layout == null)
++            {
++                return;
++            }
++
++            if (!Mathf.Approximately(cachedAppliedSpacing, spacing))
++            {
++                layout.spacing = spacing;
++                cachedAppliedSpacing = spacing;
++            }
++        }
++
++        private void ApplyHeartSizeToExisting(bool force)
++        {
++            if (heartContainer == null || heartImages.Count == 0)
++            {
++                return;
++            }
++
++            Vector2 clampedSize = new Vector2(
++                Mathf.Max(1f, heartSize.x),
++                Mathf.Max(1f, heartSize.y));
++
++            if (!force && cachedAppliedHeartSize == clampedSize)
++            {
++                return;
++            }
++
++            for (int i = 0; i < heartImages.Count; i++)
++            {
++                Image image = heartImages[i];
++                if (image == null)
++                {
++                    continue;
++                }
++
++                RectTransform rect = image.rectTransform;
++                rect.sizeDelta = clampedSize;
++                rect.localScale = Vector3.one;
++
++                LayoutElement layout = image.GetComponent<LayoutElement>();
++                if (layout == null)
++                {
++                    layout = image.gameObject.AddComponent<LayoutElement>();
++                }
++
++                layout.minWidth = clampedSize.x;
++                layout.minHeight = clampedSize.y;
++                layout.preferredWidth = clampedSize.x;
++                layout.preferredHeight = clampedSize.y;
++                layout.flexibleWidth = 0f;
++                layout.flexibleHeight = 0f;
++            }
++
++            cachedAppliedHeartSize = clampedSize;
++            LayoutRebuilder.ForceRebuildLayoutImmediate(heartContainer);
++        }
++
++        private void ApplyHeartState(Image image, int units)
++        {
++            if (image == null)
++            {
++                return;
++            }
++
++            if (units >= 2)
++            {
++                image.sprite = fullHeartSprite != null ? fullHeartSprite : halfHeartSprite;
++                image.color = Color.white;
++                return;
++            }
++
++            if (units == 1)
++            {
++                image.sprite = halfHeartSprite != null ? halfHeartSprite : fullHeartSprite;
++                image.color = Color.white;
++                return;
++            }
++
++            image.sprite = emptyHeartSprite != null ? emptyHeartSprite : fullHeartSprite;
++            image.color = emptyHeartSprite != null ? Color.white : emptyHeartTint;
++        }
++    }
++}
+diff --git a/Assets/_Project/Scripts/UI/PlayerSkillCooldownUIBinder.cs b/Assets/_Project/Scripts/UI/PlayerSkillCooldownUIBinder.cs
+new file mode 100644
+index 00000000..7b7fa484
+--- /dev/null
++++ b/Assets/_Project/Scripts/UI/PlayerSkillCooldownUIBinder.cs
+@@ -0,0 +1,261 @@
++using Necrocis;
++using UnityEngine;
++using UnityEngine.SceneManagement;
++
++[DisallowMultipleComponent]
++public class PlayerSkillCooldownUIBinder : MonoBehaviour
++{
++    private static PlayerSkillCooldownUIBinder persistentInstance;
++    private const int Skill1UnlockLevel = 10;
++    private const int Skill2UnlockLevel = 20;
++
++    [Header("References")]
++    [SerializeField] private PlayerClassSkillController skillController;
++    [SerializeField] private SkillCooldownUI skillEUI;
++    [SerializeField] private SkillCooldownUI skillRUI;
++
++    [Header("Scene Transition")]
++    [SerializeField] private bool keepUIAcrossScenes = true;
++    [SerializeField] private Transform persistenceRoot;
++    [SerializeField] private bool suppressDuplicateSkillUI = true;
++
++    [Header("Labels")]
++    [SerializeField] private bool autoApplyKeyLabels = true;
++    [SerializeField] private string skillELabel = "E";
++    [SerializeField] private string skillRLabel = "R";
++
++    private void Awake()
++    {
++        if (!RegisterPersistentInstanceIfNeeded())
++        {
++            return;
++        }
++
++        TryResolveController();
++        ApplyKeyLabels();
++        EnsurePersistence();
++    }
++
++    private void OnEnable()
++    {
++        TryResolveController();
++        Subscribe();
++        SubscribeLevelEvents();
++        SceneManager.sceneLoaded += HandleSceneLoaded;
++        SyncUnlockState();
++        SyncCurrentCooldownState();
++    }
++
++    private void OnDisable()
++    {
++        SceneManager.sceneLoaded -= HandleSceneLoaded;
++        Unsubscribe();
++        UnsubscribeLevelEvents();
++
++        if (persistentInstance == this)
++        {
++            persistentInstance = null;
++        }
++    }
++
++    private void HandleSceneLoaded(Scene _, LoadSceneMode __)
++    {
++        TryResolveController();
++        Subscribe();
++        EnsurePersistence();
++        SyncUnlockState();
++        SyncCurrentCooldownState();
++    }
++
++    private void TryResolveController()
++    {
++        if (skillController != null)
++        {
++            return;
++        }
++
++        skillController = FindFirstObjectByType<PlayerClassSkillController>();
++    }
++
++    private void Subscribe()
++    {
++        if (skillController == null)
++        {
++            Debug.LogWarning($"[{nameof(PlayerSkillCooldownUIBinder)}] PlayerClassSkillController not found.", this);
++            return;
++        }
++
++        skillController.CooldownStarted -= HandleCooldownStarted;
++        skillController.CooldownStarted += HandleCooldownStarted;
++        skillController.CooldownReset -= HandleCooldownReset;
++        skillController.CooldownReset += HandleCooldownReset;
++    }
++
++    private void Unsubscribe()
++    {
++        if (skillController == null)
++        {
++            return;
++        }
++
++        skillController.CooldownStarted -= HandleCooldownStarted;
++        skillController.CooldownReset -= HandleCooldownReset;
++    }
++
++    private void HandleCooldownStarted(PlayerClassSkillController.SkillSlot slot, float duration)
++    {
++        SkillCooldownUI targetUI = GetTargetUI(slot);
++        if (targetUI == null || !IsSlotUnlocked(slot))
++        {
++            return;
++        }
++
++        targetUI.StartCooldown(duration);
++    }
++
++    private void HandleCooldownReset(PlayerClassSkillController.SkillSlot slot)
++    {
++        SkillCooldownUI targetUI = GetTargetUI(slot);
++        targetUI?.ForceReady();
++    }
++
++    private void SyncCurrentCooldownState()
++    {
++        if (skillController == null)
++        {
++            return;
++        }
++
++        SyncSlot(PlayerClassSkillController.SkillSlot.Skill1);
++        SyncSlot(PlayerClassSkillController.SkillSlot.Skill2);
++    }
++
++    private void SyncSlot(PlayerClassSkillController.SkillSlot slot)
++    {
++        SkillCooldownUI targetUI = GetTargetUI(slot);
++        if (targetUI == null)
++        {
++            return;
++        }
++
++        if (!IsSlotUnlocked(slot))
++        {
++            targetUI.ForceReady();
++            return;
++        }
++
++        float remain = skillController.GetRemainingCooldown(slot);
++        if (remain > 0f)
++        {
++            float configured = skillController.GetConfiguredCooldown(slot);
++            targetUI.StartCooldown(remain, configured);
++            return;
++        }
++
++        targetUI.ForceReady();
++    }
++
++    private void SubscribeLevelEvents()
++    {
++        LevelUpManager.OnLevelUp -= HandleLevelProgressOrJobChanged;
++        LevelUpManager.OnLevelUp += HandleLevelProgressOrJobChanged;
++        LevelUpManager.OnJobSelect -= HandleLevelProgressOrJobChanged;
++        LevelUpManager.OnJobSelect += HandleLevelProgressOrJobChanged;
++        LevelUpManager.OnJobChanged -= HandleJobChanged;
++        LevelUpManager.OnJobChanged += HandleJobChanged;
++    }
++
++    private void UnsubscribeLevelEvents()
++    {
++        LevelUpManager.OnLevelUp -= HandleLevelProgressOrJobChanged;
++        LevelUpManager.OnJobSelect -= HandleLevelProgressOrJobChanged;
++        LevelUpManager.OnJobChanged -= HandleJobChanged;
++    }
++
++    private void HandleLevelProgressOrJobChanged()
++    {
++        SyncUnlockState();
++        SyncCurrentCooldownState();
++    }
++
++    private void HandleJobChanged(JobType _)
++    {
++        SyncUnlockState();
++        SyncCurrentCooldownState();
++    }
++
++    private void SyncUnlockState()
++    {
++        skillEUI?.SetUnlocked(IsSlotUnlocked(PlayerClassSkillController.SkillSlot.Skill1));
++        skillRUI?.SetUnlocked(IsSlotUnlocked(PlayerClassSkillController.SkillSlot.Skill2));
++    }
++
++    private bool IsSlotUnlocked(PlayerClassSkillController.SkillSlot slot)
++    {
++        int level = LevelUpManager.GetCurrentLevel();
++        bool hasSelectedJob = LevelUpManager.GetCurrentJob() != JobType.None;
++        if (!hasSelectedJob)
++        {
++            return false;
++        }
++
++        return slot == PlayerClassSkillController.SkillSlot.Skill1
++            ? level >= Skill1UnlockLevel
++            : level >= Skill2UnlockLevel;
++    }
++
++    private SkillCooldownUI GetTargetUI(PlayerClassSkillController.SkillSlot slot)
++    {
++        return slot == PlayerClassSkillController.SkillSlot.Skill1 ? skillEUI : skillRUI;
++    }
++
++    private void ApplyKeyLabels()
++    {
++        if (!autoApplyKeyLabels)
++        {
++            return;
++        }
++
++        skillEUI?.SetKeyLabel(skillELabel);
++        skillRUI?.SetKeyLabel(skillRLabel);
++    }
++
++    private void EnsurePersistence()
++    {
++        if (!keepUIAcrossScenes)
++        {
++            return;
++        }
++
++        Transform root = persistenceRoot != null ? persistenceRoot : transform.root;
++        if (root == null)
++        {
++            return;
++        }
++
++        DontDestroyOnLoad(root.gameObject);
++    }
++
++    private bool RegisterPersistentInstanceIfNeeded()
++    {
++        if (!keepUIAcrossScenes)
++        {
++            return true;
++        }
++
++        if (persistentInstance == null || persistentInstance == this)
++        {
++            persistentInstance = this;
++            return true;
++        }
++
++        if (suppressDuplicateSkillUI)
++        {
++            skillEUI?.gameObject.SetActive(false);
++            skillRUI?.gameObject.SetActive(false);
++        }
++
++        enabled = false;
++        return false;
++    }
++}
+diff --git a/Assets/_Project/Scripts/UI/SkillCooldownUI.cs b/Assets/_Project/Scripts/UI/SkillCooldownUI.cs
+new file mode 100644
+index 00000000..001ef39f
+--- /dev/null
++++ b/Assets/_Project/Scripts/UI/SkillCooldownUI.cs
+@@ -0,0 +1,348 @@
++using System;
++using System.Collections;
++using UnityEngine;
++using UnityEngine.UI;
++using TMPro;
++
++[DisallowMultipleComponent]
++public class SkillCooldownUI : MonoBehaviour
++{
++    [Header("UI References")]
++    [SerializeField] private Image iconImage;
++    [SerializeField] private Image cooldownFillImage;
++    [SerializeField] private Button clickButton;
++    [SerializeField] private CanvasGroup interactionBlocker;
++    [SerializeField] private Text keyText;
++    [SerializeField] private Text cooldownText;
++    [SerializeField] private TMP_Text keyTMPText;
++    [SerializeField] private TMP_Text cooldownTMPText;
++
++    [Header("Visual Settings")]
++    [SerializeField] private Color readyIconColor = Color.white;
++    [SerializeField] private Color coolingIconColor = new Color(0.45f, 0.45f, 0.45f, 1f);
++    [SerializeField] private Color lockedIconColor = new Color(0.45f, 0.45f, 0.45f, 1f);
++    [SerializeField] private Color cooldownOverlayColor = new Color(0f, 0f, 0f, 0.6f);
++    [SerializeField] private bool useUnscaledTime;
++
++    [Header("Options")]
++    [SerializeField] private string keyLabel = "E";
++    [SerializeField] private bool showRemainingSeconds = true;
++    [SerializeField] private bool blockClickWhileCooling = true;
++    [SerializeField] [Min(0)] private int remainingTimeDecimalPlaces = 1;
++
++    private Coroutine cooldownCoroutine;
++    private float cooldownDuration;
++    private float remainingCooldown;
++    private float normalizedProgress;
++    private bool cachedButtonInteractable = true;
++    private bool hasCachedButtonInteractable;
++    private bool cachedCanvasGroupBlocksRaycasts = true;
++    private bool hasCachedCanvasGroupBlocksRaycasts;
++
++    public bool IsCoolingDown { get; private set; }
++    public bool IsUnlocked { get; private set; } = true;
++    public float RemainingCooldown => remainingCooldown;
++    public float CooldownDuration => cooldownDuration;
++    public float NormalizedProgress => normalizedProgress;
++    public event Action<float> CooldownProgressChanged;
++    public event Action<bool> CooldownStateChanged;
++
++    private void Awake()
++    {
++        ValidateReferences();
++        ApplyFillDefaults();
++        ApplyIdleVisual();
++        ApplyKeyLabel();
++    }
++
++    private void OnValidate()
++    {
++        ApplyFillDefaults();
++        ApplyKeyLabel();
++    }
++
++    private void OnDisable()
++    {
++        if (cooldownCoroutine != null)
++        {
++            StopCoroutine(cooldownCoroutine);
++            cooldownCoroutine = null;
++        }
++
++        SetButtonInteractableDuringCooldown(isCoolingDown: false);
++    }
++
++    public void SetKeyLabel(string label)
++    {
++        keyLabel = label;
++        ApplyKeyLabel();
++    }
++
++    public void StartCooldown(float seconds)
++    {
++        StartCooldown(seconds, seconds);
++    }
++
++    public void StartCooldown(float remainingSeconds, float totalDurationSeconds)
++    {
++        if (!IsUnlocked)
++        {
++            ForceReady();
++            return;
++        }
++
++        float safeRemain = Mathf.Max(0f, remainingSeconds);
++        float safeTotal = Mathf.Max(safeRemain, totalDurationSeconds);
++
++        if (cooldownCoroutine != null)
++        {
++            StopCoroutine(cooldownCoroutine);
++            cooldownCoroutine = null;
++        }
++
++        if (safeRemain <= 0f)
++        {
++            ForceReady();
++            return;
++        }
++
++        cooldownCoroutine = StartCoroutine(CooldownRoutine(safeRemain, safeTotal));
++    }
++
++    public void SetIconSprite(Sprite sprite, bool syncOverlaySprite = true)
++    {
++        if (iconImage != null)
++        {
++            iconImage.sprite = sprite;
++        }
++
++        if (syncOverlaySprite && cooldownFillImage != null)
++        {
++            cooldownFillImage.sprite = sprite;
++        }
++    }
++
++    public void ForceReady()
++    {
++        IsCoolingDown = false;
++        cooldownDuration = 0f;
++        remainingCooldown = 0f;
++        normalizedProgress = 0f;
++        SetFillAmount(0f);
++        SetCooldownText(string.Empty);
++        SetButtonInteractableDuringCooldown(isCoolingDown: !IsUnlocked);
++        ApplyIdleVisual();
++        CooldownStateChanged?.Invoke(false);
++        CooldownProgressChanged?.Invoke(0f);
++    }
++
++    public void SetUnlocked(bool unlocked)
++    {
++        if (IsUnlocked == unlocked)
++        {
++            return;
++        }
++
++        IsUnlocked = unlocked;
++        ForceReady();
++    }
++
++    private IEnumerator CooldownRoutine(float remainingDuration, float totalDuration)
++    {
++        IsCoolingDown = true;
++        cooldownDuration = Mathf.Max(0.0001f, totalDuration);
++        remainingCooldown = Mathf.Max(0f, remainingDuration);
++        ApplyCoolingVisual();
++        CooldownStateChanged?.Invoke(true);
++        SetButtonInteractableDuringCooldown(isCoolingDown: true);
++        UpdateVisualByRemainingTime(remainingCooldown);
++
++        while (remainingCooldown > 0f)
++        {
++            float deltaTime = useUnscaledTime ? Time.unscaledDeltaTime : Time.deltaTime;
++            remainingCooldown = Mathf.Max(0f, remainingCooldown - deltaTime);
++            UpdateVisualByRemainingTime(remainingCooldown);
++            yield return null;
++        }
++
++        if (remainingCooldown <= 0f)
++        {
++            cooldownCoroutine = null;
++            ForceReady();
++        }
++    }
++
++    private void ValidateReferences()
++    {
++        if (iconImage == null)
++        {
++            Debug.LogWarning($"[{nameof(SkillCooldownUI)}] Icon Image is not assigned on {name}.", this);
++        }
++
++        if (cooldownFillImage == null)
++        {
++            Debug.LogWarning($"[{nameof(SkillCooldownUI)}] Cooldown Fill Image is not assigned on {name}.", this);
++        }
++    }
++
++    private void ApplyFillDefaults()
++    {
++        if (cooldownFillImage == null)
++        {
++            return;
++        }
++
++        if (iconImage != null && cooldownFillImage.sprite == null)
++        {
++            cooldownFillImage.sprite = iconImage.sprite;
++        }
++
++        cooldownFillImage.type = Image.Type.Filled;
++        cooldownFillImage.fillMethod = Image.FillMethod.Vertical;
++        cooldownFillImage.fillOrigin = (int)Image.OriginVertical.Bottom;
++        cooldownFillImage.raycastTarget = false;
++        cooldownFillImage.color = cooldownOverlayColor;
++        cooldownFillImage.fillAmount = 0f;
++    }
++
++    private void ApplyReadyVisual()
++    {
++        if (iconImage != null)
++        {
++            iconImage.color = readyIconColor;
++        }
++    }
++
++    private void ApplyCoolingVisual()
++    {
++        if (iconImage != null)
++        {
++            iconImage.color = coolingIconColor;
++        }
++    }
++
++    private void ApplyLockedVisual()
++    {
++        if (iconImage != null)
++        {
++            iconImage.color = lockedIconColor;
++        }
++    }
++
++    private void ApplyIdleVisual()
++    {
++        if (IsUnlocked)
++        {
++            ApplyReadyVisual();
++            return;
++        }
++
++        ApplyLockedVisual();
++    }
++
++    private void ApplyKeyLabel()
++    {
++        if (keyText != null)
++        {
++            keyText.text = keyLabel;
++        }
++
++        if (keyTMPText != null)
++        {
++            keyTMPText.text = keyLabel;
++        }
++    }
++
++    private void UpdateRemainingText(float seconds)
++    {
++        if (!showRemainingSeconds)
++        {
++            SetCooldownText(string.Empty);
++            return;
++        }
++
++        int decimals = Mathf.Clamp(remainingTimeDecimalPlaces, 0, 3);
++        string format = $"F{decimals}";
++        SetCooldownText(seconds.ToString(format));
++    }
++
++    private void SetCooldownText(string value)
++    {
++        if (cooldownText != null)
++        {
++            cooldownText.text = value;
++        }
++
++        if (cooldownTMPText != null)
++        {
++            cooldownTMPText.text = value;
++        }
++    }
++
++    private void SetFillAmount(float value)
++    {
++        float clamped = Mathf.Clamp01(value);
++        normalizedProgress = clamped;
++
++        if (cooldownFillImage != null)
++        {
++            cooldownFillImage.fillAmount = clamped;
++        }
++
++        CooldownProgressChanged?.Invoke(clamped);
++    }
++
++    private void UpdateVisualByRemainingTime(float remaining)
++    {
++        float progress = cooldownDuration <= 0f ? 1f : 1f - Mathf.Clamp01(remaining / cooldownDuration);
++        SetFillAmount(progress);
++        UpdateRemainingText(remaining);
++    }
++
++    private void SetButtonInteractableDuringCooldown(bool isCoolingDown)
++    {
++        if (!blockClickWhileCooling)
++        {
++            return;
++        }
++
++        if (isCoolingDown)
++        {
++            if (clickButton != null)
++            {
++                if (!hasCachedButtonInteractable)
++                {
++                    cachedButtonInteractable = clickButton.interactable;
++                    hasCachedButtonInteractable = true;
++                }
++
++                clickButton.interactable = false;
++            }
++
++            if (interactionBlocker != null)
++            {
++                if (!hasCachedCanvasGroupBlocksRaycasts)
++                {
++                    cachedCanvasGroupBlocksRaycasts = interactionBlocker.blocksRaycasts;
++                    hasCachedCanvasGroupBlocksRaycasts = true;
++                }
++
++                interactionBlocker.blocksRaycasts = false;
++            }
++
++            return;
++        }
++
++        if (clickButton != null && hasCachedButtonInteractable)
++        {
++            clickButton.interactable = cachedButtonInteractable;
++            hasCachedButtonInteractable = false;
++        }
++
++        if (interactionBlocker != null && hasCachedCanvasGroupBlocksRaycasts)
++        {
++            interactionBlocker.blocksRaycasts = cachedCanvasGroupBlocksRaycasts;
++            hasCachedCanvasGroupBlocksRaycasts = false;
++        }
++    }
++}

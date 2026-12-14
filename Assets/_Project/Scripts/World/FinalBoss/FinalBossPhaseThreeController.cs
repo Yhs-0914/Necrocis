@@ -314,6 +314,7 @@ namespace Necrocis
         private void LateUpdate()
         {
             if (!IsActive || bossVisual == null) return;
+            UpdatePlayerDangerCue();
             if (appearanceApplied) UpdateSpriteAnimation();
             if (appearanceApplied)
             {
@@ -388,6 +389,7 @@ namespace Necrocis
         public void StopMovement()
         {
             ReleaseGrab();
+            playerDangerWarnings.Clear();
             GetComponent<FinalBossPhaseTwoController>()?.SetMobileReflection(false);
             if (effectRoot != null)
             {

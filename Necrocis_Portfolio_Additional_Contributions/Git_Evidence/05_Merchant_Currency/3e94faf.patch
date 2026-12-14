@@ -1,0 +1,107 @@
+diff --git a/Assets/_Project/Editor/CurrencyEconomyChecks.cs b/Assets/_Project/Editor/CurrencyEconomyChecks.cs
+index 3b8d05e..ebe112c 100644
+--- a/Assets/_Project/Editor/CurrencyEconomyChecks.cs
++++ b/Assets/_Project/Editor/CurrencyEconomyChecks.cs
+@@ -255,29 +255,30 @@ namespace NecrocisEditor
+                 for (int i = 0; i < 3; i++)
+                 {
+                     string incoming = stages[i].ItemId;
+-                    Require(MerchantItemPricing.GetListPrice(incoming) == (i + 1) * 50
+-                        && MerchantItemPricing.TryQuote(incoming, null, out var direct) && direct.Price == (i + 1) * 50 && !direct.IsUpgrade,
++                    int expected = i == 1 ? MerchantItemPricing.GetListPrice(incoming) : (i + 1) * 50;
++                    Require(MerchantItemPricing.GetListPrice(incoming) == expected
++                        && MerchantItemPricing.TryQuote(incoming, null, out var direct) && direct.Price == expected && !direct.IsUpgrade,
+                         family.Key + " direct stage " + (i + 1) + " price");
+                     Require(!MerchantItemPricing.TryQuote(incoming, new[] { incoming.ToUpperInvariant() }, out _), "same item never sells twice: " + incoming);
+                     for (int j = 0; j < 3; j++)
+                     {
+                         bool allowed = MerchantItemPricing.TryQuote(incoming, new[] { stages[j].ItemId }, out var quote);
+                         Require(allowed == (j < i), family.Key + " lower/equal/higher purchase guard " + i + "/" + j);
+-                        if (allowed) Require(quote.Price == (i - j) * 50 && quote.ReplacementItemId == stages[j].ItemId,
++                        if (allowed) Require(quote.Price == expected - MerchantItemPricing.GetListPrice(stages[j].ItemId) && quote.ReplacementItemId == stages[j].ItemId,
+                             family.Key + " upgrade pays only stage difference");
+                     }
+                 }
+                 Require(MerchantItemPricing.TryQuote(stages[2].ItemId, new[] { stages[0].ItemId, stages[1].ItemId }, out var highest)
+-                    && highest.Price == 50 && highest.ReplacementItemId == stages[1].ItemId, family.Key + " legacy multiple stages credit only the highest");
++                    && highest.Price == 150 - MerchantItemPricing.GetListPrice(stages[1].ItemId) && highest.ReplacementItemId == stages[1].ItemId, family.Key + " legacy multiple stages credit only the highest");
+             }
+             Require(MerchantItemPricing.TryQuote("swift_cell", new[] { "piercing_mucus" }, out var independent)
+                 && independent.Price == 100 && !independent.IsUpgrade, "independent items keep price 100 without unrelated discounts");
+             foreach (var (basic, stronger) in new[] { ("dense_muscle", "hardened_muscle"), ("vital_cell", "vital_organ"), ("elastic_fiber", "active_fiber") })
+             {
+                 Require(MerchantItemPricing.TryQuote(basic.ToUpperInvariant(), new[] { stronger }, out var budget)
+-                    && budget.Price == 50 && !budget.IsUpgrade, basic + " costs 50 even when the stronger stat item is owned");
++                    && budget.Price == (basic == "dense_muscle" ? 100 : 50) && !budget.IsUpgrade, basic + " retains its price even when the stronger stat item is owned");
+                 Require(MerchantItemPricing.TryQuote(stronger, new[] { basic }, out var standard)
+-                    && standard.Price == 100 && !standard.IsUpgrade, stronger + " costs 100 and can coexist with basic stat item");
++                    && standard.Price == (stronger == "hardened_muscle" ? 150 : 100) && !standard.IsUpgrade, stronger + " retains its price and can coexist with basic stat item");
+             }
+             Require(!MerchantItemPricing.TryQuote(null, null, out _) && !MerchantItemPricing.TryQuote(" ", null, out _), "invalid price requests rejected");
+         }
+diff --git a/Assets/_Project/Scripts/Core/Contracts/CurrencyEconomy.cs b/Assets/_Project/Scripts/Core/Contracts/CurrencyEconomy.cs
+index 023de47..9f0601f 100644
+--- a/Assets/_Project/Scripts/Core/Contracts/CurrencyEconomy.cs
++++ b/Assets/_Project/Scripts/Core/Contracts/CurrencyEconomy.cs
+@@ -6,9 +6,9 @@ namespace Necrocis
+         public const int EliteKill = 10;
+         public const int RegionBossClear = 50;
+         public const int BasicStatItemPrice = 50;
+-        public const int TierOneItemPrice = 50;
++        public const int TierOneItemPrice = 150;
+         public const int TierTwoItemPrice = 100;
+-        public const int TierThreeItemPrice = 150;
++        public const int TierThreeItemPrice = 50;
+         public const int ItemPrice = TierTwoItemPrice; // Independent items keep the existing price.
+         public const int RecoveryPrice = 25;
+         public const float RecoveryHealth = 2f;
+diff --git a/Assets/_Project/Scripts/Core/Contracts/MerchantItemPricing.cs b/Assets/_Project/Scripts/Core/Contracts/MerchantItemPricing.cs
+index 27feafc..bdaf025 100644
+--- a/Assets/_Project/Scripts/Core/Contracts/MerchantItemPricing.cs
++++ b/Assets/_Project/Scripts/Core/Contracts/MerchantItemPricing.cs
+@@ -63,17 +63,31 @@ namespace Necrocis
+         public static bool TryGetTier(string itemId, out MerchantItemTier tier)
+             => index.TryGetValue(itemId ?? string.Empty, out tier);
+ 
+-        private static int PriceForLevel(int level) => level == 1 ? CurrencyEconomy.TierOneItemPrice
+-            : level == 3 ? CurrencyEconomy.TierThreeItemPrice : CurrencyEconomy.TierTwoItemPrice;
++        private static int PriceForLevel(int level) => level == 1 ? CurrencyEconomy.TierThreeItemPrice
++            : level == 3 ? CurrencyEconomy.TierOneItemPrice : CurrencyEconomy.TierTwoItemPrice;
+ 
+-        private static readonly HashSet<string> basicStatItems = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
++        private static readonly HashSet<string> topPerformanceItems = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+         {
+-            "dense_muscle", "vital_cell", "elastic_fiber"
++            "hardened_muscle", "double_core", "triple_core", "beam_organ",
++            "reflux_organ", "overheated_organ", "rampage_bloodflow", "rupture_muscle",
++            "forbidden_growth", "bio_gamble", "split_regeneration", "platelet_membrane",
++            "macrophage", "focused_nerve",
++        };
++
++        private static readonly HashSet<string> lowPerformanceItems = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
++        {
++            "vital_cell", "elastic_fiber", "elongated_fiber", "unstable_cell",
++            "pulse_bullet", "vascular_reflection", "acidic_rupture", "void_cell",
++            "overclock_nerve", "imperfect_regeneration", "reflective_skin", "bio_barrier",
++            "frenzy_hormone", "infected_host", "spore_colony", "gluttonous_organ",
++            "berserk_cell",
+         };
+ 
+         public static int GetListPrice(string itemId)
+         {
+-            if (basicStatItems.Contains(itemId)) return CurrencyEconomy.BasicStatItemPrice;
++            if (topPerformanceItems.Contains(itemId)) return CurrencyEconomy.TierOneItemPrice;
++            if (lowPerformanceItems.Contains(itemId)) return CurrencyEconomy.TierThreeItemPrice;
++            // Unranked legacy upgrade stages retain their original list prices.
+             return TryGetTier(itemId, out var tier) ? PriceForLevel(tier.Level) : CurrencyEconomy.ItemPrice;
+         }
+ 
+@@ -96,7 +110,7 @@ namespace Necrocis
+                 if (owned.Level > ownedLevel) { ownedLevel = owned.Level; replacement = ownedId; }
+             }
+             int listPrice = GetListPrice(itemId);
+-            quote = new MerchantPurchaseQuote(listPrice, listPrice - (ownedLevel > 0 ? PriceForLevel(ownedLevel) : 0), replacement);
++            quote = new MerchantPurchaseQuote(listPrice, listPrice - (replacement != null ? GetListPrice(replacement) : 0), replacement);
+             return true;
+         }
+     }

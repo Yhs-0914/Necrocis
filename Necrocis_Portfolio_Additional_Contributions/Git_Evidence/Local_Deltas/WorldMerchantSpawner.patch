@@ -1,0 +1,35 @@
+diff --git a/Assets/_Project/Scripts/Gameplay/Merchants/WorldMerchantSpawner.cs b/Assets/_Project/Scripts/Gameplay/Merchants/WorldMerchantSpawner.cs
+index b71d1e5..59d498c 100644
+--- a/Assets/_Project/Scripts/Gameplay/Merchants/WorldMerchantSpawner.cs
++++ b/Assets/_Project/Scripts/Gameplay/Merchants/WorldMerchantSpawner.cs
+@@ -7,7 +7,7 @@ namespace Necrocis
+     public sealed class WorldMerchantSpawner : MonoBehaviour
+     {
+         [Tooltip("테스트 중에는 저장된 상인 위치 대신 플레이어 입구 근처에 배치합니다.")]
+-        [SerializeField] private bool spawnNearEntranceForTesting = true;
++        [SerializeField] private bool spawnNearEntranceForTesting;
+         private BiomeManager biome;
+         private MapGenerator terrain;
+         private bool attempted;
+@@ -44,6 +44,7 @@ namespace Necrocis
+             bool Walkable(Vector2Int cell) => biome.IsValidPosition(cell.x, cell.y)
+                 && biome.IsWalkable(cell.x, cell.y) && (terrain == null || !terrain.Data.GetCell(cell.x, cell.y).Occupied);
+             var saved = SaveService.FindWorldMerchant(biome.BiomeType, biome.Seed);
++            var savedCell = saved != null ? new Vector2Int(saved.x, saved.y) : default;
+             Vector2Int selected;
+             int randomSeed = unchecked(biome.Seed * 397 ^ (int)biome.BiomeType * 7919 ^ 0x4D4552);
+             if (spawnNearEntranceForTesting)
+@@ -54,11 +55,9 @@ namespace Necrocis
+                 { Debug.LogWarning("[Merchant] 입구 근처에 안전한 테스트 상인 위치가 없습니다."); return; }
+                 UsedPreferredDistances = preferred;
+             }
+-            else if (saved != null)
++            else if (saved != null && Walkable(savedCell) && !Excluded(savedCell))
+             {
+-                selected = new Vector2Int(saved.x, saved.y);
+-                if (!Walkable(selected) || Excluded(selected))
+-                { Debug.LogWarning("[Merchant] 저장된 상인 위치가 현재 지형에서 유효하지 않습니다."); return; }
++                selected = savedCell;
+                 UsedPreferredDistances = Vector2Int.Distance(selected, entrance) >= MerchantPlacement.EntranceDistance
+                     && (!BossArea.HasValue || MerchantPlacement.DistanceToArea(selected, BossArea.Value) >= MerchantPlacement.BossDistance);
+             }

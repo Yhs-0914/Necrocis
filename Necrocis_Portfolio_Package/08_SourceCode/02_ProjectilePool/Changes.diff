@@ -1,0 +1,526 @@
+diff --git a/Assets/_Project/Art/Generated/FinalBoss/FinalBossProjectilePoolFallback.prefab b/Assets/_Project/Art/Generated/FinalBoss/FinalBossProjectilePoolFallback.prefab
+index 618fe600..246eb9b7 100644
+--- a/Assets/_Project/Art/Generated/FinalBoss/FinalBossProjectilePoolFallback.prefab
++++ b/Assets/_Project/Art/Generated/FinalBoss/FinalBossProjectilePoolFallback.prefab
+@@ -45,4 +45,5 @@ MonoBehaviour:
+   m_Name: 
+   m_EditorClassIdentifier: Necrocis.Pooling::Necrocis.PlayerProjectilePool
+   objectToPool: {fileID: 6400152538108438740, guid: 544f062a84149db41bd3fcd823def264, type: 3}
+-  amountToPool: 10
++  amountToPool: 25
++  maxCapacity: 66
+diff --git a/Assets/_Project/Scenes/Hub.unity b/Assets/_Project/Scenes/Hub.unity
+index cd9f754a..6a9ef530 100644
+--- a/Assets/_Project/Scenes/Hub.unity
++++ b/Assets/_Project/Scenes/Hub.unity
+@@ -725,7 +725,8 @@ MonoBehaviour:
+   m_Name: 
+   m_EditorClassIdentifier: Necrocis.Pooling::Necrocis.PlayerProjectilePool
+   objectToPool: {fileID: 6400152538108438740, guid: 544f062a84149db41bd3fcd823def264, type: 3}
+-  amountToPool: 10
++  amountToPool: 25
++  maxCapacity: 66
+ --- !u!4 &499068867
+ Transform:
+   m_ObjectHideFlags: 0
+diff --git a/Assets/_Project/Scripts/Core/Pooling/PlayerProjectilePool.cs b/Assets/_Project/Scripts/Core/Pooling/PlayerProjectilePool.cs
+index 78e1af66..6fd42e53 100644
+--- a/Assets/_Project/Scripts/Core/Pooling/PlayerProjectilePool.cs
++++ b/Assets/_Project/Scripts/Core/Pooling/PlayerProjectilePool.cs
+@@ -1,204 +1,182 @@
++using System;
+ using System.Collections.Generic;
+ using UnityEngine;
+ 
+ namespace Necrocis
+ {
+-    /// <summary>
+-    /// Shared projectile object pool.
+-    /// </summary>
+     public class PlayerProjectilePool : MonoBehaviour
+     {
+-        public static PlayerProjectilePool Instance; // 싱글톤 (씬에 하나만 존재)
++        public static PlayerProjectilePool Instance;
+ 
+-        [SerializeField] private GameObject objectToPool;  // 풀링할 프리팹
+-        [SerializeField] private int amountToPool = 10;    // 초기 풀 크기
++        [SerializeField] private GameObject objectToPool;
++        [SerializeField, Min(1), Tooltip("Projectiles created when the pool starts.")]
++        private int amountToPool = 25;
++        [SerializeField, Min(1), Tooltip("Maximum projectiles retained across scenes in one session.")]
++        private int maxCapacity = 66;
+ 
+-        private List<GameObject> pooledObjects; // 풀에 생성된 오브젝트 목록
+-        private bool initialized;
+-        private string lastInitializationError;
++        internal sealed class Slot
++        {
++            internal readonly GameObject Object;
++            internal ulong Ticket;
++            internal bool Reserved;
++            internal Slot(GameObject obj) { Object = obj; }
++        }
++
++        // A copy of an older handle cannot release a later reservation of the same slot.
++        public readonly struct Rental : IDisposable
++        {
++            private readonly PlayerProjectilePool pool;
++            private readonly Slot slot;
++            private readonly ulong ticket;
++            internal Rental(PlayerProjectilePool pool, Slot slot)
++            {
++                this.pool = pool;
++                this.slot = slot;
++                ticket = ++slot.Ticket;
++                slot.Reserved = true;
++                pool.ReservedCount++;
++            }
++
++            public GameObject Object => slot != null && slot.Reserved && slot.Ticket == ticket ? slot.Object : null;
++            public void Dispose()
++            {
++                if (slot == null || !slot.Reserved || slot.Ticket != ticket) return;
++                slot.Reserved = false;
++                pool.ReservedCount--;
++            }
++        }
+ 
++        private List<Slot> slots;
++        private readonly HashSet<GameObject> returning = new HashSet<GameObject>();
++        private bool initialized, initializing;
++        private int creating;
++        private string initializationError;
+         public GameObject PooledPrefab => objectToPool;
+         public bool IsPrefabAssigned => objectToPool != null;
+-        public int PooledCount => pooledObjects != null ? pooledObjects.Count : 0;
+-
++        public int PooledCount => slots?.Count ?? 0;
++        public int MaxCapacity => maxCapacity;
++        public int ReservedCount { get; private set; }
++        public long CapacityRejectedProjectiles { get; private set; }
+         public int InactiveCount
+         {
+             get
+             {
+-                if (pooledObjects == null)
+-                {
+-                    return 0;
+-                }
+-
+                 int count = 0;
+-                for (int i = 0; i < pooledObjects.Count; i++)
+-                {
+-                    GameObject pooled = pooledObjects[i];
+-                    if (pooled != null && !pooled.activeInHierarchy)
+-                    {
+-                        count++;
+-                    }
+-                }
+-
++                if (slots != null)
++                    foreach (var slot in slots) if (IsAvailable(slot)) count++;
+                 return count;
+             }
+         }
+ 
+         private void Awake()
+         {
+-            if (Instance != null && Instance != this)
+-            {
+-                Destroy(gameObject);
+-                return;
+-            }
+-
++            if (Instance != null && Instance != this) { Destroy(gameObject); return; }
+             Instance = this;
+             DontDestroyOnLoad(gameObject);
+             InitializePool();
+         }
+ 
+-        // 시작 시 프리팹을 미리 생성하여 비활성화 상태로 풀에 보관
+-        private void Start()
+-        {
+-            if (!initialized)
+-            {
+-                InitializePool();
+-            }
+-        }
+-
+-        private void OnEnable()
+-        {
+-            if (Instance == this && !initialized)
+-            {
+-                InitializePool();
+-            }
+-        }
+-
+-        private void OnDestroy()
+-        {
+-            if (Instance == this)
+-            {
+-                Instance = null;
+-            }
+-        }
++        private void OnEnable() { if (Instance == this && !initialized) InitializePool(); }
++        private void Start() { if (!initialized && Instance == this) InitializePool(); }
++        private void OnDestroy() { if (Instance == this) Instance = null; }
+ 
+         private bool InitializePool()
+         {
+-            if (initialized)
+-            {
+-                return true;
+-            }
+-
+-            if (objectToPool == null)
+-            {
+-                lastInitializationError = "objectToPool prefab is missing";
+-                Debug.LogError("[PlayerProjectilePool] objectToPool is not assigned.");
+-                return false;
+-            }
+-
+-            if (amountToPool <= 0)
+-            {
+-                lastInitializationError = "amountToPool must be greater than 0";
+-                Debug.LogError($"[PlayerProjectilePool] amountToPool must be greater than 0. Current: {amountToPool}");
++            if (initialized) return true;
++            if (initializing) return false;
++            string error = objectToPool == null ? "objectToPool prefab is missing"
++                : amountToPool < 1 || maxCapacity < amountToPool ? "expected 1 <= initial capacity <= maximum capacity"
++                : null;
++            if (error != null)
++            {
++                if (error != initializationError) Debug.LogError("[PlayerProjectilePool] " + error, this);
++                initializationError = error;
+                 return false;
+             }
+ 
+-            if (pooledObjects == null)
++            initializing = true;
++            try
+             {
+-                pooledObjects = new List<GameObject>(amountToPool);
+-            }
+-            else
+-            {
+-                pooledObjects.Clear();
++                slots ??= new List<Slot>(amountToPool);
++                while (slots.Count < amountToPool) CreateSlot();
++                initialized = true;
++                initializationError = null;
++                return true;
+             }
++            finally { initializing = false; }
++        }
+ 
+-            for (int i = 0; i < amountToPool; i++)
++        private Slot CreateSlot()
++        {
++            // Awake/OnEnable of an active prefab can run inside Instantiate.
++            creating++;
++            try
+             {
+                 GameObject obj = Instantiate(objectToPool, transform);
+-                obj.name = $"{objectToPool.name}_Pooled_{i}";
+                 obj.SetActive(false);
+-                pooledObjects.Add(obj);
++                obj.name = $"{objectToPool.name}_Pooled_{slots.Count}";
++                var slot = new Slot(obj);
++                slots.Add(slot);
++                return slot;
+             }
+-
+-            initialized = true;
+-            lastInitializationError = null;
+-            Debug.Log($"[PlayerProjectilePool] Initialized pool with {pooledObjects.Count} bullets.");
+-            return true;
++            finally { creating--; }
+         }
+ 
+-        // 비활성화된 오브젝트를 찾아 반환 (없으면 null)
+-        // 사용 후 SetActive(false)로 반환하면 재사용 가능
+-        public GameObject GetPooledObject()
+-        {
+-            if (!initialized && !InitializePool())
+-            {
+-                Debug.LogWarning($"[PlayerProjectilePool] GetPooledObject failed: {GetDebugStatus()}");
+-                return null;
+-            }
+-
+-            if (pooledObjects == null)
+-            {
+-                Debug.LogWarning("[PlayerProjectilePool] pooledObjects is null.");
+-                return null;
+-            }
++        private bool IsAvailable(Slot slot) => !slot.Reserved && slot.Object != null &&
++            !slot.Object.activeSelf && !returning.Contains(slot.Object);
+ 
+-            if (pooledObjects.Count == 0)
+-            {
+-                Debug.LogWarning("[PlayerProjectilePool] pooledObjects is empty.");
+-                return null;
+-            }
+-
+-            for (int i = 0; i < pooledObjects.Count; i++)
+-            {
+-                GameObject pooled = pooledObjects[i];
+-
+-                // Destroyed references can remain in the list if something removed a pooled object.
+-                // Keep this guard so activeInHierarchy never throws MissingReferenceException.
+-                if (pooled == null)
+-                {
+-                    continue;
+-                }
+-
+-                if (!pooled.activeInHierarchy)
+-                {
+-                    return pooled;
+-                }
+-            }
+-
+-            Debug.LogWarning("[PlayerProjectilePool] no inactive pooled projectile available.");
+-            return null; // 모든 오브젝트가 사용 중
++        private Slot FindAvailableOrGrow()
++        {
++            foreach (var candidate in slots)
++                if (IsAvailable(candidate)) return candidate;
++
++            // Destroyed children are unusual. Reclaim their entries on the growth path only.
++            if (slots.Count + creating >= maxCapacity)
++                slots.RemoveAll(slot => slot.Object == null && !slot.Reserved);
++            if (slots.Count + creating >= maxCapacity) return null;
++            return CreateSlot();
+         }
+ 
+-        public string GetDebugStatus()
++        public bool TryRent(out Rental rental)
+         {
+-            if (objectToPool == null)
+-            {
+-                return "objectToPool prefab is missing";
+-            }
+-
+-            if (!initialized)
+-            {
+-                return string.IsNullOrEmpty(lastInitializationError)
+-                    ? "pool is not initialized"
+-                    : lastInitializationError;
+-            }
++            rental = default;
++            if (!isActiveAndEnabled || !InitializePool()) return false;
++            var slot = FindAvailableOrGrow();
++            if (slot == null) { CapacityRejectedProjectiles++; return false; }
++            rental = new Rental(this, slot);
++            return true;
++        }
+ 
+-            if (pooledObjects == null)
++        public bool TryRentPair(out Rental first, out Rental second)
++        {
++            second = default;
++            long rejectedBefore = CapacityRejectedProjectiles;
++            if (!TryRent(out first))
+             {
+-                return "pooledObjects is null";
++                if (CapacityRejectedProjectiles != rejectedBefore) CapacityRejectedProjectiles++;
++                return false;
+             }
+-
+-            if (pooledObjects.Count == 0)
++            try
+             {
+-                return "pooledObjects is empty";
++                if (TryRent(out second)) return true;
++                CapacityRejectedProjectiles++;
++                return false;
+             }
+-
+-            if (InactiveCount <= 0)
++            finally
+             {
+-                return "no inactive pooled projectile available";
++                if (second.Object == null) first.Dispose();
+             }
++        }
+ 
+-            return "pool is ready";
++        public void ReturnProjectile(GameObject obj)
++        {
++            if (obj == null || !obj.activeSelf || !returning.Add(obj)) return;
++            try { obj.SetActive(false); }
++            finally { returning.Remove(obj); }
+         }
++
++        public string GetDebugStatus() => initializationError ?? (!initialized ? "pool is not initialized"
++            : !isActiveAndEnabled ? "pool is disabled"
++            : InactiveCount == 0 && PooledCount >= maxCapacity ? "projectile capacity reached" : "pool is ready");
+     }
+ }
+diff --git a/Assets/_Project/Scripts/Gameplay/Items/Execution/ItemAttackEffects.cs b/Assets/_Project/Scripts/Gameplay/Items/Execution/ItemAttackEffects.cs
+index bc20191d..0593094b 100644
+--- a/Assets/_Project/Scripts/Gameplay/Items/Execution/ItemAttackEffects.cs
++++ b/Assets/_Project/Scripts/Gameplay/Items/Execution/ItemAttackEffects.cs
+@@ -574,41 +574,35 @@ namespace Necrocis
+             float sideDamage = damage * GetSplitDamageMultiplier();
+             float sideRange = range * GetSplitRangeMultiplier();
+ 
+-            SpawnChildProjectile(origin, Quaternion.Euler(0f, angle, 0f) * forward, sideDamage, mask, sideRange, Projectile.SpawnKind.SplitChild, host.GetItemHealthEffectSource(SplitTissueId, "projectile"));
+-            SpawnChildProjectile(origin, Quaternion.Euler(0f, -angle, 0f) * forward, sideDamage, mask, sideRange, Projectile.SpawnKind.SplitChild, host.GetItemHealthEffectSource(SplitTissueId, "projectile"));
++            var pool = queries.ResolvePool();
++            if (pool == null || !pool.TryRentPair(out var left, out var right)) return;
++            using (left)
++            using (right)
++            {
++                var source = host.GetItemHealthEffectSource(SplitTissueId, "projectile");
++                if (!left.Object.TryGetComponent(out Projectile first) || !right.Object.TryGetComponent(out Projectile second)) return;
++                first.LaunchPooled(pool, origin, Quaternion.Euler(0f, angle, 0f) * forward, sideDamage, mask, sideRange, host.ProjectileEffects, Projectile.SpawnKind.SplitChild, source);
++                try
++                {
++                    second.LaunchPooled(pool, origin, Quaternion.Euler(0f, -angle, 0f) * forward, sideDamage, mask, sideRange, host.ProjectileEffects, Projectile.SpawnKind.SplitChild, source);
++                }
++                catch
++                {
++                    pool.ReturnProjectile(left.Object);
++                    throw;
++                }
++            }
+         }
+ 
+         public void SpawnChildProjectile(Vector3 origin, Vector3 direction, float damage, LayerMask mask, float range, Projectile.SpawnKind spawnKind, HealthEffectSource source)
+         {
+             PlayerProjectilePool pool = queries.ResolvePool();
+-            if (pool == null)
++            if (pool == null || !pool.TryRent(out var slot)) return;
++            using (slot)
+             {
+-                return;
+-            }
+-
+-            GameObject projectileObject = pool.GetPooledObject();
+-            if (projectileObject == null)
+-            {
+-                return;
++                if (slot.Object.TryGetComponent(out Projectile projectile))
++                    projectile.LaunchPooled(pool, origin, direction, damage, mask, range, host.ProjectileEffects, spawnKind, source);
+             }
+-
+-            projectileObject.transform.position = origin;
+-            projectileObject.SetActive(true);
+-
+-            Projectile projectile = projectileObject.GetComponent<Projectile>();
+-            if (projectile == null)
+-            {
+-                return;
+-            }
+-
+-            projectile.LaunchWithItemContext(direction, damage, mask, range, host.ProjectileEffects, spawnKind, source);
+-            ProjectileDirectionalSprite directionalSprite = projectileObject.GetComponent<ProjectileDirectionalSprite>();
+-            if (directionalSprite == null)
+-            {
+-                directionalSprite = projectileObject.AddComponent<ProjectileDirectionalSprite>();
+-            }
+-
+-            directionalSprite.SetDirection(direction);
+         }
+ 
+         public void UpdateTentacleAutoAttack()
+diff --git a/Assets/_Project/Scripts/Gameplay/Player/Combat/PlayerAttack.cs b/Assets/_Project/Scripts/Gameplay/Player/Combat/PlayerAttack.cs
+index 9ae02037..dac10d23 100644
+--- a/Assets/_Project/Scripts/Gameplay/Player/Combat/PlayerAttack.cs
++++ b/Assets/_Project/Scripts/Gameplay/Player/Combat/PlayerAttack.cs
+@@ -561,36 +561,25 @@ namespace Necrocis
+                 return;
+             }
+ 
+-            GameObject projectile = pooler.GetPooledObject();
+-            if (projectile == null)
++            if (!pooler.TryRent(out var slot))
+             {
+                 LogPoolUnavailableReason(pooler);
+                 return;
+             }
+ 
+-            Vector3 forward = direction.sqrMagnitude > 0.0001f ? direction.normalized : Vector3.forward;
+-            Vector3 spawnOrigin = firePoint != null ? firePoint.position : transform.position;
+-            Vector3 spawnPos = spawnOrigin + forward * projectileSpawnOffset;
+-            spawnPos.y += projectileSpawnHeight + projectileSpawnExtraHeight;
+-
+-            projectile.transform.position = spawnPos;
+-            projectile.SetActive(true);
+-
+-            Projectile proj = projectile.GetComponent<Projectile>();
+-            if (proj == null)
++            using var rental = slot;
++            GameObject projectile = rental.Object;
++            if (!projectile.TryGetComponent(out Projectile proj))
+             {
+                 Debug.LogWarning("[PlayerAttack] Pooled projectile has no Projectile component.");
+                 return;
+             }
++            Vector3 forward = direction.sqrMagnitude > 0.0001f ? direction.normalized : Vector3.forward;
++            Vector3 spawnOrigin = firePoint != null ? firePoint.position : transform.position;
++            Vector3 spawnPos = spawnOrigin + forward * projectileSpawnOffset;
++            spawnPos.y += projectileSpawnHeight + projectileSpawnExtraHeight;
+ 
+-            proj.LaunchWithItemContext(forward, damage, rangedTargetMask, range, itemEffects, spawnKind, source);
+-            ProjectileDirectionalSprite directionalSprite = projectile.GetComponent<ProjectileDirectionalSprite>();
+-            if (directionalSprite == null)
+-            {
+-                directionalSprite = projectile.AddComponent<ProjectileDirectionalSprite>();
+-            }
+-
+-            directionalSprite.SetDirection(forward);
++            proj.LaunchPooled(pooler, spawnPos, forward, damage, rangedTargetMask, range, itemEffects, spawnKind, source);
+         }
+ 
+         private void FireBeam(Vector3 direction, float damage, float range)
+diff --git a/Assets/_Project/Scripts/Gameplay/Player/Combat/Projectile.cs b/Assets/_Project/Scripts/Gameplay/Player/Combat/Projectile.cs
+index d879ac09..c93573b9 100644
+--- a/Assets/_Project/Scripts/Gameplay/Player/Combat/Projectile.cs
++++ b/Assets/_Project/Scripts/Gameplay/Player/Combat/Projectile.cs
+@@ -84,6 +84,25 @@ namespace Necrocis
+         public void Launch(Vector3 direction, float damage, LayerMask mask, float range, PlayerItemCombatEffects effects, SpawnKind kind = SpawnKind.Normal, HealthEffectSource? source = null)
+             => LaunchWithItemContext(direction, damage, mask, range, effects, kind, source);
+ 
++        internal void LaunchPooled(PlayerProjectilePool pool, Vector3 origin, Vector3 direction, float damage,
++            LayerMask mask, float range, IProjectileItemEffects effects, SpawnKind kind, HealthEffectSource source)
++        {
++            try
++            {
++                transform.position = origin;
++                gameObject.SetActive(true);
++                LaunchWithItemContext(direction, damage, mask, range, effects, kind, source);
++                if (!TryGetComponent(out ProjectileDirectionalSprite sprite))
++                    sprite = gameObject.AddComponent<ProjectileDirectionalSprite>();
++                sprite.SetDirection(direction);
++            }
++            catch
++            {
++                pool.ReturnProjectile(gameObject);
++                throw;
++            }
++        }
++
+         public void LaunchWithItemContext(Vector3 direction, float damage, LayerMask mask, float range, IProjectileItemEffects effects, SpawnKind kind = SpawnKind.Normal, HealthEffectSource? source = null)
+         {
+             unchecked { launchGeneration++; }
+@@ -240,7 +259,9 @@ namespace Necrocis
+         {
+             if (!IsCurrentFlight(generation)) return;
+             hasImpacted = true;
+-            gameObject.SetActive(false);
++            var pool = PlayerProjectilePool.Instance;
++            if (pool != null && transform.parent == pool.transform) pool.ReturnProjectile(gameObject);
++            else gameObject.SetActive(false);
+         }
+ 
+         private void OnTriggerEnter(Collider other)
+@@ -776,6 +797,8 @@ namespace Necrocis
+ 
+             hitEnemyIds.Clear();
+             itemEffects = null;
++            ownerTransform = null;
++            damageSource = default;
+             lastEnemyHitTimes.Clear();
+             returning = false;
+             splitTriggered = false;

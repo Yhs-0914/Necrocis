@@ -113,6 +113,25 @@ namespace NecrocisEditor
             var normal = AssetDatabase.LoadAssetAtPath<DifficultyBalanceProfile>("Assets/_Project/Resources/Balance/Difficulty/NormalDifficultyBalance.asset");
             var hard = AssetDatabase.LoadAssetAtPath<DifficultyBalanceProfile>("Assets/_Project/Resources/Balance/Difficulty/HardDifficultyBalance.asset");
             Require(progression.GetValidationError() == null, "stage profile valid");
+            foreach (var difficulty in new[] { normal, hard })
+            {
+                var levels = difficulty.progression;
+                foreach (int level in new[] { 1, 5, 6, 10, 11, 16, 21, 26, 30 })
+                {
+                    int band = (level - 1) / 5;
+                    string label = difficulty.difficulty + " level " + level;
+                    levels.GetNormalEnemySpawnCountRange(level, out int min, out int max);
+                    Require(min == 1 + band && max == 2 + band, label + " normal population");
+                    Equal(2 * band, levels.GetEnemyHealthBonus(level, MonsterTier.Normal), label + " normal HP");
+                    Equal(1f + .12f * band, levels.GetEnemyHealthMultiplier(level, MonsterTier.Elite), label + " elite HP");
+                    Equal(1f + .10f * band, levels.GetEnemyHealthMultiplier(level, MonsterTier.Boss), label + " boss HP");
+                }
+            }
+            var lung = LoadDefinition("boss.lung");
+            Require(lung.TryGetStatSet("Default", out var brothers), "lung boss has phase one stats");
+            Require(lung.TryGetStatSet("Phase2", out var survivor), "lung boss has enrage stats");
+            Equal(150, brothers.maxHealth, "lung boss HP per brother");
+            Equal(250, survivor.maxHealth, "lung boss enraged survivor HP");
             string[] guids = AssetDatabase.FindAssets("t:MonsterDefinition", new[] { "Assets/_Project/Data/MonsterBalance/Definitions" });
             Require(guids.Length == 30, "30 monster definitions");
             foreach (string guid in guids)

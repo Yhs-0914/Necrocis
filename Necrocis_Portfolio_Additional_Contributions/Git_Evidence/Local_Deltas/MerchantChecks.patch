@@ -1,0 +1,62 @@
+diff --git a/Assets/_Project/Editor/MerchantChecks.cs b/Assets/_Project/Editor/MerchantChecks.cs
+index cf2c90a..d08496a 100644
+--- a/Assets/_Project/Editor/MerchantChecks.cs
++++ b/Assets/_Project/Editor/MerchantChecks.cs
+@@ -63,6 +63,7 @@ namespace NecrocisEditor
+                 positions.Add(p);
+             }
+             Require(positions.Count > 50, "placement varies across map seeds");
++            Require(positions.Any(cell => Vector2Int.Distance(cell, start) < 60), "normal placement samples beyond the farthest part of the map");
+             Require(UnityEngine.Random.state.Equals(random), "placement preserves combat's global random stream");
+             Require(MerchantPlacement.TryChoose(30, 30, 7, new Vector2Int(15, 15), null, Walk, Move, null, out var small, out bool strict)
+                 && !strict && Vector2Int.Distance(small, new Vector2Int(15, 15)) > 16, "small maps use distant safe fallback");
+@@ -89,7 +90,7 @@ namespace NecrocisEditor
+                 Invoke(bridge, "Awake"); map.GenerateMap();
+                 Require(map.IsReady, name + " real terrain generated");
+                 var spawner = WorldMerchantSpawner.Ensure(bridge);
+-                typeof(WorldMerchantSpawner).GetField("spawnNearEntranceForTesting", Members).SetValue(spawner, false);
++                Require(!spawner.SpawnNearEntranceForTesting, name + " uses normal seeded placement by default");
+                 spawner.SpawnNow();
+                 Require(spawner.Merchant != null && spawner.UsedPreferredDistances, name + " one merchant with preferred distances");
+                 Vector2Int cell = spawner.Merchant.Cell;
+@@ -111,11 +112,25 @@ namespace NecrocisEditor
+                 RenderPreview(name, map, spawner.Merchant);
+                 UnityEngine.Object.DestroyImmediate(spawner.Merchant.gameObject); UnityEngine.Object.DestroyImmediate(spawner);
+                 spawner = WorldMerchantSpawner.Ensure(bridge);
+-                typeof(WorldMerchantSpawner).GetField("spawnNearEntranceForTesting", Members).SetValue(spawner, false);
+                 spawner.SpawnNow();
+                 Require(spawner.Merchant != null && spawner.Merchant.Cell == cell, name + " stored placement reused on reentry");
++                var savedBossArea = spawner.BossArea;
+                 UnityEngine.Object.DestroyImmediate(spawner.Merchant.gameObject); UnityEngine.Object.DestroyImmediate(spawner);
+-                spawner = WorldMerchantSpawner.Ensure(bridge); spawner.SpawnNow();
++                if (savedBossArea is RectInt bossArea)
++                {
++                    var invalidCell = Vector2Int.FloorToInt(bossArea.center);
++                    Require(SaveService.TryStoreWorldMerchant(new WorldMerchantSaveData
++                        { biome = bridge.BiomeType, mapSeed = bridge.Seed, x = invalidCell.x, y = invalidCell.y }, out var saveError),
++                        name + " sets up a saved merchant inside the boss arena: " + saveError);
++                    spawner = WorldMerchantSpawner.Ensure(bridge);
++                    spawner.SpawnNow();
++                    Require(spawner.Merchant != null && spawner.Merchant.Cell == cell, name + " replaces a saved boss-arena placement");
++                    UnityEngine.Object.DestroyImmediate(spawner.Merchant.gameObject);
++                    UnityEngine.Object.DestroyImmediate(spawner);
++                }
++                spawner = WorldMerchantSpawner.Ensure(bridge);
++                typeof(WorldMerchantSpawner).GetField("spawnNearEntranceForTesting", Members).SetValue(spawner, true);
++                spawner.SpawnNow();
+                 Vector2Int entrance = bridge.WorldToGrid(bridge.GetPlayerSpawnPosition());
+                 Require(spawner.SpawnNearEntranceForTesting && spawner.Merchant != null
+                     && Vector2Int.Distance(spawner.Merchant.Cell, entrance) <= MerchantPlacement.TestEntranceRadius,
+@@ -207,9 +222,9 @@ namespace NecrocisEditor
+                 Require(spawner != null && spawner.Merchant != null, name + " scene startup automatically creates merchant");
+                 Require(spawner.GetComponent<BiomeManager>().BiomeType.ToString() == name, name + " runtime biome matches requested scene");
+                 var owner = spawner.GetComponent<BiomeManager>();
+-                Require(spawner.SpawnNearEntranceForTesting && Vector2Int.Distance(spawner.Merchant.Cell,
+-                    owner.WorldToGrid(owner.GetPlayerSpawnPosition())) <= MerchantPlacement.TestEntranceRadius,
+-                    name + " live test merchant spawns near player entrance");
++                Require(!spawner.SpawnNearEntranceForTesting
++                    && (!spawner.BossArea.HasValue || !spawner.BossArea.Value.Contains(spawner.Merchant.Cell)),
++                    name + " live merchant uses normal placement outside the boss arena");
+                 Require(UnityEngine.Object.FindObjectsByType<WorldMerchantNpc>(FindObjectsSortMode.None).Length == 1,
+                     name + " live scene contains exactly one merchant");
+                 var organs = owner.GetComponentsInChildren<WorldRecoveryPickup>().Where(pickup =>

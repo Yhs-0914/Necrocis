@@ -1,0 +1,74 @@
+ad76d20e73546ab0b4fa2427d698058ebdf2b4c0
+2026-04-10
+HOON3771
+Rework Mage & Archer skills, add skill prefabs
+
+M	Assets/01. Scenes/Hub.unity
+M	Assets/02.Scripts/Enemy/StatusEffects/EnemyStatusEffectController.cs
+M	Assets/02.Scripts/Player/Skills/PlayerClassSkillController.cs
+A	Assets/03.Prefeb/Mage_1skill.prefab
+A	Assets/03.Prefeb/Mage_1skill.prefab.meta
+A	Assets/03.Prefeb/Mage_2skill.prefab
+A	Assets/03.Prefeb/Mage_2skill.prefab.meta
+A	Assets/03.Prefeb/Mage_2skill_Mark.prefab
+A	Assets/03.Prefeb/Mage_2skill_Mark.prefab.meta
+A	Assets/04. Images/Skill.meta
+A	Assets/04. Images/Skill/Acher.meta
+A	Assets/04. Images/Skill/Acher/Acher_1skill_1.png
+A	Assets/04. Images/Skill/Acher/Acher_1skill_1.png.meta
+A	Assets/04. Images/Skill/Mage.meta
+A	Assets/04. Images/Skill/Mage/Mage_1skill.controller
+A	Assets/04. Images/Skill/Mage/Mage_1skill.controller.meta
+A	Assets/04. Images/Skill/Mage/Mage_1skill_1_1.png
+A	Assets/04. Images/Skill/Mage/Mage_1skill_1_1.png.meta
+A	Assets/04. Images/Skill/Mage/Mage_1skill_1_2.png
+A	Assets/04. Images/Skill/Mage/Mage_1skill_1_2.png.meta
+A	Assets/04. Images/Skill/Mage/Mage_1skill_1_3.png
+A	Assets/04. Images/Skill/Mage/Mage_1skill_1_3.png.meta
+A	Assets/04. Images/Skill/Mage/Mage_1skill_1_3_1.png
+A	Assets/04. Images/Skill/Mage/Mage_1skill_1_3_1.png.meta
+A	Assets/04. Images/Skill/Mage/Mage_1skill_2.png
+A	Assets/04. Images/Skill/Mage/Mage_1skill_2.png.meta
+A	Assets/04. Images/Skill/Mage/Mage_1skill_3.png
+A	Assets/04. Images/Skill/Mage/Mage_1skill_3.png.meta
+A	Assets/04. Images/Skill/Mage/Mage_1skill_Effect.anim
+A	Assets/04. Images/Skill/Mage/Mage_1skill_Effect.anim.meta
+A	Assets/04. Images/Skill/Mage/Mage_2skill.controller
+A	Assets/04. Images/Skill/Mage/Mage_2skill.controller.meta
+A	Assets/04. Images/Skill/Mage/Mage_2skill_1.1.png
+A	Assets/04. Images/Skill/Mage/Mage_2skill_1.1.png.meta
+A	Assets/04. Images/Skill/Mage/Mage_2skill_1.png
+A	Assets/04. Images/Skill/Mage/Mage_2skill_1.png.meta
+A	Assets/04. Images/Skill/Mage/Mage_2skill_1_1.png
+A	Assets/04. Images/Skill/Mage/Mage_2skill_1_1.png.meta
+A	Assets/04. Images/Skill/Mage/Mage_2skill_1_2.png
+A	Assets/04. Images/Skill/Mage/Mage_2skill_1_2.png.meta
+A	Assets/04. Images/Skill/Mage/Mage_2skill_1_3.png
+A	Assets/04. Images/Skill/Mage/Mage_2skill_1_3.png.meta
+A	Assets/04. Images/Skill/Mage/Mage_2skill_2.png
+A	Assets/04. Images/Skill/Mage/Mage_2skill_2.png.meta
+A	Assets/04. Images/Skill/Mage/Mage_2skill_3.png
+A	Assets/04. Images/Skill/Mage/Mage_2skill_3.png.meta
+A	Assets/04. Images/Skill/Mage/Mage_2skill_4.png
+A	Assets/04. Images/Skill/Mage/Mage_2skill_4.png.meta
+A	Assets/04. Images/Skill/Mage/Mage_2skill_5.png
+A	Assets/04. Images/Skill/Mage/Mage_2skill_5.png.meta
+A	Assets/04. Images/Skill/Mage/Mage_2skill_6.png
+A	Assets/04. Images/Skill/Mage/Mage_2skill_6.png.meta
+A	Assets/04. Images/Skill/Mage/Mage_2skill_Effect.anim
+A	Assets/04. Images/Skill/Mage/Mage_2skill_Effect.anim.meta
+A	Assets/04. Images/UI.meta
+A	Assets/04. Images/UI/Gemini_Generated_Image_2yfn182yfn182yfn.png
+A	Assets/04. Images/UI/Gemini_Generated_Image_2yfn182yfn182yfn.png.meta
+A	Assets/04. Images/UI/Gemini_Generated_Image_lyd6mwlyd6mwlyd6.png
+A	Assets/04. Images/UI/Gemini_Generated_Image_lyd6mwlyd6mwlyd6.png.meta
+D	Assets/Pixel Art/PixelArtRPGVFXLite/Prefabs/Main Camera.prefab
+D	Assets/Pixel Art/PixelArtRPGVFXLite/Prefabs/Main Camera.prefab.meta
+A	Assets/_Recovery/0 (2).unity
+A	Assets/_Recovery/0 (2).unity.meta
+A	Assets/_Recovery/0 (3).unity
+A	Assets/_Recovery/0 (3).unity.meta
+A	Assets/_Recovery/0 (4).unity
+A	Assets/_Recovery/0 (4).unity.meta
+A	Assets/_Recovery/0 (5).unity
+A	Assets/_Recovery/0 (5).unity.meta

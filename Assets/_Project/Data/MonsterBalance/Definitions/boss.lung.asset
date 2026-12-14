@@ -21,11 +21,11 @@ MonoBehaviour:
     \uC870\uC808."
   statSets:
   - id: Default
-    maxHealth: 80
+    maxHealth: 150
     attackPower: 2
     moveSpeed: 1
   - id: Phase2
-    maxHealth: 200
+    maxHealth: 250
     attackPower: 2
     moveSpeed: 1.5
   reward:

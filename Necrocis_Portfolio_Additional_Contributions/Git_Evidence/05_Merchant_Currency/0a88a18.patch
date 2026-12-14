@@ -1,0 +1,972 @@
+diff --git a/Assets/_Project/Editor/CurrencyEconomyChecks.cs b/Assets/_Project/Editor/CurrencyEconomyChecks.cs
+index 64059a3..3b8d05e 100644
+--- a/Assets/_Project/Editor/CurrencyEconomyChecks.cs
++++ b/Assets/_Project/Editor/CurrencyEconomyChecks.cs
+@@ -82,7 +82,27 @@ namespace NecrocisEditor
+             player.GetComponent<Rigidbody>().isKinematic = true;
+             foreach (var enemy in UnityEngine.Object.FindObjectsByType<EnemyController>(FindObjectsSortMode.None)) enemy.SetAiSuppressed(true);
+             foreach (var source in UnityEngine.Object.FindObjectsByType<EnemySpawner>(FindObjectsSortMode.None)) source.enabled = false;
++            var organReward = SaveService.WorldRewards.First(reward => reward.recoveryOrgan && reward.biome == BiomeType.Intestine);
++            var organ = GameObject.Find("Recovery_" + organReward.id).GetComponent<WorldRecoveryPickup>();
++            var touch = typeof(WorldRecoveryPickup).GetMethod("OnTriggerStay", BindingFlags.Instance | BindingFlags.NonPublic);
++            var playerCollider = player.GetComponentInChildren<Collider>();
++            player.RuntimeStats.SetCurrentHealth(player.MaxHealth);
++            touch.Invoke(organ, new object[] { playerCollider });
++            Require(!organReward.collected, "full health preserves the recovery organ");
++            player.RuntimeStats.SetCurrentHealth(player.MaxHealth - 3f);
++            touch.Invoke(organ, new object[] { playerCollider });
++            Require(organReward.collected && Mathf.Approximately(player.CurrentHealth, player.MaxHealth - 1f),
++                "touching a recovery organ heals 2 HP and consumes it");
++            touch.Invoke(organ, new object[] { playerCollider });
++            Require(Mathf.Approximately(player.CurrentHealth, player.MaxHealth - 1f), "a consumed recovery organ cannot heal twice");
+             inventory.ClearAllItems();
++            const string repeatable = "dense_muscle";
++            Require(inventory.TryAcquireItem(repeatable, out _) && inventory.TryAcquireItem(repeatable.ToUpperInvariant(), out _),
++                "repeatable items can be acquired using either casing");
++            Require(inventory.RemoveItem(repeatable) && inventory.ContainsItem(repeatable.ToUpperInvariant()),
++                "removing one copy preserves ownership until the last copy is removed");
++            Require(inventory.RemoveItem(repeatable) && !inventory.ContainsItem(repeatable),
++                "removing the last copy clears ownership");
+             CheckTierPrices();
+             CheckTierPurchases(merchant, player, inventory, ui);
+             Kill(player, false, EnemyEncounterRole.Field, false, 1);
+@@ -118,17 +138,28 @@ namespace NecrocisEditor
+             Require(ui.TryOpen(merchant) && ui.IsOpen && Time.timeScale == 0 && InputManager.Instance.Contexts.BlocksGameplay,
+                 "opening actual shop pauses and blocks gameplay");
+             Require(!ui.IsInteractionPromptVisible, "open shop hides merchant interaction prompt");
+-            var button = UnityEngine.Object.FindObjectsByType<Button>(FindObjectsSortMode.None).First(value => value.name == "BuyItem0");
++            int budgetSlot = stock.itemIds.FindIndex(id => MerchantItemPricing.GetListPrice(id) == 50);
++            string first = stock.itemIds[budgetSlot];
++            string second = stock.itemIds.First(id => MerchantItemPricing.GetListPrice(id) == 100);
++            string third = stock.itemIds.Single(id => id != first && id != second);
++            var button = UnityEngine.Object.FindObjectsByType<Button>(FindObjectsSortMode.None).First(value => value.name == "BuyItem" + budgetSlot);
+             button.onClick.Invoke();
+-            string first = stock.itemIds[0];
+-            Require(inventory.ContainsItem(first) && stock.purchasedItemIds.Contains(first) && SaveService.CurrencyBalance == 61, "UI purchase grants one item and charges 100");
++            Require(inventory.ContainsItem(first) && stock.purchasedItemIds.Contains(first) && SaveService.CurrencyBalance == 111, "UI purchase grants budget item and charges 50");
+             Require(!button.interactable && button.GetComponentInChildren<Text>().text == "품절", "bought item becomes sold out");
+             int count = inventory.ItemCount;
+             Require(!WorldMerchantShop.TryBuyItem(merchant, player, first, out _) && inventory.ItemCount == count
+-                && SaveService.CurrencyBalance == 61, "duplicate purchase cannot grant or charge");
+-            Require(!WorldMerchantShop.TryBuyItem(merchant, player, stock.itemIds[1], out _) && SaveService.CurrencyBalance == 61, "insufficient funds cannot grant or charge");
++                && SaveService.CurrencyBalance == 111, "duplicate purchase cannot grant or charge");
++            int standardSlot = stock.itemIds.IndexOf(second);
++            var standardButton = UnityEngine.Object.FindObjectsByType<Button>(FindObjectsSortMode.None)
++                .First(value => value.name == "BuyItem" + standardSlot);
++            Require(standardButton.interactable, "standard item is affordable at 111");
++            Require(SaveService.TrySpendCurrency(50), "fixture sets balance below standard item price");
++            Require(!standardButton.interactable && standardButton.GetComponentInChildren<Text>().text == "구매  100",
++                "balance change updates affordability without changing the displayed price");
++            Require(!WorldMerchantShop.TryBuyItem(merchant, player, second, out _) && SaveService.CurrencyBalance == 61, "insufficient funds cannot grant or charge");
+             Require(!WorldMerchantShop.TryBuyItem(merchant, player, "removed_item", out _), "unstocked item cannot be bought");
+             SaveService.CreditCurrency(200);
++            Require(standardButton.interactable, "crediting currency re-enables the standard offer");
+             RenderPreview("MerchantShop-1920x1080", 1920, 1080);
+             RenderPreview("MerchantShop-1280x720", 1280, 720);
+             Require(InputManager.Instance.Contexts.DispatchEscape(Time.frameCount), "Escape routed to shop modal");
+@@ -143,17 +174,17 @@ namespace NecrocisEditor
+                 if (!injected && file == "normal.json" && point == "write") { injected = true; throw new IOException("economy check simulated save failure"); }
+             }))
+             {
+-                Require(WorldMerchantShop.TryBuyItem(merchant, player, stock.itemIds[1], out string message) && injected
++                Require(WorldMerchantShop.TryBuyItem(merchant, player, second, out string message) && injected
+                     && message.Contains("저장 재시도"), "completed purchase reports a retryable save failure");
+             }
+-            Require(SaveService.CurrencyBalance == 161 && inventory.ContainsItem(stock.itemIds[1]) && stock.purchasedItemIds.Count == 2,
++            Require(SaveService.CurrencyBalance == 161 && inventory.ContainsItem(second) && stock.purchasedItemIds.Count == 2,
+                 "failed save retains charged wallet, granted item and sold stock together");
+             Require(SaveService.TrySaveActiveRun(out var saveError), "retry purchase save: " + saveError);
+             var disk = JsonUtility.FromJson<RunSaveData>(File.ReadAllText(Path.Combine(storage, "Saves", "normal.json")));
+             Require(disk.currency == 161 && disk.player.items.Count == 2 && disk.world.merchantShops.Single().purchasedItemIds.Count == 2,
+                 "disk commits wallet, inventory and stock together");
+             merchant.SetVisible(false);
+-            Require(!ui.TryOpen(merchant) && !WorldMerchantShop.TryBuyItem(merchant, player, stock.itemIds[2], out _), "invisible merchant cannot interact");
++            Require(!ui.TryOpen(merchant) && !WorldMerchantShop.TryBuyItem(merchant, player, third, out _), "invisible merchant cannot interact");
+             merchant.SetVisible(true); player.transform.position += Vector3.right * 10;
+             Require(!ui.TryOpen(merchant) && !WorldMerchantShop.TryBuyRecovery(merchant, player, out _), "distant merchant cannot interact");
+             player.transform.position = merchant.transform.position + Vector3.right;
+@@ -165,10 +196,14 @@ namespace NecrocisEditor
+             long balance = SaveService.CurrencyBalance;
+             SaveService.ClearActiveSessionReference(); SaveService.UseStorageRootForTests(storage);
+             Require(SaveService.TryContinue(GameDifficulty.Normal, out var continueError), "continue economy run: " + continueError);
++            var restoredOrgan = SaveService.FindWorldReward(organReward.id);
++            Require(restoredOrgan != null && restoredOrgan.collected && restoredOrgan.x == organReward.x && restoredOrgan.z == organReward.z,
++                "continue preserves a spent recovery organ and its fixed position");
+             Require(SaveService.CurrencyBalance == balance && hud.Amount == balance, "continue restores wallet and HUD");
+             var restored = SaveService.FindMerchantShop(stock.biome, stock.mapSeed);
+             Require(restored != null && restored.purchasedItemIds.Count == 2 && string.Join(",", restored.itemIds) == choices,
+                 "continue restores exact stock and sold entries");
++            Require(SaveService.IsFirstMerchantShop(restored), "continue preserves the first visited shop");
+             Require(!SaveService.TryRewardRegionBoss(BiomeType.Lung, 0) && SaveService.CurrencyBalance == balance, "regional clear cannot pay again after continue");
+             Require(SaveService.TryBeginNewGame(GameDifficulty.Normal, out var newError), "fresh run: " + newError);
+             Require(SaveService.CurrencyBalance == 0 && SaveService.FindMerchantShop(stock.biome, stock.mapSeed) == null, "new run resets money and merchandise");
+@@ -181,6 +216,12 @@ namespace NecrocisEditor
+             Kill(player, false, EnemyEncounterRole.Field, false, 0);
+             Require(SaveService.CurrencyBalance == 0, "final boss summoned field mobs award no currency");
+             SaveService.ClearActiveSessionReference(); SaveService.CreditCurrency(long.MaxValue); SaveService.CreditCurrency(1);
++            var firstShop = SaveService.RememberMerchantShop(new MerchantShopSaveData { biome = BiomeType.Lung, mapSeed = 1 });
++            var laterShop = SaveService.RememberMerchantShop(new MerchantShopSaveData { biome = BiomeType.Intestine, mapSeed = 2 });
++            Require(SaveService.IsFirstMerchantShop(firstShop) && !SaveService.IsFirstMerchantShop(laterShop),
++                "budget offer follows the first opened shop, regardless of region");
++            var reseededShop = SaveService.RememberMerchantShop(new MerchantShopSaveData { biome = BiomeType.Lung, mapSeed = 3 });
++            Require(SaveService.IsFirstMerchantShop(reseededShop), "a replacement map seed preserves shop visit order");
+             Require(SaveService.CurrencyBalance == long.MaxValue, "wallet overflow saturates safely");
+             Require(!SaveService.TrySpendCurrency(-1) && SaveService.TrySpendCurrency(long.MaxValue), "negative spend rejected and full balance spend allowed");
+             Require(SaveService.CurrencyBalance == 0, "wallet cannot go below zero");
+@@ -231,6 +272,13 @@ namespace NecrocisEditor
+             }
+             Require(MerchantItemPricing.TryQuote("swift_cell", new[] { "piercing_mucus" }, out var independent)
+                 && independent.Price == 100 && !independent.IsUpgrade, "independent items keep price 100 without unrelated discounts");
++            foreach (var (basic, stronger) in new[] { ("dense_muscle", "hardened_muscle"), ("vital_cell", "vital_organ"), ("elastic_fiber", "active_fiber") })
++            {
++                Require(MerchantItemPricing.TryQuote(basic.ToUpperInvariant(), new[] { stronger }, out var budget)
++                    && budget.Price == 50 && !budget.IsUpgrade, basic + " costs 50 even when the stronger stat item is owned");
++                Require(MerchantItemPricing.TryQuote(stronger, new[] { basic }, out var standard)
++                    && standard.Price == 100 && !standard.IsUpgrade, stronger + " costs 100 and can coexist with basic stat item");
++            }
+             Require(!MerchantItemPricing.TryQuote(null, null, out _) && !MerchantItemPricing.TryQuote(" ", null, out _), "invalid price requests rejected");
+         }
+ 
+@@ -339,6 +387,8 @@ namespace NecrocisEditor
+             Require(inventory.TryAcquireItem(owned[0], out _) && inventory.TryAcquireItem(owned[1], out _), "fixture owns basic and special items");
+             var stock = WorldMerchantShop.EnsureStock(merchant, inventory);
+             Require(stock.itemIds.Count == 3 && !stock.itemIds.Intersect(owned).Any(), "actual first merchant stock excludes inventory");
++            bool IsBudgetItem(string id) => MerchantItemPricing.GetListPrice(id) == 50;
++            Require(stock.itemIds.Any(IsBudgetItem), "first merchant reserves one eligible 50 gold offer");
+             string retained = stock.itemIds[2];
+             stock.itemIds = new System.Collections.Generic.List<string> { owned[0], owned[1], retained };
+             WorldMerchantShop.EnsureStock(merchant, inventory);
+@@ -364,6 +414,22 @@ namespace NecrocisEditor
+             Require(!WorldMerchantShop.TryBuyItem(merchant, player, owned[0], out _) && SaveService.CurrencyBalance == funds,
+                 "already owned repeatable basic cannot be purchased again");
+             stock.purchasedItemIds.Clear(); inventory.ClearAllItems(); player.RuntimeStats.SetCurrentHealth(player.MaxHealth);
++            var legacyOffers = catalog.Where(id => MerchantItemPricing.GetListPrice(id) == 100).Take(3).ToList();
++            stock.itemIds = legacyOffers.ToList();
++            stock.purchasedItemIds.Add(legacyOffers[2]);
++            WorldMerchantShop.EnsureStock(merchant, inventory);
++            Require(stock.itemIds[0] == legacyOffers[0] && IsBudgetItem(stock.itemIds[1]) && stock.itemIds[2] == legacyOffers[2]
++                && stock.purchasedItemIds.SequenceEqual(new[] { legacyOffers[2] }), "existing full shop replaces only one unsold slot with a budget item");
++
++            var budgetItems = catalog.Where(IsBudgetItem).ToArray();
++            foreach (string id in budgetItems) Require(inventory.TryAcquireItem(id, out _), "fixture owns budget item " + id);
++            WorldMerchantShop.EnsureStock(merchant, inventory);
++            Require(stock.itemIds.Count == 3 && !stock.itemIds.Any(IsBudgetItem), "merchant fills all slots when no budget item is eligible");
++
++            inventory.ClearAllItems();
++            stock.purchasedItemIds.Clear();
++            stock.itemIds = legacyOffers;
++            WorldMerchantShop.EnsureStock(merchant, inventory);
+             Require(SaveService.TrySaveActiveRun(out var error), "reset selection fixture: " + error);
+         }
+ 
+diff --git a/Assets/_Project/Editor/MerchantChecks.cs b/Assets/_Project/Editor/MerchantChecks.cs
+index d358b3d..cf2c90a 100644
+--- a/Assets/_Project/Editor/MerchantChecks.cs
++++ b/Assets/_Project/Editor/MerchantChecks.cs
+@@ -212,6 +212,18 @@ namespace NecrocisEditor
+                     name + " live test merchant spawns near player entrance");
+                 Require(UnityEngine.Object.FindObjectsByType<WorldMerchantNpc>(FindObjectsSortMode.None).Length == 1,
+                     name + " live scene contains exactly one merchant");
++                var organs = owner.GetComponentsInChildren<WorldRecoveryPickup>().Where(pickup =>
++                    pickup.GetComponentInChildren<SpriteRenderer>()?.sprite?.name == "RecoveryOrgan").ToArray();
++                Require(organs.Length == 2, name + " spawns two visible recovery organ sprites");
++                var terrain = owner.GetComponent<MapGenerator>();
++                var cells = organs.Select(pickup => owner.WorldToGrid(pickup.transform.position)).ToArray();
++                Require(cells.All(cell => owner.IsWalkable(cell.x, cell.y)
++                    && !terrain.Data.GetCell(cell.x, cell.y).Occupied && !terrain.Data.GetCell(cell.x, cell.y).HasLava
++                    && !terrain.IsCellReservedForBossArena(cell.x, cell.y)
++                    && Vector2Int.Distance(cell, spawner.Merchant.Cell) >= 18f), name + " recovery organs occupy safe ground away from merchant");
++                Require(Vector2Int.Distance(cells[0], cells[1]) >= 24f, name + " recovery organs are separated");
++                Require(spawner.BossArea.HasValue && cells.Any(cell => MerchantPlacement.DistanceToArea(cell, spawner.BossArea.Value) <= 25f),
++                    name + " one recovery organ serves the boss approach");
+                 Debug.Log("MERCHANT_RUNTIME " + name + " cell=" + spawner.Merchant.Cell);
+             }
+         }
+diff --git a/Assets/_Project/Scripts/Core/Contracts/CurrencyEconomy.cs b/Assets/_Project/Scripts/Core/Contracts/CurrencyEconomy.cs
+index 0eea1dc..023de47 100644
+--- a/Assets/_Project/Scripts/Core/Contracts/CurrencyEconomy.cs
++++ b/Assets/_Project/Scripts/Core/Contracts/CurrencyEconomy.cs
+@@ -5,6 +5,7 @@ namespace Necrocis
+         public const int NormalKill = 1;
+         public const int EliteKill = 10;
+         public const int RegionBossClear = 50;
++        public const int BasicStatItemPrice = 50;
+         public const int TierOneItemPrice = 50;
+         public const int TierTwoItemPrice = 100;
+         public const int TierThreeItemPrice = 150;
+diff --git a/Assets/_Project/Scripts/Core/Contracts/MerchantItemPricing.cs b/Assets/_Project/Scripts/Core/Contracts/MerchantItemPricing.cs
+index 0f91306..27feafc 100644
+--- a/Assets/_Project/Scripts/Core/Contracts/MerchantItemPricing.cs
++++ b/Assets/_Project/Scripts/Core/Contracts/MerchantItemPricing.cs
+@@ -66,8 +66,16 @@ namespace Necrocis
+         private static int PriceForLevel(int level) => level == 1 ? CurrencyEconomy.TierOneItemPrice
+             : level == 3 ? CurrencyEconomy.TierThreeItemPrice : CurrencyEconomy.TierTwoItemPrice;
+ 
++        private static readonly HashSet<string> basicStatItems = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
++        {
++            "dense_muscle", "vital_cell", "elastic_fiber"
++        };
++
+         public static int GetListPrice(string itemId)
+-            => TryGetTier(itemId, out var tier) ? PriceForLevel(tier.Level) : CurrencyEconomy.ItemPrice;
++        {
++            if (basicStatItems.Contains(itemId)) return CurrencyEconomy.BasicStatItemPrice;
++            return TryGetTier(itemId, out var tier) ? PriceForLevel(tier.Level) : CurrencyEconomy.ItemPrice;
++        }
+ 
+         public static bool IsLowerTier(string ownedId, string incomingId)
+             => TryGetTier(ownedId, out var owned) && TryGetTier(incomingId, out var incoming)
+diff --git a/Assets/_Project/Scripts/Core/Session/SaveService.Currency.cs b/Assets/_Project/Scripts/Core/Session/SaveService.Currency.cs
+index 4fd647b..8efb6a6 100644
+--- a/Assets/_Project/Scripts/Core/Session/SaveService.Currency.cs
++++ b/Assets/_Project/Scripts/Core/Session/SaveService.Currency.cs
+@@ -15,19 +15,23 @@ namespace Necrocis
+         {
+             if (value <= 0 || HasPendingTerminalOperation) return;
+             long current = CurrencyBalance;
++            if (current == long.MaxValue) return;
+             SetCurrency(current + Math.Min(value, long.MaxValue - current));
+         }
+ 
+         public static bool TrySpendCurrency(long price)
+         {
+-            if (price < 0 || HasPendingTerminalOperation || CurrencyBalance < price) return false;
+-            SetCurrency(CurrencyBalance - price); return true;
++            if (price < 0 || HasPendingTerminalOperation) return false;
++            long current = CurrencyBalance;
++            if (current < price) return false;
++            if (price > 0) SetCurrency(current - price);
++            return true;
+         }
+ 
+         private static void SetCurrency(long value)
+         {
+             if (HasActiveSession) activeRun.currency = value; else previewCurrency = value;
+-            NotifyCurrencyChanged();
++            CurrencyChanged?.Invoke(value);
+         }
+ 
+         private static void NotifyCurrencyChanged() => CurrencyChanged?.Invoke(CurrencyBalance);
+@@ -51,13 +55,22 @@ namespace Necrocis
+             return shops?.Find(value => value != null && value.biome == biome && value.mapSeed == mapSeed);
+         }
+ 
++        public static bool IsFirstMerchantShop(MerchantShopSaveData shop)
++        {
++            var shops = HasActiveSession ? activeRun.world.merchantShops : previewMerchantShops;
++            return shop != null && shops != null && shops.Count > 0 && ReferenceEquals(shops[0], shop);
++        }
++
+         public static MerchantShopSaveData RememberMerchantShop(MerchantShopSaveData shop)
+         {
+             var existing = FindMerchantShop(shop.biome, shop.mapSeed);
+             if (existing != null) return existing;
+             var shops = HasActiveSession ? (activeRun.world.merchantShops ??= new List<MerchantShopSaveData>()) : previewMerchantShops;
++            // The save list records shop visit order even if a biome gets a different map seed.
++            int index = shops.FindIndex(value => value != null && value.biome == shop.biome);
+             shops.RemoveAll(value => value != null && value.biome == shop.biome);
+-            shops.Add(shop); return shop;
++            shops.Insert(index >= 0 ? index : shops.Count, shop);
++            return shop;
+         }
+     }
+ }
+diff --git a/Assets/_Project/Scripts/Gameplay/Merchants/MerchantPlacement.cs b/Assets/_Project/Scripts/Gameplay/Merchants/MerchantPlacement.cs
+index 9ccb609..fdb31b6 100644
+--- a/Assets/_Project/Scripts/Gameplay/Merchants/MerchantPlacement.cs
++++ b/Assets/_Project/Scripts/Gameplay/Merchants/MerchantPlacement.cs
+@@ -11,6 +11,22 @@ namespace Necrocis
+         public const float TestEntranceRadius = 12f;
+         private static readonly Vector2Int[] Steps = { Vector2Int.up, Vector2Int.right, Vector2Int.down, Vector2Int.left };
+ 
++        internal readonly struct Candidate
++        {
++            public readonly Vector2Int Cell;
++            public readonly float FromEntrance;
++            public readonly float FromBoss;
++
++            public Candidate(Vector2Int cell, float fromEntrance, float fromBoss)
++            {
++                Cell = cell;
++                FromEntrance = fromEntrance;
++                FromBoss = fromBoss;
++            }
++        }
++
++        private enum CellCheck : byte { Unknown, Blocked, Clear }
++
+         public static float DistanceToArea(Vector2Int cell, RectInt area)
+         {
+             float dx = Mathf.Max(0, Mathf.Max(area.xMin - cell.x, cell.x - (area.xMax - 1)));
+@@ -21,52 +37,108 @@ namespace Necrocis
+         // Search the entrance's connected floor first; random selection uses only a local seed.
+         public static bool TryChoose(int width, int height, int seed, Vector2Int entrance, RectInt? bossArea,
+             Func<Vector2Int, bool> walkable, Func<Vector2Int, Vector2Int, bool> canMove,
+-            Func<Vector2Int, bool> excluded, out Vector2Int placement, out bool preferredDistances, bool nearEntrance = false)
++            Func<Vector2Int, bool> excluded, out Vector2Int placement, out bool preferredDistances, bool nearEntrance = false,
++            Func<Vector2Int, float> scoreCandidate = null)
+         {
+-            placement = default; preferredDistances = false;
+-            bool Inside(Vector2Int p) => p.x >= 0 && p.y >= 0 && p.x < width && p.y < height;
+-            if (!Inside(entrance) || !walkable(entrance)) return false;
++            var candidates = FindCandidates(width, height, entrance, bossArea, walkable, canMove, excluded, nearEntrance);
++            return TrySelect(candidates, seed, out placement, out preferredDistances, nearEntrance, scoreCandidate);
++        }
++
++        internal static List<Candidate> FindCandidates(int width, int height, Vector2Int entrance, RectInt? bossArea,
++            Func<Vector2Int, bool> walkable, Func<Vector2Int, Vector2Int, bool> canMove, Func<Vector2Int, bool> excluded,
++            bool nearEntrance = false)
++        {
++            var candidates = new List<Candidate>();
++            bool Inside(Vector2Int cell) => cell.x >= 0 && cell.y >= 0 && cell.x < width && cell.y < height;
++            if (!Inside(entrance) || !walkable(entrance)) return candidates;
++            var walkableCells = new CellCheck[width * height];
++            var clearCells = new CellCheck[width * height];
+             var seen = new bool[width * height];
+             var queue = new Queue<Vector2Int>();
+-            var candidates = new List<(Vector2Int cell, float score)>();
+-            seen[entrance.y * width + entrance.x] = true; queue.Enqueue(entrance);
+-            float best = 0;
++            int CellIndex(Vector2Int cell) => cell.y * width + cell.x;
++            bool IsWalkable(Vector2Int cell, int index)
++            {
++                if (walkableCells[index] == CellCheck.Unknown)
++                    walkableCells[index] = walkable(cell) ? CellCheck.Clear : CellCheck.Blocked;
++                return walkableCells[index] == CellCheck.Clear;
++            }
++            bool IsClear(Vector2Int cell)
++            {
++                int index = CellIndex(cell);
++                if (clearCells[index] == CellCheck.Unknown)
++                    clearCells[index] = IsWalkable(cell, index) && (excluded == null || !excluded(cell))
++                        ? CellCheck.Clear : CellCheck.Blocked;
++                return clearCells[index] == CellCheck.Clear;
++            }
++
++            int entranceIndex = CellIndex(entrance);
++            walkableCells[entranceIndex] = CellCheck.Clear;
++            seen[entranceIndex] = true;
++            queue.Enqueue(entrance);
+             while (queue.Count > 0)
+             {
+                 Vector2Int cell = queue.Dequeue();
+-                bool clear = excluded == null || !excluded(cell);
+-                // A 3x3 level, unobstructed footprint leaves space to approach the merchant.
++                bool clear = IsClear(cell);
++                // A clear 3x3 footprint leaves room to approach the pickup or merchant.
+                 for (int y = -1; clear && y <= 1; y++)
+                     for (int x = -1; clear && x <= 1; x++)
+                     {
+                         Vector2Int neighbor = cell + new Vector2Int(x, y);
+-                        clear = Inside(neighbor) && walkable(neighbor) && canMove(cell, neighbor)
+-                            && (excluded == null || !excluded(neighbor));
++                        clear = Inside(neighbor) && IsClear(neighbor) && canMove(cell, neighbor);
+                     }
+-                float fromEntrance = Vector2Int.Distance(cell, entrance);
+-                float fromBoss = bossArea.HasValue ? DistanceToArea(cell, bossArea.Value) : float.PositiveInfinity;
+-                if (clear && fromEntrance >= (nearEntrance ? 3f : 5f) && fromBoss >= 3f
+-                    && (!nearEntrance || fromEntrance <= TestEntranceRadius))
++                if (clear)
+                 {
+-                    float score = nearEntrance ? 1f / (1f + Mathf.Abs(fromEntrance - 5f))
+-                        : Mathf.Min(fromEntrance / EntranceDistance, fromBoss / BossDistance);
+-                    candidates.Add((cell, score)); best = Mathf.Max(best, score);
++                    float fromEntrance = Vector2Int.Distance(cell, entrance);
++                    float fromBoss = bossArea.HasValue ? DistanceToArea(cell, bossArea.Value) : float.PositiveInfinity;
++                    if (fromEntrance >= (nearEntrance ? 3f : 5f) && fromBoss >= 3f)
++                        candidates.Add(new Candidate(cell, fromEntrance, fromBoss));
+                 }
+                 foreach (Vector2Int step in Steps)
+                 {
+                     Vector2Int next = cell + step;
+-                    if (!Inside(next) || (nearEntrance && Vector2Int.Distance(next, entrance) > TestEntranceRadius)) continue;
+-                    int index = next.y * width + next.x;
+-                    if (seen[index] || !walkable(next) || !canMove(cell, next)) continue;
+-                    seen[index] = true; queue.Enqueue(next);
++                    if (!Inside(next) || (nearEntrance && (next - entrance).sqrMagnitude > TestEntranceRadius * TestEntranceRadius)) continue;
++                    int index = CellIndex(next);
++                    if (seen[index] || !IsWalkable(next, index) || !canMove(cell, next)) continue;
++                    seen[index] = true;
++                    queue.Enqueue(next);
+                 }
+             }
++            return candidates;
++        }
++
++        internal static bool TrySelect(List<Candidate> candidates, int seed, out Vector2Int placement,
++            out bool preferredDistances, bool nearEntrance = false, Func<Vector2Int, float> scoreCandidate = null)
++        {
++            placement = default;
++            preferredDistances = false;
+             if (candidates.Count == 0) return false;
++
++            float best = 0;
++            var scores = new float[candidates.Count];
++            for (int i = 0; i < candidates.Count; i++)
++            {
++                var candidate = candidates[i];
++                float score = scoreCandidate?.Invoke(candidate.Cell) ?? (nearEntrance
++                    ? 1f / (1f + Mathf.Abs(candidate.FromEntrance - 5f))
++                    : Mathf.Min(candidate.FromEntrance / EntranceDistance, candidate.FromBoss / BossDistance));
++                scores[i] = score;
++                best = Mathf.Max(best, score);
++            }
+             preferredDistances = nearEntrance || best >= 1;
+             float threshold = nearEntrance ? best * .9f : preferredDistances ? Mathf.Max(1, best * .75f) : best * .95f;
+-            var pool = candidates.FindAll(value => value.score >= threshold);
+-            placement = pool[new System.Random(seed).Next(pool.Count)].cell;
+-            return true;
++            int choices = 0;
++            for (int i = 0; i < scores.Length; i++)
++                if (scores[i] >= threshold) choices++;
++            if (choices == 0) return false;
++
++            int selected = new System.Random(seed).Next(choices);
++            for (int i = 0; i < scores.Length; i++)
++            {
++                if (!(scores[i] >= threshold) || selected-- != 0) continue;
++                placement = candidates[i].Cell;
++                return true;
++            }
++            return false;
+         }
+     }
+ }
+diff --git a/Assets/_Project/Scripts/Gameplay/Merchants/PlayerMerchantShopUI.cs b/Assets/_Project/Scripts/Gameplay/Merchants/PlayerMerchantShopUI.cs
+index bbfaab2..a7c163b 100644
+--- a/Assets/_Project/Scripts/Gameplay/Merchants/PlayerMerchantShopUI.cs
++++ b/Assets/_Project/Scripts/Gameplay/Merchants/PlayerMerchantShopUI.cs
+@@ -1,5 +1,4 @@
+ using System.Globalization;
+-using System.Linq;
+ using UnityEngine;
+ using UnityEngine.SceneManagement;
+ using UnityEngine.UI;
+@@ -13,6 +12,8 @@ namespace Necrocis
+         private static readonly Color Gold = new Color(1, .84f, .48f);
+         private static readonly Color Ink = new Color(.94f, .85f, .80f);
+         private static readonly Color Muted = new Color(.72f, .60f, .61f);
++        private static readonly Color PanelTrim = new Color(.15f, .065f, .10f);
++        private static readonly Color CardTint = new Color(.14f, .06f, .09f, .84f);
+         private PlayerController player;
+         private PlayerItemManager inventory;
+         private WorldMerchantNpc nearby, merchant;
+@@ -26,55 +27,94 @@ namespace Necrocis
+         private readonly Text[] names = new Text[3];
+         private readonly Text[] descriptions = new Text[3];
+         private readonly Image[] icons = new Image[3];
++        private readonly int[] offerPrices = new int[3];
+         private ModalInputScope inputScope;
+         private float nextScan;
++        private long displayedBalance = -1;
++        private bool offersDirty;
+         public bool IsOpen => merchant != null && overlay != null && overlay.activeSelf;
+         public WorldMerchantNpc NearbyMerchant => nearby;
+         public bool IsInteractionPromptVisible => prompt != null && prompt.gameObject.activeSelf;
+ 
+         private void Awake() { player = GetComponent<PlayerController>(); inventory = GetComponent<PlayerItemManager>(); }
+-        private void OnEnable() { SaveService.CurrencyChanged += OnBalanceChanged; SceneManager.activeSceneChanged += OnSceneChanged; }
+-        private void OnDisable() { Close(); SaveService.CurrencyChanged -= OnBalanceChanged; SceneManager.activeSceneChanged -= OnSceneChanged; if (prompt != null) prompt.gameObject.SetActive(false); }
++        private void OnEnable()
++        {
++            SaveService.CurrencyChanged += OnBalanceChanged;
++            SceneManager.activeSceneChanged += OnSceneChanged;
++            if (inventory != null)
++            {
++                inventory.ItemAcquired += OnInventoryChanged;
++                inventory.ItemRemoved += OnInventoryChanged;
++            }
++        }
++        private void OnDisable()
++        {
++            Close();
++            SaveService.CurrencyChanged -= OnBalanceChanged;
++            SceneManager.activeSceneChanged -= OnSceneChanged;
++            if (inventory != null)
++            {
++                inventory.ItemAcquired -= OnInventoryChanged;
++                inventory.ItemRemoved -= OnInventoryChanged;
++            }
++            if (prompt != null) prompt.gameObject.SetActive(false);
++        }
+         private void OnDestroy() { Close(); if (canvasObject != null) Destroy(canvasObject); }
+         private void OnSceneChanged(Scene previous, Scene next) { Close(); nearby = null; nextScan = 0; }
+-        private void OnBalanceChanged(long value) { if (IsOpen) Refresh(); }
++        private void OnBalanceChanged(long value) { if (IsOpen) RefreshBalance(value); }
++        private void OnInventoryChanged(PlayerItemManager _, PlayerItemManager.AcquiredPlayerItem __) => offersDirty = true;
+ 
+         private void Update()
+         {
+             var input = InputManager.Instance;
++            bool interacted = input.InteractAction.WasPressedThisFrame();
+             if (IsOpen)
+             {
+                 if (!WorldMerchantShop.IsInReach(merchant, player)) { Close(); return; }
+-                if (inputScope?.CanInteract == true && input.InteractAction.WasPressedThisFrame()) Close();
++                if (interacted && inputScope?.CanInteract == true) Close();
+                 return;
+             }
+             // A destroyed or unloaded NPC also releases the modal pause.
+             if (inputScope != null) Close();
+-            if (Time.unscaledTime >= nextScan || input.InteractAction.WasPressedThisFrame())
++            if (Time.unscaledTime >= nextScan || interacted)
+             {
+                 nextScan = Time.unscaledTime + .2f;
+                 nearby = null;
+                 float best = float.MaxValue;
+-                foreach (var candidate in FindObjectsByType<WorldMerchantNpc>(FindObjectsSortMode.None))
++                var candidates = WorldMerchantNpc.ActiveMerchants;
++                for (int i = 0; i < candidates.Count; i++)
+                 {
++                    var candidate = candidates[i];
+                     if (!WorldMerchantShop.IsInReach(candidate, player)) continue;
+                     float distance = (candidate.transform.position - player.transform.position).sqrMagnitude;
+                     if (distance < best) { nearby = candidate; best = distance; }
+                 }
+             }
+-            bool available = WorldMerchantShop.IsInReach(nearby, player) && input.Gameplay.CanReadGameplay && input.Contexts.CanOpenAuxiliary;
+-            if (available) BuildUi();
+-            if (prompt != null) prompt.gameObject.SetActive(available && TryPositionPrompt());
+-            if (available && input.InteractAction.WasPressedThisFrame()) TryOpen(nearby);
++            if (IsInteractionPromptVisible && (!WorldMerchantShop.IsInReach(nearby, player)
++                || !input.Gameplay.CanReadGameplay || !input.Contexts.CanOpenAuxiliary))
++                prompt.gameObject.SetActive(false);
++            if (interacted && nearby != null) TryOpen(nearby);
+         }
+ 
+         private void LateUpdate()
+         {
+-            // Follow the billboard after camera movement and other menus' Update callbacks.
+-            if (!IsInteractionPromptVisible) return;
++            if (IsOpen)
++            {
++                if (offersDirty) RefreshOffers();
++                RefreshRecoveryAvailability(SaveService.CurrencyBalance);
++                return;
++            }
++
++            // Position once, after camera movement and other menus' Update callbacks.
+             var input = InputManager.Instance;
+-            if (!WorldMerchantShop.IsInReach(nearby, player) || !input.Gameplay.CanReadGameplay
+-                || !input.Contexts.CanOpenAuxiliary || !TryPositionPrompt()) prompt.gameObject.SetActive(false);
++            bool available = WorldMerchantShop.IsInReach(nearby, player)
++                && input.Gameplay.CanReadGameplay && input.Contexts.CanOpenAuxiliary;
++            if (available) BuildUi();
++            if (prompt != null)
++            {
++                bool visible = available && TryPositionPrompt();
++                if (prompt.gameObject.activeSelf != visible) prompt.gameObject.SetActive(visible);
++            }
+         }
+ 
+         private bool TryPositionPrompt()
+@@ -103,7 +143,7 @@ namespace Necrocis
+             BuildUi(); prompt.gameObject.SetActive(false); overlay.SetActive(true);
+             status.text = "필요한 물건을 골라보세요.";
+             inputScope = new ModalInputScope(this, overlay, true, Close, allowAuxiliary: false);
+-            Refresh();
++            RefreshOffers();
+             return true;
+         }
+ 
+@@ -118,20 +158,21 @@ namespace Necrocis
+         {
+             if (!IsOpen || inputScope?.CanInteract != true || index >= stock.itemIds.Count) return;
+             WorldMerchantShop.TryBuyItem(merchant, player, stock.itemIds[index], out string message);
+-            status.text = message; Refresh();
++            status.text = message; RefreshOffers();
+         }
+         private void BuyRecovery()
+         {
+             if (!IsOpen || inputScope?.CanInteract != true) return;
+             WorldMerchantShop.TryBuyRecovery(merchant, player, out string message);
+-            status.text = message; Refresh();
++            status.text = message;
++            if (IsOpen) RefreshRecoveryAvailability(SaveService.CurrencyBalance);
+         }
+ 
+-        private void Refresh()
++        private void RefreshOffers()
+         {
+             if (stock == null || balance == null) return;
+-            balance.text = SaveService.CurrencyBalance.ToString("N0", CultureInfo.InvariantCulture);
+-            var ownedIds = inventory.AcquiredItems.Select(item => item.ItemId).ToArray();
++            offersDirty = false;
++            var ownedIds = inventory.OwnedItemIds;
+             for (int i = 0; i < 3; i++)
+             {
+                 string id = i < stock.itemIds.Count ? stock.itemIds[i] : null;
+@@ -146,15 +187,33 @@ namespace Necrocis
+                     descriptions[i].text += "\n" + previous.DisplayName + " 교체 · 정가 " + quote.ListPrice + " / 차액 " + quote.Price;
+                 icons[i].sprite = entry?.Icon; icons[i].enabled = entry?.Icon != null;
+                 buyLabels[i].text = sold ? "품절" : owned ? "보유 단계" : (quote.IsUpgrade ? "교체  " : "구매  ") + quote.Price;
+-                buyButtons[i].interactable = !sold && !owned && entry != null && SaveService.CurrencyBalance >= quote.Price;
++                offerPrices[i] = !sold && !owned && entry != null ? quote.Price : -1;
+             }
++            RefreshBalance(SaveService.CurrencyBalance);
++        }
++
++        private void RefreshBalance(long amount)
++        {
++            if (displayedBalance != amount)
++            {
++                displayedBalance = amount;
++                balance.text = amount.ToString("N0", CultureInfo.InvariantCulture);
++            }
++            for (int i = 0; i < buyButtons.Length; i++)
++                buyButtons[i].interactable = offerPrices[i] >= 0 && amount >= offerPrices[i];
++            RefreshRecoveryAvailability(amount);
++        }
++
++        private void RefreshRecoveryAvailability(long amount)
++        {
+             recovery.interactable = !player.IsDead && player.CurrentHealth < player.MaxHealth - .0001f
+-                && SaveService.CurrencyBalance >= CurrencyEconomy.RecoveryPrice;
++                && amount >= CurrencyEconomy.RecoveryPrice;
+         }
+ 
+         private void BuildUi()
+         {
+             if (canvasObject != null) return;
++            displayedBalance = -1;
+             RuntimeUiFactory.EnsureEventSystem();
+             canvasObject = new GameObject("MerchantShopCanvas", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
+             // Player art uses a scaled root. Keep screen-space UI independent of that scale.
+@@ -170,39 +229,47 @@ namespace Necrocis
+             prompt.gameObject.SetActive(false);
+             var shade = RuntimeUiFactory.CreateImage("MerchantShopOverlay", canvasObject.transform, new Color(.02f, .005f, .01f, .84f));
+             overlay = shade.gameObject; RuntimeUiFactory.Stretch(shade.rectTransform);
+-            var panel = RuntimeUiFactory.CreateImage("MerchantPanel", overlay.transform, new Color(.16f, .055f, .08f));
+-            Rect(panel.rectTransform, new Vector2(1200, 730), Vector2.zero);
+-            var line = RuntimeUiFactory.CreateImage("GoldRule", panel.transform, new Color(.7f, .43f, .18f));
+-            Rect(line.rectTransform, new Vector2(1100, 2), new Vector2(0, 226));
+-            Text("Title", panel.transform, "세포 상인", 46, Gold, new Vector2(-365, 302), new Vector2(380, 65));
+-            Text("Subtitle", panel.transform, "살아 돌아갈 준비는 되었나?", 22, Muted, new Vector2(-335, 254), new Vector2(440, 35));
++            var panelSprite = GameUiTheme.LoadStatChoicePanel();
++            var panel = RuntimeUiFactory.CreateImage("MerchantPanel", overlay.transform, panelSprite, panelSprite != null ? Color.white : PanelTrim);
++            panel.preserveAspect = true;
++            panel.raycastTarget = false;
++            Rect(panel.rectTransform, new Vector2(1560, 680), Vector2.zero);
++
++            // The title and footer cover the stat panel's baked-in labels.
++            var title = RuntimeUiFactory.CreateImage("TitlePlaque", panel.transform, PanelTrim);
++            Rect(title.rectTransform, new Vector2(276, 68), new Vector2(0, 247));
++            Text("Title", title.transform, "세포 상인", 46, Gold, Vector2.zero, new Vector2(252, 60));
++            Text("Subtitle", panel.transform, "살아 돌아갈 준비는 되었나?", 22, Ink, new Vector2(-400, 247), new Vector2(380, 44));
+             var coin = RuntimeUiFactory.CreateImage("WalletCoin", panel.transform, Resources.Load<Sprite>(PlayerCurrencyUI.CoinResourcePath), Color.white);
+-            coin.preserveAspect = true; Rect(coin.rectTransform, new Vector2(44, 44), new Vector2(280, 285));
+-            balance = Text("Balance", panel.transform, "0", 32, Gold, new Vector2(398, 285), new Vector2(180, 48));
++            coin.preserveAspect = true; Rect(coin.rectTransform, new Vector2(44, 44), new Vector2(330, 247));
++            balance = Text("Balance", panel.transform, "0", 32, Gold, new Vector2(475, 247), new Vector2(230, 48));
+             balance.alignment = TextAnchor.MiddleLeft;
+-            Button("Close", panel.transform, "닫기  [ESC / F]", new Vector2(425, -302), new Vector2(230, 50), Close);
++            balance.resizeTextForBestFit = true; balance.resizeTextMinSize = 16; balance.resizeTextMaxSize = 32;
+             for (int i = 0; i < 3; i++)
+             {
+                 int index = i;
+-                var card = RuntimeUiFactory.CreateImage("ItemCard" + i, panel.transform, new Color(.24f, .095f, .12f));
+-                Rect(card.rectTransform, new Vector2(346, 360), new Vector2(-370 + 370 * i, 19));
++                var card = RuntimeUiFactory.CreateImage("ItemCard" + i, panel.transform, CardTint);
++                Rect(card.rectTransform, new Vector2(380, 336), new Vector2(-400 + 400 * i, 35));
+                 icons[i] = RuntimeUiFactory.CreateImage("Icon", card.transform, Color.white); icons[i].preserveAspect = true;
+-                Rect(icons[i].rectTransform, new Vector2(88, 88), new Vector2(0, 115));
+-                names[i] = Text("Name", card.transform, "", 29, Ink, new Vector2(0, 44), new Vector2(308, 46));
++                Rect(icons[i].rectTransform, new Vector2(88, 88), new Vector2(0, 110));
++                names[i] = Text("Name", card.transform, "", 29, Ink, new Vector2(0, 42), new Vector2(348, 44));
+                 names[i].resizeTextForBestFit = true; names[i].resizeTextMinSize = 20; names[i].resizeTextMaxSize = 29;
+-                descriptions[i] = Text("Description", card.transform, "", 21, Muted, new Vector2(0, -34), new Vector2(302, 106));
++                descriptions[i] = Text("Description", card.transform, "", 21, Muted, new Vector2(0, -35), new Vector2(342, 106));
+                 descriptions[i].horizontalOverflow = HorizontalWrapMode.Wrap; descriptions[i].verticalOverflow = VerticalWrapMode.Truncate;
+                 descriptions[i].resizeTextForBestFit = true; descriptions[i].resizeTextMinSize = 16; descriptions[i].resizeTextMaxSize = 21;
+-                buyButtons[i] = Button("BuyItem" + i, card.transform, "구매", new Vector2(0, -135), new Vector2(298, 56), () => BuyItem(index));
++                buyButtons[i] = Button("BuyItem" + i, card.transform, "구매", new Vector2(0, -129), new Vector2(340, 52), () => BuyItem(index));
+                 buyLabels[i] = buyButtons[i].GetComponentInChildren<Text>();
+             }
+-            var recoveryRow = RuntimeUiFactory.CreateImage("RecoveryRow", panel.transform, new Color(.23f, .085f, .10f));
+-            Rect(recoveryRow.rectTransform, new Vector2(1086, 88), new Vector2(0, -225));
+-            Text("RecoveryTitle", recoveryRow.transform, "체력 회복 물약", 28, Ink, new Vector2(-337, 0), new Vector2(330, 44));
++            var recoveryRow = RuntimeUiFactory.CreateImage("RecoveryRow", panel.transform, CardTint);
++            Rect(recoveryRow.rectTransform, new Vector2(1180, 62), new Vector2(0, -173));
++            Text("RecoveryTitle", recoveryRow.transform, "체력 회복 물약", 28, Ink, new Vector2(-390, 0), new Vector2(330, 44));
+             Text("RecoveryDetail", recoveryRow.transform, "즉시 2HP 회복 · 반복 구매 가능", 21, Muted, new Vector2(20, 0), new Vector2(410, 44));
+-            recovery = Button("BuyRecovery", recoveryRow.transform, "회복  " + CurrencyEconomy.RecoveryPrice, new Vector2(405, 0), new Vector2(220, 56), BuyRecovery);
+-            status = Text("Status", panel.transform, "", 21, Muted, new Vector2(-135, -302), new Vector2(820, 60));
++            recovery = Button("BuyRecovery", recoveryRow.transform, "회복  " + CurrencyEconomy.RecoveryPrice, new Vector2(455, 0), new Vector2(230, 46), BuyRecovery);
++            var footer = RuntimeUiFactory.CreateImage("ShopFooter", panel.transform, PanelTrim);
++            Rect(footer.rectTransform, new Vector2(1180, 54), new Vector2(0, -237));
++            status = Text("Status", footer.transform, "", 21, Ink, new Vector2(-115, 0), new Vector2(840, 50));
+             status.alignment = TextAnchor.MiddleLeft; status.horizontalOverflow = HorizontalWrapMode.Wrap;
++            Button("Close", footer.transform, "닫기  [ESC / F]", new Vector2(455, 0), new Vector2(230, 44), Close);
+             overlay.SetActive(false);
+         }
+ 
+diff --git a/Assets/_Project/Scripts/Gameplay/Merchants/WorldMerchantNpc.cs b/Assets/_Project/Scripts/Gameplay/Merchants/WorldMerchantNpc.cs
+index 20167ff..892986f 100644
+--- a/Assets/_Project/Scripts/Gameplay/Merchants/WorldMerchantNpc.cs
++++ b/Assets/_Project/Scripts/Gameplay/Merchants/WorldMerchantNpc.cs
+@@ -1,4 +1,5 @@
+ using System;
++using System.Collections.Generic;
+ using UnityEngine;
+ 
+ namespace Necrocis
+@@ -8,10 +9,12 @@ namespace Necrocis
+     {
+         public const string IdleResourcePath = "Merchants/CellMerchantIdle";
+         private static Sprite[] cachedFrames;
++        private static readonly List<WorldMerchantNpc> activeMerchants = new List<WorldMerchantNpc>();
+         private static readonly float[] FrameDurations = { .9f, .18f, .12f, .25f };
+         private SpriteRenderer visual;
+         private int frame;
+         private float elapsed;
++        internal static IReadOnlyList<WorldMerchantNpc> ActiveMerchants => activeMerchants;
+         public Vector2Int Cell { get; private set; }
+         public int FrameIndex => frame;
+         public bool IsVisible => visual != null && visual.enabled;
+@@ -43,6 +46,9 @@ namespace Necrocis
+ 
+         public void SetVisible(bool visible) { if (visual != null) visual.enabled = visible; }
+ 
++        private void OnEnable() => activeMerchants.Add(this);
++        private void OnDisable() => activeMerchants.Remove(this);
++
+         private void Update()
+         {
+             if (!IsVisible || Time.deltaTime <= 0 || cachedFrames == null) return;
+diff --git a/Assets/_Project/Scripts/Gameplay/Merchants/WorldMerchantShop.cs b/Assets/_Project/Scripts/Gameplay/Merchants/WorldMerchantShop.cs
+index 66bce17..263d86e 100644
+--- a/Assets/_Project/Scripts/Gameplay/Merchants/WorldMerchantShop.cs
++++ b/Assets/_Project/Scripts/Gameplay/Merchants/WorldMerchantShop.cs
+@@ -34,14 +34,22 @@ namespace Necrocis
+             });
+             stock.itemIds ??= new List<string>(); stock.purchasedItemIds ??= new List<string>();
+             var catalog = new HashSet<string>(inventory.ItemEntries.Where(item => item != null).Select(item => item.ItemId), StringComparer.OrdinalIgnoreCase);
+-            var owned = new HashSet<string>(inventory.AcquiredItems.Select(item => item.ItemId), StringComparer.OrdinalIgnoreCase);
++            var owned = inventory.OwnedItemIds;
+             var purchased = new HashSet<string>(stock.purchasedItemIds, StringComparer.OrdinalIgnoreCase);
+-            var eligible = new HashSet<string>(catalog.Where(id => MerchantItemPricing.TryQuote(id, owned, out _)), StringComparer.OrdinalIgnoreCase);
+-            // Keep valid offers and sold-out slots. Only replace unsold items acquired elsewhere.
++            bool IsEligible(string id) => inventory.CanAcquireItem(id) && MerchantItemPricing.TryQuote(id, owned, out _);
++            // Keep valid saved offers and sold-out slots when refreshing stock.
+             var offers = stock.itemIds.Where(id => !string.IsNullOrWhiteSpace(id) && catalog.Contains(id)
+-                    && (purchased.Contains(id) || eligible.Contains(id)))
++                    && (purchased.Contains(id) || IsEligible(id)))
+                 .Distinct(StringComparer.OrdinalIgnoreCase).Take(3).ToList();
+-            offers.AddRange(CampaignRewardRules.ChooseMerchantOffers(eligible, owned.Concat(offers).Concat(purchased), seed).Take(3 - offers.Count));
++            // A purchased budget item uses this shop's reserved offer even after the player discards it.
++            bool needsBudgetOffer = SaveService.IsFirstMerchantShop(stock) && !offers.Any(IsBudgetItem) && !purchased.Any(IsBudgetItem);
++            if (needsBudgetOffer || offers.Count < 3)
++            {
++                var eligible = catalog.Where(IsEligible).ToList();
++                if (needsBudgetOffer) ReserveBudgetOffer(offers, eligible, purchased, seed);
++                if (offers.Count < 3)
++                    offers.AddRange(CampaignRewardRules.ChooseMerchantOffers(eligible, offers.Concat(purchased), seed).Take(3 - offers.Count));
++            }
+             bool changed = created || !stock.itemIds.SequenceEqual(offers, StringComparer.OrdinalIgnoreCase);
+             if (!changed) return stock;
+             stock.itemIds = offers;
+@@ -50,6 +58,24 @@ namespace Necrocis
+             return stock;
+         }
+ 
++        private static bool IsBudgetItem(string id) => MerchantItemPricing.GetListPrice(id) == CurrencyEconomy.BasicStatItemPrice;
++
++        private static void ReserveBudgetOffer(List<string> offers, List<string> eligible, HashSet<string> purchased, int seed)
++        {
++            string budgetOffer = CampaignRewardRules.ChooseMerchantOffers(eligible.Where(IsBudgetItem), purchased, seed).FirstOrDefault();
++            if (budgetOffer == null) return;
++
++            if (offers.Count < 3)
++            {
++                offers.Add(budgetOffer);
++                return;
++            }
++
++            // Older saves can already have all three slots filled. Preserve completed purchases.
++            int lastUnsold = offers.FindLastIndex(id => !purchased.Contains(id));
++            if (lastUnsold >= 0) offers[lastUnsold] = budgetOffer;
++        }
++
+         public static bool TryBuyItem(WorldMerchantNpc merchant, PlayerController player, string itemId, out string message)
+         {
+             message = "지금은 구매할 수 없습니다.";
+@@ -62,7 +88,7 @@ namespace Necrocis
+                 if (stock == null || string.IsNullOrEmpty(itemId) || !stock.itemIds.Contains(itemId)) return false;
+                 stock.purchasedItemIds ??= new List<string>();
+                 if (stock.purchasedItemIds.Contains(itemId)) { message = "이미 판매된 상품입니다."; return false; }
+-                var owned = inventory.AcquiredItems.Select(item => item.ItemId).ToArray();
++                var owned = inventory.OwnedItemIds.ToArray();
+                 if (!MerchantItemPricing.TryQuote(itemId, owned, out var quote) || !inventory.CanAcquireItem(itemId))
+                 { message = "이미 같은 아이템이나 상위 단계를 보유하고 있습니다."; return false; }
+                 if (!SaveService.PrepareMerchantPurchase(out message)) return false;
+@@ -71,8 +97,9 @@ namespace Necrocis
+                 if (!granted)
+                 { SaveService.CreditCurrency(quote.Price); message = "아이템을 획득할 수 없습니다."; return false; }
+                 if (quote.IsUpgrade)
+-                    foreach (string previous in owned.Where(id => MerchantItemPricing.IsLowerTier(id, itemId)).Distinct(StringComparer.OrdinalIgnoreCase))
+-                        while (inventory.ContainsItem(previous) && inventory.RemoveItem(previous)) { }
++                    foreach (string previous in owned)
++                        if (MerchantItemPricing.IsLowerTier(previous, itemId))
++                            while (inventory.RemoveItem(previous)) { }
+                 stock.purchasedItemIds.Add(itemId);
+                 inventory.TryGetItemEntry(itemId, out var entry);
+                 SavePurchase((entry?.DisplayName ?? itemId) + (quote.IsUpgrade ? " 교체 완료" : " 구매 완료") + " · " + quote.Price + "골드", out message);
+diff --git a/Assets/_Project/Scripts/Gameplay/Merchants/WorldMerchantSpawner.cs b/Assets/_Project/Scripts/Gameplay/Merchants/WorldMerchantSpawner.cs
+index 0fab9a3..b71d1e5 100644
+--- a/Assets/_Project/Scripts/Gameplay/Merchants/WorldMerchantSpawner.cs
++++ b/Assets/_Project/Scripts/Gameplay/Merchants/WorldMerchantSpawner.cs
+@@ -43,7 +43,6 @@ namespace Necrocis
+                 || (terrain != null && terrain.IsCellReservedForBossArena(cell.x, cell.y));
+             bool Walkable(Vector2Int cell) => biome.IsValidPosition(cell.x, cell.y)
+                 && biome.IsWalkable(cell.x, cell.y) && (terrain == null || !terrain.Data.GetCell(cell.x, cell.y).Occupied);
+-            bool CanMove(Vector2Int a, Vector2Int b) => biome.CanMove(biome.GridToWorld(a.x, a.y), biome.GridToWorld(b.x, b.y));
+             var saved = SaveService.FindWorldMerchant(biome.BiomeType, biome.Seed);
+             Vector2Int selected;
+             int randomSeed = unchecked(biome.Seed * 397 ^ (int)biome.BiomeType * 7919 ^ 0x4D4552);
+@@ -51,7 +50,7 @@ namespace Necrocis
+             {
+                 // Preview near the player without overwriting the normal saved placement.
+                 if (!MerchantPlacement.TryChoose(biome.MapWidth, biome.MapHeight, randomSeed, entrance, BossArea,
+-                    Walkable, CanMove, Excluded, out selected, out bool preferred, nearEntrance: true))
++                    Walkable, biome.CanStepBetweenHeights, Excluded, out selected, out bool preferred, nearEntrance: true))
+                 { Debug.LogWarning("[Merchant] 입구 근처에 안전한 테스트 상인 위치가 없습니다."); return; }
+                 UsedPreferredDistances = preferred;
+             }
+@@ -66,7 +65,7 @@ namespace Necrocis
+             else
+             {
+                 if (!MerchantPlacement.TryChoose(biome.MapWidth, biome.MapHeight, randomSeed, entrance, BossArea,
+-                    Walkable, CanMove, Excluded, out selected, out bool preferred))
++                    Walkable, biome.CanStepBetweenHeights, Excluded, out selected, out bool preferred))
+                 { Debug.LogWarning("[Merchant] 이동 가능한 상인 배치 위치가 없습니다."); return; }
+                 UsedPreferredDistances = preferred;
+                 if (!SaveService.TryStoreWorldMerchant(new WorldMerchantSaveData
+diff --git a/Assets/_Project/Scripts/UI/HUD/PlayerCurrencyUI.cs b/Assets/_Project/Scripts/UI/HUD/PlayerCurrencyUI.cs
+index c9b6035..fa9e452 100644
+--- a/Assets/_Project/Scripts/UI/HUD/PlayerCurrencyUI.cs
++++ b/Assets/_Project/Scripts/UI/HUD/PlayerCurrencyUI.cs
+@@ -14,10 +14,10 @@ namespace Necrocis
+         private const float GapBelowHearts = 12f;
+         [SerializeField] private long amount;
+         private PlayerHeartUI hearts;
++        private RectTransform layoutHeart;
+         private RectTransform badge;
+         private Text amountText;
+         private Image coin;
+-        private readonly Vector3[] heartCorners = new Vector3[4];
+         private long displayedAmount = -1;
+         public long Amount => amount;
+         public RectTransform Badge => badge;
+@@ -29,12 +29,16 @@ namespace Necrocis
+             hearts = GetComponent<PlayerHeartUI>();
+             SaveService.CurrencyChanged += SetAmount;
+             SceneManager.sceneLoaded += OnSceneLoaded;
+-            EnsureDisplay(); SetAmount(SaveService.CurrencyBalance); UpdateLayout();
++            SceneManager.activeSceneChanged += OnActiveSceneChanged;
++            EnsureDisplay();
++            SetAmount(SaveService.CurrencyBalance);
++            UpdateLayout();
+         }
+ 
+         private void OnDisable()
+         {
+             SceneManager.sceneLoaded -= OnSceneLoaded;
++            SceneManager.activeSceneChanged -= OnActiveSceneChanged;
+             SaveService.CurrencyChanged -= SetAmount;
+             if (badge != null) badge.gameObject.SetActive(false);
+         }
+@@ -44,7 +48,7 @@ namespace Necrocis
+         public void SetAmount(long value)
+         {
+             amount = System.Math.Max(0L, value);
+-            RefreshAmount(); UpdateLayout();
++            if (RefreshAmount()) UpdateLayout();
+         }
+ 
+         private void OnValidate()
+@@ -55,12 +59,23 @@ namespace Necrocis
+ 
+         private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+         {
+-            EnsureDisplay(); SetAmount(SaveService.CurrencyBalance); UpdateLayout();
++            EnsureDisplay();
++            SetAmount(SaveService.CurrencyBalance);
++            UpdateLayout();
+         }
+ 
++        private void OnActiveSceneChanged(Scene previous, Scene next) => UpdateVisibility();
++
+         private void LateUpdate()
+         {
+-            EnsureDisplay(); RefreshAmount(); UpdateLayout();
++            var heartRect = hearts != null ? hearts.HeartContainer : null;
++            if (heartRect == null) return;
++            if (badge == null || layoutHeart != heartRect || !heartRect.IsChildOf(badge.parent))
++            {
++                EnsureDisplay();
++                RefreshAmount();
++            }
++            UpdateLayout();
+         }
+ 
+         private void EnsureDisplay()
+@@ -69,10 +84,11 @@ namespace Necrocis
+             var heartRect = hearts != null ? hearts.HeartContainer : null;
+             var canvas = heartRect != null ? heartRect.GetComponentInParent<Canvas>() : null;
+             if (canvas == null) return;
++            layoutHeart = heartRect;
+             if (badge != null)
+             {
+                 if (badge.parent != canvas.transform) badge.SetParent(canvas.transform, false);
+-                badge.gameObject.SetActive(SceneManager.GetActiveScene().name != SceneNames.MainMenu);
++                UpdateVisibility();
+                 return;
+             }
+             Image background = RuntimeUiFactory.CreateImage("CurrencyBadge", canvas.transform,
+@@ -103,28 +119,36 @@ namespace Necrocis
+             amountText.rectTransform.offsetMin = new Vector2(62, 0);
+             amountText.rectTransform.offsetMax = new Vector2(-14, 0);
+             displayedAmount = -1;
+-            badge.gameObject.SetActive(SceneManager.GetActiveScene().name != SceneNames.MainMenu);
++            UpdateVisibility();
++        }
++
++        private void UpdateVisibility()
++        {
++            if (badge != null)
++                badge.gameObject.SetActive(SceneManager.GetActiveScene().name != SceneNames.MainMenu);
+         }
+ 
+-        private void RefreshAmount()
++        private bool RefreshAmount()
+         {
+-            if (amountText == null || displayedAmount == amount) return;
++            if (amountText == null || displayedAmount == amount) return false;
+             displayedAmount = amount;
+             amountText.text = amount.ToString("N0", CultureInfo.InvariantCulture);
+             badge.sizeDelta = new Vector2(Mathf.Clamp(amountText.preferredWidth + 80, 156, 320), BadgeHeight);
++            return true;
+         }
+ 
+         private void UpdateLayout()
+         {
+-            if (badge == null || hearts == null || hearts.HeartContainer == null) return;
++            if (badge == null || layoutHeart == null || !badge.gameObject.activeSelf) return;
+             var canvasRect = badge.parent as RectTransform;
+             if (canvasRect == null) return;
+-            hearts.HeartContainer.GetWorldCorners(heartCorners);
+-            Vector3 bottomLeft = canvasRect.InverseTransformPoint(heartCorners[0]);
+-            float x = Mathf.Clamp(bottomLeft.x - canvasRect.rect.xMin, 24,
+-                Mathf.Max(24, canvasRect.rect.width - badge.sizeDelta.x - 24));
+-            float y = Mathf.Min(-24, bottomLeft.y - canvasRect.rect.yMax - GapBelowHearts);
+-            badge.anchoredPosition = new Vector2(x, y);
++            Vector3 bottomLeft = canvasRect.InverseTransformPoint(layoutHeart.TransformPoint(layoutHeart.rect.min));
++            Rect canvasBounds = canvasRect.rect;
++            float x = Mathf.Clamp(bottomLeft.x - canvasBounds.xMin, 24,
++                Mathf.Max(24, canvasBounds.width - badge.sizeDelta.x - 24));
++            float y = Mathf.Min(-24, bottomLeft.y - canvasBounds.yMax - GapBelowHearts);
++            var position = new Vector2(x, y);
++            if (badge.anchoredPosition != position) badge.anchoredPosition = position;
+         }
+     }
+ }

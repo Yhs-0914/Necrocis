@@ -125,7 +125,9 @@ namespace Necrocis
                 best = Mathf.Max(best, score);
             }
             preferredDistances = nearEntrance || best >= 1;
-            float threshold = nearEntrance ? best * .9f : preferredDistances ? Mathf.Max(1, best * .75f) : best * .95f;
+            float preferredThreshold = scoreCandidate == null ? 1f : Mathf.Max(1f, best * .75f);
+            float threshold = nearEntrance ? best * .9f
+                : preferredDistances ? preferredThreshold : best * .95f;
             int choices = 0;
             for (int i = 0; i < scores.Length; i++)
                 if (scores[i] >= threshold) choices++;

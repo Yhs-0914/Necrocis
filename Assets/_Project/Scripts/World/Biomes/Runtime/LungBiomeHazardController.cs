@@ -24,7 +24,8 @@ namespace Necrocis
         [SerializeField, Min(0.1f)] private float warningDuration = 1f;
         [SerializeField, Min(0.1f)] private float inhaleDuration = 4f;
         [SerializeField, Min(0.1f)] private float exhaleDuration = 4f;
-        [SerializeField, Min(0f)] private float restDuration = 3f;
+        [Tooltip("Calm time after each wind burst before the next warning.")]
+        [SerializeField, Min(0f)] private float restDuration = 9f;
         [SerializeField, Min(0f)] private float inhaleSpeed = 3.2f;
         [SerializeField, Min(0f)] private float exhaleSpeed = 3.8f;
         [SerializeField, Min(0f)] private float centerDeadZone = 1.25f;
@@ -59,6 +60,8 @@ namespace Necrocis
         private Sprite visionMaskSprite;
         private Coroutine windRoutine;
         private Material windMaterial;
+
+        private bool IsWindActive => windState == WindState.Inhale || windState == WindState.Exhale;
 
         public void Initialize(ConfigurableBiomeManager owner)
         {
@@ -98,7 +101,7 @@ namespace Necrocis
             ApplyWindForce();
             UpdateWindVisuals();
             UpdateVisionMaskPosition();
-            SetVisionMask(IsPlayerInSandstorm());
+            SetVisionMask(IsWindActive && IsPlayerInSandstorm());
         }
 
         private IEnumerator WindCycle()
@@ -134,7 +137,7 @@ namespace Necrocis
 
         private void ApplyWindForce()
         {
-            if (windState != WindState.Inhale && windState != WindState.Exhale)
+            if (!IsWindActive)
             {
                 return;
             }
@@ -198,7 +201,7 @@ namespace Necrocis
         private void UpdateWindVisuals()
         {
             bool warning = windState == WindState.WarningInhale || windState == WindState.WarningExhale;
-            bool active = warning || windState == WindState.Inhale || windState == WindState.Exhale;
+            bool active = warning || IsWindActive;
             if (!active || player == null)
             {
                 SetWindStreaksEnabled(false);

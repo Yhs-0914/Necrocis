@@ -1,0 +1,50 @@
+﻿topic,sha,date,author,subject
+01_Combat_Skills,d58c00aad1e84e77fcd95a3ff6ef42ce27395369,2025-12-17,HOON3771,Player_attack
+01_Combat_Skills,2d8b8e796717bea9d26e6c1d2c4378c65cf46467,2026-04-03,HOON3771,Add enemy status effects & player skills
+01_Combat_Skills,ad76d20e73546ab0b4fa2427d698058ebdf2b4c0,2026-04-10,HOON3771,"Rework Mage & Archer skills, add skill prefabs"
+01_Combat_Skills,75f29be1f961022fb658cad025603f733e0d1640,2026-04-10,HOON3771,Add TargetAttachedEffect and refactor projectiles
+01_Combat_Skills,9a4885d59dfe252e62e3143f04710996ef0b172c,2026-04-15,HOON3771,"Add Archer skill art, animations, and prefabs"
+01_Combat_Skills,fa1021e1743a3f05e89e615de29ff5da3b5b7b18,2026-04-14,hamsikKKKKK,Add warrior class sprites & skill: bite attack with bleed debuff
+01_Combat_Skills,134de9fb6cb712d6c264059afb450e9d67f08d22,2026-04-19,hamsikKKKKK,"Add archer skill art, animations, and prefabs"
+01_Combat_Skills,e36f4167124c2e97823e94edbbf08840d50d7ea0,2026-08-23,HOON3771,"Balance,spawner, Player Skill updates"
+02_HUD_Growth,3872d4ee7782c82b521c2547eb95b98b70bd7c16,2025-12-17,wvvwvw wvvwv,feat: 레벨업 스탯 시스템 구현
+02_HUD_Growth,449c696d21862dfc373bb19d6d6a8b49762fa6cf,2026-05-08,HOON3771,Add UI sprites & scripts
+02_HUD_Growth,0abdcd62c6f2a19dc6c7d35252475cf3092f8475,2026-08-13,HOON3771,"ExpBar,Item_Inventory_UI,Balance"
+02_HUD_Growth,e36f4167124c2e97823e94edbbf08840d50d7ea0,2026-08-23,HOON3771,"Balance,spawner, Player Skill updates"
+02_HUD_Growth,92102984c00e1fcdacacb1d281f4a69667f3ed86,2026-10-19,kjh4845,"game maintenance, dependency seperate"
+02_HUD_Growth,bdc43d69f9796493d01918ba4dad41e4f754ec15,2026-05-31,HOON3771,item
+02_HUD_Growth,ceb8f33814bfa129a195056ff02353fdfe24dd38,2026-11-18,HOON3771,update
+03_Items_Inventory_VFX,24fbdc97250436b9ec5744446471d7bdf37ba0bf,2026-05-25,HOON3771,item
+03_Items_Inventory_VFX,5724c6c646b2ba5705fe60bfe93ce6b688374567,2026-08-08,HOON3771,item Inventory
+03_Items_Inventory_VFX,0abdcd62c6f2a19dc6c7d35252475cf3092f8475,2026-08-13,HOON3771,"ExpBar,Item_Inventory_UI,Balance"
+03_Items_Inventory_VFX,729b119691a3919dfed7ad99744a8ccf6627bc81,2026-07-31,HOON3771,vfx
+03_Items_Inventory_VFX,58a50a76e0f09c9291811b4de243153372f7eaea,2026-08-01,HOON3771,vfx
+03_Items_Inventory_VFX,9a9b493a3856c3f9c4d0bb2845db9a12a3d57e87,2026-11-28,kjh4845,아이템 069까지의 구현과 전투·저장·UI 검증 자료 인계
+03_Items_Inventory_VFX,3d16e4b12a10cee495141540c7a0415c270a5338,2026-11-11,HOON3771,Rebalance items and campaign progression
+03_Items_Inventory_VFX,a903a48ece6bd741401dba7a6328bce797ddc04b,2026-11-25,HOON3771,Map_Update + Item_Update
+03_Items_Inventory_VFX,3e94faf5c7c5c5afbdb1894839b72e42bcdf7ea8,2026-11-30,HOON3771,"item_image, item_price"
+04_Biome_Enemies_Hazards,88eb074e026de815192805344479b99fac21c8f4,2026-09-17,HOON3771,Map-exclusive minor mob
+04_Biome_Enemies_Hazards,9855ac37988dde8c9091f30c270431e7acc53109,2026-09-20,HOON3771,intestine_gimmick
+04_Biome_Enemies_Hazards,b4b0f8d6cf4678a22236e05355c07e25a14dcbb1,2026-09-23,HOON3771,간맵 기믹 + 잡몹 이미지 변경
+04_Biome_Enemies_Hazards,c4a46d6cbf50753368948f25b193437335fa6c18,2026-10-12,kjh4845,"Verify flood damage, reward credit and pooled enemy state after integration"
+04_Biome_Enemies_Hazards,11dd85b04bca2023895d72817b0c24c38219a9f7,2026-10-12,hamsikKKKKK,Connect lung hazards to procedural map and verify runtime forces
+04_Biome_Enemies_Hazards,85218121f4b8185477e6c5e1fee8f7ae08e3e16a,2026-10-12,Yhs-0914,Add stomach acid flood cycle and safe traversal landings
+04_Biome_Enemies_Hazards,ceb8f33814bfa129a195056ff02353fdfe24dd38,2026-11-18,HOON3771,update
+05_Merchant_Currency,ceb8f33814bfa129a195056ff02353fdfe24dd38,2026-11-18,HOON3771,update
+05_Merchant_Currency,0a88a18a16e8b6f4a5504d9560abf27c471fa6a9,2026-11-20,HOON3771,"Merchant,HP_System"
+05_Merchant_Currency,3e94faf5c7c5c5afbdb1894839b72e42bcdf7ea8,2026-11-30,HOON3771,"item_image, item_price"
+06_Recovery_Gold,01c92f54a7426263665b57402ff7cb3d68b7cfd7,2026-11-01,HOON3771,Balance Update
+06_Recovery_Gold,0a88a18a16e8b6f4a5504d9560abf27c471fa6a9,2026-11-20,HOON3771,"Merchant,HP_System"
+06_Recovery_Gold,a903a48ece6bd741401dba7a6328bce797ddc04b,2026-11-25,HOON3771,Map_Update + Item_Update
+07_Balance,0abdcd62c6f2a19dc6c7d35252475cf3092f8475,2026-08-13,HOON3771,"ExpBar,Item_Inventory_UI,Balance"
+07_Balance,e36f4167124c2e97823e94edbbf08840d50d7ea0,2026-08-23,HOON3771,"Balance,spawner, Player Skill updates"
+07_Balance,3c5577e1cb6ae6c4a4a8efb3614ca0db7d00f909,2026-09-01,HOON3771,item Balance
+07_Balance,01c92f54a7426263665b57402ff7cb3d68b7cfd7,2026-11-01,HOON3771,Balance Update
+07_Balance,3d16e4b12a10cee495141540c7a0415c270a5338,2026-11-11,HOON3771,Rebalance items and campaign progression
+07_Balance,ceb8f33814bfa129a195056ff02353fdfe24dd38,2026-11-18,HOON3771,update
+07_Balance,0a88a18a16e8b6f4a5504d9560abf27c471fa6a9,2026-11-20,HOON3771,"Merchant,HP_System"
+07_Balance,3e94faf5c7c5c5afbdb1894839b72e42bcdf7ea8,2026-11-30,HOON3771,"item_image, item_price"
+08_FinalBoss_Summary,2527867dbeb55b95f77258274708183158924138,2026-09-25,HOON3771,final Boss + map
+08_FinalBoss_Summary,1e0ed2d22e786a31ce7a1ebaa21c6c3a5e8e9582,2026-09-29,HOON3771,"FinalBoss_Map, BossPage_1st"
+08_FinalBoss_Summary,fd32e5455527b91d43c9b3ba58035fe542b5e28b,2026-10-04,HOON3771,FinalBoss
+08_FinalBoss_Summary,b2116d110be0534d5c6da4aa5f62bd8202c598a3,2026-10-05,HOON3771,FInalBoss3

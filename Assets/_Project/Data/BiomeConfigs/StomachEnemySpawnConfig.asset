@@ -13,11 +13,12 @@ MonoBehaviour:
   m_Name: StomachEnemySpawnConfig
   m_EditorClassIdentifier: 
   normalKillsPerElite: 40
+  sharedSpawnConfig: {fileID: 11400000, guid: 1dc6569ddf2d43c9816152e220b7da8b, type: 2}
   enemySpawnRules:
   - monsterDefinition: {fileID: 11400000, guid: ed14b06444759459aa397748f15059de, type: 2}
     name: StomachGulp
     receivingProfile: {fileID: 11400000, guid: b31cacef44f654ff2b8cf6206b4802ba, type: 2}
-    density: 0.05
+    density: 0.02
     minDistance: 6
     poissonSalt: 1601
     allowedRegions: 
@@ -112,7 +113,7 @@ MonoBehaviour:
   - monsterDefinition: {fileID: 11400000, guid: 5776acaa48a8544d2b6221fe5ca01aab, type: 2}
     name: StomachMucusSnail
     receivingProfile: {fileID: 11400000, guid: 15537e04b2580443683902a494fc397c, type: 2}
-    density: 0.05
+    density: 0.02
     minDistance: 6
     poissonSalt: 1602
     allowedRegions: 
@@ -207,7 +208,7 @@ MonoBehaviour:
   - monsterDefinition: {fileID: 11400000, guid: 83507b86eb762412da73736941f79ecf, type: 2}
     name: StomachOverfedSac
     receivingProfile: {fileID: 11400000, guid: 6e292d34d42324d19884ba3c94afa50f, type: 2}
-    density: 0.05
+    density: 0.02
     minDistance: 6
     poissonSalt: 1603
     allowedRegions: 

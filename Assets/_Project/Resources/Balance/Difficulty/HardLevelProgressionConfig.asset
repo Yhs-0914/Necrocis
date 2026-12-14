@@ -33,6 +33,7 @@ MonoBehaviour:
   enemyHealthLevelInterval: 5
   normalEnemyHealthBonusPerBand: 2
   eliteEnemyHealthIncreasePerBand: 0.12
+  bossHealthIncreasePerBand: 0.1
   playerBaseStats:
   - statType: 0
     value: 10

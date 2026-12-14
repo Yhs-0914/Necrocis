@@ -1,0 +1,8 @@
+3c5577e1cb6ae6c4a4a8efb3614ca0db7d00f909
+2026-09-01
+HOON3771
+item Balance
+
+M	Assets/_Project/Scripts/Gameplay/Items/AcidPuddle.cs
+M	Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.cs
+M	Assets/_Project/Scripts/Gameplay/Items/PlayerItemManager.cs

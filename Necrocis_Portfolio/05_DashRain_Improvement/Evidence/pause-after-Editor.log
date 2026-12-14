@@ -1,0 +1,1057 @@
+[Licensing::Module] Trying to connect to existing licensing client channel...
+Built from '6000.3/staging' branch; Version is '6000.3.9f1 (7a9955a4f2fa) revision 8034645'; Using compiler version '194234433'; Build Type 'Release'
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-kimsong" at "2026-12-11T12:21:36.8665813Z"
+OS: 'Windows 11  (10.0.26300) Education' Language: 'ko' Physical Memory: 31894 MB
+BatchMode: 0, IsHumanControllingUs: 1, StartBugReporterOnCrash: 1, Is64bit: 1
+System  architecture: x64
+Process architecture: x64
+Date: 2026-12-11T12:21:36Z
+
+COMMAND LINE ARGUMENTS:
+C:\Program Files\Unity\Hub\Editor\6000.3.9f1\Editor\Unity.exe
+-projectPath
+C:\Users\kimsong\Documents\GitHub\unity\Necrocis\tmp\portfolio-dash\fresh-after
+-executeMethod
+NecrocisEditor.FinalBossDashRainChecks.RunPortfolioCapture
+-pauseCapture
+-captureFolder
+C:\Users\kimsong\Documents\Necrocis_Portfolio\2026-12-11\02_BossDash\pause-after
+-logFile
+C:\Users\kimsong\Documents\Necrocis_Portfolio\2026-12-11\02_BossDash\pause-after\Editor.log
+Successfully changed project path to: C:\Users\kimsong\Documents\GitHub\unity\Necrocis\tmp\portfolio-dash\fresh-after
+C:/Users/kimsong/Documents/GitHub/unity/Necrocis/tmp/portfolio-dash/fresh-after
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-gfx=262144"
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+Player connection [29112]  Target information:
+
+Player connection [29112]  * "[IP] 192.168.219.100 [Port] 55506 [Flags] 2 [Guid] 2113478273 [EditorId] 2113478273 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-Kimsong) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [29112]  * "[IP] 192.168.253.1 [Port] 55506 [Flags] 2 [Guid] 2113478273 [EditorId] 2113478273 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-Kimsong) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [29112]  * "[IP] 192.168.247.1 [Port] 55506 [Flags] 2 [Guid] 2113478273 [EditorId] 2113478273 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-Kimsong) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [29112] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [29112] Host joined alternative multi-casting on [225.0.0.222:34997]...
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+[Package Manager] Connected to IPC stream "Upm-5972" after 0.5 seconds.
+[Licensing::Module] Licensing is not yet initialized.
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.17.4+4293ba1
+  Session Id:              cf4235417a2f4414a22eb9ee804e4a1c
+  Correlation Id:          e0487958cea133b25167e6c026ee1f96
+  External correlation Id: 1921272496683445910
+  Machine Id:              Rwt0u5dxT9KRzIbj5w1c4TnUyJQ=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-kimsong" (connect: 0.00s, validation: 0.00s, handshake: 1.21s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-kimsong-notifications" at "2026-12-11T12:21:38.076447Z"
+[Licensing::Module] Error: Access token is unavailable; failed to update
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: 14569556964167-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+[Licensing::Client] Successfully updated license, isAsync: True, time: 0.00
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] Licensing Background thread has ended after 1.22s
+[Licensing::Module] Licensing is initialized (took 0.64s).
+[Licensing::Client] Successfully resolved entitlement details
+Library Redirect Path: Library/
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Refreshing native plugins compatible for Editor in 0.31 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Initialize engine version: 6000.3.9f1 (7a9955a4f2fa)
+[Subsystems] Discovering subsystems at path C:/Program Files/Unity/Hub/Editor/6000.3.9f1/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path C:/Users/kimsong/Documents/GitHub/unity/Necrocis/tmp/portfolio-dash/fresh-after/Assets
+[D3D12 Device Filter] Vendor Name: NVIDIA
+[D3D12 Device Filter] Device Name: NVIDIA GeForce RTX 4070
+[D3D12 Device Filter] Driver Version: 32.0.16.1088
+[D3D12 Device Filter] Feature Level: 12.2
+[D3D12 Device Filter] Graphics Memory: 12010 MB
+[D3D12 Device Filter] Processor Count: 12
+[D3D12 Device Filter] Device Type: Discrete
+GfxDevice: creating device client; kGfxThreadingModeSplitJobs
+d3d12: failed to query info queue interface (0x80004002).
+Direct3D:
+    Version:         Direct3D 12 [level 12.2]
+    Renderer:        NVIDIA GeForce RTX 4070 (ID=0x2786)
+    Vendor:          NVIDIA
+    VRAM:            12010 MB
+    App VRAM Budget: 11242 MB
+    Driver:          32.0.16.1088
+Initialize mono
+Mono path[0] = 'C:/Program Files/Unity/Hub/Editor/6000.3.9f1/Editor/Data/Managed'
+Mono path[1] = 'C:/Program Files/Unity/Hub/Editor/6000.3.9f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
+Mono config path = 'C:/Program Files/Unity/Hub/Editor/6000.3.9f1/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56972
+Using cacheserver namespaces - metadata:defaultmetadata, artifacts:defaultartifacts
+Using cacheserver namespaces - metadata:defaultmetadata, artifacts:defaultartifacts
+ImportWorker Server TCP listen port: 0
+AcceleratorClientConnectionCallback - disconnected - :0
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.3.9f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
+[Licensing::Client] Successfully resolved entitlement details
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.3.9f1/Editor/Data/PlaybackEngines/AndroidPlayer/UnityEditor.Android.Extensions.dll
+Registered in 0.206714 seconds.
+- Loaded All Assemblies, in  4.996 seconds
+Native extension for Android target not found
+Native extension for WindowsStandalone target not found
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:False
+Package Manager log level set to [2]
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  0.398 seconds
+Domain Reload Profiling: 5388ms
+	BeginReloadAssembly (4207ms)
+		ExecutionOrderSort (0ms)
+		DisableScriptedObjects (0ms)
+		BackupInstance (0ms)
+		ReleaseScriptingObjects (0ms)
+		CreateAndSetChildDomain (1ms)
+	RebuildCommonClasses (32ms)
+	RebuildNativeTypeToScriptingClass (9ms)
+	initialDomainReloadingComplete (258ms)
+	LoadAllAssembliesAndSetupDomain (482ms)
+		LoadAssemblies (4201ms)
+		RebuildTransferFunctionScriptingTraits (0ms)
+		AnalyzeDomain (476ms)
+			TypeCache.Refresh (474ms)
+				TypeCache.ScanAssembly (464ms)
+			BuildScriptInfoCaches (0ms)
+			ResolveRequiredComponents (0ms)
+	FinalizeReload (399ms)
+		ReleaseScriptCaches (0ms)
+		RebuildScriptCaches (0ms)
+		SetupLoadedEditorAssemblies (361ms)
+			LogAssemblyErrors (0ms)
+			InitializePlatformSupportModulesInManaged (100ms)
+			SetLoadedEditorAssemblies (4ms)
+			BeforeProcessingInitializeOnLoad (74ms)
+			ProcessInitializeOnLoadAttributes (126ms)
+			ProcessInitializeOnLoadMethodAttributes (57ms)
+			AfterProcessingInitializeOnLoad (0ms)
+			EditorAssembliesLoaded (0ms)
+		ExecutionOrderSort2 (0ms)
+		AwakeInstancesAfterBackupRestoration (0ms)
+[Licensing::Client] Successfully resolved entitlement details
+Application.AssetDatabase Initial Refresh Start
+[Package Manager] Restoring resolved packages state from cache
+[Licensing::Client] Successfully resolved entitlement details
+[Package Manager] Registered 56 packages:
+  Packages from [https://packages.unity.com]:
+    com.unity.2d.tilemap.extras@6.0.1 (location: C:\Users\kimsong\Documents\GitHub\unity\Necrocis\tmp\portfolio-dash\fresh-after\Library\PackageCache\com.unity.2d.tilemap.extras@3dde84bf3867)
+    com.unity.ide.visualstudio@2.0.26 (location: C:\Users\kimsong\Documents\GitHub\unity\Necrocis\tmp\portfolio-dash\fresh-after\Library\PackageCache\com.unity.ide.visualstudio@a99d56dec63f)
+    com.unity.inputsystem@1.18.0 (location: C:\Users\kimsong\Documents\GitHub\unity\Necrocis\tmp\portfolio-dash\fresh-after\Library\PackageCache\com.unity.inputsystem@57d0e36f6123)
+    com.unity.nuget.newtonsoft-json@3.2.2 (location: C:\Users\kimsong\Documents\GitHub\unity\Necrocis\tmp\portfolio-dash\fresh-after\Library\PackageCache\com.unity.nuget.newtonsoft-json@4dfd81071c64)
+    com.unity.timeline@1.8.10 (location: C:\Users\kimsong\Documents\GitHub\unity\Necrocis\tmp\portfolio-dash\fresh-after\Library\PackageCache\com.unity.timeline@7f8b2fb101b6)
+    com.unity.visualscripting@1.9.9 (location: C:\Users\kimsong\Documents\GitHub\unity\Necrocis\tmp\portfolio-dash\fresh-after\Library\PackageCache\com.unity.visualscripting@191c0d7e3b69)
+    com.unity.searcher@4.9.4 (location: C:\Users\kimsong\Documents\GitHub\unity\Necrocis\tmp\portfolio-dash\fresh-after\Library\PackageCache\com.unity.searcher@d45a78918735)
+    com.unity.burst@1.8.28 (location: C:\Users\kimsong\Documents\GitHub\unity\Necrocis\tmp\portfolio-dash\fresh-after\Library\PackageCache\com.unity.burst@07790c2d06d9)
+    com.unity.mathematics@1.3.3 (location: C:\Users\kimsong\Documents\GitHub\unity\Necrocis\tmp\portfolio-dash\fresh-after\Library\PackageCache\com.unity.mathematics@19a9377c4ffa)
+    com.unity.collections@2.6.2 (location: C:\Users\kimsong\Documents\GitHub\unity\Necrocis\tmp\portfolio-dash\fresh-after\Library\PackageCache\com.unity.collections@aea9d3bd5e19)
+    com.unity.nuget.mono-cecil@1.11.6 (location: C:\Users\kimsong\Documents\GitHub\unity\Necrocis\tmp\portfolio-dash\fresh-after\Library\PackageCache\com.unity.nuget.mono-cecil@ecb9724e46ff)
+    com.unity.test-framework.performance@3.2.0 (location: C:\Users\kimsong\Documents\GitHub\unity\Necrocis\tmp\portfolio-dash\fresh-after\Library\PackageCache\com.unity.test-framework.performance@0840f58e4562)
+  Built-in packages:
+    com.unity.2d.sprite@1.0.0 (location: C:\Users\kimsong\Documents\GitHub\unity\Necrocis\tmp\portfolio-dash\fresh-after\Library\PackageCache\com.unity.2d.sprite@d14b9d497a24)
+    com.unity.2d.tilemap@1.0.0 (location: C:\Users\kimsong\Documents\GitHub\unity\Necrocis\tmp\portfolio-dash\fresh-after\Library\PackageCache\com.unity.2d.tilemap@f011712243ad)
+    com.unity.render-pipelines.universal@17.3.0 (location: C:\Users\kimsong\Documents\GitHub\unity\Necrocis\tmp\portfolio-dash\fresh-after\Library\PackageCache\com.unity.render-pipelines.universal@7327e77c1cc2)
+    com.unity.ugui@2.0.0 (location: C:\Users\kimsong\Documents\GitHub\unity\Necrocis\tmp\portfolio-dash\fresh-after\Library\PackageCache\com.unity.ugui@bb329a87fcdc)
+    com.unity.modules.accessibility@1.0.0 (location: C:\Users\kimsong\Documents\GitHub\unity\Necrocis\tmp\portfolio-dash\fresh-after\Library\PackageCache\com.unity.modules.accessibility)
+    com.unity.modules.adaptiveperformance@1.0.0 (location: C:\Users\kimsong\Documents\GitHub\unity\Necrocis\tmp\portfolio-dash\fresh-after\Library\PackageCache\com.unity.modules.adaptiveperformance)
+    com.unity.modules.androidjni@1.0.0 (location: C:\Users\kimsong\Documents\GitHub\unity\Necrocis\tmp\portfolio-dash\fresh-after\Library\PackageCache\com.unity.modules.androidjni)
+    com.unity.modules.animation@1.0.0 (location: C:\Users\kimsong\Documents\GitHub\unity\Necrocis\tmp\portfolio-dash\fresh-after\Library\PackageCache\com.unity.modules.animation)
+    com.unity.modules.assetbundle@1.0.0 (location: C:\Users\kimsong\Documents\GitHub\unity\Necrocis\tmp\portfolio-dash\fresh-after\Library\PackageCache\com.unity.modules.assetbundle)
+    com.unity.modules.audio@1.0.0 (location: C:\Users\kimsong\Documents\GitHub\unity\Necrocis\tmp\portfolio-dash\fresh-after\Library\PackageCache\com.unity.modules.audio)
+    com.unity.modules.cloth@1.0.0 (location: C:\Users\kimsong\Documents\GitHub\unity\Necrocis\tmp\portfolio-dash\fresh-after\Library\PackageCache\com.unity.modules.cloth)
+    com.unity.modules.director@1.0.0 (location: C:\Users\kimsong\Documents\GitHub\unity\Necrocis\tmp\portfolio-dash\fresh-after\Library\PackageCache\com.unity.modules.director)
+    com.unity.modules.imageconversion@1.0.0 (location: C:\Users\kimsong\Documents\GitHub\unity\Necrocis\tmp\portfolio-dash\fresh-after\Library\PackageCache\com.unity.modules.imageconversion)
+    com.unity.modules.imgui@1.0.0 (location: C:\Users\kimsong\Documents\GitHub\unity\Necrocis\tmp\portfolio-dash\fresh-after\Library\PackageCache\com.unity.modules.imgui)
+    com.unity.modules.jsonserialize@1.0.0 (location: C:\Users\kimsong\Documents\GitHub\unity\Necrocis\tmp\portfolio-dash\fresh-after\Library\PackageCache\com.unity.modules.jsonserialize)
+    com.unity.modules.particlesystem@1.0.0 (location: C:\Users\kimsong\Documents\GitHub\unity\Necrocis\tmp\portfolio-dash\fresh-after\Library\PackageCache\com.unity.modules.particlesystem)
+    com.unity.modules.physics@1.0.0 (location: C:\Users\kimsong\Documents\GitHub\unity\Necrocis\tmp\portfolio-dash\fresh-after\Library\PackageCache\com.unity.modules.physics)
+    com.unity.modules.physics2d@1.0.0 (location: C:\Users\kimsong\Documents\GitHub\unity\Necrocis\tmp\portfolio-dash\fresh-after\Library\PackageCache\com.unity.modules.physics2d)
+    com.unity.modules.screencapture@1.0.0 (location: C:\Users\kimsong\Documents\GitHub\unity\Necrocis\tmp\portfolio-dash\fresh-after\Library\PackageCache\com.unity.modules.screencapture)
+    com.unity.modules.terrain@1.0.0 (location: C:\Users\kimsong\Documents\GitHub\unity\Necrocis\tmp\portfolio-dash\fresh-after\Library\PackageCache\com.unity.modules.terrain)
+    com.unity.modules.terrainphysics@1.0.0 (location: C:\Users\kimsong\Documents\GitHub\unity\Necrocis\tmp\portfolio-dash\fresh-after\Library\PackageCache\com.unity.modules.terrainphysics)
+    com.unity.modules.tilemap@1.0.0 (location: C:\Users\kimsong\Documents\GitHub\unity\Necrocis\tmp\portfolio-dash\fresh-after\Library\PackageCache\com.unity.modules.tilemap)
+    com.unity.modules.ui@1.0.0 (location: C:\Users\kimsong\Documents\GitHub\unity\Necrocis\tmp\portfolio-dash\fresh-after\Library\PackageCache\com.unity.modules.ui)
+    com.unity.modules.uielements@1.0.0 (location: C:\Users\kimsong\Documents\GitHub\unity\Necrocis\tmp\portfolio-dash\fresh-after\Library\PackageCache\com.unity.modules.uielements)
+    com.unity.modules.umbra@1.0.0 (location: C:\Users\kimsong\Documents\GitHub\unity\Necrocis\tmp\portfolio-dash\fresh-after\Library\PackageCache\com.unity.modules.umbra)
+    com.unity.modules.unityanalytics@1.0.0 (location: C:\Users\kimsong\Documents\GitHub\unity\Necrocis\tmp\portfolio-dash\fresh-after\Library\PackageCache\com.unity.modules.unityanalytics)
+    com.unity.modules.unitywebrequest@1.0.0 (location: C:\Users\kimsong\Documents\GitHub\unity\Necrocis\tmp\portfolio-dash\fresh-after\Library\PackageCache\com.unity.modules.unitywebrequest)
+    com.unity.modules.unitywebrequestassetbundle@1.0.0 (location: C:\Users\kimsong\Documents\GitHub\unity\Necrocis\tmp\portfolio-dash\fresh-after\Library\PackageCache\com.unity.modules.unitywebrequestassetbundle)
+    com.unity.modules.unitywebrequestaudio@1.0.0 (location: C:\Users\kimsong\Documents\GitHub\unity\Necrocis\tmp\portfolio-dash\fresh-after\Library\PackageCache\com.unity.modules.unitywebrequestaudio)
+    com.unity.modules.unitywebrequesttexture@1.0.0 (location: C:\Users\kimsong\Documents\GitHub\unity\Necrocis\tmp\portfolio-dash\fresh-after\Library\PackageCache\com.unity.modules.unitywebrequesttexture)
+    com.unity.modules.unitywebrequestwww@1.0.0 (location: C:\Users\kimsong\Documents\GitHub\unity\Necrocis\tmp\portfolio-dash\fresh-after\Library\PackageCache\com.unity.modules.unitywebrequestwww)
+    com.unity.modules.vectorgraphics@1.0.0 (location: C:\Users\kimsong\Documents\GitHub\unity\Necrocis\tmp\portfolio-dash\fresh-after\Library\PackageCache\com.unity.modules.vectorgraphics)
+    com.unity.modules.vehicles@1.0.0 (location: C:\Users\kimsong\Documents\GitHub\unity\Necrocis\tmp\portfolio-dash\fresh-after\Library\PackageCache\com.unity.modules.vehicles)
+    com.unity.modules.video@1.0.0 (location: C:\Users\kimsong\Documents\GitHub\unity\Necrocis\tmp\portfolio-dash\fresh-after\Library\PackageCache\com.unity.modules.video)
+    com.unity.modules.vr@1.0.0 (location: C:\Users\kimsong\Documents\GitHub\unity\Necrocis\tmp\portfolio-dash\fresh-after\Library\PackageCache\com.unity.modules.vr)
+    com.unity.modules.wind@1.0.0 (location: C:\Users\kimsong\Documents\GitHub\unity\Necrocis\tmp\portfolio-dash\fresh-after\Library\PackageCache\com.unity.modules.wind)
+    com.unity.modules.xr@1.0.0 (location: C:\Users\kimsong\Documents\GitHub\unity\Necrocis\tmp\portfolio-dash\fresh-after\Library\PackageCache\com.unity.modules.xr)
+    com.unity.modules.subsystems@1.0.0 (location: C:\Users\kimsong\Documents\GitHub\unity\Necrocis\tmp\portfolio-dash\fresh-after\Library\PackageCache\com.unity.modules.subsystems)
+    com.unity.modules.hierarchycore@1.0.0 (location: C:\Users\kimsong\Documents\GitHub\unity\Necrocis\tmp\portfolio-dash\fresh-after\Library\PackageCache\com.unity.modules.hierarchycore)
+    com.unity.render-pipelines.core@17.3.0 (location: C:\Users\kimsong\Documents\GitHub\unity\Necrocis\tmp\portfolio-dash\fresh-after\Library\PackageCache\com.unity.render-pipelines.core@04ab0eefa0c3)
+    com.unity.shadergraph@17.3.0 (location: C:\Users\kimsong\Documents\GitHub\unity\Necrocis\tmp\portfolio-dash\fresh-after\Library\PackageCache\com.unity.shadergraph@f80b792d4861)
+    com.unity.render-pipelines.universal-config@17.0.3 (location: C:\Users\kimsong\Documents\GitHub\unity\Necrocis\tmp\portfolio-dash\fresh-after\Library\PackageCache\com.unity.render-pipelines.universal-config@8dc1aab4af1d)
+    com.unity.test-framework@1.6.0 (location: C:\Users\kimsong\Documents\GitHub\unity\Necrocis\tmp\portfolio-dash\fresh-after\Library\PackageCache\com.unity.test-framework@0b7a23ab2e1d)
+    com.unity.ext.nunit@2.0.5 (location: C:\Users\kimsong\Documents\GitHub\unity\Necrocis\tmp\portfolio-dash\fresh-after\Library\PackageCache\com.unity.ext.nunit@d8c07649098d)
+[Subsystems] No new subsystems found in resolved package list.
+[Package Manager] Done registering packages in 0.04 seconds
+[ScriptCompilation] Requested script compilation because: Assetdatabase observed changes in script compilation related files
+Starting: C:\Program Files\Unity\Hub\Editor\6000.3.9f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: C:/Users/kimsong/Documents/GitHub/unity/Necrocis/tmp/portfolio-dash/fresh-after
+ExitCode: 0 Duration: 5s175ms
+[700/897    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+[893/897    3s] Csc Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp-Editor.dll (+2 others)
+[894/897    0s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/Assembly-CSharp-Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp-Editor.dll, with 135 defines and 339 references
+
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[895/897    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp-Editor.pdb
+[896/897    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp-Editor.dll
+*** Tundra build success (5.13 seconds), 5 items updated, 897 evaluated
+AssetDatabase: script compilation time: 5.645117s
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  1.665 seconds
+Refreshing native plugins compatible for Editor in 1.12 ms, found 1 plugins.
+Native extension for Android target not found
+Native extension for WindowsStandalone target not found
+ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:True
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  3.099 seconds
+Domain Reload Profiling: 4752ms
+	BeginReloadAssembly (320ms)
+		ExecutionOrderSort (0ms)
+		DisableScriptedObjects (7ms)
+		BackupInstance (0ms)
+		ReleaseScriptingObjects (0ms)
+		CreateAndSetChildDomain (145ms)
+	RebuildCommonClasses (40ms)
+	RebuildNativeTypeToScriptingClass (14ms)
+	initialDomainReloadingComplete (41ms)
+	LoadAllAssembliesAndSetupDomain (1238ms)
+		LoadAssemblies (1113ms)
+		RebuildTransferFunctionScriptingTraits (0ms)
+		AnalyzeDomain (249ms)
+			TypeCache.Refresh (158ms)
+				TypeCache.ScanAssembly (145ms)
+			BuildScriptInfoCaches (77ms)
+			ResolveRequiredComponents (11ms)
+	FinalizeReload (3100ms)
+		ReleaseScriptCaches (0ms)
+		RebuildScriptCaches (0ms)
+		SetupLoadedEditorAssemblies (2867ms)
+			LogAssemblyErrors (0ms)
+			InitializePlatformSupportModulesInManaged (39ms)
+			SetLoadedEditorAssemblies (3ms)
+			BeforeProcessingInitializeOnLoad (189ms)
+			ProcessInitializeOnLoadAttributes (2529ms)
+			ProcessInitializeOnLoadMethodAttributes (89ms)
+			AfterProcessingInitializeOnLoad (17ms)
+			EditorAssembliesLoaded (0ms)
+		ExecutionOrderSort2 (0ms)
+		AwakeInstancesAfterBackupRestoration (8ms)
+Refreshing native plugins compatible for Editor in 1.14 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=8e05aaa04d6521d4a9b8acad919ba84f): Total: 12.190 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	Summary:
+		Imports: total=0 (actual=0, local cache=0, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=4493 ms
+		Asset DB Callback time: managed=251 ms, native=68 ms
+		Scripting: domain reloads=1, domain reload time=1665 ms, compile time=5647 ms, other=64 ms
+		Project Asset Count: scripts=1430, non-scripts=3115
+		Asset File Changes: new=0, changed=1, moved=0, deleted=0
+		Scan Filter Count: 0
+	InvokeCustomDependenciesCallbacks: 0.001ms
+	InvokePackagesCallback: 62.096ms
+	ApplyChangesToAssetFolders: 0.803ms
+	Scan: 308.850ms
+	OnSourceAssetsModified: 0.945ms
+	CategorizeAssetsWithTransientArtifact: 609.702ms
+	ProcessAssetsWithTransientArtifactChanges: 78.537ms
+	CategorizeAssets: 51.171ms
+	ImportOutOfDateAssets: 3109.399ms (-2539.519ms without children)
+		CompileScripts: 5646.626ms
+		ReloadNativeAssets: 0.034ms
+		UnloadImportedAssets: 1.110ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.763ms
+		InitializingProgressBar: 0.000ms
+		OnDemandSchedulerStart: 0.386ms
+	PostProcessAllAssets: 252.659ms
+	Hotreload: 7.097ms
+	GatherAllCurrentPrimaryArtifactRevisions: 0.002ms
+	UnloadStreamsBegin: 2.612ms
+	PersistCurrentRevisions: 0.108ms
+	UnloadStreamsEnd: 0.001ms
+	GenerateScriptTypeHashes: 2.934ms
+	Untracked: 7706.056ms
+
+Application.AssetDatabase Initial Refresh End
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.01 seconds
+Scanning for USB devices : 11.070ms
+Initializing Unity extensions:
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[MODES] Loading mode Default (0) for mode-current-id-DashCapture-after
+Unloading 19 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 6154 unused Assets / (5.5 MB). Loaded Objects now: 7011.
+Memory consumption went from 231.3 MB to 225.9 MB.
+Total: 12.186900 ms (FindLiveObjects: 0.950200 ms CreateObjectMapping: 0.358500 ms MarkObjects: 7.997500 ms  DeleteObjects: 2.879700 ms)
+
+[LAYOUT] About to load UserSettings\Layouts\default-6000.dwlt, keepMainWindow=False
+[LAYOUT] About to save layout C:\Users\kimsong\Documents\GitHub\unity\Necrocis\tmp\portfolio-dash\fresh-after\UserSettings\Layouts\default-6000.dwlt
+[LAYOUT] About to save layout C:/Users/kimsong/AppData/Roaming/Unity/Editor-5.x/Preferences\Layouts\current\default-6000.dwlt
+[MODES] ModeService[default].InitializeCurrentMode
+[MODES] ModeService[default].RaiseModeChanged(default, default)
+Unloading 10 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 54 unused Assets / (17.0 MB). Loaded Objects now: 8172.
+Memory consumption went from 0.62 GB to 0.60 GB.
+Total: 23.393100 ms (FindLiveObjects: 0.620000 ms CreateObjectMapping: 0.145200 ms MarkObjects: 18.612100 ms  DeleteObjects: 4.014700 ms)
+
+<RI> Initializing input.
+Using Windows.Gaming.Input
+[Project] Loading completed in 25.148 seconds
+	Project init time: 				20.457 seconds
+		Template init time: 		0.000 seconds
+		Package Manager init time: 		1.120 seconds
+		Asset Database init time: 		0.140 seconds
+		Global illumination init time: 	0.006 seconds
+		Assemblies load time: 			5.446 seconds
+		Unity extensions init time: 	0.014 seconds
+		Asset Database refresh time: 	12.190 seconds
+	Scene opening time: 			4.491 seconds
+##utp:{"type":"ProjectInfo","version":2,"phase":"Immediate","time":1796991721852,"processId":5972,"projectLoad":25.1481307,"projectInit":20.4572905,"templateInit":0.0,"packageManagerInit":1.1204052,"assetDatabaseInit":0.1403994,"globalIlluminationInit":0.0058872,"assembliesLoad":5.4462278,"unityExtensionsInit":0.013606,"assetDatabaseRefresh":12.1901667,"sceneOpening":4.491476}
+##utp:{"type":"EditorInfo","version":2,"phase":"Immediate","time":1796991721852,"processId":5972,"editorVersion":"6000.3.9f1 (7a9955a4f2fa)","branch":"6000.3/staging","buildType":"Release","platform":"Windows"}
+Entering Playmode with Reload Domain disabled.
+If you experience any issues, please disable "Enter Play Mode Options" in Editor Settings
+[AudioManager] SFX 파일 없음: Resources/Audio/Player/스킬 사용
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:LogWarning (object)
+Necrocis.AudioManager:LoadResourceClips () (at Assets/_Project/Scripts/Core/Audio/AudioManager.cs:558)
+Necrocis.AudioManager:EnsureInitialized () (at Assets/_Project/Scripts/Core/Audio/AudioManager.cs:475)
+Necrocis.AudioManager:Awake () (at Assets/_Project/Scripts/Core/Audio/AudioManager.cs:210)
+UnityEngine.GameObject:Internal_AddComponentWithType (System.Type)
+UnityEngine.GameObject:AddComponent (System.Type)
+UnityEngine.GameObject:AddComponent<Necrocis.AudioManager> ()
+Necrocis.AudioManager:get_Instance () (at Assets/_Project/Scripts/Core/Audio/AudioManager.cs:161)
+Necrocis.AudioManager:AutoCreate () (at Assets/_Project/Scripts/Core/Audio/AudioManager.cs:644)
+
+(Filename: Assets/_Project/Scripts/Core/Audio/AudioManager.cs Line: 558)
+
+Loaded scene 'Temp/__Backupscenes/0.backup'
+	Deserialize:            0.311 ms
+	Integration:            433.912 ms
+	Integration of assets:  0.004 ms
+	Thread Wait Time:       0.009 ms
+	Total Operation Time:   434.236 ms
+[InputManager] Initialized
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Necrocis.InputManager:Awake () (at Assets/_Project/Scripts/Core/Input/InputManager.cs:61)
+UnityEngine.GameObject:Internal_AddComponentWithType (System.Type)
+UnityEngine.GameObject:AddComponent (System.Type)
+UnityEngine.GameObject:AddComponent<Necrocis.InputManager> ()
+Necrocis.InputManager:get_Instance () (at Assets/_Project/Scripts/Core/Input/InputManager.cs:19)
+Necrocis.InGameAudioSettings:Update () (at Assets/_Project/Scripts/UI/HUD/InGameAudioSettings.cs:107)
+
+(Filename: Assets/_Project/Scripts/Core/Input/InputManager.cs Line: 61)
+
+Asset Pipeline Refresh (id=35f3d8f3627c40546a966710c023c1df): Total: 0.052 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=13921ff8fa0747e42950c69a7e223f12): Total: 0.036 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+Created GICache directory at C:/Users/kimsong/AppData/LocalLow/Unity/Caches/GiCache. Took: 0.027s, timestamps: [25.882 - 25.910]
+Start Indexing on Editor startup
+ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection.
+Parameter name: index
+  at System.Collections.Generic.List`1[T].get_Item (System.Int32 index) [0x00009] in <1eb9db207454431c84a47bcd81e79c37>:0 
+  at UnityEditor.Search.SearchDatabase+<EnumerateAll>d__80.MoveNext () [0x00106] in <f29da4183e8c440eae36881e4f178001>:0 
+  at System.Linq.Enumerable.TryGetFirst[TSource] (System.Collections.Generic.IEnumerable`1[T] source, System.Boolean& found) [0x00045] in <6faa6124236442759eb396cfbfdad508>:0 
+  at System.Linq.Enumerable.First[TSource] (System.Collections.Generic.IEnumerable`1[T] source) [0x00000] in <6faa6124236442759eb396cfbfdad508>:0 
+  at UnityEditor.Search.SearchDatabase.GetDefaultSearchDatabase () [0x00006] in <f29da4183e8c440eae36881e4f178001>:0 
+  at UnityEditor.Search.SearchInit.IndexationOnStartup () [0x0000c] in <f29da4183e8c440eae36881e4f178001>:0 
+  at UnityEditor.EditorApplication.Internal_CallDelayFunctions () [0x0002c] in <5016c3a47c2a4a0cbfa8e12eb592279b>:0 
+
+[Licensing::Client] Successfully updated the access token
+[Licensing::Module] Successfully updated access token: "BSMIJiJ8"... (expires: 2026-12-11T14:03:48Z)
+Unloading 721 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 2.111600 ms
+[ClassChoice] No class buttons are bound. Check Warrior/Archer/Mage button references.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:LogWarning (object)
+ClassChoiceUI:BindButtons () (at Assets/_Project/Scripts/UI/LevelUp/ClassChoiceUI.cs:224)
+ClassChoiceUI:RefreshUIContext () (at Assets/_Project/Scripts/UI/LevelUp/ClassChoiceUI.cs:244)
+ClassChoiceUI:Awake () (at Assets/_Project/Scripts/UI/LevelUp/ClassChoiceUI.cs:39)
+UnityEngine.Object:Internal_InstantiateSingle (UnityEngine.Object,UnityEngine.Vector3,UnityEngine.Quaternion)
+UnityEngine.Object:Instantiate (UnityEngine.Object,UnityEngine.Vector3,UnityEngine.Quaternion)
+UnityEngine.Object:Instantiate<UnityEngine.GameObject> (UnityEngine.GameObject,UnityEngine.Vector3,UnityEngine.Quaternion)
+Necrocis.GameInitializer:CreatePlayer () (at Assets/_Project/Scripts/Core/Bootstrap/GameInitializer.cs:107)
+Necrocis.GameInitializer:InitializeGame () (at Assets/_Project/Scripts/Core/Bootstrap/GameInitializer.cs:64)
+Necrocis.GameInitializer:Awake () (at Assets/_Project/Scripts/Core/Bootstrap/GameInitializer.cs:27)
+
+(Filename: Assets/_Project/Scripts/UI/LevelUp/ClassChoiceUI.cs Line: 224)
+
+[GameInitializer] 플레이어 생성 완료 - 위치: (0.00, 0.00, 0.00)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Necrocis.GameInitializer:CreatePlayer () (at Assets/_Project/Scripts/Core/Bootstrap/GameInitializer.cs:124)
+Necrocis.GameInitializer:InitializeGame () (at Assets/_Project/Scripts/Core/Bootstrap/GameInitializer.cs:64)
+Necrocis.GameInitializer:Awake () (at Assets/_Project/Scripts/Core/Bootstrap/GameInitializer.cs:27)
+
+(Filename: Assets/_Project/Scripts/Core/Bootstrap/GameInitializer.cs Line: 124)
+
+[PlayerProjectilePool] Initialized pool with 10 bullets.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Necrocis.PlayerProjectilePool:InitializePool () (at Assets/_Project/Scripts/Core/Pooling/PlayerProjectilePool.cs:125)
+Necrocis.PlayerProjectilePool:Awake () (at Assets/_Project/Scripts/Core/Pooling/PlayerProjectilePool.cs:57)
+UnityEngine.Object:Internal_CloneSingle (UnityEngine.Object)
+UnityEngine.Object:Instantiate<Necrocis.PlayerProjectilePool> (Necrocis.PlayerProjectilePool)
+Necrocis.GameInitializer:InitializeGame () (at Assets/_Project/Scripts/Core/Bootstrap/GameInitializer.cs:72)
+Necrocis.GameInitializer:Awake () (at Assets/_Project/Scripts/Core/Bootstrap/GameInitializer.cs:27)
+
+(Filename: Assets/_Project/Scripts/Core/Pooling/PlayerProjectilePool.cs Line: 125)
+
+[GameInitializer] 카메라 생성 완료
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Necrocis.GameInitializer:CreateCamera () (at Assets/_Project/Scripts/Core/Bootstrap/GameInitializer.cs:186)
+Necrocis.GameInitializer:InitializeGame () (at Assets/_Project/Scripts/Core/Bootstrap/GameInitializer.cs:78)
+Necrocis.GameInitializer:Awake () (at Assets/_Project/Scripts/Core/Bootstrap/GameInitializer.cs:27)
+
+(Filename: Assets/_Project/Scripts/Core/Bootstrap/GameInitializer.cs Line: 186)
+
+[GameInitializer] 게임 초기화 완료!
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Necrocis.GameInitializer:InitializeGame () (at Assets/_Project/Scripts/Core/Bootstrap/GameInitializer.cs:81)
+Necrocis.GameInitializer:Awake () (at Assets/_Project/Scripts/Core/Bootstrap/GameInitializer.cs:27)
+
+(Filename: Assets/_Project/Scripts/Core/Bootstrap/GameInitializer.cs Line: 81)
+
+[ClassChoice] No class buttons are bound. Check Warrior/Archer/Mage button references.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:LogWarning (object)
+ClassChoiceUI:BindButtons () (at Assets/_Project/Scripts/UI/LevelUp/ClassChoiceUI.cs:224)
+ClassChoiceUI:RefreshUIContext () (at Assets/_Project/Scripts/UI/LevelUp/ClassChoiceUI.cs:244)
+ClassChoiceUI:HandleSceneLoaded (UnityEngine.SceneManagement.Scene,UnityEngine.SceneManagement.LoadSceneMode) (at Assets/_Project/Scripts/UI/LevelUp/ClassChoiceUI.cs:86)
+UnityEngine.SceneManagement.SceneManager:Internal_SceneLoaded (UnityEngine.SceneManagement.Scene,UnityEngine.SceneManagement.LoadSceneMode)
+
+(Filename: Assets/_Project/Scripts/UI/LevelUp/ClassChoiceUI.cs Line: 224)
+
+Loaded scene 'Assets/_Project/Scenes/FinalBoss.unity'
+	Deserialize:            562.134 ms
+	Integration:            361.563 ms
+	Integration of assets:  15.627 ms
+	Thread Wait Time:       7.550 ms
+	Total Operation Time:   946.874 ms
+Unloading 72 unused Assets / (19.0 KB). Loaded Objects now: 11091.
+Memory consumption went from 1.17 GB to 1.17 GB.
+Total: 17.272800 ms (FindLiveObjects: 0.783200 ms CreateObjectMapping: 0.394000 ms MarkObjects: 15.954700 ms  DeleteObjects: 0.140300 ms)
+
+[ClassChoice] No class buttons are bound. Check Warrior/Archer/Mage button references.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:LogWarning (object)
+ClassChoiceUI:BindButtons () (at Assets/_Project/Scripts/UI/LevelUp/ClassChoiceUI.cs:224)
+ClassChoiceUI:RefreshUIContext () (at Assets/_Project/Scripts/UI/LevelUp/ClassChoiceUI.cs:244)
+ClassChoiceUI:Start () (at Assets/_Project/Scripts/UI/LevelUp/ClassChoiceUI.cs:64)
+
+(Filename: Assets/_Project/Scripts/UI/LevelUp/ClassChoiceUI.cs Line: 224)
+
+[GameManager] 상태 변경: InFinalBoss
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Necrocis.GameManager:SetGameState (Necrocis.GameState) (at Assets/_Project/Scripts/Core/Bootstrap/GameManager.cs:107)
+Necrocis.WorldProgressAdapters/Encounters:EnterFinalBoss () (at Assets/_Project/Scripts/Core/Bootstrap/WorldProgressAdapters.cs:44)
+Necrocis.FinalBossArena/<Start>d__33:MoveNext () (at Assets/_Project/Scripts/World/FinalBoss/FinalBossArena.cs:133)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/_Project/Scripts/Core/Bootstrap/GameManager.cs Line: 107)
+
+Android Extension - Scanning For ADB Devices 2363 ms
+Android Extension - Scanning For ADB Devices 287 ms
+[FinalBoss] Four biome pillars destroyed. Phase two unlocked.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Necrocis.FinalBossPhaseOneController:BeginPhaseTwo () (at Assets/_Project/Scripts/World/FinalBoss/FinalBossPhaseOneController.cs:439)
+Necrocis.FinalBossPhaseOneController/<FinishSealDestruction>d__65:MoveNext () (at Assets/_Project/Scripts/World/FinalBoss/FinalBossPhaseOneController.cs:311)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/_Project/Scripts/World/FinalBoss/FinalBossPhaseOneController.cs Line: 439)
+
+[FinalBoss] Phase three: the cerebrum detached and is pursuing the player.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Necrocis.FinalBossPhaseTwoController:BeginPhaseThree () (at Assets/_Project/Scripts/World/FinalBoss/FinalBossPhaseTwoController.cs:839)
+Necrocis.FinalBossPhaseTwoController:HandleBossDamageTaken (Necrocis.EnemyController,single) (at Assets/_Project/Scripts/World/FinalBoss/FinalBossPhaseTwoController.cs:779)
+Necrocis.EnemyController:ApplyIncomingDamage (single,bool,Necrocis.HealthEffectSource,bool) (at Assets/_Project/Scripts/Gameplay/Enemies/Core/Behaviors/EnemyCombat.cs:293)
+Necrocis.EnemyController:TryTakeDamage (single,Necrocis.HealthEffectSource) (at Assets/_Project/Scripts/Gameplay/Enemies/Core/Behaviors/EnemyCombat.cs:246)
+Necrocis.EnemyController:TakeDamage (single) (at Assets/_Project/Scripts/Gameplay/Enemies/Core/Behaviors/EnemyCombat.cs:244)
+NecrocisEditor.FinalBossDashRainChecks/<RunCases>d__27:MoveNext () (at Assets/_Project/Editor/FinalBossDashRainChecks.cs:150)
+NecrocisEditor.FinalBossDashRainChecks:Tick () (at Assets/_Project/Editor/FinalBossDashRainChecks.cs:112)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/_Project/Scripts/World/FinalBoss/FinalBossPhaseTwoController.cs Line: 839)
+
+Attempted to call .Dispose on an already disposed CancellationTokenSource
+Android Extension - Scanning For ADB Devices 285 ms
+Android Extension - Scanning For ADB Devices 268 ms
+[DashRainChecks] Phase III ready origin=(12.5000, 0.0000, 34.5000)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+NecrocisEditor.FinalBossDashRainChecks/<RunCases>d__27:MoveNext () (at Assets/_Project/Editor/FinalBossDashRainChecks.cs:160)
+NecrocisEditor.FinalBossDashRainChecks:Tick () (at Assets/_Project/Editor/FinalBossDashRainChecks.cs:112)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/_Project/Editor/FinalBossDashRainChecks.cs Line: 160)
+
+[DashRainStep] pause-after-hit frame=264 dt=0.016667 from=(12.50000, 0.00000, 34.50000) to=(12.86364, 0.00000, 34.50000) player=(14.50000, 0.00000, 34.50000) hp=10.00
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+NecrocisEditor.FinalBossDashRainChecks/<Observe>d__29:MoveNext () (at Assets/_Project/Editor/FinalBossDashRainChecks.cs:294)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/_Project/Editor/FinalBossDashRainChecks.cs Line: 294)
+
+[DashRainStep] pause-after-hit frame=265 dt=0.016667 from=(12.86364, 0.00000, 34.50000) to=(13.22727, 0.00000, 34.50000) player=(14.50000, 0.00000, 34.50000) hp=10.00
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+NecrocisEditor.FinalBossDashRainChecks/<Observe>d__29:MoveNext () (at Assets/_Project/Editor/FinalBossDashRainChecks.cs:294)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/_Project/Editor/FinalBossDashRainChecks.cs Line: 294)
+
+[DashRainStep] pause-after-hit frame=266 dt=0.016667 from=(13.22727, 0.00000, 34.50000) to=(13.59091, 0.00000, 34.50000) player=(14.50000, 0.00000, 34.50000) hp=10.00
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+NecrocisEditor.FinalBossDashRainChecks/<Observe>d__29:MoveNext () (at Assets/_Project/Editor/FinalBossDashRainChecks.cs:294)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/_Project/Editor/FinalBossDashRainChecks.cs Line: 294)
+
+[DashRainStep] pause-after-hit frame=267 dt=0.016667 from=(13.59091, 0.00000, 34.50000) to=(13.95455, 0.00000, 34.50000) player=(14.50000, 0.00000, 34.50000) hp=10.00
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+NecrocisEditor.FinalBossDashRainChecks/<Observe>d__29:MoveNext () (at Assets/_Project/Editor/FinalBossDashRainChecks.cs:294)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/_Project/Editor/FinalBossDashRainChecks.cs Line: 294)
+
+[DashRainStep] pause-after-hit frame=268 dt=0.016667 from=(13.95455, 0.00000, 34.50000) to=(14.31818, 0.00000, 34.50000) player=(14.50000, 0.00000, 34.50000) hp=10.00
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+NecrocisEditor.FinalBossDashRainChecks/<Observe>d__29:MoveNext () (at Assets/_Project/Editor/FinalBossDashRainChecks.cs:294)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/_Project/Editor/FinalBossDashRainChecks.cs Line: 294)
+
+[DashRainStep] pause-after-hit frame=269 dt=0.016667 from=(14.31818, 0.00000, 34.50000) to=(14.68182, 0.00000, 34.50000) player=(14.50000, 0.00000, 34.50000) hp=8.00
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+NecrocisEditor.FinalBossDashRainChecks/<Observe>d__29:MoveNext () (at Assets/_Project/Editor/FinalBossDashRainChecks.cs:294)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/_Project/Editor/FinalBossDashRainChecks.cs Line: 294)
+
+[DashRainStep] pause-after-hit frame=270 dt=0.016667 from=(14.68182, 0.00000, 34.50000) to=(15.04545, 0.00000, 34.50000) player=(14.50000, 0.00000, 34.50000) hp=8.00
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+NecrocisEditor.FinalBossDashRainChecks/<Observe>d__29:MoveNext () (at Assets/_Project/Editor/FinalBossDashRainChecks.cs:294)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/_Project/Editor/FinalBossDashRainChecks.cs Line: 294)
+
+[DashRainStep] pause-after-hit frame=271 dt=0.016667 from=(15.04545, 0.00000, 34.50000) to=(15.40909, 0.00000, 34.50000) player=(14.50000, 0.00000, 34.50000) hp=8.00
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+NecrocisEditor.FinalBossDashRainChecks/<Observe>d__29:MoveNext () (at Assets/_Project/Editor/FinalBossDashRainChecks.cs:294)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/_Project/Editor/FinalBossDashRainChecks.cs Line: 294)
+
+[DashRainStep] pause-after-hit frame=272 dt=0.016667 from=(15.40909, 0.00000, 34.50000) to=(15.77273, 0.00000, 34.50000) player=(14.50000, 0.00000, 34.50000) hp=8.00
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+NecrocisEditor.FinalBossDashRainChecks/<Observe>d__29:MoveNext () (at Assets/_Project/Editor/FinalBossDashRainChecks.cs:294)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/_Project/Editor/FinalBossDashRainChecks.cs Line: 294)
+
+[DashRainStep] pause-after-hit frame=281 dt=0.016667 from=(15.77273, 0.00000, 34.50000) to=(16.13636, 0.00000, 34.50000) player=(14.50000, 0.00000, 34.50000) hp=8.00
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+NecrocisEditor.FinalBossDashRainChecks/<Observe>d__29:MoveNext () (at Assets/_Project/Editor/FinalBossDashRainChecks.cs:294)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/_Project/Editor/FinalBossDashRainChecks.cs Line: 294)
+
+[DashRainStep] pause-after-hit frame=282 dt=0.016667 from=(16.13636, 0.00000, 34.50000) to=(16.50000, 0.00000, 34.50000) player=(14.50000, 0.00000, 34.50000) hp=8.00
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+NecrocisEditor.FinalBossDashRainChecks/<Observe>d__29:MoveNext () (at Assets/_Project/Editor/FinalBossDashRainChecks.cs:294)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/_Project/Editor/FinalBossDashRainChecks.cs Line: 294)
+
+[DashRainStep] pause-after-hit frame=283 dt=0.016667 from=(16.50000, 0.00000, 34.50000) to=(16.86364, 0.00000, 34.50000) player=(14.50000, 0.00000, 34.50000) hp=8.00
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+NecrocisEditor.FinalBossDashRainChecks/<Observe>d__29:MoveNext () (at Assets/_Project/Editor/FinalBossDashRainChecks.cs:294)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/_Project/Editor/FinalBossDashRainChecks.cs Line: 294)
+
+[DashRainStep] pause-after-hit frame=284 dt=0.016667 from=(16.86364, 0.00000, 34.50000) to=(17.22727, 0.00000, 34.50000) player=(14.50000, 0.00000, 34.50000) hp=8.00
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+NecrocisEditor.FinalBossDashRainChecks/<Observe>d__29:MoveNext () (at Assets/_Project/Editor/FinalBossDashRainChecks.cs:294)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/_Project/Editor/FinalBossDashRainChecks.cs Line: 294)
+
+[DashRainStep] pause-after-hit frame=285 dt=0.016667 from=(17.22727, 0.00000, 34.50000) to=(17.59091, 0.00000, 34.50000) player=(14.50000, 0.00000, 34.50000) hp=8.00
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+NecrocisEditor.FinalBossDashRainChecks/<Observe>d__29:MoveNext () (at Assets/_Project/Editor/FinalBossDashRainChecks.cs:294)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/_Project/Editor/FinalBossDashRainChecks.cs Line: 294)
+
+[DashRainStep] pause-after-hit frame=286 dt=0.016667 from=(17.59091, 0.00000, 34.50000) to=(17.95455, 0.00000, 34.50000) player=(14.50000, 0.00000, 34.50000) hp=8.00
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+NecrocisEditor.FinalBossDashRainChecks/<Observe>d__29:MoveNext () (at Assets/_Project/Editor/FinalBossDashRainChecks.cs:294)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/_Project/Editor/FinalBossDashRainChecks.cs Line: 294)
+
+[DashRainStep] pause-after-hit frame=287 dt=0.016667 from=(17.95455, 0.00000, 34.50000) to=(18.31818, 0.00000, 34.50000) player=(14.50000, 0.00000, 34.50000) hp=8.00
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+NecrocisEditor.FinalBossDashRainChecks/<Observe>d__29:MoveNext () (at Assets/_Project/Editor/FinalBossDashRainChecks.cs:294)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/_Project/Editor/FinalBossDashRainChecks.cs Line: 294)
+
+[DashRainStep] pause-after-hit frame=288 dt=0.016667 from=(18.31818, 0.00000, 34.50000) to=(18.68182, 0.00000, 34.50000) player=(14.50000, 0.00000, 34.50000) hp=8.00
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+NecrocisEditor.FinalBossDashRainChecks/<Observe>d__29:MoveNext () (at Assets/_Project/Editor/FinalBossDashRainChecks.cs:294)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/_Project/Editor/FinalBossDashRainChecks.cs Line: 294)
+
+[DashRainStep] pause-after-hit frame=289 dt=0.016667 from=(18.68182, 0.00000, 34.50000) to=(19.04546, 0.00000, 34.50000) player=(14.50000, 0.00000, 34.50000) hp=8.00
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+NecrocisEditor.FinalBossDashRainChecks/<Observe>d__29:MoveNext () (at Assets/_Project/Editor/FinalBossDashRainChecks.cs:294)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/_Project/Editor/FinalBossDashRainChecks.cs Line: 294)
+
+[DashRainStep] pause-after-hit frame=290 dt=0.016667 from=(19.04546, 0.00000, 34.50000) to=(19.40909, 0.00000, 34.50000) player=(14.50000, 0.00000, 34.50000) hp=8.00
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+NecrocisEditor.FinalBossDashRainChecks/<Observe>d__29:MoveNext () (at Assets/_Project/Editor/FinalBossDashRainChecks.cs:294)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/_Project/Editor/FinalBossDashRainChecks.cs Line: 294)
+
+[DashRainStep] pause-after-hit frame=291 dt=0.016667 from=(19.40909, 0.00000, 34.50000) to=(19.77273, 0.00000, 34.50000) player=(14.50000, 0.00000, 34.50000) hp=8.00
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+NecrocisEditor.FinalBossDashRainChecks/<Observe>d__29:MoveNext () (at Assets/_Project/Editor/FinalBossDashRainChecks.cs:294)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/_Project/Editor/FinalBossDashRainChecks.cs Line: 294)
+
+[DashRainStep] pause-after-hit frame=292 dt=0.016667 from=(19.77273, 0.00000, 34.50000) to=(20.13637, 0.00000, 34.50000) player=(14.50000, 0.00000, 34.50000) hp=8.00
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+NecrocisEditor.FinalBossDashRainChecks/<Observe>d__29:MoveNext () (at Assets/_Project/Editor/FinalBossDashRainChecks.cs:294)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/_Project/Editor/FinalBossDashRainChecks.cs Line: 294)
+
+[DashRainStep] pause-after-hit frame=293 dt=0.016667 from=(20.13637, 0.00000, 34.50000) to=(20.50000, 0.00000, 34.50000) player=(14.50000, 0.00000, 34.50000) hp=8.00
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+NecrocisEditor.FinalBossDashRainChecks/<Observe>d__29:MoveNext () (at Assets/_Project/Editor/FinalBossDashRainChecks.cs:294)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/_Project/Editor/FinalBossDashRainChecks.cs Line: 294)
+
+[DashRainStep] pause-after-hit frame=294 dt=0.016667 from=(20.50000, 0.00000, 34.50000) to=(20.86364, 0.00000, 34.50000) player=(14.50000, 0.00000, 34.50000) hp=8.00
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+NecrocisEditor.FinalBossDashRainChecks/<Observe>d__29:MoveNext () (at Assets/_Project/Editor/FinalBossDashRainChecks.cs:294)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/_Project/Editor/FinalBossDashRainChecks.cs Line: 294)
+
+[DashRainStep] pause-after-hit frame=295 dt=0.016667 from=(20.86364, 0.00000, 34.50000) to=(21.22728, 0.00000, 34.50000) player=(14.50000, 0.00000, 34.50000) hp=8.00
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+NecrocisEditor.FinalBossDashRainChecks/<Observe>d__29:MoveNext () (at Assets/_Project/Editor/FinalBossDashRainChecks.cs:294)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/_Project/Editor/FinalBossDashRainChecks.cs Line: 294)
+
+[DashRainStep] pause-after-hit frame=296 dt=0.016667 from=(21.22728, 0.00000, 34.50000) to=(21.59091, 0.00000, 34.50000) player=(14.50000, 0.00000, 34.50000) hp=8.00
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+NecrocisEditor.FinalBossDashRainChecks/<Observe>d__29:MoveNext () (at Assets/_Project/Editor/FinalBossDashRainChecks.cs:294)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/_Project/Editor/FinalBossDashRainChecks.cs Line: 294)
+
+[DashRainStep] pause-after-hit frame=297 dt=0.016667 from=(21.59091, 0.00000, 34.50000) to=(21.95455, 0.00000, 34.50000) player=(14.50000, 0.00000, 34.50000) hp=8.00
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+NecrocisEditor.FinalBossDashRainChecks/<Observe>d__29:MoveNext () (at Assets/_Project/Editor/FinalBossDashRainChecks.cs:294)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/_Project/Editor/FinalBossDashRainChecks.cs Line: 294)
+
+[DashRainStep] pause-after-hit frame=298 dt=0.016667 from=(21.95455, 0.00000, 34.50000) to=(22.31818, 0.00000, 34.50000) player=(14.50000, 0.00000, 34.50000) hp=8.00
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+NecrocisEditor.FinalBossDashRainChecks/<Observe>d__29:MoveNext () (at Assets/_Project/Editor/FinalBossDashRainChecks.cs:294)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/_Project/Editor/FinalBossDashRainChecks.cs Line: 294)
+
+[DashRainStep] pause-after-hit frame=299 dt=0.016667 from=(22.31818, 0.00000, 34.50000) to=(22.68182, 0.00000, 34.50000) player=(14.50000, 0.00000, 34.50000) hp=8.00
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+NecrocisEditor.FinalBossDashRainChecks/<Observe>d__29:MoveNext () (at Assets/_Project/Editor/FinalBossDashRainChecks.cs:294)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/_Project/Editor/FinalBossDashRainChecks.cs Line: 294)
+
+[DashRainStep] pause-after-hit frame=300 dt=0.016667 from=(22.68182, 0.00000, 34.50000) to=(23.04546, 0.00000, 34.50000) player=(14.50000, 0.00000, 34.50000) hp=8.00
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+NecrocisEditor.FinalBossDashRainChecks/<Observe>d__29:MoveNext () (at Assets/_Project/Editor/FinalBossDashRainChecks.cs:294)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/_Project/Editor/FinalBossDashRainChecks.cs Line: 294)
+
+[DashRainStep] pause-after-hit frame=301 dt=0.016667 from=(23.04546, 0.00000, 34.50000) to=(23.40910, 0.00000, 34.50000) player=(14.50000, 0.00000, 34.50000) hp=8.00
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+NecrocisEditor.FinalBossDashRainChecks/<Observe>d__29:MoveNext () (at Assets/_Project/Editor/FinalBossDashRainChecks.cs:294)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/_Project/Editor/FinalBossDashRainChecks.cs Line: 294)
+
+[DashRainStep] pause-after-hit frame=302 dt=0.016667 from=(23.40910, 0.00000, 34.50000) to=(23.77273, 0.00000, 34.50000) player=(14.50000, 0.00000, 34.50000) hp=8.00
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+NecrocisEditor.FinalBossDashRainChecks/<Observe>d__29:MoveNext () (at Assets/_Project/Editor/FinalBossDashRainChecks.cs:294)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/_Project/Editor/FinalBossDashRainChecks.cs Line: 294)
+
+[DashRainStep] pause-after-hit frame=303 dt=0.016667 from=(23.77273, 0.00000, 34.50000) to=(24.13637, 0.00000, 34.50000) player=(14.50000, 0.00000, 34.50000) hp=8.00
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+NecrocisEditor.FinalBossDashRainChecks/<Observe>d__29:MoveNext () (at Assets/_Project/Editor/FinalBossDashRainChecks.cs:294)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/_Project/Editor/FinalBossDashRainChecks.cs Line: 294)
+
+[DashRainStep] pause-after-hit frame=304 dt=0.016667 from=(24.13637, 0.00000, 34.50000) to=(24.50000, 0.00000, 34.50000) player=(14.50000, 0.00000, 34.50000) hp=8.00
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+NecrocisEditor.FinalBossDashRainChecks/<Observe>d__29:MoveNext () (at Assets/_Project/Editor/FinalBossDashRainChecks.cs:294)
+UnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)
+
+(Filename: Assets/_Project/Editor/FinalBossDashRainChecks.cs Line: 294)
+
+[DashRainCase] pause-after-hit fps=60 s=2.000 w=0.000 distance=12.00000 hp=10.00->8.00->5.00 directRequests=0 fallingRequests=0 pause=3.27273/3.27273 earlyRain=False grabbed=False
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+NecrocisEditor.FinalBossDashRainChecks/<RunTrial>d__28:MoveNext () (at Assets/_Project/Editor/FinalBossDashRainChecks.cs:256)
+NecrocisEditor.FinalBossDashRainChecks:Tick () (at Assets/_Project/Editor/FinalBossDashRainChecks.cs:112)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/_Project/Editor/FinalBossDashRainChecks.cs Line: 256)
+
+[DashRainChecks] PASS demo cases=1
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+NecrocisEditor.FinalBossDashRainChecks:Tick () (at Assets/_Project/Editor/FinalBossDashRainChecks.cs:122)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: Assets/_Project/Editor/FinalBossDashRainChecks.cs Line: 122)
+
+Unloading 68 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Temp/__Backupscenes/0.backup'
+	Deserialize:            0.255 ms
+	Integration:            243.754 ms
+	Integration of assets:  0.001 ms
+	Thread Wait Time:       0.010 ms
+	Total Operation Time:   244.020 ms
+Unloading 2203 unused Assets / (0.58 GB). Loaded Objects now: 8284.
+Memory consumption went from 1.30 GB to 0.72 GB.
+Total: 38.697300 ms (FindLiveObjects: 0.663300 ms CreateObjectMapping: 0.137700 ms MarkObjects: 19.199100 ms  DeleteObjects: 18.695200 ms)
+
+[LAYOUT] About to save layout C:\Users\kimsong\Documents\GitHub\unity\Necrocis\tmp\portfolio-dash\fresh-after\UserSettings\Layouts\default-6000.dwlt
+[LAYOUT] About to save layout C:/Users/kimsong/AppData/Roaming/Unity/Editor-5.x/Preferences\Layouts\current\default-6000.dwlt
+Killing ADB server in 2.0902462 seconds.
+Start importing ProjectSettings/TimeManager.asset using Guid(00000000000000007000000000000000) (LibraryAssetImporter) -> (artifact id: '52c307e924e96ceef905bcc2cea85a00') in 0.0078204 seconds
+Refreshing native plugins compatible for Editor in 0.85 ms, found 1 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=62a685a88d61b1942a224719a92639ab): Total: 0.040 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+[Licensing::IpcConnector] LicenseClient-kimsong-notifications channel disconnected successfully.
+[Licensing::IpcConnector] LicenseClient-kimsong channel disconnected successfully.
+AcceleratorClientConnectionCallback - disconnected - :0
+Cleanup mono
+Checking for leaked weakptr:
+  Found no leaked weakptrs.
+[Package Manager] Server process was shutdown
+Internal: There are remaining Allocations on the JobTempAlloc. This is a leak, and will impact performance
+To Debug, run app with -diag-job-temp-memory-leak-validation cmd line argument. This will output the callstacks of the leaked allocations.
+Internal: There are remaining Allocations on the JobTempAlloc. This is a leak, and will impact performance
+To Debug, run app with -diag-job-temp-memory-leak-validation cmd line argument. This will output the callstacks of the leaked allocations.
+##utp:{"type":"MemoryLeaks","version":2,"phase":"Immediate","time":1796991738804,"processId":5972,"allocatedMemory":370784712,"memoryLabels":[{"Default":29313},{"Permanent":15236},{"NewDelete":71133},{"Thread":4238472},{"Manager":819692},{"VertexData":8},{"Geometry":816},{"Texture":432},{"Shader":89299},{"Material":24},{"GfxDevice":57297},{"GfxThread":1536},{"Animation":392},{"Audio":2632},{"FreeType":8},{"FontEngine":352792648},{"Physics":2090},{"Physics2D":16},{"Serialization":251368},{"Input":14984},{"JobScheduler":33024},{"TextLib":18520},{"Mono":32},{"MonoCode":64},{"ScriptingNativeRuntime":155060},{"BaseObject":3272624},{"Resource":1336},{"Renderer":3000},{"Transform":4685},{"File":3941},{"WebCam":616},{"Culling":32},{"Terrain":11394},{"Wind":24},{"STL":40},{"String":11318},{"DynamicArray":118374},{"HashMap":82184},{"Utility":2660322},{"PoolAlloc":2248},{"AI":80},{"TypeTree":5341},{"ScriptManager":512},{"RuntimeInitializeOnLoadManager":64},{"SpriteAtlas":112},{"GI":7792},{"Director":8240},{"CloudService":6768},{"WebRequest":5780},{"VR":47994},{"SceneManager":504},{"Video":208},{"LazyScriptCache":32},{"NativeArray":540},{"Camera":17},{"Secure":2113},{"SerializationCache":1576},{"APIUpdating":10320},{"Subsystems":336},{"VirtualTexturing":57888},{"StaticSafetyDebugInfo":278528},{"Analytics":384},{"Hierarchy":608},{"UIElements":22800},{"CoreStats":13032},{"Identifiers":12960},{"Gui":271781},{"EditorUtility":196835},{"VersionControl":4},{"Undo":947},{"AssetDatabase":5023701},{"EditorGi":328},{"UnityConnect":29432},{"Upm":1896},{"AssetCompliance":64},{"DrivenProperties":72},{"LocalIPC":213},{"ProfilerEditor":9778},{"CoreBusinessMetrics":2874},{"Licensing":664},{"AssetReference":32},{"IPCStream":32}]}

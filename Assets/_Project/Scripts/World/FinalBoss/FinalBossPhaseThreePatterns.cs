@@ -21,6 +21,10 @@ namespace Necrocis
         private Material boundaryMaterial;
         private readonly FinalBossTelegraph[] collapsedFloor = new FinalBossTelegraph[4];
         private FinalBossNeuralVfx neuralBoundary;
+        private readonly List<FinalBossTelegraph> playerDangerWarnings = new List<FinalBossTelegraph>();
+        private LineRenderer playerFootprint;
+        private LineRenderer playerFootprintLink;
+        private LineRenderer playerDangerBadge;
         private PlayerController grabbedPlayer;
         private Vector3 grabSafePosition;
         private string patternLabel = "CORE EXPOSED", patternHint = "ATTACK THE MOVING CORE";
@@ -126,6 +130,98 @@ namespace Necrocis
             return warning;
         }
 
+        private void UpdatePlayerDangerCue()
+        {
+            var player = PlayerController.Instance;
+            if (playerDangerWarnings.Count == 0 || player == null || player.IsDead)
+            {
+                if (playerFootprint != null) playerFootprint.transform.parent.gameObject.SetActive(false);
+                return;
+            }
+
+            Vector3 playerPosition = player.transform.position;
+            bool inDanger = false;
+            foreach (FinalBossTelegraph warning in playerDangerWarnings)
+            {
+                if (warning != null && warning.ContainsGroundPoint(playerPosition))
+                {
+                    inDanger = true;
+                    break;
+                }
+            }
+
+            if (playerFootprint == null)
+            {
+                var cue = new GameObject("PhaseIII_PlayerDangerCue");
+                cue.transform.SetParent(EffectRoot, false);
+                playerFootprint = CreateCueDiamond(cue.transform, "Footprint", .16f, .13f);
+                playerFootprintLink = FinalBossNeuralVfx.CreateLine(cue.transform, "FootprintLink", .045f, 5066);
+                playerFootprintLink.positionCount = 2;
+                playerDangerBadge = CreateCueDiamond(cue.transform, "DangerBadge", .10f, .14f);
+            }
+
+            playerFootprint.transform.parent.gameObject.SetActive(true);
+            Vector3 ground = Floor(playerPosition) + Vector3.up * .025f;
+            playerFootprint.transform.position = ground;
+            playerFootprint.transform.rotation = Quaternion.Euler(90f, 0f, 0f);
+            Color tint = inDanger ? new Color(1f, .65f, .18f, 1f) : new Color(.5f, .92f, 1f, .9f);
+            playerFootprint.startColor = playerFootprint.endColor = tint;
+
+            SpriteRenderer artwork = player.AuthoredSpriteRenderer;
+            Camera camera = DontStarveCamera.GetActiveCamera();
+            bool canShowSpriteCue = artwork != null && artwork.enabled && camera != null;
+            playerFootprintLink.enabled = canShowSpriteCue;
+            playerDangerBadge.enabled = canShowSpriteCue;
+            if (!canShowSpriteCue) return;
+
+            Vector3 viewUp = camera.transform.up;
+            Bounds bounds = artwork.bounds;
+            float verticalExtent = Vector3.Dot(bounds.extents, new Vector3(Mathf.Abs(viewUp.x), Mathf.Abs(viewUp.y), Mathf.Abs(viewUp.z)));
+            Vector3 visualFoot = bounds.center - viewUp * (verticalExtent * .55f);
+            playerFootprintLink.SetPosition(0, ground);
+            playerFootprintLink.SetPosition(1, visualFoot);
+            tint.a = inDanger ? .72f : .54f;
+            playerFootprintLink.startColor = playerFootprintLink.endColor = tint;
+            Vector3 viewRight = camera.transform.right;
+            float horizontalExtent = Vector3.Dot(bounds.extents, new Vector3(Mathf.Abs(viewRight.x), Mathf.Abs(viewRight.y), Mathf.Abs(viewRight.z)));
+            playerDangerBadge.transform.SetPositionAndRotation(bounds.center + viewRight * (horizontalExtent + .18f), camera.transform.rotation);
+            if (playerDangerBadge.loop != inDanger)
+            {
+                playerDangerBadge.loop = inDanger;
+                if (inDanger)
+                {
+                    SetCueDiamond(playerDangerBadge, .10f, .14f);
+                }
+                else
+                {
+                    playerDangerBadge.positionCount = 2;
+                    playerDangerBadge.SetPosition(0, Vector3.left * .10f);
+                    playerDangerBadge.SetPosition(1, Vector3.right * .10f);
+                }
+            }
+            playerDangerBadge.startColor = playerDangerBadge.endColor = inDanger
+                ? new Color(1f, .72f, .2f, 1f)
+                : new Color(.5f, .92f, 1f, .9f);
+        }
+
+        private static LineRenderer CreateCueDiamond(Transform parent, string name, float width, float height)
+        {
+            var line = FinalBossNeuralVfx.CreateLine(parent, name, .075f, 5067);
+            line.useWorldSpace = false;
+            line.loop = true;
+            SetCueDiamond(line, width, height);
+            return line;
+        }
+
+        private static void SetCueDiamond(LineRenderer line, float width, float height)
+        {
+            line.positionCount = 4;
+            line.SetPosition(0, Vector3.up * height);
+            line.SetPosition(1, Vector3.right * width);
+            line.SetPosition(2, Vector3.down * height);
+            line.SetPosition(3, Vector3.left * width);
+        }
+
         private readonly struct DashLane
         {
             public readonly Vector3 Origin;
@@ -157,7 +253,9 @@ namespace Necrocis
             var lane = new DashLane(Position, DirectionToPlayer(), 12f, 3.2f);
             const float windup = 1.15f, dashDuration = .55f;
             var warning = Lane(lane.Origin, lane.Direction, lane.MaxLength, lane.FullWidth, windup);
+            playerDangerWarnings.Add(warning);
             yield return Windup(windup);
+            playerDangerWarnings.Remove(warning);
             warning.Dismiss();
             AudioManager.Instance?.PlaySFX("IntestineBossImpact", .7f);
             bool hit = false;
@@ -448,12 +546,37 @@ namespace Necrocis
             yield return new WaitForSeconds(1.8f);
         }
 
+        // Use the same screen point the player sees at the bottom of the billboard.
+        private static Vector3 FallingCellFoot(PlayerController player, float floorY)
+        {
+            Vector3 ground = player.transform.position;
+            ground.y = floorY;
+            SpriteRenderer art = player.AuthoredSpriteRenderer;
+            Camera camera = DontStarveCamera.GetActiveCamera();
+            if (art == null || art.sprite == null || !art.enabled || camera == null) return ground;
+
+            Bounds bounds = art.localBounds;
+            Vector3 localFoot = bounds.center;
+            localFoot.y = bounds.min.y;
+            Vector3 screenFoot = camera.WorldToScreenPoint(art.transform.TransformPoint(localFoot));
+            Ray ray = camera.ScreenPointToRay(screenFoot);
+            Plane floor = new Plane(Vector3.up, ground);
+            return floor.Raycast(ray, out float distance) ? ray.GetPoint(distance) : ground;
+        }
         private IEnumerator FallingCell(Vector3 point, float radius, float windup, bool bomb)
         {
+            const float fallDuration = .4f;
             point = Floor(point);
-            var warning = Circle(point, radius, windup);
+            PlayerController target = PlayerController.Instance;
+            if (target != null)
+            {
+                Vector3 logicalFoot = target.transform.position;
+                logicalFoot.y = point.y;
+                point += FallingCellFoot(target, point.y) - logicalFoot;
+            }
+            var warning = FinalBossTelegraph.CreateCircle(EffectRoot, point, radius, windup + fallDuration, WarningColor);
+            warning.UseNeuralStyle(windup + fallDuration, keepUntilDismissed: true);
             yield return new WaitForSeconds(windup);
-            warning.Dismiss();
             SpriteRenderer sprite = AttackSprite(bomb ? "CellBomb" : "HomingNeuralCell", point, Vector3.right, radius);
             var fallTrail = sprite != null ? AddEnergyTrail(sprite.transform, .16f, .28f) : null;
             if (sprite != null)
@@ -461,11 +584,11 @@ namespace Necrocis
                 Camera camera = DontStarveCamera.GetActiveCamera();
                 if (camera != null) sprite.transform.rotation = camera.transform.rotation * Quaternion.Euler(0f, 0f, bomb ? 0f : -90f);
             }
-            for (float t = 0f; t < .4f; t += Time.deltaTime)
+            for (float t = 0f; t < fallDuration; t += Time.deltaTime)
             {
                 if (sprite != null)
                 {
-                    float n = Mathf.Clamp01(t / .4f);
+                    float n = Mathf.Clamp01(t / fallDuration);
                     sprite.transform.position = point + Vector3.up * (12f * (1f - n * n));
                     if (fallTrail != null && t <= Time.deltaTime) fallTrail.Clear();
                 }
@@ -473,7 +596,13 @@ namespace Necrocis
             }
             if (sprite != null) Destroy(sprite.gameObject);
             PlayerController player = PlayerController.Instance;
-            if (player != null && Flat(player.transform.position - point).magnitude <= radius) player.TakeDamage(FinalBossArena.CreateDamage(bomb ? arena.Balance.phaseThree.fallingBombDamage : arena.Balance.phaseThree.fallingCellDamage, bomb ? "phase3/falling-bomb" : "phase3/falling-cell"));
+            bool hit = player != null && warning.ContainsGroundPoint(FallingCellFoot(player, point.y));
+            warning.Dismiss();
+            if (hit)
+            {
+                float damage = bomb ? arena.Balance.phaseThree.fallingBombDamage : arena.Balance.phaseThree.fallingCellDamage;
+                player.TakeDamage(FinalBossArena.CreateDamage(damage, bomb ? "phase3/falling-bomb" : "phase3/falling-cell"));
+            }
             Impact(point, radius);
         }
 

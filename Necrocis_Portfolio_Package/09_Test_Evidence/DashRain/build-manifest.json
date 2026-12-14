@@ -1,0 +1,13 @@
+﻿{
+    "branch":  "songhoon_test",
+    "base_sha":  "3e94faf5c7c5c5afbdb1894839b72e42bcdf7ea8",
+    "uncommitted_dashrain_change":  true,
+    "unity":  "6000.3.9f1",
+    "target":  "StandaloneWindows64",
+    "development":  false,
+    "editor_dll_present":  false,
+    "isolated_probe_present":  false,
+    "executable_sha256":  "a30757fdaced5b2b01a43651642425666cf958f9671c42aea4a5837369535d33",
+    "dashrain_source_sha256":  "63e8ff5e5e639cf1030a583a0d6cf67c6b3986f6f58492e032749411719c89b3",
+    "gameplay_assembly_sha256":  "1f0ee2dbb54fa7755fba8b2454f16296422cf38da9a9ae04f53b56c6d12cd982"
+}

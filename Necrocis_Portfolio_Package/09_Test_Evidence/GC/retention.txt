@@ -1,0 +1,1 @@
+PASS stale duplicate return and oversized eviction; retained capacities=8

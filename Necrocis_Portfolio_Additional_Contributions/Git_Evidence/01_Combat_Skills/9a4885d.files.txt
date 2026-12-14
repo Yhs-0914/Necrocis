@@ -1,0 +1,43 @@
+9a4885d59dfe252e62e3143f04710996ef0b172c
+2026-04-15
+HOON3771
+Add Archer skill art, animations, and prefabs
+
+A	Assets/02.Scripts.meta
+A	Assets/02.Scripts/Player.meta
+A	Assets/02.Scripts/Player/PlayerClass.cs.meta
+A	Assets/_Project/Art/Images/Skill/Acher/Acher_1skill_2.png
+A	Assets/_Project/Art/Images/Skill/Acher/Acher_1skill_2.png.meta
+A	Assets/_Project/Art/Images/Skill/Acher/Acher_2skill_1_1.png
+A	Assets/_Project/Art/Images/Skill/Acher/Acher_2skill_1_1.png.meta
+A	Assets/_Project/Art/Images/Skill/Acher/Acher_2skill_1_2.png
+A	Assets/_Project/Art/Images/Skill/Acher/Acher_2skill_1_2.png.meta
+A	Assets/_Project/Art/Images/Skill/Acher/Acher_2skill_1_3.png
+A	Assets/_Project/Art/Images/Skill/Acher/Acher_2skill_1_3.png.meta
+A	Assets/_Project/Art/Images/Skill/Acher/Acher_2skill_Effect.anim
+A	Assets/_Project/Art/Images/Skill/Acher/Acher_2skill_Effect.anim.meta
+A	Assets/_Project/Art/Images/Skill/Acher/Acher_2skill_Explosion_Effect.anim
+A	Assets/_Project/Art/Images/Skill/Acher/Acher_2skill_Explosion_Effect.anim.meta
+A	Assets/_Project/Art/Images/Skill/Acher/Acher_2skill_explosion.controller
+A	Assets/_Project/Art/Images/Skill/Acher/Acher_2skill_explosion.controller.meta
+A	Assets/_Project/Art/Images/Skill/Acher/Acher_2skill_explosion_1_1.png
+A	Assets/_Project/Art/Images/Skill/Acher/Acher_2skill_explosion_1_1.png.meta
+A	Assets/_Project/Art/Images/Skill/Acher/Acher_2skill_explosion_1_2.png
+A	Assets/_Project/Art/Images/Skill/Acher/Acher_2skill_explosion_1_2.png.meta
+A	Assets/_Project/Art/Images/Skill/Acher/Acher_2skill_explosion_1_3.png
+A	Assets/_Project/Art/Images/Skill/Acher/Acher_2skill_explosion_1_3.png.meta
+A	Assets/_Project/Art/Images/Skill/Acher/Ahcer_2skill.controller
+A	Assets/_Project/Art/Images/Skill/Acher/Ahcer_2skill.controller.meta
+A	Assets/_Project/Docs/optimization_and_folder_organization_summary.md.meta
+A	Assets/_Project/Prefabs/Acher_1skill.prefab
+A	Assets/_Project/Prefabs/Acher_1skill.prefab.meta
+A	Assets/_Project/Prefabs/Acher_2skill_Explosion.prefab
+A	Assets/_Project/Prefabs/Acher_2skill_Explosion.prefab.meta
+D	Assets/_Project/Prefabs/Acher_2skill_test.prefab
+D	Assets/_Project/Prefabs/Acher_2skill_test.prefab.meta
+A	Assets/_Project/Prefabs/Ahcer_2skill.prefab
+A	Assets/_Project/Prefabs/Ahcer_2skill.prefab.meta
+M	Assets/_Project/Scenes/Hub.unity
+M	Assets/_Project/Scripts/Player/Skills/PlayerClassSkillController.cs
+A	Assets/_Project/Scripts/Player/Skills/ProjectileAfterImageTrail.cs
+A	Assets/_Project/Scripts/Player/Skills/ProjectileAfterImageTrail.cs.meta

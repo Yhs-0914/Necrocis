@@ -1,0 +1,33 @@
+https://github.com/Yhs-0914/Necrocis/pull/2
+merge 077c1d9
+base parent 615c0aa71a3021d8df04e4611f73e49b5515578d
+feature parent d33f02549e870297384d5ca26ada5b5383b7e6c5
+
+Incoming non-merge commits
+45815964 2025-12-17 HOON3771 backup
+d58c00aa 2025-12-17 HOON3771 Player_attack
+
+Merge vs base parent files
+A	.vs/Necrocis/FileContentIndex/a8c2f379-e990-4c9f-814d-f4c19323da74.vsidx
+A	.vs/Necrocis/v17/.wsuo
+A	.vs/Necrocis/v17/DocumentLayout.json
+A	.vs/ProjectSettings.json
+A	.vs/VSWorkspaceState.json
+A	.vs/slnx.sqlite
+A	Assets/02.Script.meta
+A	Assets/02.Script/CameraController.cs
+A	Assets/02.Script/CameraController.cs.meta
+A	Assets/02.Script/Health.cs
+A	Assets/02.Script/Health.cs.meta
+A	Assets/02.Script/ObjectPooler.cs
+A	Assets/02.Script/ObjectPooler.cs.meta
+A	Assets/02.Script/PlayerAttack.cs
+A	Assets/02.Script/PlayerAttack.cs.meta
+A	Assets/02.Script/Projectile.cs
+A	Assets/02.Script/Projectile.cs.meta
+A	Assets/03.Prefeb.meta
+A	Assets/03.Prefeb/Projectile.prefab
+A	Assets/03.Prefeb/Projectile.prefab.meta
+A	Assets/InputSystem_Actions.inputactions
+A	Assets/InputSystem_Actions.inputactions.meta
+A	Unity.gitignore

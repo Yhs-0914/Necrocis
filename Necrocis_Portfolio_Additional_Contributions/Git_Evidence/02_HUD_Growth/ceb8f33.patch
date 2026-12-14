@@ -1,0 +1,40 @@
+diff --git a/Assets/_Project/Scripts/UI/HUD/PlayerHeartUI.cs b/Assets/_Project/Scripts/UI/HUD/PlayerHeartUI.cs
+index 8926773..c99ad6a 100644
+--- a/Assets/_Project/Scripts/UI/HUD/PlayerHeartUI.cs
++++ b/Assets/_Project/Scripts/UI/HUD/PlayerHeartUI.cs
+@@ -21,6 +21,7 @@ namespace Necrocis
+         [SerializeField] private MonoBehaviour health;
+         private IHealthDisplay healthDisplay;
+         [SerializeField] private RectTransform heartContainer;
++        public RectTransform HeartContainer => heartContainer;
+ 
+         [Header("Sprites")]
+         [SerializeField] private Sprite fullHeartSprite;
+diff --git a/Assets/_Project/Scripts/UI/LevelUp/LevelUpStackChoiceUI.cs b/Assets/_Project/Scripts/UI/LevelUp/LevelUpStackChoiceUI.cs
+index 6b5df43..4dee296 100644
+--- a/Assets/_Project/Scripts/UI/LevelUp/LevelUpStackChoiceUI.cs
++++ b/Assets/_Project/Scripts/UI/LevelUp/LevelUpStackChoiceUI.cs
+@@ -430,7 +430,8 @@ public class LevelUpStackChoiceUI : MonoBehaviour
+         if (config != null && config.TryGetLevelUpStatValue(characterStatType, out LevelUpStatValueConfig valueConfig))
+         {
+             displayedValue = valueConfig.value;
+-            isPercent = valueConfig.mode == CharacterStatModifierMode.PercentAdd;
++            isPercent = valueConfig.mode == CharacterStatModifierMode.PercentAdd
++                || characterStatType == CharacterStatType.Magic;
+         }
+ 
+         badge.color = NormalBadgeColor;
+diff --git a/Assets/_Project/Scripts/UI/LevelUp/LevelUpUI.cs b/Assets/_Project/Scripts/UI/LevelUp/LevelUpUI.cs
+index 5af4b07..56e5913 100644
+--- a/Assets/_Project/Scripts/UI/LevelUp/LevelUpUI.cs
++++ b/Assets/_Project/Scripts/UI/LevelUp/LevelUpUI.cs
+@@ -329,7 +329,8 @@ namespace Necrocis
+             foreach (var stat in effect.flatStats)
+             {
+                 string sign = stat.Value >= 0 ? "+" : "";
+-                parts.Add($"{GetStatName(stat.Key)} {sign}{stat.Value}");
++                string unit = stat.Key == CharacterStatType.Magic ? "%" : string.Empty;
++                parts.Add($"{GetStatName(stat.Key)} {sign}{stat.Value}{unit}");
+             }
+ 
+             foreach (var stat in effect.percentStats)

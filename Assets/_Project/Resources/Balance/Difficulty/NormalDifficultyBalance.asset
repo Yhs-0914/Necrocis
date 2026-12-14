@@ -53,7 +53,7 @@ MonoBehaviour:
     maxSlotsOverride: 0
     worldSpawnCount: 1
   world:
-    enemySpawnerDensity: 1
+    enemySpawnerDensity: 1.25
     sceneObjectDensity: 1
     enemyMaxAlive: 1
     enemyRespawnCooldown: 1

@@ -15,6 +15,8 @@ namespace Necrocis
         internal Vector3 Position,Anchor,Destination,Scale,Velocity,AngularVelocity,VisualPosition,VisualScale,ColliderSize,ColliderCenter,ChargeDirection;
         internal Quaternion Rotation,VisualRotation;
         internal float Idle,Attack,ChargeElapsed,ChargeSpeed,ChargeCooldown,GroundHeight;
+        internal int HealthScalingPlayerLevel;
+        internal float PlayerLevelHealthMultiplier, PlayerLevelHealthBonus;
         internal bool HasDestination,MovingAnimation,AttackAnimation,Expanded,AiSuppressed,Charging,HitByPlayer,SuppressCredit,ExperienceGranted,DefeatRaised,SuppressXp,HasGround,ColliderEnabled,ContactEnabled;
         internal int Facing,SortingLayer,SortingOrder;
         internal Vector2Int GroundCell;
@@ -57,6 +59,9 @@ namespace Necrocis
                 HitByPlayer=hitByPlayer,SuppressCredit=suppressKillCredit,ExperienceGranted=experienceGranted,DefeatRaised=defeatEventRaised,SuppressXp=SuppressExperienceReward,
                 HasGround=hasCachedGroundHeight,GroundHeight=cachedGroundHeight,GroundCell=cachedGroundGrid,LoopFrames=currentLoopFrames,Role=EncounterRole,IgnoreArena=ignoreMidBossArenaRestriction,Aggro=aggro,
                 PersistentPlayerAggro=persistentPlayerAggro,
+                HealthScalingPlayerLevel = healthScalingPlayerLevel,
+                PlayerLevelHealthMultiplier = playerLevelHealthMultiplier,
+                PlayerLevelHealthBonus = playerLevelHealthBonus,
                 ColliderSize=boxCollider.size,ColliderCenter=boxCollider.center,ColliderEnabled=boxCollider.enabled,ContactEnabled=contactDamage.enabled,
                 DisplayedSprite=spriteRenderer.sprite,Color=spriteRenderer.color,FlipX=spriteRenderer.flipX,FlipY=spriteRenderer.flipY,SortingLayer=spriteRenderer.sortingLayerID,SortingOrder=spriteRenderer.sortingOrder,
                 VisualPosition=visualRoot.localPosition,VisualScale=visualRoot.localScale,VisualRotation=visualRoot.localRotation};
@@ -89,7 +94,12 @@ namespace Necrocis
             bool Current()=>this!=null&&SpawnGeneration==restoringGeneration&&ReferenceEquals(pendingResume,state);
             stats.RestoreRuntime(state.Stats,Current);
             if(!Current())return;
+            healthScalingPlayerLevel = state.HealthScalingPlayerLevel;
+            playerLevelHealthMultiplier = state.PlayerLevelHealthMultiplier;
+            playerLevelHealthBonus = state.PlayerLevelHealthBonus;
             statusEffectController.RestoreSuspension(state.Status);
+            if(!Current())return;
+            RefreshPlayerLevelHealth();
             if(!Current())return;
             anchorPosition=state.Anchor;destination=state.Destination;hasDestination=state.HasDestination;idleTimer=state.Idle;attackTimer=state.Attack;facingDirection=state.Facing;usingMoveAnimation=state.MovingAnimation;attackAnimPlaying=state.AttackAnimation;colliderExpanded=state.Expanded;aiSuppressed=state.AiSuppressed;
             isCharging=state.Charging;chargeDirection=state.ChargeDirection;chargeElapsed=state.ChargeElapsed;chargeCurrentSpeed=state.ChargeSpeed;chargeCooldownTimer=state.ChargeCooldown;

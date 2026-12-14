@@ -1,0 +1,2394 @@
+diff --git a/Assets/_Project/Scripts/Gameplay/Effects/CombatVfx.cs b/Assets/_Project/Scripts/Gameplay/Effects/CombatVfx.cs
+index fcfa7628..30886d3c 100644
+--- a/Assets/_Project/Scripts/Gameplay/Effects/CombatVfx.cs
++++ b/Assets/_Project/Scripts/Gameplay/Effects/CombatVfx.cs
+@@ -14,7 +14,7 @@ namespace Necrocis
+         private const string ItemPickupPoolName = "CombatVfx.ItemPickup";
+         private const string LevelUpPoolName = "CombatVfx.LevelUp";
+         private const string JobChangePoolName = "CombatVfx.JobChange";
+-        private const string BossEncounterPoolName = "CombatVfx.BossEncounter";
++        private const string BossEncounterPoolName = "CombatVfx.BossEncounter.V3";
+ 
+         private static readonly Func<GameObject> CreateImpactFunc = CombatImpactVfx.CreateObject;
+         private static readonly Func<GameObject> CreateMeleeArcFunc = MeleeArcVfx.CreateObject;
+@@ -228,39 +228,44 @@ namespace Necrocis
+         }
+ 
+         public static void PlayItemPickup(
+-            Vector3 groundPosition,
+             Vector3 visualPosition,
++            Transform collector,
+             PlayerItemCategory category)
+         {
+-            if (!IsNearView(visualPosition))
++            if (collector == null || !IsNearView(visualPosition))
+             {
+                 return;
+             }
+ 
+             Color primary = GetItemCategoryColor(category);
+             Color accent = Color.Lerp(primary, BoneWhite, 0.72f);
++            Vector3 collectorCenter = collector.position + Vector3.up * 0.7f;
++            float collectorScale = 1f;
++            if (TryGetPlayerPresentationContext(
++                    collector,
++                    out _,
++                    out Vector3 presentationCenter,
++                    out float presentationScale))
++            {
++                collectorCenter = presentationCenter;
++                collectorScale = presentationScale;
++            }
+ 
+             GameObject pickupObject = RuntimePool.Acquire(ItemPickupPoolName, CreateItemPickupFunc);
+             if (pickupObject != null && pickupObject.TryGetComponent(out ItemPickupVfx pickupVfx))
+             {
+-                pickupVfx.Show(groundPosition, visualPosition, primary, accent, 1f);
++                pickupVfx.Show(
++                    visualPosition,
++                    collector,
++                    collectorCenter,
++                    primary,
++                    accent,
++                    collectorScale);
+             }
+             else
+             {
+                 RuntimePool.Release(pickupObject);
+             }
+-
+-            SpawnImpact(
+-                visualPosition,
+-                Vector3.up,
+-                0.72f,
+-                accent,
+-                primary,
+-                9,
+-                2,
+-                0.34f,
+-                false,
+-                0.15f);
+         }
+ 
+         public static void PlayLevelUp(Transform player)
+@@ -286,17 +291,6 @@ namespace Necrocis
+                 RuntimePool.Release(levelUpObject);
+             }
+ 
+-            SpawnImpact(
+-                center,
+-                Vector3.up,
+-                scale * 0.92f,
+-                new Color(1f, 0.94f, 0.7f, 1f),
+-                new Color(0.95f, 0.08f, 0.32f, 0.95f),
+-                14,
+-                4,
+-                0.52f,
+-                false,
+-                0.08f);
+         }
+ 
+         public static void PlayJobChange(Transform player, JobType job)
+@@ -334,17 +328,6 @@ namespace Necrocis
+                 RuntimePool.Release(jobChangeObject);
+             }
+ 
+-            SpawnImpact(
+-                center,
+-                Vector3.up,
+-                scale * 0.82f,
+-                accent,
+-                primary,
+-                16,
+-                4,
+-                0.58f,
+-                false,
+-                0.06f);
+         }
+ 
+         public static void PlayBossEncounter(
+@@ -389,7 +372,7 @@ namespace Necrocis
+                 return true;
+             }
+ 
+-            if (!IsNearView(center))
++            if (!IsBossEntranceVisible(center))
+             {
+                 return false;
+             }
+@@ -406,30 +389,16 @@ namespace Necrocis
+                     groundPosition,
+                     center,
+                     scale,
++                    biome,
+                     primary,
+-                    accent);
++                    accent,
++                    addCameraShake);
+             }
+             else
+             {
+                 RuntimePool.Release(encounterObject);
+             }
+ 
+-            SpawnImpact(
+-                center,
+-                Vector3.up,
+-                scale * 0.9f,
+-                accent,
+-                primary,
+-                18,
+-                6,
+-                0.62f,
+-                false,
+-                0.04f);
+-
+-            if (addCameraShake)
+-            {
+-                AddCameraShake(0.2f, 0.3f);
+-            }
+             return true;
+         }
+ 
+@@ -706,20 +675,20 @@ namespace Necrocis
+             switch (biome)
+             {
+                 case BiomeType.Intestine:
+-                    primary = new Color(0.78f, 0.035f, 0.16f, 0.96f);
+-                    accent = new Color(1f, 0.38f, 0.54f, 1f);
++                    primary = new Color(0.34f, 0.18f, 0.07f, 0.96f);
++                    accent = new Color(0.68f, 0.9f, 0.3f, 1f);
+                     break;
+                 case BiomeType.Liver:
+-                    primary = new Color(0.42f, 0.025f, 0.24f, 0.96f);
+-                    accent = new Color(1f, 0.4f, 0.12f, 1f);
++                    primary = new Color(0.62f, 0.015f, 0.09f, 0.98f);
++                    accent = new Color(0.65f, 0.22f, 0.9f, 1f);
+                     break;
+                 case BiomeType.Stomach:
+-                    primary = new Color(0.32f, 0.72f, 0.06f, 0.96f);
+-                    accent = new Color(1f, 0.76f, 0.12f, 1f);
++                    primary = new Color(0.46f, 0.9f, 0.08f, 0.96f);
++                    accent = new Color(1f, 0.38f, 0.43f, 1f);
+                     break;
+                 case BiomeType.Lung:
+-                    primary = new Color(0.15f, 0.72f, 0.88f, 0.94f);
+-                    accent = new Color(0.88f, 1f, 0.94f, 1f);
++                    primary = new Color(0.65f, 0.9f, 1f, 0.94f);
++                    accent = new Color(1f, 0.78f, 0.24f, 1f);
+                     break;
+                 default:
+                     primary = new Color(0.66f, 0.04f, 0.26f, 0.96f);
+@@ -744,6 +713,22 @@ namespace Necrocis
+                 && viewport.y <= 1.3f;
+         }
+ 
++        private static bool IsBossEntranceVisible(Vector3 worldPosition)
++        {
++            Camera camera = DontStarveCamera.GetActiveCamera();
++            if (camera == null)
++            {
++                return true;
++            }
++
++            Vector3 viewport = camera.WorldToViewportPoint(worldPosition);
++            return viewport.z > 0f
++                && viewport.x >= 0.08f
++                && viewport.x <= 0.92f
++                && viewport.y >= 0.1f
++                && viewport.y <= 0.9f;
++        }
++
+         private static Color GetItemCategoryColor(PlayerItemCategory category)
+         {
+             return category switch
+diff --git a/Assets/_Project/Scripts/Gameplay/Effects/CombatVfxResources.cs b/Assets/_Project/Scripts/Gameplay/Effects/CombatVfxResources.cs
+index c5c5196d..f9376b5f 100644
+--- a/Assets/_Project/Scripts/Gameplay/Effects/CombatVfxResources.cs
++++ b/Assets/_Project/Scripts/Gameplay/Effects/CombatVfxResources.cs
+@@ -6,6 +6,16 @@ namespace Necrocis
+     {
+         private static Sprite softCircleSprite;
+         private static Sprite ringSprite;
++        private static Sprite starSprite;
++        private static Sprite chevronSprite;
++        private static Sprite slashSprite;
++        private static Sprite runeSprite;
++        private static Sprite arrowSprite;
++        private static Sprite crackSprite;
++        private static Sprite splatSprite;
++        private static Sprite bloodDropSprite;
++        private static Sprite fangSprite;
++        private static Sprite windArcSprite;
+         private static Sprite vignetteSprite;
+         private static Texture2D particleTexture;
+         private static Material particleMaterial;
+@@ -71,6 +81,350 @@ namespace Necrocis
+             return ringSprite;
+         }
+ 
++        public static Sprite GetStarSprite()
++        {
++            if (starSprite != null)
++            {
++                return starSprite;
++            }
++
++            const int size = 64;
++            Texture2D texture = CreateTexture(size, "CombatVfxStar");
++            texture.filterMode = FilterMode.Point;
++            for (int y = 0; y < size; y++)
++            {
++                for (int x = 0; x < size; x++)
++                {
++                    Vector2 p = PixelToNormalized(x, y, size);
++                    float ax = Mathf.Abs(p.x);
++                    float ay = Mathf.Abs(p.y);
++                    float verticalWidth = Mathf.Lerp(0.34f, 0.025f, Mathf.Clamp01(ay));
++                    float horizontalWidth = Mathf.Lerp(0.34f, 0.025f, Mathf.Clamp01(ax));
++                    float vertical = Mathf.Clamp01((verticalWidth - ax) * 24f) * Mathf.Clamp01((1f - ay) * 8f);
++                    float horizontal = Mathf.Clamp01((horizontalWidth - ay) * 24f) * Mathf.Clamp01((1f - ax) * 8f);
++                    float diamond = Mathf.Clamp01((0.38f - ax - ay) * 12f);
++                    texture.SetPixel(x, y, new Color(1f, 1f, 1f, Mathf.Max(diamond, Mathf.Max(vertical, horizontal))));
++                }
++            }
++
++            texture.Apply(false, true);
++            starSprite = CreateSprite(texture, "CombatVfxStarSprite");
++            return starSprite;
++        }
++
++        public static Sprite GetChevronSprite()
++        {
++            if (chevronSprite != null)
++            {
++                return chevronSprite;
++            }
++
++            const int size = 64;
++            Texture2D texture = CreateTexture(size, "CombatVfxChevron");
++            texture.filterMode = FilterMode.Point;
++            Vector2 left = new Vector2(-0.72f, -0.28f);
++            Vector2 tip = new Vector2(0f, 0.42f);
++            Vector2 right = new Vector2(0.72f, -0.28f);
++            for (int y = 0; y < size; y++)
++            {
++                for (int x = 0; x < size; x++)
++                {
++                    Vector2 p = PixelToNormalized(x, y, size);
++                    float distance = Mathf.Min(
++                        DistanceToSegment(p, left, tip),
++                        DistanceToSegment(p, tip, right));
++                    float alpha = Mathf.Clamp01((0.13f - distance) * 24f);
++                    texture.SetPixel(x, y, new Color(1f, 1f, 1f, alpha));
++                }
++            }
++
++            texture.Apply(false, true);
++            chevronSprite = CreateSprite(texture, "CombatVfxChevronSprite");
++            return chevronSprite;
++        }
++
++        public static Sprite GetSlashSprite()
++        {
++            if (slashSprite != null)
++            {
++                return slashSprite;
++            }
++
++            const int size = 96;
++            Texture2D texture = CreateTexture(size, "CombatVfxSlash");
++            texture.filterMode = FilterMode.Point;
++            Vector2[] curve =
++            {
++                new Vector2(-0.82f, -0.58f),
++                new Vector2(-0.46f, -0.18f),
++                new Vector2(0.02f, 0.2f),
++                new Vector2(0.48f, 0.48f),
++                new Vector2(0.82f, 0.62f)
++            };
++
++            for (int y = 0; y < size; y++)
++            {
++                for (int x = 0; x < size; x++)
++                {
++                    Vector2 p = PixelToNormalized(x, y, size);
++                    float distance = float.MaxValue;
++                    for (int i = 0; i < curve.Length - 1; i++)
++                    {
++                        distance = Mathf.Min(distance, DistanceToSegment(p, curve[i], curve[i + 1]));
++                    }
++
++                    float taper = Mathf.Clamp01((0.94f - Mathf.Abs(p.x)) * 5f);
++                    float alpha = Mathf.Clamp01((0.105f * taper - distance) * 28f);
++                    texture.SetPixel(x, y, new Color(1f, 1f, 1f, alpha));
++                }
++            }
++
++            texture.Apply(false, true);
++            slashSprite = CreateSprite(texture, "CombatVfxSlashSprite");
++            return slashSprite;
++        }
++
++        public static Sprite GetRuneSprite()
++        {
++            if (runeSprite != null)
++            {
++                return runeSprite;
++            }
++
++            const int size = 96;
++            Texture2D texture = CreateTexture(size, "CombatVfxRune");
++            texture.filterMode = FilterMode.Point;
++            for (int y = 0; y < size; y++)
++            {
++                for (int x = 0; x < size; x++)
++                {
++                    Vector2 p = PixelToNormalized(x, y, size);
++                    float radius = p.magnitude;
++                    float ring = Mathf.Clamp01((0.055f - Mathf.Abs(radius - 0.68f)) * 26f);
++                    float diamond = Mathf.Clamp01((0.49f - Mathf.Abs(p.x) - Mathf.Abs(p.y)) * 22f)
++                        * Mathf.Clamp01((Mathf.Abs(p.x) + Mathf.Abs(p.y) - 0.42f) * 22f);
++                    float ticks = 0f;
++                    for (int i = 0; i < 8; i++)
++                    {
++                        float angle = i * Mathf.PI * 0.25f;
++                        Vector2 direction = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
++                        Vector2 tangent = new Vector2(-direction.y, direction.x);
++                        float along = Vector2.Dot(p, direction);
++                        float across = Mathf.Abs(Vector2.Dot(p, tangent));
++                        float tick = Mathf.Clamp01((0.045f - across) * 30f)
++                            * Mathf.Clamp01((along - 0.73f) * 20f)
++                            * Mathf.Clamp01((0.92f - along) * 20f);
++                        ticks = Mathf.Max(ticks, tick);
++                    }
++                    texture.SetPixel(x, y, new Color(1f, 1f, 1f, Mathf.Max(ring, Mathf.Max(diamond, ticks))));
++                }
++            }
++
++            texture.Apply(false, true);
++            runeSprite = CreateSprite(texture, "CombatVfxRuneSprite");
++            return runeSprite;
++        }
++
++        public static Sprite GetArrowSprite()
++        {
++            if (arrowSprite != null)
++            {
++                return arrowSprite;
++            }
++
++            const int size = 64;
++            Texture2D texture = CreateTexture(size, "CombatVfxArrow");
++            texture.filterMode = FilterMode.Point;
++            for (int y = 0; y < size; y++)
++            {
++                for (int x = 0; x < size; x++)
++                {
++                    Vector2 p = PixelToNormalized(x, y, size);
++                    float stem = Mathf.Clamp01((0.075f - Mathf.Abs(p.x)) * 30f)
++                        * Mathf.Clamp01((p.y + 0.82f) * 10f)
++                        * Mathf.Clamp01((0.35f - p.y) * 10f);
++                    float headWidth = Mathf.Clamp01((0.72f - p.y) * 2.7f);
++                    float head = Mathf.Clamp01((headWidth - Mathf.Abs(p.x)) * 18f)
++                        * Mathf.Clamp01((p.y - 0.04f) * 9f)
++                        * Mathf.Clamp01((0.82f - p.y) * 10f);
++                    texture.SetPixel(x, y, new Color(1f, 1f, 1f, Mathf.Max(stem, head)));
++                }
++            }
++
++            texture.Apply(false, true);
++            arrowSprite = CreateSprite(texture, "CombatVfxArrowSprite");
++            return arrowSprite;
++        }
++
++        public static Sprite GetCrackSprite()
++        {
++            if (crackSprite != null)
++            {
++                return crackSprite;
++            }
++
++            const int size = 96;
++            Texture2D texture = CreateTexture(size, "CombatVfxCrack");
++            texture.filterMode = FilterMode.Point;
++            Vector2[][] branches =
++            {
++                new[] { Vector2.zero, new Vector2(0.14f, 0.2f), new Vector2(0.08f, 0.48f), new Vector2(0.34f, 0.86f) },
++                new[] { Vector2.zero, new Vector2(-0.22f, 0.12f), new Vector2(-0.38f, 0.4f), new Vector2(-0.78f, 0.58f) },
++                new[] { Vector2.zero, new Vector2(0.18f, -0.18f), new Vector2(0.5f, -0.3f), new Vector2(0.82f, -0.62f) },
++                new[] { Vector2.zero, new Vector2(-0.1f, -0.24f), new Vector2(-0.04f, -0.54f), new Vector2(-0.28f, -0.88f) },
++                new[] { new Vector2(-0.38f, 0.4f), new Vector2(-0.3f, 0.68f), new Vector2(-0.46f, 0.86f) },
++                new[] { new Vector2(0.5f, -0.3f), new Vector2(0.64f, -0.08f), new Vector2(0.9f, 0.02f) }
++            };
++
++            for (int y = 0; y < size; y++)
++            {
++                for (int x = 0; x < size; x++)
++                {
++                    Vector2 p = PixelToNormalized(x, y, size);
++                    float distance = float.MaxValue;
++                    for (int branch = 0; branch < branches.Length; branch++)
++                    {
++                        Vector2[] points = branches[branch];
++                        for (int i = 0; i < points.Length - 1; i++)
++                        {
++                            distance = Mathf.Min(distance, DistanceToSegment(p, points[i], points[i + 1]));
++                        }
++                    }
++                    float alpha = Mathf.Clamp01((0.045f - distance) * 35f);
++                    texture.SetPixel(x, y, new Color(1f, 1f, 1f, alpha));
++                }
++            }
++
++            texture.Apply(false, true);
++            crackSprite = CreateSprite(texture, "CombatVfxCrackSprite");
++            return crackSprite;
++        }
++
++        public static Sprite GetSplatSprite()
++        {
++            if (splatSprite != null)
++            {
++                return splatSprite;
++            }
++
++            const int size = 96;
++            Texture2D texture = CreateTexture(size, "CombatVfxSplat");
++            texture.filterMode = FilterMode.Point;
++            for (int y = 0; y < size; y++)
++            {
++                for (int x = 0; x < size; x++)
++                {
++                    Vector2 p = PixelToNormalized(x, y, size);
++                    float angle = Mathf.Atan2(p.y, p.x);
++                    float boundary = 0.58f
++                        + Mathf.Sin(angle * 5f + 0.4f) * 0.1f
++                        + Mathf.Sin(angle * 9f - 0.7f) * 0.055f;
++                    float body = Mathf.Clamp01((boundary - p.magnitude) * 18f);
++                    float centerHole = Mathf.Clamp01((p.magnitude - 0.16f) * 18f);
++                    float alpha = Mathf.Max(body * 0.62f, body * centerHole);
++                    texture.SetPixel(x, y, new Color(1f, 1f, 1f, alpha));
++                }
++            }
++
++            texture.Apply(false, true);
++            splatSprite = CreateSprite(texture, "CombatVfxSplatSprite");
++            return splatSprite;
++        }
++
++        public static Sprite GetBloodDropSprite()
++        {
++            if (bloodDropSprite != null)
++            {
++                return bloodDropSprite;
++            }
++
++            const int size = 64;
++            Texture2D texture = CreateTexture(size, "CombatVfxBloodDrop");
++            texture.filterMode = FilterMode.Point;
++            for (int y = 0; y < size; y++)
++            {
++                for (int x = 0; x < size; x++)
++                {
++                    Vector2 p = PixelToNormalized(x, y, size);
++                    float bulb = Mathf.Clamp01((0.48f - Vector2.Distance(p, new Vector2(0f, -0.3f))) * 18f);
++                    float taperWidth = Mathf.Clamp01((0.86f - p.y) / 1.1f) * 0.34f;
++                    float taper = Mathf.Clamp01((taperWidth - Mathf.Abs(p.x)) * 22f)
++                        * Mathf.Clamp01((p.y + 0.28f) * 8f)
++                        * Mathf.Clamp01((0.88f - p.y) * 12f);
++                    texture.SetPixel(x, y, new Color(1f, 1f, 1f, Mathf.Max(bulb, taper)));
++                }
++            }
++
++            texture.Apply(false, true);
++            bloodDropSprite = CreateSprite(texture, "CombatVfxBloodDropSprite");
++            return bloodDropSprite;
++        }
++
++        public static Sprite GetFangSprite()
++        {
++            if (fangSprite != null)
++            {
++                return fangSprite;
++            }
++
++            const int size = 64;
++            Texture2D texture = CreateTexture(size, "CombatVfxFang");
++            texture.filterMode = FilterMode.Point;
++            for (int y = 0; y < size; y++)
++            {
++                for (int x = 0; x < size; x++)
++                {
++                    Vector2 p = PixelToNormalized(x, y, size);
++                    float normalizedY = Mathf.Clamp01((p.y + 0.78f) / 1.56f);
++                    float centerCurve = Mathf.Sin(normalizedY * Mathf.PI) * 0.1f;
++                    float width = Mathf.Lerp(0.055f, 0.36f, normalizedY);
++                    float body = Mathf.Clamp01((width - Mathf.Abs(p.x - centerCurve)) * 24f)
++                        * Mathf.Clamp01((p.y + 0.82f) * 12f)
++                        * Mathf.Clamp01((0.82f - p.y) * 12f);
++                    texture.SetPixel(x, y, new Color(1f, 1f, 1f, body));
++                }
++            }
++
++            texture.Apply(false, true);
++            fangSprite = CreateSprite(texture, "CombatVfxFangSprite");
++            return fangSprite;
++        }
++
++        public static Sprite GetWindArcSprite()
++        {
++            if (windArcSprite != null)
++            {
++                return windArcSprite;
++            }
++
++            const int size = 96;
++            Texture2D texture = CreateTexture(size, "CombatVfxWindArc");
++            texture.filterMode = FilterMode.Point;
++            Vector2 tailA = new Vector2(-0.76f, -0.2f);
++            Vector2 tailB = new Vector2(-0.28f, -0.1f);
++            Vector2 tailC = new Vector2(0.18f, -0.34f);
++            for (int y = 0; y < size; y++)
++            {
++                for (int x = 0; x < size; x++)
++                {
++                    Vector2 p = PixelToNormalized(x, y, size);
++                    float radius = p.magnitude;
++                    float angle = Mathf.Atan2(p.y, p.x);
++                    float ring = Mathf.Clamp01((0.07f - Mathf.Abs(radius - 0.63f)) * 22f);
++                    float angularMask = Mathf.Clamp01((angle + 2.55f) * 5f)
++                        * Mathf.Clamp01((2.2f - angle) * 5f);
++                    float tail = Mathf.Clamp01((0.065f - Mathf.Min(
++                        DistanceToSegment(p, tailA, tailB),
++                        DistanceToSegment(p, tailB, tailC))) * 24f);
++                    texture.SetPixel(x, y, new Color(1f, 1f, 1f, Mathf.Max(ring * angularMask, tail)));
++                }
++            }
++
++            texture.Apply(false, true);
++            windArcSprite = CreateSprite(texture, "CombatVfxWindArcSprite");
++            return windArcSprite;
++        }
++
+         public static Sprite GetVignetteSprite()
+         {
+             if (vignetteSprite != null)
+@@ -217,5 +571,24 @@ namespace Necrocis
+             sprite.hideFlags = HideFlags.HideAndDontSave;
+             return sprite;
+         }
++
++        private static Vector2 PixelToNormalized(int x, int y, int size)
++        {
++            float center = (size - 1) * 0.5f;
++            return new Vector2((x - center) / center, (y - center) / center);
++        }
++
++        private static float DistanceToSegment(Vector2 point, Vector2 start, Vector2 end)
++        {
++            Vector2 segment = end - start;
++            float lengthSquared = segment.sqrMagnitude;
++            if (lengthSquared <= 0.000001f)
++            {
++                return Vector2.Distance(point, start);
++            }
++
++            float t = Mathf.Clamp01(Vector2.Dot(point - start, segment) / lengthSquared);
++            return Vector2.Distance(point, start + segment * t);
++        }
+     }
+ }
+diff --git a/Assets/_Project/Scripts/Gameplay/Effects/ItemPickupVfx.cs b/Assets/_Project/Scripts/Gameplay/Effects/ItemPickupVfx.cs
+index 8cc16095..87ef0b1b 100644
+--- a/Assets/_Project/Scripts/Gameplay/Effects/ItemPickupVfx.cs
++++ b/Assets/_Project/Scripts/Gameplay/Effects/ItemPickupVfx.cs
+@@ -5,22 +5,22 @@ namespace Necrocis
+     [DisallowMultipleComponent]
+     internal sealed class ItemPickupVfx : MonoBehaviour
+     {
+-        private const int BackRingSortingOrder = 5230;
+-        private const int BeamSortingOrder = 5240;
+-        private const int FrontRingSortingOrder = 5250;
+-        private const int GlintSortingOrder = 5260;
+-        private const int ParticleSortingOrder = 5270;
+-
+-        private SpriteRenderer backRing;
+-        private SpriteRenderer frontRing;
+-        private SpriteRenderer beam;
+-        private SpriteRenderer glint;
+-        private ParticleSystem motes;
+-        private RuntimePoolAutoReturn autoReturn;
++        private const int TrailSortingOrder = 5240;
++        private const int SparkSortingOrder = 5250;
++        private const int FlashSortingOrder = 5260;
++        private const int SparkCount = 5;
++
++        private readonly SpriteRenderer[] sparks = new SpriteRenderer[SparkCount];
+ 
++        private LineRenderer trail;
++        private SpriteRenderer sourceFlash;
++        private SpriteRenderer targetFlash;
++        private RuntimePoolAutoReturn autoReturn;
++        private Transform collector;
++        private Vector3 collectorOffset;
++        private Vector3 startPosition;
+         private Color primaryColor;
+         private Color accentColor;
+-        private Vector3 visualOffset;
+         private float duration;
+         private float elapsed;
+         private float effectScale;
+@@ -31,34 +31,35 @@ namespace Necrocis
+             root.SetActive(false);
+ 
+             ItemPickupVfx effect = root.AddComponent<ItemPickupVfx>();
+-            effect.backRing = CreateSpriteRenderer(
+-                root.transform,
+-                "BackRing",
+-                CombatVfxResources.GetRingSprite(),
+-                BackRingSortingOrder);
+-            effect.beam = CreateSpriteRenderer(
+-                root.transform,
+-                "Beam",
+-                CombatVfxResources.GetSoftCircleSprite(),
+-                BeamSortingOrder);
+-            effect.frontRing = CreateSpriteRenderer(
++            effect.trail = CreateTrail(root.transform);
++            effect.sourceFlash = CreateSpriteRenderer(
+                 root.transform,
+-                "FrontRing",
+-                CombatVfxResources.GetRingSprite(),
+-                FrontRingSortingOrder);
+-            effect.glint = CreateSpriteRenderer(
++                "PickupSpark",
++                CombatVfxResources.GetStarSprite(),
++                FlashSortingOrder);
++            effect.targetFlash = CreateSpriteRenderer(
+                 root.transform,
+-                "Glint",
+-                CombatVfxResources.GetSoftCircleSprite(),
+-                GlintSortingOrder);
+-            effect.motes = CreateMoteSystem(root.transform);
++                "CollectorSpark",
++                CombatVfxResources.GetStarSprite(),
++                FlashSortingOrder + 1);
++
++            for (int i = 0; i < SparkCount; i++)
++            {
++                effect.sparks[i] = CreateSpriteRenderer(
++                    root.transform,
++                    $"AbsorbSpark{i + 1}",
++                    CombatVfxResources.GetStarSprite(),
++                    SparkSortingOrder + i);
++            }
++
+             effect.autoReturn = RuntimePool.EnsureAutoReturn(root);
+             return root;
+         }
+ 
+         public void Show(
+-            Vector3 groundPosition,
+             Vector3 visualPosition,
++            Transform collectorTarget,
++            Vector3 collectorCenter,
+             Color primary,
+             Color accent,
+             float scale)
+@@ -66,40 +67,47 @@ namespace Necrocis
+             EnsureComponents();
+ 
+             transform.SetParent(null, false);
+-            transform.position = groundPosition;
++            transform.position = Vector3.zero;
+             transform.rotation = Quaternion.identity;
+ 
++            collector = collectorTarget;
++            collectorOffset = collectorTarget != null
++                ? collectorCenter - collectorTarget.position
++                : Vector3.zero;
++            startPosition = visualPosition;
+             primaryColor = primary;
+             accentColor = accent;
+-            visualOffset = visualPosition - groundPosition;
+-            duration = 0.68f;
++            duration = 0.56f;
+             elapsed = 0f;
+-            effectScale = Mathf.Clamp(scale, 0.65f, 1.8f);
+-
+-            backRing.enabled = true;
+-            frontRing.enabled = true;
+-            beam.enabled = true;
+-            glint.enabled = true;
+-
+-            backRing.transform.localScale = Vector3.one * effectScale * 0.28f;
+-            backRing.transform.localPosition = Vector3.up * 0.025f;
+-            frontRing.transform.localScale = Vector3.one * effectScale * 0.16f;
+-            frontRing.transform.localPosition = Vector3.up * 0.045f;
+-            beam.transform.localPosition = visualOffset + Vector3.up * effectScale * 0.18f;
+-            beam.transform.localScale = new Vector3(
+-                effectScale * 0.3f,
+-                effectScale * 2.25f,
+-                1f);
+-            glint.transform.localPosition = visualOffset;
+-            glint.transform.localScale = Vector3.one * effectScale * 0.16f;
+-
+-            backRing.color = WithAlpha(primaryColor, 0.72f);
+-            frontRing.color = WithAlpha(accentColor, 0.95f);
+-            beam.color = WithAlpha(primaryColor, 0.38f);
+-            glint.color = WithAlpha(accentColor, 1f);
+-
+-            ApplyElementOrientations();
+-            EmitMotes(visualPosition);
++            effectScale = Mathf.Clamp(scale * 2f, 1.3f, 3f);
++
++            trail.enabled = true;
++            trail.positionCount = 7;
++            sourceFlash.enabled = true;
++            sourceFlash.transform.position = startPosition;
++            sourceFlash.transform.localScale = Vector3.one * effectScale * 0.32f;
++            sourceFlash.color = WithAlpha(accentColor, 1f);
++
++            targetFlash.enabled = true;
++            targetFlash.transform.position = GetCollectorPosition();
++            targetFlash.transform.localScale = Vector3.one * 0.02f;
++            targetFlash.color = WithAlpha(accentColor, 0f);
++
++            for (int i = 0; i < sparks.Length; i++)
++            {
++                if (sparks[i] == null)
++                {
++                    continue;
++                }
++
++                sparks[i].enabled = true;
++                sparks[i].transform.position = startPosition;
++                sparks[i].transform.localScale = Vector3.one * effectScale * (0.15f - i * 0.01f);
++                sparks[i].color = WithAlpha(Color.Lerp(primaryColor, accentColor, i * 0.18f), 0f);
++            }
++
++            ApplyBillboardOrientation();
++            UpdateTrail(startPosition, 0f, 1f);
+             autoReturn.Schedule(duration);
+             enabled = true;
+         }
+@@ -108,137 +116,177 @@ namespace Necrocis
+         {
+             elapsed += Time.unscaledDeltaTime;
+             float t = Mathf.Clamp01(elapsed / duration);
+-            float expand = 1f - Mathf.Pow(1f - t, 3f);
+-            float fade = 1f - t;
+-            float glintPulse = Mathf.Sin(Mathf.Clamp01(t * 1.45f) * Mathf.PI);
++            Vector3 targetPosition = GetCollectorPosition();
++            float headT = Smooth01(Mathf.Clamp01(t / 0.76f));
++            float trailFade = Mathf.Clamp01((0.88f - t) / 0.2f);
+ 
+-            transform.rotation = Quaternion.identity;
+-            ApplyElementOrientations();
++            ApplyBillboardOrientation();
++            UpdateTrail(targetPosition, headT, trailFade);
++            UpdateSourceFlash(t);
++            UpdateTravelSparks(t, targetPosition);
++            UpdateTargetFlash(t, targetPosition);
+ 
+-            if (backRing != null)
++            if (t >= 1f)
+             {
+-                backRing.transform.localScale = Vector3.one
+-                    * effectScale
+-                    * Mathf.Lerp(0.28f, 1.55f, expand);
+-                backRing.color = WithAlpha(primaryColor, fade * fade * 0.72f);
++                RuntimePool.Release(gameObject);
+             }
++        }
+ 
+-            if (frontRing != null)
++        private void UpdateSourceFlash(float t)
++        {
++            if (sourceFlash == null)
+             {
+-                frontRing.transform.localScale = Vector3.one
+-                    * effectScale
+-                    * Mathf.Lerp(0.16f, 1.05f, expand);
+-                frontRing.color = WithAlpha(accentColor, fade * 0.95f);
++                return;
+             }
+ 
+-            if (beam != null)
+-            {
+-                float beamWidth = Mathf.Lerp(0.3f, 0.08f, expand);
+-                float beamHeight = Mathf.Lerp(2.25f, 2.75f, expand);
+-                beam.transform.localScale = new Vector3(
+-                    effectScale * beamWidth,
+-                    effectScale * beamHeight,
+-                    1f);
+-                beam.transform.localPosition = visualOffset
+-                    + Vector3.up * effectScale * Mathf.Lerp(0.1f, 0.38f, expand);
+-                beam.color = WithAlpha(primaryColor, fade * fade * 0.38f);
+-            }
++            float localT = Mathf.Clamp01(t / 0.32f);
++            sourceFlash.transform.position = startPosition;
++            sourceFlash.transform.localScale = Vector3.one
++                * effectScale
++                * Mathf.Lerp(0.32f, 0.9f, Mathf.Sin(localT * Mathf.PI));
++            sourceFlash.transform.Rotate(0f, 0f, 280f * Time.unscaledDeltaTime, Space.Self);
++            sourceFlash.color = WithAlpha(accentColor, 1f - localT);
++        }
+ 
+-            if (glint != null)
++        private void UpdateTravelSparks(float t, Vector3 targetPosition)
++        {
++            for (int i = 0; i < sparks.Length; i++)
+             {
+-                glint.transform.localScale = Vector3.one
++                SpriteRenderer spark = sparks[i];
++                if (spark == null)
++                {
++                    continue;
++                }
++
++                float delayedT = Mathf.Clamp01((t - i * 0.045f) / 0.76f);
++                float travelT = Smooth01(delayedT);
++                spark.transform.position = EvaluatePath(travelT, targetPosition);
++                float pulse = Mathf.Sin(delayedT * Mathf.PI);
++                spark.transform.localScale = Vector3.one
+                     * effectScale
+-                    * Mathf.Lerp(0.16f, 0.72f, glintPulse);
+-                glint.transform.localPosition = visualOffset;
+-                glint.color = WithAlpha(accentColor, glintPulse);
++                    * Mathf.Lerp(0.065f, 0.23f - i * 0.014f, pulse);
++                spark.transform.Rotate(0f, 0f, (180f + i * 35f) * Time.unscaledDeltaTime, Space.Self);
++                spark.color = WithAlpha(
++                    Color.Lerp(primaryColor, accentColor, i * 0.18f),
++                    pulse * (0.92f - i * 0.08f));
+             }
++        }
+ 
+-            if (t >= 1f)
++        private void UpdateTargetFlash(float t, Vector3 targetPosition)
++        {
++            if (targetFlash == null)
+             {
+-                RuntimePool.Release(gameObject);
++                return;
+             }
++
++            float flashT = Mathf.Clamp01((t - 0.63f) / 0.37f);
++            float pulse = Mathf.Sin(flashT * Mathf.PI);
++            targetFlash.transform.position = targetPosition;
++            targetFlash.transform.localScale = Vector3.one
++                * effectScale
++                * Mathf.Lerp(0.03f, 0.74f, pulse);
++            targetFlash.transform.Rotate(0f, 0f, -360f * Time.unscaledDeltaTime, Space.Self);
++            targetFlash.color = WithAlpha(accentColor, pulse);
+         }
+ 
+-        private void ApplyElementOrientations()
++        private void UpdateTrail(Vector3 targetPosition, float headT, float alpha)
+         {
+-            Quaternion billboardRotation = GetCameraRotation();
+-
+-            if (backRing != null)
+-            {
+-                backRing.transform.rotation = Quaternion.Euler(90f, 0f, 0f);
+-            }
+-            if (frontRing != null)
++            if (trail == null)
+             {
+-                frontRing.transform.rotation = Quaternion.Euler(90f, 0f, 0f);
+-            }
+-            if (beam != null)
+-            {
+-                beam.transform.rotation = billboardRotation;
++                return;
+             }
+-            if (glint != null)
++
++            float tailT = Mathf.Max(0f, headT - 0.34f);
++            int count = Mathf.Max(2, trail.positionCount);
++            for (int i = 0; i < count; i++)
+             {
+-                glint.transform.rotation = billboardRotation;
++                float segmentT = Mathf.Lerp(tailT, headT, i / (count - 1f));
++                trail.SetPosition(i, EvaluatePath(segmentT, targetPosition));
+             }
++
++            Color transparentPrimary = WithAlpha(primaryColor, 0f);
++            trail.startColor = transparentPrimary;
++            trail.endColor = WithAlpha(accentColor, alpha * 0.9f);
++            trail.startWidth = effectScale * 0.05f;
++            trail.endWidth = effectScale * 0.15f;
+         }
+ 
+-        private void EmitMotes(Vector3 worldPosition)
++        private Vector3 EvaluatePath(float t, Vector3 targetPosition)
+         {
+-            if (motes == null)
+-            {
+-                return;
+-            }
++            Vector3 straight = Vector3.Lerp(startPosition, targetPosition, t);
++            float arcHeight = Mathf.Max(0.42f, Vector3.Distance(startPosition, targetPosition) * 0.18f);
++            return straight + Vector3.up * Mathf.Sin(t * Mathf.PI) * arcHeight;
++        }
+ 
+-            motes.Clear(true);
+-            motes.Play(true);
++        private Vector3 GetCollectorPosition()
++        {
++            return collector != null
++                ? collector.position + collectorOffset
++                : startPosition + Vector3.up * 0.65f;
++        }
+ 
+-            for (int i = 0; i < 16; i++)
++        private void ApplyBillboardOrientation()
++        {
++            Quaternion rotation = GetCameraRotation();
++            if (sourceFlash != null)
+             {
+-                Vector3 radial = Quaternion.AngleAxis(Random.Range(0f, 360f), Vector3.up)
+-                    * Vector3.forward;
+-                Vector3 velocity = radial * Random.Range(0.45f, 1.55f) * effectScale;
+-                velocity.y = Random.Range(1.2f, 2.8f) * effectScale;
+-
+-                Color moteColor = Color.Lerp(primaryColor, accentColor, Random.Range(0.25f, 0.85f));
+-                ParticleSystem.EmitParams parameters = new ParticleSystem.EmitParams
++                sourceFlash.transform.rotation = rotation;
++            }
++            if (targetFlash != null)
++            {
++                targetFlash.transform.rotation = rotation;
++            }
++            for (int i = 0; i < sparks.Length; i++)
++            {
++                if (sparks[i] != null)
+                 {
+-                    position = worldPosition
+-                        + radial * Random.Range(0.04f, 0.22f) * effectScale,
+-                    velocity = velocity,
+-                    startColor = moteColor,
+-                    startLifetime = Random.Range(0.38f, 0.72f),
+-                    startSize = Random.Range(0.055f, 0.15f) * effectScale,
+-                    rotation = Random.Range(0f, 360f)
+-                };
+-                motes.Emit(parameters, 1);
++                    sparks[i].transform.rotation = rotation;
++                }
+             }
+         }
+ 
+         private void EnsureComponents()
+         {
+-            if (backRing == null)
+-            {
+-                backRing = transform.Find("BackRing")?.GetComponent<SpriteRenderer>();
+-            }
+-            if (frontRing == null)
++            if (trail == null)
+             {
+-                frontRing = transform.Find("FrontRing")?.GetComponent<SpriteRenderer>();
++                trail = transform.Find("AbsorbTrail")?.GetComponent<LineRenderer>();
+             }
+-            if (beam == null)
++            if (sourceFlash == null)
+             {
+-                beam = transform.Find("Beam")?.GetComponent<SpriteRenderer>();
++                sourceFlash = transform.Find("PickupSpark")?.GetComponent<SpriteRenderer>();
+             }
+-            if (glint == null)
++            if (targetFlash == null)
+             {
+-                glint = transform.Find("Glint")?.GetComponent<SpriteRenderer>();
+-            }
+-            if (motes == null)
+-            {
+-                motes = transform.Find("Motes")?.GetComponent<ParticleSystem>();
++                targetFlash = transform.Find("CollectorSpark")?.GetComponent<SpriteRenderer>();
+             }
+             if (autoReturn == null)
+             {
+                 autoReturn = RuntimePool.EnsureAutoReturn(gameObject);
+             }
++            for (int i = 0; i < SparkCount; i++)
++            {
++                if (sparks[i] == null)
++                {
++                    sparks[i] = transform.Find($"AbsorbSpark{i + 1}")?.GetComponent<SpriteRenderer>();
++                }
++            }
++        }
++
++        private static LineRenderer CreateTrail(Transform parent)
++        {
++            GameObject trailObject = new GameObject("AbsorbTrail");
++            trailObject.transform.SetParent(parent, false);
++            LineRenderer renderer = trailObject.AddComponent<LineRenderer>();
++            renderer.useWorldSpace = true;
++            renderer.loop = false;
++            renderer.positionCount = 7;
++            renderer.numCornerVertices = 2;
++            renderer.numCapVertices = 2;
++            renderer.textureMode = LineTextureMode.Stretch;
++            renderer.sortingOrder = TrailSortingOrder;
++            renderer.sharedMaterial = CombatVfxResources.GetLineMaterial();
++            renderer.enabled = false;
++            return renderer;
+         }
+ 
+         private static SpriteRenderer CreateSpriteRenderer(
+@@ -249,7 +297,6 @@ namespace Necrocis
+         {
+             GameObject spriteObject = new GameObject(objectName);
+             spriteObject.transform.SetParent(parent, false);
+-
+             SpriteRenderer renderer = spriteObject.AddComponent<SpriteRenderer>();
+             renderer.sprite = sprite;
+             renderer.sortingOrder = sortingOrder;
+@@ -257,68 +304,17 @@ namespace Necrocis
+             return renderer;
+         }
+ 
+-        private static ParticleSystem CreateMoteSystem(Transform parent)
+-        {
+-            GameObject particleObject = new GameObject("Motes");
+-            particleObject.transform.SetParent(parent, false);
+-
+-            ParticleSystem particleSystem = particleObject.AddComponent<ParticleSystem>();
+-            ParticleSystem.MainModule main = particleSystem.main;
+-            main.playOnAwake = false;
+-            main.loop = false;
+-            main.simulationSpace = ParticleSystemSimulationSpace.World;
+-            main.maxParticles = 32;
+-            main.startSpeed = 0f;
+-            main.startLifetime = 0.6f;
+-            main.startSize = 0.1f;
+-            main.gravityModifier = -0.08f;
+-
+-            ParticleSystem.EmissionModule emission = particleSystem.emission;
+-            emission.enabled = false;
+-
+-            ParticleSystem.SizeOverLifetimeModule sizeOverLifetime = particleSystem.sizeOverLifetime;
+-            sizeOverLifetime.enabled = true;
+-            sizeOverLifetime.size = new ParticleSystem.MinMaxCurve(
+-                1f,
+-                new AnimationCurve(
+-                    new Keyframe(0f, 0.25f),
+-                    new Keyframe(0.18f, 1f),
+-                    new Keyframe(0.78f, 0.7f),
+-                    new Keyframe(1f, 0f)));
+-
+-            ParticleSystem.ColorOverLifetimeModule colorOverLifetime = particleSystem.colorOverLifetime;
+-            colorOverLifetime.enabled = true;
+-            Gradient gradient = new Gradient();
+-            gradient.SetKeys(
+-                new[]
+-                {
+-                    new GradientColorKey(Color.white, 0f),
+-                    new GradientColorKey(Color.white, 1f)
+-                },
+-                new[]
+-                {
+-                    new GradientAlphaKey(0f, 0f),
+-                    new GradientAlphaKey(1f, 0.12f),
+-                    new GradientAlphaKey(0f, 1f)
+-                });
+-            colorOverLifetime.color = gradient;
+-
+-            ParticleSystemRenderer renderer = particleObject.GetComponent<ParticleSystemRenderer>();
+-            renderer.renderMode = ParticleSystemRenderMode.Billboard;
+-            renderer.alignment = ParticleSystemRenderSpace.View;
+-            renderer.sortingOrder = ParticleSortingOrder;
+-            renderer.sharedMaterial = CombatVfxResources.GetParticleMaterial();
+-
+-            particleSystem.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+-            return particleSystem;
+-        }
+-
+         private static Quaternion GetCameraRotation()
+         {
+             Camera camera = DontStarveCamera.GetActiveCamera();
+             return camera != null ? camera.transform.rotation : Quaternion.Euler(45f, 0f, 0f);
+         }
+ 
++        private static float Smooth01(float t)
++        {
++            return t * t * (3f - 2f * t);
++        }
++
+         private static Color WithAlpha(Color color, float alpha)
+         {
+             color.a = Mathf.Clamp01(alpha);
+diff --git a/Assets/_Project/Scripts/Gameplay/Effects/JobChangeVfx.cs b/Assets/_Project/Scripts/Gameplay/Effects/JobChangeVfx.cs
+index 5f1fb246..f5dc0a14 100644
+--- a/Assets/_Project/Scripts/Gameplay/Effects/JobChangeVfx.cs
++++ b/Assets/_Project/Scripts/Gameplay/Effects/JobChangeVfx.cs
+@@ -5,29 +5,20 @@ namespace Necrocis
+     [DisallowMultipleComponent]
+     internal sealed class JobChangeVfx : MonoBehaviour
+     {
+-        private const int AuraSortingOrder = 5330;
+-        private const int RingSortingOrder = 5340;
+-        private const int ShardSortingOrder = 5350;
+-        private const int CoreSortingOrder = 5370;
++        private const int SymbolSortingOrder = 5350;
+         private const int ParticleSortingOrder = 5380;
+-        private const int RingCount = 2;
+-        private const int ShardCount = 8;
++        private const int SymbolCount = 8;
+ 
+-        private readonly SpriteRenderer[] rings = new SpriteRenderer[RingCount];
+-        private readonly SpriteRenderer[] shards = new SpriteRenderer[ShardCount];
++        private readonly SpriteRenderer[] symbols = new SpriteRenderer[SymbolCount];
+ 
+-        private SpriteRenderer groundAura;
+-        private SpriteRenderer core;
+-        private ParticleSystem motes;
++        private ParticleSystem particles;
+         private RuntimePoolAutoReturn autoReturn;
+-
+         private Transform followTarget;
+         private Vector3 followOffset;
+         private Vector3 centerOffset;
+         private Color primaryColor;
+         private Color accentColor;
+-        private float spinSpeed;
+-        private float shardLength;
++        private JobType currentJob;
+         private float duration;
+         private float elapsed;
+         private float effectScale;
+@@ -38,36 +29,16 @@ namespace Necrocis
+             root.SetActive(false);
+ 
+             JobChangeVfx effect = root.AddComponent<JobChangeVfx>();
+-            effect.groundAura = CreateSpriteRenderer(
+-                root.transform,
+-                "GroundAura",
+-                CombatVfxResources.GetSoftCircleSprite(),
+-                AuraSortingOrder);
+-
+-            for (int i = 0; i < RingCount; i++)
+-            {
+-                effect.rings[i] = CreateSpriteRenderer(
+-                    root.transform,
+-                    $"JobRing{i + 1}",
+-                    CombatVfxResources.GetRingSprite(),
+-                    RingSortingOrder + i);
+-            }
+-
+-            for (int i = 0; i < ShardCount; i++)
++            for (int i = 0; i < SymbolCount; i++)
+             {
+-                effect.shards[i] = CreateSpriteRenderer(
++                effect.symbols[i] = CreateSpriteRenderer(
+                     root.transform,
+-                    $"RisingShard{i + 1}",
+-                    CombatVfxResources.GetSoftCircleSprite(),
+-                    ShardSortingOrder + i);
++                    $"JobSymbol{i + 1}",
++                    CombatVfxResources.GetStarSprite(),
++                    SymbolSortingOrder + i);
+             }
+ 
+-            effect.core = CreateSpriteRenderer(
+-                root.transform,
+-                "TransformationFlash",
+-                CombatVfxResources.GetSoftCircleSprite(),
+-                CoreSortingOrder);
+-            effect.motes = CreateMoteSystem(root.transform);
++            effect.particles = CreateParticleSystem(root.transform);
+             effect.autoReturn = RuntimePool.EnsureAutoReturn(root);
+             return root;
+         }
+@@ -86,65 +57,19 @@ namespace Necrocis
+             followTarget = target;
+             followOffset = target != null ? groundPosition - target.position : Vector3.zero;
+             centerOffset = center - groundPosition;
++            currentJob = job;
+             primaryColor = primary;
+             accentColor = accent;
+-            ConfigureJobMotion(job);
++            effectScale = Mathf.Clamp(scale, 0.65f, 1.55f);
++            duration = job == JobType.Mage ? 1.35f : job == JobType.Warrior ? 0.88f : 1.02f;
++            elapsed = 0f;
+ 
+             transform.SetParent(null, false);
+             transform.position = groundPosition;
+             transform.rotation = Quaternion.identity;
+ 
+-            duration = 1.32f;
+-            elapsed = 0f;
+-            effectScale = Mathf.Clamp(scale, 0.65f, 1.55f);
+-
+-            groundAura.enabled = true;
+-            groundAura.transform.localPosition = Vector3.up * 0.018f;
+-            groundAura.transform.localScale = Vector3.one * effectScale * 0.18f;
+-            groundAura.color = WithAlpha(primaryColor, 0f);
+-
+-            for (int i = 0; i < rings.Length; i++)
+-            {
+-                SpriteRenderer ring = rings[i];
+-                if (ring == null)
+-                {
+-                    continue;
+-                }
+-
+-                ring.enabled = true;
+-                ring.transform.localPosition = Vector3.up * (0.026f + i * 0.014f);
+-                ring.transform.localScale = Vector3.one * effectScale * 0.1f;
+-                ring.color = WithAlpha(
+-                    Color.Lerp(primaryColor, accentColor, i * 0.65f),
+-                    0f);
+-            }
+-
+-            for (int i = 0; i < shards.Length; i++)
+-            {
+-                SpriteRenderer shard = shards[i];
+-                if (shard == null)
+-                {
+-                    continue;
+-                }
+-
+-                shard.enabled = true;
+-                shard.transform.localPosition = centerOffset;
+-                shard.transform.localScale = new Vector3(
+-                    effectScale * 0.08f,
+-                    effectScale * shardLength,
+-                    1f);
+-                shard.color = WithAlpha(
+-                    Color.Lerp(primaryColor, accentColor, i / (ShardCount - 1f)),
+-                    0f);
+-            }
+-
+-            core.enabled = true;
+-            core.transform.localPosition = centerOffset;
+-            core.transform.localScale = Vector3.one * effectScale * 0.16f;
+-            core.color = WithAlpha(accentColor, 0f);
+-
+-            ApplyElementOrientations();
+-            EmitMotes(groundPosition, job);
++            ConfigureSymbols(job);
++            EmitJobParticles(groundPosition, job);
+             autoReturn.Schedule(duration);
+             enabled = true;
+         }
+@@ -153,235 +78,274 @@ namespace Necrocis
+         {
+             elapsed += Time.unscaledDeltaTime;
+             float t = Mathf.Clamp01(elapsed / duration);
+-            float appear = Mathf.Clamp01(t / 0.12f);
+-            float fade = Mathf.Clamp01((1f - t) / 0.28f);
+-            float envelope = appear * fade;
+-            float expand = 1f - Mathf.Pow(1f - t, 3f);
+ 
+             if (followTarget != null)
+             {
+                 transform.position = followTarget.position + followOffset;
+             }
+             transform.rotation = Quaternion.identity;
+-            ApplyElementOrientations();
+-
+-            UpdateGroundAura(t, envelope, expand);
+-            UpdateRings(t);
+-            UpdateShards(t, envelope, expand);
+-            UpdateCore(t, envelope);
+ 
+-            if (t >= 1f)
++            switch (currentJob)
+             {
+-                RuntimePool.Release(gameObject);
++                case JobType.Warrior:
++                    UpdateWarrior(t);
++                    break;
++                case JobType.Mage:
++                    UpdateMage(t);
++                    break;
++                case JobType.Archer:
++                    UpdateArcher(t);
++                    break;
+             }
+-        }
+ 
+-        private void UpdateGroundAura(float t, float envelope, float expand)
+-        {
+-            if (groundAura == null)
++            if (t >= 1f)
+             {
+-                return;
++                RuntimePool.Release(gameObject);
+             }
+-
+-            float size = Mathf.Lerp(0.18f, 0.68f, expand);
+-            groundAura.transform.localScale = Vector3.one * effectScale * size;
+-            groundAura.color = WithAlpha(primaryColor, envelope * (1f - t) * 0.22f);
+         }
+ 
+-        private void UpdateRings(float t)
++        private void ConfigureSymbols(JobType job)
+         {
+-            for (int i = 0; i < rings.Length; i++)
++            for (int i = 0; i < symbols.Length; i++)
+             {
+-                SpriteRenderer ring = rings[i];
+-                if (ring == null)
++                SpriteRenderer symbol = symbols[i];
++                if (symbol == null)
+                 {
+                     continue;
+                 }
+ 
+-                float delay = i * 0.16f;
+-                float ringT = Mathf.Clamp01((t - delay) / Mathf.Max(0.01f, 0.82f - delay));
+-                float ringExpand = 1f - Mathf.Pow(1f - ringT, 3f);
+-                float ringFade = Mathf.Sin(ringT * Mathf.PI);
+-                float size = Mathf.Lerp(0.1f, 0.74f - i * 0.08f, ringExpand);
++                symbol.enabled = false;
++                symbol.transform.localPosition = centerOffset;
++                symbol.transform.localScale = Vector3.one * 0.02f;
++                symbol.transform.rotation = GetCameraRotation();
++                symbol.color = WithAlpha(primaryColor, 0f);
++            }
+ 
+-                ring.transform.localScale = Vector3.one * effectScale * size;
+-                Color ringColor = Color.Lerp(primaryColor, accentColor, i * 0.65f);
+-                ring.color = WithAlpha(ringColor, ringFade * (0.88f - i * 0.12f));
++            if (job == JobType.Warrior)
++            {
++                EnableSymbol(0, CombatVfxResources.GetSlashSprite());
++                EnableSymbol(1, CombatVfxResources.GetSlashSprite());
++                EnableSymbol(2, CombatVfxResources.GetStarSprite());
++            }
++            else if (job == JobType.Mage)
++            {
++                EnableSymbol(0, CombatVfxResources.GetRuneSprite());
++                EnableSymbol(1, CombatVfxResources.GetRuneSprite());
++                for (int i = 2; i < 6; i++)
++                {
++                    EnableSymbol(i, CombatVfxResources.GetStarSprite());
++                }
++            }
++            else if (job == JobType.Archer)
++            {
++                for (int i = 0; i < 7; i++)
++                {
++                    EnableSymbol(i, CombatVfxResources.GetArrowSprite());
++                }
+             }
+         }
+ 
+-        private void UpdateShards(float t, float envelope, float expand)
++        private void UpdateWarrior(float t)
+         {
+-            float angleOffset = Time.unscaledTime * spinSpeed;
+-            float radius = effectScale * Mathf.Lerp(0.46f, 0.2f, expand);
+-
+-            for (int i = 0; i < shards.Length; i++)
++            Quaternion cameraRotation = GetCameraRotation();
++            for (int i = 0; i < 2; i++)
+             {
+-                SpriteRenderer shard = shards[i];
+-                if (shard == null)
++                SpriteRenderer slash = symbols[i];
++                if (slash == null)
+                 {
+                     continue;
+                 }
+ 
+-                float delay = i * 0.025f;
+-                float shardT = Mathf.Clamp01((t - delay) / Mathf.Max(0.01f, 0.88f - delay));
+-                float angle = angleOffset + i * (360f / ShardCount);
+-                float radians = angle * Mathf.Deg2Rad;
+-                float rise = centerOffset.y
+-                    + Mathf.Lerp(-0.5f, 1.0f, shardT) * effectScale;
+-
+-                shard.transform.localPosition = new Vector3(
+-                    Mathf.Cos(radians) * radius,
+-                    rise,
+-                    Mathf.Sin(radians) * radius);
+-
+-                float shardPulse = Mathf.Sin(shardT * Mathf.PI);
+-                shard.transform.localScale = new Vector3(
+-                    effectScale * Mathf.Lerp(0.045f, 0.095f, shardPulse),
+-                    effectScale * shardLength * Mathf.Lerp(0.55f, 1f, shardPulse),
++                float delay = i * 0.13f;
++                float slashT = Mathf.Clamp01((t - delay) / 0.55f);
++                float sweep = 1f - Mathf.Pow(1f - slashT, 3f);
++                float alpha = Mathf.Sin(slashT * Mathf.PI);
++                float side = i == 0 ? -1f : 1f;
++                slash.transform.localPosition = centerOffset
++                    + GetCameraRight() * side * effectScale * Mathf.Lerp(0.5f, -0.1f, sweep)
++                    + Vector3.up * effectScale * Mathf.Lerp(-0.28f, 0.32f, sweep);
++                slash.transform.localScale = new Vector3(
++                    effectScale * Mathf.Lerp(0.4f, 1.15f, sweep),
++                    effectScale * Mathf.Lerp(0.3f, 0.82f, sweep),
+                     1f);
+-                Color shardColor = Color.Lerp(primaryColor, accentColor, (i % 3) * 0.35f);
+-                shard.color = WithAlpha(shardColor, envelope * shardPulse * 0.9f);
+-            }
+-        }
+-
+-        private void UpdateCore(float t, float envelope)
+-        {
+-            if (core == null)
+-            {
+-                return;
++                slash.transform.rotation = cameraRotation
++                    * Quaternion.Euler(0f, 0f, i == 0 ? -24f : 114f);
++                slash.color = WithAlpha(i == 0 ? primaryColor : accentColor, alpha);
+             }
+ 
+-            float pulse = Mathf.Sin(Mathf.Clamp01(t * 1.55f) * Mathf.PI);
+-            core.transform.localScale = Vector3.one
+-                * effectScale
+-                * Mathf.Lerp(0.16f, 0.82f, pulse);
+-            core.color = WithAlpha(accentColor, pulse * envelope * 0.92f);
+-        }
+-
+-        private void ConfigureJobMotion(JobType job)
+-        {
+-            switch (job)
++            SpriteRenderer impact = symbols[2];
++            if (impact != null)
+             {
+-                case JobType.Warrior:
+-                    spinSpeed = 72f;
+-                    shardLength = 0.38f;
+-                    break;
+-                case JobType.Mage:
+-                    spinSpeed = -185f;
+-                    shardLength = 0.5f;
+-                    break;
+-                case JobType.Archer:
+-                    spinSpeed = 132f;
+-                    shardLength = 0.44f;
+-                    break;
+-                default:
+-                    spinSpeed = 100f;
+-                    shardLength = 0.42f;
+-                    break;
++                float impactT = Mathf.Clamp01((t - 0.24f) / 0.5f);
++                float pulse = Mathf.Sin(impactT * Mathf.PI);
++                impact.transform.localPosition = centerOffset;
++                impact.transform.localScale = Vector3.one
++                    * effectScale
++                    * Mathf.Lerp(0.05f, 0.72f, pulse);
++                impact.transform.rotation = cameraRotation
++                    * Quaternion.Euler(0f, 0f, impactT * 110f);
++                impact.color = WithAlpha(accentColor, pulse * 0.9f);
+             }
+         }
+ 
+-        private void ApplyElementOrientations()
++        private void UpdateMage(float t)
+         {
+-            Quaternion billboardRotation = GetCameraRotation();
+-            Quaternion groundRotation = Quaternion.Euler(90f, 0f, 0f);
++            Quaternion cameraRotation = GetCameraRotation();
++            float appear = Mathf.Clamp01(t / 0.16f);
++            float fade = Mathf.Clamp01((1f - t) / 0.24f);
++            float envelope = appear * fade;
+ 
+-            if (groundAura != null)
++            for (int i = 0; i < 2; i++)
+             {
+-                groundAura.transform.rotation = groundRotation;
+-            }
+-            if (core != null)
+-            {
+-                core.transform.rotation = billboardRotation;
++                SpriteRenderer rune = symbols[i];
++                if (rune == null)
++                {
++                    continue;
++                }
++
++                float direction = i == 0 ? 1f : -1f;
++                float size = i == 0
++                    ? Mathf.Lerp(0.18f, 1.02f, Mathf.SmoothStep(0f, 1f, t))
++                    : Mathf.Lerp(0.12f, 0.66f, Mathf.SmoothStep(0f, 1f, t));
++                rune.transform.localPosition = centerOffset
++                    + Vector3.up * effectScale * (i == 0 ? 0.05f : 0.18f);
++                rune.transform.localScale = Vector3.one * effectScale * size;
++                rune.transform.rotation = cameraRotation
++                    * Quaternion.Euler(0f, 0f, direction * t * (i == 0 ? 210f : 320f));
++                rune.color = WithAlpha(i == 0 ? primaryColor : accentColor, envelope * (i == 0 ? 0.82f : 0.62f));
+             }
+ 
+-            for (int i = 0; i < rings.Length; i++)
++            for (int i = 2; i < 6; i++)
+             {
+-                if (rings[i] != null)
++                SpriteRenderer star = symbols[i];
++                if (star == null)
+                 {
+-                    rings[i].transform.rotation = groundRotation;
++                    continue;
+                 }
++
++                float angle = t * -260f + (i - 2) * 90f;
++                float radians = angle * Mathf.Deg2Rad;
++                float radius = effectScale * Mathf.Lerp(0.22f, 0.68f, Mathf.Sin(t * Mathf.PI));
++                star.transform.localPosition = centerOffset
++                    + GetCameraRight() * Mathf.Cos(radians) * radius
++                    + Vector3.up * (Mathf.Sin(radians) * radius + effectScale * 0.15f);
++                star.transform.localScale = Vector3.one
++                    * effectScale
++                    * (0.1f + Mathf.Sin(t * Mathf.PI) * 0.11f);
++                star.transform.rotation = cameraRotation
++                    * Quaternion.Euler(0f, 0f, -angle * 0.6f);
++                star.color = WithAlpha(Color.Lerp(primaryColor, accentColor, (i - 2) / 3f), envelope);
+             }
++        }
+ 
+-            for (int i = 0; i < shards.Length; i++)
++        private void UpdateArcher(float t)
++        {
++            Quaternion cameraRotation = GetCameraRotation();
++            Vector3 cameraRight = GetCameraRight();
++            for (int i = 0; i < 7; i++)
+             {
+-                if (shards[i] != null)
++                SpriteRenderer arrow = symbols[i];
++                if (arrow == null)
+                 {
+-                    shards[i].transform.rotation = billboardRotation;
++                    continue;
+                 }
++
++                float delay = i * 0.025f;
++                float arrowT = Mathf.Clamp01((t - delay) / 0.76f);
++                float launch = 1f - Mathf.Pow(1f - arrowT, 3f);
++                float alpha = Mathf.Sin(arrowT * Mathf.PI);
++                float angle = Mathf.Lerp(-58f, 58f, i / 6f);
++                float radians = angle * Mathf.Deg2Rad;
++                Vector3 direction = Vector3.up * Mathf.Cos(radians)
++                    + cameraRight * Mathf.Sin(radians);
++                arrow.transform.localPosition = centerOffset
++                    - Vector3.up * effectScale * 0.22f
++                    + direction * effectScale * Mathf.Lerp(0.05f, 1.3f, launch);
++                arrow.transform.localScale = new Vector3(
++                    effectScale * 0.22f,
++                    effectScale * Mathf.Lerp(0.35f, 0.62f, alpha),
++                    1f);
++                arrow.transform.rotation = cameraRotation
++                    * Quaternion.Euler(0f, 0f, -angle);
++                arrow.color = WithAlpha(Color.Lerp(primaryColor, accentColor, i / 6f), alpha * 0.94f);
+             }
+         }
+ 
+-        private void EmitMotes(Vector3 groundPosition, JobType job)
++        private void EmitJobParticles(Vector3 groundPosition, JobType job)
+         {
+-            if (motes == null)
++            if (particles == null)
+             {
+                 return;
+             }
+ 
+-            motes.Clear(true);
+-            motes.Play(true);
+-
+-            int count = job == JobType.Mage ? 38 : 32;
++            particles.Clear(true);
++            particles.Play(true);
++            int count = job == JobType.Mage ? 18 : 24;
+             for (int i = 0; i < count; i++)
+             {
+-                Vector3 radial = Quaternion.AngleAxis(Random.Range(0f, 360f), Vector3.up)
+-                    * Vector3.forward;
+-                float outwardSpeed = job == JobType.Warrior
+-                    ? Random.Range(0.55f, 1.35f)
+-                    : Random.Range(0.25f, 0.85f);
+-                Vector3 velocity = radial * outwardSpeed * effectScale;
+-                velocity.y = Random.Range(1.5f, 3.8f) * effectScale;
+-
+-                Color moteColor = Color.Lerp(primaryColor, accentColor, Random.Range(0.15f, 0.9f));
++                Vector3 velocity;
++                Vector3 spawnPosition;
++                if (job == JobType.Warrior)
++                {
++                    Vector3 radial = Quaternion.AngleAxis(Random.Range(0f, 360f), Vector3.up) * Vector3.forward;
++                    velocity = radial * Random.Range(1.6f, 3.2f) * effectScale
++                        + Vector3.up * Random.Range(0.35f, 1.2f) * effectScale;
++                    spawnPosition = groundPosition + centerOffset + radial * Random.Range(0.02f, 0.2f);
++                }
++                else if (job == JobType.Mage)
++                {
++                    Vector3 radial = Quaternion.AngleAxis(Random.Range(0f, 360f), Vector3.up) * Vector3.forward;
++                    velocity = radial * Random.Range(0.15f, 0.55f) * effectScale
++                        + Vector3.up * Random.Range(0.6f, 1.5f) * effectScale;
++                    spawnPosition = groundPosition + centerOffset + radial * Random.Range(0.25f, 0.62f) * effectScale;
++                }
++                else
++                {
++                    float angle = Random.Range(-55f, 55f) * Mathf.Deg2Rad;
++                    velocity = (Vector3.up * Mathf.Cos(angle) + GetCameraRight() * Mathf.Sin(angle))
++                        * Random.Range(1.5f, 3.1f) * effectScale;
++                    spawnPosition = groundPosition + centerOffset - Vector3.up * effectScale * 0.2f;
++                }
++
+                 ParticleSystem.EmitParams parameters = new ParticleSystem.EmitParams
+                 {
+-                    position = groundPosition
+-                        + radial * Random.Range(0.08f, 0.42f) * effectScale
+-                        + Vector3.up * Random.Range(0.04f, 0.3f),
++                    position = spawnPosition,
+                     velocity = velocity,
+-                    startColor = moteColor,
+-                    startLifetime = Random.Range(0.65f, 1.15f),
+-                    startSize = Random.Range(0.065f, 0.17f) * effectScale,
++                    startColor = Color.Lerp(primaryColor, accentColor, Random.Range(0.12f, 0.9f)),
++                    startLifetime = Random.Range(0.42f, 0.92f),
++                    startSize = Random.Range(0.045f, 0.13f) * effectScale,
+                     rotation = Random.Range(0f, 360f)
+                 };
+-                motes.Emit(parameters, 1);
++                particles.Emit(parameters, 1);
+             }
+         }
+ 
+-        private void EnsureComponents()
++        private void EnableSymbol(int index, Sprite sprite)
+         {
+-            if (groundAura == null)
+-            {
+-                groundAura = transform.Find("GroundAura")?.GetComponent<SpriteRenderer>();
+-            }
+-            if (core == null)
++            if (index < 0 || index >= symbols.Length || symbols[index] == null)
+             {
+-                core = transform.Find("TransformationFlash")?.GetComponent<SpriteRenderer>();
++                return;
+             }
+-            if (motes == null)
++
++            symbols[index].sprite = sprite;
++            symbols[index].enabled = true;
++        }
++
++        private void EnsureComponents()
++        {
++            if (particles == null)
+             {
+-                motes = transform.Find("Motes")?.GetComponent<ParticleSystem>();
++                particles = transform.Find("JobParticles")?.GetComponent<ParticleSystem>();
+             }
+             if (autoReturn == null)
+             {
+                 autoReturn = RuntimePool.EnsureAutoReturn(gameObject);
+             }
+-
+-            for (int i = 0; i < RingCount; i++)
++            for (int i = 0; i < SymbolCount; i++)
+             {
+-                if (rings[i] == null)
++                if (symbols[i] == null)
+                 {
+-                    rings[i] = transform.Find($"JobRing{i + 1}")?.GetComponent<SpriteRenderer>();
+-                }
+-            }
+-
+-            for (int i = 0; i < ShardCount; i++)
+-            {
+-                if (shards[i] == null)
+-                {
+-                    shards[i] = transform.Find($"RisingShard{i + 1}")?.GetComponent<SpriteRenderer>();
++                    symbols[i] = transform.Find($"JobSymbol{i + 1}")?.GetComponent<SpriteRenderer>();
+                 }
+             }
+         }
+@@ -394,7 +358,6 @@ namespace Necrocis
+         {
+             GameObject spriteObject = new GameObject(objectName);
+             spriteObject.transform.SetParent(parent, false);
+-
+             SpriteRenderer renderer = spriteObject.AddComponent<SpriteRenderer>();
+             renderer.sprite = sprite;
+             renderer.sortingOrder = sortingOrder;
+@@ -402,58 +365,40 @@ namespace Necrocis
+             return renderer;
+         }
+ 
+-        private static ParticleSystem CreateMoteSystem(Transform parent)
++        private static ParticleSystem CreateParticleSystem(Transform parent)
+         {
+-            GameObject particleObject = new GameObject("Motes");
++            GameObject particleObject = new GameObject("JobParticles");
+             particleObject.transform.SetParent(parent, false);
+-
+             ParticleSystem particleSystem = particleObject.AddComponent<ParticleSystem>();
+             ParticleSystem.MainModule main = particleSystem.main;
+             main.playOnAwake = false;
+             main.loop = false;
+             main.simulationSpace = ParticleSystemSimulationSpace.World;
+-            main.maxParticles = 56;
++            main.maxParticles = 40;
+             main.startSpeed = 0f;
+-            main.startLifetime = 0.9f;
+-            main.startSize = 0.12f;
+-            main.gravityModifier = -0.1f;
++            main.startLifetime = 0.7f;
++            main.startSize = 0.1f;
++            main.gravityModifier = 0f;
+ 
+             ParticleSystem.EmissionModule emission = particleSystem.emission;
+             emission.enabled = false;
+-
+-            ParticleSystem.SizeOverLifetimeModule sizeOverLifetime = particleSystem.sizeOverLifetime;
+-            sizeOverLifetime.enabled = true;
+-            sizeOverLifetime.size = new ParticleSystem.MinMaxCurve(
++            ParticleSystem.SizeOverLifetimeModule size = particleSystem.sizeOverLifetime;
++            size.enabled = true;
++            size.size = new ParticleSystem.MinMaxCurve(
+                 1f,
+                 new AnimationCurve(
+                     new Keyframe(0f, 0f),
+                     new Keyframe(0.12f, 1f),
+-                    new Keyframe(0.74f, 0.72f),
++                    new Keyframe(0.72f, 0.72f),
+                     new Keyframe(1f, 0f)));
+ 
+-            ParticleSystem.ColorOverLifetimeModule colorOverLifetime = particleSystem.colorOverLifetime;
+-            colorOverLifetime.enabled = true;
+-            Gradient gradient = new Gradient();
+-            gradient.SetKeys(
+-                new[]
+-                {
+-                    new GradientColorKey(Color.white, 0f),
+-                    new GradientColorKey(Color.white, 1f)
+-                },
+-                new[]
+-                {
+-                    new GradientAlphaKey(0f, 0f),
+-                    new GradientAlphaKey(1f, 0.1f),
+-                    new GradientAlphaKey(0f, 1f)
+-                });
+-            colorOverLifetime.color = gradient;
+-
+             ParticleSystemRenderer renderer = particleObject.GetComponent<ParticleSystemRenderer>();
+-            renderer.renderMode = ParticleSystemRenderMode.Billboard;
+-            renderer.alignment = ParticleSystemRenderSpace.View;
++            renderer.renderMode = ParticleSystemRenderMode.Stretch;
++            renderer.alignment = ParticleSystemRenderSpace.Velocity;
++            renderer.lengthScale = 1.6f;
++            renderer.velocityScale = 0.18f;
+             renderer.sortingOrder = ParticleSortingOrder;
+             renderer.sharedMaterial = CombatVfxResources.GetParticleMaterial();
+-
+             particleSystem.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+             return particleSystem;
+         }
+@@ -464,6 +409,12 @@ namespace Necrocis
+             return camera != null ? camera.transform.rotation : Quaternion.Euler(45f, 0f, 0f);
+         }
+ 
++        private static Vector3 GetCameraRight()
++        {
++            Camera camera = DontStarveCamera.GetActiveCamera();
++            return camera != null ? camera.transform.right : Vector3.right;
++        }
++
+         private static Color WithAlpha(Color color, float alpha)
+         {
+             color.a = Mathf.Clamp01(alpha);
+diff --git a/Assets/_Project/Scripts/Gameplay/Effects/LevelUpVfx.cs b/Assets/_Project/Scripts/Gameplay/Effects/LevelUpVfx.cs
+index fcad4faa..30db3289 100644
+--- a/Assets/_Project/Scripts/Gameplay/Effects/LevelUpVfx.cs
++++ b/Assets/_Project/Scripts/Gameplay/Effects/LevelUpVfx.cs
+@@ -5,22 +5,19 @@ namespace Necrocis
+     [DisallowMultipleComponent]
+     internal sealed class LevelUpVfx : MonoBehaviour
+     {
+-        private const int BeamSortingOrder = 5280;
+-        private const int RingSortingOrder = 5290;
+-        private const int OrbiterSortingOrder = 5300;
+-        private const int CoreSortingOrder = 5310;
++        private const int ShaftSortingOrder = 5280;
++        private const int ChevronSortingOrder = 5290;
++        private const int CrownSortingOrder = 5310;
+         private const int ParticleSortingOrder = 5320;
+-        private const int RingCount = 3;
+-        private const int OrbiterCount = 6;
++        private const int ShaftCount = 2;
++        private const int ChevronCount = 4;
+ 
+-        private readonly SpriteRenderer[] rings = new SpriteRenderer[RingCount];
+-        private readonly SpriteRenderer[] orbiters = new SpriteRenderer[OrbiterCount];
++        private readonly SpriteRenderer[] shafts = new SpriteRenderer[ShaftCount];
++        private readonly SpriteRenderer[] chevrons = new SpriteRenderer[ChevronCount];
+ 
+-        private SpriteRenderer beam;
+-        private SpriteRenderer core;
++        private SpriteRenderer crown;
+         private ParticleSystem motes;
+         private RuntimePoolAutoReturn autoReturn;
+-
+         private Transform followTarget;
+         private Vector3 followOffset;
+         private Vector3 centerOffset;
+@@ -28,9 +25,9 @@ namespace Necrocis
+         private float elapsed;
+         private float effectScale;
+ 
+-        private readonly Color energyColor = new Color(0.95f, 0.08f, 0.32f, 0.95f);
+-        private readonly Color lifeColor = new Color(1f, 0.48f, 0.12f, 0.95f);
+-        private readonly Color highlightColor = new Color(1f, 0.94f, 0.7f, 1f);
++        private readonly Color energyColor = new Color(0.96f, 0.08f, 0.3f, 0.95f);
++        private readonly Color ascentColor = new Color(1f, 0.48f, 0.1f, 0.98f);
++        private readonly Color highlightColor = new Color(1f, 0.96f, 0.68f, 1f);
+ 
+         public static GameObject CreateObject()
+         {
+@@ -38,35 +35,29 @@ namespace Necrocis
+             root.SetActive(false);
+ 
+             LevelUpVfx effect = root.AddComponent<LevelUpVfx>();
+-            effect.beam = CreateSpriteRenderer(
+-                root.transform,
+-                "AscensionBeam",
+-                CombatVfxResources.GetSoftCircleSprite(),
+-                BeamSortingOrder);
+-
+-            for (int i = 0; i < RingCount; i++)
++            for (int i = 0; i < ShaftCount; i++)
+             {
+-                effect.rings[i] = CreateSpriteRenderer(
++                effect.shafts[i] = CreateSpriteRenderer(
+                     root.transform,
+-                    $"PulseRing{i + 1}",
+-                    CombatVfxResources.GetRingSprite(),
+-                    RingSortingOrder + i);
++                    $"LightShaft{i + 1}",
++                    CombatVfxResources.GetSoftCircleSprite(),
++                    ShaftSortingOrder + i);
+             }
+ 
+-            for (int i = 0; i < OrbiterCount; i++)
++            for (int i = 0; i < ChevronCount; i++)
+             {
+-                effect.orbiters[i] = CreateSpriteRenderer(
++                effect.chevrons[i] = CreateSpriteRenderer(
+                     root.transform,
+-                    $"LifeMote{i + 1}",
+-                    CombatVfxResources.GetSoftCircleSprite(),
+-                    OrbiterSortingOrder + i);
++                    $"AscendMark{i + 1}",
++                    CombatVfxResources.GetChevronSprite(),
++                    ChevronSortingOrder + i);
+             }
+ 
+-            effect.core = CreateSpriteRenderer(
++            effect.crown = CreateSpriteRenderer(
+                 root.transform,
+-                "CoreFlash",
+-                CombatVfxResources.GetSoftCircleSprite(),
+-                CoreSortingOrder);
++                "LevelCrown",
++                CombatVfxResources.GetStarSprite(),
++                CrownSortingOrder);
+             effect.motes = CreateMoteSystem(root.transform);
+             effect.autoReturn = RuntimePool.EnsureAutoReturn(root);
+             return root;
+@@ -83,59 +74,52 @@ namespace Necrocis
+             followTarget = target;
+             followOffset = target != null ? groundPosition - target.position : Vector3.zero;
+             centerOffset = center - groundPosition;
+-            transform.SetParent(null, false);
+-            transform.position = groundPosition;
+-            transform.rotation = Quaternion.identity;
+-
+-            duration = 1.15f;
++            duration = 1.28f;
+             elapsed = 0f;
+             effectScale = Mathf.Clamp(scale, 0.65f, 1.55f);
+ 
+-            beam.enabled = true;
+-            beam.transform.localPosition = centerOffset + Vector3.up * effectScale * 0.16f;
+-            beam.transform.localScale = new Vector3(
+-                effectScale * 0.26f,
+-                effectScale * 1.9f,
+-                1f);
+-            beam.color = WithAlpha(energyColor, 0f);
+-
+-            core.enabled = true;
+-            core.transform.localPosition = centerOffset;
+-            core.transform.localScale = Vector3.one * effectScale * 0.2f;
+-            core.color = WithAlpha(highlightColor, 0f);
++            transform.SetParent(null, false);
++            transform.position = groundPosition;
++            transform.rotation = Quaternion.identity;
+ 
+-            for (int i = 0; i < RingCount; i++)
++            for (int i = 0; i < shafts.Length; i++)
+             {
+-                if (rings[i] == null)
++                SpriteRenderer shaft = shafts[i];
++                if (shaft == null)
+                 {
+                     continue;
+                 }
+ 
+-                rings[i].enabled = true;
+-                rings[i].transform.localPosition = Vector3.up * (0.025f + i * 0.012f);
+-                rings[i].transform.localScale = Vector3.one * effectScale * 0.12f;
+-                rings[i].color = WithAlpha(
+-                    Color.Lerp(energyColor, highlightColor, i * 0.34f),
+-                    0f);
++                shaft.enabled = true;
++                shaft.transform.localPosition = centerOffset;
++                shaft.transform.localScale = new Vector3(
++                    effectScale * (i == 0 ? 0.34f : 0.18f),
++                    effectScale * (i == 0 ? 2.2f : 2.8f),
++                    1f);
++                shaft.color = WithAlpha(i == 0 ? energyColor : highlightColor, 0f);
+             }
+ 
+-            for (int i = 0; i < OrbiterCount; i++)
++            for (int i = 0; i < chevrons.Length; i++)
+             {
+-                if (orbiters[i] == null)
++                SpriteRenderer chevron = chevrons[i];
++                if (chevron == null)
+                 {
+                     continue;
+                 }
+ 
+-                orbiters[i].enabled = true;
+-                orbiters[i].transform.localPosition = centerOffset;
+-                orbiters[i].transform.localScale = Vector3.one * effectScale * 0.13f;
+-                orbiters[i].color = WithAlpha(
+-                    Color.Lerp(lifeColor, highlightColor, i / (OrbiterCount - 1f)),
+-                    0f);
++                chevron.enabled = true;
++                chevron.transform.localPosition = centerOffset - Vector3.up * effectScale * 0.65f;
++                chevron.transform.localScale = Vector3.one * effectScale * 0.34f;
++                chevron.color = WithAlpha(Color.Lerp(ascentColor, highlightColor, i * 0.22f), 0f);
+             }
+ 
++            crown.enabled = true;
++            crown.transform.localPosition = centerOffset + Vector3.up * effectScale * 0.82f;
++            crown.transform.localScale = Vector3.one * 0.02f;
++            crown.color = WithAlpha(highlightColor, 0f);
++
+             ApplyElementOrientations();
+-            EmitMotes(center);
++            EmitMotes(groundPosition);
+             autoReturn.Schedule(duration);
+             enabled = true;
+         }
+@@ -144,10 +128,9 @@ namespace Necrocis
+         {
+             elapsed += Time.unscaledDeltaTime;
+             float t = Mathf.Clamp01(elapsed / duration);
+-            float appear = Mathf.Clamp01(t / 0.16f);
+-            float fade = Mathf.Clamp01((1f - t) / 0.32f);
++            float appear = Mathf.Clamp01(t / 0.12f);
++            float fade = Mathf.Clamp01((1f - t) / 0.25f);
+             float envelope = appear * fade;
+-            float expand = 1f - Mathf.Pow(1f - t, 3f);
+ 
+             if (followTarget != null)
+             {
+@@ -156,10 +139,9 @@ namespace Necrocis
+             transform.rotation = Quaternion.identity;
+             ApplyElementOrientations();
+ 
+-            UpdateBeam(t, envelope, expand);
+-            UpdateCore(t, envelope);
+-            UpdateRings(t);
+-            UpdateOrbiters(t, envelope, expand);
++            UpdateShafts(t, envelope);
++            UpdateChevrons(t);
++            UpdateCrown(t);
+ 
+             if (t >= 1f)
+             {
+@@ -167,126 +149,98 @@ namespace Necrocis
+             }
+         }
+ 
+-        private void UpdateBeam(float t, float envelope, float expand)
+-        {
+-            if (beam == null)
+-            {
+-                return;
+-            }
+-
+-            float width = Mathf.Lerp(0.3f, 0.1f, expand);
+-            float height = Mathf.Lerp(1.9f, 2.8f, expand);
+-            beam.transform.localScale = new Vector3(
+-                effectScale * width,
+-                effectScale * height,
+-                1f);
+-            beam.transform.localPosition = centerOffset
+-                + Vector3.up * effectScale * Mathf.Lerp(0.1f, 0.5f, expand);
+-            beam.color = WithAlpha(energyColor, envelope * (1f - t) * 0.42f);
+-        }
+-
+-        private void UpdateCore(float t, float envelope)
++        private void UpdateShafts(float t, float envelope)
+         {
+-            if (core == null)
++            Vector3 cameraRight = GetCameraRight();
++            for (int i = 0; i < shafts.Length; i++)
+             {
+-                return;
+-            }
+-
+-            float pulse = Mathf.Sin(Mathf.Clamp01(t * 1.65f) * Mathf.PI);
+-            core.transform.localScale = Vector3.one
+-                * effectScale
+-                * Mathf.Lerp(0.2f, 1.05f, pulse);
+-            core.color = WithAlpha(highlightColor, pulse * envelope);
+-        }
+-
+-        private void UpdateRings(float t)
+-        {
+-            for (int i = 0; i < rings.Length; i++)
+-            {
+-                SpriteRenderer ring = rings[i];
+-                if (ring == null)
++                SpriteRenderer shaft = shafts[i];
++                if (shaft == null)
+                 {
+                     continue;
+                 }
+ 
+-                float delay = i * 0.14f;
+-                float ringT = Mathf.Clamp01((t - delay) / Mathf.Max(0.01f, 1f - delay));
+-                float ringExpand = 1f - Mathf.Pow(1f - ringT, 3f);
+-                float ringFade = Mathf.Sin(ringT * Mathf.PI);
+-                float size = Mathf.Lerp(0.12f, 0.76f - i * 0.055f, ringExpand);
+-
+-                ring.transform.localPosition = Vector3.up * (0.025f + i * 0.012f);
+-                ring.transform.localScale = Vector3.one * effectScale * size;
+-
+-                Color ringColor = Color.Lerp(
+-                    energyColor,
+-                    highlightColor,
+-                    i / (RingCount - 1f));
+-                ring.color = WithAlpha(ringColor, ringFade * (0.82f - i * 0.1f));
++                float side = i == 0 ? -1f : 1f;
++                float rise = Mathf.SmoothStep(0f, 1f, t);
++                shaft.transform.position = transform.position
++                    + centerOffset
++                    + cameraRight * side * effectScale * 0.22f
++                    + Vector3.up * effectScale * Mathf.Lerp(0.1f, 0.62f, rise);
++                shaft.transform.localScale = new Vector3(
++                    effectScale * Mathf.Lerp(i == 0 ? 0.34f : 0.19f, 0.075f, rise),
++                    effectScale * Mathf.Lerp(i == 0 ? 2.15f : 2.65f, 3.2f, rise),
++                    1f);
++                Color color = i == 0 ? energyColor : highlightColor;
++                shaft.color = WithAlpha(color, envelope * (1f - t) * (i == 0 ? 0.38f : 0.24f));
+             }
+         }
+ 
+-        private void UpdateOrbiters(float t, float envelope, float expand)
++        private void UpdateChevrons(float t)
+         {
+-            float radius = effectScale * Mathf.Lerp(0.12f, 0.52f, expand);
+-            float orbitAngle = Time.unscaledTime * 150f;
+-
+-            for (int i = 0; i < orbiters.Length; i++)
++            for (int i = 0; i < chevrons.Length; i++)
+             {
+-                SpriteRenderer orbiter = orbiters[i];
+-                if (orbiter == null)
++                SpriteRenderer chevron = chevrons[i];
++                if (chevron == null)
+                 {
+                     continue;
+                 }
+ 
+-                float angle = orbitAngle + i * (360f / OrbiterCount);
+-                float radians = angle * Mathf.Deg2Rad;
+-                float verticalOffset = centerOffset.y + Mathf.Lerp(-0.35f, 1.05f, t) * effectScale;
+-                orbiter.transform.localPosition = new Vector3(
+-                    Mathf.Cos(radians) * radius,
+-                    verticalOffset + Mathf.Sin(radians * 2f) * effectScale * 0.12f,
+-                    Mathf.Sin(radians) * radius);
+-
+-                float pulse = 0.72f + Mathf.Sin(radians * 2f + t * Mathf.PI) * 0.28f;
+-                orbiter.transform.localScale = Vector3.one
+-                    * effectScale
+-                    * Mathf.Lerp(0.08f, 0.18f, pulse);
+-                Color orbiterColor = Color.Lerp(lifeColor, highlightColor, pulse * 0.65f);
+-                orbiter.color = WithAlpha(orbiterColor, envelope * pulse);
++                float delay = i * 0.09f;
++                float markT = Mathf.Clamp01((t - delay) / Mathf.Max(0.01f, 0.7f - delay));
++                float rise = 1f - Mathf.Pow(1f - markT, 2f);
++                float alpha = Mathf.Sin(markT * Mathf.PI);
++                chevron.transform.localPosition = centerOffset
++                    + Vector3.up * effectScale * Mathf.Lerp(-0.68f, 1.72f, rise);
++                chevron.transform.localScale = new Vector3(
++                    effectScale * Mathf.Lerp(0.36f, 0.58f, alpha),
++                    effectScale * Mathf.Lerp(0.2f, 0.34f, alpha),
++                    1f);
++                chevron.color = WithAlpha(
++                    Color.Lerp(ascentColor, highlightColor, i * 0.22f),
++                    alpha * (0.9f - i * 0.1f));
+             }
+         }
+ 
+-        private void ApplyElementOrientations()
++        private void UpdateCrown(float t)
+         {
+-            Quaternion billboardRotation = GetCameraRotation();
+-
+-            if (beam != null)
++            if (crown == null)
+             {
+-                beam.transform.rotation = billboardRotation;
+-            }
+-            if (core != null)
+-            {
+-                core.transform.rotation = billboardRotation;
++                return;
+             }
+ 
+-            for (int i = 0; i < rings.Length; i++)
++            float crownT = Mathf.Clamp01((t - 0.28f) / 0.55f);
++            float pop = Mathf.Sin(crownT * Mathf.PI);
++            float settle = 1f - Mathf.Pow(1f - crownT, 3f);
++            crown.transform.localPosition = centerOffset
++                + Vector3.up * effectScale * Mathf.Lerp(0.62f, 1.05f, settle);
++            crown.transform.localScale = Vector3.one
++                * effectScale
++                * Mathf.Lerp(0.04f, 0.56f, pop);
++            crown.transform.rotation = GetCameraRotation()
++                * Quaternion.Euler(0f, 0f, t * 160f);
++            crown.color = WithAlpha(highlightColor, pop);
++        }
++
++        private void ApplyElementOrientations()
++        {
++            Quaternion rotation = GetCameraRotation();
++            for (int i = 0; i < shafts.Length; i++)
+             {
+-                if (rings[i] != null)
++                if (shafts[i] != null)
+                 {
+-                    rings[i].transform.rotation = Quaternion.Euler(90f, 0f, 0f);
++                    shafts[i].transform.rotation = rotation;
+                 }
+             }
+-
+-            for (int i = 0; i < orbiters.Length; i++)
++            for (int i = 0; i < chevrons.Length; i++)
+             {
+-                if (orbiters[i] != null)
++                if (chevrons[i] != null)
+                 {
+-                    orbiters[i].transform.rotation = billboardRotation;
++                    chevrons[i].transform.rotation = rotation;
+                 }
+             }
+         }
+ 
+-        private void EmitMotes(Vector3 center)
++        private void EmitMotes(Vector3 groundPosition)
+         {
+             if (motes == null)
+             {
+@@ -295,25 +249,16 @@ namespace Necrocis
+ 
+             motes.Clear(true);
+             motes.Play(true);
+-
+-            for (int i = 0; i < 28; i++)
++            for (int i = 0; i < 24; i++)
+             {
+-                Vector3 radial = Quaternion.AngleAxis(Random.Range(0f, 360f), Vector3.up)
+-                    * Vector3.forward;
+-                Vector3 velocity = radial * Random.Range(0.18f, 0.9f) * effectScale;
+-                velocity.y = Random.Range(1.4f, 3.6f) * effectScale;
+-
+-                Color moteColor = Color.Lerp(
+-                    energyColor,
+-                    highlightColor,
+-                    Random.Range(0.15f, 0.9f));
++                Vector3 offset = GetCameraRight() * Random.Range(-0.36f, 0.36f) * effectScale;
+                 ParticleSystem.EmitParams parameters = new ParticleSystem.EmitParams
+                 {
+-                    position = center + radial * Random.Range(0.04f, 0.42f) * effectScale,
+-                    velocity = velocity,
+-                    startColor = moteColor,
++                    position = groundPosition + offset + Vector3.up * Random.Range(0.05f, 0.55f) * effectScale,
++                    velocity = Vector3.up * Random.Range(1.7f, 3.9f) * effectScale,
++                    startColor = Color.Lerp(energyColor, highlightColor, Random.Range(0.2f, 0.9f)),
+                     startLifetime = Random.Range(0.55f, 1.05f),
+-                    startSize = Random.Range(0.06f, 0.17f) * effectScale,
++                    startSize = Random.Range(0.05f, 0.13f) * effectScale,
+                     rotation = Random.Range(0f, 360f)
+                 };
+                 motes.Emit(parameters, 1);
+@@ -322,13 +267,9 @@ namespace Necrocis
+ 
+         private void EnsureComponents()
+         {
+-            if (beam == null)
++            if (crown == null)
+             {
+-                beam = transform.Find("AscensionBeam")?.GetComponent<SpriteRenderer>();
+-            }
+-            if (core == null)
+-            {
+-                core = transform.Find("CoreFlash")?.GetComponent<SpriteRenderer>();
++                crown = transform.Find("LevelCrown")?.GetComponent<SpriteRenderer>();
+             }
+             if (motes == null)
+             {
+@@ -338,20 +279,18 @@ namespace Necrocis
+             {
+                 autoReturn = RuntimePool.EnsureAutoReturn(gameObject);
+             }
+-
+-            for (int i = 0; i < RingCount; i++)
++            for (int i = 0; i < ShaftCount; i++)
+             {
+-                if (rings[i] == null)
++                if (shafts[i] == null)
+                 {
+-                    rings[i] = transform.Find($"PulseRing{i + 1}")?.GetComponent<SpriteRenderer>();
++                    shafts[i] = transform.Find($"LightShaft{i + 1}")?.GetComponent<SpriteRenderer>();
+                 }
+             }
+-
+-            for (int i = 0; i < OrbiterCount; i++)
++            for (int i = 0; i < ChevronCount; i++)
+             {
+-                if (orbiters[i] == null)
++                if (chevrons[i] == null)
+                 {
+-                    orbiters[i] = transform.Find($"LifeMote{i + 1}")?.GetComponent<SpriteRenderer>();
++                    chevrons[i] = transform.Find($"AscendMark{i + 1}")?.GetComponent<SpriteRenderer>();
+                 }
+             }
+         }
+@@ -364,7 +303,6 @@ namespace Necrocis
+         {
+             GameObject spriteObject = new GameObject(objectName);
+             spriteObject.transform.SetParent(parent, false);
+-
+             SpriteRenderer renderer = spriteObject.AddComponent<SpriteRenderer>();
+             renderer.sprite = sprite;
+             renderer.sortingOrder = sortingOrder;
+@@ -376,54 +314,34 @@ namespace Necrocis
+         {
+             GameObject particleObject = new GameObject("Motes");
+             particleObject.transform.SetParent(parent, false);
+-
+             ParticleSystem particleSystem = particleObject.AddComponent<ParticleSystem>();
+             ParticleSystem.MainModule main = particleSystem.main;
+             main.playOnAwake = false;
+             main.loop = false;
+             main.simulationSpace = ParticleSystemSimulationSpace.World;
+-            main.maxParticles = 48;
++            main.maxParticles = 40;
+             main.startSpeed = 0f;
+-            main.startLifetime = 0.85f;
+-            main.startSize = 0.12f;
+-            main.gravityModifier = -0.12f;
++            main.startLifetime = 0.8f;
++            main.startSize = 0.1f;
++            main.gravityModifier = -0.06f;
+ 
+             ParticleSystem.EmissionModule emission = particleSystem.emission;
+             emission.enabled = false;
+-
+-            ParticleSystem.SizeOverLifetimeModule sizeOverLifetime = particleSystem.sizeOverLifetime;
+-            sizeOverLifetime.enabled = true;
+-            sizeOverLifetime.size = new ParticleSystem.MinMaxCurve(
++            ParticleSystem.SizeOverLifetimeModule size = particleSystem.sizeOverLifetime;
++            size.enabled = true;
++            size.size = new ParticleSystem.MinMaxCurve(
+                 1f,
+                 new AnimationCurve(
+                     new Keyframe(0f, 0f),
+-                    new Keyframe(0.15f, 1f),
+-                    new Keyframe(0.72f, 0.78f),
++                    new Keyframe(0.16f, 1f),
++                    new Keyframe(0.78f, 0.62f),
+                     new Keyframe(1f, 0f)));
+ 
+-            ParticleSystem.ColorOverLifetimeModule colorOverLifetime = particleSystem.colorOverLifetime;
+-            colorOverLifetime.enabled = true;
+-            Gradient gradient = new Gradient();
+-            gradient.SetKeys(
+-                new[]
+-                {
+-                    new GradientColorKey(Color.white, 0f),
+-                    new GradientColorKey(Color.white, 1f)
+-                },
+-                new[]
+-                {
+-                    new GradientAlphaKey(0f, 0f),
+-                    new GradientAlphaKey(1f, 0.12f),
+-                    new GradientAlphaKey(0f, 1f)
+-                });
+-            colorOverLifetime.color = gradient;
+-
+             ParticleSystemRenderer renderer = particleObject.GetComponent<ParticleSystemRenderer>();
+             renderer.renderMode = ParticleSystemRenderMode.Billboard;
+             renderer.alignment = ParticleSystemRenderSpace.View;
+             renderer.sortingOrder = ParticleSortingOrder;
+             renderer.sharedMaterial = CombatVfxResources.GetParticleMaterial();
+-
+             particleSystem.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+             return particleSystem;
+         }
+@@ -434,6 +352,12 @@ namespace Necrocis
+             return camera != null ? camera.transform.rotation : Quaternion.Euler(45f, 0f, 0f);
+         }
+ 
++        private static Vector3 GetCameraRight()
++        {
++            Camera camera = DontStarveCamera.GetActiveCamera();
++            return camera != null ? camera.transform.right : Vector3.right;
++        }
++
+         private static Color WithAlpha(Color color, float alpha)
+         {
+             color.a = Mathf.Clamp01(alpha);
+diff --git a/Assets/_Project/Scripts/Gameplay/Items/WorldItemBoxPickup.cs b/Assets/_Project/Scripts/Gameplay/Items/WorldItemBoxPickup.cs
+index e9053b9d..f0b3bee4 100644
+--- a/Assets/_Project/Scripts/Gameplay/Items/WorldItemBoxPickup.cs
++++ b/Assets/_Project/Scripts/Gameplay/Items/WorldItemBoxPickup.cs
+@@ -176,8 +176,8 @@ namespace Necrocis
+                     ? itemVisual.position
+                     : transform.position + Vector3.up * itemRestHeight;
+                 CombatVfx.PlayItemPickup(
+-                    transform.position + Vector3.up * 0.025f,
+                     effectPosition,
++                    player.transform,
+                     category);
+                 collected = true;
+                 Destroy(gameObject);
+diff --git a/Assets/_Project/Scripts/Gameplay/Items/WorldItemPickup.cs b/Assets/_Project/Scripts/Gameplay/Items/WorldItemPickup.cs
+index 594a1687..3f99edba 100644
+--- a/Assets/_Project/Scripts/Gameplay/Items/WorldItemPickup.cs
++++ b/Assets/_Project/Scripts/Gameplay/Items/WorldItemPickup.cs
+@@ -53,8 +53,8 @@ namespace Necrocis
+                     AudioManager.Instance?.PlayItemCategorySFX(entry.Category);
+                 }
+                 CombatVfx.PlayItemPickup(
+-                    transform.position + Vector3.up * 0.025f,
+                     transform.position + Vector3.up * 0.45f,
++                    player.transform,
+                     category);
+                 Destroy(gameObject);
+                 return;
+diff --git a/Assets/_Project/Scripts/Gameplay/Player/Runtime/PlayerController.cs b/Assets/_Project/Scripts/Gameplay/Player/Runtime/PlayerController.cs
+index 446b76f9..99819d68 100644
+--- a/Assets/_Project/Scripts/Gameplay/Player/Runtime/PlayerController.cs
++++ b/Assets/_Project/Scripts/Gameplay/Player/Runtime/PlayerController.cs
+@@ -599,7 +599,7 @@ namespace Necrocis
+ 
+         private bool IsControlBlocked()
+         {
+-            return deathHandled || IsDead;
++            return deathHandled || IsDead || Time.timeScale <= Mathf.Epsilon;
+         }
+ 
+         private void SyncDeathState()

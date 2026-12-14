@@ -1,0 +1,1910 @@
+diff --git a/Assets/_Project/Editor/CurrencyEconomyChecks.cs b/Assets/_Project/Editor/CurrencyEconomyChecks.cs
+new file mode 100644
+index 0000000..64059a3
+--- /dev/null
++++ b/Assets/_Project/Editor/CurrencyEconomyChecks.cs
+@@ -0,0 +1,469 @@
++using System;
++using System.Collections;
++using System.IO;
++using System.Linq;
++using System.Reflection;
++using Necrocis;
++using UnityEditor;
++using UnityEditor.SceneManagement;
++using UnityEngine;
++using UnityEngine.SceneManagement;
++using UnityEngine.UI;
++
++namespace NecrocisEditor
++{
++    // Run only in the disposable batch project. Uses real scene/NPC, combat, UI and save ports.
++    public static class CurrencyEconomyChecks
++    {
++        private static IEnumerator scenario;
++        private static bool started, passed, previousEnabled;
++        private static EnterPlayModeOptions previousOptions;
++        private static double deadline;
++        private static int assertions;
++        private static string storage;
++
++        public static void Run()
++        {
++            if (!Application.isBatchMode || EditorApplication.isPlayingOrWillChangePlaymode)
++                throw new InvalidOperationException("Use an isolated Unity batch project.");
++            started = passed = false; assertions = 0;
++            previousEnabled = EditorSettings.enterPlayModeOptionsEnabled; previousOptions = EditorSettings.enterPlayModeOptions;
++            EditorSettings.enterPlayModeOptionsEnabled = true; EditorSettings.enterPlayModeOptions = EnterPlayModeOptions.DisableDomainReload;
++            GameplayFocusOwner.TestFocusOverride = true;
++            storage = Path.GetFullPath("tmp/economy-" + Guid.NewGuid().ToString("N"));
++            SaveService.UseStorageRootForTests(storage); SessionRuntimeBindings.Register();
++            Require(SaveService.TryBeginNewGame(GameDifficulty.Normal, out var error), "new run: " + error);
++            EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
++            deadline = EditorApplication.timeSinceStartup + 180;
++            EditorApplication.update += Tick; EditorApplication.playModeStateChanged += OnState; EditorApplication.isPlaying = true;
++        }
++
++        private static void Tick()
++        {
++            if (EditorApplication.timeSinceStartup > deadline) { Debug.LogError("Economy checks timed out."); Finish(); return; }
++            if (!EditorApplication.isPlaying || EditorApplication.isCompiling || Time.frameCount < 3) return;
++            try
++            {
++                if (!started) { started = true; scenario = Checks(); }
++                if (!scenario.MoveNext()) { passed = true; Debug.Log("CURRENCY_ECONOMY_PASS assertions=" + assertions); EditorApplication.isPlaying = false; }
++            }
++            catch (Exception exception) { Debug.LogException(exception); EditorApplication.isPlaying = false; }
++        }
++
++        private static IEnumerator Checks()
++        {
++            InputManager.Instance.Focus.SetNativeFocused(true); InputManager.ResetSessionClock(); Time.timeScale = 1;
++            var starter = SaveService.FindWorldReward(CampaignRewardRules.StarterRewardId);
++            if (starter != null) starter.collected = true;
++            EditorSceneManager.LoadSceneInPlayMode("Assets/_Project/Scenes/Hub.unity", new LoadSceneParameters(LoadSceneMode.Single));
++            yield return null;
++            double ready = EditorApplication.timeSinceStartup + 20;
++            while ((PlayerStats.Instance == null || PlayerStats.Instance.GetComponent<PlayerCurrencyUI>() == null)
++                && EditorApplication.timeSinceStartup < ready) yield return null;
++            Require(PlayerStats.Instance != null && Camera.main != null, "actual hub initializes persistent player and camera");
++            EditorSceneManager.LoadSceneInPlayMode("Assets/_Project/Scenes/Intestine.unity", new LoadSceneParameters(LoadSceneMode.Single));
++            yield return null;
++            WorldMerchantSpawner spawner = null;
++            double until = EditorApplication.timeSinceStartup + 30;
++            while (EditorApplication.timeSinceStartup < until)
++            {
++                spawner = UnityEngine.Object.FindFirstObjectByType<WorldMerchantSpawner>();
++                if (spawner?.Merchant != null && PlayerStats.Instance != null) break;
++                yield return null;
++            }
++            Require(spawner?.Merchant != null && PlayerStats.Instance != null, "real map spawns merchant beside persistent player");
++            var merchant = spawner.Merchant;
++            var player = PlayerStats.Instance.GetComponent<PlayerController>();
++            var inventory = player.GetComponent<PlayerItemManager>();
++            var ui = player.GetComponent<PlayerMerchantShopUI>();
++            var hud = player.GetComponent<PlayerCurrencyUI>();
++            Require(ui != null && hud != null && SaveService.CurrencyBalance == 0, "new run wallet and automatic shop UI");
++            player.enabled = false; player.GetComponent<PlayerAttack>().enabled = false; player.GetComponent<PlayerClassSkillController>().enabled = false;
++            player.GetComponent<Rigidbody>().isKinematic = true;
++            foreach (var enemy in UnityEngine.Object.FindObjectsByType<EnemyController>(FindObjectsSortMode.None)) enemy.SetAiSuppressed(true);
++            foreach (var source in UnityEngine.Object.FindObjectsByType<EnemySpawner>(FindObjectsSortMode.None)) source.enabled = false;
++            inventory.ClearAllItems();
++            CheckTierPrices();
++            CheckTierPurchases(merchant, player, inventory, ui);
++            Kill(player, false, EnemyEncounterRole.Field, false, 1);
++            Kill(player, true, EnemyEncounterRole.Field, false, 10);
++            Kill(player, false, EnemyEncounterRole.Boss, false, 0);
++            Kill(player, true, EnemyEncounterRole.Field, true, 0);
++            Require(hud.Amount == 11, "normal and elite awards immediately update HUD");
++            foreach (BiomeType biome in new[] { BiomeType.Intestine, BiomeType.Liver, BiomeType.Stomach, BiomeType.Lung })
++            {
++                long before = SaveService.CurrencyBalance;
++                Require(SaveService.TryRewardRegionBoss(biome, 0) && SaveService.CurrencyBalance == before + 50, biome + " encounter clear awards 50");
++                Require(!SaveService.TryRewardRegionBoss(biome, 0) && SaveService.CurrencyBalance == before + 50, biome + " duplicate clear pays nothing");
++            }
++            Require(!SaveService.TryRewardRegionBoss(BiomeType.None, 0), "invalid region cannot pay");
++            player.transform.position = merchant.transform.position + Vector3.right;
++            merchant.SetVisible(true);
++            CheckMerchantSelection(merchant, inventory, player);
++            var stock = WorldMerchantShop.EnsureStock(merchant, inventory);
++            Require(stock != null && stock.itemIds.Count == 3 && stock.itemIds.Distinct().Count() == 3, "three distinct stocked items");
++            string choices = string.Join(",", stock.itemIds);
++            Require(ReferenceEquals(stock, WorldMerchantShop.EnsureStock(merchant, inventory)), "opening again keeps stock");
++            Require(!WorldMerchantShop.TryBuyRecovery(merchant, player, out _) && SaveService.CurrencyBalance == 211, "full health does not consume money");
++            player.RuntimeStats.SetCurrentHealth(player.MaxHealth - 3);
++            Require(WorldMerchantShop.TryBuyRecovery(merchant, player, out _) && SaveService.CurrencyBalance == 186
++                && Mathf.Approximately(player.CurrentHealth, player.MaxHealth - 1), "25 buys immediate 2HP heal");
++            Require(WorldMerchantShop.TryBuyRecovery(merchant, player, out _) && SaveService.CurrencyBalance == 161
++                && Mathf.Approximately(player.CurrentHealth, player.MaxHealth), "recovery clamps to full health");
++
++            CheckInteractionPrompt(ui, merchant, player);
++
++            InputManager.Instance.Focus.SetNativeFocused(true); InputManager.ResetSessionClock();
++            Require(InputManager.Instance.InteractAction.bindings.Any(binding => binding.effectivePath == "<Keyboard>/f"), "F interaction binding installed");
++            Require(ui.TryOpen(merchant) && ui.IsOpen && Time.timeScale == 0 && InputManager.Instance.Contexts.BlocksGameplay,
++                "opening actual shop pauses and blocks gameplay");
++            Require(!ui.IsInteractionPromptVisible, "open shop hides merchant interaction prompt");
++            var button = UnityEngine.Object.FindObjectsByType<Button>(FindObjectsSortMode.None).First(value => value.name == "BuyItem0");
++            button.onClick.Invoke();
++            string first = stock.itemIds[0];
++            Require(inventory.ContainsItem(first) && stock.purchasedItemIds.Contains(first) && SaveService.CurrencyBalance == 61, "UI purchase grants one item and charges 100");
++            Require(!button.interactable && button.GetComponentInChildren<Text>().text == "품절", "bought item becomes sold out");
++            int count = inventory.ItemCount;
++            Require(!WorldMerchantShop.TryBuyItem(merchant, player, first, out _) && inventory.ItemCount == count
++                && SaveService.CurrencyBalance == 61, "duplicate purchase cannot grant or charge");
++            Require(!WorldMerchantShop.TryBuyItem(merchant, player, stock.itemIds[1], out _) && SaveService.CurrencyBalance == 61, "insufficient funds cannot grant or charge");
++            Require(!WorldMerchantShop.TryBuyItem(merchant, player, "removed_item", out _), "unstocked item cannot be bought");
++            SaveService.CreditCurrency(200);
++            RenderPreview("MerchantShop-1920x1080", 1920, 1080);
++            RenderPreview("MerchantShop-1280x720", 1280, 720);
++            Require(InputManager.Instance.Contexts.DispatchEscape(Time.frameCount), "Escape routed to shop modal");
++            Require(!ui.IsOpen && Time.timeScale == 1 && !InputManager.Instance.Contexts.BlocksGameplay, "Escape closes and resumes gameplay");
++            Require(ui.TryOpen(merchant) && string.Join(",", stock.itemIds) == choices, "reopen preserves offers and sold state");
++            ui.Close();
++
++            // A failed post-grant save must not refund an item; journal retry preserves all three states.
++            bool injected = false;
++            using (SaveService.InjectStorageFaultsForTests((file, point) =>
++            {
++                if (!injected && file == "normal.json" && point == "write") { injected = true; throw new IOException("economy check simulated save failure"); }
++            }))
++            {
++                Require(WorldMerchantShop.TryBuyItem(merchant, player, stock.itemIds[1], out string message) && injected
++                    && message.Contains("저장 재시도"), "completed purchase reports a retryable save failure");
++            }
++            Require(SaveService.CurrencyBalance == 161 && inventory.ContainsItem(stock.itemIds[1]) && stock.purchasedItemIds.Count == 2,
++                "failed save retains charged wallet, granted item and sold stock together");
++            Require(SaveService.TrySaveActiveRun(out var saveError), "retry purchase save: " + saveError);
++            var disk = JsonUtility.FromJson<RunSaveData>(File.ReadAllText(Path.Combine(storage, "Saves", "normal.json")));
++            Require(disk.currency == 161 && disk.player.items.Count == 2 && disk.world.merchantShops.Single().purchasedItemIds.Count == 2,
++                "disk commits wallet, inventory and stock together");
++            merchant.SetVisible(false);
++            Require(!ui.TryOpen(merchant) && !WorldMerchantShop.TryBuyItem(merchant, player, stock.itemIds[2], out _), "invisible merchant cannot interact");
++            merchant.SetVisible(true); player.transform.position += Vector3.right * 10;
++            Require(!ui.TryOpen(merchant) && !WorldMerchantShop.TryBuyRecovery(merchant, player, out _), "distant merchant cannot interact");
++            player.transform.position = merchant.transform.position + Vector3.right;
++            Require(ui.TryOpen(merchant), "shop opens again nearby");
++            using (InputManager.Instance.Contexts.Register(new object(), 999, true, allowAuxiliary: false))
++            {
++                ui.Close(); Require(!ui.TryOpen(merchant), "higher modal prevents shop opening");
++            }
++            long balance = SaveService.CurrencyBalance;
++            SaveService.ClearActiveSessionReference(); SaveService.UseStorageRootForTests(storage);
++            Require(SaveService.TryContinue(GameDifficulty.Normal, out var continueError), "continue economy run: " + continueError);
++            Require(SaveService.CurrencyBalance == balance && hud.Amount == balance, "continue restores wallet and HUD");
++            var restored = SaveService.FindMerchantShop(stock.biome, stock.mapSeed);
++            Require(restored != null && restored.purchasedItemIds.Count == 2 && string.Join(",", restored.itemIds) == choices,
++                "continue restores exact stock and sold entries");
++            Require(!SaveService.TryRewardRegionBoss(BiomeType.Lung, 0) && SaveService.CurrencyBalance == balance, "regional clear cannot pay again after continue");
++            Require(SaveService.TryBeginNewGame(GameDifficulty.Normal, out var newError), "fresh run: " + newError);
++            Require(SaveService.CurrencyBalance == 0 && SaveService.FindMerchantShop(stock.biome, stock.mapSeed) == null, "new run resets money and merchandise");
++
++            Require(ui.TryOpen(merchant), "shop can open before scene transition");
++            EditorSceneManager.LoadSceneInPlayMode("Assets/_Project/Scenes/FinalBoss.unity", new LoadSceneParameters(LoadSceneMode.Single));
++            yield return null;
++            Require(!ui.IsOpen && Time.timeScale == 1, "scene transition releases shop pause");
++            Require(FinalBossArena.Instance != null, "real final arena loaded");
++            Kill(player, false, EnemyEncounterRole.Field, false, 0);
++            Require(SaveService.CurrencyBalance == 0, "final boss summoned field mobs award no currency");
++            SaveService.ClearActiveSessionReference(); SaveService.CreditCurrency(long.MaxValue); SaveService.CreditCurrency(1);
++            Require(SaveService.CurrencyBalance == long.MaxValue, "wallet overflow saturates safely");
++            Require(!SaveService.TrySpendCurrency(-1) && SaveService.TrySpendCurrency(long.MaxValue), "negative spend rejected and full balance spend allowed");
++            Require(SaveService.CurrencyBalance == 0, "wallet cannot go below zero");
++            var old = JsonUtility.FromJson<RunSaveData>("{\"schemaVersion\":1,\"saveId\":\"legacy\",\"isActive\":true}");
++            SaveRepository.NormalizeRun(old);
++            Require(old.currency == 0 && old.world.merchantShops != null, "legacy saves default to zero currency and empty shops");
++        }
++
++        private static void Kill(PlayerController player, bool elite, EnemyEncounterRole role, bool suppress, long reward)
++        {
++            long before = SaveService.CurrencyBalance;
++            var rule = new EnemySpawnRuleConfig { name = "Economy-" + assertions, maxHealth = 10, moveSpeed = 0,
++                colliderSize = Vector3.one, enableContactDamage = false, expReward = 0, isElite = elite };
++            var enemy = EnemyController.Acquire(null, rule.name, EnemyController.GetPoolArchetypeId(rule));
++            enemy.ConfigureWithContext(null, rule, Vector3.one * 500, Vector3.one * 500, new EnemySpawnContext(null, new FlatWorld(), role));
++            enemy.SetAiSuppressed(true); enemy.SuppressExperienceReward = suppress;
++            enemy.TakeDamage(10000, player.GetHealthEffectSource("economy-check"));
++            Require(enemy.IsDead && SaveService.CurrencyBalance == before + reward, "actual death pays " + reward + " for " + role + "/elite=" + elite);
++            enemy.GrantExp(); Require(SaveService.CurrencyBalance == before + reward, "repeated reward call does not pay twice");
++        }
++
++        private static void Require(bool value, string label) { assertions++; if (!value) throw new InvalidOperationException(label); }
++
++        private static void CheckTierPrices()
++        {
++            Require(MerchantItemPricing.TieredItems.Count == 36 && MerchantItemPricing.TieredItems.Select(tier => tier.ItemId).Distinct().Count() == 36,
++                "price metadata covers exactly 12 three-stage families");
++            foreach (var family in MerchantItemPricing.TieredItems.GroupBy(tier => tier.FamilyId))
++            {
++                var stages = family.OrderBy(tier => tier.Level).ToArray();
++                for (int i = 0; i < 3; i++)
++                {
++                    string incoming = stages[i].ItemId;
++                    Require(MerchantItemPricing.GetListPrice(incoming) == (i + 1) * 50
++                        && MerchantItemPricing.TryQuote(incoming, null, out var direct) && direct.Price == (i + 1) * 50 && !direct.IsUpgrade,
++                        family.Key + " direct stage " + (i + 1) + " price");
++                    Require(!MerchantItemPricing.TryQuote(incoming, new[] { incoming.ToUpperInvariant() }, out _), "same item never sells twice: " + incoming);
++                    for (int j = 0; j < 3; j++)
++                    {
++                        bool allowed = MerchantItemPricing.TryQuote(incoming, new[] { stages[j].ItemId }, out var quote);
++                        Require(allowed == (j < i), family.Key + " lower/equal/higher purchase guard " + i + "/" + j);
++                        if (allowed) Require(quote.Price == (i - j) * 50 && quote.ReplacementItemId == stages[j].ItemId,
++                            family.Key + " upgrade pays only stage difference");
++                    }
++                }
++                Require(MerchantItemPricing.TryQuote(stages[2].ItemId, new[] { stages[0].ItemId, stages[1].ItemId }, out var highest)
++                    && highest.Price == 50 && highest.ReplacementItemId == stages[1].ItemId, family.Key + " legacy multiple stages credit only the highest");
++            }
++            Require(MerchantItemPricing.TryQuote("swift_cell", new[] { "piercing_mucus" }, out var independent)
++                && independent.Price == 100 && !independent.IsUpgrade, "independent items keep price 100 without unrelated discounts");
++            Require(!MerchantItemPricing.TryQuote(null, null, out _) && !MerchantItemPricing.TryQuote(" ", null, out _), "invalid price requests rejected");
++        }
++
++        private static void CheckTierPurchases(WorldMerchantNpc merchant, PlayerController player, PlayerItemManager inventory, PlayerMerchantShopUI ui)
++        {
++            // Simulate the item owner's future catalog registration only inside this isolated fixture.
++            // Production retired-ID filters and effects remain untouched.
++            const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
++            var map = (System.Collections.Generic.Dictionary<string, PlayerItemManager.PlayerItemEntry>)typeof(PlayerItemManager).GetField("entryMap", flags).GetValue(inventory);
++            var entries = (System.Collections.Generic.List<PlayerItemManager.PlayerItemEntry>)typeof(PlayerItemManager).GetField("itemEntries", flags).GetValue(inventory);
++            const string low = "dilute_mucus", middle = "piercing_mucus", high = "binding_mucus";
++            inventory.TryGetItemEntry(middle, out var middleEntry);
++            var lowEntry = new PlayerItemManager.PlayerItemEntry(low, "상점 검사 1단계", "가격 검사", PlayerItemCategory.BasicProjectile, middleEntry.Icon);
++            var highEntry = new PlayerItemManager.PlayerItemEntry(high, "상점 검사 3단계", "가격 검사", PlayerItemCategory.BasicProjectile, middleEntry.Icon);
++            Require(!map.ContainsKey(low) && !map.ContainsKey(high), "retired stage effects remain unregistered in production catalog");
++            entries.Add(lowEntry); entries.Add(highEntry); map.Add(low, lowEntry); map.Add(high, highEntry);
++            player.transform.position = merchant.transform.position + Vector3.right; merchant.SetVisible(true);
++            var stock = WorldMerchantShop.EnsureStock(merchant, inventory);
++            var previousOffers = stock.itemIds.ToList(); var previousSold = stock.purchasedItemIds.ToList();
++            long startingMoney = SaveService.CurrencyBalance;
++            void ResetStock()
++            {
++                ui.Close(); inventory.ClearAllItems();
++                stock.itemIds = new System.Collections.Generic.List<string> { low, middle, high };
++                stock.purchasedItemIds.Clear();
++            }
++            try
++            {
++                ResetStock(); SaveService.CreditCurrency(1000);
++                Require(ui.TryOpen(merchant), "tier shop opens with registered fixture items");
++                Button Buy(int i) => UnityEngine.Object.FindObjectsByType<Button>(FindObjectsSortMode.None).First(button => button.name == "BuyItem" + i);
++                Require(Buy(0).GetComponentInChildren<Text>().text == "구매  50" && Buy(1).GetComponentInChildren<Text>().text == "구매  100"
++                    && Buy(2).GetComponentInChildren<Text>().text == "구매  150", "UI shows the three real purchase prices");
++                Buy(0).onClick.Invoke();
++                Require(SaveService.CurrencyBalance == 950 && inventory.ContainsItem(low), "stage one costs 50");
++                Require(Buy(1).GetComponentInChildren<Text>().text == "교체  50" && Buy(2).GetComponentInChildren<Text>().text == "교체  100",
++                    "UI immediately shows owned-stage discounts");
++                Buy(1).onClick.Invoke();
++                Require(SaveService.CurrencyBalance == 900 && inventory.ContainsItem(middle) && !inventory.ContainsItem(low), "one to two replaces lower stage for 50");
++                Require(Buy(2).GetComponentInChildren<Text>().text == "교체  50", "two to three UI price is 50");
++                Buy(2).onClick.Invoke();
++                Require(SaveService.CurrencyBalance == 850 && inventory.ContainsItem(high) && inventory.ItemCount == 1,
++                    "one through three costs 150 total and retains only the highest");
++                Require(stock.purchasedItemIds.Count == 3, "tier purchase sold-out slots are preserved");
++                var disk = JsonUtility.FromJson<RunSaveData>(File.ReadAllText(Path.Combine(storage, "Saves", "normal.json")));
++                Require(disk.currency == 850 && disk.player.items.Count == 1 && disk.player.items[0].itemId == high
++                    && disk.world.merchantShops.Single().purchasedItemIds.Count == 3, "upgrade save atomically captures money, replaced inventory and sold stock");
++
++                ResetStock(); Require(WorldMerchantShop.TryBuyItem(merchant, player, high, out _) && SaveService.CurrencyBalance == 700,
++                    "direct stage three costs 150 without lower ownership");
++                long before = SaveService.CurrencyBalance;
++                Require(!WorldMerchantShop.TryBuyItem(merchant, player, low, out _) && SaveService.CurrencyBalance == before,
++                    "higher stage prevents lower-stage purchase and charge");
++
++                ResetStock(); Require(inventory.TryAcquireItem(middle, out _), "fixture acquires stage two from another source");
++                Require(SaveService.TrySpendCurrency(SaveService.CurrencyBalance - 49), "fixture retains 49 gold");
++                Require(!WorldMerchantShop.TryBuyItem(merchant, player, high, out _) && SaveService.CurrencyBalance == 49
++                    && inventory.ContainsItem(middle) && !inventory.ContainsItem(high), "insufficient upgrade money preserves existing item");
++                SaveService.CreditCurrency(1);
++                bool removed = false;
++                Action<long> changeCatalog = value => { if (!removed && value == 0) { removed = true; map.Remove(high); } };
++                SaveService.CurrencyChanged += changeCatalog;
++                try
++                {
++                    Require(!WorldMerchantShop.TryBuyItem(merchant, player, high, out _) && removed && SaveService.CurrencyBalance == 50
++                        && inventory.ContainsItem(middle) && !stock.purchasedItemIds.Contains(high), "failed item replacement refunds only the 50 paid and keeps the lower item");
++                }
++                finally { SaveService.CurrencyChanged -= changeCatalog; map[high] = highEntry; }
++                Require(WorldMerchantShop.TryBuyItem(merchant, player, high, out _) && SaveService.CurrencyBalance == 0
++                    && !inventory.ContainsItem(middle) && inventory.ContainsItem(high), "free-found lower stage still grants its market-value credit");
++
++                ResetStock(); inventory.TryAcquireItem(low, out _); inventory.TryAcquireItem(middle, out _); SaveService.CreditCurrency(50);
++                Require(WorldMerchantShop.TryBuyItem(merchant, player, high, out _) && SaveService.CurrencyBalance == 0
++                    && inventory.ItemCount == 1 && inventory.ContainsItem(high), "legacy multiple lower stages do not stack discounts or survive upgrade");
++            }
++            finally
++            {
++                ui.Close(); inventory.ClearAllItems();
++                entries.Remove(lowEntry); entries.Remove(highEntry); map.Remove(low); map.Remove(high);
++                stock.itemIds = previousOffers; stock.purchasedItemIds = previousSold;
++                player.RuntimeStats.SetCurrentHealth(player.MaxHealth);
++                if (SaveService.CurrencyBalance > startingMoney) SaveService.TrySpendCurrency(SaveService.CurrencyBalance - startingMoney);
++                Require(SaveService.TrySaveActiveRun(out var error), "clear tier price fixture: " + error);
++            }
++        }
++
++        private static void CheckMerchantSelection(WorldMerchantNpc merchant, PlayerItemManager inventory, PlayerController player)
++        {
++            var catalog = inventory.ItemEntries.Select(entry => entry.ItemId).ToArray();
++            var owned = new[] { "swift_cell", "homing_cell" };
++            for (int seed = 0; seed < 20; seed++)
++            {
++                var selected = CampaignRewardRules.ChooseMerchantOffers(catalog, owned, seed);
++                Require(selected.Count == 3 && selected.Distinct().Count() == 3 && !selected.Intersect(owned).Any(),
++                    "merchant draw excludes all owned items, including repeatable basics, seed=" + seed);
++            }
++            var attack = catalog.Where(id => CampaignRewardRules.Role(id) == CampaignRewardRole.Attack).Take(3).ToArray();
++            var mixed = attack.Concat(new[] { "exoskeleton", "homing_cell" }).ToArray();
++            Require(Enumerable.Range(0, 100).Any(seed => CampaignRewardRules.ChooseMerchantOffers(mixed, null, seed).All(attack.Contains)),
++                "merchant draw can select three attack items without role quotas");
++            Require(Enumerable.Range(0, 20).Select(seed => string.Join(",", CampaignRewardRules.ChooseMerchantOffers(catalog, owned, seed))).Distinct().Count() > 1,
++                "different map seeds yield different merchant draws");
++            Require(CampaignRewardRules.ChooseMerchantOffers(new[] { "swift_cell", "SWIFT_CELL", "homing_cell", "exoskeleton", "", null },
++                new[] { "SWIFT_CELL" }, 1).Count == 2, "merchant draw handles case, duplicates and fewer than three eligible items");
++            Require(CampaignRewardRules.ChooseMerchantOffers(catalog, catalog, 1).Count == 0, "all owned catalog yields no merchandise");
++            Require(inventory.TryAcquireItem(owned[0], out _) && inventory.TryAcquireItem(owned[1], out _), "fixture owns basic and special items");
++            var stock = WorldMerchantShop.EnsureStock(merchant, inventory);
++            Require(stock.itemIds.Count == 3 && !stock.itemIds.Intersect(owned).Any(), "actual first merchant stock excludes inventory");
++            string retained = stock.itemIds[2];
++            stock.itemIds = new System.Collections.Generic.List<string> { owned[0], owned[1], retained };
++            WorldMerchantShop.EnsureStock(merchant, inventory);
++            Require(stock.itemIds.Count == 3 && !stock.itemIds.Intersect(owned).Any() && stock.itemIds.Contains(retained),
++                "legacy owned offers are replaced while valid unsold offers stay");
++            string previous = string.Join(",", stock.itemIds);
++            WorldMerchantShop.EnsureStock(merchant, inventory);
++            Require(string.Join(",", stock.itemIds) == previous, "reopening without inventory changes never rerolls stock");
++            string acquiredElsewhere = stock.itemIds[0];
++            string[] unchanged = stock.itemIds.Skip(1).ToArray();
++            Require(inventory.TryAcquireItem(acquiredElsewhere, out _), "acquire a stocked item outside merchant");
++            WorldMerchantShop.EnsureStock(merchant, inventory);
++            Require(stock.itemIds.Count == 3 && !stock.itemIds.Contains(acquiredElsewhere) && unchanged.All(stock.itemIds.Contains),
++                "revisit replaces newly owned unsold item and keeps remaining offers");
++            string sold = stock.itemIds[0];
++            Require(inventory.TryAcquireItem(sold, out _), "fixture owns purchased item");
++            stock.purchasedItemIds.Add(sold);
++            previous = string.Join(",", stock.itemIds);
++            WorldMerchantShop.EnsureStock(merchant, inventory);
++            Require(stock.itemIds.Contains(sold) && stock.purchasedItemIds.Contains(sold) && string.Join(",", stock.itemIds) == previous,
++                "owned sold-out slot stays sold out without free restock");
++            long funds = SaveService.CurrencyBalance;
++            Require(!WorldMerchantShop.TryBuyItem(merchant, player, owned[0], out _) && SaveService.CurrencyBalance == funds,
++                "already owned repeatable basic cannot be purchased again");
++            stock.purchasedItemIds.Clear(); inventory.ClearAllItems(); player.RuntimeStats.SetCurrentHealth(player.MaxHealth);
++            Require(SaveService.TrySaveActiveRun(out var error), "reset selection fixture: " + error);
++        }
++
++        private static void CheckInteractionPrompt(PlayerMerchantShopUI ui, WorldMerchantNpc merchant, PlayerController player)
++        {
++            const BindingFlags flags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
++            void Tick()
++            {
++                typeof(PlayerMerchantShopUI).GetField("nextScan", flags).SetValue(ui, 0f);
++                typeof(PlayerMerchantShopUI).GetMethod("Update", flags).Invoke(ui, null);
++                typeof(PlayerMerchantShopUI).GetMethod("LateUpdate", flags).Invoke(ui, null);
++                Canvas.ForceUpdateCanvases();
++            }
++            var camera = Camera.main;
++            Vector3 position = camera.transform.position; Quaternion rotation = camera.transform.rotation;
++            try
++            {
++                camera.transform.position = merchant.transform.position + new Vector3(0, 7, -7);
++                camera.transform.LookAt(merchant.transform.position + Vector3.up);
++                Tick(); Tick();
++                Require(ui.IsInteractionPromptVisible && !ui.IsOpen, "approaching merchant shows prompt without auto-opening");
++                var prompt = GameObject.Find("MerchantPrompt").GetComponent<RectTransform>();
++                Require(prompt.GetComponentsInChildren<Graphic>().All(graphic => !graphic.raycastTarget), "interaction hint does not block world clicks");
++                RectTransformUtility.ScreenPointToLocalPointInRectangle(prompt.parent as RectTransform,
++                    camera.WorldToScreenPoint(merchant.PromptWorldPosition), null, out Vector2 top);
++                Require(prompt.anchoredPosition.y > top.y, "interaction prompt follows merchant overhead");
++                player.transform.position = merchant.transform.position; Tick();
++                Require(ui.IsInteractionPromptVisible && !ui.IsOpen, "overlapping merchant only shows hint and never opens automatically");
++                player.transform.position += Vector3.right * 10;
++                // Keep the cached merchant to test that leaving hides the hint before the next scan.
++                typeof(PlayerMerchantShopUI).GetField("nextScan", flags).SetValue(ui, float.MaxValue);
++                typeof(PlayerMerchantShopUI).GetMethod("Update", flags).Invoke(ui, null);
++                Require(!ui.IsInteractionPromptVisible && !ui.TryOpen(merchant), "leaving range immediately hides hint and denies opening");
++                player.transform.position = merchant.transform.position + Vector3.right; Tick();
++                using (InputManager.Instance.Contexts.Register(new object(), 999, true, allowAuxiliary: false))
++                {
++                    typeof(PlayerMerchantShopUI).GetMethod("LateUpdate", flags).Invoke(ui, null);
++                    Require(!ui.IsInteractionPromptVisible && !ui.TryOpen(merchant), "other modal hides hint and blocks merchant use");
++                }
++                Tick(); Require(ui.IsInteractionPromptVisible, "closing other modal restores nearby hint");
++                merchant.SetVisible(false); Tick();
++                Require(!ui.IsInteractionPromptVisible && !ui.TryOpen(merchant), "hidden merchant cannot show hint or open");
++                merchant.SetVisible(true); Tick();
++            }
++            finally { camera.transform.SetPositionAndRotation(position, rotation); }
++        }
++        private static void OnState(PlayModeStateChange state) { if (state == PlayModeStateChange.EnteredEditMode) Finish(); }
++        private static void Finish()
++        {
++            EditorApplication.update -= Tick; EditorApplication.playModeStateChanged -= OnState;
++            EditorSettings.enterPlayModeOptionsEnabled = previousEnabled; EditorSettings.enterPlayModeOptions = previousOptions;
++            GameplayFocusOwner.TestFocusOverride = null; Time.timeScale = 1; SaveService.ResetStaticStateForTests(); EditorApplication.Exit(passed ? 0 : 1);
++        }
++
++        private static void RenderPreview(string name, int width, int height)
++        {
++            if (SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null) return;
++            var camera = Camera.main;
++            var canvases = UnityEngine.Object.FindObjectsByType<Canvas>(FindObjectsSortMode.None)
++                .Where(canvas => canvas.isRootCanvas && canvas.renderMode == RenderMode.ScreenSpaceOverlay).ToArray();
++            var previous = RenderTexture.active; var previousTarget = camera.targetTexture;
++            var target = new RenderTexture(width, height, 24);
++            try
++            {
++                camera.targetTexture = target;
++                foreach (var canvas in canvases)
++                {
++                    canvas.renderMode = RenderMode.ScreenSpaceCamera; canvas.worldCamera = camera; canvas.planeDistance = .5f;
++                    var scaler = canvas.GetComponent<CanvasScaler>(); if (scaler != null) { scaler.enabled = false; scaler.enabled = true; }
++                }
++                Canvas.ForceUpdateCanvases(); camera.Render(); RenderTexture.active = target;
++                var panel = GameObject.Find("MerchantPanel").GetComponent<RectTransform>();
++                var corners = new Vector3[4]; panel.GetWorldCorners(corners);
++                Vector2 lower = RectTransformUtility.WorldToScreenPoint(camera, corners[0]);
++                Vector2 upper = RectTransformUtility.WorldToScreenPoint(camera, corners[2]);
++                Require(lower.x >= 0 && lower.y >= 0 && upper.x <= width && upper.y <= height, name + " entire shop panel fits within screen");
++                var image = new Texture2D(width, height, TextureFormat.RGBA32, false);
++                image.ReadPixels(new Rect(0, 0, width, height), 0, 0); image.Apply();
++                Directory.CreateDirectory("tmp/economy-previews"); File.WriteAllBytes("tmp/economy-previews/" + name + ".png", image.EncodeToPNG());
++                UnityEngine.Object.DestroyImmediate(image);
++            }
++            finally
++            {
++                foreach (var canvas in canvases) if (canvas != null) { canvas.renderMode = RenderMode.ScreenSpaceOverlay; canvas.worldCamera = null; }
++                camera.targetTexture = previousTarget; RenderTexture.active = previous; target.Release(); UnityEngine.Object.DestroyImmediate(target);
++                Canvas.ForceUpdateCanvases();
++            }
++        }
++
++        private sealed class FlatWorld : IEnemyWorldQueries
++        {
++            public bool HasTerrain => false;
++            public bool IsValidCell(Vector2Int cell) => true;
++            public bool IsWalkableCell(Vector2Int cell) => true;
++            public Vector2Int WorldToCell(Vector3 p) => new Vector2Int(Mathf.FloorToInt(p.x), Mathf.FloorToInt(p.z));
++            public Vector3 CellToWorld(Vector2Int c) => new Vector3(c.x, 0, c.y);
++            public float GetGroundHeight(Vector3 p) => 0;
++            public float GetGroundHeight(Vector2Int c) => 0;
++            public bool CanEnemyMove(Vector3 from, Vector3 to, Vector2 half) => true;
++            public bool IsPlayerInsideLockedEncounter(Vector3 p) => false;
++        }
++    }
++}
+diff --git a/Assets/_Project/Editor/CurrencyHudChecks.cs b/Assets/_Project/Editor/CurrencyHudChecks.cs
+new file mode 100644
+index 0000000..60858d6
+--- /dev/null
++++ b/Assets/_Project/Editor/CurrencyHudChecks.cs
+@@ -0,0 +1,202 @@
++using System;
++using System.Collections;
++using System.Collections.Generic;
++using System.IO;
++using System.Linq;
++using System.Reflection;
++using Necrocis;
++using UnityEditor;
++using UnityEditor.SceneManagement;
++using UnityEngine;
++using UnityEngine.SceneManagement;
++using UnityEngine.UI;
++
++namespace NecrocisEditor
++{
++    public static class CurrencyHudChecks
++    {
++        private const BindingFlags Members = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
++        private static IEnumerator scenario;
++        private static bool started, passed, previousEnabled;
++        private static EnterPlayModeOptions previousOptions;
++        private static double deadline;
++        private static int assertions;
++
++        public static void Run()
++        {
++            if (!Application.isBatchMode || EditorApplication.isPlayingOrWillChangePlaymode)
++                throw new InvalidOperationException("Use an isolated batch project.");
++            passed = started = false; assertions = 0;
++            previousEnabled = EditorSettings.enterPlayModeOptionsEnabled; previousOptions = EditorSettings.enterPlayModeOptions;
++            EditorSettings.enterPlayModeOptionsEnabled = true; EditorSettings.enterPlayModeOptions = EnterPlayModeOptions.DisableDomainReload;
++            GameplayFocusOwner.TestFocusOverride = true;
++            SaveService.UseStorageRootForTests(Path.GetFullPath("tmp/currency-hud-" + Guid.NewGuid().ToString("N")));
++            SessionRuntimeBindings.Register();
++            if (!SaveService.TryBeginNewGame(GameDifficulty.Normal, out var error)) throw new InvalidOperationException(error);
++            EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
++            deadline = EditorApplication.timeSinceStartup + 120;
++            EditorApplication.update += Tick; EditorApplication.playModeStateChanged += OnState;
++            EditorApplication.isPlaying = true;
++        }
++
++        private static void Tick()
++        {
++            if (EditorApplication.timeSinceStartup > deadline) { Debug.LogError("Currency HUD checks timed out."); Finish(); return; }
++            if (!EditorApplication.isPlaying || EditorApplication.isCompiling || Time.frameCount < 3) return;
++            try
++            {
++                if (!started) { started = true; scenario = Checks(); }
++                if (!scenario.MoveNext()) { passed = true; Debug.Log("CURRENCY_HUD_PASS assertions=" + assertions); EditorApplication.isPlaying = false; }
++            }
++            catch (Exception exception) { Debug.LogException(exception); EditorApplication.isPlaying = false; }
++        }
++
++        private static IEnumerator Checks()
++        {
++            InputManager.Instance.Focus.SetNativeFocused(true); InputManager.ResetSessionClock();
++            Time.timeScale = 1;
++            PlayerCurrencyUI currency = null;
++            foreach (string scene in new[] { "Hub", "FinalBoss" })
++            {
++                EditorSceneManager.LoadSceneInPlayMode("Assets/_Project/Scenes/" + scene + ".unity", new LoadSceneParameters(LoadSceneMode.Single));
++                yield return null;
++                double until = EditorApplication.timeSinceStartup + 20;
++                while (EditorApplication.timeSinceStartup < until)
++                {
++                    currency = UnityEngine.Object.FindFirstObjectByType<PlayerCurrencyUI>();
++                    if (SceneManager.GetActiveScene().name == scene && currency != null && currency.Badge != null) break;
++                    yield return null;
++                }
++                Require(currency != null && currency.Badge != null && currency.CoinImage.sprite != null, scene + " auto-installed currency HUD with coin asset");
++                var player = currency.GetComponent<PlayerController>();
++                player.enabled = false; player.GetComponent<PlayerAttack>().enabled = false;
++                player.GetComponent<PlayerClassSkillController>().enabled = false;
++                player.GetComponent<Rigidbody>().isKinematic = true;
++                Require(currency.Amount == (scene == "Hub" ? 0 : 1250), scene + " display amount survives scene change");
++                if (scene == "Hub") SaveService.CreditCurrency(1250);
++                Require(currency.AmountText.text == "1,250", "grouped currency number");
++                Require(currency.Badge.GetComponentsInChildren<Graphic>().All(value => !value.raycastTarget)
++                    && !currency.Badge.GetComponent<CanvasGroup>().blocksRaycasts, "passive HUD does not block gameplay clicks");
++                var composition = player.GetComponent<PlayerCompositionRoot>();
++                composition.InstallHud(); composition.InstallHud();
++                Require(player.GetComponents<PlayerCurrencyUI>().Length == 1
++                    && GameObject.FindObjectsByType<CanvasGroup>(FindObjectsSortMode.None).Count(value => value.name == "CurrencyBadge") == 1,
++                    scene + " repeated HUD install does not duplicate currency");
++                if (scene == "FinalBoss")
++                {
++                    var arena = UnityEngine.Object.FindFirstObjectByType<FinalBossArena>();
++                    var map = UnityEngine.Object.FindFirstObjectByType<ProceduralMap.MapGenerator>();
++                    until = EditorApplication.timeSinceStartup + 15;
++                    while (map != null && !map.IsReady && EditorApplication.timeSinceStartup < until) yield return null;
++                    Require(arena != null && map != null && map.IsReady, "final boss terrain ready for HUD preview");
++                    Vector3 stand = arena.UVToWorld(new Vector2(.5f,.2f)); stand.y = arena.SpawnPosition.y;
++                    player.UnlockY(); player.SpawnAt(stand);
++                    var follow = UnityEngine.Object.FindFirstObjectByType<DontStarveCamera>();
++                    if (follow != null) { follow.SetTarget(player.transform); follow.SnapToTarget(); }
++                    // Preview the real gauge component while the encounter is still at its entrance.
++                    if (UnityEngine.Object.FindFirstObjectByType<FinalBossScreenHealthBar>() == null)
++                    {
++                        var gauge = FinalBossScreenHealthBar.Create(arena.transform,4,4);
++                        gauge.SetSealProgress(0,4);
++                        gauge.BindSeals(arena.GetComponent<FinalBossPhaseOneController>().Pillars);
++                    }
++                }
++                for (int i = 0; i < 3; i++) yield return null;
++                CheckSeparation(currency, scene);
++                foreach (var size in scene == "Hub" ? new[] { new Vector2Int(1920,1080) }
++                    : new[] { new Vector2Int(1920,1080),new Vector2Int(1024,768),new Vector2Int(2560,1080) })
++                {
++                    RenderPreview(currency, scene, size.x, size.y);
++                    yield return null;
++                }
++            }
++            var stats = currency.GetComponent<PlayerStats>().RuntimeStats;
++            float originalMax = stats.MaxHealth;
++            stats.SetBaseStat(CharacterStatType.MaxHealth, 52); stats.SetCurrentHealth(52);
++            for (int i = 0; i < 3; i++) yield return null;
++            CheckSeparation(currency, "wrapped hearts");
++            currency.SetAmount(long.MaxValue);
++            Require(currency.AmountText.text == "9,223,372,036,854,775,807" && currency.Badge.sizeDelta.x <= 320,
++                "large amount stays in compact bounded badge");
++            currency.SetAmount(-1); Require(currency.Amount == 0 && currency.AmountText.text == "0", "negative display input clamps to zero");
++            currency.enabled = false; Require(!currency.Badge.gameObject.activeSelf, "disabled HUD hides badge");
++            currency.enabled = true; Require(currency.Badge.gameObject.activeSelf, "reenabled HUD restores same badge");
++            stats.SetBaseStat(CharacterStatType.MaxHealth, originalMax); currency.SetAmount(0);
++        }
++
++        private static Rect ScreenRect(RectTransform rect, Camera camera)
++        {
++            var corners = new Vector3[4]; rect.GetWorldCorners(corners);
++            Vector2 first = RectTransformUtility.WorldToScreenPoint(camera, corners[0]);
++            Vector2 last = RectTransformUtility.WorldToScreenPoint(camera, corners[2]);
++            return Rect.MinMaxRect(first.x,first.y,last.x,last.y);
++        }
++
++        private static void CheckSeparation(PlayerCurrencyUI currency, string context)
++        {
++            Canvas.ForceUpdateCanvases();
++            typeof(PlayerCurrencyUI).GetMethod("LateUpdate", Members).Invoke(currency, null);
++            var heart = currency.GetComponent<PlayerHeartUI>();
++            Rect coin = ScreenRect(currency.Badge, null), hearts = ScreenRect(heart.HeartContainer, null);
++            Require(!coin.Overlaps(hearts) && coin.yMax <= hearts.yMin, context + " currency below hearts without overlap");
++            Require(coin.xMin >= 0 && coin.yMin >= 0 && coin.xMax <= Screen.width + 1 && coin.yMax <= Screen.height + 1,
++                context + " badge within screen bounds");
++            var gauges = UnityEngine.Object.FindObjectsByType<FinalBossScreenHealthBar>(FindObjectsSortMode.None);
++            if (context == "FinalBoss") Require(gauges.Length > 0, "final boss preview includes real boss gauge");
++            foreach (var gauge in gauges)
++            {
++                var panel = gauge.transform.Find("StageGaugePanel") as RectTransform;
++                Require(panel == null || !coin.Overlaps(ScreenRect(panel,null)), context + " no overlap with final boss gauge");
++            }
++        }
++
++        private static void RenderPreview(PlayerCurrencyUI currency, string scene, int width, int height)
++        {
++            if (SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null) return;
++            var camera = Camera.main;
++            Require(camera != null, "preview scene has game camera");
++            var canvases = UnityEngine.Object.FindObjectsByType<Canvas>(FindObjectsSortMode.None)
++                .Where(value => value.isRootCanvas && value.renderMode == RenderMode.ScreenSpaceOverlay).ToArray();
++            var previous = RenderTexture.active; var previousTarget = camera.targetTexture;
++            var target = new RenderTexture(width,height,24);
++            try
++            {
++                foreach (var gauge in UnityEngine.Object.FindObjectsByType<FinalBossScreenHealthBar>(FindObjectsSortMode.None))
++                    gauge.GetComponent<CanvasGroup>().alpha = 1;
++                camera.targetTexture = target;
++                foreach (var canvas in canvases)
++                {
++                    canvas.renderMode = RenderMode.ScreenSpaceCamera; canvas.worldCamera = camera; canvas.planeDistance = .5f;
++                    var scaler = canvas.GetComponent<CanvasScaler>();
++                    if (scaler != null) { scaler.enabled = false; scaler.enabled = true; }
++                }
++                Canvas.ForceUpdateCanvases();
++                typeof(PlayerCurrencyUI).GetMethod("LateUpdate",Members).Invoke(currency,null);
++                Canvas.ForceUpdateCanvases(); camera.Render(); RenderTexture.active = target;
++                var image = new Texture2D(width,height,TextureFormat.RGBA32,false);
++                image.ReadPixels(new Rect(0,0,width,height),0,0); image.Apply();
++                Directory.CreateDirectory("tmp/currency-hud-previews");
++                File.WriteAllBytes("tmp/currency-hud-previews/"+scene+"-"+width+"x"+height+".png", image.EncodeToPNG());
++                UnityEngine.Object.DestroyImmediate(image);
++                Rect rect = ScreenRect(currency.Badge,camera);
++                Require(rect.xMin >= -1 && rect.yMin >= -1 && rect.xMax <= width+1 && rect.yMax <= height+1,
++                    scene+" "+width+"x"+height+" currency stays on screen");
++            }
++            finally
++            {
++                foreach (var canvas in canvases) if (canvas != null) { canvas.renderMode=RenderMode.ScreenSpaceOverlay; canvas.worldCamera=null; }
++                camera.targetTexture=previousTarget; RenderTexture.active=previous; target.Release(); UnityEngine.Object.DestroyImmediate(target);
++                Canvas.ForceUpdateCanvases();
++            }
++        }
++
++        private static void Require(bool value,string label) { assertions++; if (!value) throw new InvalidOperationException(label); }
++        private static void OnState(PlayModeStateChange state) { if (state==PlayModeStateChange.EnteredEditMode) Finish(); }
++        private static void Finish()
++        {
++            EditorApplication.update-=Tick; EditorApplication.playModeStateChanged-=OnState;
++            EditorSettings.enterPlayModeOptionsEnabled=previousEnabled; EditorSettings.enterPlayModeOptions=previousOptions;
++            GameplayFocusOwner.TestFocusOverride=null; Time.timeScale=1; SaveService.ResetStaticStateForTests(); EditorApplication.Exit(passed?0:1);
++        }
++    }
++}
+diff --git a/Assets/_Project/Editor/ItemBalanceReviewChecks.cs b/Assets/_Project/Editor/ItemBalanceReviewChecks.cs
+index f6358d1..70d6f00 100644
+--- a/Assets/_Project/Editor/ItemBalanceReviewChecks.cs
++++ b/Assets/_Project/Editor/ItemBalanceReviewChecks.cs
+@@ -27,6 +27,7 @@ namespace NecrocisEditor
+             oldOptions = EditorSettings.enterPlayModeOptions;
+             EditorSettings.enterPlayModeOptionsEnabled = true;
+             EditorSettings.enterPlayModeOptions = EnterPlayModeOptions.DisableDomainReload;
++            GameplayFocusOwner.TestFocusOverride = true;
+             SaveService.UseStorageRootForTests(Path.GetFullPath("tmp/item-review-saves"));
+             EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+             new GameObject("ReviewAudioListener").AddComponent<AudioListener>();
+@@ -71,6 +72,8 @@ namespace NecrocisEditor
+                 Acquire(inventory, "forbidden_growth");
+                 Equal(attack + 3, stats.AttackPower, "forbidden growth grants useful attack");
+                 Equal(health - 2, stats.MaxHealth, "forbidden growth health cost");
++                Require(inventory.TryGetItemEntry("forbidden_growth", out var forbidden) && forbidden.Description.Contains("-2")
++                    && forbidden.Description.Contains("+3"), "forbidden growth description matches restored effect");
+                 Require(inventory.RemoveItem("forbidden_growth"), "remove forbidden growth");
+                 Equal(attack, stats.AttackPower, "removing curse restores attack");
+                 Equal(health, stats.MaxHealth, "removing curse restores maximum health");
+@@ -150,6 +153,23 @@ namespace NecrocisEditor
+                 }
+                 inventory.ClearAllItems();
+ 
++                var growth = ScriptableObject.CreateInstance<LevelProgressionConfig>();
++                Require(growth.bioGambleMinDelta == 1 && growth.bioGambleMaxDelta == 2, "bio gamble default guarantees base growth");
++                var randomState = UnityEngine.Random.state;
++                try
++                {
++                    UnityEngine.Random.InitState(1111);
++                    bool doubled = false;
++                    for (int roll = 0; roll < 100; roll++)
++                    {
++                        int multiplier = growth.RollGrowthMultiplier();
++                        Require(multiplier == 1 || multiplier == 2, "bio gamble cannot erase growth " + roll);
++                        doubled |= multiplier == 2;
++                    }
++                    Require(doubled, "bio gamble can still double growth");
++                }
++                finally { UnityEngine.Random.state = randomState; UnityEngine.Object.Destroy(growth); }
++
+                 var target = Enemy(new Vector3(0, 0, 4));
+                 var nearby = Enemy(new Vector3(1, 0, 4));
+                 Acquire(inventory, "explosive_blood_cell");
+@@ -171,6 +191,22 @@ namespace NecrocisEditor
+                 status.ApplyBleed(3.2f, .8f, 8); status.ApplyBleed(3.2f, .8f, 1);
+                 Equal(8, Get<float>(status, "bleedTickDamage"), "weak child projectile cannot replace strong bleed");
+                 status.ResetEffects();
++                var strongSource = HealthEffectSource.ForOwner(go, "review-strong-dot");
++                var weakSource = HealthEffectSource.ForOwner(go, "review-weak-dot");
++                status.ApplyPoison(4, 1, 10, strongSource);
++                status.ApplyPoison(8, 1, .5f, weakSource);
++                Equal(10, Get<float>(status, "poisonTickDamage"), "weak poison from another item cannot overwrite strong poison");
++                Require(Get<HealthEffectSource>(status, "poisonSource") == strongSource, "strong poison keeps its owning source");
++                Require(Get<System.Collections.IDictionary>(status, "poisonRecords").Count == 1, "weaker poison does not stack as a secondary tick");
++                status.ApplyBleed(3.2f, .8f, 8, strongSource);
++                status.ApplyBleed(6.4f, .8f, 1, weakSource);
++                Equal(8, Get<float>(status, "bleedTickDamage"), "weak bleed from another item cannot overwrite strong bleed");
++                Require(Get<System.Collections.IDictionary>(status, "bleedRecords").Count == 1, "weaker bleed does not stack as a secondary tick");
++                status.RemoveItemSource(weakSource);
++                Require(status.IsPoisoned && status.IsBleeding, "removing weaker source does not cancel stronger effects");
++                status.RemoveItemSource(strongSource);
++                Require(!status.IsPoisoned && !status.IsBleeding, "removing actual source still retires its status effects");
++                status.ResetEffects();
+ 
+                 var puddle = AcidPuddle.Spawn(target.transform.position, .5f, 4, 2, 1);
+                 float pendingTick = Get<float>(puddle, "nextTickTime");
+@@ -241,6 +277,7 @@ namespace NecrocisEditor
+             EditorSettings.enterPlayModeOptionsEnabled = oldOptionsEnabled;
+             EditorSettings.enterPlayModeOptions = oldOptions;
+             SaveService.ResetStaticStateForTests();
++            GameplayFocusOwner.TestFocusOverride = null;
+             Directory.CreateDirectory("output/item-review");
+             File.WriteAllLines("output/item-review/unity-checks.txt", checks);
+             Debug.Log("[ItemReview] " + (passed ? "PASS" : "FAIL") + ": " + checks.Count + " checks");
+diff --git a/Assets/_Project/Editor/MerchantChecks.cs b/Assets/_Project/Editor/MerchantChecks.cs
+new file mode 100644
+index 0000000..d358b3d
+--- /dev/null
++++ b/Assets/_Project/Editor/MerchantChecks.cs
+@@ -0,0 +1,229 @@
++using System;
++using System.Collections;
++using System.Collections.Generic;
++using System.IO;
++using System.Linq;
++using System.Reflection;
++using Necrocis;
++using ProceduralMap;
++using UnityEditor;
++using UnityEditor.SceneManagement;
++using UnityEngine;
++using UnityEngine.SceneManagement;
++
++namespace NecrocisEditor
++{
++    public static class MerchantChecks
++    {
++        private const BindingFlags Members = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
++        private static int assertions;
++        private static bool passed, started, previousEnabled;
++        private static EnterPlayModeOptions previousOptions;
++        private static IEnumerator animation;
++        private static double deadline;
++
++        public static void Run()
++        {
++            if (!Application.isBatchMode || EditorApplication.isPlayingOrWillChangePlaymode)
++                throw new InvalidOperationException("Run in an isolated batch project.");
++            assertions = 0; passed = started = false;
++            GameplayFocusOwner.TestFocusOverride = true;
++            SaveService.UseStorageRootForTests(Path.GetFullPath("tmp/merchant-check-" + Guid.NewGuid().ToString("N")));
++            SessionRuntimeBindings.Register();
++            try
++            {
++                Require(SaveService.TryBeginNewGame(GameDifficulty.Normal, out var error), "isolated run: " + error);
++                CheckSelection(); CheckScenes();
++                previousEnabled = EditorSettings.enterPlayModeOptionsEnabled; previousOptions = EditorSettings.enterPlayModeOptions;
++                EditorSettings.enterPlayModeOptionsEnabled = true; EditorSettings.enterPlayModeOptions = EnterPlayModeOptions.DisableDomainReload;
++                EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
++                deadline = EditorApplication.timeSinceStartup + 120;
++                EditorApplication.update += Tick; EditorApplication.playModeStateChanged += State;
++                EditorApplication.isPlaying = true;
++            }
++            catch (Exception exception) { Debug.LogException(exception); GameplayFocusOwner.TestFocusOverride = null; SaveService.ResetStaticStateForTests(); EditorApplication.Exit(1); }
++        }
++
++        private static void CheckSelection()
++        {
++            var boss = new RectInt(48, 48, 32, 32);
++            Vector2Int start = new Vector2Int(64, 6);
++            bool Walk(Vector2Int cell) => true;
++            bool Move(Vector2Int a, Vector2Int b) => true;
++            UnityEngine.Random.InitState(8261); var random = UnityEngine.Random.state;
++            var positions = new HashSet<Vector2Int>();
++            for (int seed = 0; seed < 100; seed++)
++            {
++                Require(MerchantPlacement.TryChoose(128, 128, seed, start, boss, Walk, Move, boss.Contains, out var p, out bool preferred), "selection seed " + seed);
++                Require(preferred && Vector2Int.Distance(p, start) >= 30 && MerchantPlacement.DistanceToArea(p, boss) >= 20, "entrance and arena separation seed " + seed);
++                Require(MerchantPlacement.TryChoose(128, 128, seed, start, boss, Walk, Move, boss.Contains, out var repeated, out _) && repeated == p, "seed deterministic " + seed);
++                Require(MerchantPlacement.TryChoose(128, 128, seed, start, boss, Walk, Move, boss.Contains, out var nearby, out _, nearEntrance: true)
++                    && Vector2Int.Distance(nearby, start) >= 3 && Vector2Int.Distance(nearby, start) <= MerchantPlacement.TestEntranceRadius,
++                    "test placement stays near entrance seed " + seed);
++                positions.Add(p);
++            }
++            Require(positions.Count > 50, "placement varies across map seeds");
++            Require(UnityEngine.Random.state.Equals(random), "placement preserves combat's global random stream");
++            Require(MerchantPlacement.TryChoose(30, 30, 7, new Vector2Int(15, 15), null, Walk, Move, null, out var small, out bool strict)
++                && !strict && Vector2Int.Distance(small, new Vector2Int(15, 15)) > 16, "small maps use distant safe fallback");
++            Require(!MerchantPlacement.TryChoose(20, 20, 7, start, null, _ => false, Move, null, out _, out _), "no placement on invalid ground");
++            bool Split(Vector2Int p) => p.x != 25;
++            Require(MerchantPlacement.TryChoose(60, 60, 10, new Vector2Int(5, 5), null, Split, Move, null, out var connected, out _)
++                && connected.x < 25, "merchant cannot spawn on disconnected island");
++        }
++
++        private static void CheckScenes()
++        {
++            Sprite[] sprites = Resources.LoadAll<Sprite>(WorldMerchantNpc.IdleResourcePath);
++            Require(sprites.Length == 4, "four imported idle frames");
++            foreach (Sprite sprite in sprites)
++                Require(sprite.texture.filterMode == FilterMode.Point && sprite.rect.width == 513 && sprite.rect.height == 569,
++                    "consistent pixel-art frame import: " + sprite.name);
++            var expected = new Dictionary<BiomeType, Vector2Int>();
++            foreach (string name in new[] { "Intestine", "Liver", "Stomach", "Lung" })
++            {
++                EditorSceneManager.OpenScene("Assets/_Project/Scenes/" + name + ".unity", OpenSceneMode.Single);
++                var bridge = UnityEngine.Object.FindFirstObjectByType<ProceduralBiomeBridge>();
++                var map = UnityEngine.Object.FindFirstObjectByType<MapGenerator>();
++                Require(bridge != null && map != null, name + " actual scene terrain and bridge");
++                Invoke(bridge, "Awake"); map.GenerateMap();
++                Require(map.IsReady, name + " real terrain generated");
++                var spawner = WorldMerchantSpawner.Ensure(bridge);
++                typeof(WorldMerchantSpawner).GetField("spawnNearEntranceForTesting", Members).SetValue(spawner, false);
++                spawner.SpawnNow();
++                Require(spawner.Merchant != null && spawner.UsedPreferredDistances, name + " one merchant with preferred distances");
++                Vector2Int cell = spawner.Merchant.Cell;
++                Require(map.WorldToCell(spawner.Merchant.transform.position) == cell, name + " merchant world position matches terrain cell");
++                expected[bridge.BiomeType] = cell;
++                Require(Vector2Int.Distance(cell, bridge.WorldToGrid(bridge.GetPlayerSpawnPosition())) >= 30,
++                    name + " merchant far from entrance");
++                Require(!spawner.BossArea.HasValue || MerchantPlacement.DistanceToArea(cell, spawner.BossArea.Value) >= 20,
++                    name + " merchant far from boss walls and approach");
++                Require(!map.Data.GetCell(cell.x, cell.y).Occupied && map.IsCellWalkable(cell.x, cell.y), name + " merchant on unoccupied safe ground");
++                Require(!spawner.Merchant.IsVisible, name + " hidden outside loaded chunks");
++                var chunks = (HashSet<Vector2Int>)typeof(BiomeManager).GetField("loadedChunks", Members).GetValue(bridge);
++                Vector2Int chunk = bridge.GridToChunk(cell.x, cell.y);
++                chunks.Add(chunk); spawner.RefreshVisibility(); Require(spawner.Merchant.IsVisible, name + " visible in loaded chunk");
++                chunks.Remove(chunk); spawner.RefreshVisibility(); Require(!spawner.Merchant.IsVisible, name + " hidden on chunk unload");
++                chunks.Add(chunk); spawner.RefreshVisibility();
++                WorldMerchantSpawner.Ensure(bridge).SpawnNow(); spawner.SpawnNow();
++                Require(bridge.GetComponentsInChildren<WorldMerchantNpc>(true).Length == 1, name + " repeated spawning does not duplicate merchant");
++                RenderPreview(name, map, spawner.Merchant);
++                UnityEngine.Object.DestroyImmediate(spawner.Merchant.gameObject); UnityEngine.Object.DestroyImmediate(spawner);
++                spawner = WorldMerchantSpawner.Ensure(bridge);
++                typeof(WorldMerchantSpawner).GetField("spawnNearEntranceForTesting", Members).SetValue(spawner, false);
++                spawner.SpawnNow();
++                Require(spawner.Merchant != null && spawner.Merchant.Cell == cell, name + " stored placement reused on reentry");
++                UnityEngine.Object.DestroyImmediate(spawner.Merchant.gameObject); UnityEngine.Object.DestroyImmediate(spawner);
++                spawner = WorldMerchantSpawner.Ensure(bridge); spawner.SpawnNow();
++                Vector2Int entrance = bridge.WorldToGrid(bridge.GetPlayerSpawnPosition());
++                Require(spawner.SpawnNearEntranceForTesting && spawner.Merchant != null
++                    && Vector2Int.Distance(spawner.Merchant.Cell, entrance) <= MerchantPlacement.TestEntranceRadius,
++                    name + " test mode overrides old far-away placement");
++                var preserved = SaveService.FindWorldMerchant(bridge.BiomeType, bridge.Seed);
++                Require(preserved != null && new Vector2Int(preserved.x, preserved.y) == cell, name + " normal saved placement remains intact during test mode");
++                Debug.Log("MERCHANT_TEST_NEAR " + name + " cell=" + spawner.Merchant.Cell + " entranceDistance=" + Vector2Int.Distance(spawner.Merchant.Cell, entrance));
++                Debug.Log("MERCHANT_SCENE " + name + " cell=" + cell + " entranceDistance="
++                    + Vector2Int.Distance(cell, bridge.WorldToGrid(bridge.GetPlayerSpawnPosition())));
++            }
++            SaveService.ClearActiveSessionReference();
++            Require(SaveService.TryContinue(GameDifficulty.Normal, out var error), "continue merchant placements: " + error);
++            foreach (var entry in expected)
++            {
++                var stored = SaveService.FindWorldMerchant(entry.Key, SaveService.GetOrCreateBiomeSeed(entry.Key));
++                Require(stored != null && new Vector2Int(stored.x, stored.y) == entry.Value, entry.Key + " placement survives save reload");
++            }
++        }
++
++        private static void RenderPreview(string name, MapGenerator map, WorldMerchantNpc merchant)
++        {
++            if (SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null) return;
++            var node = new GameObject("MerchantPreviewCamera"); var camera = node.AddComponent<Camera>(); node.tag = "MainCamera";
++            camera.orthographic = true; camera.orthographicSize = 2.3f;
++            camera.transform.position = merchant.transform.position + new Vector3(0, 7, -6);
++            camera.transform.LookAt(merchant.transform.position + Vector3.up * .8f);
++            camera.clearFlags = CameraClearFlags.SolidColor; camera.backgroundColor = new Color(.12f, .07f, .1f);
++            typeof(MapGenerator).GetField("player", Members).SetValue(map, merchant.transform); Invoke(map, "Update");
++            foreach (var billboard in merchant.GetComponentsInChildren<Billboard>()) Invoke(billboard, "LateUpdate");
++            var target = new RenderTexture(640, 640, 24); var previous = RenderTexture.active;
++            try
++            {
++                camera.targetTexture = target; camera.Render(); RenderTexture.active = target;
++                var image = new Texture2D(640, 640, TextureFormat.RGBA32, false);
++                image.ReadPixels(new Rect(0, 0, 640, 640), 0, 0); image.Apply();
++                Directory.CreateDirectory("tmp/merchant-previews");
++                File.WriteAllBytes("tmp/merchant-previews/" + name + ".png", image.EncodeToPNG());
++                UnityEngine.Object.DestroyImmediate(image);
++            }
++            finally
++            {
++                RenderTexture.active = previous; camera.targetTexture = null; target.Release();
++                UnityEngine.Object.DestroyImmediate(target); UnityEngine.Object.DestroyImmediate(node);
++            }
++        }
++
++        private static void Tick()
++        {
++            if (EditorApplication.timeSinceStartup > deadline) { Debug.LogError("Merchant idle checks timed out."); Finish(); return; }
++            if (!EditorApplication.isPlaying || EditorApplication.isCompiling || Time.frameCount < 3) return;
++            try
++            {
++                if (!started) { started = true; animation = CheckAnimation(); }
++                if (!animation.MoveNext())
++                { passed = true; Debug.Log("MERCHANT_PASS assertions=" + assertions); EditorApplication.isPlaying = false; }
++            }
++            catch (Exception exception) { Debug.LogException(exception); EditorApplication.isPlaying = false; }
++        }
++
++        private static IEnumerator CheckAnimation()
++        {
++            InputManager.Instance.Focus.SetNativeFocused(true); InputManager.ResetSessionClock();
++            Time.timeScale = 1;
++            var parent = new GameObject("MerchantIdleCheck");
++            parent.AddComponent<AudioListener>();
++            var merchant = WorldMerchantNpc.Create(parent.transform, Vector2Int.zero, new Vector3(2, 0, 2));
++            Require(merchant != null && merchant.FrameIndex == 0, "idle begins at first frame");
++            Vector3 ground = merchant.transform.position;
++            float end = Time.time + 1.02f; while (Time.time < end) yield return null;
++            Require(merchant.FrameIndex != 0 && merchant.transform.position == ground, "idle animates without walking");
++            int frame = merchant.FrameIndex; Time.timeScale = 0;
++            double wait = EditorApplication.timeSinceStartup + .15; while (EditorApplication.timeSinceStartup < wait) yield return null;
++            Require(merchant.FrameIndex == frame, "idle pauses with game time"); Time.timeScale = 1;
++            end = Time.time + .65f; while (Time.time < end) yield return null;
++            Require(merchant.FrameIndex == 0 && merchant.transform.position == ground, "idle returns seamlessly to rest");
++            foreach (string name in new[] { "Intestine", "Liver", "Stomach", "Lung" })
++            {
++                EditorSceneManager.LoadSceneInPlayMode("Assets/_Project/Scenes/" + name + ".unity", new LoadSceneParameters(LoadSceneMode.Single));
++                yield return null;
++                double until = EditorApplication.timeSinceStartup + 20;
++                WorldMerchantSpawner spawner = null;
++                while (EditorApplication.timeSinceStartup < until)
++                {
++                    spawner = UnityEngine.Object.FindObjectsByType<WorldMerchantSpawner>(FindObjectsSortMode.None)
++                        .FirstOrDefault(value => value.gameObject.scene.name == name);
++                    if (spawner != null && spawner.Merchant != null) break;
++                    yield return null;
++                }
++                Require(spawner != null && spawner.Merchant != null, name + " scene startup automatically creates merchant");
++                Require(spawner.GetComponent<BiomeManager>().BiomeType.ToString() == name, name + " runtime biome matches requested scene");
++                var owner = spawner.GetComponent<BiomeManager>();
++                Require(spawner.SpawnNearEntranceForTesting && Vector2Int.Distance(spawner.Merchant.Cell,
++                    owner.WorldToGrid(owner.GetPlayerSpawnPosition())) <= MerchantPlacement.TestEntranceRadius,
++                    name + " live test merchant spawns near player entrance");
++                Require(UnityEngine.Object.FindObjectsByType<WorldMerchantNpc>(FindObjectsSortMode.None).Length == 1,
++                    name + " live scene contains exactly one merchant");
++                Debug.Log("MERCHANT_RUNTIME " + name + " cell=" + spawner.Merchant.Cell);
++            }
++        }
++
++        private static object Invoke(object target, string name) => target.GetType().GetMethod(name, Members).Invoke(target, null);
++        private static void Require(bool condition, string label) { assertions++; if (!condition) throw new InvalidOperationException(label); }
++        private static void State(PlayModeStateChange state) { if (state == PlayModeStateChange.EnteredEditMode) Finish(); }
++        private static void Finish()
++        {
++            EditorApplication.update -= Tick; EditorApplication.playModeStateChanged -= State;
++            EditorSettings.enterPlayModeOptionsEnabled = previousEnabled; EditorSettings.enterPlayModeOptions = previousOptions;
++            Time.timeScale = 1; GameplayFocusOwner.TestFocusOverride = null; SaveService.ResetStaticStateForTests(); EditorApplication.Exit(passed ? 0 : 1);
++        }
++    }
++}
+diff --git a/Assets/_Project/Editor/NewGameEnemyResetChecks.cs b/Assets/_Project/Editor/NewGameEnemyResetChecks.cs
+new file mode 100644
+index 0000000..e6a3ebd
+--- /dev/null
++++ b/Assets/_Project/Editor/NewGameEnemyResetChecks.cs
+@@ -0,0 +1,92 @@
++using System;
++using System.IO;
++using System.Reflection;
++using Necrocis;
++using UnityEditor;
++using UnityEngine;
++
++public static class NewGameEnemyResetChecks
++{
++    private const BindingFlags Private = BindingFlags.Instance | BindingFlags.NonPublic;
++    private static int assertions;
++
++    public static void Run()
++    {
++        int exit = 1;
++        GameObject enemyObject = null, spawnerObject = null;
++        try
++        {
++            if (!Application.isBatchMode || Application.isPlaying)
++                throw new InvalidOperationException("Requires an isolated batch editor.");
++            SessionRuntimeBindings.Register();
++            SaveService.UseStorageRootForTests(Path.GetFullPath("tmp/reset-check-" + Guid.NewGuid().ToString("N")));
++            Require(SaveService.TryBeginNewGame(GameDifficulty.Normal, out var error), "initial run: " + error);
++            string oldRun = SaveService.ActiveRunId;
++            LevelUpManager.RestoreProgress(new PlayerProgressSaveData { level = 30, job = JobType.Mage });
++            foreach (var biome in new[] { BiomeType.Intestine, BiomeType.Liver, BiomeType.Stomach, BiomeType.Lung })
++                SaveService.MarkBossDefeated(biome);
++            var oldVisit = SaveService.EnterLoadedBiome(BiomeType.Intestine, 1234);
++            Require(oldVisit.Stage == 4, "old run has four-boss progression");
++
++            spawnerObject = new GameObject("ResetSpawnerCheck");
++            var spawner = spawnerObject.AddComponent<EnemySpawner>();
++            var rule = new EnemySpawnRuleConfig { name = "ResetCheck", maxHealth = 10, maxAlive = 1 };
++            typeof(EnemySpawner).GetField("config", Private).SetValue(spawner, rule);
++            int grownCount = Population(spawner);
++            Require(grownCount >= 6 && grownCount <= 7, "level 30 population is 6-7");
++
++            enemyObject = new GameObject("ResetHealthCheck");
++            var enemy = enemyObject.AddComponent<EnemyController>();
++            var stats = enemyObject.AddComponent<CharacterStats>();
++            typeof(EnemyController).GetField("config", Private).SetValue(enemy, rule);
++            typeof(EnemyController).GetField("stats", Private).SetValue(enemy, stats);
++            stats.ConfigureBaseStats(new CharacterStatValue(CharacterStatType.MaxHealth, 10));
++            Invoke(enemy, "InitializePlayerLevelHealthScaling");
++            Require(stats.MaxHealth == 20, "level 30 enemy health includes +10");
++            Require(SaveService.TrySaveActiveRun(out error), "save old campaign: " + error);
++
++            Require(SaveService.TryBeginNewGame(GameDifficulty.Normal, out error), "replace campaign: " + error);
++            Require(SaveService.ActiveRunId != oldRun, "new run identity");
++            Require(LevelUpManager.GetCurrentLevel() == 1, "new-game activation resets level before player restoration");
++            Require(LevelUpManager.GetCurrentJob() == JobType.None, "new-game activation resets job");
++            Require(SaveService.IsRestorePending, "full player restoration remains pending");
++            Require(SaveService.RunMonsterStage == 0, "new game resets monster stage");
++            int freshCount = Population(spawner);
++            Require(freshCount >= 1 && freshCount <= 2, "same spawner recalculates level 1 population");
++            Invoke(enemy, "RefreshPlayerLevelHealth");
++            Require(stats.MaxHealth == 10, "existing enemy loses old level health bonus");
++            var freshVisit = SaveService.EnterLoadedBiome(BiomeType.Intestine, 1234);
++            Require(freshVisit.Stage == 0 && freshVisit.RunId != oldVisit.RunId && freshVisit.VisitId != oldVisit.VisitId,
++                "new game cannot reuse the old visit even with the same scene handle");
++            Require(SaveService.IsBossDiscovered(BiomeType.Intestine), "profile artwork discovery remains unlocked");
++            Require(!SaveService.IsBossDefeated(BiomeType.Intestine), "profile discoveries do not raise run monster stage");
++
++            LevelUpManager.RestoreProgress(new PlayerProgressSaveData { level = 26, job = JobType.Mage });
++            Require(SaveService.TrySaveActiveRun(out error), "save continue fixture: " + error);
++            SaveService.ClearActiveSessionReference();
++            LevelUpManager.ResetProgress();
++            Require(SaveService.TryContinue(GameDifficulty.Normal, out error), "continue: " + error);
++            Require(LevelUpManager.GetCurrentLevel() == 26, "continue publishes saved level before player restoration");
++            Require(LevelUpManager.GetCurrentJob() == JobType.Mage, "continue preserves saved job");
++            Debug.Log("NEW_GAME_ENEMY_RESET_PASS assertions=" + assertions + " population=" + grownCount + "->" + freshCount + " health=20->10");
++            exit = 0;
++        }
++        catch (Exception error) { Debug.LogException(error); }
++        finally
++        {
++            if (spawnerObject != null) UnityEngine.Object.DestroyImmediate(spawnerObject);
++            if (enemyObject != null) UnityEngine.Object.DestroyImmediate(enemyObject);
++            SaveService.ResetStaticStateForTests();
++            EditorApplication.Exit(exit);
++        }
++    }
++
++    private static int Population(EnemySpawner spawner) =>
++        (int)typeof(EnemySpawner).GetMethod("GetMaxAlive", Private).Invoke(spawner, new object[] { new WorldDifficultyBalance() });
++    private static void Invoke(object target, string name) => target.GetType().GetMethod(name, Private).Invoke(target, null);
++    private static void Require(bool condition, string message)
++    {
++        assertions++;
++        if (!condition) throw new InvalidOperationException(message);
++    }
++}
+diff --git a/Assets/_Project/Editor/PersistentEnemyChaseChecks.cs b/Assets/_Project/Editor/PersistentEnemyChaseChecks.cs
+new file mode 100644
+index 0000000..3bf26aa
+--- /dev/null
++++ b/Assets/_Project/Editor/PersistentEnemyChaseChecks.cs
+@@ -0,0 +1,249 @@
++using System;
++using System.Collections.Generic;
++using System.IO;
++using System.Reflection;
++using Necrocis;
++using UnityEditor;
++using UnityEditor.SceneManagement;
++using UnityEngine;
++using UnityEngine.Tilemaps;
++
++namespace NecrocisEditor
++{
++    public sealed class ChaseCheckBiome : BiomeManager
++    {
++        protected override void Awake()
++        {
++            biomeType = BiomeType.Intestine;
++            mapWidth = mapHeight = 512; chunkSize = 16; tileSize = 1;
++            base.Awake();
++        }
++        protected override void Start() { }
++        protected override void Update() { }
++        protected override void GenerateObjectsForChunk(Chunk chunk) { }
++        protected override TileSample SampleBaseTile(int x, int y) => default;
++        protected override TileBase GetTileAsset(BiomeTileType type) => null;
++    }
++
++    // Uses actual FSM, pool ownership and visit storage in an isolated Play Mode scene.
++    public static class PersistentEnemyChaseChecks
++    {
++        private const BindingFlags Private = BindingFlags.Instance | BindingFlags.NonPublic;
++        private static bool passed, started, oldOptionsEnabled;
++        private static EnterPlayModeOptions oldOptions;
++        private static double deadline;
++        private static int assertions;
++
++        public static void Run()
++        {
++            if (!Application.isBatchMode || EditorApplication.isPlayingOrWillChangePlaymode)
++                throw new InvalidOperationException("Run in an isolated Unity batch project.");
++            passed = started = false; assertions = 0;
++            oldOptionsEnabled = EditorSettings.enterPlayModeOptionsEnabled;
++            oldOptions = EditorSettings.enterPlayModeOptions;
++            EditorSettings.enterPlayModeOptionsEnabled = true;
++            EditorSettings.enterPlayModeOptions = EnterPlayModeOptions.DisableDomainReload;
++            SaveService.UseStorageRootForTests(Path.GetFullPath("tmp/chase-check-" + Guid.NewGuid().ToString("N")));
++            GameplayFocusOwner.TestFocusOverride = true;
++            EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
++            new GameObject("ChaseCheckAudio").AddComponent<AudioListener>();
++            deadline = EditorApplication.timeSinceStartup + 120;
++            EditorApplication.playModeStateChanged += OnState;
++            EditorApplication.update += Tick;
++            EditorApplication.isPlaying = true;
++        }
++
++        private static void Tick()
++        {
++            if (!started && EditorApplication.isPlaying && !EditorApplication.isCompiling && Time.frameCount > 2)
++            {
++                started = true; Execute(); return;
++            }
++            if (EditorApplication.timeSinceStartup < deadline) return;
++            Debug.LogError("PersistentEnemyChaseChecks timed out."); Finish();
++        }
++
++        private static void Execute()
++        {
++            try
++            {
++                SessionRuntimeBindings.Register();
++                Require(SaveService.TryBeginNewGame(GameDifficulty.Normal, out var error), "isolated run: " + error);
++                InputManager.Instance.Focus.SetNativeFocused(true);
++                InputManager.ResetSessionClock();
++                var playerObject = new GameObject("ChaseCheckPlayer");
++                PlayerCompositionRoot.EnsureGameplay(playerObject);
++                var player = playerObject.GetComponent<PlayerController>();
++                player.enabled = false;
++                var biome = new GameObject("ChaseCheckBiome").AddComponent<ChaseCheckBiome>();
++                var store = EnemyVisitStateStore.ForBiome(biome);
++                Require(store.IsAvailable, "world visit is available");
++                var chunkRoot = new GameObject("OriginChunk").transform;
++                chunkRoot.SetParent(biome.transform, false);
++                var rule = new EnemySpawnRuleConfig { name = "ChaseCheckNormal", moveSpeed = 2, chaseRadius = 6,
++                    leashRadius = 8, maxHealth = 10, attackRange = 1, enableContactDamage = false };
++                var world = new FlatWorld();
++                var context = new EnemySpawnContext(null, world);
++                var spawner = new GameObject("OriginSpawner").AddComponent<EnemySpawner>();
++                spawner.transform.SetParent(chunkRoot, false);
++                spawner.ConfigureForWorld(rule, Vector3.zero);
++                spawner.BindStateStore(store);
++                var identity = spawner.Identity;
++                var enemy = EnemyController.Acquire(chunkRoot, rule.name, EnemyController.GetPoolArchetypeId(rule));
++                enemy.ConfigureWithContext(spawner, rule, Vector3.zero, Vector3.zero, context);
++                List<EnemyController> members = Get<List<EnemyController>>(spawner, "activeEnemies");
++                members.Add(enemy); Set(spawner, "initializedWave", true);
++
++                MovePlayer(player, Vector3.right * 100);
++                Invoke(enemy, "Update");
++                Require(!enemy.IsPlayerInChaseRange() && !enemy.HasPersistentPlayerAggro,
++                    "undetected normal enemy does not acquire a faraway player");
++                MovePlayer(player, Vector3.right * 3);
++                Invoke(enemy, "Update");
++                Require(enemy.HasPersistentPlayerAggro && Get<IEnemyState>(enemy, "currentState") == EnemyChaseState.Instance,
++                    "first detection latches chase");
++                MovePlayer(player, Vector3.right * 100);
++                MoveEnemy(enemy, Vector3.right * 30);
++                Require(enemy.IsPlayerInChaseRange() && !enemy.IsOutOfLeash(), "latched normal ignores detection and anchor distances");
++                EnemyChaseState.Instance.Update(enemy, .5f);
++                Require(enemy.GetComponent<Rigidbody>().position.x > 30
++                    && Get<IEnemyState>(enemy, "currentState") == EnemyChaseState.Instance, "normal keeps moving toward distant player");
++                world.Locked = true;
++                Require(!enemy.IsPlayerInChaseRange(), "locked boss encounter still blocks field detection");
++                world.Locked = false;
++                enemy.ChangeState(EnemyAttackState.Instance);
++                EnemyAttackState.Instance.Update(enemy, 0);
++                Require(Get<IEnemyState>(enemy, "currentState") == EnemyChaseState.Instance && enemy.HasPersistentPlayerAggro,
++                    "leaving attack range resumes persistent chase");
++
++                var eliteRule = rule.CreateRuntimeCopy(); eliteRule.isElite = true; eliteRule.name = "ChaseCheckElite";
++                var elite = Spawn(chunkRoot, eliteRule, context);
++                elite.ChangeState(EnemyChaseState.Instance); Invoke(elite, "Update");
++                Require(!elite.HasPersistentPlayerAggro && !elite.IsPlayerInChaseRange(), "elite retains finite detection");
++                var boss = Spawn(chunkRoot, rule, new EnemySpawnContext(null, world, EnemyEncounterRole.Boss));
++                boss.ChangeState(EnemyChaseState.Instance); Invoke(boss, "Update");
++                Require(!boss.HasPersistentPlayerAggro && !boss.IsPlayerInChaseRange(), "boss retains encounter behavior");
++                var stationaryRule = rule.CreateRuntimeCopy(); stationaryRule.isRanged = true;
++                var stationary = Spawn(chunkRoot, stationaryRule, context);
++                stationary.ChangeState(EnemyChaseState.Instance); Invoke(stationary, "Update");
++                Require(!stationary.HasPersistentPlayerAggro, "stationary ranged enemy remains stationary");
++
++                var reused = Spawn(chunkRoot, rule, context);
++                MovePlayer(player, Vector3.right * 3); Invoke(reused, "Update");
++                var snapshot = reused.CaptureSuspension();
++                reused.ReleaseForSuspension(snapshot);
++                MovePlayer(player, Vector3.right * 100);
++                reused = EnemyController.Acquire(chunkRoot, "ResumedChaser", EnemyController.GetPoolArchetypeId(rule));
++                reused.PrepareSuspendedRestore(null, snapshot, context); reused.PublishSuspendedRestore(); Invoke(reused, "Update");
++                Require(reused.HasPersistentPlayerAggro && reused.IsPlayerInChaseRange(), "suspended logical enemy remembers pursuit");
++                reused.ReleaseToPool();
++                reused = EnemyController.Acquire(chunkRoot, "FreshNormal", EnemyController.GetPoolArchetypeId(rule));
++                reused.ConfigureWithContext(null, rule, Vector3.zero, Vector3.zero, context); Invoke(reused, "Update");
++                Require(!reused.HasPersistentPlayerAggro && !reused.IsPlayerInChaseRange(), "fresh pooled spawn clears previous aggro");
++
++                var idle = EnemyController.Acquire(chunkRoot, "UndetectedNeighbor", EnemyController.GetPoolArchetypeId(rule));
++                idle.ConfigureWithContext(spawner, rule, Vector3.zero, Vector3.forward * 5, context);
++                members.Add(idle);
++                var pursuitLife = enemy.LogicalLife;
++                Require(spawner.SuspendSpawnedEnemies(), "origin placement suspends normally");
++                Require(store.TryGet(identity, out var group) && group.Living.Length == 1 && group.Pursuers.Length == 1,
++                    "unengaged neighbor suspends while pursuit keeps its slot");
++                Require(enemy.gameObject.activeInHierarchy && !pursuitLife.IsSuspended && !pursuitLife.IsRetired,
++                    "pursuing actor remains alive rather than being suspended");
++                Require(enemy.transform.parent.name == "PursuingEnemies" && !enemy.transform.IsChildOf(chunkRoot),
++                    "pursuer detaches from origin chunk");
++                Require(enemy.TrySuspendByOwner() && enemy.gameObject.activeInHierarchy,
++                    "buffered chunk cleanup cannot suspend a retained pursuer");
++                Require(spawner.ParkForReuse(), "native origin spawner can return to its pool");
++                UnityEngine.Object.DestroyImmediate(chunkRoot.gameObject);
++                Require(enemy != null && enemy.gameObject.activeInHierarchy && enemy.HasPersistentPlayerAggro,
++                    "destroying origin chunk does not end chase");
++                float before = enemy.GetComponent<Rigidbody>().position.x;
++                EnemyChaseState.Instance.Update(enemy, .5f);
++                Require(enemy.GetComponent<Rigidbody>().position.x > before, "pursuer keeps moving after chunk unload");
++
++                var reloadedRoot = new GameObject("ReloadedChunk").transform;
++                reloadedRoot.SetParent(biome.transform, false);
++                var reloaded = new GameObject("ReloadedSpawner").AddComponent<EnemySpawner>();
++                reloaded.transform.SetParent(reloadedRoot, false);
++                reloaded.ConfigureWithIdentity(rule, Vector3.zero, identity);
++                reloaded.BindStateStore(store);
++                Require((bool)Invoke(reloaded, "TryResumeStoredGroup"), "origin group restores on return");
++                Require(Get<List<EnemyController>>(reloaded, "activeEnemies").Count == 1
++                    && Get<int>(reloaded, "OccupiedSpawnSlots", true) == 2, "live pursuer reserves one population slot after reload");
++                Invoke(reloaded, "TrySpawnWave", 2);
++                Require(Get<List<EnemyController>>(reloaded, "activeEnemies").Count == 1, "origin cannot duplicate a living pursuer");
++                enemy.ReleaseToPool();
++                Invoke(reloaded, "CleanupReleasedEnemies");
++                Require(pursuitLife.IsRetired && Get<int>(reloaded, "OccupiedSpawnSlots", true) == 1,
++                    "retiring pursuer releases its original population slot");
++                Require(Get<float>(reloaded, "nextSpawnTime") >= Time.time + rule.respawnCooldown - .01f,
++                    "released pursuit slot uses the normal respawn cooldown");
++
++                var last = Spawn(reloadedRoot, rule, context);
++                MovePlayer(player, Vector3.right * 3); Invoke(last, "Update");
++                Require(store.TryRetainPursuer(last, null), "visit can own a loose pursuing enemy");
++                player.Stats.RuntimeStats.ApplyDamage(10000);
++                Require(player.IsDead, "player fixture receives lethal damage");
++                Invoke(last, "Update");
++                Require(!last.HasPersistentPlayerAggro && Get<IEnemyState>(last, "currentState") == EnemyReturnState.Instance,
++                    "player death ends pursuit");
++                store.enabled = false;
++                Require(!last.gameObject.activeInHierarchy && last.LogicalLife == null, "ending visit releases retained actors");
++                Debug.Log("PERSISTENT_ENEMY_CHASE_PASS assertions=" + assertions);
++                passed = true;
++            }
++            catch (Exception error) { Debug.LogException(error); }
++            EditorApplication.isPlaying = false;
++        }
++
++        private static EnemyController Spawn(Transform parent, EnemySpawnRuleConfig rule, EnemySpawnContext context)
++        {
++            var enemy = EnemyController.Acquire(parent, rule.name, EnemyController.GetPoolArchetypeId(rule));
++            enemy.ConfigureWithContext(null, rule, Vector3.zero, Vector3.zero, context);
++            return enemy;
++        }
++        private static void MovePlayer(PlayerController player, Vector3 position)
++        {
++            player.transform.position = position; player.GetComponent<Rigidbody>().position = position; Physics.SyncTransforms();
++        }
++        private static void MoveEnemy(EnemyController enemy, Vector3 position)
++        {
++            enemy.transform.position = position; enemy.GetComponent<Rigidbody>().position = position; Physics.SyncTransforms();
++        }
++        private static object Invoke(object target, string name, params object[] args)
++            => target.GetType().GetMethod(name, Private).Invoke(target, args);
++        private static T Get<T>(object target, string name, bool property = false) => (T)(property
++            ? target.GetType().GetProperty(name, Private).GetValue(target)
++            : target.GetType().GetField(name, Private).GetValue(target));
++        private static void Set(object target, string name, object value) => target.GetType().GetField(name, Private).SetValue(target, value);
++        private static void Require(bool value, string label)
++        {
++            assertions++; if (!value) throw new InvalidOperationException(label);
++        }
++        private static void OnState(PlayModeStateChange state)
++        {
++            if (state == PlayModeStateChange.EnteredEditMode) Finish();
++        }
++        private static void Finish()
++        {
++            EditorApplication.update -= Tick; EditorApplication.playModeStateChanged -= OnState;
++            EditorSettings.enterPlayModeOptionsEnabled = oldOptionsEnabled; EditorSettings.enterPlayModeOptions = oldOptions;
++            GameplayFocusOwner.TestFocusOverride = null; SaveService.ResetStaticStateForTests();
++            EditorApplication.Exit(passed ? 0 : 1);
++        }
++        private sealed class FlatWorld : IEnemyWorldQueries
++        {
++            public bool Locked;
++            public bool HasTerrain => false;
++            public bool IsValidCell(Vector2Int cell) => true;
++            public bool IsWalkableCell(Vector2Int cell) => true;
++            public Vector2Int WorldToCell(Vector3 position) => new Vector2Int(Mathf.FloorToInt(position.x), Mathf.FloorToInt(position.z));
++            public Vector3 CellToWorld(Vector2Int cell) => new Vector3(cell.x, 0, cell.y);
++            public float GetGroundHeight(Vector3 position) => 0;
++            public float GetGroundHeight(Vector2Int cell) => 0;
++            public bool CanEnemyMove(Vector3 from, Vector3 to, Vector2 halfExtents) => true;
++            public bool IsPlayerInsideLockedEncounter(Vector3 position) => Locked;
++        }
++    }
++}
+diff --git a/Assets/_Project/Editor/RetiredItemChecks.cs b/Assets/_Project/Editor/RetiredItemChecks.cs
+new file mode 100644
+index 0000000..02ef106
+--- /dev/null
++++ b/Assets/_Project/Editor/RetiredItemChecks.cs
+@@ -0,0 +1,295 @@
++using System;
++using System.Collections.Generic;
++using System.IO;
++using System.Linq;
++using System.Reflection;
++using Necrocis;
++using UnityEditor;
++using UnityEditor.SceneManagement;
++using UnityEngine;
++
++namespace NecrocisEditor
++{
++    // Regression checks for retiring the November 14-15 item additions.
++    public static class RetiredItemChecks
++    {
++        private const BindingFlags Members = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
++        private static readonly string[] Retired = { "dilute_mucus",
++            "binding_mucus",
++            "luminous_tissue",
++            "focusing_organ",
++            "split_fragment",
++            "radial_tissue",
++            "acid_leak",
++            "acid_cyst",
++            "elastic_vessel",
++            "layered_vessel",
++            "dilute_mucosa",
++            "concentrated_mucosa",
++            "cooling_nerve",
++            "frost_ganglion",
++            "ruptured_capillary",
++            "spurting_vessel",
++            "clot_membrane",
++            "aggregated_platelets",
++            "regeneration_fragment",
++            "regenerative_marrow",
++            "blood_larva",
++            "pulsing_blood_drone",
++            "shield_vesicle",
++            "layered_guardian",
++            "spiral_fiber",
++            "compressed_alveolus",
++            "suture_stinger",
++            "orbit_vesicle",
++            "spinal_hook",
++            "distance_lens",
++            "impact_marrow",
++            "clasping_tendon",
++            "burst_valve",
++            "opening_cartilage",
++            "reflex_ganglion",
++            "resonant_bone",
++            "mana_reservoir",
++            "rehearsal_tissue",
++            "differentiation_cell",
++            "residual_muscle",
++            "medulla_valve",
++            "paired_nerve",
++            "retaliation_cortex",
++            "long_synapse",
++            "ciliated_sole",
++            "friction_mucus",
++            "afterimage_fiber",
++            "elastic_joint",
++            "pressure_pouch",
++            "landing_pad",
++            "corner_nerve",
++            "twin_step",
++            "steady_step",
++            "escape_vein",
++            "infectious_mucus",
++            "frozen_fissure",
++            "bloodtrail_receptor",
++            "clot_disruptor",
++            "compound_antigen",
++            "acid_seal",
++            "nerve_wick",
++            "slow_coagulum",
++            "serum_leech",
++            "cold_bloom",
++            "rupture_platelets",
++            "surplus_serum",
++            "buffer_fat",
++            "scar_tissue",
++            "leukocyte_barrier",
++            "shock_absorber",
++            "pulse_stitch",
++            "fibrin_lock",
++            "serous_rind",
++            "recovery_capsule",
++            "target_lymphocyte",
++            "predator_larva",
++            "bilobed_parasite",
++            "marrow_nest",
++            "retrieval_tentacle",
++            "guardian_spore",
++            "feeder_sac",
++            "patrolling_rib",
++            "pulse_companion",
++            "relay_colony",
++            "scent_receptor",
++            "organ_imprint",
++            "mutation_lens",
++            "marrow_memory",
++            "symbiotic_receptor",
++            "boss_marrow_seal",
++            "lymph_reservoir",
++            "regional_buffer",
++            "trophy_receptor",
++            "redundancy_filter" };
++        private static readonly string[] Original = { "double_core",
++            "triple_core",
++            "homing_cell",
++            "hypertrophy_cell",
++            "reflux_organ",
++            "piercing_mucus",
++            "laryngeal_nerve",
++            "beam_organ",
++            "split_tissue",
++            "explosive_blood_cell",
++            "acidic_rupture",
++            "cell_proliferation",
++            "pulse_bullet",
++            "vascular_reflection",
++            "toxic_mucosa",
++            "freezing_nerve",
++            "hemorrhage_organ",
++            "overheated_organ",
++            "mutant_eye",
++            "organ_tentacle",
++            "rampage_bloodflow",
++            "muscle_spasm",
++            "unstable_core",
++            "bio_resonance",
++            "blood_pressure_burst",
++            "void_cell",
++            "forbidden_growth",
++            "overclock_nerve",
++            "blood_contract",
++            "hyperplasia_heart",
++            "decay_organ",
++            "rupture_muscle",
++            "imperfect_regeneration",
++            "severance_reflex",
++            "bio_gamble",
++            "exoskeleton",
++            "platelet_membrane",
++            "recovery_factor",
++            "reflective_skin",
++            "bio_barrier",
++            "split_regeneration",
++            "infected_host",
++            "spore_colony",
++            "blood_drone",
++            "guardian_organ",
++            "tentacle_colony",
++            "electric_neural_network",
++            "infection_transference",
++            "macrophage",
++            "gluttonous_organ",
++            "heart_sniper",
++            "bloodflow_acceleration",
++            "focused_nerve",
++            "execution_instinct",
++            "berserk_cell",
++            "unstable_cell",
++            "grotesque_growth",
++            "mutation_rampage",
++            "parasitic_bomb",
++            "frenzy_hormone",
++            "dense_muscle",
++            "hardened_muscle",
++            "vital_cell",
++            "vital_organ",
++            "swift_cell",
++            "elastic_fiber",
++            "elongated_fiber",
++            "active_fiber" };
++        private static bool passed, started, oldOptionsEnabled;
++        private static EnterPlayModeOptions oldOptions;
++        private static double deadline;
++        private static int assertions;
++        public static void Run()
++        {
++            if (!Application.isBatchMode || EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Use an isolated Unity batch project.");
++            passed = started = false; assertions = 0;
++            oldOptionsEnabled = EditorSettings.enterPlayModeOptionsEnabled; oldOptions = EditorSettings.enterPlayModeOptions;
++            EditorSettings.enterPlayModeOptionsEnabled = true; EditorSettings.enterPlayModeOptions = EnterPlayModeOptions.DisableDomainReload;
++            SaveService.UseStorageRootForTests(Path.GetFullPath("tmp/retired-items-" + Guid.NewGuid().ToString("N")));
++            GameplayFocusOwner.TestFocusOverride = true;
++            EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
++            deadline = EditorApplication.timeSinceStartup + 120;
++            EditorApplication.playModeStateChanged += OnState; EditorApplication.update += Tick; EditorApplication.isPlaying = true;
++        }
++        private static void Tick()
++        {
++            if (!started && EditorApplication.isPlaying && !EditorApplication.isCompiling && Time.frameCount > 2)
++            { started = true; Execute(); return; }
++            if (EditorApplication.timeSinceStartup < deadline) return;
++            Debug.LogError("RetiredItemChecks timed out."); Finish();
++        }
++        private static void Execute()
++        {
++            try
++            {
++                SessionRuntimeBindings.Register();
++                Require(SaveService.TryBeginNewGame(GameDifficulty.Normal,out var error),"isolated new run: " + error);
++                InputManager.Instance.Focus.SetNativeFocused(true); InputManager.ResetSessionClock();
++                var root = new GameObject("RetiredItemCheckPlayer"); PlayerCompositionRoot.EnsureGameplay(root);
++                var player = root.GetComponent<PlayerController>(); player.enabled = false;
++                root.GetComponent<PlayerAttack>().enabled = false; root.GetComponent<PlayerClassSkillController>().enabled = false;
++                var stats = player.Stats.RuntimeStats;
++                stats.SetBaseStat(CharacterStatType.MaxHealth,100); stats.SetBaseStat(CharacterStatType.AttackPower,10);
++                stats.SetBaseStat(CharacterStatType.AttackSpeed,1); stats.SetBaseStat(CharacterStatType.MoveSpeed,5); stats.SetCurrentHealth(100);
++                var inventory = root.GetComponent<PlayerItemManager>(); inventory.PopulateBasicProjectileTemplateItems();
++                Require(ItemDefinitions.All.Count == 68 && inventory.ItemEntries.Count == 68,"68 original entries remain");
++                Require(ItemDefinitions.All.Select(item=>item.ItemId).ToHashSet(StringComparer.OrdinalIgnoreCase).SetEquals(Original),"exact original catalog IDs preserved");
++                foreach(string id in Retired)
++                {
++                    Require(!ItemDefinitions.TryGet(id,out _) && !inventory.TryGetItemEntry(id,out _),id+" absent from catalog and F8 list");
++                    Require(!inventory.TryAcquireItem(id,out var reason) && reason == PlayerItemAcquireFailureReason.NotFoundInCatalog,id+" cannot be acquired");
++                }
++                foreach(string id in Original) Require(inventory.TryAcquireItem(id,out _),"original can be acquired: "+id);
++                Require(inventory.ItemCount == 68,"original items retain unlimited inventory");
++                inventory.ClearAllItems();
++                var serialized = Get<List<PlayerItemManager.PlayerItemEntry>>(inventory,"itemEntries");
++                foreach(string id in Retired) serialized.Add(new PlayerItemManager.PlayerItemEntry(id,id,"stale serialized item",PlayerItemCategory.AttackStyle));
++                Set(inventory,"startingItemIds",Retired.ToList()); inventory.RebuildCatalog();
++                Require(inventory.ItemEntries.Count == 68 && Get<List<string>>(inventory,"startingItemIds").Count == 0,"stale scene and prefab entries are purged");
++                var mixedSave = Retired.Select(id=>new SavedItemStateData{itemId=id}).ToList();
++                mixedSave.AddRange(new[]{new SavedItemStateData{itemId="dense_muscle"},new SavedItemStateData{itemId="swift_cell"},new SavedItemStateData{itemId="swift_cell"}});
++                inventory.RestoreSavedItems(mixedSave);
++                Require(inventory.ItemCount == 3 && inventory.CaptureSavedItems().All(item=>!Retired.Contains(item.itemId)),"mixed old save restores only retained items");
++                Near(stats.AttackPower,11,"existing attack stat still applies"); Near(stats.AttackSpeed,1.3f,"swift remains +15 percent per acquisition");
++                var full = inventory.ItemEntries.Select(item=>item.ItemId).ToArray();
++                for(int seed=0;seed<100;seed++)
++                {
++                    var offers=CampaignRewardRules.RefreshOffers(Retired.Take(3),full,new[]{"swift_cell"},null,seed);
++                    Require(offers.Count==3 && offers.Distinct().Count()==3 && offers.All(id=>Original.Contains(id)),"saved retired reward candidates refreshed seed "+seed);
++                }
++                var panel=root.GetComponent<PlayerItemTestPanel>() ?? root.AddComponent<PlayerItemTestPanel>();
++                Set(panel,"searchQuery","신속");
++                Require((bool)Invoke(panel,"MatchesSearch","신속 세포","swift_cell") && !(bool)Invoke(panel,"MatchesSearch","응축 근육","dense_muscle"),"F8 Korean name search remains functional");
++                inventory.ClearAllItems();
++                foreach(bool elite in new[]{false,true})
++                {
++                    string kind=elite?"elite":"normal";
++                    var rule=new EnemySpawnRuleConfig{name="ImmediateExperienceCheck-"+kind,maxHealth=10,moveSpeed=0,colliderSize=Vector3.one,enableContactDamage=false,expReward=elite?19:7,isElite=elite};
++                    var enemy=EnemyController.Acquire(null,rule.name,EnemyController.GetPoolArchetypeId(rule));
++                    enemy.ConfigureWithContext(null,rule,new Vector3(20,0,20),new Vector3(20,0,20),new EnemySpawnContext(null,new FlatWorld(),EnemyEncounterRole.Field));
++                    enemy.SetAiSuppressed(true);
++                    Require(enemy.IsElite==elite,"experience fixture tier: "+kind);
++                    int xp=0; Action<int> received=amount=>xp+=amount; LevelUpManager.OnExpGained+=received;
++                    try
++                    {
++                        int expected=Mathf.RoundToInt(rule.expReward*DifficultyBalanceService.GetEnemyBalance(false).experienceReward);
++                        enemy.TakeDamage(10000,player.GetHealthEffectSource("retired-check"));
++                        Require(xp==expected && xp>0,kind+" grants full experience immediately in death call, without approaching pickup");
++                        int once=xp; enemy.GrantExp(); Require(xp==once,kind+" experience cannot be granted twice");
++                        Require(GameObject.Find("ExperiencePickup")==null,kind+" death does not spawn experience orbs");
++                    }
++                    finally { LevelUpManager.OnExpGained-=received; }
++                }
++                Debug.Log("RETIRED_ITEMS_PASS assertions="+assertions); passed=true;
++            }
++            catch(Exception error){Debug.LogException(error);}
++            finally {EditorApplication.isPlaying=false;}
++        }
++        private static T Get<T>(object target,string name)=>(T)target.GetType().GetField(name,Members).GetValue(target);
++        private static void Set(object target,string name,object value)=>target.GetType().GetField(name,Members).SetValue(target,value);
++        private static object Invoke(object target,string name,params object[] args)=>target.GetType().GetMethod(name,Members).Invoke(target,args);
++        private static void Near(float actual,float expected,string label)=>Require(Mathf.Abs(actual-expected)<.005f,label+": "+actual+" != "+expected);
++        private static void Require(bool value,string label){assertions++;if(!value)throw new InvalidOperationException(label);}
++        private static void OnState(PlayModeStateChange state){if(state==PlayModeStateChange.EnteredEditMode)Finish();}
++        private static void Finish()
++        {
++            EditorApplication.update-=Tick; EditorApplication.playModeStateChanged-=OnState;
++            EditorSettings.enterPlayModeOptionsEnabled=oldOptionsEnabled; EditorSettings.enterPlayModeOptions=oldOptions;
++            GameplayFocusOwner.TestFocusOverride=null; SaveService.ResetStaticStateForTests(); EditorApplication.Exit(passed?0:1);
++        }
++        private sealed class FlatWorld : IEnemyWorldQueries
++        {
++            public bool HasTerrain => false;
++            public bool IsValidCell(Vector2Int cell) => true;
++            public bool IsWalkableCell(Vector2Int cell) => true;
++            public Vector2Int WorldToCell(Vector3 p) => new Vector2Int(Mathf.FloorToInt(p.x), Mathf.FloorToInt(p.z));
++            public Vector3 CellToWorld(Vector2Int c) => new Vector3(c.x, 0, c.y);
++            public float GetGroundHeight(Vector3 p) => 0;
++            public float GetGroundHeight(Vector2Int c) => 0;
++            public bool CanEnemyMove(Vector3 from, Vector3 to, Vector2 half) => true;
++            public bool IsPlayerInsideLockedEncounter(Vector3 p) => false;
++        }
++
++    }
++}
+diff --git a/Assets/_Project/Editor/WorldItemBoxPickupChecks.cs b/Assets/_Project/Editor/WorldItemBoxPickupChecks.cs
+new file mode 100644
+index 0000000..b6395fa
+--- /dev/null
++++ b/Assets/_Project/Editor/WorldItemBoxPickupChecks.cs
+@@ -0,0 +1,209 @@
++using System;
++using System.Collections.Generic;
++using System.IO;
++using System.Reflection;
++using Necrocis;
++using UnityEditor;
++using UnityEditor.SceneManagement;
++using UnityEngine;
++
++namespace NecrocisEditor
++{
++    // Batch-only integration checks: actual trigger contact, reward UI and isolated persistence.
++    public static class WorldItemBoxPickupChecks
++    {
++        private const BindingFlags Private = BindingFlags.Instance | BindingFlags.NonPublic;
++        private static bool passed, started, oldOptionsEnabled;
++        private static EnterPlayModeOptions oldOptions;
++        private static double deadline;
++        private static int assertions;
++        private static string storageRoot;
++
++        public static void Run()
++        {
++            if (!Application.isBatchMode || EditorApplication.isPlayingOrWillChangePlaymode)
++                throw new InvalidOperationException("Run in an isolated Unity batch project.");
++            passed = started = false;
++            assertions = 0;
++            oldOptionsEnabled = EditorSettings.enterPlayModeOptionsEnabled;
++            oldOptions = EditorSettings.enterPlayModeOptions;
++            EditorSettings.enterPlayModeOptionsEnabled = true;
++            EditorSettings.enterPlayModeOptions = EnterPlayModeOptions.DisableDomainReload;
++            storageRoot = Path.GetFullPath("tmp/box-pickup-check-" + Guid.NewGuid().ToString("N"));
++            SaveService.UseStorageRootForTests(storageRoot);
++            GameplayFocusOwner.TestFocusOverride = true;
++            EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
++            deadline = EditorApplication.timeSinceStartup + 120;
++            EditorApplication.playModeStateChanged += OnState;
++            EditorApplication.update += Tick;
++            EditorApplication.isPlaying = true;
++        }
++
++        private static void Tick()
++        {
++            if (!started && EditorApplication.isPlaying && !EditorApplication.isCompiling && Time.frameCount > 2)
++            {
++                started = true;
++                Execute();
++                return;
++            }
++            if (EditorApplication.timeSinceStartup < deadline) return;
++            Debug.LogError("WorldItemBoxPickupChecks timed out.");
++            Finish();
++        }
++
++        private static void Execute()
++        {
++            var simulation = Physics.simulationMode;
++            try
++            {
++                SessionRuntimeBindings.Register();
++                Require(SaveService.TryBeginNewGame(GameDifficulty.Normal, out var error), "new isolated run: " + error);
++                InputManager.Instance.Focus.SetNativeFocused(true);
++                InputManager.ResetSessionClock();
++                var playerObject = new GameObject("BoxCheckPlayer");
++                PlayerCompositionRoot.EnsureGameplay(playerObject);
++                var player = playerObject.GetComponent<PlayerController>();
++                player.enabled = false; // Keep the fixture still while driving physics explicitly.
++                var inventory = playerObject.GetComponent<PlayerItemManager>();
++                inventory.PopulateBasicProjectileTemplateItems();
++                var ui = playerObject.AddComponent<PlayerItemInventoryUI>();
++                var playerCollider = playerObject.GetComponent<Collider>();
++                Require(ui.CanRequestReward, "reward UI is available before contact");
++
++                var camera = new GameObject("BoxCheckCamera").AddComponent<Camera>();
++                camera.tag = "MainCamera";
++                camera.transform.rotation = Quaternion.Euler(60, 0, 0);
++                var spawner = new GameObject("BoxCheckSpawner").AddComponent<WorldItemSpawner>();
++                spawner.SetAutoSpawnOnStart(false);
++                Sprite closed = MakeSprite(Color.yellow), opened = MakeSprite(Color.green);
++                Set(spawner, "itemBoxClosedSprite", closed);
++                Set(spawner, "itemBoxOpenSprite", opened);
++
++                var firstReward = Reward("box.first");
++                var first = Box(spawner, inventory, firstReward, Vector3.zero);
++                var art = first.GetComponentInChildren<SpriteRenderer>();
++                var billboard = art.GetComponent<Billboard>();
++                Invoke(billboard, "Start");
++                Invoke(billboard, "LateUpdate");
++                Require(first.GetComponent<Billboard>() == null, "billboard affects artwork only");
++                Require(first.transform.position == Vector3.zero && first.transform.rotation == Quaternion.identity,
++                    "camera tilt and artwork height cannot move or rotate trigger");
++                Require(Quaternion.Angle(art.transform.rotation, camera.transform.rotation) < .01f,
++                    "artwork still faces the camera");
++
++                Physics.simulationMode = SimulationMode.Script;
++                Physics.SyncTransforms();
++                Physics.Simulate(.02f);
++                Require(ui.IsOpen, "actual first trigger contact opens selection immediately");
++                Require(art.sprite == opened, "chest opens with the selection UI");
++                Require(first.transform.Find("RevealedItem") == null, "no world item reveal object");
++                Require(!firstReward.collected && inventory.ItemCount == 0, "contact alone does not grant an item");
++                Require(Time.timeScale == 0f, "selection pauses gameplay");
++                Invoke(first, "OnTriggerStay", playerCollider);
++                Invoke(first, "OnTriggerEnter", playerCollider);
++                Require(inventory.ItemCount == 0, "repeated contact cannot auto-grant a reward");
++                Invoke(ui, "SelectReward", "dense_muscle");
++                Require(firstReward.collected && inventory.ItemCount == 1 && inventory.ContainsItem("dense_muscle"),
++                    "selecting one offer grants exactly that item and consumes chest");
++                Invoke(ui, "SelectReward", "dense_muscle");
++                Invoke(first, "OnTriggerStay", playerCollider);
++                Require(inventory.ItemCount == 1 && !ui.IsOpen, "consumed chest cannot grant twice");
++                Require(Time.timeScale == 1f, "selection restores gameplay clock");
++
++                var secondReward = Reward("box.cancel");
++                var second = Box(spawner, inventory, secondReward, Vector3.right * 10);
++                var stranger = new GameObject("NotPlayer").AddComponent<BoxCollider>();
++                Invoke(second, "OnTriggerEnter", stranger);
++                Require(!ui.IsOpen, "non-player collider cannot open chest");
++                Invoke(second, "OnTriggerEnter", playerCollider);
++                Require(ui.IsOpen, "next chest opens on first contact");
++                var choices = string.Join(",", secondReward.itemChoices);
++                ui.SetOpen(false);
++                Invoke(second, "OnTriggerStay", playerCollider);
++                Require(!ui.IsOpen && !secondReward.collected, "closing preserves reward without reopening every physics tick");
++                Invoke(second, "OnTriggerExit", playerCollider);
++                Invoke(second, "OnTriggerEnter", playerCollider);
++                Require(ui.IsOpen && string.Join(",", secondReward.itemChoices) == choices,
++                    "reapproaching cancelled chest reopens the same choices");
++                Invoke(ui, "SelectReward", "vital_cell");
++                Require(secondReward.collected && inventory.ItemCount == 2, "reopened chest can be collected once");
++
++                var thirdReward = Reward("box.blocked");
++                var third = Box(spawner, inventory, thirdReward, Vector3.right * 20);
++                // Saved choice rewards must work without a legacy single-item identifier.
++                third.Initialize(string.Empty, closed, opened, 250);
++                using (InputManager.Instance.Contexts.Register(new object(), 999, true, allowAuxiliary: false))
++                {
++                    Invoke(third, "OnTriggerEnter", playerCollider);
++                    Require(!ui.IsOpen && third.GetComponentInChildren<SpriteRenderer>().sprite == closed,
++                        "blocked request keeps chest available and closed");
++                }
++                Invoke(third, "OnTriggerStay", playerCollider);
++                Require(ui.IsOpen, "stay retries blocked contact without leaving and reentering");
++                Invoke(ui, "SelectReward", "active_fiber");
++                Require(thirdReward.collected && inventory.ItemCount == 3, "bound reward works without a single-item id");
++
++                var saved = JsonUtility.FromJson<RunSaveData>(File.ReadAllText(Path.Combine(storageRoot, "Saves", "normal.json")));
++                Require(saved.player.items.Count == 3, "selected items are saved exactly once");
++                foreach (var reward in new[] { firstReward, secondReward, thirdReward })
++                    Require(saved.world.rewards.Exists(value => value.id == reward.id && value.collected),
++                        "consumed state persisted: " + reward.id);
++                var consumed = Box(spawner, inventory, firstReward, Vector3.right * 30);
++                Invoke(consumed, "OnTriggerEnter", playerCollider);
++                Require(!ui.IsOpen && inventory.ItemCount == 3, "restored consumed chest cannot reopen");
++                Debug.Log("WORLD_ITEM_BOX_PICKUP_PASS assertions=" + assertions);
++                passed = true;
++            }
++            catch (Exception error) { Debug.LogException(error); }
++            finally
++            {
++                Physics.simulationMode = simulation;
++                EditorApplication.isPlaying = false;
++            }
++        }
++
++        private static WorldRewardSaveData Reward(string id) => SaveService.RememberWorldReward(new WorldRewardSaveData
++        {
++            id = id,
++            itemChoices = new List<string> { "dense_muscle", "vital_cell", "active_fiber" }
++        });
++        private static WorldItemBoxPickup Box(WorldItemSpawner spawner, PlayerItemManager inventory,
++            WorldRewardSaveData reward, Vector3 position)
++        {
++            inventory.TryGetItemEntry("dense_muscle", out var entry);
++            var box = (WorldItemBoxPickup)Invoke(spawner, "SpawnItemObject", entry, position);
++            box.BindReward(reward);
++            return box;
++        }
++        private static Sprite MakeSprite(Color color)
++        {
++            var texture = new Texture2D(2, 2);
++            texture.SetPixels(new[] { color, color, color, color }); texture.Apply();
++            return Sprite.Create(texture, new Rect(0, 0, 2, 2), Vector2.one * .5f, 2);
++        }
++        private static object Invoke(object target, string name, params object[] values)
++            => target.GetType().GetMethod(name, Private).Invoke(target, values);
++        private static void Set(object target, string name, object value)
++            => target.GetType().GetField(name, Private).SetValue(target, value);
++        private static void Require(bool value, string label)
++        {
++            assertions++;
++            if (!value) throw new InvalidOperationException(label);
++        }
++        private static void OnState(PlayModeStateChange state)
++        {
++            if (state == PlayModeStateChange.EnteredEditMode) Finish();
++        }
++        private static void Finish()
++        {
++            EditorApplication.update -= Tick;
++            EditorApplication.playModeStateChanged -= OnState;
++            EditorSettings.enterPlayModeOptionsEnabled = oldOptionsEnabled;
++            EditorSettings.enterPlayModeOptions = oldOptions;
++            GameplayFocusOwner.TestFocusOverride = null;
++            SaveService.ResetStaticStateForTests();
++            EditorApplication.Exit(passed ? 0 : 1);
++        }
++    }
++}
+diff --git a/Assets/_Project/Scripts/Core/Balance/CampaignRewardRules.cs b/Assets/_Project/Scripts/Core/Balance/CampaignRewardRules.cs
+index b441c59..4e0dfcc 100644
+--- a/Assets/_Project/Scripts/Core/Balance/CampaignRewardRules.cs
++++ b/Assets/_Project/Scripts/Core/Balance/CampaignRewardRules.cs
+@@ -4,6 +4,8 @@ using System.Linq;
+ 
+ namespace Necrocis
+ {
++    public enum ItemDropScenario { OriginalTable, ReviewMemo }
++
+     public enum CampaignRewardRole { Attack, Survival, Utility }
+ 
+     public static class CampaignRewardRules
+@@ -18,6 +20,10 @@ namespace Necrocis
+         public static bool ShouldDropItem(MonsterTier tier, float roll) => tier == MonsterTier.Boss
+             || (roll >= 0f && roll < (tier == MonsterTier.Elite ? EliteItemDropChance : NormalItemDropChance));
+ 
++        public static bool ShouldDropItem(MonsterTier tier, float roll, ItemDropScenario scenario) => tier == MonsterTier.Boss
++            || (roll >= 0f && roll < (scenario == ItemDropScenario.OriginalTable
++                ? (tier == MonsterTier.Elite ? .10f : .01f) : (tier == MonsterTier.Elite ? EliteItemDropChance : NormalItemDropChance)));
++
+         // Draw from the entire catalog without job preferences or role quotas.
+         public static List<string> ChooseStarterOffers(IEnumerable<string> catalog, IEnumerable<string> owned, int seed)
+         {
+@@ -47,6 +53,22 @@ namespace Necrocis
+         public static CampaignRewardRole Role(string id) => survival.Contains(id) ? CampaignRewardRole.Survival
+             : utility.Contains(id) ? CampaignRewardRole.Utility : CampaignRewardRole.Attack;
+ 
++        // Shops exclude every owned item, including stackable basics, without category quotas.
++        public static List<string> ChooseMerchantOffers(IEnumerable<string> catalog, IEnumerable<string> owned, int seed)
++        {
++            var excluded = new HashSet<string>(owned ?? Array.Empty<string>(), StringComparer.OrdinalIgnoreCase);
++            var available = (catalog ?? Array.Empty<string>()).Where(id => !string.IsNullOrWhiteSpace(id) && !excluded.Contains(id))
++                .Distinct(StringComparer.OrdinalIgnoreCase).OrderBy(id => id, StringComparer.Ordinal).ToList();
++            var random = new Random(seed);
++            var result = new List<string>(3);
++            while (result.Count < 3 && available.Count > 0)
++            {
++                int index = random.Next(available.Count);
++                result.Add(available[index]); available.RemoveAt(index);
++            }
++            return result;
++        }
++
+         public static List<string> ChooseOffers(IEnumerable<string> catalog, IEnumerable<string> owned, string preferred, int seed)
+         {
+             var excluded = new HashSet<string>(owned ?? Array.Empty<string>(), StringComparer.OrdinalIgnoreCase);

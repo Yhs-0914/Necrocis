@@ -1,0 +1,10 @@
+11dd85b04bca2023895d72817b0c24c38219a9f7
+2026-10-12
+hamsikKKKKK
+Connect lung hazards to procedural map and verify runtime forces
+
+A	Assets/_Project/Editor/LungHazardSmokeRunner.cs
+A	Assets/_Project/Editor/LungHazardSmokeRunner.cs.meta
+M	Assets/_Project/Scripts/ProceduralMap/MapGenerator.cs
+M	Assets/_Project/Scripts/World/Biomes/Runtime/LungBiomeHazardController.cs
+M	Assets/_Project/Scripts/World/Biomes/Runtime/ProceduralBiomeBridge.cs

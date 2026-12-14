@@ -1,0 +1,12 @@
+5724c6c646b2ba5705fe60bfe93ce6b688374567
+2026-08-08
+HOON3771
+item Inventory
+
+M	Assets/_Project/Scripts/Core/Input/InputManager.cs
+M	Assets/_Project/Scripts/Gameplay/Enemies/Core/Behaviors/EnemyCombat.cs
+A	Assets/_Project/Scripts/Gameplay/Items/PlayerItemInventoryUI.cs
+A	Assets/_Project/Scripts/Gameplay/Items/PlayerItemInventoryUI.cs.meta
+M	Assets/_Project/Scripts/Gameplay/Items/PlayerItemManager.cs
+M	Assets/_Project/Scripts/Gameplay/Items/WorldItemPickup.cs
+M	Assets/_Project/Scripts/Gameplay/Player/Progression/LevelUpManager.cs

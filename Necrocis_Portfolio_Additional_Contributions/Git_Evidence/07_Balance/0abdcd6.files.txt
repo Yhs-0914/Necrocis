@@ -1,0 +1,38 @@
+0abdcd62c6f2a19dc6c7d35252475cf3092f8475
+2026-08-13
+HOON3771
+ExpBar,Item_Inventory_UI,Balance
+
+M	Assets/_Project/Art/Images/UI/ExpBar/ExpBar_1.png
+M	Assets/_Project/Art/Images/UI/ExpBar/ExpBar_10%.png
+M	Assets/_Project/Art/Images/UI/ExpBar/ExpBar_20%.png
+M	Assets/_Project/Art/Images/UI/ExpBar/ExpBar_30%.png
+M	Assets/_Project/Art/Images/UI/ExpBar/ExpBar_40%.png
+M	Assets/_Project/Art/Images/UI/ExpBar/ExpBar_50%.png
+M	Assets/_Project/Art/Images/UI/ExpBar/ExpBar_60%.png
+M	Assets/_Project/Art/Images/UI/ExpBar/ExpBar_70%.png
+M	Assets/_Project/Art/Images/UI/ExpBar/ExpBar_80%.png
+M	Assets/_Project/Art/Images/UI/ExpBar/ExpBar_90%.png
+M	Assets/_Project/Art/Images/UI/ExpBar/ExpBar_Full_1.png
+M	Assets/_Project/Data/BiomeConfigs/IntestineEnemySpawnConfig.asset
+M	Assets/_Project/Resources/Balance/Difficulty/HardDifficultyBalance.asset
+M	Assets/_Project/Resources/Balance/Difficulty/HardLevelProgressionConfig.asset
+M	Assets/_Project/Resources/Balance/Difficulty/NormalDifficultyBalance.asset
+M	Assets/_Project/Resources/Balance/LevelProgressionConfig.asset
+M	Assets/_Project/Resources/UI/GameUiTheme.asset
+A	Assets/_Project/Resources/UI/Inventory.meta
+A	Assets/_Project/Resources/UI/Inventory/inventory_card.png
+A	Assets/_Project/Resources/UI/Inventory/inventory_card.png.meta
+A	Assets/_Project/Resources/UI/Inventory/inventory_panel.png
+A	Assets/_Project/Resources/UI/Inventory/inventory_panel.png.meta
+M	Assets/_Project/Scenes/Hub.unity
+M	Assets/_Project/Scripts/Core/Difficulty/DifficultyBalanceProfile.cs
+M	Assets/_Project/Scripts/Core/Difficulty/DifficultyBalanceService.cs
+M	Assets/_Project/Scripts/Gameplay/Enemies/Spawning/EliteSpawner.cs
+M	Assets/_Project/Scripts/Gameplay/Enemies/Spawning/EnemySpawner.cs
+M	Assets/_Project/Scripts/Gameplay/Items/PlayerItemInventoryUI.cs
+M	Assets/_Project/Scripts/Gameplay/Player/Progression/LevelProgressionConfig.cs
+M	Assets/_Project/Scripts/UI/GameUiTheme.cs
+M	Assets/_Project/Scripts/UI/HUD/ExpBarUI.cs
+M	Assets/_Project/Scripts/World/Biomes/Configs/EnemySpawnConfig.cs
+M	Assets/_Project/Scripts/World/Biomes/Runtime/ConfigurableBiomeManager.cs

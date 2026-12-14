@@ -1,0 +1,19 @@
+PASS empty overlap leaves projectile in flight
+PASS single hit and normal flight return
+PASS query ordering, multi-target piercing and duplicate colliders
+PASS actual projectile query grew beyond initial overlap capacity
+PASS split + nested explosion hits sphere target, legacy=True
+PASS split + nested explosion hits sphere target, legacy=False
+PASS legacy/owned damage request order, applied damage, HP, split and explosion equivalence
+before Near/item/snapshot_check/acquisition:0/projectile/20 > Outer/item/explosive_blood_cell/acquisition:0/explosion/20 > Core/item/explosive_blood_cell/acquisition:0/explosion/20 > Core/item/snapshot_check/acquisition:0/projectile/15 > Outer/item/explosive_blood_cell/acquisition:0/explosion/15 > Near/item/explosive_blood_cell/acquisition:0/explosion/15 | Near:20:80 > Outer:20:80 > Core:20:80 > Core:15:65 > Outer:15:65 > Near:15:65 | 65,65,65 | split=1 explosion=2 active=3 rejected=0
+after  Near/item/snapshot_check/acquisition:0/projectile/20 > Outer/item/explosive_blood_cell/acquisition:0/explosion/20 > Core/item/explosive_blood_cell/acquisition:0/explosion/20 > Core/item/snapshot_check/acquisition:0/projectile/15 > Outer/item/explosive_blood_cell/acquisition:0/explosion/15 > Near/item/explosive_blood_cell/acquisition:0/explosion/15 | Near:20:80 > Outer:20:80 > Core:20:80 > Core:15:65 > Outer:15:65 > Near:15:65 | 65,65,65 | split=1 explosion=2 active=3 rejected=0
+PASS lethal callback returns and reacquires pending enemy; stale candidate ignored
+PASS one valid entry
+PASS nested leases isolate candidates
+PASS release clears references
+PASS 64 repeated rentals reuse the returned buffer
+PASS throw in damage callback returns outer lease
+PASS copy exception releases newly rented slot
+PASS early return recycles lease
+PASS old flight cannot end projectile re-rented during damage callback
+PASS pool drained without misses or reservations

@@ -1,0 +1,45 @@
+58a50a76e0f09c9291811b4de243153372f7eaea
+2026-08-01
+HOON3771
+vfx
+
+A	Assets/_Project/Art/VFX.meta
+A	Assets/_Project/Art/VFX/BossIntro.meta
+A	Assets/_Project/Art/VFX/BossIntro/BossIntroSpeedlinesLower.png
+A	Assets/_Project/Art/VFX/BossIntro/BossIntroSpeedlinesLower.png.meta
+A	Assets/_Project/Art/VFX/BossIntro/BossIntroSpeedlinesPreview.png
+A	Assets/_Project/Art/VFX/BossIntro/BossIntroSpeedlinesPreview.png.meta
+A	Assets/_Project/Art/VFX/BossIntro/BossIntroSpeedlinesUpperLeft.png
+A	Assets/_Project/Art/VFX/BossIntro/BossIntroSpeedlinesUpperLeft.png.meta
+A	Assets/_Project/Art/VFX/BossIntro/Option1.meta
+A	Assets/_Project/Art/VFX/BossIntro/Option1/BossIntroOption1AppliedPreview.png
+A	Assets/_Project/Art/VFX/BossIntro/Option1/BossIntroOption1AppliedPreview.png.meta
+A	Assets/_Project/Art/VFX/BossIntro/Option1/BossIntroOption1Preset.json
+A	Assets/_Project/Art/VFX/BossIntro/Option1/BossIntroOption1Preset.json.meta
+A	Assets/_Project/Art/VFX/BossIntro/Option2.meta
+A	Assets/_Project/Art/VFX/BossIntro/Option2/BossIntroOption2Reference.png
+A	Assets/_Project/Art/VFX/BossIntro/Option2/BossIntroOption2Reference.png.meta
+A	Assets/_Project/Art/VFX/BossIntro/Option3.meta
+A	Assets/_Project/Art/VFX/BossIntro/Option3/BossIntroOption3RedReference.png
+A	Assets/_Project/Art/VFX/BossIntro/Option3/BossIntroOption3RedReference.png.meta
+A	Assets/_Project/Resources/VFX.meta
+A	Assets/_Project/Resources/VFX/BossIntro.meta
+A	Assets/_Project/Resources/VFX/BossIntro/Option1.meta
+A	Assets/_Project/Resources/VFX/BossIntro/Option1/BossIntroSpeedlinesLower.png
+A	Assets/_Project/Resources/VFX/BossIntro/Option1/BossIntroSpeedlinesLower.png.meta
+A	Assets/_Project/Resources/VFX/BossIntro/Option1/BossIntroSpeedlinesUpperLeft.png
+A	Assets/_Project/Resources/VFX/BossIntro/Option1/BossIntroSpeedlinesUpperLeft.png.meta
+M	Assets/_Project/Scripts/Gameplay/Effects/BossEncounterVfx.cs
+M	Assets/_Project/Scripts/Gameplay/Effects/CombatVfx.cs
+M	Assets/_Project/Scripts/Gameplay/Effects/CombatVfxResources.cs
+M	Assets/_Project/Scripts/Gameplay/Effects/ItemPickupVfx.cs
+M	Assets/_Project/Scripts/Gameplay/Effects/JobChangeVfx.cs
+M	Assets/_Project/Scripts/Gameplay/Effects/LevelUpVfx.cs
+M	Assets/_Project/Scripts/Gameplay/Items/WorldItemBoxPickup.cs
+M	Assets/_Project/Scripts/Gameplay/Items/WorldItemPickup.cs
+M	Assets/_Project/Scripts/Gameplay/Player/Combat/PlayerAttack.cs
+M	Assets/_Project/Scripts/Gameplay/Player/Runtime/PlayerController.cs
+M	Assets/_Project/Scripts/Gameplay/Player/Skills/PlayerClassSkillController.cs
+A	Assets/_Project/Scripts/UI/BossIntroPresentation.cs
+A	Assets/_Project/Scripts/UI/BossIntroPresentation.cs.meta
+M	Assets/_Project/Scripts/World/Biomes/BossArena/MidBossArenaController.cs

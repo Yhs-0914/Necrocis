@@ -1,0 +1,7 @@
+c4a46d6cbf50753368948f25b193437335fa6c18
+2026-10-12
+kjh4845
+Verify flood damage, reward credit and pooled enemy state after integration
+
+A	Assets/_Project/Editor/MergeHazardRegressionRunner.cs
+A	Assets/_Project/Editor/MergeHazardRegressionRunner.cs.meta

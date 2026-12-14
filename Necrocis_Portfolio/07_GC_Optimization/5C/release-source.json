@@ -1,0 +1,7 @@
+{
+  "head": "551167dfe4ee313107fad486ad223ab67e081568",
+  "changed": {
+    "Assets/_Project/Scripts/Gameplay/Player/Combat/EnemyHitSnapshot.cs": "98a39929f12d11f8b87262e87c39ffa32be89fa9ae45810522cd8932e974e6b8",
+    "Assets/_Project/Scripts/Gameplay/Player/Combat/Projectile.cs": "9ecc0cbf08f18e8a32f5ce095763b1159784af145c740d9ba64ecb0ebd5be0b3"
+  }
+}

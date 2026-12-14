@@ -1,0 +1,43 @@
+e36f4167124c2e97823e94edbbf08840d50d7ea0
+2026-08-23
+HOON3771
+Balance,spawner, Player Skill updates
+
+A	Assets/_Project/Art/Images/Skill/Mage/Mage_2skill_1_3_clean.png
+A	Assets/_Project/Art/Images/Skill/Mage/Mage_2skill_1_3_clean.png.meta
+M	Assets/_Project/Art/Images/Skill/Mage/Mage_2skill_Effect.anim
+A	Assets/_Project/Art/Images/Skill/Warrior.meta
+A	Assets/_Project/Art/Images/Skill/Warrior/Warrior_E_Cleave.png
+A	Assets/_Project/Art/Images/Skill/Warrior/Warrior_E_Cleave.png.meta
+A	Assets/_Project/Art/Images/Skill/Warrior/Warrior_R_Impact.png
+A	Assets/_Project/Art/Images/Skill/Warrior/Warrior_R_Impact.png.meta
+A	Assets/_Project/Prefabs/Warrior_E_Cleave.prefab
+A	Assets/_Project/Prefabs/Warrior_E_Cleave.prefab.meta
+A	Assets/_Project/Prefabs/Warrior_R_Impact.prefab
+A	Assets/_Project/Prefabs/Warrior_R_Impact.prefab.meta
+M	Assets/_Project/Prefabs/bullet.prefab
+M	Assets/_Project/Resources/Balance/Difficulty/HardLevelProgressionConfig.asset
+M	Assets/_Project/Resources/Balance/LevelProgressionConfig.asset
+M	Assets/_Project/Scenes/Hub.unity
+M	Assets/_Project/Scenes/Intestine.unity
+M	Assets/_Project/Scripts/Core/Stats/CharacterStats.cs
+M	Assets/_Project/Scripts/Gameplay/Enemies/Spawning/EnemySpawner.cs
+M	Assets/_Project/Scripts/Gameplay/Items/AcidPuddle.cs
+M	Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.cs
+M	Assets/_Project/Scripts/Gameplay/Items/PlayerItemManager.cs
+M	Assets/_Project/Scripts/Gameplay/Items/PlayerItemTestPanel.cs
+M	Assets/_Project/Scripts/Gameplay/Player/Combat/PlayerAttack.cs
+M	Assets/_Project/Scripts/Gameplay/Player/Combat/PlayerCombatCalculator.cs
+M	Assets/_Project/Scripts/Gameplay/Player/Combat/Projectile.cs
+M	Assets/_Project/Scripts/Gameplay/Player/Combat/ProjectileDirectionalSprite.cs
+M	Assets/_Project/Scripts/Gameplay/Player/Progression/LevelProgressionConfig.cs
+M	Assets/_Project/Scripts/Gameplay/Player/Runtime/Health.cs
+M	Assets/_Project/Scripts/Gameplay/Player/Skills/Execution/ArcherSkillExecution.cs
+M	Assets/_Project/Scripts/Gameplay/Player/Skills/Execution/MageSkillExecution.cs
+M	Assets/_Project/Scripts/Gameplay/Player/Skills/Execution/WarriorSkillExecution.cs
+M	Assets/_Project/Scripts/Gameplay/Player/Skills/PlayerClassSkillController.cs
+M	Assets/_Project/Scripts/Gameplay/Player/Skills/Runtime/SkillProjectilesAndEffects.cs
+M	Assets/_Project/Scripts/Gameplay/Player/Skills/Runtime/SkillTargeting.cs
+M	Assets/_Project/Scripts/Gameplay/Player/Skills/SkillProjectile.cs
+M	Assets/_Project/Scripts/UI/LevelUp/LevelUpStackChoiceUI.cs
+M	Assets/_Project/Scripts/World/Biomes/Runtime/ProceduralBiomeBridge.cs

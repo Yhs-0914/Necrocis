@@ -1,0 +1,27 @@
+3e94faf5c7c5c5afbdb1894839b72e42bcdf7ea8
+2026-11-30
+HOON3771
+item_image, item_price
+
+M	Assets/_Project/Editor/CurrencyEconomyChecks.cs
+M	Assets/_Project/Scripts/Core/Contracts/CurrencyEconomy.cs
+M	Assets/_Project/Scripts/Core/Contracts/MerchantItemPricing.cs
+A	Assets/_Project/Scripts/Gameplay/Effects/ExecutionInstinctVfx.cs
+A	Assets/_Project/Scripts/Gameplay/Effects/ExecutionInstinctVfx.cs.meta
+A	Assets/_Project/Scripts/Gameplay/Effects/SplitRegenerationVfx.cs
+A	Assets/_Project/Scripts/Gameplay/Effects/SplitRegenerationVfx.cs.meta
+M	Assets/_Project/Scripts/Gameplay/Items/Execution/ItemAttackEffects.cs
+M	Assets/_Project/Scripts/Gameplay/Player/Runtime/Health.cs
+A	outputs/item-vfx-before-after.zip
+A	outputs/item-vfx-before-after/Necrocis-item-vfx.html
+A	outputs/item-vfx-before-after/blood-drone.gif
+A	outputs/item-vfx-before-after/capture-blood-cell.gif
+A	outputs/item-vfx-before-after/capture-drone.gif
+A	outputs/item-vfx-before-after/capture-guardian.gif
+A	outputs/item-vfx-before-after/capture-tentacles.gif
+A	outputs/item-vfx-before-after/execution-instinct.gif
+A	outputs/item-vfx-before-after/explosive-blood-cell.gif
+A	outputs/item-vfx-before-after/guardian-organ.gif
+A	outputs/item-vfx-before-after/organ-tentacle.gif
+A	outputs/item-vfx-before-after/split-regeneration.gif
+A	outputs/item-vfx-before-after/tentacle-colony.gif

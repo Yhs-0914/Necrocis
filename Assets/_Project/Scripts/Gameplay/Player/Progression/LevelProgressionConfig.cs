@@ -44,6 +44,8 @@ namespace Necrocis
         [Min(0)] public int normalEnemyHealthBonusPerBand = 2;
         [Tooltip("엘리트는 구간마다 기본 체력에 이 비율을 더합니다. 복리로 증가하지 않습니다.")]
         [Min(0f)] public float eliteEnemyHealthIncreasePerBand = 0.12f;
+        [Tooltip("보스는 구간마다 기본 체력에 이 비율을 더합니다. 복리로 증가하지 않습니다.")]
+        [Min(0f)] public float bossHealthIncreasePerBand = 0.10f;
 
         [Header("Player Base Stats")]
         public List<CharacterStatValue> playerBaseStats = CreateDefaultPlayerBaseStats();
@@ -87,9 +89,14 @@ namespace Necrocis
 
         public float GetEnemyHealthMultiplier(int currentLevel, MonsterTier tier)
         {
-            if (tier != MonsterTier.Elite) return 1f;
+            float increasePerBand = tier switch
+            {
+                MonsterTier.Elite => eliteEnemyHealthIncreasePerBand,
+                MonsterTier.Boss => bossHealthIncreasePerBand,
+                _ => 0f
+            };
             int band = (Mathf.Clamp(currentLevel, 1, MaxLevel) - 1) / Mathf.Max(1, enemyHealthLevelInterval);
-            return 1f + band * Mathf.Max(0f, eliteEnemyHealthIncreasePerBand);
+            return 1f + band * Mathf.Max(0f, increasePerBand);
         }
 
         public float GetEnemyHealthBonus(int currentLevel, MonsterTier tier)

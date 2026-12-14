@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 namespace Necrocis
 {
@@ -36,7 +35,7 @@ namespace Necrocis
         [SerializeField] private bool allowHdr = false;
         [SerializeField] private float height = 10f;           // 카메라 높이
         [SerializeField] private float distance = 5f;          // 뒤로 떨어진 거리
-        [SerializeField] private float angle = 45f;            // 내려다보는 각도
+        [SerializeField] private float angle = 60f;            // 내려다보는 각도
         [Tooltip("Disabled by default so the camera stays locked to the player without perceptible follow latency.")]
         [SerializeField] private bool useSmoothFollow = false;
         [SerializeField] private float smoothSpeed = 5f;       // 부드러운 이동
@@ -45,8 +44,8 @@ namespace Necrocis
         [SerializeField] private float targetForwardScreenOffset = 0f;
 
         [Header("줌 (Orthographic = Size, Perspective = Height)")]
-        [SerializeField] private float orthoSize = 5f;         // Orthographic 크기
-        [SerializeField] private float zoomSpeed = 1f;
+        [SerializeField] private float orthoSize = 7f;         // Orthographic 크기
+        [SerializeField] private float zoomSpeed = 0.75f;
         [SerializeField] private float minZoom = 3f;
         [SerializeField] private float maxZoom = 10f;
 
@@ -54,7 +53,10 @@ namespace Necrocis
         [SerializeField, Min(0f)] private float maximumCombatShake = 0.32f;
         [SerializeField, Min(1f)] private float combatShakeFrequency = 34f;
 
+        private const float ZoomResponse = 14f;
+
         private Camera cam;
+        private float targetZoom;
         private Vector3 offset;
         private Transform cachedRendererTarget;
         private Renderer[] cachedTargetRenderers;
@@ -94,6 +96,7 @@ namespace Necrocis
 
         private void Start()
         {
+            targetZoom = useOrthographic ? orthoSize : height;
             CalculateOffset();
             SetupCamera();
 
@@ -186,28 +189,27 @@ namespace Necrocis
         /// </summary>
         private void HandleZoom()
         {
-            // 새 Input System 사용
             float scroll = InputManager.Instance.Gameplay.ScrollY;
-            scroll *= 0.01f; // 스크롤 값 정규화
-
             if (Mathf.Abs(scroll) > 0.001f)
             {
-                if (useOrthographic && cam != null)
-                {
-                    // Orthographic: Size 조절
-                    orthoSize -= scroll * zoomSpeed;
-                    orthoSize = Mathf.Clamp(orthoSize, minZoom, maxZoom);
-                    cam.orthographicSize = orthoSize;
-                }
-                else
-                {
-                    // Perspective: 높이 조절
-                    height -= scroll * zoomSpeed;
-                    height = Mathf.Clamp(height, minZoom, maxZoom);
-                    distance = height * 0.5f;
-                    CalculateOffset();
-                }
+                targetZoom = Mathf.Clamp(targetZoom - scroll * zoomSpeed, minZoom, maxZoom);
             }
+
+            float currentZoom = useOrthographic ? orthoSize : height;
+            if (currentZoom == targetZoom) return;
+
+            float nextZoom = Mathf.Lerp(currentZoom, targetZoom, 1f - Mathf.Exp(-ZoomResponse * Time.deltaTime));
+            if (Mathf.Abs(nextZoom - targetZoom) < 0.001f) nextZoom = targetZoom;
+            if (useOrthographic)
+            {
+                orthoSize = nextZoom;
+                cam.orthographicSize = orthoSize;
+                return;
+            }
+
+            height = nextZoom;
+            distance = height * 0.5f;
+            CalculateOffset();
         }
 
         /// <summary>

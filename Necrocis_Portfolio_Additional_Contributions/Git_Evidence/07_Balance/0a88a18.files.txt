@@ -1,0 +1,30 @@
+0a88a18a16e8b6f4a5504d9560abf27c471fa6a9
+2026-11-20
+HOON3771
+Merchant,HP_System
+
+M	Assets/_Project/Editor/CurrencyEconomyChecks.cs
+M	Assets/_Project/Editor/MerchantChecks.cs
+A	Assets/_Project/Resources/RecoveryOrgan.png
+A	Assets/_Project/Resources/RecoveryOrgan.png.meta
+M	Assets/_Project/Resources/UI/GameUiTheme.asset
+M	Assets/_Project/Scripts/Core/Contracts/CampaignRewardSaveData.cs
+M	Assets/_Project/Scripts/Core/Contracts/CurrencyEconomy.cs
+M	Assets/_Project/Scripts/Core/Contracts/MerchantItemPricing.cs
+M	Assets/_Project/Scripts/Core/Session/SaveService.Currency.cs
+M	Assets/_Project/Scripts/Gameplay/Items/PlayerItemInventoryUI.cs
+M	Assets/_Project/Scripts/Gameplay/Items/PlayerItemManager.cs
+M	Assets/_Project/Scripts/Gameplay/Items/WorldItemSpawner.Rewards.cs
+M	Assets/_Project/Scripts/Gameplay/Items/WorldItemSpawner.cs
+M	Assets/_Project/Scripts/Gameplay/Items/WorldRecoveryPickup.cs
+A	Assets/_Project/Scripts/Gameplay/Items/WorldRecoveryPlacement.cs
+A	Assets/_Project/Scripts/Gameplay/Items/WorldRecoveryPlacement.cs.meta
+M	Assets/_Project/Scripts/Gameplay/Merchants/MerchantPlacement.cs
+M	Assets/_Project/Scripts/Gameplay/Merchants/PlayerMerchantShopUI.cs
+M	Assets/_Project/Scripts/Gameplay/Merchants/WorldMerchantNpc.cs
+M	Assets/_Project/Scripts/Gameplay/Merchants/WorldMerchantShop.cs
+M	Assets/_Project/Scripts/Gameplay/Merchants/WorldMerchantSpawner.cs
+M	Assets/_Project/Scripts/UI/HUD/PlayerCurrencyUI.cs
+M	Assets/_Project/Scripts/UI/Primitives/GameUiTheme.cs
+M	Assets/_Project/Scripts/World/Biomes/Runtime/BiomeNavigation.cs
+M	Assets/_Project/Scripts/World/Biomes/Runtime/ProceduralBiomeBridge.cs

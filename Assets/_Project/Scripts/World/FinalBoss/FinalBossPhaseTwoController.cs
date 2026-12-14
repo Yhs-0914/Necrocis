@@ -222,6 +222,7 @@ namespace Necrocis
                 runtimeRoot,
                 bossDamageTarget.Stats.CurrentHealth,
                 bossDamageTarget.Stats.MaxHealth);
+            bossDamageTarget.Stats.HealthChanged += HandleBossHealthChanged;
         }
 
         private IEnumerator AttackLoop()
@@ -787,10 +788,11 @@ namespace Necrocis
                     nextHitSoundTime = Time.time + .15f;
                 }
             }
-            healthBar?.SetValue(
-                target.Stats.HealthNormalized,
-                target.Stats.CurrentHealth,
-                target.Stats.MaxHealth);
+        }
+
+        private void HandleBossHealthChanged(CharacterStats stats, CharacterHealthChangedEventArgs health)
+        {
+            healthBar?.SetValue(health.NormalizedCurrent, health.CurrentValue, health.MaxValue);
         }
 
         private void BeginPhaseThree()
@@ -1195,6 +1197,8 @@ namespace Necrocis
             {
                 bossDamageTarget.DamageTaken -= HandleBossDamageTaken;
                 bossDamageTarget.Defeated -= HandleBossDefeated;
+                if (bossDamageTarget.Stats != null)
+                    bossDamageTarget.Stats.HealthChanged -= HandleBossHealthChanged;
             }
         }
 

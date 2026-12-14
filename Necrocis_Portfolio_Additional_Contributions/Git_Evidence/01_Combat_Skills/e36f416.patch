@@ -1,0 +1,840 @@
+diff --git a/Assets/_Project/Scripts/Gameplay/Player/Combat/PlayerAttack.cs b/Assets/_Project/Scripts/Gameplay/Player/Combat/PlayerAttack.cs
+index 1580488d..d4be191e 100644
+--- a/Assets/_Project/Scripts/Gameplay/Player/Combat/PlayerAttack.cs
++++ b/Assets/_Project/Scripts/Gameplay/Player/Combat/PlayerAttack.cs
+@@ -191,21 +191,21 @@ namespace Necrocis
+             float rangeMultiplier = itemEffects != null ? itemEffects.GetMeleeRangeMultiplier() : 1f;
+             float effectiveAttackOffset = PlayerCombatCalculator.GetBasicAttackRange(meleeAttackOffset * rangeMultiplier, stats);
+             Vector3 boxCenter = transform.position + direction * effectiveAttackOffset;
+-            float effectiveWidth = PlayerCombatCalculator.GetBasicAttackRange(meleeAttackBoxSize.x * rangeMultiplier, stats);
+-            float effectiveDepth = PlayerCombatCalculator.GetBasicAttackRange(meleeAttackBoxSize.z * rangeMultiplier, stats);
++            float configuredWidth = PlayerCombatCalculator.GetBasicAttackRange(meleeAttackBoxSize.x * rangeMultiplier, stats);
++            float configuredDepth = PlayerCombatCalculator.GetBasicAttackRange(meleeAttackBoxSize.z * rangeMultiplier, stats);
++            Sprite slashSprite = GetMeleeSlashSprite();
++            float slashWorldSize = GetMeleeSlashTargetWorldSize(configuredWidth, configuredDepth);
++            float effectiveWidth = slashSprite != null ? slashWorldSize : configuredWidth;
++            float effectiveDepth = slashSprite != null ? slashWorldSize : configuredDepth;
+             Vector3 tallBoxSize = new Vector3(effectiveWidth, 20f, effectiveDepth);
+-            CombatVfx.PlayMeleeSwing(
+-                transform.position,
+-                direction,
+-                Mathf.Max(1.1f, effectiveAttackOffset + effectiveDepth * 0.5f));
+             Quaternion rotation = Quaternion.LookRotation(direction);
+             float damageMultiplier = itemEffects != null ? itemEffects.GetOutgoingBasicDamageMultiplier() : 1f;
+             float flatDamageBonus = itemEffects != null ? itemEffects.GetOutgoingBasicDamageFlatBonus() : 0f;
+             float unstableMultiplier = itemEffects != null ? itemEffects.RollUnstableCoreDamageMultiplier() : 1f;
+             float baseDamage = PlayerCombatCalculator.GetBasicAttackDamage(stats, meleeAttackDamage) + flatDamageBonus;
+             float finalDamage = baseDamage * damageMultiplier * unstableMultiplier;
+-            itemEffects?.NotifyBasicAttackPerformed(finalDamage, meleeTargetMask, effectiveAttackOffset + effectiveDepth, direction);
+-            SpawnMeleeSlashVisual(boxCenter, direction, effectiveWidth, effectiveDepth);
++            itemEffects?.NotifyBasicAttackPerformed(finalDamage, meleeTargetMask, effectiveAttackOffset + effectiveDepth * 0.5f, direction);
++            SpawnMeleeSlashVisual(boxCenter, direction, slashSprite, slashWorldSize);
+ 
+             EnsureMeleeOverlapBuffer();
+             meleeHitEnemies.Clear();
+@@ -240,9 +240,8 @@ namespace Necrocis
+             }
+         }
+ 
+-        private void SpawnMeleeSlashVisual(Vector3 center, Vector3 direction, float effectiveWidth, float effectiveDepth)
++        private void SpawnMeleeSlashVisual(Vector3 center, Vector3 direction, Sprite sprite, float targetWorldSize)
+         {
+-            Sprite sprite = GetMeleeSlashSprite();
+             if (sprite == null)
+             {
+                 return;
+@@ -250,7 +249,7 @@ namespace Necrocis
+ 
+             GameObject visualObject = new GameObject("BasicMeleeSlashVisual");
+             visualObject.transform.position = new Vector3(center.x, transform.position.y + meleeSlashHeightOffset, center.z);
+-            visualObject.transform.localScale = Vector3.one * GetMeleeSlashWorldScale(sprite, effectiveWidth, effectiveDepth);
++            visualObject.transform.localScale = Vector3.one * GetMeleeSlashWorldScale(sprite, targetWorldSize);
+             visualObject.transform.rotation = GetScreenAlignedRotation(direction);
+ 
+             SpriteRenderer renderer = visualObject.AddComponent<SpriteRenderer>();
+@@ -281,7 +280,12 @@ namespace Necrocis
+             return meleeSlashSprite;
+         }
+ 
+-        private float GetMeleeSlashWorldScale(Sprite sprite, float effectiveWidth, float effectiveDepth)
++        private float GetMeleeSlashTargetWorldSize(float effectiveWidth, float effectiveDepth)
++        {
++            return Mathf.Max(0.1f, Mathf.Max(effectiveWidth, effectiveDepth) * meleeSlashScale);
++        }
++
++        private float GetMeleeSlashWorldScale(Sprite sprite, float targetWorldSize)
+         {
+             if (sprite == null)
+             {
+@@ -294,7 +298,6 @@ namespace Necrocis
+                 return Mathf.Max(0.05f, meleeSlashScale);
+             }
+ 
+-            float targetWorldSize = Mathf.Max(0.1f, Mathf.Max(effectiveWidth, effectiveDepth) * meleeSlashScale);
+             return Mathf.Max(0.05f, targetWorldSize / spriteWorldSize);
+         }
+ 
+@@ -390,6 +393,7 @@ namespace Necrocis
+             if (itemEffects != null)
+             {
+                 damage *= itemEffects.GetOutgoingBasicDamageMultiplier();
++                damage *= itemEffects.GetRangedBasicDamageMultiplier();
+                 unstableMultiplier = itemEffects.RollUnstableCoreDamageMultiplier();
+                 damage *= unstableMultiplier;
+             }
+@@ -403,7 +407,11 @@ namespace Necrocis
+ 
+             if (itemEffects != null && itemEffects.HasBeamOrgan)
+             {
+-                FireBeam(direction, damage * itemEffects.BeamDamageMultiplier, effectiveProjectileRange);
++                FireBeamVolley(
++                    direction,
++                    damage * itemEffects.BeamDamageMultiplier,
++                    effectiveProjectileRange,
++                    true);
+                 return;
+             }
+ 
+@@ -420,10 +428,14 @@ namespace Necrocis
+             float spread = itemEffects != null ? itemEffects.GetSpreadAngleForCount(projectileCount) : 0f;
+             float accuracyPenalty = itemEffects != null ? itemEffects.GetAccuracyPenaltyAngle() : 0f;
+             Vector3 firingDirection = ApplyAccuracyPenalty(direction, accuracyPenalty);
++            float forwardDamageMultiplier = itemEffects != null
++                ? itemEffects.GetForwardProjectileDamageMultiplier(projectileCount)
++                : 1f;
++            float forwardDamage = damage * forwardDamageMultiplier;
+ 
+             if (projectileCount <= 1)
+             {
+-                SpawnProjectile(firingDirection, damage, range, Projectile.SpawnKind.Normal);
++                SpawnProjectile(firingDirection, forwardDamage, range, Projectile.SpawnKind.Normal);
+             }
+             else
+             {
+@@ -432,7 +444,7 @@ namespace Necrocis
+                 {
+                     float offset = (i - center) * spread;
+                     Vector3 shotDirection = Quaternion.Euler(0f, offset, 0f) * firingDirection;
+-                    SpawnProjectile(shotDirection, damage, range, Projectile.SpawnKind.Normal);
++                    SpawnProjectile(shotDirection, forwardDamage, range, Projectile.SpawnKind.Normal);
+                 }
+             }
+ 
+@@ -482,6 +494,65 @@ namespace Necrocis
+                 false);
+         }
+ 
++        private void FireBeamVolley(Vector3 direction, float damage, float range, bool allowExtraVolley)
++        {
++            int beamCount = itemEffects != null ? itemEffects.GetForwardProjectileCount() : 1;
++            float spread = itemEffects != null ? itemEffects.GetSpreadAngleForCount(beamCount) : 0f;
++            float accuracyPenalty = itemEffects != null ? itemEffects.GetAccuracyPenaltyAngle() : 0f;
++            Vector3 firingDirection = ApplyAccuracyPenalty(direction, accuracyPenalty);
++            float forwardDamageMultiplier = itemEffects != null
++                ? itemEffects.GetForwardProjectileDamageMultiplier(beamCount)
++                : 1f;
++            float forwardDamage = damage * forwardDamageMultiplier;
++
++            if (beamCount <= 1)
++            {
++                FireBeam(firingDirection, forwardDamage, range);
++            }
++            else
++            {
++                float center = (beamCount - 1) * 0.5f;
++                for (int i = 0; i < beamCount; i++)
++                {
++                    float offset = (i - center) * spread;
++                    Vector3 beamDirection = Quaternion.Euler(0f, offset, 0f) * firingDirection;
++                    FireBeam(beamDirection, forwardDamage, range);
++                }
++            }
++
++            if (itemEffects != null && itemEffects.HasLaryngealNerve)
++            {
++                FireBeam(
++                    -firingDirection,
++                    damage * itemEffects.GetBackShotDamageMultiplier(),
++                    range);
++            }
++
++            if (allowExtraVolley && itemEffects != null && itemEffects.RollCellProliferation())
++            {
++                StartCoroutine(FireCellProliferationBeamVolleyDelayed(direction, damage, range));
++            }
++        }
++
++        private IEnumerator FireCellProliferationBeamVolleyDelayed(Vector3 direction, float damage, float range)
++        {
++            if (cellProliferationDelay > 0f)
++            {
++                yield return new WaitForSeconds(cellProliferationDelay);
++            }
++
++            if (itemEffects == null || !isActiveAndEnabled)
++            {
++                yield break;
++            }
++
++            FireBeamVolley(
++                direction,
++                damage * itemEffects.CellProliferationDamageMultiplier,
++                range,
++                false);
++        }
++
+         private void SpawnProjectile(Vector3 direction, float damage, float range, Projectile.SpawnKind spawnKind)
+         {
+             PlayerProjectilePool pooler = ResolveObjectPooler();
+diff --git a/Assets/_Project/Scripts/Gameplay/Player/Combat/Projectile.cs b/Assets/_Project/Scripts/Gameplay/Player/Combat/Projectile.cs
+index 61c123b1..43147f49 100644
+--- a/Assets/_Project/Scripts/Gameplay/Player/Combat/Projectile.cs
++++ b/Assets/_Project/Scripts/Gameplay/Player/Combat/Projectile.cs
+@@ -44,6 +44,7 @@ namespace Necrocis
+         private float launchRange;
+         private Vector3 activeBaseScale = Vector3.one;
+         private bool boomerangRehitResetDone;
++        private int boomerangPassHitCount;
+         private readonly Collider[] hitBuffer = new Collider[HitBufferSize];
+         private readonly Collider[] explosionBuffer = new Collider[ExplosionBufferSize];
+         private readonly RaycastHit[] obstacleHitBuffer = new RaycastHit[ObstacleHitBufferSize];
+@@ -86,6 +87,7 @@ namespace Necrocis
+             returning = false;
+             splitTriggered = false;
+             boomerangRehitResetDone = false;
++            boomerangPassHitCount = 0;
+             launchRange = Mathf.Max(0.05f, range);
+             pulseScaleModeInitialized = false;
+             pulseRangeBudget = launchRange;
+@@ -241,15 +243,25 @@ namespace Necrocis
+                 return;
+             }
+ 
++            bool isBoomerang = spawnKind == SpawnKind.Normal && itemEffects != null && itemEffects.HasRefluxOrgan;
++            if (isBoomerang && boomerangPassHitCount >= itemEffects.GetBoomerangMaxHitsPerPass())
++            {
++                return;
++            }
++
+             int enemyId = enemy.GetInstanceID();
+             if (!hitEnemyIds.Add(enemyId))
+             {
+                 return;
+             }
+ 
+-            bool isBoomerang = spawnKind == SpawnKind.Normal && itemEffects != null && itemEffects.HasRefluxOrgan;
+             float appliedDamage = damage;
+-            if (isBoomerang)
++            if (itemEffects != null && itemEffects.HasPiercingMucus && !isBoomerang)
++            {
++                appliedDamage *= itemEffects.GetPiercingHitDamageMultiplier(currentHitCount);
++            }
++
++            if (isBoomerang && returning)
+             {
+                 appliedDamage *= itemEffects.GetBoomerangRepeatHitDamageMultiplier();
+             }
+@@ -260,6 +272,10 @@ namespace Necrocis
+             }
+ 
+             currentHitCount++;
++            if (isBoomerang)
++            {
++                boomerangPassHitCount++;
++            }
+             enemy.TakeDamage(appliedDamage);
+             CombatVfx.PlayProjectileImpact(transform.position, moveDirection);
+ 
+@@ -294,7 +310,7 @@ namespace Necrocis
+                 return;
+             }
+ 
+-            float radius = Mathf.Max(0.05f, hitCheckRadius);
++            float radius = GetScaledHitCheckRadius();
+             Vector3 hitCenter = transform.position;
+             hitCenter.y += hitCheckHeightOffset;
+             float halfHeight = Mathf.Max(0.05f, hitCheckVerticalHalfHeight);
+@@ -409,6 +425,7 @@ namespace Necrocis
+             {
+                 // Allow one more hit pass while returning to the player.
+                 hitEnemyIds.Clear();
++                boomerangPassHitCount = 0;
+                 boomerangRehitResetDone = true;
+             }
+         }
+@@ -489,7 +506,7 @@ namespace Necrocis
+             }
+ 
+             Vector3 direction = step / stepDistance;
+-            float probeRadius = Mathf.Max(0.05f, hitCheckRadius * 0.65f);
++            float probeRadius = Mathf.Max(0.05f, GetScaledHitCheckRadius() * 0.65f);
+             int hitCount = Physics.SphereCastNonAlloc(
+                 transform.position,
+                 probeRadius,
+@@ -598,6 +615,20 @@ namespace Necrocis
+             transform.localScale = activeBaseScale * scaleRatio;
+         }
+ 
++        private float GetScaledHitCheckRadius()
++        {
++            float defaultSize = Mathf.Max(
++                0.0001f,
++                Mathf.Max(
++                    Mathf.Abs(defaultLocalScale.x),
++                    Mathf.Max(Mathf.Abs(defaultLocalScale.y), Mathf.Abs(defaultLocalScale.z))));
++            float currentSize = Mathf.Max(
++                Mathf.Abs(transform.localScale.x),
++                Mathf.Max(Mathf.Abs(transform.localScale.y), Mathf.Abs(transform.localScale.z)));
++            float scaleRatio = Mathf.Max(0.05f, currentSize / defaultSize);
++            return Mathf.Max(0.05f, hitCheckRadius * scaleRatio);
++        }
++
+         private void ApplyExplosionDamage(EnemyController primaryEnemy, float sourceDamage)
+         {
+             float radius = itemEffects.GetExplosionRadius();
+diff --git a/Assets/_Project/Scripts/Gameplay/Player/Skills/Execution/ArcherSkillExecution.cs b/Assets/_Project/Scripts/Gameplay/Player/Skills/Execution/ArcherSkillExecution.cs
+index 220f485e..84ec0496 100644
+--- a/Assets/_Project/Scripts/Gameplay/Player/Skills/Execution/ArcherSkillExecution.cs
++++ b/Assets/_Project/Scripts/Gameplay/Player/Skills/Execution/ArcherSkillExecution.cs
+@@ -45,12 +45,15 @@ namespace Necrocis
+                     false);
+             }
+ 
+-            SpawnSkillEffect(
+-                archerSkill1.shootEffectPrefab,
+-                GetProjectileSpawnPosition(centerDirection),
+-                archerSkill1.shootEffectLifetime,
+-                0.25f,
+-                new Color(0.7f, 1f, 0.5f, 0.55f));
++            if (archerSkill1.shootEffectPrefab != null)
++            {
++                SpawnSkillEffect(
++                    archerSkill1.shootEffectPrefab,
++                    GetProjectileSpawnPosition(centerDirection),
++                    archerSkill1.shootEffectLifetime,
++                    0.25f,
++                    new Color(0.7f, 1f, 0.5f, 0.55f));
++            }
+ 
+             if (enableDebugLogs)
+             {
+@@ -128,6 +131,7 @@ namespace Necrocis
+                 projectile = projectileObject.AddComponent<SkillProjectile>();
+             }
+ 
++            projectile.ConfigureVisualSorting(skillEffectSortingOrder);
+             projectile.ConfigureHitDetection(
+                 archerSkill2.projectileHitRadius,
+                 skillHitHeightOffset,
+diff --git a/Assets/_Project/Scripts/Gameplay/Player/Skills/Execution/MageSkillExecution.cs b/Assets/_Project/Scripts/Gameplay/Player/Skills/Execution/MageSkillExecution.cs
+index 8ba98644..872b334c 100644
+--- a/Assets/_Project/Scripts/Gameplay/Player/Skills/Execution/MageSkillExecution.cs
++++ b/Assets/_Project/Scripts/Gameplay/Player/Skills/Execution/MageSkillExecution.cs
+@@ -36,7 +36,8 @@ namespace Necrocis
+                 center,
+                 mageSkill1.areaEffectLifetime,
+                 mageSkill1.fallbackEffectScale,
+-                new Color(0.35f, 0.8f, 1f, 0.45f));
++                new Color(0.35f, 0.8f, 1f, 0.45f),
++                GetMageSkill1EffectScaleMultiplier());
+ 
+             if (enableDebugLogs)
+             {
+@@ -45,6 +46,13 @@ namespace Necrocis
+         }
+ 
+ 
++        private float GetMageSkill1EffectScaleMultiplier()
++        {
++            float referenceRadius = Mathf.Max(0.01f, mageSkill1.effectReferenceRadius);
++            return Mathf.Max(0.01f, mageSkill1.radius) / referenceRadius;
++        }
++
++
+         private IEnumerator ExecuteMageSkill2(EnemyController target)
+         {
+             if (target == null || target.IsDead)
+diff --git a/Assets/_Project/Scripts/Gameplay/Player/Skills/Execution/WarriorSkillExecution.cs b/Assets/_Project/Scripts/Gameplay/Player/Skills/Execution/WarriorSkillExecution.cs
+index 8aeea278..6ac55f0d 100644
+--- a/Assets/_Project/Scripts/Gameplay/Player/Skills/Execution/WarriorSkillExecution.cs
++++ b/Assets/_Project/Scripts/Gameplay/Player/Skills/Execution/WarriorSkillExecution.cs
+@@ -7,36 +7,36 @@ namespace Necrocis
+     public partial class PlayerClassSkillController
+     {
+ 
+-        private void ExecuteWarriorSkill1Bite()
++        private void ExecuteWarriorSkill1Cleave()
+         {
+             Vector3 center = GetSkillCenter(0f);
+-            if (!TryFindNearestEnemyInForwardArc(center, warriorSkill1.range, warriorSkill1.forwardAngle, out EnemyController target))
+-            {
+-                if (enableDebugLogs)
+-                {
+-                    Debug.Log("Warrior Skill E failed: no enemy in range.");
+-                }
+-                return;
+-            }
+-
++            Vector3 facingDirection = GetFacingDirection();
+             float damage = PlayerCombatCalculator.GetSkillDamage(warriorSkill1.damage, CurrentPlayerStats);
+-            target.TakeDamage(damage);
+-
+-            EnemyStatusEffectController status = EnsureStatusController(target);
+             float bleedTickDamage = PlayerCombatCalculator.GetSkillDamage(warriorSkill1.bleedTickDamage, CurrentPlayerStats);
+-            status?.ApplyBleed(warriorSkill1.bleedDuration, warriorSkill1.bleedTickInterval, bleedTickDamage);
++            int hitCount = ApplyForwardArcSkill(
++                center,
++                warriorSkill1.range,
++                warriorSkill1.forwardAngle,
++                warriorSkill1.maxTargets,
++                enemy =>
++                {
++                    enemy.TakeDamage(damage);
++                    EnemyStatusEffectController status = EnsureStatusController(enemy);
++                    status?.ApplyBleed(warriorSkill1.bleedDuration, warriorSkill1.bleedTickInterval, bleedTickDamage);
++                });
+ 
+-            Vector3 effectPos = GetTargetEffectPosition(target);
+-            SpawnSkillEffect(
++            GameObject effect = SpawnSkillEffect(
+                 warriorSkill1.hitEffectPrefab,
+-                effectPos,
++                center,
+                 warriorSkill1.hitEffectLifetime,
+                 warriorSkill1.fallbackEffectScale,
+                 new Color(0.85f, 0.1f, 0.1f, 0.6f));
++            OrientSkillEffectToward(effect, center, facingDirection);
++            StartCoroutine(AnimateWarriorSkillEffect(effect, warriorSkill1.hitEffectLifetime, 0.72f, 1.08f));
+ 
+             if (enableDebugLogs)
+             {
+-                Debug.Log($"Warrior Skill E hit {target.name}. Damage={damage}, Bleed={bleedTickDamage}/s for {warriorSkill1.bleedDuration}s");
++                Debug.Log($"Warrior Skill E cleave hit {hitCount} targets. Damage={damage}, Bleed={bleedTickDamage}/s for {warriorSkill1.bleedDuration}s");
+             }
+         }
+ 
+@@ -85,12 +85,13 @@ namespace Necrocis
+                 status?.ApplyStun(warriorSkill2.rootDuration);
+ 
+                 Vector3 effectPos = GetTargetEffectPosition(hitTarget);
+-                SpawnSkillEffect(
++                GameObject effect = SpawnSkillEffect(
+                     warriorSkill2.hitEffectPrefab,
+                     effectPos,
+                     warriorSkill2.hitEffectLifetime,
+                     warriorSkill2.fallbackEffectScale,
+                     new Color(0.9f, 0.2f, 0.05f, 0.7f));
++                StartCoroutine(AnimateWarriorSkillEffect(effect, warriorSkill2.hitEffectLifetime, 0.62f, 1.12f));
+ 
+                 if (enableDebugLogs)
+                     Debug.Log($"Warrior Skill R hit {hitTarget.name}. Damage={damage}, Root={warriorSkill2.rootDuration}s");
+@@ -101,5 +102,97 @@ namespace Necrocis
+             }
+         }
+ 
++        private static void OrientSkillEffectToward(GameObject effect, Vector3 origin, Vector3 direction)
++        {
++            if (effect == null || direction.sqrMagnitude <= 0.0001f)
++            {
++                return;
++            }
++
++            Camera activeCamera = DontStarveCamera.GetActiveCamera();
++            if (activeCamera == null)
++            {
++                effect.transform.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(direction.z, direction.x) * Mathf.Rad2Deg);
++                return;
++            }
++
++            Vector3 screenOrigin = activeCamera.WorldToScreenPoint(origin);
++            Vector3 screenForward = activeCamera.WorldToScreenPoint(origin + direction.normalized);
++            Vector2 screenDirection = screenForward - screenOrigin;
++            if (screenDirection.sqrMagnitude <= 0.0001f)
++            {
++                return;
++            }
++
++            float screenAngle = Mathf.Atan2(screenDirection.y, screenDirection.x) * Mathf.Rad2Deg;
++            effect.transform.rotation = Quaternion.Euler(0f, 0f, screenAngle);
++        }
++
++        private static IEnumerator AnimateWarriorSkillEffect(
++            GameObject effect,
++            float duration,
++            float startScaleMultiplier,
++            float endScaleMultiplier)
++        {
++            if (effect == null)
++            {
++                yield break;
++            }
++
++            float safeDuration = Mathf.Max(0.05f, duration);
++            Vector3 baseScale = effect.transform.localScale;
++            SpriteRenderer[] renderers = effect.GetComponentsInChildren<SpriteRenderer>(true);
++            Color[] baseColors = new Color[renderers.Length];
++            for (int i = 0; i < renderers.Length; i++)
++            {
++                if (renderers[i] == null)
++                {
++                    baseColors[i] = Color.white;
++                    continue;
++                }
++
++                Color restoredColor = renderers[i].color;
++                restoredColor.a = 1f;
++                renderers[i].color = restoredColor;
++                baseColors[i] = restoredColor;
++            }
++
++            float elapsed = 0f;
++            while (elapsed < safeDuration && effect != null && effect.activeInHierarchy)
++            {
++                float normalizedTime = Mathf.Clamp01(elapsed / safeDuration);
++                float easedTime = 1f - Mathf.Pow(1f - normalizedTime, 3f);
++                effect.transform.localScale = baseScale * Mathf.Lerp(startScaleMultiplier, endScaleMultiplier, easedTime);
++                float alphaMultiplier = 1f - normalizedTime * normalizedTime;
++
++                for (int i = 0; i < renderers.Length; i++)
++                {
++                    if (renderers[i] == null)
++                    {
++                        continue;
++                    }
++
++                    Color color = baseColors[i];
++                    color.a *= alphaMultiplier;
++                    renderers[i].color = color;
++                }
++
++                elapsed += Time.deltaTime;
++                yield return null;
++            }
++
++            if (effect != null)
++            {
++                effect.transform.localScale = baseScale;
++                for (int i = 0; i < renderers.Length; i++)
++                {
++                    if (renderers[i] != null)
++                    {
++                        renderers[i].color = baseColors[i];
++                    }
++                }
++            }
++        }
++
+     }
+ }
+diff --git a/Assets/_Project/Scripts/Gameplay/Player/Skills/PlayerClassSkillController.cs b/Assets/_Project/Scripts/Gameplay/Player/Skills/PlayerClassSkillController.cs
+index 1a4079cf..40dcf802 100644
+--- a/Assets/_Project/Scripts/Gameplay/Player/Skills/PlayerClassSkillController.cs
++++ b/Assets/_Project/Scripts/Gameplay/Player/Skills/PlayerClassSkillController.cs
+@@ -51,26 +51,27 @@ namespace Necrocis
+         [System.Serializable]
+         private class MageSkill1Config
+         {
+-            public float cooldown = 1f;
+-            public float radius = 3f;
++            public float cooldown = 7f;
++            public float radius = 3.75f;
+             public float forwardOffset = 0f;
+             public float baseDamage = 0f;
+             public float additionalDamage = 0f;
+-            public float additionalDamageMin = 5f;
+-            public float additionalDamageMax = 7f;
++            public float additionalDamageMin = 4f;
++            public float additionalDamageMax = 6f;
+             public float stunDuration = 1f;
+             public GameObject areaEffectPrefab;
+             public float areaEffectLifetime = 1f;
+-            public float fallbackEffectScale = 2.5f;
++            public float fallbackEffectScale = 10f;
++            public float effectReferenceRadius = 5f;
+         }
+ 
+         [System.Serializable]
+         private class MageSkill2Config
+         {
+-            public float cooldown = 3f;
++            public float cooldown = 12f;
+             public float radius = 3.5f;
+             public float forwardOffset = 0f;
+-            public float baseDamage = 15f;
++            public float baseDamage = 10f;
+             public float detonationDelay = 3f;
+             public float damageTakenIncreaseRatio = 0.1f;
+             public float damageTakenIncreaseDuration = 3f;
+@@ -91,16 +92,16 @@ namespace Necrocis
+         [System.Serializable]
+         private class ArcherSkill1Config
+         {
+-            public float cooldown = 1f;
++            public float cooldown = 6f;
+             public int projectileCount = 5;
+             public float fanAngle = 55f;
+-            public float projectileDamage = 3f;
++            public float projectileDamage = 1f;
+             public float projectileSpeed = 16f;
+-            public float projectileRange = 4f;
++            public float projectileRange = 6f;
+             public float projectileLifeTime = 2f;
+             public GameObject projectilePrefab;
+             public float projectileScale = 0.25f;
+-            public float poisonDuration = 5f;
++            public float poisonDuration = 3f;
+             public float poisonTickInterval = 1f;
+             public float poisonTickDamage = 1f;
+             public GameObject shootEffectPrefab;
+@@ -110,7 +111,7 @@ namespace Necrocis
+         [System.Serializable]
+         private class ArcherSkill2Config
+         {
+-            public float cooldown = 3f;
++            public float cooldown = 10f;
+             public float aimDuration = 0.5f;
+             public float range = 10f;
+             [FormerlySerializedAs("lineHitRadius")]
+@@ -118,7 +119,7 @@ namespace Necrocis
+             public float projectileVisualLength = 4f;
+             public float projectileVisualThickness = 0.8f;
+             public float targetForwardOffset = 6f;
+-            public float projectileDamage = 10f;
++            public float projectileDamage = 4f;
+             public float projectileTravelSpeed = 16f;
+             public float projectileLifeTime = 0f;
+             public GameObject projectilePrefab;
+@@ -128,7 +129,7 @@ namespace Necrocis
+             public bool autoRollToCamera = true;
+             public ProjectileDirectionReferenceAxis prefabSurfaceNormalAxis = ProjectileDirectionReferenceAxis.Forward;
+             [FormerlySerializedAs("poisonExplosionDamage")]
+-            public float virusExplosionDamage = 10f;
++            public float virusExplosionDamage = 5f;
+             [FormerlySerializedAs("poisonExplosionRadius")]
+             public float virusExplosionRadius = 1.8f;
+             [FormerlySerializedAs("poisonExplosionEffectPrefab")]
+@@ -146,14 +147,15 @@ namespace Necrocis
+         private class WarriorSkill1Config
+         {
+             public float cooldown = 4f;
+-            public float range = 2.5f;
+-            public float forwardAngle = 120f;  // 전방 탐색 각도 (좌우 각 60도)
+-            public float damage = 6f;
+-            public float bleedDuration = 3f;
++            public float range = 4.125f;
++            public float forwardAngle = 140f;
++            public int maxTargets = 8;
++            public float damage = 4f;
++            public float bleedDuration = 2f;
+             public float bleedTickInterval = 1f;
+-            public float bleedTickDamage = 2f;
++            public float bleedTickDamage = 1f;
+             public GameObject hitEffectPrefab;
+-            public float hitEffectLifetime = 0.5f;
++            public float hitEffectLifetime = 0.35f;
+             public float fallbackEffectScale = 0.8f;
+         }
+ 
+@@ -163,7 +165,7 @@ namespace Necrocis
+             public float cooldown = 8f;
+             public float searchRange = 6f;   // 돌진 대상 탐색 범위
+             public float dashSpeed = 18f;    // 돌진 속도
+-            public float damage = 11f;
++            public float damage = 8f;
+             public float rootDuration = 2f;  // 구속(이동불가) 시간
+             public float searchAngle = 90f;  // 전방 탐색 각도
+             public GameObject hitEffectPrefab;
+@@ -184,6 +186,7 @@ namespace Necrocis
+         [SerializeField] private float skillHitHeightOffset = 0.75f;
+         [SerializeField] private float skillHitVerticalHalfHeight = 4f;
+         [SerializeField, Min(1)] private int maxAreaSkillHitTargets = 32;
++        [SerializeField] private int skillEffectSortingOrder = 5200;
+         [SerializeField] private bool enableDebugLogs;
+ 
+         [Header("Mage")]
+@@ -201,7 +204,7 @@ namespace Necrocis
+         [SerializeField] private float archerSkill2AutoTargetAngle = 90f;
+ 
+         [Header("Test Cooldown Override")]
+-        [SerializeField] private bool useTestCooldownOverride = true;
++        [SerializeField] private bool useTestCooldownOverride;
+         [SerializeField] private float testSkill1Cooldown = 1f;
+         [SerializeField] private float testSkill2Cooldown = 3f;
+ 
+@@ -396,13 +399,28 @@ namespace Necrocis
+                     break;
+ 
+                 case PlayerClassType.Warrior:
++                    Vector3 warriorSkill1Center = GetSkillCenter(0f);
++                    if (!TryFindNearestEnemyInForwardArc(
++                            warriorSkill1Center,
++                            warriorSkill1.range,
++                            warriorSkill1.forwardAngle,
++                            out _))
++                    {
++                        if (enableDebugLogs)
++                        {
++                            Debug.Log("Warrior Skill E failed: no enemy in range.");
++                        }
++
++                        return;
++                    }
++
+                     if (!TryStartCooldown(ref nextSkill1ReadyTime, warriorSkill1.cooldown, "Warrior Skill E", SkillSlot.Skill1))
+                     {
+                         return;
+                     }
+ 
+                     AudioManager.Instance?.PlaySFX("WarriorSkill1");
+-                    ExecuteWarriorSkill1Bite();
++                    ExecuteWarriorSkill1Cleave();
+                     break;
+             }
+         }
+diff --git a/Assets/_Project/Scripts/Gameplay/Player/Skills/Runtime/SkillTargeting.cs b/Assets/_Project/Scripts/Gameplay/Player/Skills/Runtime/SkillTargeting.cs
+index 048a2d4d..0526eccd 100644
+--- a/Assets/_Project/Scripts/Gameplay/Player/Skills/Runtime/SkillTargeting.cs
++++ b/Assets/_Project/Scripts/Gameplay/Player/Skills/Runtime/SkillTargeting.cs
+@@ -56,6 +56,66 @@ namespace Necrocis
+             return hitCount;
+         }
+ 
++        private int ApplyForwardArcSkill(
++            Vector3 center,
++            float radius,
++            float forwardAngle,
++            int maxTargets,
++            System.Action<EnemyController> apply)
++        {
++            areaSkillCandidates.Clear();
++            Vector3 forward = GetFacingDirection();
++            float safeRadius = Mathf.Max(0f, radius);
++            float radiusSqr = safeRadius * safeRadius;
++            float halfAngle = Mathf.Clamp(forwardAngle * 0.5f, 0.5f, 180f);
++            IReadOnlyList<EnemyController> enemies = EnemyController.ActiveEnemyControllers;
++
++            if (enemies == null || enemies.Count == 0)
++            {
++                return 0;
++            }
++
++            for (int i = 0; i < enemies.Count; i++)
++            {
++                EnemyController enemy = enemies[i];
++                if (enemy == null || enemy.IsDead)
++                {
++                    continue;
++                }
++
++                Vector3 toEnemy = enemy.transform.position - center;
++                toEnemy.y = 0f;
++                float distanceSqr = toEnemy.sqrMagnitude;
++                if (distanceSqr > radiusSqr)
++                {
++                    continue;
++                }
++
++                if (distanceSqr > 0.0001f && Vector3.Angle(forward, toEnemy) > halfAngle)
++                {
++                    continue;
++                }
++
++                areaSkillCandidates.Add(new AreaSkillCandidate(enemy, distanceSqr));
++            }
++
++            areaSkillCandidates.Sort(CompareAreaSkillCandidates);
++
++            int hitLimit = Mathf.Max(1, Mathf.Min(maxTargets, maxAreaSkillHitTargets));
++            int hitCount = Mathf.Min(areaSkillCandidates.Count, hitLimit);
++            for (int i = 0; i < hitCount; i++)
++            {
++                apply?.Invoke(areaSkillCandidates[i].Enemy);
++            }
++
++            if (enableDebugLogs)
++            {
++                Debug.Log($"[SkillHit] ForwardArc Radius={safeRadius:0.##}, Angle={forwardAngle:0.#}, Candidates={areaSkillCandidates.Count}, Hit={hitCount}, MaxHit={hitLimit}");
++            }
++
++            return hitCount;
++        }
++
+         private bool TryFindNearestEnemyInForwardArc(Vector3 center, float radius, float forwardAngle, out EnemyController nearestEnemy)
+         {
+             nearestEnemy = null;
+diff --git a/Assets/_Project/Scripts/Gameplay/Player/Skills/SkillProjectile.cs b/Assets/_Project/Scripts/Gameplay/Player/Skills/SkillProjectile.cs
+index 3f539e42..9c6489ff 100644
+--- a/Assets/_Project/Scripts/Gameplay/Player/Skills/SkillProjectile.cs
++++ b/Assets/_Project/Scripts/Gameplay/Player/Skills/SkillProjectile.cs
+@@ -43,6 +43,7 @@ namespace Necrocis
+         private float despawnTime;
+         private bool initialized;
+         private bool hasImpacted;
++        private int visualSortingOrder = 5200;
+         private readonly Collider[] hitBuffer = new Collider[HitBufferSize];
+         private readonly HashSet<int> hitEnemyIds = new HashSet<int>();
+         private Action<EnemyController, Vector3> onEnemyHit;
+@@ -80,6 +81,12 @@ namespace Necrocis
+             hitCheckVerticalHalfHeight = Mathf.Max(0.05f, verticalHalfHeight);
+         }
+ 
++        public void ConfigureVisualSorting(int sortingOrder)
++        {
++            visualSortingOrder = sortingOrder;
++            ApplyVisualSorting(gameObject, visualSortingOrder);
++        }
++
+         private void OnEnable()
+         {
+             if (!initialized)
+@@ -257,9 +264,50 @@ namespace Necrocis
+ 
+             effect.transform.position = position;
+             effect.transform.rotation = Quaternion.identity;
++            ApplyVisualSorting(effect, visualSortingOrder);
+             RuntimePool.EnsureAutoReturn(effect)?.Schedule(Mathf.Max(0.1f, hitEffectLifetime));
+         }
+ 
++        private static void ApplyVisualSorting(GameObject target, int baseSortingOrder)
++        {
++            if (target == null)
++            {
++                return;
++            }
++
++            SpriteRenderer[] renderers = target.GetComponentsInChildren<SpriteRenderer>(true);
++            if (renderers.Length == 0)
++            {
++                return;
++            }
++
++            int minimumOrder = int.MaxValue;
++            for (int i = 0; i < renderers.Length; i++)
++            {
++                if (renderers[i] != null)
++                {
++                    minimumOrder = Mathf.Min(minimumOrder, renderers[i].sortingOrder);
++                }
++            }
++
++            if (minimumOrder == int.MaxValue)
++            {
++                return;
++            }
++
++            for (int i = 0; i < renderers.Length; i++)
++            {
++                SpriteRenderer renderer = renderers[i];
++                if (renderer == null)
++                {
++                    continue;
++                }
++
++                int relativeOrder = Mathf.Max(0, renderer.sortingOrder - minimumOrder);
++                renderer.sortingOrder = baseSortingOrder + relativeOrder;
++            }
++        }
++
+         private void ReleaseSelf()
+         {
+             if (TryGetComponent(out PooledRuntimeObject _))
