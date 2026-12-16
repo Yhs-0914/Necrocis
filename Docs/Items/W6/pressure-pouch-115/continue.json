@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "failure": "",
+  "unityVersion": "6000.3.9f1",
+  "menuFrame": 6,
+  "hubFrame": 1725,
+  "finalFrame": 1755,
+  "checks": [
+    "actual MainMenu scene is active",
+    "prior process Normal slot available",
+    "Hub advances at least 30 frames",
+    "exactly one active player",
+    "Normal session restoration completed",
+    "fresh MainMenu Continue restores all five items",
+    "fresh process restores the remaining cooldown",
+    "no previous pulse survives the restart",
+    "Space starts an ordinary dash",
+    "ordinary dash finishes",
+    "restored 115 pushes on a new dash"
+  ],
+  "consoleErrors": [],
+  "captures": []
+}

@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "failure": "",
+  "unityVersion": "6000.3.9f1",
+  "menuFrame": 6,
+  "hubFrame": 1825,
+  "finalFrame": 1855,
+  "checks": [
+    "actual MainMenu scene is active",
+    "prior process Normal slot available",
+    "Hub advances at least 30 frames",
+    "exactly one active player",
+    "Normal session restoration completed",
+    "fresh MainMenu Continue restores all eight movement items",
+    "fresh process restores the remaining cooldown (2.818s)",
+    "Space starts a native dash",
+    "native dash completes",
+    "native walking reaches the 1.5m trigger",
+    "fresh-process 118 shortens the next ordinary dash expected=0.25 actual=0.25"
+  ],
+  "consoleErrors": [],
+  "captures": []
+}

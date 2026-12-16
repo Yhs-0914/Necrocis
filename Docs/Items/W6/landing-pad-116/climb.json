@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "failure": "",
+  "unityVersion": "6000.3.9f1",
+  "menuFrame": 6,
+  "hubFrame": 164,
+  "finalFrame": 194,
+  "checks": [
+    "actual MainMenu scene is active",
+    "fresh isolated save has no continue slot",
+    "New Game opens difficulty selection",
+    "Hub advances at least 30 frames",
+    "exactly one active player",
+    "Normal session restoration completed",
+    "acquire landing_pad None",
+    "found a real Intestine ascent",
+    "normal traversal reaches the validated landing",
+    "actual map landing opens the 2 second protection window",
+    "real map landing reduces a 5 HP direct hit to 4 expected=4 actual=4",
+    "map capture includes traversal, landing and first-hit consumption",
+    "found a real Intestine descent",
+    "held Space enters native terrain traversal",
+    "native terrain traversal completes",
+    "actual Intestine descent arms the guard",
+    "descent also reduces the first 5 HP hit to 4 expected=4 actual=4"
+  ],
+  "consoleErrors": [],
+  "captures": []
+}

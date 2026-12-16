@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-10",
+  "unityVersion": "6000.3.9f1",
+  "removedItemNumbers": [
+    120,
+    121,
+    126
+  ],
+  "registeredItemCount": 105,
+  "catalogAuditTestsPassed": 57,
+  "registeredNumericDifferences": 0,
+  "suites": {
+    "removed": {
+      "status": "PASS",
+      "checkCount": 30
+    },
+    "continue": {
+      "status": "PASS",
+      "checkCount": 8
+    },
+    "acid-published": {
+      "status": "PASS",
+      "checkCount": 14101
+    },
+    "poison": {
+      "status": "PASS",
+      "checkCount": 6006
+    },
+    "reflux-current": {
+      "status": "PASS",
+      "checkCount": 271
+    },
+    "steady": {
+      "status": "PASS",
+      "checkCount": 129
+    },
+    "wick": {
+      "status": "PASS",
+      "checkCount": 94
+    },
+    "antigen": {
+      "status": "PASS",
+      "checkCount": 102
+    },
+    "serum": {
+      "status": "PASS",
+      "checkCount": 59
+    }
+  },
+  "sharing": {
+    "items": 15,
+    "icons": 15,
+    "gifs": 15
+  }
+}

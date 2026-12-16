@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "balanceStatus": "accepted",
+  "dateKST": "2026-12-03",
+  "itemNumber": 112,
+  "id": "friction_mucus",
+  "unity": "6000.3.9f1",
+  "contract": {
+    "radiusMeters": 3,
+    "durationSeconds": 1.8,
+    "slowRatio": 0.25,
+    "maxSimultaneousTraces": 1
+  },
+  "hub": {
+    "checks": 52,
+    "report": "checks.json",
+    "visualDiameterMeters": 6
+  },
+  "coldContinue": {
+    "checks": 9,
+    "report": "continue.json"
+  },
+  "field": {
+    "checks": 10,
+    "report": "field.json",
+    "gif": "../../../../../outputs/friction-mucus-112-buff-2026-12-03/trace.gif"
+  },
+  "cardReports": [
+    "cards-1366x768.json",
+    "cards-1920x1080.json"
+  ]
+}

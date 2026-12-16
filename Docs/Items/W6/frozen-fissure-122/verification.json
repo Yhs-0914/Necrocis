@@ -1,0 +1,72 @@
+{
+  "status": "PASS",
+  "dateKST": "2026-12-06",
+  "unity": "6000.3.9f1",
+  "itemNumber": 122,
+  "id": "frozen_fissure",
+  "art": {
+    "status": "temporary-imagegen",
+    "path": "../../../../Assets/Resources/ItemIcons/frozen_fissure.png"
+  },
+  "contract": {
+    "maxSlowConsumedSeconds": 0.75,
+    "attackPowerRatio": 0.55,
+    "perTargetCooldownSeconds": 6,
+    "maxTargetsPerCast": 2,
+    "primarySkillOnly": true
+  },
+  "runtime": {
+    "hub": {
+      "checks": 74,
+      "report": "hub.json"
+    },
+    "continue": {
+      "checks": 8,
+      "report": "continue.json"
+    },
+    "field": {
+      "checks": 18,
+      "report": "field.json",
+      "gif": "../../../../outputs/frozen-fissure-122-2026-12-06/fissure-comparison.gif",
+      "targetImmediateHpLossWithout122": 5,
+      "targetImmediateHpLossWith122": 16,
+      "slowDeadlineReductionSeconds": 0.75
+    },
+    "cards-1366": {
+      "checks": 47,
+      "report": "cards-1366.json",
+      "reward": "../../../../outputs/frozen-fissure-122-2026-12-06/reward-1366x768.png",
+      "inventory": "../../../../outputs/frozen-fissure-122-2026-12-06/inventory-1366x768.png",
+      "reward-card": "../../../../outputs/frozen-fissure-122-2026-12-06/reward-card-1366x768.png",
+      "inventory-card": "../../../../outputs/frozen-fissure-122-2026-12-06/inventory-card-1366x768.png"
+    },
+    "cards-1920": {
+      "checks": 47,
+      "report": "cards-1920.json",
+      "reward": "../../../../outputs/frozen-fissure-122-2026-12-06/reward-1920x1080.png",
+      "inventory": "../../../../outputs/frozen-fissure-122-2026-12-06/inventory-1920x1080.png",
+      "reward-card": "../../../../outputs/frozen-fissure-122-2026-12-06/reward-card-1920x1080.png",
+      "inventory-card": "../../../../outputs/frozen-fissure-122-2026-12-06/inventory-card-1920x1080.png"
+    },
+    "slow": {
+      "checks": 13780
+    },
+    "friction": {
+      "checks": 52
+    },
+    "poison": {
+      "checks": 6006
+    },
+    "mucus121": {
+      "checks": 91
+    },
+    "baseline": {
+      "checks": 27
+    }
+  },
+  "staticAudit": {
+    "testsPassed": 57,
+    "catalogCount": 100,
+    "numericDifferences": 0
+  }
+}

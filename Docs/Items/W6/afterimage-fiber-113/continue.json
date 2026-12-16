@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "failure": "",
+  "unityVersion": "6000.3.9f1",
+  "menuFrame": 6,
+  "hubFrame": 1611,
+  "finalFrame": 1641,
+  "checks": [
+    "actual MainMenu scene is active",
+    "prior process Normal slot available",
+    "Hub advances at least 30 frames",
+    "exactly one active player",
+    "Normal session restoration completed",
+    "fresh MainMenu Continue restores all three items",
+    "fresh process restores the cooldown (2.230s)",
+    "no consumed window reopens",
+    "Space starts an ordinary dash",
+    "ordinary dash completes",
+    "113 rearms after the continued cooldown"
+  ],
+  "consoleErrors": [],
+  "captures": []
+}

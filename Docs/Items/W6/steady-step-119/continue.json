@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "failure": "",
+  "unityVersion": "6000.3.9f1",
+  "menuFrame": 6,
+  "hubFrame": 1819,
+  "finalFrame": 1849,
+  "checks": [
+    "actual MainMenu scene is active",
+    "prior process Normal slot available",
+    "Hub advances at least 30 frames",
+    "exactly one active player",
+    "Normal session restoration completed",
+    "fresh MainMenu Continue restores all nine movement items",
+    "fresh process at rest contact result",
+    "fresh process at rest requested push expected=0.8 actual=0.8000031",
+    "fresh process at rest actual push expected=0.8 actual=0.8000031",
+    "fresh process at rest HP loss expected=4 actual=4",
+    "fresh process during walking contact result",
+    "fresh process during walking requested push expected=0.6 actual=0.5999985",
+    "fresh process during walking actual push expected=0.6 actual=0.5999985",
+    "fresh process during walking HP loss expected=4 actual=4"
+  ],
+  "consoleErrors": [],
+  "captures": []
+}

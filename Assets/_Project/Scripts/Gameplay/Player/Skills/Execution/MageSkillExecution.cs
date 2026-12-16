@@ -10,6 +10,7 @@ namespace Necrocis
         private void ExecuteMageSkill1()
         {
             HealthEffectSource source = GetSkillHealthEffectSource("mage/E");
+            var itemCast = BeginDirectSkillItemCast();
             Vector3 center = GetSkillCenter(mageSkill1.forwardOffset);
             float baseDamage = mageSkill1.baseDamage;
             float bonusMin = Mathf.Min(mageSkill1.additionalDamageMin, mageSkill1.additionalDamageMax);
@@ -28,7 +29,7 @@ namespace Necrocis
                     float bonusDamage = UnityEngine.Random.Range(bonusMin, bonusMax + 0.001f);
                     float totalDamage = PlayerCombatCalculator.GetSkillDamage(baseDamage + bonusDamage, CurrentPlayerStats);
                     uint generation=enemy.SpawnGeneration;
-                    ApplyDirectSkillDamage(enemy, totalDamage, source);
+                    ApplyDirectSkillDamage(enemy, totalDamage, source, itemCast);
                     if(enemy==null || enemy.SpawnGeneration!=generation)return;
                     EnemyStatusEffectController status = EnsureStatusController(enemy);
                     status?.ApplyStun(mageSkill1.stunDuration);
@@ -65,6 +66,7 @@ namespace Necrocis
 
             var targetLife=new EnemyHitLife(target);
             HealthEffectSource source = GetSkillHealthEffectSource("mage/R");
+            var itemCast = BeginDirectSkillItemCast();
             float markLifeTime = Mathf.Max(0.1f, Mathf.Min(mageSkill2.markEffectLifetime, mageSkill2.detonationDelay + 0.05f));
             SpawnAttachedSkillEffect(
                 mageSkill2.markEffectPrefab,
@@ -97,7 +99,7 @@ namespace Necrocis
             Vector3 targetEffectPosition = GetTargetEffectPosition(target);
             float targetEffectScaleMultiplier = GetTargetEffectScaleMultiplier(target);
             float damage = PlayerCombatCalculator.GetSkillDamage(mageSkill2.baseDamage, CurrentPlayerStats);
-            ApplyDirectSkillDamage(target, damage, source);
+            ApplyDirectSkillDamage(target, damage, source, itemCast);
             if(targetLife.IsCurrent)
             {
                 EnemyStatusEffectController status = EnsureStatusController(target);

@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "failure": "",
+  "unityVersion": "6000.3.9f1",
+  "menuFrame": 6,
+  "hubFrame": 136,
+  "finalFrame": 166,
+  "checks": [
+    "actual MainMenu scene is active",
+    "fresh isolated save has no continue slot",
+    "New Game opens difficulty selection",
+    "Hub advances at least 30 frames",
+    "exactly one active player",
+    "Normal session restoration completed",
+    "acquire corner_nerve None",
+    "located a walkable lane next to an actual rising cliff",
+    "active Intestine cliff gives +0.35 while walking expected=10.35 actual=10.35",
+    "native field keys activate 117 on the real cliff",
+    "field stop clears the bonus expected=10 actual=10"
+  ],
+  "consoleErrors": [],
+  "captures": []
+}

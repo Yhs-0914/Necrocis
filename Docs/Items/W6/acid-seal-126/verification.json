@@ -1,0 +1,74 @@
+{
+  "status": "PASS",
+  "dateKST": "2026-12-07",
+  "unity": "6000.3.9f1",
+  "itemNumber": 126,
+  "id": "acid_seal",
+  "art": {
+    "status": "temporary-imagegen",
+    "path": "../../../../Assets/Resources/ItemIcons/acid_seal.png"
+  },
+  "contract": {
+    "radiusMeters": 0.9,
+    "durationSeconds": 2,
+    "tickIntervalSeconds": 1,
+    "rawDamagePerTick": 0.4,
+    "cooldownSeconds": 5,
+    "maxFields": 1,
+    "requiresPriorPoisonAndAcceptedQ": true
+  },
+  "runtime": {
+    "hub": {
+      "checks": 63,
+      "report": "hub.json"
+    },
+    "continue": {
+      "checks": 8,
+      "report": "continue.json"
+    },
+    "field": {
+      "checks": 21,
+      "report": "field.json",
+      "gif": "../../../../outputs/acid-seal-126-2026-12-07/field-comparison.gif",
+      "ticksWithout126": 0,
+      "ticksWith126": 2,
+      "rawDamagePerTick": 0.4
+    },
+    "cards-1366": {
+      "checks": 47,
+      "report": "cards-1366.json",
+      "reward": "../../../../outputs/acid-seal-126-2026-12-07/reward-1366x768.png",
+      "inventory": "../../../../outputs/acid-seal-126-2026-12-07/inventory-1366x768.png",
+      "reward-card": "../../../../outputs/acid-seal-126-2026-12-07/reward-card-1366x768.png",
+      "inventory-card": "../../../../outputs/acid-seal-126-2026-12-07/inventory-card-1366x768.png"
+    },
+    "cards-1920": {
+      "checks": 47,
+      "report": "cards-1920.json",
+      "reward": "../../../../outputs/acid-seal-126-2026-12-07/reward-1920x1080.png",
+      "inventory": "../../../../outputs/acid-seal-126-2026-12-07/inventory-1920x1080.png",
+      "reward-card": "../../../../outputs/acid-seal-126-2026-12-07/reward-card-1920x1080.png",
+      "inventory-card": "../../../../outputs/acid-seal-126-2026-12-07/inventory-card-1920x1080.png"
+    },
+    "acid": {
+      "checks": 14101
+    },
+    "clot": {
+      "checks": 60
+    },
+    "antigen": {
+      "checks": 102
+    },
+    "poison": {
+      "checks": 6006
+    },
+    "baseline": {
+      "checks": 27
+    }
+  },
+  "static": {
+    "testsPassed": 57,
+    "catalogCount": 104,
+    "numericDifferenceCount": 0
+  }
+}

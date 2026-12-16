@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "failure": "",
+  "unityVersion": "6000.3.9f1",
+  "menuFrame": 6,
+  "hubFrame": 1795,
+  "finalFrame": 1825,
+  "checks": [
+    "actual MainMenu scene is active",
+    "prior process Normal slot available",
+    "Hub advances at least 30 frames",
+    "exactly one active player",
+    "Normal session restoration completed",
+    "fresh MainMenu Continue restores all three acquired items without fields",
+    "restored poison comes from W",
+    "first Q after Continue creates both independent fields"
+  ],
+  "consoleErrors": [],
+  "captures": []
+}

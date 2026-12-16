@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "failure": "",
+  "unityVersion": "6000.3.9f1",
+  "menuFrame": 6,
+  "hubFrame": 1780,
+  "finalFrame": 1810,
+  "checks": [
+    "actual MainMenu scene is active",
+    "prior process Normal slot available",
+    "Hub advances at least 30 frames",
+    "exactly one active player",
+    "Normal session restoration completed",
+    "fresh MainMenu Continue restores all six movement items",
+    "fresh process restores the still-active guard (1.484s) and cooldown (9.484s)",
+    "guard works in fresh process expected=4 actual=4",
+    "first hit consumes guard while keeping the cooldown"
+  ],
+  "consoleErrors": [],
+  "captures": []
+}

@@ -65,7 +65,8 @@ namespace NecrocisEditor
                 var inventory = go.GetComponent<PlayerItemManager>();
                 inventory.PopulateBasicProjectileTemplateItems();
                 var effects = go.GetComponent<PlayerItemCombatEffects>();
-                Require(inventory.ItemEntries.Count == 88, "catalog includes all ten tier families");
+                Require(ItemDefinitions.All.Count == 105 && inventory.ItemEntries.Count == ItemDefinitions.All.Count,
+                    "catalog contains the previous 88 and 17 additional items");
                 float attack = stats.AttackPower, health = stats.MaxHealth;
 
                 Acquire(inventory, "forbidden_growth");
@@ -136,12 +137,18 @@ namespace NecrocisEditor
                 inventory.RestoreSavedItems(new[] { new SavedItemStateData { itemId = "decay_organ", decayOrganElapsedSeconds = 540.1 } });
                 Equal(3, effects.GetOutgoingBasicDamageFlatBonus(), "decay rewards sustained combat with attack +3");
                 inventory.ClearAllItems();
-                Acquire(inventory, "mutation_rampage");
-                for (int i = 0; i < 30; i++)
+                // 088 has both positive and negative rolls. Restore each outcome deterministically.
+                foreach (var stat in new[] { MutationRampageStat.AttackPower, MutationRampageStat.MoveSpeed, MutationRampageStat.AttackSpeed })
+                foreach (bool weak in new[] { false, true })
                 {
-                    Invoke(effects, "ApplyRandomMutationRampageModifier");
-                    Require(stats.AttackPower >= attack && stats.MoveSpeed >= move && stats.AttackSpeed >= 1,
-                        "mutation never weakens stats " + i);
+                    inventory.RestoreSavedItems(new[] { new SavedItemStateData
+                    {
+                        itemId = PlayerItemIds.MutationRampageId, mutationRampageStat = stat,
+                        mutationRampageIsDebuff = weak, mutationRampageEffectRemaining = 7, mutationRampageRollRemaining = 15
+                    } });
+                    Equal(attack + (stat == MutationRampageStat.AttackPower ? (weak ? -.5f : 1f) : 0f), stats.AttackPower, "088 power");
+                    Equal(move + (stat == MutationRampageStat.MoveSpeed ? (weak ? -.75f : 1f) : 0f), stats.MoveSpeed, "088 movement");
+                    Equal(attackSpeed * (stat == MutationRampageStat.AttackSpeed ? (weak ? .75f : 1.5f) : 1f), stats.AttackSpeed, "088 speed");
                 }
                 inventory.ClearAllItems();
 

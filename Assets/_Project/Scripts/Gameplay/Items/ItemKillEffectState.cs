@@ -21,6 +21,8 @@ namespace Necrocis
         private static double RestoredDeadline(double left, float cooldown) => Time.timeAsDouble
             + (double.IsFinite(left) ? System.Math.Clamp(left, 0d, Mathf.Max(0f, cooldown)) : 0d);
         internal double infectionTransferNextReadyTime;
+        internal readonly SerumLeechRuntime serumLeech = new SerumLeechRuntime();
+        internal readonly ColdBloomRuntime coldBloom = new ColdBloomRuntime();
         internal Collider[] parasiticBombHitBuffer = new Collider[32];
     }
     // Each item owns its modifier and its scaled-game-time deadline independently.

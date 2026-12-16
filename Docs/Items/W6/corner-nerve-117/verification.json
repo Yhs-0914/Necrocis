@@ -1,0 +1,60 @@
+{
+  "status": "PASS",
+  "dateKST": "2026-12-04",
+  "unity": "6000.3.9f1",
+  "itemNumber": 117,
+  "id": "corner_nerve",
+  "contract": {
+    "wallRangeMeters": 0.6,
+    "flatWalkSpeedBonus": 0.35,
+    "movementFootprintToWall": true
+  },
+  "runtime": {
+    "hub": {
+      "checks": 69,
+      "report": "hub.json"
+    },
+    "continue": {
+      "checks": 8,
+      "report": "continue.json"
+    },
+    "field": {
+      "checks": 11,
+      "report": "field.json",
+      "gif": "../../../../outputs/corner-nerve-117-2026-12-04/wall-walk.gif"
+    },
+    "cards-1366": {
+      "checks": 47,
+      "report": "cards-1366.json",
+      "reward": "../../../../outputs/corner-nerve-117-2026-12-04/reward-1366x768.png",
+      "inventory": "../../../../outputs/corner-nerve-117-2026-12-04/inventory-1366x768.png",
+      "reward-card": "../../../../outputs/corner-nerve-117-2026-12-04/reward-card-1366x768.png",
+      "inventory-card": "../../../../outputs/corner-nerve-117-2026-12-04/inventory-card-1366x768.png"
+    },
+    "cards-1920": {
+      "checks": 47,
+      "report": "cards-1920.json",
+      "reward": "../../../../outputs/corner-nerve-117-2026-12-04/reward-1920x1080.png",
+      "inventory": "../../../../outputs/corner-nerve-117-2026-12-04/inventory-1920x1080.png",
+      "reward-card": "../../../../outputs/corner-nerve-117-2026-12-04/reward-card-1920x1080.png",
+      "inventory-card": "../../../../outputs/corner-nerve-117-2026-12-04/inventory-card-1920x1080.png"
+    },
+    "elastic-joint": {
+      "checks": 57
+    },
+    "rampage": {
+      "checks": 715
+    },
+    "landing-pad": {
+      "checks": 88
+    },
+    "baseline": {
+      "checks": 27
+    }
+  },
+  "staticAudit": {
+    "testsPassed": 57,
+    "catalogCount": 95,
+    "numericDifferences": 0
+  }
+}

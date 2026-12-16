@@ -6,7 +6,7 @@ using UnityEngine.SceneManagement;
 namespace Necrocis
 {
     // One acquisition owns all of its fields and their shared fractional-damage source.
-    internal sealed class AcidItemEffects
+    internal sealed class AcidItemEffects : IAcidPuddleOwner
     {
         private readonly IItemCombatHost host;
         private readonly IItemOwnershipView ownership;

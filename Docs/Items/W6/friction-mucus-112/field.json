@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "failure": "",
+  "unityVersion": "6000.3.9f1",
+  "menuFrame": 6,
+  "hubFrame": 167,
+  "finalFrame": 197,
+  "checks": [
+    "actual MainMenu scene is active",
+    "fresh isolated save has no continue slot",
+    "New Game opens difficulty selection",
+    "Hub advances at least 30 frames",
+    "exactly one active player",
+    "Normal session restoration completed",
+    "acquire friction_mucus None",
+    "112 slows a controlled enemy on Intestine terrain expected=8.2 actual=8.2",
+    "the active ground trace renders on Intestine terrain",
+    "the 112 trace disappears after expiry"
+  ],
+  "consoleErrors": [],
+  "captures": [
+    "trace.png",
+    "expired.png"
+  ]
+}

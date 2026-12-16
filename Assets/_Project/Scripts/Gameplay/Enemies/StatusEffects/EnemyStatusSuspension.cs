@@ -37,8 +37,8 @@ namespace Necrocis
         internal void RefreshPreparedStatuses()
         {
             if (!resumeWaitersReserved) return;
-            poison.Courses.RemoveAll(course => !course.Valid);
-            bleed.Courses.RemoveAll(course => !course.Valid);
+            PruneInvalidDots(poison);
+            PruneInvalidDots(bleed);
             if (slows.Count > 0) ReconcileSlows(Time.timeAsDouble);
             else RefreshStatusVisuals();
         }

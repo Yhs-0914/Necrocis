@@ -1,0 +1,78 @@
+{
+  "status": "PASS",
+  "dateKST": "2026-12-09",
+  "unity": "6000.3.9f1",
+  "itemNumber": 129,
+  "id": "serum_leech",
+  "art": {
+    "status": "temporary-imagegen",
+    "path": "../../../../Assets/Resources/ItemIcons/serum_leech.png"
+  },
+  "contract": {
+    "distinctKillsRequired": 6,
+    "healHp": 1,
+    "accumulationPauseSeconds": 12,
+    "requiresPoisonAndBleedAtPlayerFinisher": true,
+    "banksRecoveryAtFullHp": true,
+    "persistsProgressAndRemainingPause": true
+  },
+  "runtime": {
+    "hub": {
+      "checks": 59,
+      "report": "hub.json"
+    },
+    "continue": {
+      "checks": 10,
+      "report": "continue.json"
+    },
+    "field": {
+      "checks": 41,
+      "report": "field.json",
+      "gif": "../../../../outputs/serum-leech-129-2026-12-09/field-comparison.gif",
+      "healedHpWithout129": 0,
+      "healedHpWith129": 1
+    },
+    "cards-1366": {
+      "checks": 47,
+      "report": "cards-1366.json",
+      "reward": "../../../../outputs/serum-leech-129-2026-12-09/reward-1366x768.png",
+      "inventory": "../../../../outputs/serum-leech-129-2026-12-09/inventory-1366x768.png",
+      "reward-card": "../../../../outputs/serum-leech-129-2026-12-09/reward-card-1366x768.png",
+      "inventory-card": "../../../../outputs/serum-leech-129-2026-12-09/inventory-card-1366x768.png"
+    },
+    "cards-1920": {
+      "checks": 47,
+      "report": "cards-1920.json",
+      "reward": "../../../../outputs/serum-leech-129-2026-12-09/reward-1920x1080.png",
+      "inventory": "../../../../outputs/serum-leech-129-2026-12-09/inventory-1920x1080.png",
+      "reward-card": "../../../../outputs/serum-leech-129-2026-12-09/reward-card-1920x1080.png",
+      "inventory-card": "../../../../outputs/serum-leech-129-2026-12-09/inventory-card-1920x1080.png"
+    },
+    "mucus": {
+      "checks": 91
+    },
+    "contract": {
+      "checks": 2284
+    },
+    "wick": {
+      "checks": 94
+    },
+    "coagulum": {
+      "checks": 105
+    },
+    "bleed": {
+      "checks": 784
+    },
+    "poison": {
+      "checks": 6006
+    },
+    "baseline": {
+      "checks": 27
+    }
+  },
+  "static": {
+    "testsPassed": 57,
+    "catalogCount": 107,
+    "numericDifferenceCount": 0
+  }
+}

@@ -228,6 +228,50 @@ namespace Necrocis
                 || HasCachedItem(ExoskeletonId);
 
             hasBioBarrierItem = HasCachedItem(BioBarrierId);
+            bool hasCiliatedSole = HasCachedItem(CiliatedSoleId);
+            if (!hasCiliatedSole) timed.ciliatedSole.Clear();
+            else if (host.TakeRestoringItemState(CiliatedSoleId) is SavedItemStateData savedSole)
+                timed.ciliatedSole.Restore(savedSole, Time.timeAsDouble);
+            host.TrackCiliatedSoleMovement(hasCiliatedSole);
+            host.TrackFrictionMucus(HasCachedItem(FrictionMucusId));
+            bool hasAfterimageFiber = HasCachedItem(AfterimageFiberId);
+            if (!hasAfterimageFiber) timed.afterimageFiber.Clear();
+            else if (host.TakeRestoringItemState(AfterimageFiberId) is SavedItemStateData savedFiber)
+                timed.afterimageFiber.Restore(savedFiber, Time.timeAsDouble);
+            host.TrackAfterimageFiber(hasAfterimageFiber);
+            bool hasElasticJoint = HasCachedItem(ElasticJointId);
+            if (!hasElasticJoint) timed.elasticJoint.Clear();
+            else if (host.TakeRestoringItemState(ElasticJointId) is SavedItemStateData savedJoint)
+                timed.elasticJoint.Restore(savedJoint, Time.timeAsDouble);
+            host.TrackElasticJointWalking(hasElasticJoint);
+            timed.SyncElasticJointMovement(Time.timeAsDouble);
+            bool hasSteadyStep = HasCachedItem(SteadyStepId);
+            if (!hasSteadyStep) timed.steadyStep.Clear();
+            else if (host.TakeRestoringItemState(SteadyStepId) is SavedItemStateData savedSteadyStep)
+                timed.steadyStep.Restore(savedSteadyStep, Time.timeAsDouble);
+            host.TrackSteadyStepWalking(hasSteadyStep);
+            timed.SyncSteadyStepMovement(Time.timeAsDouble);
+            if (HasCachedItem(SerumLeechId) && host.TakeRestoringItemState(SerumLeechId) is SavedItemStateData savedLeech)
+                host.KillState.serumLeech.Restore(savedLeech, Time.timeAsDouble);
+            if (HasCachedItem(ColdBloomId) && host.TakeRestoringItemState(ColdBloomId) is SavedItemStateData savedBloom)
+                host.KillState.coldBloom.Restore(savedBloom, Time.timeAsDouble);
+            bool hasPressurePouch = HasCachedItem(PressurePouchId);
+            if (!hasPressurePouch) timed.pressurePouch.Clear();
+            else if (host.TakeRestoringItemState(PressurePouchId) is SavedItemStateData savedPouch)
+                timed.pressurePouch.Restore(savedPouch, Time.timeAsDouble);
+            host.TrackPressurePouch(hasPressurePouch);
+            bool hasLandingPad = HasCachedItem(LandingPadId);
+            if (!hasLandingPad) timed.landingPad.Clear();
+            else if (host.TakeRestoringItemState(LandingPadId) is SavedItemStateData savedLanding)
+                timed.landingPad.Restore(savedLanding, Time.timeAsDouble);
+            host.TrackCornerNerveWalking(HasCachedItem(CornerNerveId));
+            host.TrackBloodtrailWalking(HasCachedItem(BloodtrailReceptorId));
+            bool hasTwinStep = HasCachedItem(TwinStepId);
+            if (!hasTwinStep) timed.twinStep.Clear();
+            else if (host.TakeRestoringItemState(TwinStepId) is SavedItemStateData savedTwinStep)
+                timed.twinStep.Restore(savedTwinStep, Time.timeAsDouble);
+            host.TrackTwinStep(hasTwinStep);
+            timed.SyncCiliatedSoleMovement(Time.timeAsDouble);
             hasSplitRegenerationItem = HasCachedItem(SplitRegenerationId);
 
             if (!HasCachedItem(ElectricNeuralNetworkId))
@@ -418,6 +462,7 @@ namespace Necrocis
             host.Recipient.RemoveModifiersFromSource(timed.imperfectRegenModifierSource);
             host.Recipient.RemoveModifiersFromSource(timed.ruptureMovePenaltyModifierSource);
             host.Recipient.RemoveModifiersFromSource(timed.exoskeletonModifierSource);
+            timed.RemoveCiliatedSoleModifier();
             host.KillState.Macrophage.Clear(host.Recipient);
             host.KillState.GluttonousOrgan.Clear(host.Recipient);
             host.Recipient.RemoveModifiersFromSource(timed.berserkCellModifierSource);

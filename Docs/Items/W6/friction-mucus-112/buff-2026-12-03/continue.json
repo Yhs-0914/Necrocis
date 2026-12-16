@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "failure": "",
+  "unityVersion": "6000.3.9f1",
+  "menuFrame": 6,
+  "hubFrame": 1669,
+  "finalFrame": 1699,
+  "checks": [
+    "actual MainMenu scene is active",
+    "prior process Normal slot available",
+    "Hub advances at least 30 frames",
+    "exactly one active player",
+    "Normal session restoration completed",
+    "MainMenu Continue restores 112 and 111",
+    "a new editor process restores no transient trace",
+    "112 creates a new trace after continuing",
+    "restored 112 slows enemies on a new dash expected=7.5 actual=7.5"
+  ],
+  "consoleErrors": [],
+  "captures": []
+}

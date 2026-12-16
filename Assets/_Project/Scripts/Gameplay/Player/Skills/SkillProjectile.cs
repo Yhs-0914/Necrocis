@@ -62,6 +62,8 @@ namespace Necrocis
         private Action<EnemyController, Vector3> onEnemyHit;
         private DirectSkillHitHandler onDirectPlayerHit;
         private Func<EnemyController, float, float> resolveDirectDamage;
+        private DirectSkillItemCast itemCast;
+        private PlayerClassSkillController skillOwner;
         private bool needsPriorPoison;
         private int propAttackToken;
 
@@ -92,6 +94,8 @@ namespace Necrocis
             this.debuff = debuff;
             this.onEnemyHit = onEnemyHit;
             this.onDirectPlayerHit = onDirectPlayerHit;
+            itemCast = default;
+            skillOwner = null;
             this.needsPriorPoison = needsPriorPoison;
             this.resolveDirectDamage = resolveDirectDamage;
             hitCollider = GetComponent<Collider>();
@@ -100,6 +104,12 @@ namespace Necrocis
             initialized = true;
             hasImpacted = false;
             hitEnemyIds.Clear();
+        }
+
+        internal void BindDirectSkillItemCast(DirectSkillItemCast cast, PlayerClassSkillController owner)
+        {
+            itemCast = cast;
+            skillOwner = owner;
         }
 
         public void ConfigureHitDetection(float radius, float heightOffset, float verticalHalfHeight)
@@ -239,9 +249,15 @@ namespace Necrocis
             {
                 bool allowCallback = !needsPriorPoison || (enemy.StatusEffects != null && enemy.StatusEffects.IsPoisoned);
                 float impactDamage = resolveDirectDamage != null ? resolveDirectDamage(enemy, damage) : damage;
-                var directHit = enemy.TryTakeDamage(impactDamage, damageSource);
+                var impact = itemCast.Fissure?.Prepare(enemy) ?? default;
+                var wick = itemCast.Wick.Prepare(enemy);
+                var directHit = itemCast.ApplyDamage(enemy, impactDamage, damageSource);
+                if (!IsCurrentFlight(generation)) return HitResult.Terminated;
+                skillOwner?.ApplyDirectSkillItemEffects(enemy, hitLife.Generation, impactDamage, directHitPosition, directHit, wick);
                 if (!IsCurrentFlight(generation)) return HitResult.Terminated;
                 onDirectPlayerHit?.Invoke(enemy, hitLife.Generation, impactDamage, directHitPosition, directHit);
+                if (!IsCurrentFlight(generation)) return HitResult.Terminated;
+                impact.Resolve(directHit);
                 if (!IsCurrentFlight(generation)) return HitResult.Terminated;
                 EnemyStatusEffectController status = hitLife.IsCurrent ? EnsureStatusController(enemy) : null;
                 if (!IsCurrentFlight(generation)) return HitResult.Terminated;
@@ -253,7 +269,9 @@ namespace Necrocis
 
                 if (hitLife.IsCurrent && debuff.applyPoison)
                 {
-                    status?.ApplyPoison(debuff.poisonDuration, debuff.poisonTickInterval, debuff.poisonTickDamage, damageSource.WithEffect("poison"));
+                    bool startedPoison = status?.ApplyPoisonCourse(debuff.poisonDuration, debuff.poisonTickInterval,
+                        debuff.poisonTickDamage, damageSource.WithEffect("poison")) == true;
+                    wick.Resolve(directHit, startedPoison);
                     if (!IsCurrentFlight(generation)) return HitResult.Terminated;
                 }
 
@@ -389,6 +407,8 @@ namespace Necrocis
             onEnemyHit = null;
             onDirectPlayerHit = null;
             resolveDirectDamage = null;
+            itemCast = default;
+            skillOwner = null;
             hitEnemyIds.Clear();
         }
     }

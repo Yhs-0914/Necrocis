@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "failure": "",
+  "unityVersion": "6000.3.9f1",
+  "menuFrame": 6,
+  "hubFrame": 152,
+  "finalFrame": 182,
+  "checks": [
+    "actual MainMenu scene is active",
+    "fresh isolated save has no continue slot",
+    "New Game opens difficulty selection",
+    "Hub advances at least 30 frames",
+    "exactly one active player",
+    "Normal session restoration completed",
+    "acquire pressure_pouch None",
+    "pressure ring is centered at the actual landing point",
+    "field ring expands and disappears",
+    "visible normal enemy was pushed 0.550m in Intestine",
+    "the locked mid-boss boundary rejects the full push",
+    "knockback stops before the locked boundary (0.150m)"
+  ],
+  "consoleErrors": [],
+  "captures": []
+}

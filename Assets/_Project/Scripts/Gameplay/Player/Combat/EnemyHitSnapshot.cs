@@ -7,7 +7,12 @@ namespace Necrocis
     {
         private readonly EnemyController enemy;
         private readonly uint generation;
-        public EnemyHitLife(EnemyController enemy) { this.enemy=enemy; generation=enemy!=null?enemy.SpawnGeneration:0; }
+        public EnemyHitLife(EnemyController enemy) : this(enemy, enemy != null ? enemy.SpawnGeneration : 0) { }
+        internal EnemyHitLife(EnemyController enemy, uint generation)
+        {
+            this.enemy = enemy;
+            this.generation = generation;
+        }
         internal static long Identity(EnemyController actor)
             => actor.LogicalLife?.Id ?? (long.MinValue + unchecked((uint)actor.GetInstanceID()));
         public EnemyController Enemy => enemy;

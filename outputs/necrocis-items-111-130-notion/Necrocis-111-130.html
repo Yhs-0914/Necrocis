@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Necrocis 아이템 111–130 팀 공유</title><style>
+  :root { color: #222831; background: #f5f6f8; }
+  body { box-sizing: border-box; max-width: 960px; margin: 36px auto; padding: 24px clamp(18px, 5vw, 54px) 64px;
+         background: white; font: 16px/1.65 system-ui, "Malgun Gothic", sans-serif; }
+  h1 { font-size: clamp(28px, 5vw, 38px); margin: 0 0 .45em; }
+  h2 { font-size: 24px; margin-top: 1.8em; }
+  h3 { font-size: 20px; margin: 1.2em 0 .4em; }
+  p { margin: .6em 0; }
+  .intro, .note { color: #515a68; }
+  .icon { border-radius: 12px; background: #29252e; display: block; max-width: 108px; height: auto; }
+  .scene { max-width: 100%; display: block; height: auto; border-radius: 8px; }
+  .caption { color: #515a68; font-size: 14px; margin-bottom: 2em; }
+  hr { border: 0; border-top: 1px solid #d8dee8; margin: 2.2em 0; }
+  @media (max-width: 620px) { body { margin: 0 auto; } }
+</style></head><body>
+<h1>Necrocis 아이템 111–130 팀 공유</h1>
+<p class="intro">팀 검토용 · 2026-12-10 현재 Unity 구현 기준 · 15종</p>
+<p class="note">아이콘은 현재 게임 카드에 적용된 이미지입니다. 123·124·127~130은 임시 아이콘을 사용합니다. 인게임 GIF는 효과가 보이는 장면을 발췌했습니다.</p>
+<h2>이동·대시</h2>
+<h3>111 섬모 신발</h3>
+<p><img class="icon" src="111-icon.png" alt="111 섬모 신발 아이콘" width="108"></p>
+<p>일반 대시를 정상 완료하면 <strong>1초간 걷기 이동속도 +3</strong>. 대시를 완료해 발동한 시점부터 <strong>2초</strong> 뒤 다시 발동할 수 있습니다.</p>
+<p>대시가 끝난 뒤 걷는 구간에 속도 보너스가 적용됩니다.</p>
+<p><img class="scene" src="111-effect.gif" alt="일반 대시 완료 직후 빨라지는 걷기" width="800"></p>
+<p class="caption">일반 대시 완료 직후 빨라지는 걷기</p>
+<h3>112 마찰 점액</h3>
+<p><img class="icon" src="112-icon.png" alt="112 마찰 점액 아이콘" width="108"></p>
+<p>일반 대시 <strong>출발점</strong>에 <strong>반경 3m</strong>의 점액을 <strong>1.8초간</strong> 남깁니다. 범위 안의 적은 <strong>이동속도 25% 감소</strong> 효과를 받습니다.</p>
+<p>새로 대시하면 이전 흔적을 교체합니다. 점액 가장자리로 둔화 범위를 표시합니다.</p>
+<p><img class="scene" src="112-effect.gif" alt="대시 출발점에 생기는 반투명 점액 장판" width="800"></p>
+<p class="caption">대시 출발점에 생기는 반투명 점액 장판</p>
+<h3>113 잔상 근섬유</h3>
+<p><img class="icon" src="113-icon.png" alt="113 잔상 근섬유 아이콘" width="108"></p>
+<p>일반 대시를 시작할 때마다 <strong>1.3초 안에 처음으로 직접 적중한 Q·W</strong>가 해당 적에게 <strong>공격력 50%의 추가 피해</strong>를 즉시 줍니다.</p>
+<p>기본 공격과 같은 프레임에 추가 피해가 들어갑니다. 대시당 한 번 적용되며, 빗나가거나 면역에 막힌 공격은 기회를 유지합니다.</p>
+<p><img class="scene" src="113-effect.gif" alt="W 적중과 동시에 대상에게 터지는 잔상 타격" width="800"></p>
+<p class="caption">W 적중과 동시에 대상에게 터지는 잔상 타격</p>
+<h3>114 탄성 관절</h3>
+<p><img class="icon" src="114-icon.png" alt="114 탄성 관절 아이콘" width="108"></p>
+<p>걷다가 이동 방향을 <strong>100° 이상</strong> 바꾸면 <strong>1초간 걷기 이동속도 +2</strong>. 발동 간격은 <strong>2.5초</strong>입니다.</p>
+<p>직전과 다음의 실제 걷기 방향으로 각도를 판정합니다. 멈추거나 대시하면 연속 걷기를 새로 셉니다.</p>
+<p><img class="scene" src="114-effect.gif" alt="짧게 걸은 뒤 급회전하는 순간 발밑에 퍼지는 주황빛 파문" width="800"></p>
+<p class="caption">짧게 걸은 뒤 급회전하는 순간 발밑에 퍼지는 주황빛 파문</p>
+<h3>115 압력 주머니</h3>
+<p><img class="icon" src="115-icon.png" alt="115 압력 주머니 아이콘" width="108"></p>
+<p>일반 대시를 정상 완료하면 도착점 <strong>반경 3m</strong> 안의 일반 적을 <strong>반경 밖</strong>으로 밀어냅니다. 발동 간격은 <strong>3초</strong>입니다.</p>
+<p>열린 방향에서는 적 중심이 3.2m까지 밀립니다. 장애물이 있으면 안전한 지점에서 멈춥니다. 효과는 일반 적의 위치만 바꾸며 엘리트·보스는 제외합니다.</p>
+<p><img class="scene" src="115-effect.gif" alt="대시 도착점에 퍼지는 황금빛 충격파와 적 밀침" width="800"></p>
+<p class="caption">대시 도착점에 퍼지는 황금빛 충격파와 적 밀침</p>
+<h3>116 착지 연골</h3>
+<p><img class="icon" src="116-icon.png" alt="116 착지 연골 아이콘" width="108"></p>
+<p>획득 즉시 준비되며, 처음 받는 일반 전투·지형·지속 피해 <strong>1회를 100% 무효화</strong>합니다. 차단한 순간부터 <strong>15초</strong> 뒤 다시 한 번 막을 수 있습니다.</p>
+<p>차단된 타격은 체력이나 보호막을 소모하지 않습니다. 대시 무적으로 피한 공격이나 스킬의 HP 비용은 차단 기회를 유지합니다.</p>
+<p><img class="scene" src="116-effect.gif" alt="첫 피해를 막는 순간 플레이어 주변에 퍼지는 청백색 효과" width="800"></p>
+<p class="caption">첫 피해를 막는 순간 플레이어 주변에 퍼지는 청백색 효과</p>
+<h3>117 모서리 감각</h3>
+<p><img class="icon" src="117-icon.png" alt="117 모서리 감각 아이콘" width="108"></p>
+<p>맵 가장자리, 절벽, 설치된 벽이나 이동을 막는 지형지물로부터 <strong>2m 이내</strong>에서 걸으면 <strong>이동속도 +2</strong>.</p>
+<p>거리는 캐릭터 이동 판정의 가장자리부터 잽니다. 걷기를 멈추거나 범위를 벗어나면 보너스가 끝납니다.</p>
+<p><img class="scene" src="117-effect.gif" alt="장 바이옴 절벽 옆에서 걷기를 시작할 때의 발밑 파문" width="800"></p>
+<p class="caption">장 바이옴 절벽 옆에서 걷기를 시작할 때의 발밑 파문</p>
+<h3>118 쌍박 보행</h3>
+<p><img class="icon" src="118-icon.png" alt="118 쌍박 보행 아이콘" width="108"></p>
+<p>일반 대시를 완료한 뒤 <strong>1.5초 이내에 1.5m 이상</strong> 걸으면 해당 대시의 남은 대기시간을 <strong>최대 0.25초</strong> 줄입니다.</p>
+<p>실제로 이동한 수평 걷기 거리만 누적합니다. 대시당 한 번이며, 감소에 성공한 시점부터 발동 간격은 <strong>4초</strong>입니다.</p>
+<p><img class="scene" src="118-effect.gif" alt="대시 후 걸음 조건을 채웠을 때 나타나는 두 겹의 파문" width="800"></p>
+<p class="caption">대시 후 걸음 조건을 채웠을 때 나타나는 두 겹의 파문</p>
+<h3>119 안정 족궁</h3>
+<p><img class="icon" src="119-icon.png" alt="119 안정 족궁 아이콘" width="108"></p>
+<p>걷는 중 일반 적의 접촉 피해를 받으면 <strong>밀침을 100% 차단</strong>하고 <strong>0.8초간 걷기 이동속도 +1</strong>. 발동 간격은 <strong>6초</strong>입니다.</p>
+<p>접촉 피해는 정상 적용됩니다. 116 착지 연골이 접촉 피해를 막으면 119의 차단 기회가 유지됩니다.</p>
+<p><img class="scene" src="119-effect.gif" alt="일반 적과 접촉해 피해를 받으면서 제자리에서 밀침을 막는 장면" width="800"></p>
+<p class="caption">일반 적과 접촉해 피해를 받으면서 제자리에서 밀침을 막는 장면</p>
+<h2>상태이상 조합</h2>
+<h3>123 혈흔 추적기</h3>
+<p><img class="icon" src="123-icon.png" alt="123 혈흔 추적기 아이콘" width="108"></p>
+<p>수평 <strong>4m</strong> 안에서 가장 가까운 출혈 적을 향해 <strong>±40° 이내</strong> 방향으로 걸으면 <strong>이동속도 +2</strong>.</p>
+<p>가장 가까운 적을 먼저 선택하고 그다음에 걷기 방향을 판정합니다. 적이 죽거나 출혈이 끝나면 다음 걷기 판정부터 보너스가 해제됩니다.</p>
+<p><img class="scene" src="123-effect.gif" alt="출혈 적을 향해 걸을 때 발밑에 나타나는 붉은 추적 연출" width="800"></p>
+<p class="caption">출혈 적을 향해 걸을 때 발밑에 나타나는 붉은 추적 연출</p>
+<h3>124 응고 방해소</h3>
+<p><img class="icon" src="124-icon.png" alt="124 응고 방해소 아이콘" width="108"></p>
+<p>이미 출혈 중인 적에게 방향과 관계없이 <strong>Q·W를 직접 맞히면 예정된 출혈 1틱을 즉시 적용</strong>합니다. 대상별 발동 간격은 <strong>4초</strong>입니다.</p>
+<p>그 틱의 시점만 앞당겨 당장의 피해를 높입니다. 기본 출혈의 총 틱 수는 유지됩니다.</p>
+<p><img class="scene" src="124-effect.gif" alt="적이 플레이어를 바라보는 방향에서 Q로 출혈을 앞당기는 장면" width="800"></p>
+<p class="caption">적이 플레이어를 바라보는 방향에서 Q로 출혈을 앞당기는 장면</p>
+<h3>127 신경 심지</h3>
+<p><img class="icon" src="127-icon.png" alt="127 신경 심지 아이콘" width="108"></p>
+<p>이미 출혈 중인 적에게 <strong>직접 공격으로 중독을 새로 걸면 공격력 25%의 추가 피해</strong>를 즉시 줍니다. 대상별 발동 간격은 <strong>5초</strong>입니다.</p>
+<p>모든 독이 사라진 후 처음 다시 중독시키면 새 발동 기회를 얻습니다. 출혈을 먼저 걸고 독을 거는 순서로 사용할 수 있습니다.</p>
+<p><img class="scene" src="127-effect.gif" alt="출혈 중인 적에게 새 중독이 들어갈 때의 황록색·붉은 타격" width="800"></p>
+<p class="caption">출혈 중인 적에게 새 중독이 들어갈 때의 황록색·붉은 타격</p>
+<h3>128 한랭 응고체</h3>
+<p><img class="icon" src="128-icon.png" alt="128 한랭 응고체 아이콘" width="108"></p>
+<p>이미 <strong>둔화와 출혈</strong>이 걸린 적에게 <strong>Q를 직접 맞히면</strong> 기존 출혈 마지막에 <strong>1틱을 원래 간격으로 확정 추가</strong>합니다.</p>
+<p>같은 출혈 부여당 한 번, Q당 최대 한 명입니다. 응고 방해소와 함께 쓰면 124는 원래 틱을 당기고 128의 추가 틱은 마지막 순번에 적용됩니다.</p>
+<p><img class="scene" src="128-effect.gif" alt="둔화·출혈 적에게 Q를 맞혔을 때 나타나는 서리빛·붉은 효과" width="800"></p>
+<p class="caption">둔화·출혈 적에게 Q를 맞혔을 때 나타나는 서리빛·붉은 효과</p>
+<h3>129 혈청 흡착체</h3>
+<p><img class="icon" src="129-icon.png" alt="129 혈청 흡착체 아이콘" width="108"></p>
+<p><strong>독과 출혈이 모두 걸린</strong> 서로 다른 적 <strong>6명</strong>을 처치하면 <strong>HP 1 회복</strong>. 회복 후 <strong>12초</strong> 동안 다음 처치 누적이 멈춥니다.</p>
+<p>체력이 가득 차면 6명분을 보관합니다. 이후 HP가 줄었을 때 조건을 만족하는 다음 처치로 회복합니다.</p>
+<p><img class="scene" src="129-effect.gif" alt="여섯 번째 유효 처치로 회복할 때 나타나는 황금빛 파문" width="800"></p>
+<p class="caption">여섯 번째 유효 처치로 회복할 때 나타나는 황금빛 파문</p>
+<h3>130 냉포 발아체</h3>
+<p><img class="icon" src="130-icon.png" alt="130 냉포 발아체 아이콘" width="108"></p>
+<p>둔화된 <strong>일반 적</strong>을 처치하면 <strong>반경 1.5m</strong>에서 가장 가까운 일반 적 <strong>최대 2명</strong>에게 <strong>1.2초간 15% 둔화</strong>를 겁니다. 발동 간격은 <strong>4초</strong>입니다.</p>
+<p>재전파에 필요한 둔화는 냉각·빙결·서리 신경 계열, 촉수 군체, 마찰 점액 등 별도 출처로 걸 수 있습니다.</p>
+<p><img class="scene" src="130-effect.gif" alt="처치 위치에서 서리색 파문이 퍼지고 주변 일반 적이 둔화되는 장면" width="800"></p>
+<p class="caption">처치 위치에서 서리색 파문이 퍼지고 주변 일반 적이 둔화되는 장면</p>
+<hr>
+<h2>효과가 많이 겹치는 조합</h2>
+<p>현재 등록된 105종을 기준으로 위 15종의 효과와 발동 조건을 비교했습니다. 효과와 조건이 모두 같은 사례는 0건이며, 아래 조합은 전투에서 하는 역할이 비슷합니다.</p>
+<h3>이동속도 보상군</h3>
+<p><strong>111·114·117·119·123</strong>이 걷기 이동속도를 올립니다. <strong>114·117·123</strong>은 수치도 <strong>+2</strong>로 같습니다.</p>
+<p>대시 완료, 급회전, 장애물 인접, 접촉, 출혈 적 추적이라는 각각의 발동 조건으로 구분됩니다. 기존 062 과속 신경도 걷기 이동속도 +2를 제공합니다.</p>
+<h3>124 응고 방해소 ↔ 128 한랭 응고체</h3>
+<p>둘 다 <strong>이미 걸린 출혈의 틱을 조작</strong>합니다.</p>
+<p>124는 예정된 틱을 앞당기고, 128은 마지막에 한 틱을 더해 총 피해를 올립니다. 함께 발동해도 128의 추가 틱은 기존 간격에 들어갑니다.</p>
+<h3>116 착지 연골 ↔ 119 안정 족궁</h3>
+<p>조건을 충족하면 둘 다 <strong>일반 적의 접촉으로 인한 밀침을 막을 수 있습니다.</strong></p>
+<p>116은 피해 자체를 100% 차단합니다. 119는 접촉 피해를 받는 대신 밀침을 막고 걷기 속도를 올립니다. 116이 피해를 차단한 접촉에서는 119 충전이 유지됩니다.</p>
+<h3>116 착지 연골 ↔ 031~033 보호막 계열</h3>
+<p>둘 다 피격 시 HP 손실을 줄이는 방어 역할을 합니다.</p>
+<p>116은 첫 피해 한 번을 크기와 관계없이 차단합니다. 보호막 계열은 남은 보호막 수치만큼 피해를 흡수합니다.</p>
+</body></html>

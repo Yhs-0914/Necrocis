@@ -1,0 +1,53 @@
+{
+  "status": "PASS",
+  "dateKST": "2026-12-03",
+  "unity": "6000.3.9f1",
+  "itemNumber": 113,
+  "id": "afterimage_fiber",
+  "previous": {
+    "delaySeconds": 0.18,
+    "attackPowerRatio": 0.35
+  },
+  "contract": {
+    "windowSeconds": 1.3,
+    "delaySeconds": 0.12,
+    "attackPowerRatio": 0.6,
+    "cooldownSeconds": 3,
+    "targetsPerActivation": 1
+  },
+  "runtime": {
+    "hub": {
+      "checks": 77,
+      "report": "hub.json"
+    },
+    "continue": {
+      "checks": 11,
+      "report": "continue.json"
+    },
+    "field": {
+      "checks": 10,
+      "report": "field.json",
+      "gif": "../../../../../outputs/afterimage-fiber-113-buff-2026-12-03/afterimage.gif"
+    },
+    "cards-1366": {
+      "checks": 47,
+      "report": "cards-1366.json",
+      "reward": "../../../../../outputs/afterimage-fiber-113-buff-2026-12-03/reward-1366x768.png",
+      "inventory": "../../../../../outputs/afterimage-fiber-113-buff-2026-12-03/inventory-1366x768.png",
+      "reward-card": "../../../../../outputs/afterimage-fiber-113-buff-2026-12-03/reward-card-1366x768.png",
+      "inventory-card": "../../../../../outputs/afterimage-fiber-113-buff-2026-12-03/inventory-card-1366x768.png"
+    },
+    "cards-1920": {
+      "checks": 47,
+      "report": "cards-1920.json",
+      "reward": "../../../../../outputs/afterimage-fiber-113-buff-2026-12-03/reward-1920x1080.png",
+      "inventory": "../../../../../outputs/afterimage-fiber-113-buff-2026-12-03/inventory-1920x1080.png",
+      "reward-card": "../../../../../outputs/afterimage-fiber-113-buff-2026-12-03/reward-card-1920x1080.png",
+      "inventory-card": "../../../../../outputs/afterimage-fiber-113-buff-2026-12-03/inventory-card-1920x1080.png"
+    }
+  },
+  "staticAudit": {
+    "catalogCount": 91,
+    "numericDifferences": 0
+  }
+}

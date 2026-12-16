@@ -1,0 +1,78 @@
+{
+  "status": "PASS",
+  "dateKST": "2026-12-07",
+  "unity": "6000.3.9f1",
+  "itemNumber": 125,
+  "id": "compound_antigen",
+  "art": {
+    "status": "temporary-imagegen",
+    "path": "../../../../Assets/Resources/ItemIcons/compound_antigen.png"
+  },
+  "contract": {
+    "requiredDistinctStatuses": [
+      "poison",
+      "bleed",
+      "slow"
+    ],
+    "requiredDistinctStatusCount": 2,
+    "primaryFirstHitMultiplier": 1.22,
+    "targetCooldownSeconds": 6,
+    "maxTargetsPerCast": 2
+  },
+  "runtime": {
+    "hub": {
+      "checks": 102,
+      "report": "hub.json"
+    },
+    "continue": {
+      "checks": 7,
+      "report": "continue.json"
+    },
+    "field": {
+      "checks": 13,
+      "report": "field.json",
+      "gif": "../../../../outputs/compound-antigen-125-2026-12-07/damage-comparison.gif",
+      "immediateHpLossWithout125": 50,
+      "immediateHpLossWith125": 61
+    },
+    "cards-1366": {
+      "checks": 47,
+      "report": "cards-1366.json",
+      "reward": "../../../../outputs/compound-antigen-125-2026-12-07/reward-1366x768.png",
+      "inventory": "../../../../outputs/compound-antigen-125-2026-12-07/inventory-1366x768.png",
+      "reward-card": "../../../../outputs/compound-antigen-125-2026-12-07/reward-card-1366x768.png",
+      "inventory-card": "../../../../outputs/compound-antigen-125-2026-12-07/inventory-card-1366x768.png"
+    },
+    "cards-1920": {
+      "checks": 47,
+      "report": "cards-1920.json",
+      "reward": "../../../../outputs/compound-antigen-125-2026-12-07/reward-1920x1080.png",
+      "inventory": "../../../../outputs/compound-antigen-125-2026-12-07/inventory-1920x1080.png",
+      "reward-card": "../../../../outputs/compound-antigen-125-2026-12-07/reward-card-1920x1080.png",
+      "inventory-card": "../../../../outputs/compound-antigen-125-2026-12-07/inventory-card-1920x1080.png"
+    },
+    "fissure": {
+      "checks": 74
+    },
+    "clot": {
+      "checks": 60
+    },
+    "poison": {
+      "checks": 6006
+    },
+    "bleed": {
+      "checks": 784
+    },
+    "slow": {
+      "checks": 13780
+    },
+    "baseline": {
+      "checks": 27
+    }
+  },
+  "static": {
+    "testsPassed": 57,
+    "catalogCount": 103,
+    "numericDifferenceCount": 0
+  }
+}

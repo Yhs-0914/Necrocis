@@ -1,0 +1,74 @@
+{
+  "status": "PASS",
+  "dateKST": "2026-12-06",
+  "unity": "6000.3.9f1",
+  "itemNumber": 123,
+  "id": "bloodtrail_receptor",
+  "art": {
+    "status": "temporary-imagegen",
+    "path": "../../../../Assets/Resources/ItemIcons/bloodtrail_receptor.png"
+  },
+  "contract": {
+    "radiusMetres": 4,
+    "coneHalfAngleDegrees": 40,
+    "walkSpeedBonus": 0.55,
+    "closestBleedingOnly": true,
+    "walkOnly": true
+  },
+  "runtime": {
+    "hub": {
+      "checks": 86,
+      "report": "hub.json"
+    },
+    "continue": {
+      "checks": 9,
+      "report": "continue.json"
+    },
+    "field": {
+      "checks": 17,
+      "report": "field.json",
+      "gif": "../../../../outputs/bloodtrail-receptor-123-2026-12-06/pursuit-comparison.gif",
+      "walkSpeedWithout123": 10.0,
+      "walkSpeedWith123": 10.55
+    },
+    "cards-1366": {
+      "checks": 47,
+      "report": "cards-1366.json",
+      "reward": "../../../../outputs/bloodtrail-receptor-123-2026-12-06/reward-1366x768.png",
+      "inventory": "../../../../outputs/bloodtrail-receptor-123-2026-12-06/inventory-1366x768.png",
+      "reward-card": "../../../../outputs/bloodtrail-receptor-123-2026-12-06/reward-card-1366x768.png",
+      "inventory-card": "../../../../outputs/bloodtrail-receptor-123-2026-12-06/inventory-card-1366x768.png"
+    },
+    "cards-1920": {
+      "checks": 47,
+      "report": "cards-1920.json",
+      "reward": "../../../../outputs/bloodtrail-receptor-123-2026-12-06/reward-1920x1080.png",
+      "inventory": "../../../../outputs/bloodtrail-receptor-123-2026-12-06/inventory-1920x1080.png",
+      "reward-card": "../../../../outputs/bloodtrail-receptor-123-2026-12-06/reward-card-1920x1080.png",
+      "inventory-card": "../../../../outputs/bloodtrail-receptor-123-2026-12-06/inventory-card-1920x1080.png"
+    },
+    "corner": {
+      "checks": 69
+    },
+    "twin": {
+      "checks": 86
+    },
+    "steady": {
+      "checks": 98
+    },
+    "landing": {
+      "checks": 88
+    },
+    "bleed": {
+      "checks": 784
+    },
+    "baseline": {
+      "checks": 27
+    }
+  },
+  "staticAudit": {
+    "testsPassed": 57,
+    "catalogCount": 101,
+    "numericDifferences": 0
+  }
+}

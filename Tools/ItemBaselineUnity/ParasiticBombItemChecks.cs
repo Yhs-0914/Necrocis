@@ -116,6 +116,18 @@ namespace NecrocisEditor
                           "twenty real fractional admissions");
                     Equal(1, r.fractionalHealthLost, "0.05 * 20 settles as 1 HP");
                 }
+                // A secondary bomb kill carries contract credit only, even on a dual-status enemy.
+                Reset(Bomb, Contract, PlayerItemIds.SerumLeechId, PlayerItemIds.ColdBloomId);
+                Power(4);
+                var infected = Mob(1, 1);
+                infected.StatusEffects.ApplyBleed(4, .8f, 1);
+                infected.StatusEffects.ApplyPoison(4, 1, 1);
+                infected.StatusEffects.ApplyMoveSpeedSlow(.3f, 4);
+                var neighbor = Mob(2, 50);
+                Kill(Mob(0, 1));
+                Check(infected.IsDead && Credits == 2, "089 secondary kill counts once for 063");
+                Check(Row(PlayerItemIds.SerumLeechId).serumLeechKillProgress == 0 && !neighbor.StatusEffects.IsSlowed,
+                    "089 cannot trigger 129 or propagate slow via 130");
                 Geometry();
                 foreach (var ids in Orders(new[] { Bomb, Macro, Speed, Contract }))
                 {

@@ -1,0 +1,75 @@
+{
+  "status": "PASS",
+  "dateKST": "2026-12-07",
+  "unity": "6000.3.9f1",
+  "itemNumber": 124,
+  "id": "clot_disruptor",
+  "art": {
+    "status": "temporary-imagegen",
+    "path": "../../../../Assets/Resources/ItemIcons/clot_disruptor.png"
+  },
+  "contract": {
+    "rearArcDegrees": 120,
+    "earlyTicksPerProc": 1,
+    "targetCooldownSeconds": 4,
+    "newTicksAdded": 0,
+    "strongestNextTickFirst": true
+  },
+  "runtime": {
+    "hub": {
+      "checks": 60,
+      "report": "hub.json"
+    },
+    "continue": {
+      "checks": 7,
+      "report": "continue.json"
+    },
+    "field": {
+      "checks": 23,
+      "report": "field.json",
+      "gif": "../../../../outputs/clot-disruptor-124-2026-12-07/bleed-tick-comparison.gif",
+      "immediateHpLossWithout124": 1,
+      "immediateHpLossWith124": 4,
+      "hpLossAfterOriginalDeadline": 4
+    },
+    "cards-1366": {
+      "checks": 47,
+      "report": "cards-1366.json",
+      "reward": "../../../../outputs/clot-disruptor-124-2026-12-07/reward-1366x768.png",
+      "inventory": "../../../../outputs/clot-disruptor-124-2026-12-07/inventory-1366x768.png",
+      "reward-card": "../../../../outputs/clot-disruptor-124-2026-12-07/reward-card-1366x768.png",
+      "inventory-card": "../../../../outputs/clot-disruptor-124-2026-12-07/inventory-card-1366x768.png"
+    },
+    "cards-1920": {
+      "checks": 47,
+      "report": "cards-1920.json",
+      "reward": "../../../../outputs/clot-disruptor-124-2026-12-07/reward-1920x1080.png",
+      "inventory": "../../../../outputs/clot-disruptor-124-2026-12-07/inventory-1920x1080.png",
+      "reward-card": "../../../../outputs/clot-disruptor-124-2026-12-07/reward-card-1920x1080.png",
+      "inventory-card": "../../../../outputs/clot-disruptor-124-2026-12-07/inventory-card-1920x1080.png"
+    },
+    "bleed": {
+      "checks": 784
+    },
+    "fiber": {
+      "checks": 77
+    },
+    "fissure": {
+      "checks": 74
+    },
+    "bloodtrail": {
+      "checks": 86
+    },
+    "shield": {
+      "checks": 1055
+    },
+    "baseline": {
+      "checks": 27
+    }
+  },
+  "staticAudit": {
+    "testsPassed": 57,
+    "catalogCount": 102,
+    "numericDifferences": 0
+  }
+}

@@ -5,6 +5,7 @@ namespace Necrocis
     internal static class CombatVfxResources
     {
         private static Sprite softCircleSprite;
+        internal const float RingRadiusFraction = .72f;
         private static Sprite ringSprite;
         private static Sprite starSprite;
         private static Sprite chevronSprite;
@@ -62,7 +63,6 @@ namespace Necrocis
             Texture2D texture = CreateTexture(size, "CombatVfxRing");
             float center = (size - 1) * 0.5f;
             float radius = center;
-            const float ringCenter = 0.72f;
             const float halfWidth = 0.1f;
 
             for (int y = 0; y < size; y++)
@@ -70,7 +70,7 @@ namespace Necrocis
                 for (int x = 0; x < size; x++)
                 {
                     float distance = Vector2.Distance(new Vector2(x, y), new Vector2(center, center)) / radius;
-                    float ringDistance = Mathf.Abs(distance - ringCenter);
+                    float ringDistance = Mathf.Abs(distance - RingRadiusFraction);
                     float alpha = 1f - Mathf.Clamp01(ringDistance / halfWidth);
                     alpha *= Mathf.Clamp01((1f - distance) * 8f);
                     texture.SetPixel(x, y, new Color(1f, 1f, 1f, alpha));

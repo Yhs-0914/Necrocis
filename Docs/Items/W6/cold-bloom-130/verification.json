@@ -1,0 +1,77 @@
+{
+  "status": "PASS",
+  "dateKST": "2026-12-09",
+  "unity": "6000.3.9f1",
+  "itemNumber": 130,
+  "id": "cold_bloom",
+  "art": {
+    "status": "temporary-imagegen",
+    "path": "../../../../Assets/Resources/ItemIcons/cold_bloom.png"
+  },
+  "contract": {
+    "radiusMeters": 1.5,
+    "maxOrdinaryTargets": 2,
+    "slowRatio": 0.15,
+    "durationSeconds": 1.2,
+    "cooldownSeconds": 4,
+    "requiresIndependentSlowOnOrdinaryDefeatedEnemy": true,
+    "preservesStrongestSlow": true
+  },
+  "runtime": {
+    "hub": {
+      "checks": 63,
+      "report": "hub.json"
+    },
+    "continue": {
+      "checks": 10,
+      "report": "continue.json"
+    },
+    "field": {
+      "checks": 25,
+      "report": "field.json",
+      "gif": "../../../../outputs/cold-bloom-130-2026-12-09/field-comparison.gif",
+      "recipientsWithout130": 0,
+      "recipientsWith130": 2,
+      "appliedSlowRatio": 0.15
+    },
+    "cards-1366": {
+      "checks": 47,
+      "report": "cards-1366.json",
+      "reward": "../../../../outputs/cold-bloom-130-2026-12-09/reward-1366x768.png",
+      "inventory": "../../../../outputs/cold-bloom-130-2026-12-09/inventory-1366x768.png",
+      "reward-card": "../../../../outputs/cold-bloom-130-2026-12-09/reward-card-1366x768.png",
+      "inventory-card": "../../../../outputs/cold-bloom-130-2026-12-09/inventory-card-1366x768.png"
+    },
+    "cards-1920": {
+      "checks": 47,
+      "report": "cards-1920.json",
+      "reward": "../../../../outputs/cold-bloom-130-2026-12-09/reward-1920x1080.png",
+      "inventory": "../../../../outputs/cold-bloom-130-2026-12-09/inventory-1920x1080.png",
+      "reward-card": "../../../../outputs/cold-bloom-130-2026-12-09/reward-card-1920x1080.png",
+      "inventory-card": "../../../../outputs/cold-bloom-130-2026-12-09/inventory-card-1920x1080.png"
+    },
+    "serum": {
+      "checks": 59
+    },
+    "mucus": {
+      "checks": 91
+    },
+    "fissure": {
+      "checks": 74
+    },
+    "friction": {
+      "checks": 52
+    },
+    "slow": {
+      "checks": 13780
+    },
+    "baseline": {
+      "checks": 27
+    }
+  },
+  "static": {
+    "testsPassed": 57,
+    "catalogCount": 108,
+    "numericDifferenceCount": 0
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "dateKST": "2026-12-03",
+  "status": "PASS",
+  "itemNumber": 112,
+  "id": "friction_mucus",
+  "unity": "6000.3.9f1",
+  "contract": {
+    "radiusMeters": 1,
+    "durationSeconds": 1.8,
+    "slowRatio": 0.18,
+    "maxSimultaneousTraces": 1
+  },
+  "hub": {
+    "checks": 50,
+    "report": "checks.json"
+  },
+  "field": {
+    "checks": 10,
+    "report": "field.json",
+    "gif": "../../../../outputs/friction-mucus-112-2026-12-03/trace.gif"
+  },
+  "coldContinue": {
+    "checks": 9,
+    "report": "continue.json"
+  },
+  "regression": {
+    "ciliatedSoleChecks": 81,
+    "existingItemChecks": 131
+  },
+  "cardReports": [
+    "cards-1366x768.json",
+    "cards-1920x1080.json"
+  ],
+  "icon": {
+    "source": "user-provided movement category sheet, second tile from left in top row",
+    "asset": "../../../../Assets/Resources/ItemIcons/friction_mucus.png",
+    "sha256": "a5bee4baa66dca3158a857242e0204b044af7b30321101a488f584ca929a966d"
+  },
+  "handoffBaseline": "handoff-baseline.json"
+}

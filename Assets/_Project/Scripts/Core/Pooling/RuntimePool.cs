@@ -13,6 +13,17 @@ namespace Necrocis
 
         private static readonly Dictionary<int, Stack<GameObject>> Pools = new Dictionary<int, Stack<GameObject>>();
         private static Transform poolRoot;
+        private static bool quitting;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ObserveApplicationQuit()
+        {
+            quitting = false;
+            Application.quitting -= HandleApplicationQuit;
+            Application.quitting += HandleApplicationQuit;
+        }
+
+        private static void HandleApplicationQuit() => quitting = true;
 
         public static GameObject Acquire(GameObject prefab, Transform parent = null)
         {
@@ -36,7 +47,7 @@ namespace Necrocis
 
         public static void Release(GameObject obj)
         {
-            if (obj == null)
+            if (quitting || obj == null)
             {
                 return;
             }
@@ -47,8 +58,12 @@ namespace Necrocis
                 return;
             }
 
-            EnsurePoolRoot();
-
+            // Acquire already created the root. A release during teardown must not recreate it.
+            if (poolRoot == null || !poolRoot.gameObject.activeInHierarchy)
+            {
+                DestroyObject(obj);
+                return;
+            }
             if (!obj.activeSelf && obj.transform.parent == poolRoot)
             {
                 return;

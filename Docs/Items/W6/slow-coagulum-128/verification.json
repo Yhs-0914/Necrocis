@@ -1,0 +1,75 @@
+{
+  "status": "PASS",
+  "dateKST": "2026-12-09",
+  "unity": "6000.3.9f1",
+  "itemNumber": 128,
+  "id": "slow_coagulum",
+  "art": {
+    "status": "temporary-imagegen",
+    "path": "../../../../Assets/Resources/ItemIcons/slow_coagulum.png"
+  },
+  "contract": {
+    "bleedDurationExtensionSeconds": 0.6,
+    "maxTargetsPerQ": 1,
+    "oncePerContinuousSourceApplication": true,
+    "requiresPriorSlowAndBleed": true,
+    "preservesTickCadence": true
+  },
+  "runtime": {
+    "hub": {
+      "checks": 105,
+      "report": "hub.json"
+    },
+    "continue": {
+      "checks": 9,
+      "report": "continue.json"
+    },
+    "field": {
+      "checks": 32,
+      "report": "field.json",
+      "gif": "../../../../outputs/slow-coagulum-128-2026-12-09/field-comparison.gif",
+      "ticksWithout128": 4,
+      "ticksWith128": 5,
+      "extensionSeconds": 0.6
+    },
+    "cards-1366": {
+      "checks": 47,
+      "report": "cards-1366.json",
+      "reward": "../../../../outputs/slow-coagulum-128-2026-12-09/reward-1366x768.png",
+      "inventory": "../../../../outputs/slow-coagulum-128-2026-12-09/inventory-1366x768.png",
+      "reward-card": "../../../../outputs/slow-coagulum-128-2026-12-09/reward-card-1366x768.png",
+      "inventory-card": "../../../../outputs/slow-coagulum-128-2026-12-09/inventory-card-1366x768.png"
+    },
+    "cards-1920": {
+      "checks": 47,
+      "report": "cards-1920.json",
+      "reward": "../../../../outputs/slow-coagulum-128-2026-12-09/reward-1920x1080.png",
+      "inventory": "../../../../outputs/slow-coagulum-128-2026-12-09/inventory-1920x1080.png",
+      "reward-card": "../../../../outputs/slow-coagulum-128-2026-12-09/reward-card-1920x1080.png",
+      "inventory-card": "../../../../outputs/slow-coagulum-128-2026-12-09/inventory-card-1920x1080.png"
+    },
+    "clot": {
+      "checks": 60
+    },
+    "wick": {
+      "checks": 94
+    },
+    "fissure": {
+      "checks": 74
+    },
+    "bleed": {
+      "checks": 784
+    },
+    "slow": {
+      "checks": 13780
+    },
+    "baseline": {
+      "checks": 27
+    }
+  },
+  "static": {
+    "testsPassed": 57,
+    "catalogCount": 106,
+    "numericDifferenceCount": 0
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "failure": "",
+  "unityVersion": "6000.3.9f1",
+  "menuFrame": 6,
+  "hubFrame": 1650,
+  "finalFrame": 1680,
+  "checks": [
+    "actual MainMenu scene is active",
+    "prior process Normal slot available",
+    "Hub advances at least 30 frames",
+    "exactly one active player",
+    "Normal session restoration completed",
+    "fresh MainMenu Continue restores 127 and both status items",
+    "immediate ignition after fresh Continue still uses 25% of attack power expected=10 actual=10"
+  ],
+  "consoleErrors": [],
+  "captures": []
+}

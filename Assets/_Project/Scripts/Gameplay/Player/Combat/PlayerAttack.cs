@@ -249,7 +249,8 @@ namespace Necrocis
             Vector3 direction = GetAttackDirection();
             Sprite slashSprite = GetMeleeSlashSprite();
             var area = GetMeleeArea(stats, slashSprite);
-            Vector3 boxCenter = transform.position + direction * area.offset;
+            Vector3 attackOrigin = transform.position;
+            Vector3 boxCenter = attackOrigin + direction * area.offset;
             Quaternion rotation = Quaternion.LookRotation(direction);
             float damageMultiplier = HasItemEffects ? itemEffects.GetOutgoingBasicDamageMultiplier() : 1f;
             float unstableMultiplier = HasItemEffects ? itemEffects.GetUnstableCoreMultiplierAt(Time.timeAsDouble) : 1f;
@@ -262,6 +263,8 @@ namespace Necrocis
 
             EnsureMeleeOverlapBuffer();
             bool canSwitchTarget = true;
+            var coagulumCast = itemEffects?.BeginSlowCoagulumCast() ?? default;
+            bool extendedBleed = false;
             var meleeHitEnemies=new HashSet<EnemyController>();
             int propAttackToken = ResidueRubble.NextAttackToken();
             var hits=EnemyHitSnapshot.Box(boxCenter, area.halfExtents,
@@ -290,11 +293,19 @@ namespace Necrocis
                 float appliedDamage = itemHit.Damage;
                 var hitLife = new EnemyHitLife(enemy);
                 Vector3 hitPosition = enemy.transform.position;
+                var clot = itemEffects?.PrepareClotDisruptorHit(enemy) ?? default;
+                var wick = itemEffects?.PrepareNerveWickHit(enemy) ?? default;
+                var coagulum = extendedBleed ? default : coagulumCast.Prepare(enemy);
                 var directHit = enemy.TakeItemHit(itemHit, source);
+                clot.Resolve(directHit);
+                if (!IsCurrentVolley(volley)) return;
+                extendedBleed |= coagulum.TryResolve(directHit);
+                if (!IsCurrentVolley(volley)) return;
                 if (directHit.IsUnblockedHit) canSwitchTarget = false;
                 itemEffects?.TryApplyPostDamageExecutionInstinct(enemy, appliedDamage, directHit, hitLife.Generation);
-                itemEffects?.ApplyCommonOnHitEffects(enemy, appliedDamage, hitPosition, hitLife.Generation, directHit: directHit);
-
+                itemEffects?.ApplyCommonOnHitEffects(enemy, appliedDamage, hitPosition, hitLife.Generation, directHit: directHit, wick: wick);
+                if (!IsCurrentVolley(volley)) return;
+                itemEffects?.NotifyDirectBasicHit(enemy, hitLife.Generation, directHit);
             }
         }
 
@@ -685,11 +696,15 @@ namespace Necrocis
                 float appliedDamage = itemHit.Damage;
                 var hitLife = new EnemyHitLife(enemy);
                 Vector3 hitPosition = enemy.transform.position;
+                var clot = !auxiliary ? itemEffects?.PrepareClotDisruptorHit(enemy) ?? default : default;
+                var wick = !auxiliary ? itemEffects?.PrepareNerveWickHit(enemy) ?? default : default;
                 var directHit = enemy.TakeItemHit(itemHit, source);
                 if (directHit.IsUnblockedHit) canSwitchTarget = false;
                 if (!IsCurrentVolley(volley)) return;
+                clot.Resolve(directHit);
+                if (!IsCurrentVolley(volley)) return;
                 itemEffects?.TryApplyPostDamageExecutionInstinct(enemy, appliedDamage, directHit, hitLife.Generation);
-                itemEffects?.ApplyCommonOnHitEffects(enemy, appliedDamage, hitPosition, hitLife.Generation, directHit: directHit);
+                itemEffects?.ApplyCommonOnHitEffects(enemy, appliedDamage, hitPosition, hitLife.Generation, directHit: directHit, wick: wick);
                 if (HasItemEffects)
                 {
                     if (profile.SplitProfile.Enabled && !splitTriggered)
@@ -701,6 +716,8 @@ namespace Necrocis
                         ItemExplosion.Apply(explosion, hitPosition, enemy, damage.Value, rangedTargetMask, itemEffects,
                             explosionVolleyIsCurrent ??= IsCurrentVolley, volley);
                 }
+                if (!IsCurrentVolley(volley)) return;
+                if (!auxiliary) itemEffects?.NotifyDirectBasicHit(enemy, hitLife.Generation, directHit);
             }
         }
 

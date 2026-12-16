@@ -1,0 +1,60 @@
+{
+  "status": "PASS",
+  "dateKST": "2026-12-04",
+  "unity": "6000.3.9f1",
+  "itemNumber": 119,
+  "id": "steady_step",
+  "contract": {
+    "walkOnly": true,
+    "normalEnemyContactOnly": true,
+    "knockbackDistanceMultiplier": 0.75
+  },
+  "runtime": {
+    "hub": {
+      "checks": 98,
+      "report": "hub.json"
+    },
+    "continue": {
+      "checks": 14,
+      "report": "continue.json"
+    },
+    "field": {
+      "checks": 13,
+      "report": "field.json",
+      "gif": "../../../../outputs/steady-step-119-2026-12-04/contact-comparison.gif"
+    },
+    "cards-1366": {
+      "checks": 47,
+      "report": "cards-1366.json",
+      "reward": "../../../../outputs/steady-step-119-2026-12-04/reward-1366x768.png",
+      "inventory": "../../../../outputs/steady-step-119-2026-12-04/inventory-1366x768.png",
+      "reward-card": "../../../../outputs/steady-step-119-2026-12-04/reward-card-1366x768.png",
+      "inventory-card": "../../../../outputs/steady-step-119-2026-12-04/inventory-card-1366x768.png"
+    },
+    "cards-1920": {
+      "checks": 47,
+      "report": "cards-1920.json",
+      "reward": "../../../../outputs/steady-step-119-2026-12-04/reward-1920x1080.png",
+      "inventory": "../../../../outputs/steady-step-119-2026-12-04/inventory-1920x1080.png",
+      "reward-card": "../../../../outputs/steady-step-119-2026-12-04/reward-card-1920x1080.png",
+      "inventory-card": "../../../../outputs/steady-step-119-2026-12-04/inventory-card-1920x1080.png"
+    },
+    "shield": {
+      "checks": 1055
+    },
+    "landing": {
+      "checks": 88
+    },
+    "twin": {
+      "checks": 86
+    },
+    "baseline": {
+      "checks": 27
+    }
+  },
+  "staticAudit": {
+    "testsPassed": 57,
+    "catalogCount": 97,
+    "numericDifferences": 0
+  }
+}

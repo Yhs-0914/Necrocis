@@ -36,7 +36,7 @@ namespace Necrocis
             };
             EnemyDefeatBindings.PlayerKillReaction=(enemy,allowHostSpawn)=>{
                 var player=PlayerController.Instance;
-                if(player!=null)player.GetComponent<PlayerItemCombatEffects>()?.NotifyEnemyDefeatedByPlayer(enemy, allowHostSpawn);
+                if(player!=null)player.GetComponent<PlayerItemCombatEffects>()?.NotifyResolvedEnemyDefeat(enemy, allowHostSpawn, enemy?.DefeatStatus.DualStatusLife);
             };
         }
 

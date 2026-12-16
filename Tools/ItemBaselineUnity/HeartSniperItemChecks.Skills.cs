@@ -190,7 +190,7 @@ namespace NecrocisEditor
             ClearArrows();
             owner.SpawnAt(Origin);
             owner.FaceDirection(PlayerController.Direction.Up);
-            Call(skills, "FireArcherSkill2Projectile", Vector3.forward);
+            Call(skills, "FireArcherSkill2Projectile", Vector3.forward, Call(skills, "BeginDirectSkillItemCast"));
             var arrow = SkillProjectiles().Single();
             var high = Foe(60, 100, Vector3.forward * 2);
             var low = Foe(59, 100, Vector3.forward * 4);
@@ -232,7 +232,7 @@ namespace NecrocisEditor
                 var splash = new Gate();
                 using (side.BindDamageGate(splash))
                 {
-                    Call(skills, "FireArcherSkill2Projectile", Vector3.forward);
+                    Call(skills, "FireArcherSkill2Projectile", Vector3.forward, Call(skills, "BeginDirectSkillItemCast"));
                     ArrowImpact(SkillProjectiles().Single(), primary);
                 }
                 float value =

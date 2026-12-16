@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "failure": "",
+  "unityVersion": "6000.3.9f1",
+  "menuFrame": 6,
+  "hubFrame": 1601,
+  "finalFrame": 1631,
+  "checks": [
+    "actual MainMenu scene is active",
+    "prior process Normal slot available",
+    "Hub advances at least 30 frames",
+    "exactly one active player",
+    "Normal session restoration completed",
+    "fresh MainMenu Continue restores the seven movement items",
+    "fresh process has no stale bonus at rest expected=10 actual=10",
+    "fresh process recalculates bonus beside wall expected=10.35 actual=10.35"
+  ],
+  "consoleErrors": [],
+  "captures": []
+}

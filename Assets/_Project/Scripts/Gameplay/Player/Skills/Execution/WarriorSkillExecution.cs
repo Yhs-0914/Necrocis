@@ -13,6 +13,7 @@ namespace Necrocis
             Vector3 facingDirection = GetFacingDirection();
             float damage = PlayerCombatCalculator.GetSkillDamage(warriorSkill1.damage, CurrentPlayerStats);
             HealthEffectSource source = GetSkillHealthEffectSource("warrior/E");
+            var itemCast = BeginDirectSkillItemCast();
             float bleedTickDamage = PlayerCombatCalculator.GetSkillDamage(warriorSkill1.bleedTickDamage, CurrentPlayerStats);
             int hitCount = ApplyForwardArcSkill(
                 center,
@@ -22,7 +23,7 @@ namespace Necrocis
                 enemy =>
                 {
                     uint generation=enemy.SpawnGeneration;
-                    ApplyDirectSkillDamage(enemy, damage, source);
+                    ApplyDirectSkillDamage(enemy, damage, source, itemCast);
                     if(enemy==null || enemy.SpawnGeneration!=generation)return;
                     EnemyStatusEffectController status = EnsureStatusController(enemy);
                     status?.ApplyBleed(warriorSkill1.bleedDuration, warriorSkill1.bleedTickInterval, bleedTickDamage, source.WithEffect("bleed"));
@@ -54,6 +55,7 @@ namespace Necrocis
             try
             {
                 HealthEffectSource source = GetSkillHealthEffectSource("warrior/R");
+                var itemCast = BeginDirectSkillItemCast();
                 AudioManager.Instance?.PlaySFX("WarriorSkill2");
 
                 // 전방 적 탐색
@@ -111,7 +113,7 @@ namespace Necrocis
                     float damage = PlayerCombatCalculator.GetSkillDamage(warriorSkill2.damage, CurrentPlayerStats);
                     var hitLife=new EnemyHitLife(hitTarget);
                     Vector3 originalEffectPosition=GetTargetEffectPosition(hitTarget);
-                    ApplyDirectSkillDamage(hitTarget, damage, source);
+                    ApplyDirectSkillDamage(hitTarget, damage, source, itemCast);
                     if(hitLife.IsCurrent)
                     {
                         EnemyStatusEffectController status = EnsureStatusController(hitTarget);

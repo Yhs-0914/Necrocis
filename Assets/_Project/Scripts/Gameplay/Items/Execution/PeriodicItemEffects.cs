@@ -19,13 +19,13 @@ namespace Necrocis
             this.kind = kind;
         }
 
-        internal void Apply(EnemyController enemy, uint generation, float damage, DamageResult hit)
+        internal bool Apply(EnemyController enemy, uint generation, float damage, DamageResult hit)
         {
             IPeriodicDamageItem definition = kind == PeriodicStatus.Poison ? ownership.PoisonDefinition : ownership.BleedDefinition;
             if (definition == null || !hit.HitAccepted || hit.HpBlock != DamageBlockReason.None || damage <= 0f
-                || enemy == null || enemy.IsDead || enemy.SpawnGeneration != generation || !host.Enabled || !host.HasStatsOwner) return;
+                || enemy == null || enemy.IsDead || enemy.SpawnGeneration != generation || !host.Enabled || !host.HasStatsOwner) return false;
             var token = AcquisitionFor(definition.Id);
-            ApplyOwned(enemy, token, definition.DurationSeconds, definition.IntervalSeconds, definition.TickDamage(damage));
+            return ApplyOwned(enemy, token, definition.DurationSeconds, definition.IntervalSeconds, definition.TickDamage(damage));
         }
 
         internal bool Owns(HealthEffectSource source) => acquisition != null && acquisition.Source == source;
@@ -42,14 +42,14 @@ namespace Necrocis
             return acquisition;
         }
 
-        internal void ApplyOwned(EnemyController enemy, StatusItemAcquisition token, double duration, double interval, float damage, UnityEngine.Vector3? origin = null)
+        internal bool ApplyOwned(EnemyController enemy, StatusItemAcquisition token, double duration, double interval, float damage, UnityEngine.Vector3? origin = null)
         {
-            if (token.Retired) return;
+            if (token.Retired) return false;
             var status = ItemEnemyQueries.EnsureStatusController(enemy);
-            if (status == null) return;
+            if (status == null) return false;
             if (enemy.LogicalLife != null && recipients.Add(enemy.LogicalLife) && recipients.Count % 64 == 0)
                 recipients.RemoveWhere(life => life.IsRetired);
-            status.ApplyItemDot(kind, duration, interval, damage, token, origin);
+            return status.ApplyItemDot(kind, duration, interval, damage, token, origin);
         }
 
         internal void RetireItem(string id)

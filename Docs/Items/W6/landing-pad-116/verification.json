@@ -1,0 +1,63 @@
+{
+  "status": "PASS",
+  "dateKST": "2026-12-04",
+  "unity": "6000.3.9f1",
+  "itemNumber": 116,
+  "id": "landing_pad",
+  "contract": {
+    "guardSeconds": 2,
+    "reductionRatio": 0.2,
+    "cooldownSeconds": 10,
+    "firstDirectCombatHit": true
+  },
+  "runtime": {
+    "hub": {
+      "checks": 88,
+      "report": "hub.json"
+    },
+    "continue": {
+      "checks": 9,
+      "report": "continue.json"
+    },
+    "climb": {
+      "checks": 17,
+      "report": "climb.json",
+      "gif": "../../../../outputs/landing-pad-116-2026-12-04/climb.gif"
+    },
+    "lava": {
+      "checks": 12,
+      "report": "lava.json",
+      "gif": "../../../../outputs/landing-pad-116-2026-12-04/lava.gif"
+    },
+    "cards-1366": {
+      "checks": 47,
+      "report": "cards-1366.json",
+      "reward": "../../../../outputs/landing-pad-116-2026-12-04/reward-1366x768.png",
+      "inventory": "../../../../outputs/landing-pad-116-2026-12-04/inventory-1366x768.png",
+      "reward-card": "../../../../outputs/landing-pad-116-2026-12-04/reward-card-1366x768.png",
+      "inventory-card": "../../../../outputs/landing-pad-116-2026-12-04/inventory-card-1366x768.png"
+    },
+    "cards-1920": {
+      "checks": 47,
+      "report": "cards-1920.json",
+      "reward": "../../../../outputs/landing-pad-116-2026-12-04/reward-1920x1080.png",
+      "inventory": "../../../../outputs/landing-pad-116-2026-12-04/inventory-1920x1080.png",
+      "reward-card": "../../../../outputs/landing-pad-116-2026-12-04/reward-card-1920x1080.png",
+      "inventory-card": "../../../../outputs/landing-pad-116-2026-12-04/inventory-card-1920x1080.png"
+    },
+    "shield": {
+      "checks": 1055
+    },
+    "pressure-pouch": {
+      "checks": 73
+    },
+    "baseline": {
+      "checks": 27
+    }
+  },
+  "staticAudit": {
+    "testsPassed": 57,
+    "catalogCount": 94,
+    "numericDifferences": 0
+  }
+}

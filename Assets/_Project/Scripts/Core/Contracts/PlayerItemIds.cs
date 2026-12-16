@@ -1,3 +1,6 @@
+using System;
+using System.Collections.Generic;
+
 namespace Necrocis
 {
     public static class PlayerItemIds
@@ -37,6 +40,23 @@ namespace Necrocis
         public const string ImperfectRegenerationId = "imperfect_regeneration";
         public const string SeveranceReflexId = "severance_reflex";
         public const string BioGambleId = "bio_gamble";
+        public const string CiliatedSoleId = "ciliated_sole";
+        public const string FrictionMucusId = "friction_mucus";
+        public const string AfterimageFiberId = "afterimage_fiber";
+        public const string ElasticJointId = "elastic_joint";
+        public const string PressurePouchId = "pressure_pouch";
+        public const string LandingPadId = "landing_pad";
+        public const string CornerNerveId = "corner_nerve";
+        public const string TwinStepId = "twin_step";
+        public const string SteadyStepId = "steady_step";
+        public const string FrozenFissureId = "frozen_fissure";
+        public const string BloodtrailReceptorId = "bloodtrail_receptor";
+        public const string ClotDisruptorId = "clot_disruptor";
+        public const string CompoundAntigenId = "compound_antigen";
+        public const string NerveWickId = "nerve_wick";
+        public const string SlowCoagulumId = "slow_coagulum";
+        public const string SerumLeechId = "serum_leech";
+        public const string ColdBloomId = "cold_bloom";
         public const string ExoskeletonId = "exoskeleton";
         public const string PlateletMembraneId = "platelet_membrane";
         public const string RecoveryFactorId = "recovery_factor";
@@ -62,5 +82,18 @@ namespace Necrocis
         public const string MutationRampageId = "mutation_rampage";
         public const string ParasiticBombId = "parasitic_bomb";
         public const string FrenzyHormoneId = "frenzy_hormone";
+
+        // Legacy IDs are used to discard old catalog and save entries.
+        public const string EscapeVeinId = "escape_vein";
+        public const string InfectiousMucusId = "infectious_mucus";
+        public const string AcidSealId = "acid_seal";
+
+        private static readonly HashSet<string> Removed = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+        {
+            "parasitic_spore", "neural_overload", "coagulation_cell",
+            EscapeVeinId, InfectiousMucusId, AcidSealId
+        };
+
+        public static bool IsRemoved(string itemId) => Removed.Contains(itemId);
     }
 }

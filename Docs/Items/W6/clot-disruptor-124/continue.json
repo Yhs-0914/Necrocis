@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "failure": "",
+  "unityVersion": "6000.3.9f1",
+  "menuFrame": 6,
+  "hubFrame": 1745,
+  "finalFrame": 1775,
+  "checks": [
+    "actual MainMenu scene is active",
+    "prior process Normal slot available",
+    "Hub advances at least 30 frames",
+    "exactly one active player",
+    "Normal session restoration completed",
+    "fresh MainMenu Continue restores both items",
+    "fresh Continue can advance a new enemy's bleed"
+  ],
+  "consoleErrors": [],
+  "captures": []
+}

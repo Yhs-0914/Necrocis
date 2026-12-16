@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "failure": "",
+  "unityVersion": "6000.3.9f1",
+  "menuFrame": 6,
+  "hubFrame": 185,
+  "finalFrame": 215,
+  "checks": [
+    "actual MainMenu scene is active",
+    "fresh isolated save has no continue slot",
+    "New Game opens difficulty selection",
+    "Hub advances at least 30 frames",
+    "exactly one active player",
+    "Normal session restoration completed",
+    "acquire toxic_mucosa None",
+    "ordinary projectile hit establishes native poison before field kill",
+    "actual projectile defeat and recipient status, equipped=False",
+    "third field enemy outside 2m is unaffected",
+    "first inherited tick queued by the original poison clock, equipped=False",
+    "actual field HP lost by the nearby enemy expected=0 actual=0",
+    "acquire toxic_mucosa None",
+    "acquire infectious_mucus None",
+    "ordinary projectile hit establishes native poison before field kill",
+    "actual projectile defeat and recipient status, equipped=True",
+    "third field enemy outside 2m is unaffected",
+    "first inherited tick queued by the original poison clock, equipped=True",
+    "actual field HP lost by the nearby enemy expected=1 actual=1"
+  ],
+  "consoleErrors": [],
+  "captures": []
+}

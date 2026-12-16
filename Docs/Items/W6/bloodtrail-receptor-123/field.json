@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "failure": "",
+  "unityVersion": "6000.3.9f1",
+  "menuFrame": 6,
+  "hubFrame": 186,
+  "finalFrame": 216,
+  "checks": [
+    "actual MainMenu scene is active",
+    "fresh isolated save has no continue slot",
+    "New Game opens difficulty selection",
+    "Hub advances at least 30 frames",
+    "exactly one active player",
+    "Normal session restoration completed",
+    "acquire hemorrhage_organ None",
+    "real player projectile establishes bleed on the Intestine enemy",
+    "field keyboard pursuit uses the expected stat expected=10 actual=10",
+    "actual Intestine pursuit 10.000m/s, equipped=False",
+    "stopping clears speed in the field expected=10 actual=10",
+    "acquire hemorrhage_organ None",
+    "acquire bloodtrail_receptor None",
+    "real player projectile establishes bleed on the Intestine enemy",
+    "field keyboard pursuit uses the expected stat expected=10.55 actual=10.55",
+    "actual Intestine pursuit 10.550m/s, equipped=True",
+    "stopping clears speed in the field expected=10 actual=10"
+  ],
+  "consoleErrors": [],
+  "captures": []
+}

@@ -24,6 +24,9 @@ namespace Necrocis
         private GameObject panelObject;
         private Transform catalogContent;
         private Transform acquiredContent;
+        private InputField searchField;
+        private Text catalogEmptyText;
+        private Text acquiredEmptyText;
         private Text titleText;
         private Text summaryText;
         private Text detailText;
@@ -97,6 +100,7 @@ namespace Necrocis
             canvasObject.SetActive(true);
             inputScope = new ModalInputScope(this, canvasObject, false, HidePanel);
             RefreshLists();
+            searchField.ActivateInputField();
             UpdateStatus($"{toggleKey}: 테스트 패널 열기/닫기");
         }
 
@@ -157,11 +161,14 @@ namespace Necrocis
             detailText = CreateLabel("Detail", panelObject.transform, new Vector2(0f, 365f), new Vector2(1740f, 60f), 24, TextAnchor.MiddleCenter);
             detailText.color = new Color(0.93f, 0.93f, 0.93f, 1f);
 
-            CreateLabel("CatalogLabel", panelObject.transform, new Vector2(-450f, 315f), new Vector2(840f, 40f), 26, TextAnchor.MiddleLeft).text = "전체 아이템 목록";
-            CreateLabel("AcquiredLabel", panelObject.transform, new Vector2(450f, 315f), new Vector2(840f, 40f), 26, TextAnchor.MiddleLeft).text = "현재 보유 아이템";
+            CreateSearchField();
+            CreateLabel("CatalogLabel", panelObject.transform, new Vector2(-450f, 262f), new Vector2(840f, 38f), 26, TextAnchor.MiddleLeft).text = "전체 아이템 목록";
+            CreateLabel("AcquiredLabel", panelObject.transform, new Vector2(450f, 262f), new Vector2(840f, 38f), 26, TextAnchor.MiddleLeft).text = "현재 보유 아이템";
 
-            catalogContent = CreateScrollList(panelObject.transform, new Vector2(-450f, -10f), new Vector2(840f, 620f));
-            acquiredContent = CreateScrollList(panelObject.transform, new Vector2(450f, -10f), new Vector2(840f, 620f));
+            catalogContent = CreateScrollList(panelObject.transform, new Vector2(-450f, -40f), new Vector2(840f, 560f));
+            acquiredContent = CreateScrollList(panelObject.transform, new Vector2(450f, -40f), new Vector2(840f, 560f));
+            catalogEmptyText = CreateSearchEmptyMessage(catalogContent);
+            acquiredEmptyText = CreateSearchEmptyMessage(acquiredContent);
 
             CreateActionButton("RefreshButton", panelObject.transform, new Vector2(-690f, -365f), new Vector2(220f, 68f), "새로고침", RefreshLists, new Color(0.2f, 0.3f, 0.42f, 1f));
             CreateActionButton("AddButton", panelObject.transform, new Vector2(-430f, -365f), new Vector2(260f, 68f), "선택 아이템 추가", AddSelectedCatalogItem, new Color(0.18f, 0.44f, 0.22f, 1f));
@@ -175,6 +182,77 @@ namespace Necrocis
             statusText = CreateLabel("Status", panelObject.transform, new Vector2(0f, -500f), new Vector2(1740f, 46f), 24, TextAnchor.MiddleCenter);
             statusText.color = new Color(0.97f, 0.83f, 0.35f, 1f);
             canvasObject.SetActive(false);
+        }
+
+        private void CreateSearchField()
+        {
+            GameObject root = CreateUiObject("SearchField", panelObject.transform);
+            RectTransform rect = (RectTransform)root.transform;
+            rect.anchoredPosition = new Vector2(-60f, 310f);
+            rect.sizeDelta = new Vector2(720f, 42f);
+
+            Image background = root.AddComponent<Image>();
+            background.color = new Color(0.13f, 0.2f, 0.27f, 1f);
+            searchField = root.AddComponent<InputField>();
+            searchField.targetGraphic = background;
+            searchField.textComponent = CreateSearchText(root.transform, "Text", "");
+            searchField.placeholder = CreateSearchText(root.transform, "Placeholder", "아이템 이름 또는 ID 검색");
+            searchField.placeholder.color = new Color(0.71f, 0.77f, 0.83f, 1f);
+            searchField.onValueChanged.AddListener(ApplySearch);
+
+            CreateActionButton("ClearSearchButton", panelObject.transform, new Vector2(360f, 310f),
+                new Vector2(104f, 42f), "지우기", () =>
+                {
+                    searchField.text = string.Empty;
+                    searchField.ActivateInputField();
+                }, new Color(0.2f, 0.3f, 0.42f, 1f));
+        }
+
+        private Text CreateSearchText(Transform parent, string name, string value)
+        {
+            Text label = CreateLabel(name, parent, Vector2.zero, Vector2.zero, 24, TextAnchor.MiddleLeft);
+            label.text = value;
+            label.raycastTarget = false;
+            label.horizontalOverflow = HorizontalWrapMode.Overflow;
+            RectTransform rect = label.rectTransform;
+            rect.anchorMin = Vector2.zero;
+            rect.anchorMax = Vector2.one;
+            rect.offsetMin = new Vector2(14f, 2f);
+            rect.offsetMax = new Vector2(-14f, -2f);
+            return label;
+        }
+
+        private Text CreateSearchEmptyMessage(Transform content)
+        {
+            Text label = CreateLabel("NoSearchResults", content.parent, Vector2.zero,
+                new Vector2(600f, 40f), 24, TextAnchor.MiddleCenter);
+            label.text = "검색 결과가 없습니다.";
+            label.raycastTarget = false;
+            label.gameObject.SetActive(false);
+            return label;
+        }
+
+        private void ApplySearch(string _)
+        {
+            selectedCatalogItemId = null;
+            selectedAcquiredItemId = null;
+            detailText.text = string.Empty;
+            RefreshLists();
+            ScrollToTop(catalogContent);
+            ScrollToTop(acquiredContent);
+        }
+
+        private static void ScrollToTop(Transform content)
+        {
+            ScrollRect scroll = content.GetComponentInParent<ScrollRect>();
+            scroll.StopMovement();
+            ((RectTransform)content).anchoredPosition = Vector2.zero;
+        }
+
+        private static bool MatchesSearch(string name, string id, string query)
+        {
+            return query.Length == 0 || id.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0
+                || (name ?? string.Empty).IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0;
         }
 
         private static void EnsureEventSystem()
@@ -284,25 +362,23 @@ namespace Necrocis
                 return;
             }
 
-            for (int i = catalogContent.childCount - 1; i >= 0; i--)
-            {
-                Destroy(catalogContent.GetChild(i).gameObject);
-            }
+            ClearRows(catalogContent);
+            ClearRows(acquiredContent);
 
-            for (int i = acquiredContent.childCount - 1; i >= 0; i--)
-            {
-                Destroy(acquiredContent.GetChild(i).gameObject);
-            }
-
+            string query = searchField.text.Trim();
+            int catalogMatches = 0;
+            int acquiredMatches = 0;
             IReadOnlyList<PlayerItemManager.PlayerItemEntry> entries = itemManager.ItemEntries;
             for (int i = 0; i < entries.Count; i++)
             {
                 PlayerItemManager.PlayerItemEntry entry = entries[i];
-                if (entry == null || string.IsNullOrWhiteSpace(entry.ItemId))
+                if (entry == null || string.IsNullOrWhiteSpace(entry.ItemId)
+                    || !MatchesSearch(entry.DisplayName, entry.ItemId, query))
                 {
                     continue;
                 }
 
+                catalogMatches++;
                 string label = $"{entry.DisplayName} ({entry.ItemId})";
                 if (!string.IsNullOrWhiteSpace(entry.Description))
                 {
@@ -322,11 +398,13 @@ namespace Necrocis
             for (int i = 0; i < acquired.Count; i++)
             {
                 PlayerItemManager.AcquiredPlayerItem item = acquired[i];
-                if (item == null || string.IsNullOrWhiteSpace(item.ItemId))
+                if (item == null || string.IsNullOrWhiteSpace(item.ItemId)
+                    || !MatchesSearch(item.DisplayName, item.ItemId, query))
                 {
                     continue;
                 }
 
+                acquiredMatches++;
                 string label = $"{i + 1}. {item.DisplayName} ({item.ItemId})";
                 bool selected = string.Equals(selectedAcquiredItemId, item.ItemId, StringComparison.OrdinalIgnoreCase);
                 CreateItemRow(acquiredContent, label, selected, () =>
@@ -337,7 +415,21 @@ namespace Necrocis
                 });
             }
 
-            summaryText.text = $"보유: {itemManager.ItemCount}개 (제한 없음) | 카탈로그: {entries.Count}";
+            bool filtering = query.Length > 0;
+            catalogEmptyText.gameObject.SetActive(filtering && catalogMatches == 0);
+            acquiredEmptyText.gameObject.SetActive(filtering && acquiredMatches == 0);
+            summaryText.text = filtering
+                ? $"보유 검색: {acquiredMatches}/{itemManager.ItemCount}개 | 카탈로그 검색: {catalogMatches}/{entries.Count}개"
+                : $"보유: {itemManager.ItemCount}개 (제한 없음) | 카탈로그: {entries.Count}";
+        }
+
+        private void ClearRows(Transform content)
+        {
+            foreach (Transform child in content)
+            {
+                child.gameObject.SetActive(false);
+                Destroy(child.gameObject);
+            }
         }
 
         private void AddSelectedCatalogItem()

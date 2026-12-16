@@ -88,10 +88,15 @@ namespace Necrocis
             run.player.selectionHistory ??= new List<LevelUpStatChoice>();
             run.player.levelUpModifiers ??= new List<SavedStatModifierData>();
             run.player.items ??= new List<SavedItemStateData>();
+            run.player.items.RemoveAll(item => item != null && PlayerItemIds.IsRemoved(item.itemId));
             run.player.healthDeltas ??= new List<HealthDeltaRemainderData>();
             run.bosses ??= new BossProgressSaveData();
             run.checkpoint ??= new ResumeCheckpointSaveData();
             run.world ??= new WorldRunSaveData();
+            run.world.rewards ??= new List<WorldRewardSaveData>();
+            foreach (WorldRewardSaveData reward in run.world.rewards)
+                if (reward != null && !reward.collected)
+                    reward.itemChoices?.RemoveAll(PlayerItemIds.IsRemoved);
             run.world.biomeElitePlans ??= new List<BiomeElitePlan>();
             run.world.defeatedBiomeEliteIds ??= new List<string>();
             run.world.biomeElitePlans.RemoveAll(p => p == null);

@@ -10,7 +10,7 @@ namespace Necrocis
         bool HasItem(string id);
         bool HasCachedMacrophage { get; }
         bool HasCachedGluttonous { get; }
-        Vector3 OwnerPosition { get; }
+        Vector3 OwnerVisualCenter { get; }
         System.Collections.Generic.List<EnemyController> SharedTargets { get; }
         EnemyController FindClosestEnemy(Vector3 center,float radius,System.Collections.Generic.List<EnemyController> excluded);
         HealthEffectSource GetItemHealthEffectSource(string id,string effect);
@@ -32,7 +32,7 @@ namespace Necrocis
         private readonly ItemKillEffectState state;
         internal ItemKillEffects(IItemKillActions actions, BloodContractRuntime blood, ItemKillEffectState state) { this.actions=actions; this.blood=blood; this.state=state; }
         private bool processingKillEffects;
-        internal void NotifyDefeated(EnemyController enemy, bool allowHostSpawn = true)
+        internal void NotifyDefeated(EnemyController enemy, bool allowHostSpawn = true, EnemyLogicalLife dualStatusLife = null)
         {
             Vector3? origin = enemy != null ? enemy.transform.position : (Vector3?)null;
             bool nestedKill = processingKillEffects;
@@ -43,8 +43,14 @@ namespace Necrocis
                 if (actions.CanGrowBloodContract && blood.RecordKill(actions.BloodContractPeriod, actions.BloodContractMaximum))
                     actions.GrantBloodContractHealth(actions.BloodContractGain);
                 // A due infection tick can settle inside another status application.
-                if (!nestedKill || actions.InfectionDots.Owns(EnemyDefeatBindings.PlayerKillSource))
-                    HandleDefeated(enemy, origin, allowHostSpawn);
+                if (nestedKill && !actions.InfectionDots.Owns(EnemyDefeatBindings.PlayerKillSource)) return;
+                if (dualStatusLife != null && actions.IsActiveAndEnabled && actions.HasItem(PlayerItemIds.SerumLeechId))
+                    state.serumLeech.RecordKill(dualStatusLife, actions, Time.timeAsDouble);
+                if (enemy != null && enemy.DefeatStatus.ColdBloomOrigin is Vector3 bloomOrigin
+                    && actions.IsActiveAndEnabled && actions.Recipient != null && !actions.Recipient.IsDead
+                    && actions.HasItem(PlayerItemIds.ColdBloomId))
+                    state.coldBloom.TrySpread(bloomOrigin, Time.timeAsDouble);
+                HandleDefeated(enemy, origin, allowHostSpawn);
             }
             finally { processingKillEffects = nestedKill; }
         }

@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "failure": "",
+  "unityVersion": "6000.3.9f1",
+  "menuFrame": 6,
+  "hubFrame": 166,
+  "finalFrame": 196,
+  "checks": [
+    "actual MainMenu scene is active",
+    "fresh isolated save has no continue slot",
+    "New Game opens difficulty selection",
+    "Hub advances at least 30 frames",
+    "exactly one active player",
+    "Normal session restoration completed",
+    "acquire twin_step None",
+    "native field walking reduces the dash timer by 0.25s expected=0.25 actual=0.25",
+    "native second dash starts before the original deadline",
+    "field capture includes first dash, walking proc and early second dash"
+  ],
+  "consoleErrors": [],
+  "captures": []
+}

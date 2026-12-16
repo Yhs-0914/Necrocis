@@ -1,0 +1,72 @@
+{
+  "status": "PASS",
+  "dateKST": "2026-12-03",
+  "itemNumber": 113,
+  "id": "afterimage_fiber",
+  "unity": "6000.3.9f1",
+  "contract": {
+    "windowSeconds": 1.3,
+    "delaySeconds": 0.18,
+    "attackPowerRatio": 0.35,
+    "cooldownSeconds": 3,
+    "targetsPerActivation": 1
+  },
+  "runtime": {
+    "hub": {
+      "checks": 76,
+      "report": "hub.json"
+    },
+    "continue": {
+      "checks": 11,
+      "report": "continue.json"
+    },
+    "field": {
+      "checks": 10,
+      "report": "field.json",
+      "gif": "../../../../outputs/afterimage-fiber-113-2026-12-03/afterimage.gif"
+    },
+    "cards-1366": {
+      "checks": 47,
+      "report": "cards-1366.json",
+      "resolution": [
+        1366,
+        768
+      ],
+      "reward": "../../../../outputs/afterimage-fiber-113-2026-12-03/reward-1366x768.png",
+      "inventory": "../../../../outputs/afterimage-fiber-113-2026-12-03/inventory-1366x768.png"
+    },
+    "cards-1920": {
+      "checks": 47,
+      "report": "cards-1920.json",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "reward": "../../../../outputs/afterimage-fiber-113-2026-12-03/reward-1920x1080.png",
+      "inventory": "../../../../outputs/afterimage-fiber-113-2026-12-03/inventory-1920x1080.png"
+    }
+  },
+  "staticAudit": {
+    "testsPassed": 57,
+    "catalogCount": 91,
+    "numericDifferences": 0
+  },
+  "regression": {
+    "exitCodes": {
+      "continue": 0,
+      "fiber": 0,
+      "sole": 0,
+      "mucus": 0,
+      "campaign": 0,
+      "items": 0,
+      "hub": 0,
+      "description": 0,
+      "repeatable-stats": 0
+    },
+    "ciliatedSoleChecks": 81,
+    "frictionMucusChecks": 52,
+    "hubBaselineChecks": 27,
+    "descriptionChecks": 456,
+    "repeatableStatChecks": 2814
+  }
+}
