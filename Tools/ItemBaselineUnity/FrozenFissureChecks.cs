@@ -151,8 +151,8 @@ namespace NecrocisEditor
                     Inflict(target, 3);
                     Check(Procs(gate) == 0, "ordinary W into existing slow does not proc");
                     Call(skills, "ExecuteWarriorSkill1Cleave");
-                    Check(Procs(gate) == 1 && Math.Abs(Deadline(target) - Time.timeAsDouble - 1.25) < .025,
-                        "026 refresh on E is shortened 0.75s in " + string.Join("/", order));
+                    Check(Procs(gate) == 1 && Math.Abs(Deadline(target) - Time.timeAsDouble - 2.0) < .025,
+                        "122 consumes the previous slow before E refreshes 026 for two seconds in " + string.Join("/", order));
                 }
             }
 

@@ -551,7 +551,7 @@ namespace NecrocisEditor
                     Inflict(recipient,40);
                 };
                 enemy.DamageAccepted+=strengthen;
-                Call(enemy.StatusEffects,"AdvanceDot",Get<object>(enemy.StatusEffects,"poison"),sameInstant);
+                Call(enemy.StatusEffects,"AdvanceDots",sameInstant);
                 Equal(3,simultaneous.Hits.Single(hit=>hit.source==itemSource).damage,"refresh inside simultaneous skill tick preserves the already-due item amount");
                 yield return new WaitForSeconds(1.08f);
                 Equal(6,simultaneous.Hits.Last(hit=>hit.source==itemSource).damage,"following tick uses the reentrant refresh");

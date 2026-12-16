@@ -46,7 +46,7 @@ namespace Necrocis
 
         // Only the primary skill hit enters this route. Skill DOTs and conditional
         // secondary explosions keep their original damage paths and do not recurse.
-        private void ApplyDirectSkillDamage(EnemyController target, float damage, HealthEffectSource source, DirectSkillItemCast itemCast)
+        private bool ResolveSkillContact(EnemyController target, float damage, HealthEffectSource source, DirectSkillItemCast itemCast)
         {
             Vector3 position = target.transform.position;
             uint generation = target.SpawnGeneration;
@@ -54,13 +54,19 @@ namespace Necrocis
             var impact = itemCast.Fissure?.Prepare(target) ?? default;
             var wick = itemCast.Wick.Prepare(target);
             var hit = itemCast.ApplyDamage(target, impactDamage, source);
-            ApplyDirectSkillItemEffects(target, generation, impactDamage, position, hit, wick);
-            impact.Resolve(hit);
+            ApplyDirectSkillItemEffects(target, generation, impactDamage, position, hit, impact, wick);
+            // A class skill can have an innate contact effect (e.g. warrior E bleed)
+            // even when its damage was blocked. Only item procs require an unblocked hit.
+            return hit.HitAccepted && target != null && target.SpawnGeneration == generation && !target.IsDead;
         }
 
         internal void ApplyDirectSkillItemEffects(EnemyController target, uint generation, float damage, Vector3 position,
-            DamageResult hit, NerveWickHit wick)
+            DamageResult hit, FrozenFissureCast.Impact impact, NerveWickHit wick)
         {
+            if (!hit.IsUnblockedHit) return;
+            // 125 already evaluated the pre-hit statuses. Spend the captured slow before
+            // the current skill can renew that same 026 course or apply its own debuffs.
+            impact.Resolve(hit);
             if (this == null || !isActiveAndEnabled || playerController == null || playerController.IsDead) return;
             playerController.GetComponent<PlayerItemCombatEffects>()?.ApplyDirectSkillItemEffects(target, generation, damage, position, hit, wick);
         }

@@ -28,8 +28,6 @@ namespace Necrocis
             return ApplyOwned(enemy, token, definition.DurationSeconds, definition.IntervalSeconds, definition.TickDamage(damage));
         }
 
-        internal bool Owns(HealthEffectSource source) => acquisition != null && acquisition.Source == source;
-
         internal StatusItemAcquisition AcquisitionFor(string itemId)
         {
             var source = host.GetItemHealthEffectSource(itemId, kind == PeriodicStatus.Poison ? "poison" : "bleed");

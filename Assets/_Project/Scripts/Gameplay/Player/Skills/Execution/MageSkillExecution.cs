@@ -28,9 +28,7 @@ namespace Necrocis
                 {
                     float bonusDamage = UnityEngine.Random.Range(bonusMin, bonusMax + 0.001f);
                     float totalDamage = PlayerCombatCalculator.GetSkillDamage(baseDamage + bonusDamage, CurrentPlayerStats);
-                    uint generation=enemy.SpawnGeneration;
-                    ApplyDirectSkillDamage(enemy, totalDamage, source, itemCast);
-                    if(enemy==null || enemy.SpawnGeneration!=generation)return;
+                    if (!ResolveSkillContact(enemy, totalDamage, source, itemCast)) return;
                     EnemyStatusEffectController status = EnsureStatusController(enemy);
                     status?.ApplyStun(mageSkill1.stunDuration);
                 }, PlayerCombatCalculator.GetSkillDamage(baseDamage + bonusMax, CurrentPlayerStats));
@@ -99,8 +97,7 @@ namespace Necrocis
             Vector3 targetEffectPosition = GetTargetEffectPosition(target);
             float targetEffectScaleMultiplier = GetTargetEffectScaleMultiplier(target);
             float damage = PlayerCombatCalculator.GetSkillDamage(mageSkill2.baseDamage, CurrentPlayerStats);
-            ApplyDirectSkillDamage(target, damage, source, itemCast);
-            if(targetLife.IsCurrent)
+            if (ResolveSkillContact(target, damage, source, itemCast))
             {
                 EnemyStatusEffectController status = EnsureStatusController(target);
                 status?.ApplyDamageTakenIncrease(mageSkill2.damageTakenIncreaseRatio, mageSkill2.damageTakenIncreaseDuration);

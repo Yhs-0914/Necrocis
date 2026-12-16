@@ -806,11 +806,7 @@ namespace Necrocis
         internal void ApplyDirectSkillItemEffects(EnemyController target, uint generation, float damage, Vector3 position,
             DamageResult hit, NerveWickHit wick)
         {
-            Attack.Acid.Spawn(position);
-            bool startedPoison = Attack.Poison.Apply(target, generation, damage, hit);
-            Attack.Slow.Apply(target, generation, hit);
-            Attack.Bleed.Apply(target, generation, damage, hit);
-            wick.Resolve(hit, startedPoison);
+            Attack.ApplyCommonOnHitEffects(target, damage, position, generation, ItemHitOrigin.DirectAttack, hit, wick);
         }
         internal void ClearItemStatusesForRestore()
         {

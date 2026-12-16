@@ -294,7 +294,7 @@ namespace NecrocisEditor
         private static void CostAndIncomingHit()
         {
             Start(Heat,"imperfect_regeneration","severance_reflex","frenzy_hormone","hyperplasia_heart");
-            var t=Get<object>(effects,"timed");
+            double FrenzyRemaining() => inv.CaptureSavedItems().Single(s=>s.itemId=="frenzy_hormone").frenzyHormoneEffectRemaining;
             float hp=player.Stats.CurrentHealth,flat=effects.GetOutgoingBasicDamageFlatBonus();
             var tags=new List<bool>();
             void Observe(CharacterStats actor,CharacterHealthChangedEventArgs e)
@@ -309,13 +309,13 @@ namespace NecrocisEditor
                 Equal(hp-1,player.Stats.CurrentHealth,"burst with no nearby fixture still costs exactly 1");
                 Check(tags.SequenceEqual(new[]{true}),"HUD health event carries a cost tag");
                 Check(!inv.CaptureSavedItems().Single(s=>s.itemId=="imperfect_regeneration").imperfectRegenHealPending,"cost cannot queue on-hit regeneration");
-                Check(inv.CaptureSavedItems().Single(s=>s.itemId=="severance_reflex").severanceReflexSecondsRemaining==0 && !Get<bool>(t,"frenzyHormoneModifierApplied"),"cost cannot start either on-hit buff");
+                Check(inv.CaptureSavedItems().Single(s=>s.itemId=="severance_reflex").severanceReflexSecondsRemaining==0 && FrenzyRemaining()==0,"cost cannot start either on-hit buff");
                 Check(effects.GetOutgoingBasicDamageFlatBonus()>flat,"missing-health passive sees lower HP");
                 var e=Side(1.5f);
                 var hit=player.TryTakeDamage(new EnemyDamageRequest(1,e));
                 Check(hit.HpApplied==1 && tags.SequenceEqual(new[]{true,false}),"real enemy hit remains independently tagged");
                 Check(inv.CaptureSavedItems().Single(s=>s.itemId=="imperfect_regeneration").imperfectRegenHealPending && inv.CaptureSavedItems().Single(s=>s.itemId=="severance_reflex").severanceReflexSecondsRemaining>0 &&
-                    Get<bool>(t,"frenzyHormoneModifierApplied"),"real attack activates the three on-hit items");
+                    FrenzyRemaining()>0,"real attack activates the three on-hit items");
             }
             finally{player.Stats.HealthChanged-=Observe;}
         }

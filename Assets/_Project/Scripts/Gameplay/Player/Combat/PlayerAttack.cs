@@ -65,7 +65,7 @@ namespace Necrocis
         private Material beamMaterial;
         private bool beamTextureLoadAttempted;
         private uint volleyReservationVersion;
-        private System.Func<uint, bool> explosionVolleyIsCurrent;
+        private System.Func<uint, bool> volleyIsCurrent;
 
         internal void CancelReservedVolleys()
         {
@@ -293,19 +293,12 @@ namespace Necrocis
                 float appliedDamage = itemHit.Damage;
                 var hitLife = new EnemyHitLife(enemy);
                 Vector3 hitPosition = enemy.transform.position;
-                var clot = itemEffects?.PrepareClotDisruptorHit(enemy) ?? default;
-                var wick = itemEffects?.PrepareNerveWickHit(enemy) ?? default;
-                var coagulum = extendedBleed ? default : coagulumCast.Prepare(enemy);
+                var resolution = new BasicHitResolution(itemEffects, hitLife, true, extendedBleed ? default : coagulumCast);
                 var directHit = enemy.TakeItemHit(itemHit, source);
-                clot.Resolve(directHit);
-                if (!IsCurrentVolley(volley)) return;
-                extendedBleed |= coagulum.TryResolve(directHit);
-                if (!IsCurrentVolley(volley)) return;
                 if (directHit.IsUnblockedHit) canSwitchTarget = false;
-                itemEffects?.TryApplyPostDamageExecutionInstinct(enemy, appliedDamage, directHit, hitLife.Generation);
-                itemEffects?.ApplyCommonOnHitEffects(enemy, appliedDamage, hitPosition, hitLife.Generation, directHit: directHit, wick: wick);
-                if (!IsCurrentVolley(volley)) return;
-                itemEffects?.NotifyDirectBasicHit(enemy, hitLife.Generation, directHit);
+                if (!resolution.Resolve(directHit, appliedDamage, hitPosition, ItemHitOrigin.DirectAttack,
+                        volleyIsCurrent ??= IsCurrentVolley, volley, out bool extended)) return;
+                extendedBleed |= extended;
             }
         }
 
@@ -696,15 +689,11 @@ namespace Necrocis
                 float appliedDamage = itemHit.Damage;
                 var hitLife = new EnemyHitLife(enemy);
                 Vector3 hitPosition = enemy.transform.position;
-                var clot = !auxiliary ? itemEffects?.PrepareClotDisruptorHit(enemy) ?? default : default;
-                var wick = !auxiliary ? itemEffects?.PrepareNerveWickHit(enemy) ?? default : default;
+                var resolution = new BasicHitResolution(itemEffects, hitLife, !auxiliary);
                 var directHit = enemy.TakeItemHit(itemHit, source);
                 if (directHit.IsUnblockedHit) canSwitchTarget = false;
-                if (!IsCurrentVolley(volley)) return;
-                clot.Resolve(directHit);
-                if (!IsCurrentVolley(volley)) return;
-                itemEffects?.TryApplyPostDamageExecutionInstinct(enemy, appliedDamage, directHit, hitLife.Generation);
-                itemEffects?.ApplyCommonOnHitEffects(enemy, appliedDamage, hitPosition, hitLife.Generation, directHit: directHit, wick: wick);
+                if (!resolution.Resolve(directHit, appliedDamage, hitPosition, ItemHitOrigin.DirectAttack,
+                        volleyIsCurrent ??= IsCurrentVolley, volley, out _)) return;
                 if (HasItemEffects)
                 {
                     if (profile.SplitProfile.Enabled && !splitTriggered)
@@ -714,10 +703,9 @@ namespace Necrocis
                     }
                     if (explosion.Enabled && directHit.HitAccepted)
                         ItemExplosion.Apply(explosion, hitPosition, enemy, damage.Value, rangedTargetMask, itemEffects,
-                            explosionVolleyIsCurrent ??= IsCurrentVolley, volley);
+                            volleyIsCurrent ??= IsCurrentVolley, volley);
                 }
                 if (!IsCurrentVolley(volley)) return;
-                if (!auxiliary) itemEffects?.NotifyDirectBasicHit(enemy, hitLife.Generation, directHit);
             }
         }
 

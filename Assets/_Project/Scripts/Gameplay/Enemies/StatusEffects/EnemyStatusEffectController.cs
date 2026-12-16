@@ -28,8 +28,7 @@ namespace Necrocis
         {
             resumeWaitersReserved = false;
             ResetSlowClock();
-            ResetDot(poison);
-            ResetDot(bleed);
+            ResetDots();
             stunEndTime = 0f;
             vulnerabilityEndTime = 0f;
             damageTakenIncreaseRatio = 0f;

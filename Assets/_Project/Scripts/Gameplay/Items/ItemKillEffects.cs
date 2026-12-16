@@ -31,28 +31,22 @@ namespace Necrocis
         private readonly BloodContractRuntime blood;
         private readonly ItemKillEffectState state;
         internal ItemKillEffects(IItemKillActions actions, BloodContractRuntime blood, ItemKillEffectState state) { this.actions=actions; this.blood=blood; this.state=state; }
-        private bool processingKillEffects;
         internal void NotifyDefeated(EnemyController enemy, bool allowHostSpawn = true, EnemyLogicalLife dualStatusLife = null)
         {
             Vector3? origin = enemy != null ? enemy.transform.position : (Vector3?)null;
-            bool nestedKill = processingKillEffects;
-            processingKillEffects = true;
-            try
-            {
-                // The contract counts both the primary defeat and any resulting item kills.
-                if (actions.CanGrowBloodContract && blood.RecordKill(actions.BloodContractPeriod, actions.BloodContractMaximum))
-                    actions.GrantBloodContractHealth(actions.BloodContractGain);
-                // A due infection tick can settle inside another status application.
-                if (nestedKill && !actions.InfectionDots.Owns(EnemyDefeatBindings.PlayerKillSource)) return;
-                if (dualStatusLife != null && actions.IsActiveAndEnabled && actions.HasItem(PlayerItemIds.SerumLeechId))
-                    state.serumLeech.RecordKill(dualStatusLife, actions, Time.timeAsDouble);
-                if (enemy != null && enemy.DefeatStatus.ColdBloomOrigin is Vector3 bloomOrigin
-                    && actions.IsActiveAndEnabled && actions.Recipient != null && !actions.Recipient.IsDead
-                    && actions.HasItem(PlayerItemIds.ColdBloomId))
-                    state.coldBloom.TrySpread(bloomOrigin, Time.timeAsDouble);
-                HandleDefeated(enemy, origin, allowHostSpawn);
-            }
-            finally { processingKillEffects = nestedKill; }
+            var status = enemy != null ? enemy.DefeatStatus : default;
+            // Decide credit from the lethal hit, not the depth of the call stack. A delayed
+            // 078 tick can settle inside a different hit and must keep its own full credit.
+            if (actions.CanGrowBloodContract && blood.RecordKill(actions.BloodContractPeriod, actions.BloodContractMaximum))
+                actions.GrantBloodContractHealth(actions.BloodContractGain);
+            if (status.ContractOnly) return;
+            if (dualStatusLife != null && actions.IsActiveAndEnabled && actions.HasItem(PlayerItemIds.SerumLeechId))
+                state.serumLeech.RecordKill(dualStatusLife, actions, Time.timeAsDouble);
+            if (status.ColdBloomOrigin is Vector3 bloomOrigin
+                && actions.IsActiveAndEnabled && actions.Recipient != null && !actions.Recipient.IsDead
+                && actions.HasItem(PlayerItemIds.ColdBloomId))
+                state.coldBloom.TrySpread(bloomOrigin, Time.timeAsDouble);
+            HandleDefeated(enemy, origin, allowHostSpawn);
         }
 
         private void HandleDefeated(EnemyController enemy, Vector3? origin, bool allowHostSpawn)
@@ -116,7 +110,9 @@ namespace Necrocis
                         Vector3 delta = candidate.enemy.transform.position - previousPosition;
                         delta.y = 0f;
                         float distanceSqr = delta.sqrMagnitude;
-                        if (distanceSqr > radius * radius || distanceSqr >= bestDistanceSqr) continue;
+                        if (distanceSqr > radius * radius || distanceSqr > bestDistanceSqr) continue;
+                        if (distanceSqr == bestDistanceSqr && closestIndex >= 0 &&
+                            EnemyHitLife.Identity(candidate.enemy) >= EnemyHitLife.Identity(state.electricChainCandidates[closestIndex].enemy)) continue;
                         bestDistanceSqr = distanceSqr;
                         closestIndex = i;
                     }
@@ -136,7 +132,7 @@ namespace Necrocis
                     hitCount++;
                     if (lifetimeVersion != state.electricChainLifetimeVersion || !actions.IsActiveAndEnabled || !actions.HasItem(PlayerItemIds.ElectricNeuralNetworkId)) break;
                     if (!IsElectricChainCandidateCurrent(targetSnapshot)) continue;
-                    target.TakeDamageWithCustomImpact(damage, source);
+                    target.TakeKillChainDamage(damage, source, customImpact: true);
                     previousPosition = targetPosition;
                     previousContact = contact;
                 }
@@ -232,7 +228,7 @@ namespace Necrocis
                         || enemy == null || enemy.IsDead || !EnemyReceivingShape.IntersectsSphere(enemy, center, radius)
                         || !seen.Add(enemy))
                         continue;
-                    enemy.TakeDamage(damage, source);
+                    enemy.TakeKillChainDamage(damage, source, customImpact: false);
                 }
             }
             actions.SpawnParasiticBombVisual(center, radius);

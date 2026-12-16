@@ -25,6 +25,19 @@ namespace Necrocis
                 End = end;
             }
 
+            // Equal strength and expiry: spend a non-spreading copy before a slow
+            // that can still trigger 130. Then use the same source in either application order.
+            internal bool Outranks(SlowCourse other)
+            {
+                if (Ratio != other.Ratio) return Ratio > other.Ratio;
+                if (End != other.End) return End > other.End;
+                bool propagated = Owner?.IsPropagatedSlow == true;
+                if (propagated != (other.Owner?.IsPropagatedSlow == true)) return propagated;
+                if ((Owner == null) != (other.Owner == null)) return Owner == null;
+                return string.CompareOrdinal(External?.EffectId ?? Owner?.Source.EffectId,
+                    other.External?.EffectId ?? other.Owner?.Source.EffectId) < 0;
+            }
+
             internal bool AliveAt(double now) => Owner?.Retired != true && End > now + SlowClockTolerance;
             internal SlowCourse WithEnd(double end) => new SlowCourse(Owner, External, Ratio, end);
         }
@@ -69,8 +82,7 @@ namespace Necrocis
             foreach (var course in slows)
             {
                 if (!course.AliveAt(now)) continue;
-                if (!strongest.HasValue || course.Ratio > strongest.Value.Ratio
-                    || (course.Ratio == strongest.Value.Ratio && course.End > strongest.Value.End))
+                if (!strongest.HasValue || course.Outranks(strongest.Value))
                     strongest = course;
             }
             return strongest;

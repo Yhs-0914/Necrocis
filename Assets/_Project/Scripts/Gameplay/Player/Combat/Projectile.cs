@@ -45,7 +45,7 @@ namespace Necrocis
         private PiercingProjectileProfile piercingProfile = PiercingProjectileProfile.None;
         private SplitAttackProfile splitProfile;
         private ExplosionAttackProfile explosionProfile;
-        private System.Func<uint, bool> explosionFlightIsCurrent;
+        private System.Func<uint, bool> flightIsCurrent;
         private bool resolvingHit;
         private uint resolvingHitGeneration;
         private int currentHitCount;
@@ -388,8 +388,7 @@ namespace Necrocis
             var hitLife = new EnemyHitLife(enemy);
             Vector3 explosionCenter = enemy.transform.position;
             Vector3 itemImpactPosition = new Vector3(transform.position.x, enemy.transform.position.y, transform.position.z);
-            var clot = isDirectBasicShot ? effects?.PrepareClotDisruptorHit(enemy) ?? default : default;
-            var wick = isDirectBasicShot ? effects?.PrepareNerveWickHit(enemy) ?? default : default;
+            var resolution = new BasicHitResolution(effects, hitLife, isDirectBasicShot);
             try
             {
                 bool basicShot = spawnKind == SpawnKind.Normal;
@@ -401,14 +400,10 @@ namespace Necrocis
 
                 if (effects != null && effects.IsAvailable)
                 {
-                    clot.Resolve(directHit);
-                    if (!IsCurrentFlight(generation)) return HitResult.Terminated;
-                    effects.TryApplyPostDamageExecutionInstinct(enemy, appliedDamage, directHit, hitLife.Generation);
-                    if (!IsCurrentFlight(generation)) return HitResult.Terminated;
                     ItemHitOrigin origin = spawnKind == SpawnKind.SplitChild ? ItemHitOrigin.SplitProjectile
                         : spawnKind == SpawnKind.VoidCellChild ? ItemHitOrigin.VoidProjectile : ItemHitOrigin.DirectAttack;
-                    effects.ApplyCommonOnHitEffects(enemy, appliedDamage, itemImpactPosition, hitLife.Generation, origin, directHit, wick);
-                    if (!IsCurrentFlight(generation)) return HitResult.Terminated;
+                    if (!resolution.Resolve(directHit, appliedDamage, itemImpactPosition, origin,
+                            flightIsCurrent ??= IsCurrentFlight, generation, out _)) return HitResult.Terminated;
 
                     if (emitSplit)
                     {
@@ -419,11 +414,9 @@ namespace Necrocis
                     if (explosionProfile.Enabled && directHit.HitAccepted)
                     {
                         ItemExplosion.Apply(explosionProfile, explosionCenter, enemy, sourceDamage, targetMask, effects,
-                            explosionFlightIsCurrent ??= IsCurrentFlight, generation, propAttackToken);
+                            flightIsCurrent ??= IsCurrentFlight, generation, propAttackToken);
                         if (!IsCurrentFlight(generation)) return HitResult.Terminated;
                     }
-                    if (isDirectBasicShot) effects.NotifyDirectBasicHit(enemy, hitLife.Generation, directHit);
-                    if (!IsCurrentFlight(generation)) return HitResult.Terminated;
                 }
 
                 return terminates ? HitResult.Terminated : HitResult.Continued;

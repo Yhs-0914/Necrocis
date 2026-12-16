@@ -785,11 +785,13 @@ namespace Necrocis
 
         internal void OnNonlethalDamageTaken()
         {
-            if (ownership.hasFrenzyHormoneItem) ApplyFrenzyHormoneBuff();
-            if (ownership.hasSeveranceReflexItem)
-                severance.OnHit(Time.timeAsDouble, settings.severanceReflexDuration, host.LastActiveChannelPulse);
+            // Publish both timers before 090 can raise a synchronous stat-change or save callback.
+            double now = Time.timeAsDouble;
             if (ownership.hasImperfectRegenItem)
-                imperfectRegen.OnHit(Time.timeAsDouble, settings.imperfectRegenDelay);
+                imperfectRegen.OnHit(now, settings.imperfectRegenDelay);
+            if (ownership.hasSeveranceReflexItem)
+                severance.OnHit(now, settings.severanceReflexDuration, host.LastActiveChannelPulse);
+            if (ownership.hasFrenzyHormoneItem) ApplyFrenzyHormoneBuff();
         }
 
         public void UpdateImperfectRegenState()

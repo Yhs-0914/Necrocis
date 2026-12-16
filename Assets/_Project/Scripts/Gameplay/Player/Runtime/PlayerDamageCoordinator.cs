@@ -66,9 +66,10 @@ namespace Necrocis
             effects?.SyncCombatRecovery(); // Settle due combat healing against the pre-hit HP.
             EnemyController attacker = request.Source;
             Vector3 sourcePosition = attacker != null ? attacker.transform.position : transform.position - Vector3.forward;
+            // Freeze 071 before defense callbacks. 070, shields and 063 resolve once in that order.
+            ItemDamageReflection reflection = effects != null ? effects.CaptureDamageReflection() : default;
             float amount = effects != null ? effects.ProcessIncomingDamage(request.Amount) : request.Amount;
             if (amount <= 0f) return new DamageResult(true, 0f, DamageBlockReason.Absorbed);
-            ItemDamageReflection reflection = effects != null ? effects.CaptureDamageReflection() : default;
             DamageResult result = ApplyFinalDamage(amount, request.EffectSource, sourcePosition, true);
             // Use committed loss, not pending fractional damage or HP changed by later callbacks.
             // Resolve the request again: callbacks may have recycled the attacker into a new life.

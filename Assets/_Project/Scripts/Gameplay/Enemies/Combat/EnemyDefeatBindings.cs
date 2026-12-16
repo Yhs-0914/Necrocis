@@ -6,11 +6,13 @@ namespace Necrocis
     {
         internal readonly EnemyLogicalLife DualStatusLife;
         internal readonly Vector3? ColdBloomOrigin;
+        internal readonly bool ContractOnly;
 
-        internal EnemyDefeatStatus(EnemyLogicalLife dualStatusLife, Vector3? coldBloomOrigin)
+        internal EnemyDefeatStatus(EnemyLogicalLife dualStatusLife, Vector3? coldBloomOrigin, bool contractOnly = false)
         {
             DualStatusLife = dualStatusLife;
             ColdBloomOrigin = coldBloomOrigin;
+            ContractOnly = contractOnly;
         }
     }
 

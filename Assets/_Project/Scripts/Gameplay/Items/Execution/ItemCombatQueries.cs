@@ -48,7 +48,8 @@ namespace Necrocis
                 Vector3 toEnemy = enemy.transform.position - center;
                 toEnemy.y = 0f;
                 float distanceSqr = toEnemy.sqrMagnitude;
-                if (distanceSqr > radiusSqr || distanceSqr >= bestDistanceSqr)
+                if (distanceSqr > radiusSqr || distanceSqr > bestDistanceSqr ||
+                    (distanceSqr == bestDistanceSqr && bestEnemy != null && EnemyHitLife.Identity(enemy) >= EnemyHitLife.Identity(bestEnemy)))
                 {
                     continue;
                 }

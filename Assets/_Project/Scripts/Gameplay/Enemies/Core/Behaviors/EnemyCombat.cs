@@ -248,8 +248,9 @@ namespace Necrocis
         public void TakeDamage(float damage, HealthEffectSource source) => TryTakeDamage(damage, source);
         public DamageResult TryTakeDamage(float damage, HealthEffectSource source) => ApplyIncomingDamage(damage, true, source);
 
-        internal DamageResult TakeDamageWithCustomImpact(float damage, HealthEffectSource source)
-            => ApplyIncomingDamage(damage, true, source, customImpact: true);
+        // Secondary kills from 077/089 count for 063 only, even outside a nested callback.
+        internal DamageResult TakeKillChainDamage(float damage, HealthEffectSource source, bool customImpact)
+            => ApplyIncomingDamage(damage, true, source, customImpact: customImpact, contractOnly: true);
 
         internal DamageResult TryTakePeriodicDamage(float damage, HealthEffectSource source, PeriodicStatus kind, bool customImpact = false)
             => ApplyIncomingDamage(damage, true, source, customImpact: customImpact, periodicHit: kind);
@@ -262,7 +263,7 @@ namespace Necrocis
 
         private DamageResult ApplyIncomingDamage(float damage, bool fromPlayer, HealthEffectSource source,
             bool allowHostSpawn = true, bool bodyFlashOnly = false, ItemTargetHit itemHit = default,
-            bool customImpact = false, PeriodicStatus? periodicHit = null)
+            bool customImpact = false, PeriodicStatus? periodicHit = null, bool contractOnly = false)
         {
             if (IsDead || IsRetiringLifetime || stats == null || damage <= 0f) return DamageResult.Invalid;
             uint expectedGeneration = SpawnGeneration;
@@ -288,7 +289,7 @@ namespace Necrocis
             float previousHealth = stats.CurrentHealth;
             // Capture the lethal hit's statuses before HP listeners can clear or add courses.
             EnemyDefeatStatus defeatStatus = fromPlayer && preview.WholeUnits >= previousHealth
-                ? CaptureDefeatStatus(periodicHit) : default;
+                ? CaptureDefeatStatus(periodicHit, contractOnly) : default;
             if (!stats.TryApplyDamageWithEffect(preview, out float appliedDamage, itemHit)) return DamageResult.Invalid;
             if (SpawnGeneration != expectedGeneration || !gameObject.activeInHierarchy)
                 return new DamageResult(true, appliedDamage);
@@ -331,7 +332,8 @@ namespace Necrocis
                 if (defeatEventRaised) return new DamageResult(true, appliedDamage, died: true);
                 suppressKillCredit = !fromPlayer && !hitByPlayer;
                 if (!IsBossEncounter) AudioManager.Instance?.PlaySFX("EnemyDeath");
-                if (!suppressKillCredit)
+                // Tagged environmental kills retain their existing XP/drop policy only.
+                if (fromPlayer)
                 {
                     // Scope the snapshot to this notification, including nested defeats on recycled components.
                     var previous = DefeatStatus;
@@ -347,8 +349,9 @@ namespace Necrocis
             return new DamageResult(true, appliedDamage, died: defeated);
         }
 
-        private EnemyDefeatStatus CaptureDefeatStatus(PeriodicStatus? periodicHit)
+        private EnemyDefeatStatus CaptureDefeatStatus(PeriodicStatus? periodicHit, bool contractOnly)
         {
+            if (contractOnly) return new EnemyDefeatStatus(null, null, contractOnly: true);
             var status = statusEffectController;
             if (status == null) return default;
             var dualStatusLife = status.HasPoisonAndBleedForHit(periodicHit) ? LogicalLife : null;

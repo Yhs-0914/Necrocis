@@ -187,13 +187,13 @@ namespace NecrocisEditor
             marked.Stats.SetCurrentHealth(2);
             marked.TakeDamage(1);
             marked.TakeFloodDamage(2);
-            Progress(1, 0, "marked enemy killed by flood receives game kill credit");
+            Progress(0, 0, "a tagged enemy finished by the environment gives no 063 credit");
             marked.TakeDamage(20);
-            Progress(1, 0, "corpse cannot be counted again");
+            Progress(0, 0, "corpse cannot be counted again");
             var companion = EnemyAt();
             companion.Stats.SetCurrentHealth(1);
             companion.TakeCompanionDamage(2, HealthEffectSource.Legacy);
-            Progress(2, 0, "companion shared credit");
+            Progress(1, 0, "companion shared credit");
             foreach (string proc in new[] { "parasitic_bomb", "electric_neural_network" })
             {
                 Start(12, 4, Contract);

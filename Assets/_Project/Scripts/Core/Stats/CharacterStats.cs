@@ -259,13 +259,34 @@ namespace Necrocis
             return snapshot;
         }
 
+        // Floating point addition and multiplication are not associative. Keep the
+        // numeric fold canonical without sorting inventory, changing source identity,
+        // or allocating scratch arrays on each combat stat query.
+        private sealed class ModifierOrder : IComparer<CharacterStatModifier>
+        {
+            internal static readonly ModifierOrder Instance = new ModifierOrder();
+            public int Compare(CharacterStatModifier a, CharacterStatModifier b)
+            {
+                int type = ((int)a.StatType).CompareTo((int)b.StatType);
+                if (type != 0) return type;
+                int mode = ((int)a.Mode).CompareTo((int)b.Mode);
+                return mode != 0 ? mode : a.Value.CompareTo(b.Value);
+            }
+        }
+
+        private void InsertModifier(CharacterStatModifier modifier)
+        {
+            int index = modifiers.BinarySearch(modifier, ModifierOrder.Instance);
+            modifiers.Insert(index < 0 ? ~index : index, modifier);
+        }
+
         // 모디파이어 추가 → 전체 재계산 → HP 클램핑
         public void AddModifier(CharacterStatModifier modifier)
         {
             float previousCurrentHealth = currentHealth;
             float previousMaxHealth = MaxHealth;
 
-            modifiers.Add(modifier);
+            InsertModifier(modifier);
             RecalculateAllStats();
             ClampHealthAfterStatRefresh(previousCurrentHealth, previousMaxHealth);
         }
@@ -284,8 +305,8 @@ namespace Necrocis
         {
             float previousHealth = currentHealth;
             float previousMax = MaxHealth;
-            modifiers.Add(first);
-            modifiers.Add(second);
+            InsertModifier(first);
+            InsertModifier(second);
             RecalculateAllStats(clampHealthBeforeEvents: true);
             NotifyHealthChanged(previousHealth, previousMax, false);
         }
@@ -304,7 +325,7 @@ namespace Necrocis
                 modifiers.RemoveAt(i);
                 changed = true;
             }
-            if (value != 0f) modifiers.Add(new CharacterStatModifier(type, value, mode, source));
+            if (value != 0f) InsertModifier(new CharacterStatModifier(type, value, mode, source));
             else if (!changed) return;
             RecalculateAllStats();
             ClampHealthAfterStatRefresh(oldHealth, oldMax);
@@ -440,7 +461,7 @@ namespace Necrocis
         {
             if (gain <= 0f || IsDead) return 0f;
             float previousHealth = currentHealth, previousMaximum = MaxHealth;
-            modifiers.Add(new CharacterStatModifier(CharacterStatType.MaxHealth, gain, CharacterStatModifierMode.FlatAfterMinimum, modifierSource));
+            InsertModifier(new CharacterStatModifier(CharacterStatType.MaxHealth, gain, CharacterStatModifierMode.FlatAfterMinimum, modifierSource));
             var changes = CalculateStatChanges();
             float applied = ApplyHealing(Mathf.Max(0f, MaxHealth - previousMaximum), healingSource);
             PublishStatChanges(changes);

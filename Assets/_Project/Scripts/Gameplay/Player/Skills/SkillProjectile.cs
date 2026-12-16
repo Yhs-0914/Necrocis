@@ -253,21 +253,20 @@ namespace Necrocis
                 var wick = itemCast.Wick.Prepare(enemy);
                 var directHit = itemCast.ApplyDamage(enemy, impactDamage, damageSource);
                 if (!IsCurrentFlight(generation)) return HitResult.Terminated;
-                skillOwner?.ApplyDirectSkillItemEffects(enemy, hitLife.Generation, impactDamage, directHitPosition, directHit, wick);
+                skillOwner?.ApplyDirectSkillItemEffects(enemy, hitLife.Generation, impactDamage, directHitPosition, directHit, impact, wick);
                 if (!IsCurrentFlight(generation)) return HitResult.Terminated;
                 onDirectPlayerHit?.Invoke(enemy, hitLife.Generation, impactDamage, directHitPosition, directHit);
                 if (!IsCurrentFlight(generation)) return HitResult.Terminated;
-                impact.Resolve(directHit);
+                bool canDebuff = directHit.HitAccepted && hitLife.IsCurrent && !enemy.IsDead;
+                EnemyStatusEffectController status = canDebuff ? EnsureStatusController(enemy) : null;
                 if (!IsCurrentFlight(generation)) return HitResult.Terminated;
-                EnemyStatusEffectController status = hitLife.IsCurrent ? EnsureStatusController(enemy) : null;
-                if (!IsCurrentFlight(generation)) return HitResult.Terminated;
-                if (hitLife.IsCurrent && debuff.applyStun)
+                if (canDebuff && hitLife.IsCurrent && !enemy.IsDead && debuff.applyStun)
                 {
                     status?.ApplyStun(debuff.stunDuration);
                     if (!IsCurrentFlight(generation)) return HitResult.Terminated;
                 }
 
-                if (hitLife.IsCurrent && debuff.applyPoison)
+                if (canDebuff && hitLife.IsCurrent && !enemy.IsDead && debuff.applyPoison)
                 {
                     bool startedPoison = status?.ApplyPoisonCourse(debuff.poisonDuration, debuff.poisonTickInterval,
                         debuff.poisonTickDamage, damageSource.WithEffect("poison")) == true;
@@ -275,13 +274,13 @@ namespace Necrocis
                     if (!IsCurrentFlight(generation)) return HitResult.Terminated;
                 }
 
-                if (hitLife.IsCurrent && debuff.applyDamageTakenIncrease)
+                if (canDebuff && hitLife.IsCurrent && !enemy.IsDead && debuff.applyDamageTakenIncrease)
                 {
                     status?.ApplyDamageTakenIncrease(debuff.damageTakenIncreaseRatio, debuff.damageTakenIncreaseDuration);
                     if (!IsCurrentFlight(generation)) return HitResult.Terminated;
                 }
 
-                if (allowCallback && hitLife.HasNotRespawned) onEnemyHit?.Invoke(enemy, transform.position);
+                if (directHit.HitAccepted && allowCallback && hitLife.HasNotRespawned) onEnemyHit?.Invoke(enemy, transform.position);
                 if (!IsCurrentFlight(generation)) return HitResult.Terminated;
                 SpawnHitEffect(transform.position);
                 if (!IsCurrentFlight(generation)) return HitResult.Terminated;

@@ -50,8 +50,7 @@ namespace Necrocis
             foreach (var course in poison.Courses)
                 if (course.Valid && course.Owner?.InfectionCysts == true && course.HasScheduledTick)
                     ShowCysts(course, null);
-            StartDotClock(poison);
-            StartDotClock(bleed);
+            StartDotClock();
             StartSlowClock();
         }
     }

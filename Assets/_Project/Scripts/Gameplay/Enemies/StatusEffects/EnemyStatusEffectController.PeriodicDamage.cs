@@ -91,9 +91,15 @@ namespace Necrocis
         private sealed class DotState
         {
             public readonly List<PeriodicDamageCourse> Courses = new List<PeriodicDamageCourse>();
-            public Coroutine Clock;
-            public bool Processing;
-            public uint Epoch;
+
+            internal PeriodicDamageCourse NextDue(double now)
+            {
+                PeriodicDamageCourse next = null;
+                foreach (var course in Courses)
+                    if (course.Valid && course.HasScheduledTick && course.Next <= now + PeriodicDamageCourse.DeadlineTolerance
+                        && (next == null || Earlier(course, next))) next = course;
+                return next;
+            }
 
             public bool HasActive(bool includeCysts = true)
             {
@@ -117,6 +123,21 @@ namespace Necrocis
             }
         }
 
+        // One enemy clock merges both timelines. Within a tied deadline, native skill
+        // damage precedes item damage. Source identity breaks equal-strength ties.
+        private Coroutine dotClock;
+        private bool processingDots;
+        private uint dotEpoch;
+        private bool HasCourses => poison.Courses.Count != 0 || bleed.Courses.Count != 0;
+
+        private static bool Earlier(PeriodicDamageCourse a, PeriodicDamageCourse b)
+        {
+            if (a.Next != b.Next) return a.Next < b.Next;
+            if ((a.Owner == null) != (b.Owner == null)) return a.Owner == null;
+            if (a.NextTickDamage != b.NextTickDamage) return a.NextTickDamage > b.NextTickDamage;
+            return string.CompareOrdinal(a.Source.EffectId, b.Source.EffectId) < 0;
+        }
+
         private readonly DotState poison = new DotState();
         private readonly DotState bleed = new DotState();
 
@@ -138,7 +159,7 @@ namespace Necrocis
             {
                 if (!course.Valid || !course.IsActiveAt(now) || course.HasAddedTick) continue;
                 double rate = course.Damage / course.Interval;
-                if (strongest == null || rate > bestRate || (rate == bestRate && course.Next < strongest.Next))
+                if (strongest == null || rate > bestRate || (rate == bestRate && Earlier(course, strongest)))
                 {
                     strongest = course;
                     bestRate = rate;
@@ -164,7 +185,7 @@ namespace Necrocis
                 if (!course.Valid || !course.HasBaseTick || course.End <= now
                     || course.Next <= now + PeriodicDamageCourse.DeadlineTolerance) continue;
                 if (strongest == null || course.NextTickDamage > strongest.NextTickDamage
-                    || (course.NextTickDamage == strongest.NextTickDamage && course.Next < strongest.Next))
+                    || (course.NextTickDamage == strongest.NextTickDamage && Earlier(course, strongest)))
                     strongest = course;
             }
             return strongest;
@@ -211,10 +232,10 @@ namespace Necrocis
                 || !double.IsFinite(interval) || !float.IsFinite(damage) || enemy == null || enemy.IsDead) return false;
             interval = Math.Max(.05d, interval);
             double now = Time.timeAsDouble;
-            uint generation = enemy.SpawnGeneration, epoch = state.Epoch;
+            uint generation = enemy.SpawnGeneration, epoch = dotEpoch;
             // Settle all due periods, including the exact deadline, at their previous strength.
-            if (!resumeWaitersReserved) AdvanceDot(state, now);
-            if (enemy == null || enemy.IsDead || enemy.SpawnGeneration != generation || state.Epoch != epoch || owner?.Retired == true) return false;
+            if (!resumeWaitersReserved) AdvanceDots(now);
+            if (enemy == null || enemy.IsDead || enemy.SpawnGeneration != generation || dotEpoch != epoch || owner?.Retired == true) return false;
             bool wasActive = state.HasActive();
             var course = state.Find(source);
             if (course != null && now >= course.End && !course.HasScheduledTick)
@@ -232,7 +253,7 @@ namespace Necrocis
             }
             else course.Renew(now, duration, interval, damage);
             if (owner?.InfectionCysts == true) ShowCysts(course, origin);
-            StartDotClock(state);
+            StartDotClock();
             RefreshStatusVisuals();
             return !wasActive && state.HasActive();
         }
@@ -243,66 +264,75 @@ namespace Necrocis
             cysts.Show(course, origin);
         }
 
-        private void StartDotClock(DotState state)
+        private void StartDotClock()
         {
-            if (state.Clock == null && state.Courses.Count != 0 && !resumeWaitersReserved && isActiveAndEnabled)
-                state.Clock = StartCoroutine(RunDotClock(state, state.Epoch));
+            if (dotClock == null && HasCourses && !resumeWaitersReserved && isActiveAndEnabled)
+                dotClock = StartCoroutine(RunDotClock(dotEpoch));
         }
 
-        private IEnumerator RunDotClock(DotState state, uint epoch)
+        private IEnumerator RunDotClock(uint epoch)
         {
-            while (epoch == state.Epoch && state.Courses.Count != 0)
+            while (epoch == dotEpoch && HasCourses)
             {
                 yield return null;
-                if (epoch == state.Epoch && Time.timeScale > 0f) AdvanceDot(state, Time.timeAsDouble);
+                if (epoch == dotEpoch) AdvanceDots(Time.timeAsDouble);
             }
-            if (epoch == state.Epoch) state.Clock = null;
+            if (epoch == dotEpoch) dotClock = null;
         }
 
-        private void AdvanceDot(DotState state, double now)
+        private void AdvanceDots(double now)
         {
-            if (state.Processing || state.Courses.Count == 0 || Time.timeScale <= 0f || resumeWaitersReserved) return;
+            if (processingDots || !HasCourses || Time.timeScale <= 0f || resumeWaitersReserved) return;
             if (enemy == null || enemy.IsDead)
             {
-                ResetDot(state);
+                ResetDots();
                 RefreshStatusVisuals();
                 return;
             }
-            uint epoch = state.Epoch, generation = enemy.SpawnGeneration;
-            state.Processing = true;
+            uint epoch = dotEpoch, generation = enemy.SpawnGeneration;
+            processingDots = true;
             try
             {
                 while (true)
                 {
-                    PeriodicDamageCourse due = null;
-                    foreach (var course in state.Courses)
-                        if (course.Valid && course.Next <= now + PeriodicDamageCourse.DeadlineTolerance && course.HasScheduledTick && (due == null || course.Next < due.Next))
-                            due = course;
-                    if (due == null) break;
+                    var venom = poison.NextDue(now);
+                    var wound = bleed.NextDue(now);
+                    if (venom == null && wound == null) break;
+                    // An exact tie follows the same poison-before-bleed rule as a direct hit.
+                    bool bleeding = venom == null || (wound != null && wound.Next < venom.Next);
+                    var due = bleeding ? wound : venom;
                     bool cystTick = due.Owner?.InfectionCysts == true;
                     if (cystTick) cysts?.Rupture(due);
                     float amount = due.ClaimTick();
                     var hit = enemy.TryTakePeriodicDamage(amount, due.Source,
-                        state == bleed ? PeriodicStatus.Bleed : PeriodicStatus.Poison, customImpact: cystTick);
-                    if (enemy == null || enemy.SpawnGeneration != generation || epoch != state.Epoch || enemy.IsDead) return;
+                        bleeding ? PeriodicStatus.Bleed : PeriodicStatus.Poison, customImpact: cystTick);
+                    if (enemy == null || enemy.SpawnGeneration != generation || epoch != dotEpoch || enemy.IsDead) return;
                     if (hit.HitAccepted && hit.HpBlock == DamageBlockReason.None && due.Valid)
                     {
-                        if (state == bleed) statusVisualOverlay?.PulseBleed();
+                        if (bleeding) statusVisualOverlay?.PulseBleed();
                         else if (!cystTick) statusVisualOverlay?.PulsePoison();
                     }
                     if (Time.timeScale <= 0f) return;
                 }
-                for (int i = state.Courses.Count - 1; i >= 0; i--)
-                {
-                    var course = state.Courses[i];
-                    if (course.Valid && course.IsActiveAt(now)) continue;
-                    state.Courses.RemoveAt(i);
-                    if (course.Owner?.InfectionCysts == true) cysts?.Hide(course);
-                    if (course.OwnsRemainder) enemy.Stats?.RemoveHealthEffectSource(course.Source);
-                    RefreshStatusVisuals();
-                }
+                bool expired = ExpireCourses(poison, now);
+                expired |= ExpireCourses(bleed, now);
+                if (expired) RefreshStatusVisuals();
             }
-            finally { state.Processing = false; }
+            finally { processingDots = false; }
+        }
+
+        private bool ExpireCourses(DotState state, double now)
+        {
+            int previous = state.Courses.Count;
+            for (int i = previous - 1; i >= 0; i--)
+            {
+                var course = state.Courses[i];
+                if (course.Valid && course.IsActiveAt(now)) continue;
+                state.Courses.RemoveAt(i);
+                if (course.Owner?.InfectionCysts == true) cysts?.Hide(course);
+                if (course.OwnsRemainder) enemy.Stats?.RemoveHealthEffectSource(course.Source);
+            }
+            return previous != state.Courses.Count;
         }
 
         internal void RemoveDot(PeriodicStatus kind, HealthEffectSource source)
@@ -316,12 +346,18 @@ namespace Necrocis
             RefreshStatusVisuals();
         }
 
-        private void ResetDot(DotState state)
+        private void ResetDots()
         {
-            if (state == poison) cysts?.Hide();
-            ++state.Epoch;
-            if (state.Clock != null) StopCoroutine(state.Clock);
-            state.Clock = null;
+            ++dotEpoch;
+            if (dotClock != null) StopCoroutine(dotClock);
+            dotClock = null;
+            cysts?.Hide();
+            ClearCourses(poison);
+            ClearCourses(bleed);
+        }
+
+        private void ClearCourses(DotState state)
+        {
             foreach (var course in state.Courses) enemy?.Stats?.RemoveHealthEffectSource(course.Source);
             state.Courses.Clear();
         }
