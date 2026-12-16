@@ -183,7 +183,7 @@ namespace NecrocisEditor
         private static void CheckDefinitions(PlayerItemManager inventory)
         {
             Check(PlayerStatItemCatalog.Items.Count == 8, "exactly eight repeatable definitions");
-            Check(ItemDefinitions.All.Count == 105 && inventory.ItemEntries.Count == 105, "catalog includes recovery stages (105 total)");
+            Check(ItemDefinitions.All.Count == 102 && inventory.ItemEntries.Count == 102, "catalog includes recovery stages (102 total)");
             Check(inventory.ItemEntries.Select(item => item.ItemId).Distinct(StringComparer.OrdinalIgnoreCase).Count() == inventory.ItemEntries.Count,
                 "catalog IDs remain unique");
             for (int i = 0; i < Expected.Length; i++)

@@ -88,9 +88,6 @@ namespace Necrocis
             if (string.Equals(itemId, PlayerItemIds.PressurePouchId, StringComparison.OrdinalIgnoreCase)
                 && itemManager != null && !itemManager.ContainsItem(itemId))
                 timed?.pressurePouch.Clear();
-            if (string.Equals(itemId, PlayerItemIds.LandingPadId, StringComparison.OrdinalIgnoreCase)
-                && itemManager != null && !itemManager.ContainsItem(itemId))
-                timed?.landingPad.Clear();
             if (string.Equals(itemId, PlayerItemIds.TwinStepId, StringComparison.OrdinalIgnoreCase)
                 && itemManager != null && !itemManager.ContainsItem(itemId))
                 timed?.twinStep.Clear();

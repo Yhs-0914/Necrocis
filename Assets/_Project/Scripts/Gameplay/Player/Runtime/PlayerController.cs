@@ -13,11 +13,8 @@ namespace Necrocis
         internal event System.Func<Vector3, bool> BeforeWalkingCandidate;
         internal event System.Action<Vector3, double> OrdinaryDashStarted;
         internal event System.Action<double> OrdinaryDashCompleted;
-        internal event System.Action<double> TerrainTraversalCompleted;
         internal static PlayerController ExistingInstance => instance;
         internal SpriteRenderer AuthoredSpriteRenderer => spriteRenderer;
-
-        internal void NotifyTerrainTraversalCompleted() => TerrainTraversalCompleted?.Invoke(Time.timeAsDouble);
 
         private static PlayerController instance;
 
@@ -497,8 +494,6 @@ namespace Necrocis
         internal ProceduralTerrainMotor TerrainMotor => proceduralTerrainMotor;
         internal bool WalkedThisPhysicsStep => walkStepTime == Time.fixedTimeAsDouble && forcedStepTime != walkStepTime
             && Vector3.Dot(MotorPosition - walkStepOrigin, walkStepDirection) > .00001f;
-        internal bool IsWalkingForContactKnockback => isMoving && !isDashing && !IsControlBlocked()
-            && !MovementExecutions.BlocksOrdinaryInput && WalkedThisPhysicsStep;
         internal int WalkingContinuityVersion { get; private set; }
         internal Vector3 AcceptedWalkDirection => AcceptedWalkDisplacement.normalized;
         internal Vector3 AcceptedWalkDisplacement

@@ -13,6 +13,5 @@ namespace Necrocis
         bool TryGetLavaJumpDestination(Vector3 from, Vector3 facing, out Vector3 destination);
         bool TryGetClearTraversalLanding(Vector3 destination, Vector3 facing, Vector2 halfExtents, out Vector3 landing);
         int GetHeightLevel(Vector3 position);
-        bool IsNearSolidWall(Vector3 position, Vector2 halfExtents, float range) => false;
     }
 }

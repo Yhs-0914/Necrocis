@@ -91,14 +91,10 @@ namespace Necrocis
         public double afterimageFiberCooldownRemaining;
         public double elasticJointBuffRemaining;
         public double elasticJointCooldownRemaining;
-        public double steadyStepBuffRemaining;
-        public double steadyStepCooldownRemaining;
         public int serumLeechKillProgress;
         public double serumLeechPauseRemaining;
         public double coldBloomCooldownRemaining;
         public double pressurePouchCooldownRemaining;
-        public double landingPadGuardRemaining;
-        public double landingPadCooldownRemaining;
         public double twinStepCooldownRemaining;
         public float plateletMembraneShield;
         public float plateletMembraneCooldownRemaining;

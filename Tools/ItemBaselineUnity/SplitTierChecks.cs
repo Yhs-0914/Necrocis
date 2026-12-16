@@ -148,7 +148,7 @@ namespace NecrocisEditor
         private static void CheckDefinitions()
         {
             Check(SplitItemCatalog.Items.Count == 3, "only three split family stages are registered");
-            Check(ItemDefinitions.All.Count == 105 && inventory.ItemEntries.Count == 105, "catalog includes recovery stages (105 total)");
+            Check(ItemDefinitions.All.Count == 102 && inventory.ItemEntries.Count == 102, "catalog includes recovery stages (102 total)");
             Check(inventory.ItemEntries.Select(x => x.ItemId).Distinct(StringComparer.OrdinalIgnoreCase).Count() == inventory.ItemEntries.Count, "runtime catalog IDs are unique");
             string[] names = { "갈라진 조직", "분열 조직", "방사 조직" };
             float[] ratios = { .20f, .35f, .45f };

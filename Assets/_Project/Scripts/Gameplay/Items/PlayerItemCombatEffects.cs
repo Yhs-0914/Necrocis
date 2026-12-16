@@ -458,13 +458,10 @@ namespace Necrocis
             TrackFrictionMucus(false);
             TrackAfterimageFiber(false);
             TrackElasticJointWalking(false);
-            TrackSteadyStepWalking(false);
             TrackPressurePouch(false);
-            TrackCornerNerveWalking(false);
             TrackBloodtrailWalking(false);
             TrackTwinStep(false);
             timed?.SyncElasticJointMovement(Time.timeAsDouble);
-            timed?.SyncSteadyStepMovement(Time.timeAsDouble);
             if (unstableCoreOverlay != null) unstableCoreOverlay.enabled = false;
             attack?.Acid.Clear();
             attack?.InvalidateSession();
@@ -608,8 +605,6 @@ namespace Necrocis
                 Timed.SyncCiliatedSoleMovement(now);
             if (elasticJointWalkingOwner != null)
                 Timed.SyncElasticJointMovement(now);
-            if (steadyStepWalkingOwner != null)
-                Timed.SyncSteadyStepMovement(now);
 
             if (Ownership.hasImperfectRegenItem)
             {
@@ -760,19 +755,6 @@ namespace Necrocis
             => Attack.TryApplyPostDamageExecutionInstinct(enemy, appliedDamage, hit, expectedGeneration);
         public bool HasItem(string itemId)
             => Ownership.HasItem(itemId);
-        internal bool TryGuardSteadyStep(EnemyHitLife contact)
-        {
-            if (!isActiveAndEnabled || !Ownership.HasCachedItem(PlayerItemIds.SteadyStepId)) return false;
-            double now = Time.timeAsDouble;
-            if (!Timed.steadyStep.TryGuard(contact, now)) return false;
-            Timed.SyncSteadyStepMovement(now);
-            CombatVfx.PlaySteadyStep(playerController.MotorPosition);
-            return true;
-        }
-
-        internal bool GuardsRepeatedSteadyStepContact(EnemyController enemy)
-            => isActiveAndEnabled && timed?.steadyStep.GuardsRepeatedContact(enemy, Time.timeAsDouble) == true;
-
         public void ApplyCommonOnHitEffects(
             EnemyController enemy,
             float hitDamage,
@@ -840,7 +822,6 @@ namespace Necrocis
             compoundAntigen.Clear();
             nerveWick?.Clear();
             slowCoagulum.Clear();
-            SettleCornerNerveWalking(false);
             SettleBloodtrailWalking(false);
             timed?.twinStep.ClearWindow();
             frictionMucus?.Clear();
@@ -1053,10 +1034,6 @@ namespace Necrocis
         private Coroutine walkingSteps;
         private bool trackRampageWalking;
         private PlayerController elasticJointWalkingOwner;
-        private PlayerController steadyStepWalkingOwner;
-        private PlayerController cornerNerveWalkingOwner;
-        private CornerNerveWall cornerNerveWall;
-        private bool cornerNervePresented;
         private static readonly WaitForFixedUpdate AfterMovement = new WaitForFixedUpdate();
 
         private PlayerController ruptureMovementOwner;
@@ -1148,19 +1125,9 @@ namespace Necrocis
             TrackWalkingSteps();
         }
 
-        void IItemCombatHost.TrackSteadyStepWalking(bool owned) => TrackSteadyStepWalking(owned);
-        private void TrackSteadyStepWalking(bool owned)
-        {
-            var next = owned && isActiveAndEnabled ? playerController : null;
-            if (ReferenceEquals(next, steadyStepWalkingOwner)) return;
-            if (steadyStepWalkingOwner != null) steadyStepWalkingOwner.BeforeWalkingStep -= Timed.SyncSteadyStepMovement;
-            steadyStepWalkingOwner = next;
-            if (next != null) next.BeforeWalkingStep += Timed.SyncSteadyStepMovement;
-        }
-
         private void TrackWalkingSteps()
         {
-            if (trackRampageWalking || elasticJointWalkingOwner != null || cornerNerveWalkingOwner != null
+            if (trackRampageWalking || elasticJointWalkingOwner != null
                 || bloodtrailWalkingOwner != null || twinStepOwner != null)
             {
                 if (walkingSteps == null) walkingSteps = StartCoroutine(ObserveWalkingSteps());
@@ -1189,7 +1156,6 @@ namespace Necrocis
                 if (trackRampageWalking)
                     Timed.rampage.Advance(walked, Time.fixedDeltaTime,
                         rampageMoveSecondsPerBonus, rampageIdleSecondsPerDecay, rampageMaxAttackBonus);
-                if (cornerNerveWalkingOwner != null) SettleCornerNerveWalking(walked);
                 if (bloodtrailWalkingOwner != null) SettleBloodtrailWalking(walked);
                 if (walked && twinStepOwner != null) ObserveTwinStep(now);
                 if (elasticJointWalkingOwner == null) continue;

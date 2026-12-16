@@ -35,12 +35,12 @@ namespace Necrocis
         private static readonly HashSet<string> survival = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
         { "exoskeleton", "platelet_membrane", "recovery_factor", "reflective_skin",
           "split_regeneration", "imperfect_regeneration", "blood_contract", "guardian_organ", "vital_cell", "vital_organ",
-          PlayerItemIds.LandingPadId, PlayerItemIds.SteadyStepId, PlayerItemIds.SerumLeechId };
+          PlayerItemIds.SerumLeechId };
         private static readonly HashSet<string> utility = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
         { "homing_cell", "hypertrophy_cell", "piercing_mucus", "pulse_bullet", "vascular_reflection",
           "freezing_nerve", "overclock_nerve", "muscle_spasm", "gluttonous_organ", "tentacle_colony", "elastic_fiber",
           "elongated_fiber", "active_fiber", PlayerItemIds.CiliatedSoleId, PlayerItemIds.FrictionMucusId,
-          PlayerItemIds.ElasticJointId, PlayerItemIds.PressurePouchId, PlayerItemIds.CornerNerveId, PlayerItemIds.TwinStepId,
+          PlayerItemIds.ElasticJointId, PlayerItemIds.PressurePouchId, PlayerItemIds.TwinStepId,
           PlayerItemIds.BloodtrailReceptorId, PlayerItemIds.ColdBloomId };
 
         public static CampaignRewardRole Role(string id) => survival.Contains(id) || ShieldItemCatalog.TryGet(id, out _) || RecoveryItemCatalog.TryGet(id, out _) ? CampaignRewardRole.Survival

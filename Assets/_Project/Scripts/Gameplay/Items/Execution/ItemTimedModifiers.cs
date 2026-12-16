@@ -52,15 +52,9 @@ namespace Necrocis
         internal readonly CiliatedSoleRuntime ciliatedSole = new CiliatedSoleRuntime();
         internal readonly AfterimageFiberRuntime afterimageFiber = new AfterimageFiberRuntime();
         internal readonly ElasticJointRuntime elasticJoint = new ElasticJointRuntime();
-        internal readonly SteadyStepRuntime steadyStep = new SteadyStepRuntime();
         internal readonly PressurePouchRuntime pressurePouch = new PressurePouchRuntime();
-        internal readonly LandingPadRuntime landingPad = new LandingPadRuntime();
         internal readonly TwinStepRuntime twinStep = new TwinStepRuntime();
         private bool elasticJointModifierApplied;
-        private bool steadyStepModifierApplied;
-        private bool cornerNerveModifierApplied;
-        private readonly object cornerNerveModifierSource = new object();
-        internal bool HasCornerNerveSpeed => cornerNerveModifierApplied;
         private bool bloodtrailModifierApplied;
         private readonly object bloodtrailModifierSource = new object();
         internal bool HasBloodtrailSpeed => bloodtrailModifierApplied;
@@ -126,12 +120,6 @@ namespace Necrocis
             float damage = Mathf.Max(0f, damageAmount);
             if (damage <= 0f)
             {
-                return 0f;
-            }
-
-            if (host.Enabled && ownership.HasItem(LandingPadId) && landingPad.TryConsume(Time.timeAsDouble))
-            {
-                if (host.HasPlayerController) CombatVfx.PlayLandingPad(host.PlayerTransform.position);
                 return 0f;
             }
 
@@ -204,16 +192,12 @@ namespace Necrocis
                 afterimageFiber.Capture(target, Time.timeAsDouble);
             else if (string.Equals(target.itemId, ElasticJointId, StringComparison.OrdinalIgnoreCase))
                 elasticJoint.Capture(target, Time.timeAsDouble);
-            else if (string.Equals(target.itemId, SteadyStepId, StringComparison.OrdinalIgnoreCase))
-                steadyStep.Capture(target, Time.timeAsDouble);
             else if (string.Equals(target.itemId, SerumLeechId, StringComparison.OrdinalIgnoreCase))
                 host.KillState.serumLeech.Capture(target, Time.timeAsDouble);
             else if (string.Equals(target.itemId, ColdBloomId, StringComparison.OrdinalIgnoreCase))
                 host.KillState.coldBloom.Capture(target, Time.timeAsDouble);
             else if (string.Equals(target.itemId, PressurePouchId, StringComparison.OrdinalIgnoreCase))
                 pressurePouch.Capture(target, Time.timeAsDouble);
-            else if (string.Equals(target.itemId, LandingPadId, StringComparison.OrdinalIgnoreCase))
-                landingPad.Capture(target, Time.timeAsDouble);
             else if (string.Equals(target.itemId, TwinStepId, StringComparison.OrdinalIgnoreCase))
                 twinStep.Capture(target, Time.timeAsDouble);
             else if (string.Equals(target.itemId, ImperfectRegenerationId, StringComparison.OrdinalIgnoreCase))
@@ -293,9 +277,7 @@ namespace Necrocis
                 ciliatedSole.Clear();
                 afterimageFiber.Clear();
                 pressurePouch.Clear();
-                landingPad.Clear();
                 twinStep.Clear();
-                steadyStep.Clear();
                 host.KillState.serumLeech.Clear();
                 host.KillState.coldBloom.Clear();
             }
@@ -361,9 +343,6 @@ namespace Necrocis
                     if (!restoredDuringAcquisition && ownership.HasItem(ElasticJointId)
                         && string.Equals(state.itemId, ElasticJointId, StringComparison.OrdinalIgnoreCase))
                         elasticJoint.Restore(state, Time.timeAsDouble);
-                    if (!restoredDuringAcquisition && ownership.HasItem(SteadyStepId)
-                        && string.Equals(state.itemId, SteadyStepId, StringComparison.OrdinalIgnoreCase))
-                        steadyStep.Restore(state, Time.timeAsDouble);
                     if (!restoredDuringAcquisition && ownership.HasItem(SerumLeechId)
                         && string.Equals(state.itemId, SerumLeechId, StringComparison.OrdinalIgnoreCase))
                         host.KillState.serumLeech.Restore(state, Time.timeAsDouble);
@@ -373,9 +352,6 @@ namespace Necrocis
                     if (!restoredDuringAcquisition && ownership.HasItem(PressurePouchId)
                         && string.Equals(state.itemId, PressurePouchId, StringComparison.OrdinalIgnoreCase))
                         pressurePouch.Restore(state, Time.timeAsDouble);
-                    if (!restoredDuringAcquisition && ownership.HasItem(LandingPadId)
-                        && string.Equals(state.itemId, LandingPadId, StringComparison.OrdinalIgnoreCase))
-                        landingPad.Restore(state, Time.timeAsDouble);
                     if (!restoredDuringAcquisition && ownership.HasItem(TwinStepId)
                         && string.Equals(state.itemId, TwinStepId, StringComparison.OrdinalIgnoreCase))
                         twinStep.Restore(state, Time.timeAsDouble);
@@ -412,7 +388,6 @@ namespace Necrocis
 
             SyncCiliatedSoleMovement(Time.timeAsDouble);
             SyncElasticJointMovement(Time.timeAsDouble);
-            SyncSteadyStepMovement(Time.timeAsDouble);
             host.UpdatePlateletMembraneOutline();
         }
 
@@ -787,21 +762,6 @@ namespace Necrocis
                     CharacterStatModifierMode.Flat, elasticJoint));
         }
 
-        internal void SyncSteadyStepMovement(double now)
-        {
-            SetSimpleModifierState(host.Enabled && steadyStep.IsActive(now),
-                ref steadyStepModifierApplied, steadyStep,
-                new CharacterStatModifier(CharacterStatType.MoveSpeed, SteadyStepRuntime.MoveSpeedBonus,
-                    CharacterStatModifierMode.Flat, steadyStep));
-        }
-
-        internal void SetCornerNerveSpeed(bool active)
-        {
-            SetSimpleModifierState(active, ref cornerNerveModifierApplied, cornerNerveModifierSource,
-                new CharacterStatModifier(CharacterStatType.MoveSpeed, CornerNerveWall.MoveSpeedBonus,
-                    CharacterStatModifierMode.Flat, cornerNerveModifierSource));
-        }
-
         internal void SetBloodtrailSpeed(bool active)
         {
             SetSimpleModifierState(active, ref bloodtrailModifierApplied, bloodtrailModifierSource,
@@ -918,13 +878,9 @@ namespace Necrocis
                 RemoveCiliatedSoleModifier();
                 elasticJoint.Clear();
                 SyncElasticJointMovement(Time.timeAsDouble);
-                steadyStep.Clear();
-                SyncSteadyStepMovement(Time.timeAsDouble);
                 host.KillState.serumLeech.Clear();
                 host.KillState.coldBloom.Clear();
                 pressurePouch.Clear();
-                landingPad.Clear();
-                SetCornerNerveSpeed(false);
                 SetBloodtrailSpeed(false);
                 twinStep.Clear();
             }

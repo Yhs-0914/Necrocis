@@ -25,9 +25,7 @@ namespace Necrocis
         void TrackFrictionMucus(bool owned);
         void TrackAfterimageFiber(bool owned);
         void TrackElasticJointWalking(bool owned);
-        void TrackSteadyStepWalking(bool owned);
         void TrackPressurePouch(bool owned);
-        void TrackCornerNerveWalking(bool owned);
         void TrackBloodtrailWalking(bool owned);
         void TrackTwinStep(bool owned);
         Vector3 GlobalPlayerPosition { get; }

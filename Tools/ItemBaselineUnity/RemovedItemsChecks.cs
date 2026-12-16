@@ -14,10 +14,11 @@ namespace NecrocisEditor
     {
         private static readonly string[] Removed =
         {
+            PlayerItemIds.LandingPadId, PlayerItemIds.CornerNerveId, PlayerItemIds.SteadyStepId,
             PlayerItemIds.EscapeVeinId, PlayerItemIds.InfectiousMucusId, PlayerItemIds.AcidSealId
         };
 
-        private static readonly string[] Names = { "도주 정맥", "전염 점액", "산성 밀봉포" };
+        private static readonly string[] Names = { "착지 연골", "모서리 감각", "안정 족궁", "도주 정맥", "전염 점액", "산성 밀봉포" };
         private const string Retained = PlayerItemIds.CiliatedSoleId;
         private const string OldBox = "removed-items-old-box";
         private const string MixedBox = "removed-items-mixed-box";
@@ -44,7 +45,7 @@ namespace NecrocisEditor
         {
             Begin(owner);
             Reset(Retained);
-            Check(ItemDefinitions.All.Count == 105 && inv.ItemEntries.Count == 105, "Hub contains 105 items");
+            Check(ItemDefinitions.All.Count == 102 && inv.ItemEntries.Count == 102, "Hub contains 102 items");
             var catalog = Get<List<PlayerItemManager.PlayerItemEntry>>(inv, "itemEntries");
             var starting = Get<List<string>>(inv, "startingItemIds");
             for (int i = 0; i < Removed.Length; i++)
@@ -56,6 +57,10 @@ namespace NecrocisEditor
             inv.RebuildCatalog();
             foreach (string id in Removed)
             {
+                Check(CampaignRewardRules.IsRetiredReward(id)
+                    && !CampaignRewardRules.ChooseStarterOffers(new[] { id }, null, 1).Contains(id)
+                    && !CampaignRewardRules.ChooseOffers(new[] { id }, null, id, 1).Contains(id),
+                    "removed item is ineligible for both rewards: " + id);
                 Check(!ItemDefinitions.TryGet(id, out _) && !inv.TryGetItemEntry(id, out _)
                     && !inv.TryAcquireItem(id, out _) && !starting.Any(PlayerItemIds.IsRemoved), "old serialized entry stays removed: " + id);
             }
@@ -93,7 +98,7 @@ namespace NecrocisEditor
             File.WriteAllText(path, oldJson);
             SaveService.UseStorageRootForTests(report.saveRoot);
             Check(SaveService.TryContinue(GameDifficulty.Normal, out error)
-                && SaveService.TryRestorePendingSession(out _, out error), "load a Normal disk slot with all three removed items " + error);
+                && SaveService.TryRestorePendingSession(out _, out error), "load a Normal disk slot with all removed items " + error);
             CheckRestoredRun(owner);
             Check(SaveService.TrySaveActiveRun(out error), "write migrated Normal slot " + error);
             var migrated = JsonUtility.FromJson<RunSaveData>(File.ReadAllText(path));
@@ -120,7 +125,7 @@ namespace NecrocisEditor
         private static void CheckRestoredRun(PlayerController owner)
         {
             Check(inv.AcquiredItems.Select(item => item.ItemId).SequenceEqual(new[] { Retained }),
-                "legacy load keeps the retained item and skips the three removed items");
+                "legacy load keeps the retained item and skips the removed items");
             var old = SaveService.FindWorldReward(OldBox);
             var mixed = SaveService.FindWorldReward(MixedBox);
             Check(old != null && old.itemChoices.Count == 0 && mixed != null

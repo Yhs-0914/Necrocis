@@ -245,12 +245,6 @@ namespace Necrocis
                 timed.elasticJoint.Restore(savedJoint, Time.timeAsDouble);
             host.TrackElasticJointWalking(hasElasticJoint);
             timed.SyncElasticJointMovement(Time.timeAsDouble);
-            bool hasSteadyStep = HasCachedItem(SteadyStepId);
-            if (!hasSteadyStep) timed.steadyStep.Clear();
-            else if (host.TakeRestoringItemState(SteadyStepId) is SavedItemStateData savedSteadyStep)
-                timed.steadyStep.Restore(savedSteadyStep, Time.timeAsDouble);
-            host.TrackSteadyStepWalking(hasSteadyStep);
-            timed.SyncSteadyStepMovement(Time.timeAsDouble);
             if (HasCachedItem(SerumLeechId) && host.TakeRestoringItemState(SerumLeechId) is SavedItemStateData savedLeech)
                 host.KillState.serumLeech.Restore(savedLeech, Time.timeAsDouble);
             if (HasCachedItem(ColdBloomId) && host.TakeRestoringItemState(ColdBloomId) is SavedItemStateData savedBloom)
@@ -260,11 +254,6 @@ namespace Necrocis
             else if (host.TakeRestoringItemState(PressurePouchId) is SavedItemStateData savedPouch)
                 timed.pressurePouch.Restore(savedPouch, Time.timeAsDouble);
             host.TrackPressurePouch(hasPressurePouch);
-            bool hasLandingPad = HasCachedItem(LandingPadId);
-            if (!hasLandingPad) timed.landingPad.Clear();
-            else if (host.TakeRestoringItemState(LandingPadId) is SavedItemStateData savedLanding)
-                timed.landingPad.Restore(savedLanding, Time.timeAsDouble);
-            host.TrackCornerNerveWalking(HasCachedItem(CornerNerveId));
             host.TrackBloodtrailWalking(HasCachedItem(BloodtrailReceptorId));
             bool hasTwinStep = HasCachedItem(TwinStepId);
             if (!hasTwinStep) timed.twinStep.Clear();

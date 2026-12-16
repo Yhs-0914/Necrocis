@@ -54,7 +54,7 @@ namespace NecrocisEditor
             Reset();
             Vector3 origin = new Vector3(120, owner.transform.position.y, 120);
             var entry = inv.ItemEntries.Single(item => item.ItemId == Receptor);
-            Check(inv.ItemEntries.Count == 105, "Hub contains 105 items");
+            Check(inv.ItemEntries.Count == 102, "Hub contains 102 items");
             Check(entry.Icon != null && entry.Icon == Resources.Load<Sprite>("ItemIcons/" + Receptor), "123 uses its catalog sprite");
             Check(entry.CardDescription.Contains("4m") && entry.CardDescription.Contains("40°")
                 && entry.CardDescription.Contains("+2"), "123 card includes its range, cone and speed");

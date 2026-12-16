@@ -208,19 +208,6 @@ namespace Necrocis
                 new Color(.96f, .42f, .24f, .85f), 8, 2, .21f, true, .85f);
         }
 
-        internal static void PlayLandingPad(Vector3 position)
-        {
-            SpawnImpact(position + Vector3.up * .62f, Vector3.zero, 1.25f,
-                new Color(.9f, .99f, 1f, .96f), new Color(.42f, .78f, .93f, .92f),
-                11, 2, .26f, true, 0f);
-        }
-
-        internal static void PlayCornerNerve(Vector3 position, Vector3 direction)
-        {
-            SpawnImpact(position + Vector3.up * .18f, -direction, .85f, new Color(.99f, .94f, .75f, .95f),
-                new Color(.79f, .59f, .31f, .9f), 8, 1, .24f, true, .9f);
-        }
-
         internal static void PlayTwinStep(Vector3 position, Vector3 direction)
         {
             Vector3 side = Vector3.Cross(Vector3.up, direction) * .24f;
@@ -229,12 +216,6 @@ namespace Necrocis
             var warm = new Color(.96f, .42f, .26f, .9f);
             SpawnImpact(feet + side, -direction, .8f, bright, warm, 6, 1, .24f, true, .9f);
             SpawnImpact(feet - side - direction * .28f, -direction, .63f, warm, bright, 4, 0, .18f, true, .9f);
-        }
-
-        internal static void PlaySteadyStep(Vector3 position)
-        {
-            SpawnImpact(position + Vector3.up * .26f, Vector3.zero, .94f,
-                new Color(1f, .94f, .76f, .92f), new Color(.8f, .69f, .45f, .88f), 7, 1, .23f, true, 0f);
         }
 
         internal static void PlayFrozenFissure(Vector3 position)

@@ -65,8 +65,8 @@ namespace NecrocisEditor
                 var inventory = go.GetComponent<PlayerItemManager>();
                 inventory.PopulateBasicProjectileTemplateItems();
                 var effects = go.GetComponent<PlayerItemCombatEffects>();
-                Require(ItemDefinitions.All.Count == 105 && inventory.ItemEntries.Count == ItemDefinitions.All.Count,
-                    "catalog contains the previous 88 and 17 additional items");
+                Require(ItemDefinitions.All.Count == 102 && inventory.ItemEntries.Count == ItemDefinitions.All.Count,
+                    "catalog contains the previous 88 and 14 additional items");
                 float attack = stats.AttackPower, health = stats.MaxHealth;
 
                 Acquire(inventory, "forbidden_growth");
