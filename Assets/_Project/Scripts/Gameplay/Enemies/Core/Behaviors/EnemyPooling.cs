@@ -103,6 +103,7 @@ namespace Necrocis
             facingDirection = 3;
             currentLoopFrames = null;
             isCharging = false;
+            ItemDisplacementActive = false;
             chargeElapsed = 0f;
             chargeCurrentSpeed = 0f;
             chargeCooldownTimer = 0f;
@@ -215,6 +216,7 @@ namespace Necrocis
 
         private void OnDisable()
         {
+            ItemDisplacementActive = false;
             if(!preservingSuspendedLife&&!preparingResume)logicalLife?.Retire();
             ResetDamageGate();
             stats?.BeginHealthLifetime();

@@ -91,6 +91,8 @@ namespace Necrocis
 
         public bool MoveTowardDestination(float deltaTime)
         {
+            // Only arbitrate movement. Attack timers and the state machine still tick.
+            if (ItemDisplacementActive) return true;
             if (statusEffectController != null && statusEffectController.IsStunned)
             {
                 if (usingMoveAnimation)
@@ -151,6 +153,7 @@ namespace Necrocis
         }
 
         public bool IsPatternPositionLocked { get; private set; }
+        internal bool ItemDisplacementActive { get; set; }
         public void SetPatternPositionLocked(bool value) => IsPatternPositionLocked = value;
 
         public void ApplyKnockback(Vector3 worldDirection, float distance)
@@ -261,6 +264,7 @@ namespace Necrocis
         public bool UpdateCharge(float deltaTime)
         {
             if (!isCharging || config == null) return false;
+            if (ItemDisplacementActive) return true;
 
             chargeElapsed += deltaTime;
 

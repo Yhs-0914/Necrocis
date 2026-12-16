@@ -9,6 +9,7 @@ namespace Necrocis
 
         private void ExecuteArcherSkill1FanShot()
         {
+            var itemCast = linkedSkill1;
             SkillProjectileDebuff debuff = new SkillProjectileDebuff
             {
                 applyPoison = true,
@@ -42,7 +43,7 @@ namespace Necrocis
                     projectileLifeTime,
                     shotDirection,
                     debuff,
-                    false, GetSkillHealthEffectSource("archer/E"));
+                    false, GetSkillHealthEffectSource("archer/E"), itemCast: itemCast);
             }
 
             if (archerSkill1.shootEffectPrefab != null)
@@ -64,6 +65,7 @@ namespace Necrocis
 
         private IEnumerator ExecuteArcherSkill2()
         {
+            var itemCast = linkedSkill2;
             archerSkill2Running = true;
             Vector3 direction = GetArcherSkill2Direction();
 
@@ -78,7 +80,7 @@ namespace Necrocis
                 yield return null;
             }
 
-            FireArcherSkill2Projectile(direction);
+            FireArcherSkill2ProjectileWithCast(direction, itemCast);
             if (enableDebugLogs)
             {
                 Debug.Log("Archer Skill R fired a piercing cell spear.");
@@ -114,6 +116,9 @@ namespace Necrocis
 
 
         private void FireArcherSkill2Projectile(Vector3 direction)
+            => FireArcherSkill2ProjectileWithCast(direction, linkedSkill2);
+
+        private void FireArcherSkill2ProjectileWithCast(Vector3 direction, CombatLinkItems.SkillCast itemCast)
         {
             Vector3 moveDirection = direction.sqrMagnitude > 0.0001f ? direction.normalized : GetFacingDirection();
             float range = Mathf.Max(0.5f, archerSkill2.range);
@@ -152,6 +157,7 @@ namespace Necrocis
                 false,
                 default(SkillProjectileDebuff),
                 (enemy, position) => HandleArcherSkill2HitFromSource(enemy, position, source), source);
+            projectile.BindCombatLinkCast(itemCast);
         }
 
 

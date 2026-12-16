@@ -9,6 +9,7 @@ namespace Necrocis
 
         private void ExecuteWarriorSkill1Cleave()
         {
+            var itemCast = linkedSkill1;
             Vector3 center = GetSkillCenter(0f);
             Vector3 facingDirection = GetFacingDirection();
             float damage = PlayerCombatCalculator.GetSkillDamage(warriorSkill1.damage, CurrentPlayerStats);
@@ -22,7 +23,7 @@ namespace Necrocis
                 enemy =>
                 {
                     uint generation=enemy.SpawnGeneration;
-                    enemy.TakeDamage(damage, source);
+                    ApplyDirectSkillDamage(enemy, damage, source, itemCast);
                     if(enemy==null || enemy.SpawnGeneration!=generation)return;
                     EnemyStatusEffectController status = EnsureStatusController(enemy);
                     status?.ApplyBleed(warriorSkill1.bleedDuration, warriorSkill1.bleedTickInterval, bleedTickDamage, source.WithEffect("bleed"));
@@ -48,6 +49,7 @@ namespace Necrocis
 
         private IEnumerator ExecuteWarriorSkill2Dash()
         {
+            var itemCast = linkedSkill2;
             MovementExecutionLease execution = warriorDashExecution ?? playerController.MovementExecutions.TryAcquire(this);
             if (execution == null) yield break;
             warriorDashExecution = execution;
@@ -111,7 +113,7 @@ namespace Necrocis
                     float damage = PlayerCombatCalculator.GetSkillDamage(warriorSkill2.damage, CurrentPlayerStats);
                     var hitLife=new EnemyHitLife(hitTarget);
                     Vector3 originalEffectPosition=GetTargetEffectPosition(hitTarget);
-                    hitTarget.TakeDamage(damage, source);
+                    ApplyDirectSkillDamage(hitTarget, damage, source, itemCast);
                     if(hitLife.IsCurrent)
                     {
                         EnemyStatusEffectController status = EnsureStatusController(hitTarget);

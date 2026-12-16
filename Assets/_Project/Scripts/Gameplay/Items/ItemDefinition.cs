@@ -18,7 +18,7 @@ namespace Necrocis
 
     public static class ItemDefinitions
     {
-        private static readonly ReadOnlyCollection<ItemDefinition> definitions = Array.AsReadOnly(new[]
+        private static readonly ReadOnlyCollection<ItemDefinition> baseDefinitions = Array.AsReadOnly(new[]
         {
             new ItemDefinition("double_core", "이중핵", "발사체 2개 발사 (각 75% 피해)", PlayerItemCategory.BasicProjectile),
             new ItemDefinition("triple_core", "삼중핵", "발사체 3개 발사 (각 55% 피해)", PlayerItemCategory.BasicProjectile),
@@ -81,12 +81,19 @@ namespace Necrocis
             new ItemDefinition("parasitic_bomb", "기생 폭탄", "적 처치 시 20% 확률로 반경 4에 공격력 150% 폭발", PlayerItemCategory.BasicProjectile),
             new ItemDefinition("frenzy_hormone", "광란 호르몬", "피격 시 무작위 능력 +0.5~1 (3초 지속, 8초 쿨타임)", PlayerItemCategory.BasicProjectile),
         });
+        private static readonly ReadOnlyCollection<ItemDefinition> definitions = BuildDefinitions();
         private static readonly Dictionary<string, ItemDefinition> byId = BuildIndex();
         public static IReadOnlyList<ItemDefinition> All => definitions;
         public static bool TryGet(string id, out ItemDefinition definition)
         {
             definition = null;
             return id != null && byId.TryGetValue(id, out definition);
+        }
+        private static ReadOnlyCollection<ItemDefinition> BuildDefinitions()
+        {
+            var combined = new List<ItemDefinition>(baseDefinitions);
+            combined.AddRange(CombatLinkItemCatalog.Items);
+            return combined.AsReadOnly();
         }
         private static Dictionary<string, ItemDefinition> BuildIndex()
         {

@@ -243,14 +243,27 @@ namespace Necrocis
         public void TakeDamage(float damage, HealthEffectSource source) => TryTakeDamage(damage, source);
         public DamageResult TryTakeDamage(float damage, HealthEffectSource source) => ApplyIncomingDamage(damage, true, source);
 
+        internal DamageResult TryTakeDamageWithResolvedAmount(float damage, HealthEffectSource source, out float resolved)
+            => ApplyEvaluatedDamage(damage, true, source, out resolved);
+
+        internal DamageResult TakeResolvedItemDamage(float damage, HealthEffectSource source)
+            => ApplyEvaluatedDamage(damage, true, source, out _, useResolvedAmount: true);
+
         private DamageResult ApplyIncomingDamage(float damage, bool fromPlayer, HealthEffectSource source)
+            => ApplyEvaluatedDamage(damage, fromPlayer, source, out _);
+
+        private DamageResult ApplyEvaluatedDamage(float damage, bool fromPlayer, HealthEffectSource source,
+            out float resolved, bool useResolvedAmount = false)
         {
+            resolved = 0f;
             if (IsDead || IsRetiringLifetime || stats == null || damage <= 0f) return DamageResult.Invalid;
             uint expectedGeneration = SpawnGeneration;
-            float finalDamage = fromPlayer ? EnemyCombatCalculator.GetIncomingDamage(damage, statusEffectController) : damage;
-            if (finalDamage <= 0f) return DamageResult.Invalid;
-            HealthDeltaPreview preview = stats.PreviewDamage(finalDamage, source);
-            DamageBlockReason block = damageGate != null ? damageGate.EvaluateDamage(this, finalDamage, preview) : DamageBlockReason.None;
+            resolved = fromPlayer && !useResolvedAmount
+                ? EnemyCombatCalculator.GetIncomingDamage(damage, statusEffectController)
+                : damage;
+            if (resolved <= 0f) return DamageResult.Invalid;
+            HealthDeltaPreview preview = stats.PreviewDamage(resolved, source);
+            DamageBlockReason block = damageGate != null ? damageGate.EvaluateDamage(this, resolved, preview) : DamageBlockReason.None;
             if (SpawnGeneration != expectedGeneration || !gameObject.activeInHierarchy) return DamageResult.Invalid;
             if (block != DamageBlockReason.None)
             {

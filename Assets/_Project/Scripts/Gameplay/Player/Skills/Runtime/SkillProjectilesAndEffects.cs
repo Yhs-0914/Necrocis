@@ -15,9 +15,9 @@ namespace Necrocis
             float lifeTime,
             Vector3 direction,
             SkillProjectileDebuff debuff,
-            bool shouldDisableOnHit = true, HealthEffectSource? source = null)
+            bool shouldDisableOnHit = true, HealthEffectSource? source = null, CombatLinkItems.SkillCast itemCast = null)
         {
-            SpawnSkillProjectile(prefab, fallbackScale, damage, speed, lifeTime, direction, debuff, null, shouldDisableOnHit, source);
+            SpawnSkillProjectile(prefab, fallbackScale, damage, speed, lifeTime, direction, debuff, null, shouldDisableOnHit, source, itemCast);
         }
 
 
@@ -30,7 +30,7 @@ namespace Necrocis
             Vector3 direction,
             SkillProjectileDebuff debuff,
             Vector3? worldSpawnPosition,
-            bool shouldDisableOnHit = true, HealthEffectSource? source = null)
+            bool shouldDisableOnHit = true, HealthEffectSource? source = null, CombatLinkItems.SkillCast itemCast = null)
         {
             Vector3 spawnPosition = worldSpawnPosition ?? GetProjectileSpawnPosition(direction);
             GameObject projectileObject = CreateProjectileObject(prefab, spawnPosition, fallbackScale);
@@ -47,7 +47,12 @@ namespace Necrocis
 
             projectile.ConfigureVisualSorting(skillEffectSortingOrder);
             projectile.Launch(direction, damage, speed, lifeTime, enemyMask, shouldDisableOnHit, debuff, null, source);
+            projectile.BindCombatLinkCast(itemCast);
         }
+
+        private static DamageResult ApplyDirectSkillDamage(EnemyController target, float damage, HealthEffectSource source,
+            CombatLinkItems.SkillCast itemCast)
+            => itemCast != null ? itemCast.ApplyHit(target, damage, source) : target.TryTakeDamage(damage, source);
 
 
         private HealthEffectSource GetSkillHealthEffectSource(string skillId)

@@ -94,7 +94,11 @@ namespace Necrocis
             if (showHit && applied >= 1f)
             {
                 CombatVfx.PlayPlayerHit(transform, sourcePosition, applied, stats.IsDead);
-                if (!stats.IsDead) health?.BeginHitProtection();
+                if (!stats.IsDead)
+                {
+                    health?.BeginHitProtection();
+                    GetComponent<CombatLinkItems>()?.OnCombatDamageTaken();
+                }
             }
             return new DamageResult(true, applied, died: stats.IsDead);
         }

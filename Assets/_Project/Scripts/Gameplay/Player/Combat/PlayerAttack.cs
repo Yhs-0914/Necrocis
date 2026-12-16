@@ -185,6 +185,22 @@ namespace Necrocis
             return direction.sqrMagnitude > 0.0001f ? direction.normalized : Vector3.forward;
         }
 
+        private (float offset, Vector3 halfExtents, float slashScale, float reach) GetMeleeArea(PlayerStats stats, Sprite slashSprite)
+            => GetMeleeAreaWithLinks(stats, slashSprite, 1f);
+
+        private (float offset, Vector3 halfExtents, float slashScale, float reach) GetMeleeAreaWithLinks(
+            PlayerStats stats, Sprite slashSprite, float linkMultiplier)
+        {
+            float rangeMultiplier = HasItemEffects ? itemEffects.GetMeleeRangeMultiplier() : 1f;
+            float offset = PlayerCombatCalculator.GetBasicAttackRange(meleeAttackOffset * rangeMultiplier, stats);
+            float width = PlayerCombatCalculator.GetBasicAttackRange(meleeAttackBoxSize.x * rangeMultiplier, stats);
+            float depth = PlayerCombatCalculator.GetBasicAttackRange(meleeAttackBoxSize.z * rangeMultiplier, stats);
+            float slashSize = GetMeleeSlashTargetWorldSize(width, depth);
+            if (slashSprite != null) width = depth = slashSize;
+            var half = new Vector3(width * .5f * linkMultiplier, 10f, depth * .5f * linkMultiplier);
+            return (offset * linkMultiplier, half, slashSize * linkMultiplier, offset + depth * .5f);
+        }
+
         private void MeleeAttack()
         {
             HealthEffectSource source = playerController.GetHealthEffectSource("basic/melee");
@@ -192,30 +208,25 @@ namespace Necrocis
             playerController?.PlayAttackAnimation(true);
             AudioManager.Instance?.PlayPlayerSfx(PlayerSoundId.MeleeAttack);
             Vector3 direction = GetAttackDirection();
-            float rangeMultiplier = HasItemEffects ? itemEffects.GetMeleeRangeMultiplier() : 1f;
-            float effectiveAttackOffset = PlayerCombatCalculator.GetBasicAttackRange(meleeAttackOffset * rangeMultiplier, stats);
-            Vector3 boxCenter = transform.position + direction * effectiveAttackOffset;
-            float configuredWidth = PlayerCombatCalculator.GetBasicAttackRange(meleeAttackBoxSize.x * rangeMultiplier, stats);
-            float configuredDepth = PlayerCombatCalculator.GetBasicAttackRange(meleeAttackBoxSize.z * rangeMultiplier, stats);
+            var links = GetComponent<CombatLinkItems>()?.BeginBasic(false, direction, meleeTargetMask);
             Sprite slashSprite = GetMeleeSlashSprite();
-            float slashWorldSize = GetMeleeSlashTargetWorldSize(configuredWidth, configuredDepth);
-            float effectiveWidth = slashSprite != null ? slashWorldSize : configuredWidth;
-            float effectiveDepth = slashSprite != null ? slashWorldSize : configuredDepth;
-            Vector3 tallBoxSize = new Vector3(effectiveWidth, 20f, effectiveDepth);
+            var area = GetMeleeAreaWithLinks(stats, slashSprite, links?.RangeMultiplier ?? 1f);
+            Vector3 boxCenter = transform.position + direction * area.offset;
             Quaternion rotation = Quaternion.LookRotation(direction);
             float damageMultiplier = HasItemEffects ? itemEffects.GetOutgoingBasicDamageMultiplier() : 1f;
             float flatDamageBonus = HasItemEffects ? itemEffects.GetOutgoingBasicDamageFlatBonus() : 0f;
             float unstableMultiplier = HasItemEffects ? itemEffects.RollUnstableCoreDamageMultiplier() : 1f;
             float baseDamage = PlayerCombatCalculator.GetBasicAttackDamage(stats, meleeAttackDamage) + flatDamageBonus;
             float finalDamage = baseDamage * damageMultiplier * unstableMultiplier;
-            itemEffects?.NotifyBasicAttackPerformed(finalDamage, meleeTargetMask, effectiveAttackOffset + effectiveDepth * 0.5f, direction);
-            SpawnMeleeSlashVisual(boxCenter, direction, slashSprite, slashWorldSize);
+            links?.ReleaseWave(finalDamage);
+            itemEffects?.NotifyBasicAttackPerformed(finalDamage, meleeTargetMask, area.reach, direction);
+            SpawnMeleeSlashVisual(boxCenter, direction, slashSprite, area.slashScale);
 
             EnsureMeleeOverlapBuffer();
             var meleeHitEnemies=new HashSet<EnemyController>();
             int propAttackToken = ResidueRubble.NextAttackToken();
             var hits=EnemyHitSnapshot.Box(boxCenter,
-                tallBoxSize/2f+new Vector3(PlayerAttackGeometry.Padding,0,PlayerAttackGeometry.Padding),
+                area.halfExtents+new Vector3(PlayerAttackGeometry.Padding,0,PlayerAttackGeometry.Padding),
                 rotation,meleeTargetMask,QueryTriggerInteraction.Collide,ref meleeOverlapResults);
             var hitData=hits;
             int hitCount=hits.Length;
@@ -232,20 +243,23 @@ namespace Necrocis
                 if (hitCollider.TryGetComponent(out ResidueRubble rubble))
                 { rubble.ApplyPlayerHit(finalDamage, propAttackToken); continue; }
                 EnemyController enemy = hitData[i].Enemy;
-                if (enemy == null || enemy.IsDead || !PlayerAttackGeometry.InBox(boxCenter, tallBoxSize / 2f, rotation, enemy) || !meleeHitEnemies.Add(enemy))
+                if (enemy == null || enemy.IsDead || !PlayerAttackGeometry.InBox(boxCenter, area.halfExtents, rotation, enemy) || !meleeHitEnemies.Add(enemy))
                 {
                     continue;
                 }
 
+                float linkedDamage = links?.ScaleHit(finalDamage, enemy) ?? finalDamage;
                 float appliedDamage = HasItemEffects
-                    ? itemEffects.ApplyPerTargetDamageModifiers(enemy, finalDamage)
-                    : finalDamage;
+                    ? itemEffects.ApplyPerTargetDamageModifiers(enemy, linkedDamage)
+                    : linkedDamage;
                 var hitLife = new EnemyHitLife(enemy);
                 Vector3 hitPosition = enemy.transform.position;
-                enemy.TakeDamage(appliedDamage, source);
+                var hit = enemy.TryTakeDamage(appliedDamage, source);
+                links?.OnHit(hitLife, hitPosition, hit);
                 itemEffects?.TryApplyPostDamageExecutionInstinct(enemy, appliedDamage, hitLife.Generation);
                 itemEffects?.ApplyCommonOnHitEffects(enemy, appliedDamage, hitPosition, hitLife.Generation);
             }
+            links?.FinishMelee();
         }
 
         private void SpawnMeleeSlashVisual(Vector3 center, Vector3 direction, Sprite sprite, float targetWorldSize)
@@ -372,6 +386,8 @@ namespace Necrocis
                 damage *= unstableMultiplier;
             }
             float effectiveProjectileRange = PlayerCombatCalculator.GetBasicAttackRange(projectileRange, stats);
+            var links = GetComponent<CombatLinkItems>()?.BeginBasic(true, direction, rangedTargetMask);
+            links?.ReleaseWave(damage);
             itemEffects?.NotifyBasicAttackPerformed(damage, rangedTargetMask, effectiveProjectileRange, direction);
 
             Vector3 muzzleOrigin = firePoint != null ? firePoint.position : transform.position;
@@ -381,15 +397,16 @@ namespace Necrocis
 
             if (HasItemEffects && itemEffects.HasBeamOrgan)
             {
-                FireBeamVolley(
+                FireBeamVolleyFromSource(
                     direction,
                     damage * itemEffects.BeamDamageMultiplier,
                     effectiveProjectileRange,
-                    true);
+                    true, playerController.GetHealthEffectSource("basic/beam"), links);
                 return;
             }
 
-            FireProjectileVolley(direction, damage, effectiveProjectileRange, true);
+            FireProjectileVolleyFromSource(direction, damage, effectiveProjectileRange, true,
+                playerController.GetHealthEffectSource("basic/ranged"), links);
             if (enableDebugLogs)
             {
                 Debug.Log($"[PlayerAttack] Fired ranged attack toward {direction}");
@@ -399,7 +416,8 @@ namespace Necrocis
         private void FireProjectileVolley(Vector3 direction, float damage, float range, bool allowExtraVolley)
             => FireProjectileVolleyFromSource(direction, damage, range, allowExtraVolley, playerController.GetHealthEffectSource("basic/ranged"));
 
-        private void FireProjectileVolleyFromSource(Vector3 direction, float damage, float range, bool allowExtraVolley, HealthEffectSource source)
+        private void FireProjectileVolleyFromSource(Vector3 direction, float damage, float range, bool allowExtraVolley,
+            HealthEffectSource source, CombatLinkItems.BasicAttack links = null)
         {
             int projectileCount = HasItemEffects ? itemEffects.GetForwardProjectileCount() : 1;
             float spread = HasItemEffects ? itemEffects.GetSpreadAngleForCount(projectileCount) : 0f;
@@ -412,7 +430,7 @@ namespace Necrocis
 
             if (projectileCount <= 1)
             {
-                SpawnProjectileFromSource(firingDirection, forwardDamage, range, Projectile.SpawnKind.Normal, source);
+                SpawnProjectileFromSource(firingDirection, forwardDamage, range, Projectile.SpawnKind.Normal, source, links);
             }
             else
             {
@@ -421,7 +439,7 @@ namespace Necrocis
                 {
                     float offset = (i - center) * spread;
                     Vector3 shotDirection = Quaternion.Euler(0f, offset, 0f) * firingDirection;
-                    SpawnProjectileFromSource(shotDirection, forwardDamage, range, Projectile.SpawnKind.Normal, source);
+                    SpawnProjectileFromSource(shotDirection, forwardDamage, range, Projectile.SpawnKind.Normal, source, links);
                 }
             }
 
@@ -478,7 +496,8 @@ namespace Necrocis
         private void FireBeamVolley(Vector3 direction, float damage, float range, bool allowExtraVolley)
             => FireBeamVolleyFromSource(direction, damage, range, allowExtraVolley, playerController.GetHealthEffectSource("basic/beam"));
 
-        private void FireBeamVolleyFromSource(Vector3 direction, float damage, float range, bool allowExtraVolley, HealthEffectSource source)
+        private void FireBeamVolleyFromSource(Vector3 direction, float damage, float range, bool allowExtraVolley,
+            HealthEffectSource source, CombatLinkItems.BasicAttack links = null)
         {
             int beamCount = HasItemEffects ? itemEffects.GetForwardProjectileCount() : 1;
             float spread = HasItemEffects ? itemEffects.GetSpreadAngleForCount(beamCount) : 0f;
@@ -491,7 +510,7 @@ namespace Necrocis
 
             if (beamCount <= 1)
             {
-                FireBeamFromSource(firingDirection, forwardDamage, range, source);
+                FireBeamFromSource(firingDirection, forwardDamage, range, source, links);
             }
             else
             {
@@ -500,7 +519,7 @@ namespace Necrocis
                 {
                     float offset = (i - center) * spread;
                     Vector3 beamDirection = Quaternion.Euler(0f, offset, 0f) * firingDirection;
-                    FireBeamFromSource(beamDirection, forwardDamage, range, source);
+                    FireBeamFromSource(beamDirection, forwardDamage, range, source, links);
                 }
             }
 
@@ -544,7 +563,8 @@ namespace Necrocis
         private void SpawnProjectile(Vector3 direction, float damage, float range, Projectile.SpawnKind spawnKind)
             => SpawnProjectileFromSource(direction, damage, range, spawnKind, playerController.GetHealthEffectSource("basic/ranged"));
 
-        private void SpawnProjectileFromSource(Vector3 direction, float damage, float range, Projectile.SpawnKind spawnKind, HealthEffectSource source)
+        private void SpawnProjectileFromSource(Vector3 direction, float damage, float range, Projectile.SpawnKind spawnKind,
+            HealthEffectSource source, CombatLinkItems.BasicAttack links = null)
         {
             PlayerProjectilePool pooler = ResolveObjectPooler();
             if (pooler == null)
@@ -576,6 +596,7 @@ namespace Necrocis
             }
 
             proj.LaunchWithItemContext(forward, damage, rangedTargetMask, range, itemEffects, spawnKind, source);
+            if (links != null && spawnKind == Projectile.SpawnKind.Normal) proj.BindCombatLinks(links);
             ProjectileDirectionalSprite directionalSprite = projectile.GetComponent<ProjectileDirectionalSprite>();
             if (directionalSprite == null)
             {
@@ -588,7 +609,8 @@ namespace Necrocis
         private void FireBeam(Vector3 direction, float damage, float range)
             => FireBeamFromSource(direction, damage, range, playerController.GetHealthEffectSource("basic/beam"));
 
-        private void FireBeamFromSource(Vector3 direction, float damage, float range, HealthEffectSource source)
+        private void FireBeamFromSource(Vector3 direction, float damage, float range, HealthEffectSource source,
+            CombatLinkItems.BasicAttack links = null)
         {
             EnsureBeamOverlapBuffer();
             var beamHitEnemies=new HashSet<EnemyController>();
@@ -609,6 +631,18 @@ namespace Necrocis
                 rangedTargetMask,QueryTriggerInteraction.Collide,ref beamOverlapResults);
             var hitData=hits;
             int hitCount=hits.Length;
+            bool firstHit = true;
+            if (links != null)
+            {
+                System.Array.Sort(hitData, (a, b) =>
+                {
+                    float left = a.Enemy != null ? Vector3.Dot(a.Enemy.transform.position - origin, forward) : float.PositiveInfinity;
+                    float right = b.Enemy != null ? Vector3.Dot(b.Enemy.transform.position - origin, forward) : float.PositiveInfinity;
+                    int order = left.CompareTo(right);
+                    if (order != 0 || a.Enemy == null || b.Enemy == null) return order;
+                    return EnemyHitLife.Identity(a.Enemy).CompareTo(EnemyHitLife.Identity(b.Enemy));
+                });
+            }
 
             for (int i = 0; i < hitCount; i++)
             {
@@ -626,12 +660,20 @@ namespace Necrocis
                     continue;
                 }
 
+                float distance = Vector3.ProjectOnPlane(enemy.transform.position - origin, Vector3.up).magnitude;
+                float linkedDamage = links?.ScaleHit(damage, enemy, distance, firstHit) ?? damage;
+                firstHit = false;
                 float appliedDamage = HasItemEffects
-                    ? itemEffects.ApplyPerTargetDamageModifiers(enemy, damage)
-                    : damage;
+                    ? itemEffects.ApplyPerTargetDamageModifiers(enemy, linkedDamage)
+                    : linkedDamage;
                 var hitLife = new EnemyHitLife(enemy);
                 Vector3 hitPosition = enemy.transform.position;
-                enemy.TakeDamage(appliedDamage, source);
+                if (links != null)
+                {
+                    var hit = enemy.TryTakeDamageWithResolvedAmount(appliedDamage, source, out float resolved);
+                    links.OnHit(hitLife, hitPosition, hit, resolved);
+                }
+                else enemy.TakeDamage(appliedDamage, source);
                 itemEffects?.TryApplyPostDamageExecutionInstinct(enemy, appliedDamage, hitLife.Generation);
                 itemEffects?.ApplyCommonOnHitEffects(enemy, appliedDamage, hitPosition, hitLife.Generation);
             }

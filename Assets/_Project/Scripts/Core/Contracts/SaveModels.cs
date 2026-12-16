@@ -61,6 +61,9 @@ namespace Necrocis
     public sealed class SavedItemStateData
     {
         public string itemId;
+        public int linkItemCount;
+        public double linkItemCooldownRemaining;
+        public double linkItemWindowRemaining;
         public int bloodContractKillProgress;
         public int bloodContractHealthGainCount;
         public bool splitRegenerationUsed;

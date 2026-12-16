@@ -46,5 +46,18 @@ namespace Necrocis
             while(true){int count=Physics.SphereCastNonAlloc(origin,radius,direction,buffer,distance,mask,trigger);
                 if(count<buffer.Length)return count;Grow(ref buffer);}
         }
+
+        public static int FillBoxCast(Vector3 origin, Vector3 halfExtents, Vector3 direction,
+            float distance, QueryTriggerInteraction trigger, ref RaycastHit[] buffer)
+        {
+            Ensure(ref buffer);
+            while (true)
+            {
+                int count = Physics.BoxCastNonAlloc(origin, halfExtents, direction, buffer, Quaternion.identity,
+                    distance, Physics.AllLayers, trigger);
+                if (count < buffer.Length) return count;
+                Grow(ref buffer);
+            }
+        }
     }
 }

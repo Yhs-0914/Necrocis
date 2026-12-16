@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Necrocis
 {
-    public class Projectile : MonoBehaviour
+    public partial class Projectile : MonoBehaviour
     {
         public enum SpawnKind
         {
@@ -85,6 +85,11 @@ namespace Necrocis
 
         public void LaunchWithItemContext(Vector3 direction, float damage, LayerMask mask, float range, IProjectileItemEffects effects, SpawnKind kind = SpawnKind.Normal, HealthEffectSource? source = null)
         {
+            linkedAttack = null;
+            wallHookUsed = false;
+            wallSlideRemaining = 0f;
+            previousWall = default;
+            wallTies.Clear();
             unchecked { launchGeneration++; }
             propAttackToken = ResidueRubble.NextAttackToken();
             direction.y = 0f;
@@ -192,6 +197,14 @@ namespace Necrocis
             }
 
             float stepDistance = currentSpeed * deltaTime;
+            if (HasLinkedGeometry)
+            {
+                AdvanceLinkedGeometry(Mathf.Min(stepDistance, Mathf.Max(0f, pulseRangeBudget - traveledDistance)), generation);
+                if (!IsCurrentFlight(generation)) return;
+                if (spawnKind == SpawnKind.Normal && HasItemEffects && itemEffects.HasPulseBullet) ApplyPulseScale();
+                if (Time.time >= deactivateTime) EndFlight(generation);
+                return;
+            }
             Vector3 step = moveDirection * stepDistance;
             bool reflected = TryReflectFromObstacleCollider(ref step);
             if (!reflected)
@@ -243,7 +256,7 @@ namespace Necrocis
 
         private void OnTriggerEnter(Collider other)
         {
-            HandleHit(other);
+            if (!HasLinkedGeometry) HandleHit(other);
         }
 
         private void OnCollisionEnter(Collision collision)
@@ -253,7 +266,7 @@ namespace Necrocis
                 return;
             }
 
-            HandleHit(collision.collider);
+            if (!HasLinkedGeometry) HandleHit(collision.collider);
         }
 
         private HitResult HandleHit(Collider other)
@@ -283,7 +296,7 @@ namespace Necrocis
             Vector3 receivingCenter=transform.position+Vector3.up*hitCheckHeightOffset;
             if(!EnemyReceivingShape.Allows(enemy,other) || !EnemyReceivingShape.IntersectsCapsule(enemy,receivingCenter+Vector3.up*hitCheckVerticalHalfHeight,receivingCenter-Vector3.up*hitCheckVerticalHalfHeight,GetScaledHitCheckRadius()))return HitResult.Ignored;
             IProjectileItemEffects effects = HasItemEffects ? itemEffects : null;
-            bool isBoomerang = spawnKind == SpawnKind.Normal && effects != null && effects.IsAvailable && effects.HasRefluxOrgan;
+            bool isBoomerang = spawnKind == SpawnKind.Normal && effects != null && effects.IsAvailable && effects.HasRefluxOrgan && !wallHookUsed;
             if (isBoomerang && boomerangPassHitCount >= effects.GetBoomerangMaxHitsPerPass())
             {
                 return HitResult.Ignored;
@@ -306,6 +319,8 @@ namespace Necrocis
                 appliedDamage *= effects.GetBoomerangRepeatHitDamageMultiplier();
             }
 
+            if (linkedAttack != null) appliedDamage = linkedAttack.ScaleHit(appliedDamage, enemy,
+                Vector3.ProjectOnPlane(transform.position - linkedLaunchPosition, Vector3.up).magnitude, currentHitCount == 0);
             if (effects != null && effects.IsAvailable)
             {
                 appliedDamage = effects.ApplyPerTargetDamageModifiers(enemy, appliedDamage);
@@ -321,7 +336,10 @@ namespace Necrocis
             var hitLife = new EnemyHitLife(enemy);
             try
             {
-                enemy.TakeDamage(appliedDamage, damageSource);
+                var links = linkedAttack;
+                Vector3 itemImpactPosition = transform.position;
+                var directHit = enemy.TryTakeDamageWithResolvedAmount(appliedDamage, damageSource, out var resolvedDamage);
+                links?.OnHit(hitLife, itemImpactPosition, directHit, resolvedDamage);
                 if (!IsCurrentFlight(generation)) return HitResult.Terminated;
                 CombatVfx.PlayProjectileImpact(transform.position, moveDirection);
                 if (!IsCurrentFlight(generation)) return HitResult.Terminated;
@@ -394,6 +412,7 @@ namespace Necrocis
 
         private void ApplyHoming(float deltaTime)
         {
+            if (wallHookUsed && wallSlideRemaining > 0f) return;
             EnemyController nearestEnemy = FindNearestEnemy(itemEffects.GetHomingSearchRadius());
             if (nearestEnemy == null)
             {
@@ -449,6 +468,7 @@ namespace Necrocis
 
         private void UpdateBoomerangState()
         {
+            if (wallHookUsed && wallSlideRemaining > 0f) return;
             if (!HasItemEffects || ownerTransform == null)
             {
                 return;
@@ -734,6 +754,7 @@ namespace Necrocis
 
         private float GetRemainingRange()
         {
+            if (HasLinkedGeometry) return Mathf.Max(0f, pulseRangeBudget - traveledDistance);
             float remainingTime = Mathf.Max(0f, deactivateTime - Time.time);
             return remainingTime * Mathf.Max(0.01f, currentSpeed);
         }
@@ -772,6 +793,9 @@ namespace Necrocis
 
         private void OnDisable()
         {
+            linkedAttack = null;
+            wallHookUsed = false;
+            wallSlideRemaining = 0f;
             unchecked { launchGeneration++; }
             hasImpacted = true;
             if (defaultScaleCached)

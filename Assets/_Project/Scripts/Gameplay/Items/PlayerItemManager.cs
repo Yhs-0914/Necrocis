@@ -557,6 +557,12 @@ namespace Necrocis
         private void EnsureCombatEffectsForInventoryChange()
         {
             combatEffects?.EnsureActiveForInventoryChange();
+            foreach (var item in acquiredItems)
+            {
+                if (CombatLinkItemCatalog.IndexOf(item.ItemId) < 0) continue;
+                CombatLinkItems.Ensure(gameObject);
+                break;
+            }
         }
 
         public bool TryAcquireItem(string itemId, out PlayerItemAcquireFailureReason failureReason)
@@ -660,6 +666,7 @@ namespace Necrocis
         {
             List<SavedItemStateData> result = new List<SavedItemStateData>(acquiredItems.Count);
             IItemEffectLifecycle combatEffects = GetComponent<IItemEffectLifecycle>();
+            var links = GetComponent<CombatLinkItems>();
             for (int i = 0; i < acquiredItems.Count; i++)
             {
                 AcquiredPlayerItem item = acquiredItems[i];
@@ -670,6 +677,7 @@ namespace Necrocis
 
                 SavedItemStateData state = new SavedItemStateData { itemId = item.ItemId };
                 combatEffects?.CapturePersistentItemState(state);
+                links?.Capture(state);
                 result.Add(state);
             }
 
@@ -701,6 +709,7 @@ namespace Necrocis
                 }
 
                 GetComponent<IItemEffectLifecycle>()?.RestorePersistentItemStates(savedItems);
+                GetComponent<CombatLinkItems>()?.Restore(savedItems);
             }
             finally
             {

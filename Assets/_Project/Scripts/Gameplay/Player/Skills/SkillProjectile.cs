@@ -58,6 +58,15 @@ namespace Necrocis
         private readonly HashSet<long> hitEnemyIds = new HashSet<long>();
         private Action<EnemyController, Vector3> onEnemyHit;
         private int propAttackToken;
+        private CombatLinkItems.SkillCast linkedCast;
+
+        internal void BindCombatLinkCast(CombatLinkItems.SkillCast cast)
+        {
+            var previous = linkedCast;
+            linkedCast = cast;
+            linkedCast?.RetainProjectile();
+            previous?.ReleaseProjectile();
+        }
 
         public void Launch(
             Vector3 direction,
@@ -224,7 +233,8 @@ namespace Necrocis
             var hitLife = new EnemyHitLife(enemy);
             try
             {
-                enemy.TakeDamage(damage, damageSource);
+                if (linkedCast != null) linkedCast.ApplyHit(enemy, damage, damageSource);
+                else enemy.TakeDamage(damage, damageSource);
                 if (!IsCurrentFlight(generation)) return HitResult.Terminated;
                 EnemyStatusEffectController status = hitLife.IsCurrent ? EnsureStatusController(enemy) : null;
                 if (!IsCurrentFlight(generation)) return HitResult.Terminated;
@@ -366,11 +376,14 @@ namespace Necrocis
 
         private void OnDisable()
         {
+            var completedCast = linkedCast;
+            linkedCast = null;
             unchecked { launchGeneration++; }
             hasImpacted = true;
             initialized = false;
             onEnemyHit = null;
             hitEnemyIds.Clear();
+            completedCast?.ReleaseProjectile();
         }
     }
 }

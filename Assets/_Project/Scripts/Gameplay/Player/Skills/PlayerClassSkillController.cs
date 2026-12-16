@@ -408,7 +408,7 @@ namespace Necrocis
                     }
 
                     AudioManager.Instance?.PlaySFX("MageSkill1");
-                    ExecuteMageSkill1();
+                    ExecuteLinkedImmediate(ExecuteMageSkill1, SkillSlot.Skill1);
                     break;
 
                 case PlayerClassType.Archer:
@@ -418,7 +418,7 @@ namespace Necrocis
                     }
 
                     AudioManager.Instance?.PlaySFX("ArcherSkill1");
-                    ExecuteArcherSkill1FanShot();
+                    ExecuteLinkedImmediate(ExecuteArcherSkill1FanShot, SkillSlot.Skill1);
                     break;
 
                 case PlayerClassType.Warrior:
@@ -428,7 +428,7 @@ namespace Necrocis
                     }
 
                     AudioManager.Instance?.PlaySFX("WarriorSkill1");
-                    ExecuteWarriorSkill1Cleave();
+                    ExecuteLinkedImmediate(ExecuteWarriorSkill1Cleave, SkillSlot.Skill1);
                     break;
             }
         }
@@ -460,7 +460,7 @@ namespace Necrocis
                     }
 
                     AudioManager.Instance?.PlaySFX("MageSkill2");
-                    StartCoroutine(ExecuteMageSkill2(mageSkill2Target));
+                    StartCoroutine(ExecuteLinkedRoutine(ExecuteMageSkill2(mageSkill2Target), SkillSlot.Skill2));
                     break;
 
                 case PlayerClassType.Archer:
@@ -475,7 +475,7 @@ namespace Necrocis
                     }
 
                     AudioManager.Instance?.PlaySFX("ArcherSkill2");
-                    StartCoroutine(ExecuteArcherSkill2());
+                    StartCoroutine(ExecuteLinkedRoutine(ExecuteArcherSkill2(), SkillSlot.Skill2));
                     break;
 
                 case PlayerClassType.Warrior:
@@ -487,7 +487,7 @@ namespace Necrocis
                     {
                         if (!TryStartCooldown(ref nextSkill2ReadyTime, warriorSkill2.cooldown, "Warrior Skill R", SkillSlot.Skill2)
                             || !execution.IsActive || !isActiveAndEnabled || currentClass != PlayerClassType.Warrior) return;
-                        StartCoroutine(ExecuteWarriorSkill2Dash());
+                        StartCoroutine(ExecuteLinkedRoutine(ExecuteWarriorSkill2Dash(), SkillSlot.Skill2));
                         startedExecution = true;
                     }
                     finally { if (!startedExecution) ReleaseWarriorDash(execution); }
@@ -526,6 +526,7 @@ namespace Necrocis
             if(slot==SkillSlot.Skill1)skill1CooldownDuration=effectiveCooldown;else skill2CooldownDuration=effectiveCooldown;
             AudioManager.Instance?.PlaySFX("SkillUse");
             CooldownStarted?.Invoke(slot, effectiveCooldown);
+            BeginLinkedCast(slot);
             return true;
         }
 
@@ -555,6 +556,7 @@ namespace Necrocis
             nextSkill2ReadyTime = 0f;
             skill1CooldownDuration=skill2CooldownDuration=0f;
             archerSkill2Running = false;
+            CancelLinkedCasts();
             StopAllCoroutines();
             CooldownReset?.Invoke(SkillSlot.Skill1);
             CooldownReset?.Invoke(SkillSlot.Skill2);

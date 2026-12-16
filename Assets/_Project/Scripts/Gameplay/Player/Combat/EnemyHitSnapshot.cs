@@ -8,6 +8,8 @@ namespace Necrocis
         private readonly EnemyController enemy;
         private readonly uint generation;
         public EnemyHitLife(EnemyController enemy) { this.enemy=enemy; generation=enemy!=null?enemy.SpawnGeneration:0; }
+        internal static long Identity(EnemyController actor)
+            => actor.LogicalLife?.Id ?? (long.MinValue + unchecked((uint)actor.GetInstanceID()));
         public EnemyController Enemy => enemy;
         public uint Generation => generation;
         public static EnemyHitLife[] Capture(System.Collections.Generic.IReadOnlyList<EnemyController> enemies)

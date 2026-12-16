@@ -56,6 +56,7 @@ namespace Necrocis
     public readonly struct DamageResult
     {
         public bool HitAccepted { get; }
+        public bool IsUnblockedHit => HitAccepted && HpBlock == DamageBlockReason.None;
         public float HpApplied { get; }
         public DamageBlockReason HpBlock { get; }
         public bool Revived { get; }
