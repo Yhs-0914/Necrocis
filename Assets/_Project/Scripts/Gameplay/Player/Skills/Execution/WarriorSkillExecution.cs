@@ -13,7 +13,7 @@ namespace Necrocis
             Vector3 facingDirection = GetFacingDirection();
             float damage = PlayerCombatCalculator.GetSkillDamage(warriorSkill1.damage, CurrentPlayerStats);
             HealthEffectSource source = GetSkillHealthEffectSource("warrior/E");
-            var itemCast = BeginDirectSkillItemCast();
+            using var itemCast = BeginLinkedSkill(isE: true);
             float bleedTickDamage = PlayerCombatCalculator.GetSkillDamage(warriorSkill1.bleedTickDamage, CurrentPlayerStats);
             int hitCount = ApplyForwardArcSkill(
                 center,
@@ -53,7 +53,7 @@ namespace Necrocis
             try
             {
                 HealthEffectSource source = GetSkillHealthEffectSource("warrior/R");
-                var itemCast = BeginDirectSkillItemCast();
+                using var itemCast = BeginLinkedSkill(isE: false);
                 AudioManager.Instance?.PlaySFX("WarriorSkill2");
 
                 // 전방 적 탐색

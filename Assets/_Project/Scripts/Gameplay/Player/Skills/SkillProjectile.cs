@@ -94,8 +94,7 @@ namespace Necrocis
             this.debuff = debuff;
             this.onEnemyHit = onEnemyHit;
             this.onDirectPlayerHit = onDirectPlayerHit;
-            itemCast = default;
-            skillOwner = null;
+            ReleaseItemCast();
             this.needsPriorPoison = needsPriorPoison;
             this.resolveDirectDamage = resolveDirectDamage;
             hitCollider = GetComponent<Collider>();
@@ -110,6 +109,15 @@ namespace Necrocis
         {
             itemCast = cast;
             skillOwner = owner;
+            cast.Links?.RetainProjectile();
+        }
+
+        private void ReleaseItemCast()
+        {
+            var links = itemCast.Links;
+            itemCast = default;
+            skillOwner = null;
+            links?.ReleaseProjectile();
         }
 
         public void ConfigureHitDetection(float radius, float heightOffset, float verticalHalfHeight)
@@ -406,8 +414,7 @@ namespace Necrocis
             onEnemyHit = null;
             onDirectPlayerHit = null;
             resolveDirectDamage = null;
-            itemCast = default;
-            skillOwner = null;
+            ReleaseItemCast();
             hitEnemyIds.Clear();
         }
     }

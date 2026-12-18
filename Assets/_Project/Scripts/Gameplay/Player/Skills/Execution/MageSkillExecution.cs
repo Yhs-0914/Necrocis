@@ -10,7 +10,7 @@ namespace Necrocis
         private void ExecuteMageSkill1()
         {
             HealthEffectSource source = GetSkillHealthEffectSource("mage/E");
-            var itemCast = BeginDirectSkillItemCast();
+            using var itemCast = BeginLinkedSkill(isE: true);
             Vector3 center = GetSkillCenter(mageSkill1.forwardOffset);
             float baseDamage = mageSkill1.baseDamage;
             float bonusMin = Mathf.Min(mageSkill1.additionalDamageMin, mageSkill1.additionalDamageMax);
@@ -64,7 +64,7 @@ namespace Necrocis
 
             var targetLife=new EnemyHitLife(target);
             HealthEffectSource source = GetSkillHealthEffectSource("mage/R");
-            var itemCast = BeginDirectSkillItemCast();
+            using var itemCast = BeginLinkedSkill(isE: false);
             float markLifeTime = Mathf.Max(0.1f, Mathf.Min(mageSkill2.markEffectLifetime, mageSkill2.detonationDelay + 0.05f));
             SpawnAttachedSkillEffect(
                 mageSkill2.markEffectPrefab,

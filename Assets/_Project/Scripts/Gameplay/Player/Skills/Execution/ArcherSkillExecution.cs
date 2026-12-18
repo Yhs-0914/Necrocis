@@ -9,7 +9,7 @@ namespace Necrocis
 
         private void ExecuteArcherSkill1FanShot()
         {
-            var itemCast = BeginDirectSkillItemCast();
+            using var itemCast = BeginLinkedSkill(isE: true);
             SkillProjectileDebuff debuff = new SkillProjectileDebuff
             {
                 applyPoison = true,
@@ -67,7 +67,7 @@ namespace Necrocis
         {
             archerSkill2Running = true;
             Vector3 direction = GetArcherSkill2Direction();
-            var itemCast = BeginDirectSkillItemCast();
+            using var itemCast = BeginLinkedSkill(isE: false);
 
             float aimDuration = Mathf.Max(0f, archerSkill2.aimDuration);
             if (aimDuration > 0f)

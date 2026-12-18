@@ -9,6 +9,9 @@ namespace Necrocis
     {
         // A damage pulse and a basic-attack notification have separate clocks.
         // Stopping a channel keeps cooldown history, so repeated presses cannot add free hits.
+        // A beam has three damage pulses per W interval. Share one on-hit
+        // budget between these pulses, as with a multi-projectile volley.
+        private CombatLinkItems.BasicAttack sustainedLinks;
         private bool sustainedBeamActive;
         private bool sustainedNeedsRelease;
         private bool renderingSustainedPulse;
@@ -153,6 +156,7 @@ namespace Necrocis
         {
             if (sustainedBeamActive && playerController != null) playerController.EndBeamChannelPose(requireRelease);
             sustainedBeamActive = false;
+            sustainedLinks = null;
             sustainedPowerWidth = 1f;
             sustainedNeedsRelease |= requireRelease;
             TrimSustainedVisuals(0);

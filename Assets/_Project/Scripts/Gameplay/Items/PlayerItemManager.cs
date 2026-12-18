@@ -157,6 +157,7 @@ namespace Necrocis
         private readonly Dictionary<string, PlayerItemEntry> entryMap = new Dictionary<string, PlayerItemEntry>(StringComparer.OrdinalIgnoreCase);
         private IItemStatRecipient playerStats;
         private IItemEffectLifecycle combatEffects;
+        private CombatLinkItems combatLinks;
         private bool isRestoringSavedItems;
         private bool isChangingItems;
         public bool SplitRegenerationUsedForRun { get; set; }
@@ -285,6 +286,11 @@ namespace Necrocis
                     entryMap.Add(entry.ItemId, entry);
                 }
             }
+
+            // F8 can resolve the staged definitions without changing any campaign draws.
+            if (PlayerItemTestPanel.IsAvailable)
+                foreach (var entry in CombatLinkItemCatalog.Items)
+                    entryMap.TryAdd(entry.ItemId, entry);
         }
 
         private void EnsureTemplateCatalogEntries()
@@ -581,6 +587,9 @@ namespace Necrocis
             ApplyItemEffect(acquiredItem, statDefinition);
 
             EnsureCombatEffectsForInventoryChange();
+            if (PlayerItemTestPanel.IsAvailable && combatLinks == null
+                && CombatLinkItemCatalog.IndexOf(acquiredItem.ItemId) >= 0 && !TryGetComponent(out combatLinks))
+                combatLinks = gameObject.AddComponent<CombatLinkItems>();
             ItemAcquired?.Invoke(this, acquiredItem);
             RecordAcquisition(acquiredItem);
             return true;
@@ -786,6 +795,7 @@ namespace Necrocis
                     state.recordedCapacity = item.GrantedCapacity;
                 }
                 combatEffects?.CapturePersistentItemState(state);
+                combatLinks?.Capture(state);
                 result.Add(state);
             }
 
@@ -821,6 +831,7 @@ namespace Necrocis
                 }
 
                 GetComponent<IItemEffectLifecycle>()?.RestorePersistentItemStates(normalized);
+                combatLinks?.Restore(normalized);
                 ItemInventoryBindings.NormalizeCapacity?.Invoke(this);
             }
             finally

@@ -545,13 +545,14 @@ namespace NecrocisEditor
                             "execution target classification is explicit for branch " + kind);
                         target.Enemy.Stats.SetCurrentHealth(100); target.StartHealth = 100;
                         Hit(pair[0], target, null, "child execution branch " + kind);
-                        Expect(target, kind == 0 ? new[] { 35m, 65m } : new[] { 35m, 35m },
+                        Expect(target, kind == 0 ? new[] { 35m, 65m } : new[] { 35m, 17.5m },
                             kind == 0 ? "nonlethal child hit is followed by normal-enemy execution"
-                                : "elite/boss child hit adds100percent without full execution");
+                                : "elite/boss child hit adds 50 percent without full execution");
                         var expectedSource = effects.GetItemHealthEffectSource("execution_instinct", kind == 0 ? "execution" : "bonus");
                         Check(target.Probe.Sources.Count == 2 && target.Probe.Sources[1] == expectedSource,
                             "execution follow-up uses its own existing effect source");
-                        Equal(kind == 0 ? 0 : 30, target.Enemy.Stats.CurrentHealth, "execution branch final HP " + kind);
+                        // 084 applies a separate 17.5 hit. The fractional remainder stays in its source ledger.
+                        Equal(kind == 0 ? 0 : 48, target.Enemy.Stats.CurrentHealth, "execution branch final HP " + kind);
                         Check(Children().Count == 1, "execution creates no recursive split children");
                     }
                 }

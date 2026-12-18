@@ -96,6 +96,9 @@ namespace Necrocis
         public double coldBloomCooldownRemaining;
         public double pressurePouchCooldownRemaining;
         public double twinStepCooldownRemaining;
+        public int linkItemCount;
+        public double linkItemCooldownRemaining;
+        public double linkItemWindowRemaining;
         public float plateletMembraneShield;
         public float plateletMembraneCooldownRemaining;
         public float recoveryFactorCooldownRemaining;

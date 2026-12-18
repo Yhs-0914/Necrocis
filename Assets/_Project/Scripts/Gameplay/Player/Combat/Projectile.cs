@@ -74,6 +74,8 @@ namespace Necrocis
         private readonly HashSet<long> outboundHitIds = new HashSet<long>();
         private int propAttackToken;
         private bool isDirectBasicShot;
+        private CombatLinkItems.BasicAttack linkedAttack;
+        private Vector3 linkedLaunchPosition;
 
         private Vector3 defaultLocalScale = Vector3.one;
         private bool defaultScaleCached;
@@ -100,7 +102,8 @@ namespace Necrocis
             => LaunchWithItemContext(direction, damage, mask, range, effects, kind, source, 1f);
 
         internal void LaunchWithItemContext(Vector3 direction, BasicAttackDamage initialDamage, LayerMask mask, float range,
-            IProjectileItemEffects effects, SpawnKind kind, HealthEffectSource? source, float inheritedSize, ExplosionAttackProfile? reservedExplosion = null, float powerSize = 1f, bool auxiliary = false)
+            IProjectileItemEffects effects, SpawnKind kind, HealthEffectSource? source, float inheritedSize, ExplosionAttackProfile? reservedExplosion = null, float powerSize = 1f, bool auxiliary = false,
+            CombatLinkItems.BasicAttack links = null)
         {
             unchecked { launchGeneration++; }
             propAttackToken = ResidueRubble.NextAttackToken();
@@ -114,6 +117,8 @@ namespace Necrocis
             spawnKind = kind;
             isDirectBasicShot = kind == SpawnKind.Normal && !auxiliary;
             canSetResonanceTarget = isDirectBasicShot;
+            linkedAttack = isDirectBasicShot ? links : null;
+            linkedLaunchPosition = transform.position;
             flightHeight = transform.position.y;
             ownerTransform = PlayerController.Instance != null ? PlayerController.Instance.transform : null;
 
@@ -370,6 +375,10 @@ namespace Necrocis
                 : piercingProfile.ScaleDamage(launch, currentHitCount);
             if (returning && outboundHitIds.Contains(enemyId)) hitDamage = hitDamage.ScaleAuthored(repeatDamageMultiplier);
 
+            var links = linkedAttack;
+            if (links != null)
+                hitDamage = links.ScaleHit(hitDamage, Vector3.ProjectOnPlane(transform.position - linkedLaunchPosition,
+                    Vector3.up).magnitude, currentHitCount == 0);
             float sourceDamage = hitDamage.Value;
             var itemHit = effects != null && effects.IsAvailable
                 ? effects.PrepareBasicTargetHit(enemy, hitDamage, canSetResonanceTarget)
@@ -392,7 +401,7 @@ namespace Necrocis
             try
             {
                 bool basicShot = spawnKind == SpawnKind.Normal;
-                var directHit = enemy.TakeItemHit(itemHit, damageSource, bodyFlashOnly: basicShot);
+                var directHit = enemy.TakeLinkedShot(itemHit, damageSource, basicShot, out float resolved);
                 if (!IsCurrentFlight(generation)) return HitResult.Terminated;
                 if (directHit.IsUnblockedHit) canSetResonanceTarget = false;
                 if (!basicShot) CombatVfx.PlayProjectileImpact(transform.position, moveDirection);
@@ -405,6 +414,7 @@ namespace Necrocis
                     if (!resolution.Resolve(directHit, appliedDamage, itemImpactPosition, origin,
                             flightIsCurrent ??= IsCurrentFlight, generation, out _)) return HitResult.Terminated;
 
+                    links?.OnHit(hitLife, itemImpactPosition, directHit, resolved);
                     if (emitSplit)
                     {
                         effects.SpawnCapturedSplitProjectiles(splitOrigin, splitDirection, sourceDamage, targetMask, splitRange, hitSplitProfile);
@@ -600,6 +610,7 @@ namespace Necrocis
 
         private void OnDisable()
         {
+            linkedAttack = null;
             unchecked { launchGeneration++; }
             hasImpacted = true;
             if (defaultScaleCached)

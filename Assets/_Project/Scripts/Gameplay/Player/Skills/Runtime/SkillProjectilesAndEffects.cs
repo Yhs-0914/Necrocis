@@ -44,6 +44,15 @@ namespace Necrocis
         private DirectSkillItemCast BeginDirectSkillItemCast() => playerController != null
             ? playerController.GetComponent<PlayerItemCombatEffects>()?.BeginDirectSkillItemCast() ?? default : default;
 
+        private DirectSkillItemCast BeginLinkedSkill(bool isE)
+        {
+            var cast = BeginDirectSkillItemCast();
+            var links = GetComponent<CombatLinkItems>()?.BeginSkill(this, isE, GetFacingDirection(), enemyMask);
+            if (links == null) return cast;
+            links.EmitClassAttack(currentClass);
+            return new DirectSkillItemCast(cast, links);
+        }
+
         // Only the primary skill hit enters this route. Skill DOTs and conditional
         // secondary explosions keep their original damage paths and do not recurse.
         private bool ResolveSkillContact(EnemyController target, float damage, HealthEffectSource source, DirectSkillItemCast itemCast)

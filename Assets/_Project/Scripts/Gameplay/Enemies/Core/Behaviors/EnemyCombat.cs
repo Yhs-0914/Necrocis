@@ -261,15 +261,30 @@ namespace Necrocis
         internal DamageResult TakeItemHit(ItemTargetHit hit, HealthEffectSource source, bool bodyFlashOnly = false)
             => ApplyIncomingDamage(hit.Damage, true, source, bodyFlashOnly: bodyFlashOnly, itemHit: hit);
 
+        // Suture stores the evaluated damage, not the rounded HP loss. Its delayed
+        // payment still goes through the normal gate, ledger and kill accounting.
+        internal DamageResult TakeLinkedShot(ItemTargetHit hit, HealthEffectSource source, bool bodyFlashOnly, out float resolved)
+            => ApplyEvaluatedDamage(hit.Damage, true, source, out resolved, bodyFlashOnly: bodyFlashOnly, itemHit: hit);
+
+        internal DamageResult TakeResolvedItemDamage(float damage, HealthEffectSource source)
+            => ApplyEvaluatedDamage(damage, true, source, out _, bodyFlashOnly: true, alreadyResolved: true);
+
         private DamageResult ApplyIncomingDamage(float damage, bool fromPlayer, HealthEffectSource source,
             bool allowHostSpawn = true, bool bodyFlashOnly = false, ItemTargetHit itemHit = default,
             bool customImpact = false, PeriodicStatus? periodicHit = null, bool contractOnly = false)
+            => ApplyEvaluatedDamage(damage, fromPlayer, source, out _, allowHostSpawn, bodyFlashOnly, itemHit,
+                customImpact, periodicHit, contractOnly);
+
+        private DamageResult ApplyEvaluatedDamage(float damage, bool fromPlayer, HealthEffectSource source,
+            out float resolved, bool allowHostSpawn = true, bool bodyFlashOnly = false, ItemTargetHit itemHit = default,
+            bool customImpact = false, PeriodicStatus? periodicHit = null, bool contractOnly = false, bool alreadyResolved = false)
         {
+            resolved = 0f;
             if (IsDead || IsRetiringLifetime || stats == null || damage <= 0f) return DamageResult.Invalid;
             uint expectedGeneration = SpawnGeneration;
             BasicAttackDamage incoming = itemHit.Amount.Precise ? itemHit.Amount : (BasicAttackDamage)damage;
-            var settled = fromPlayer ? EnemyCombatCalculator.GetIncomingDamage(incoming, statusEffectController) : incoming;
-            float finalDamage = settled.Value;
+            var settled = fromPlayer && !alreadyResolved ? EnemyCombatCalculator.GetIncomingDamage(incoming, statusEffectController) : incoming;
+            float finalDamage = resolved = settled.Value;
             if (finalDamage <= 0f) return DamageResult.Invalid;
             HealthDeltaPreview preview = settled.Precise
                 ? stats.PreviewPreciseDamage(settled.LedgerAmount, source)

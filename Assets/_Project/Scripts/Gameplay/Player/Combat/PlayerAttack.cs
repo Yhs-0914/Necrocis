@@ -248,7 +248,15 @@ namespace Necrocis
             AudioManager.Instance?.PlayPlayerSfx(PlayerSoundId.MeleeAttack);
             Vector3 direction = GetAttackDirection();
             Sprite slashSprite = GetMeleeSlashSprite();
+            var links = GetComponent<CombatLinkItems>()?.BeginBasic(false, direction, meleeTargetMask);
             var area = GetMeleeArea(stats, slashSprite);
+            if (links != null)
+            {
+                area.offset *= links.RangeMultiplier;
+                area.halfExtents.x *= links.RangeMultiplier;
+                area.halfExtents.z *= links.RangeMultiplier;
+                area.slashScale *= links.RangeMultiplier;
+            }
             Vector3 attackOrigin = transform.position;
             Vector3 boxCenter = attackOrigin + direction * area.offset;
             Quaternion rotation = Quaternion.LookRotation(direction);
@@ -257,6 +265,8 @@ namespace Necrocis
             float baseDamage = PlayerCombatCalculator.GetBasicAttackDamage(stats, meleeAttackDamage);
             BasicAttackDamage damage = HasItemEffects ? itemEffects.CaptureBasicDamage(baseDamage, out _) : (BasicAttackDamage)baseDamage;
             var finalDamage = damage.Scale(damageMultiplier).Scale(unstableMultiplier);
+            links?.ReleaseWave(finalDamage.Value);
+            if (!IsCurrentVolley(volley) || playerController.IsDead) return;
             itemEffects?.NotifyBasicAttackPerformed(finalDamage.Value, meleeTargetMask, area.baseReach, direction);
             if (!IsCurrentVolley(volley) || playerController.IsDead) return;
             SpawnMeleeSlashVisual(boxCenter, direction, slashSprite, area.slashScale);
@@ -289,7 +299,8 @@ namespace Necrocis
                     continue;
                 }
 
-                var itemHit = HasItemEffects ? itemEffects.PrepareBasicTargetHit(enemy, finalDamage, canSwitchTarget) : new ItemTargetHit(finalDamage);
+                var linkedDamage = links?.ScaleHit(finalDamage) ?? finalDamage;
+                var itemHit = HasItemEffects ? itemEffects.PrepareBasicTargetHit(enemy, linkedDamage, canSwitchTarget) : new ItemTargetHit(linkedDamage);
                 float appliedDamage = itemHit.Damage;
                 var hitLife = new EnemyHitLife(enemy);
                 Vector3 hitPosition = enemy.transform.position;
@@ -299,6 +310,8 @@ namespace Necrocis
                 if (!resolution.Resolve(directHit, appliedDamage, hitPosition, ItemHitOrigin.DirectAttack,
                         volleyIsCurrent ??= IsCurrentVolley, volley, out bool extended)) return;
                 extendedBleed |= extended;
+                links?.OnHit(hitLife, hitPosition, directHit);
+                if (!IsCurrentVolley(volley)) return;
             }
         }
 
@@ -444,8 +457,15 @@ namespace Necrocis
             var beamProfile = firesBeam ? itemEffects.CaptureBeamProfile().WithPowerSize(powerSize) : default;
             if (renderingSustainedPulse) sustainedPowerWidth = powerSize.Beam;
             float beamRange = firesBeam ? effectiveProjectileRange * itemEffects.GetRangeMultiplier() : 0f;
+            var links = renderingSustainedPulse ? sustainedLinks : null;
             if (notifyBasicAttack)
+            {
+                links = GetComponent<CombatLinkItems>()?.BeginBasic(true, direction, rangedTargetMask);
+                if (renderingSustainedPulse) sustainedLinks = links;
+                links?.ReleaseWave(damage.Value);
+                if (!IsCurrentVolley(volley) || playerController.IsDead) return;
                 itemEffects?.NotifyBasicAttackPerformedAt(damage.Value, rangedTargetMask, effectiveProjectileRange, direction, attackTime);
+            }
 
             if (!IsCurrentVolley(volley) || playerController.IsDead) return;
             var muzzleBody = firesBeam ? null : playerController.AuthoredSpriteRenderer;
@@ -459,14 +479,14 @@ namespace Necrocis
                     direction,
                     beamProfile.ScaleDamage(damage),
                     beamRange,
-                    repeat, playerController.GetHealthEffectSource("basic/beam"), beamProfile, explosion, accuracyOffset, CurrentBeamMuzzle());
+                    repeat, playerController.GetHealthEffectSource("basic/beam"), beamProfile, explosion, accuracyOffset, CurrentBeamMuzzle(), links: links);
                 return;
             }
 
             Vector3? localMuzzle = repeat.Enabled && forwardOrigin.HasValue
                 ? transform.InverseTransformPoint(forwardOrigin.Value) : (Vector3?)null;
             FireProjectileVolleyFromSource(direction, damage, effectiveProjectileRange,
-                playerController.GetHealthEffectSource("basic/ranged"), forwardOrigin, explosion, accuracyOffset, powerSize.Projectile);
+                playerController.GetHealthEffectSource("basic/ranged"), forwardOrigin, explosion, accuracyOffset, powerSize.Projectile, links: links);
             if (repeat.Enabled && IsCurrentVolley(volley))
                 StartCoroutine(FireCellProliferationVolleyDelayed(direction, repeat.Scale(damage), effectiveProjectileRange,
                     localMuzzle, explosion, repeat.Source, powerSize.Projectile));
@@ -477,7 +497,8 @@ namespace Necrocis
         }
 
         private void FireProjectileVolleyFromSource(Vector3 direction, BasicAttackDamage damage, float range,
-            HealthEffectSource source, Vector3? forwardOrigin, ExplosionAttackProfile explosion, float accuracyOffset, float powerSize, bool auxiliary = false)
+            HealthEffectSource source, Vector3? forwardOrigin, ExplosionAttackProfile explosion, float accuracyOffset, float powerSize, bool auxiliary = false,
+            CombatLinkItems.BasicAttack links = null)
         {
             int projectileCount = HasItemEffects ? itemEffects.GetForwardProjectileCount() : 1;
             float spread = HasItemEffects ? itemEffects.GetSpreadAngleForCount(projectileCount) : 0f;
@@ -489,7 +510,7 @@ namespace Necrocis
 
             if (projectileCount <= 1)
             {
-                SpawnProjectileFromSource(firingDirection, forwardDamage, range, Projectile.SpawnKind.Normal, source, forwardOrigin, explosion, powerSize, auxiliary);
+                SpawnProjectileFromSource(firingDirection, forwardDamage, range, Projectile.SpawnKind.Normal, source, forwardOrigin, explosion, powerSize, auxiliary, links);
             }
             else
             {
@@ -498,7 +519,7 @@ namespace Necrocis
                 {
                     float offset = (i - center) * spread;
                     Vector3 shotDirection = Quaternion.Euler(0f, offset, 0f) * firingDirection;
-                    SpawnProjectileFromSource(shotDirection, forwardDamage, range, Projectile.SpawnKind.Normal, source, forwardOrigin, explosion, powerSize, auxiliary);
+                    SpawnProjectileFromSource(shotDirection, forwardDamage, range, Projectile.SpawnKind.Normal, source, forwardOrigin, explosion, powerSize, auxiliary, links);
                 }
             }
 
@@ -535,7 +556,8 @@ namespace Necrocis
             => HasItemEffects ? itemEffects.CaptureBeamProfile() : new BeamAttackProfile(int.MaxValue, .8m);
 
         private void FireBeamVolleyWithProfile(Vector3 facing, BasicAttackDamage damage, float range, ProliferationRoll repeat,
-            HealthEffectSource source, BeamAttackProfile profile, ExplosionAttackProfile explosion, float accuracyOffset, Vector3? mouth, bool rollDamage = true, bool auxiliary = false)
+            HealthEffectSource source, BeamAttackProfile profile, ExplosionAttackProfile explosion, float accuracyOffset, Vector3? mouth, bool rollDamage = true, bool auxiliary = false,
+            CombatLinkItems.BasicAttack links = null)
         {
             uint volley = volleyReservationVersion;
             Vector3? localMouth = repeat.Enabled && mouth.HasValue ? transform.InverseTransformPoint(mouth.Value) : (Vector3?)null;
@@ -558,7 +580,7 @@ namespace Necrocis
 
             if (beamCount <= 1)
             {
-                FireBeamWithProfile(firingDirection, forwardDamage, range, source, profile, explosion, mouth, auxiliary);
+                FireLinkedBeam(firingDirection, forwardDamage, range, source, profile, explosion, mouth, auxiliary, links);
             }
             else
             {
@@ -568,7 +590,7 @@ namespace Necrocis
                     if (!IsCurrentVolley(volley)) return;
                     float offset = (i - center) * spread;
                     Vector3 beamDirection = Quaternion.Euler(0f, offset, 0f) * firingDirection;
-                    FireBeamWithProfile(beamDirection, forwardDamage, range, source, profile, explosion, mouth, auxiliary);
+                    FireLinkedBeam(beamDirection, forwardDamage, range, source, profile, explosion, mouth, auxiliary, links);
                 }
             }
 
@@ -601,7 +623,8 @@ namespace Necrocis
         }
 
         private void SpawnProjectileFromSource(Vector3 direction, BasicAttackDamage damage, float range, Projectile.SpawnKind spawnKind,
-            HealthEffectSource source, Vector3? origin, ExplosionAttackProfile explosion, float powerSize, bool auxiliary)
+            HealthEffectSource source, Vector3? origin, ExplosionAttackProfile explosion, float powerSize, bool auxiliary,
+            CombatLinkItems.BasicAttack links = null)
         {
             PlayerProjectilePool pooler = ResolveObjectPooler();
             if (pooler == null)
@@ -628,7 +651,7 @@ namespace Necrocis
                 return;
             }
 
-            proj.LaunchWithItemContext(forward, damage, rangedTargetMask, range, itemEffects, spawnKind, source, inheritedSize: 1f, reservedExplosion: explosion, powerSize: powerSize, auxiliary: auxiliary);
+            proj.LaunchWithItemContext(forward, damage, rangedTargetMask, range, itemEffects, spawnKind, source, inheritedSize: 1f, reservedExplosion: explosion, powerSize: powerSize, auxiliary: auxiliary, links: links);
             ProjectileDirectionalSprite directionalSprite = projectile.GetComponent<ProjectileDirectionalSprite>();
             if (directionalSprite == null)
             {
@@ -645,6 +668,10 @@ namespace Necrocis
             => FireBeamWithProfile(direction, damage, range, source, CaptureBeamProfile(), CaptureExplosion(true));
 
         private void FireBeamWithProfile(Vector3 direction, BasicAttackDamage damage, float range, HealthEffectSource source, BeamAttackProfile profile, ExplosionAttackProfile explosion, Vector3? mouth = null, bool auxiliary = false)
+            => FireLinkedBeam(direction, damage, range, source, profile, explosion, mouth, auxiliary, null);
+
+        private void FireLinkedBeam(Vector3 direction, BasicAttackDamage damage, float range, HealthEffectSource source,
+            BeamAttackProfile profile, ExplosionAttackProfile explosion, Vector3? mouth, bool auxiliary, CombatLinkItems.BasicAttack links)
         {
             uint volley = volleyReservationVersion;
             EnsureBeamOverlapBuffer();
@@ -685,15 +712,18 @@ namespace Necrocis
                     continue;
                 }
 
-                var itemHit = HasItemEffects ? itemEffects.PrepareBasicTargetHit(enemy, damage, canSwitchTarget) : new ItemTargetHit(damage);
+                var linkedDamage = links?.ScaleHit(damage, Vector3.ProjectOnPlane(enemy.transform.position - origin,
+                    Vector3.up).magnitude, beamHitEnemies.Count == 1) ?? damage;
+                var itemHit = HasItemEffects ? itemEffects.PrepareBasicTargetHit(enemy, linkedDamage, canSwitchTarget) : new ItemTargetHit(linkedDamage);
                 float appliedDamage = itemHit.Damage;
                 var hitLife = new EnemyHitLife(enemy);
                 Vector3 hitPosition = enemy.transform.position;
                 var resolution = new BasicHitResolution(itemEffects, hitLife, !auxiliary);
-                var directHit = enemy.TakeItemHit(itemHit, source);
+                var directHit = enemy.TakeLinkedShot(itemHit, source, false, out float resolved);
                 if (directHit.IsUnblockedHit) canSwitchTarget = false;
                 if (!resolution.Resolve(directHit, appliedDamage, hitPosition, ItemHitOrigin.DirectAttack,
                         volleyIsCurrent ??= IsCurrentVolley, volley, out _)) return;
+                links?.OnHit(hitLife, hitPosition, directHit, resolved);
                 if (HasItemEffects)
                 {
                     if (profile.SplitProfile.Enabled && !splitTriggered)

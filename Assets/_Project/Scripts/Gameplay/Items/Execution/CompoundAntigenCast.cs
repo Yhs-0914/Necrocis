@@ -115,20 +115,37 @@ namespace Necrocis
         }
     }
 
-    internal readonly struct DirectSkillItemCast
+    internal readonly struct DirectSkillItemCast : System.IDisposable
     {
         internal readonly FrozenFissureCast Fissure;
         internal readonly NerveWickRuntime.Cast Wick;
         private readonly CompoundAntigenCast antigen;
+        internal readonly CombatLinkItems.SkillCast Links;
 
         internal DirectSkillItemCast(FrozenFissureCast fissure, CompoundAntigenCast antigen, NerveWickRuntime.Cast wick)
         {
             Fissure = fissure;
             this.antigen = antigen;
+            Links = null;
             Wick = wick;
         }
 
+        internal DirectSkillItemCast(DirectSkillItemCast origin, CombatLinkItems.SkillCast links)
+        {
+            Fissure = origin.Fissure;
+            Wick = origin.Wick;
+            antigen = origin.antigen;
+            Links = links;
+        }
+
+        // The spell body and its projectiles share a cast. Last projectile release
+        // finishes the cast even when the caster has already ended its animation.
+        public void Dispose() => Links?.EndBody();
+
         internal DamageResult ApplyDamage(EnemyController target, float damage, HealthEffectSource source)
+            => Links != null ? Links.ApplyHit(target, damage, source, this) : ApplyBaseDamage(target, damage, source);
+
+        internal DamageResult ApplyBaseDamage(EnemyController target, float damage, HealthEffectSource source)
             => antigen?.Apply(target, damage, source) ?? target.TryTakeDamage(damage, source);
     }
 }

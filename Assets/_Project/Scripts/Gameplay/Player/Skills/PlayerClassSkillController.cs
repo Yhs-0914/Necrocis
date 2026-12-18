@@ -285,6 +285,7 @@ namespace Necrocis
         private void OnDisable()
         {
             LevelUpManager.OnJobChanged -= HandleJobChanged;
+            GetComponent<CombatLinkItems>()?.CancelSkillCasts();
             ResetCooldownState();
         }
 
@@ -295,6 +296,7 @@ namespace Necrocis
 
         public void SetClass(PlayerClassType newClass, bool resetCooldown = true)
         {
+            if (currentClass != newClass) GetComponent<CombatLinkItems>()?.CancelSkillCasts();
             currentClass = newClass;
 
             if (!resetCooldown)
@@ -314,6 +316,12 @@ namespace Necrocis
         public bool IsSkillCoolingDown(SkillSlot slot)
         {
             return GetRemainingCooldown(slot) > 0f;
+        }
+
+        internal void ReduceLinkedUltimateCooldown(float seconds)
+        {
+            if (nextSkill2ReadyTime <= Time.time || seconds <= 0f) return;
+            nextSkill2ReadyTime = Mathf.Max(Time.time, nextSkill2ReadyTime - seconds);
         }
 
         public float GetRemainingCooldown(SkillSlot slot)
