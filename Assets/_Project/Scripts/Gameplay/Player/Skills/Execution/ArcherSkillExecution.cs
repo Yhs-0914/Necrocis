@@ -153,8 +153,24 @@ namespace Necrocis
                 enemyMask,
                 false,
                 default(SkillProjectileDebuff),
-                (enemy, position) => TriggerArcherSkill2VirusExplosionFromSource(enemy, position, source), source, needsPriorPoison: true, resolveDirectDamage: ResolveDirectSkillDamage);
+                (enemy, position) => TriggerArcherSkill2VirusExplosionFromSource(enemy, position, source), source, needsPriorPoison: true, resolveDirectDamage: ResolveDirectSkillDamage,
+                forwardReach: GetSpearReach(projectileObject));
             projectile.BindDirectSkillItemCast(itemCast, this);
+        }
+
+
+        private float GetSpearReach(GameObject shot)
+        {
+            // The bright point is at U = .975. Only the forward half of the
+            // centered sprite is solid. Its faded trailing half cannot hit.
+            if (shot.TryGetComponent(out SpriteRenderer renderer) && renderer.sprite != null)
+            {
+                const float tipU = .975f;
+                Bounds bounds = renderer.sprite.bounds;
+                float tipX = Mathf.Lerp(bounds.min.x, bounds.max.x, tipU);
+                return Mathf.Abs(tipX * renderer.transform.lossyScale.x);
+            }
+            return Mathf.Max(.5f, archerSkill2.projectileVisualLength) * .5f;
         }
 
 
@@ -172,7 +188,9 @@ namespace Necrocis
                 return null;
             }
 
-            EnsureProjectilePhysics(projectileObject);
+            // Only the directed sweep owns hits. An auto-fitted trigger would
+            // use the length of this sprite as its diameter in every direction.
+            if (projectileObject.TryGetComponent(out Collider collider)) collider.enabled = false;
             projectileObject.transform.position = spawnPosition;
             projectileObject.transform.rotation = GetArcherSkill2ProjectileRotation(direction, archerSkill2.projectilePrefab != null);
 
@@ -187,8 +205,6 @@ namespace Necrocis
                 projectileObject.transform.localScale = new Vector3(thickness, length * 0.5f, thickness);
             }
 
-            // The sprite's original bounds and root scale also size the auto-created collider.
-            // Thin the rendered spear only, after physics has been configured.
             SkillVisualLayers.Spear(projectileObject);
             ConfigureArcherSkill2AfterImage(projectileObject);
             return projectileObject;

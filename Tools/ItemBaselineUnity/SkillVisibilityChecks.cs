@@ -1,5 +1,5 @@
 // Run with HubItemPlayMode and HubCombatFixture in a marked disposable project.
-// Keep the collider, input timings, damage and victim selection independent of the artwork.
+// Exercise skill timing, feedback and R contacts against the actual Hub projectile.
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -19,7 +19,7 @@ namespace NecrocisEditor
         {
             public List<string> victims = new List<string>();
             public List<float> nextRoll = new List<float>();
-            public float configuredRadius, scaledColliderRadius, padding, travelSpeed, lifeTime;
+            public float configuredRadius, scaledColliderRadius, padding, travelSpeed, lifeTime, forwardReach;
         }
         private static Report report;
         private static PlayerClassSkillController skills;
@@ -155,12 +155,16 @@ namespace NecrocisEditor
 
                 Setup(JobType.Archer);
                 var line = new[] { Target(2), Target(5), Target(8), Target(12), Target(15), Target(25),
-                    Target(5, .5f), Target(5, 1.5f), Target(5, 3), Target(5, 5), Target(5, 6.5f), Target(5, 9) };
+                    Target(5, .5f), Target(5, 1.5f), Target(5, 3), Target(5, 5), Target(5, 6.5f), Target(5, 9), Target(-2), Target(-4, 1), Target(20) };
                 hp = line.Select(e => e.Stats.CurrentHealth).ToArray();
                 Rand.InitState(829);
                 var shot = R();
                 report.configuredRadius = Get<float>(shot, "hitCheckRadius");
                 report.scaledColliderRadius = PlayerAttackGeometry.ColliderRadius(shot.GetComponent<Collider>());
+                report.forwardReach = Get<float>(shot, "forwardReach");
+                Equal(0, report.scaledColliderRadius, "no length-sized trigger");
+                Equal(.55f, report.configuredRadius, "solid spear half width");
+                Check(Mathf.Abs(report.forwardReach - 5.4f) < .02f, "bright tip at 5.4m from pivot");
                 report.padding = PlayerAttackGeometry.Padding;
                 report.travelSpeed = Get<float>(shot, "speed");
                 report.lifeTime = Get<float>(shot, "lifeTime");
@@ -168,6 +172,8 @@ namespace NecrocisEditor
                     "R rendered below actors");
                 Equal(24, report.travelSpeed, "travel speed");
                 Equal(.65f, report.lifeTime, "flight time");
+                Call(shot, "OnTriggerEnter", line[9].GetComponent<Collider>());
+                Equal(hp[9], line[9].Stats.CurrentHealth, "a stray trigger cannot authorize a spear hit");
                 yield return new WaitForSeconds(.9f);
                 Record("pierce" + pass, line, hp);
                 report.nextRoll.Add(Rand.value);
@@ -176,12 +182,12 @@ namespace NecrocisEditor
                 {
                     float loss = hp[n] - line[n].Stats.CurrentHealth;
                     Check(loss == 8 || loss == 0, "one R hit at most per target " + n);
-                    // Preserve the actual automatically fitted sphere, not just the authored minimum.
-                    Equal(n == 5 || n >= 10 ? 0 : 8, loss, "R travel and lateral boundaries " + n);
+                    Equal(n < 5 || n == 6 || n == 14 ? 8 : 0, loss, "R travel and lateral boundaries " + n);
                 }
                 Setup(JobType.Archer);
-                var infected = new[] { Target(3), Target(4), Target(8) };
+                var infected = new[] { Target(3), Target(4), Target(8), Target(3, 1.5f), Target(3, 3f) };
                 infected[0].StatusEffects.ApplyPoison(4, 3, 1);
+                infected[3].StatusEffects.ApplyPoison(4, 3, 1);
                 hp = infected.Select(e => e.Stats.CurrentHealth).ToArray();
                 R();
                 yield return new WaitForSeconds(.85f);
@@ -189,7 +195,38 @@ namespace NecrocisEditor
                 Equal(14, hp[0] - infected[0].Stats.CurrentHealth, "poisoned 8 + 6");
                 Equal(14, hp[1] - infected[1].Stats.CurrentHealth, "neighbour 8 + 6");
                 Equal(8, hp[2] - infected[2].Stats.CurrentHealth, "distant 8");
+                Equal(6, hp[3] - infected[3].Stats.CurrentHealth, "off-axis poisoned target only receives splash");
+                Equal(0, hp[4] - infected[4].Stats.CurrentHealth, "splash does not seed a second explosion");
                 yield return new WaitForSeconds(.6f);
+
+                // Spawn farthest first. Even if all three touch on frame one,
+                // the boss stops the spear after it pierces the nearer enemy.
+                Setup(JobType.Archer);
+                var behind = Target(5.5f);
+                var boss = Target(3.8f);
+                boss.gameObject.AddComponent<IntestineBossPattern>().enabled = false;
+                var front = Target(2);
+                var targets = new[] { front, boss, behind };
+                hp = targets.Select(e => e.Stats.CurrentHealth).ToArray();
+                shot = R();
+                yield return new WaitForSeconds(.25f);
+                Record("boss" + pass, targets, hp);
+                Equal(8, hp[0] - front.Stats.CurrentHealth, "pierce before boss");
+                Equal(8, hp[1] - boss.Stats.CurrentHealth, "boss takes one hit");
+                Equal(0, hp[2] - behind.Stats.CurrentHealth, "boss blocks further travel");
+                Check(!shot.gameObject.activeInHierarchy, "boss returns spear to pool");
+
+                Setup(JobType.Archer);
+                var probe = Target(2);
+                float edge = probe.GetComponent<Collider>().bounds.extents.x + report.configuredRadius + report.padding;
+                var grazing = new[] { Target(4, edge - .03f), Target(6, edge + .03f),
+                    Target(8, -edge + .03f), Target(10, -edge - .03f) };
+                hp = grazing.Select(e => e.Stats.CurrentHealth).ToArray();
+                R();
+                yield return new WaitForSeconds(.85f);
+                Record("edge" + pass, grazing, hp);
+                for (int n = 0; n < grazing.Length; n++)
+                    Equal(n % 2 == 0 ? 8 : 0, hp[n] - grazing[n].Stats.CurrentHealth, "lateral edge " + n);
             }
             Reset();
         }

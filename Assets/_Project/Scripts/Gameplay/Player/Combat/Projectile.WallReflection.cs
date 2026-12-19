@@ -148,7 +148,7 @@ namespace Necrocis
 
         private static bool Open(BiomeManager biome, int x, int z) => biome.IsValidPosition(x, z) && biome.IsWalkable(x, z);
 
-        private readonly struct TargetContact : IComparable<TargetContact>
+        internal readonly struct TargetContact : IComparable<TargetContact>
         {
             public readonly Collider Collider;
             public readonly EnemyHitLife Life;
@@ -172,24 +172,10 @@ namespace Necrocis
                 length = catchDistance;
                 endsAtWall = false;
             }
-            // Capsule casts omit initial overlaps. Record both before any damage callbacks run.
             using var contacts = ListLease<TargetContact>.Rent();
             var ordered = contacts.Items;
-            float radius = GetScaledHitCheckRadius();
-            Vector3 center = start + Vector3.up * hitCheckHeightOffset;
-            Vector3 axis = Vector3.up * Mathf.Max(.05f, hitCheckVerticalHalfHeight);
-            int overlaps = CompletePhysicsQueries.FillCapsule(center + axis, center - axis, radius, targetMask,
-                QueryTriggerInteraction.Collide, ref hitBuffer);
-            for (int i = 0; i < overlaps; i++) AddContact(hitBuffer[i], 0);
-            if (length > 0)
-            {
-                int count;
-                while ((count = Physics.CapsuleCastNonAlloc(center + axis, center - axis, radius, heading,
-                    enemySweep, length + ContactTolerance, targetMask, QueryTriggerInteraction.Collide)) == enemySweep.Length)
-                    Array.Resize(ref enemySweep, checked(enemySweep.Length * 2));
-                for (int i = 0; i < count; i++) AddContact(enemySweep[i].collider, enemySweep[i].distance);
-            }
-            ordered.Sort();
+            CollectTargetContacts(start + Vector3.up * hitCheckHeightOffset, Mathf.Max(.05f, hitCheckVerticalHalfHeight),
+                heading, length, GetScaledHitCheckRadius(), targetMask, IsBoomerang, ref hitBuffer, ref enemySweep, ordered);
             float offset = 0;
             foreach (var contact in ordered)
             {
@@ -213,12 +199,33 @@ namespace Necrocis
             if (!reachesOwner) return true;
             EndFlight(generation);
             return false;
+        }
+
+        // Sweep the vertical hit volume in travel order. Casts omit targets already
+        // inside the starting volume, so capture both sets before damage callbacks.
+        internal static void CollectTargetContacts(Vector3 center, float halfHeight, Vector3 heading, float length,
+            float radius, LayerMask targetMask, bool tieByIdentity, ref Collider[] hitBuffer, ref RaycastHit[] enemySweep,
+            List<TargetContact> ordered)
+        {
+            Vector3 axis = Vector3.up * halfHeight;
+            int overlaps = CompletePhysicsQueries.FillCapsule(center + axis, center - axis, radius, targetMask,
+                QueryTriggerInteraction.Collide, ref hitBuffer);
+            for (int i = 0; i < overlaps; i++) AddContact(hitBuffer[i], 0);
+            if (length > 0)
+            {
+                int count;
+                while ((count = Physics.CapsuleCastNonAlloc(center + axis, center - axis, radius, heading,
+                    enemySweep, length + ContactTolerance, targetMask, QueryTriggerInteraction.Collide)) == enemySweep.Length)
+                    Array.Resize(ref enemySweep, checked(enemySweep.Length * 2));
+                for (int i = 0; i < count; i++) AddContact(enemySweep[i].collider, enemySweep[i].distance);
+            }
+            ordered.Sort();
 
             void AddContact(Collider collider, float distance)
             {
                 if (!TryGetEnemyController(collider, out var enemy) || enemy.IsDead || !EnemyReceivingShape.Allows(enemy, collider)) return;
                 if (!EnemyReceivingShape.TryGetSweptContact(enemy, center, axis.y, heading, length, radius, targetMask, ref distance)) return;
-                if (distance <= length + ContactTolerance) ordered.Add(new TargetContact(collider, enemy, distance, IsBoomerang ? EnemyHitLife.Identity(enemy) : ordered.Count));
+                if (distance <= length + ContactTolerance) ordered.Add(new TargetContact(collider, enemy, distance, tieByIdentity ? EnemyHitLife.Identity(enemy) : ordered.Count));
             }
         }
 
