@@ -31,7 +31,7 @@ namespace Necrocis
         private readonly Dictionary<long, Mark> pairedTargets = new Dictionary<long, Mark>();
         private Collider[] targets = new Collider[16];
         private readonly List<long> expiredMarks = new List<long>();
-        private double nextMarkCleanup;
+
         private uint lifetime;
         private double Now => Time.timeAsDouble;
         private bool Alive => isActiveAndEnabled && player != null && !player.IsDead;
@@ -44,7 +44,7 @@ namespace Necrocis
         internal void CancelSkillCasts()
         {
             skillLifetime++;
-            pairedTargets.Clear();
+            ClearMarks();
             CancelReturn();
             ClearReflex();
         }
@@ -81,7 +81,7 @@ namespace Necrocis
             states[item.ItemId] = new ItemState
             {
                 Acquired = ++acquisitionSerial,
-                WindowUntil = item.ItemId == PlayerItemIds.CompressedAlveolusId ? Now + 2.5 : 0
+                WindowUntil = item.ItemId == PlayerItemIds.CompressedAlveolusId ? Now + CompressionTime : 0
             };
         }
 
@@ -91,9 +91,9 @@ namespace Necrocis
             if (item.ItemId == PlayerItemIds.MedullaValveId) SetValve(false);
             if (item.ItemId == PlayerItemIds.ResidualMuscleId) CancelReturn();
             if (item.ItemId == PlayerItemIds.ReflexGanglionId) ClearReflex();
-            if (item.ItemId == PlayerItemIds.SutureStingerId) deferred.Clear();
+            if (item.ItemId == PlayerItemIds.SutureStingerId) ClearSutures();
             if (item.ItemId == PlayerItemIds.OrbitVesicleId) ClearOrbits();
-            if (item.ItemId == PlayerItemIds.PairedNerveId) pairedTargets.Clear();
+            if (item.ItemId == PlayerItemIds.PairedNerveId) ClearMarks();
         }
 
         private void SceneChanged(Scene from, Scene to) => ClearTransient();
@@ -103,8 +103,8 @@ namespace Necrocis
             lifetime++;
             CancelReturn();
             ClearReflex();
-            deferred.Clear();
-            pairedTargets.Clear();
+            ClearSutures();
+            ClearMarks();
             ClearOrbits();
         }
 
@@ -136,17 +136,30 @@ namespace Necrocis
                 }
                 int maxCount = entry.itemId == PlayerItemIds.ManaReservoirId ? 6 : entry.itemId == PlayerItemIds.OrbitVesicleId ? 3 : 0;
                 state.Count = Mathf.Clamp(entry.linkItemCount, 0, maxCount);
-                state.ReadyAt = Now + Math.Max(0, Math.Min(30, entry.linkItemCooldownRemaining));
-                state.WindowUntil = Now + Math.Max(0, Math.Min(5, entry.linkItemWindowRemaining));
+                double maxCooldown = entry.itemId switch
+                {
+                    PlayerItemIds.SutureStingerId => SutureCooldown,
+                    PlayerItemIds.ResonantBoneId => ResonanceCooldown,
+                    PlayerItemIds.PairedNerveId => PairCooldown,
+                    _ => 0
+                };
+                state.ReadyAt = Now + Math.Max(0, Math.Min(maxCooldown, entry.linkItemCooldownRemaining));
+                state.WindowUntil = Now + Math.Max(0, Math.Min(entry.itemId == PlayerItemIds.CompressedAlveolusId
+                    ? CompressionTime : CrossValveWindow, entry.linkItemWindowRemaining));
                 if (entry.itemId == PlayerItemIds.CrossValveId)
                 {
                     state.LastAttack = entry.linkItemLastAttack;
-                    state.WindowUntil = Math.Min(state.WindowUntil, Now + CrossValveWindow);
                 }
             }
         }
 
         private const double CrossValveWindow = 1.5;
+        private const double CompressionTime = 2;
+        private const double SutureCooldown = 1.2;
+        private const double ResonanceCooldown = 4;
+        private const double PairCooldown = 8;
+        internal int ManaCharges => Alive && states.TryGetValue(PlayerItemIds.ManaReservoirId, out var mana)
+            ? mana.Count : -1;
 
         private bool StartCrossValveAttack(bool ranged, double time)
         {
@@ -176,6 +189,8 @@ namespace Necrocis
             private readonly ulong acquiredBy;
             private readonly bool crossAttack;
             private bool charged, sutureClaimed, countClaimed, boostedByReflex;
+            internal bool CrossBoost => crossAttack && Has(PlayerItemIds.CrossValveId);
+            internal bool LensTrail(Vector3 at) => Has(PlayerItemIds.DistanceLensId) && FlatDistance(Origin, at) >= 3f;
             internal float SpeedMultiplier => Ranged && crossAttack ? 1.30f : 1f;
             internal float MeleeRange(float current) => crossAttack ? Mathf.Min(2f, current * 1.35f) : current;
 
@@ -216,26 +231,28 @@ namespace Necrocis
                 if (Ranged && Has(PlayerItemIds.SutureStingerId) && !sutureClaimed && Owner.Ready(PlayerItemIds.SutureStingerId))
                 {
                     sutureClaimed = true;
-                    Owner.Cooldown(PlayerItemIds.SutureStingerId, .8);
-                    Owner.deferred.Add(new DeferredHit(PlayerItemIds.SutureStingerId, life, Owner.Now + .4, resolved * .25f));
+                    Owner.Cooldown(PlayerItemIds.SutureStingerId, SutureCooldown);
+                    if (life.IsActiveCandidate && !life.Enemy.IsDead)
+                        Owner.AttachSuture(life, Mathf.Max(1f, resolved * .35f));
                 }
             }
 
-            internal void ReleaseWave(float baseDamage)
+            internal void ReleaseWave()
             {
                 if (charged || !Live) return;
                 charged = true;
+                float power = Owner.stats.AttackPower;
                 if (Has(PlayerItemIds.CompressedAlveolusId))
                 {
                     var state = Owner.states[PlayerItemIds.CompressedAlveolusId];
                     bool release = Owner.Now >= state.WindowUntil;
-                    state.WindowUntil = Owner.Now + 2.5;
-                    if (release) Owner.Arc(PlayerItemIds.CompressedAlveolusId, Origin, Direction, 1.8f, 100f, baseDamage * .3f, Mask);
+                    state.WindowUntil = Owner.Now + CompressionTime;
+                    if (release) Owner.Arc(PlayerItemIds.CompressedAlveolusId, Origin, Direction, 2.4f, 120f, Mathf.Max(1f, power * .6f), Mask, 5);
                 }
                 if (Ranged && Has(PlayerItemIds.OrbitVesicleId) && ++Owner.states[PlayerItemIds.OrbitVesicleId].Count == 4)
                 {
                     Owner.states[PlayerItemIds.OrbitVesicleId].Count = 0;
-                    Owner.AddOrbit(this, baseDamage * .4f);
+                    Owner.AddOrbit(this, power);
                 }
             }
         }
@@ -243,47 +260,13 @@ namespace Necrocis
         internal BasicAttack BeginBasic(bool ranged, Vector3 direction, LayerMask mask, double attackTime)
             => states.Count > 0 && Alive ? new BasicAttack(this, ranged, direction, mask, attackTime) : null;
 
-        private readonly struct DeferredHit
-        {
-            internal readonly string Item;
-            internal readonly EnemyHitLife Target;
-            internal readonly double Due;
-            internal readonly float Damage;
-            internal DeferredHit(string item, EnemyHitLife target, double due, float damage)
-            { Item = item; Target = target; Due = due; Damage = damage; }
-        }
-
-        private readonly struct Mark
-        {
-            internal readonly EnemyHitLife Target;
-            internal readonly double Until;
-            internal Mark(EnemyHitLife target, double until) { Target = target; Until = until; }
-        }
-
         private void Update()
         {
             if (states.Count == 0) return;
             if (!Alive) { ClearTransient(); return; }
             TickSkillLinks();
-            if (Now >= nextMarkCleanup && pairedTargets.Count > 0)
-            {
-                nextMarkCleanup = Now + .5;
-                expiredMarks.Clear();
-                foreach (var mark in pairedTargets)
-                    if (!mark.Value.Target.IsActiveCandidate || mark.Value.Target.Enemy.IsDead || Now >= mark.Value.Until) expiredMarks.Add(mark.Key);
-                foreach (long id in expiredMarks) pairedTargets.Remove(id);
-            }
-            for (int i = deferred.Count - 1; i >= 0; i--)
-            {
-                // Damage callbacks can remove the item and cancel other pending hits.
-                if (i >= deferred.Count) continue;
-                var hit = deferred[i];
-                if (!Has(hit.Item) || !hit.Target.IsActiveCandidate || hit.Target.Enemy.IsDead) { deferred.RemoveAt(i); continue; }
-                if (Now < hit.Due) continue;
-                deferred.RemoveAt(i);
-                var enemy = hit.Target.Enemy;
-                enemy.TakeResolvedItemDamage(hit.Damage, Source(hit.Item));
-            }
+            TickMarks();
+            TickSutures();
             TickOrbits();
         }
 

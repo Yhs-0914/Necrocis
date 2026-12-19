@@ -112,13 +112,13 @@ namespace NecrocisEditor
             Reset("compressed_alveolus");
             var e = Target();
             saved = inv.CaptureSavedItems();
-            Check(saved[0].linkItemWindowRemaining > 2, "092 starts uncharged");
+            Equal(2f, (float)saved[0].linkItemWindowRemaining, "092 starts uncharged");
             saved[0].linkItemWindowRemaining = 0;
             inv.RestoreSavedItems(saved);
             Call(attack, "MeleeAttack");
-            Equal(974, e.Stats.CurrentHealth, "092 charged arc and Q");
+            Equal(968, e.Stats.CurrentHealth, "092 charged arc and Q");
             Call(attack, "MeleeAttack");
-            Equal(954, e.Stats.CurrentHealth, "092 cannot repeat immediately");
+            Equal(948, e.Stats.CurrentHealth, "092 cannot repeat immediately");
 
             Reset("suture_stinger");
             e = Target(3);
@@ -129,7 +129,7 @@ namespace NecrocisEditor
             Hit(shot, e);
             Equal(980, e.Stats.CurrentHealth, "093 direct shot");
             yield return new WaitForSeconds(.45f);
-            Equal(975, e.Stats.CurrentHealth, "093 delayed payment");
+            Equal(973, e.Stats.CurrentHealth, "093 delayed payment");
             Reset("suture_stinger");
             e = Target(3);
             Hit(Shoot(), e);
@@ -145,7 +145,7 @@ namespace NecrocisEditor
             e = Target(3);
             Shoot().gameObject.SetActive(false);
             yield return new WaitForSeconds(.8f);
-            Equal(992, e.Stats.CurrentHealth, "094 fourth volley launches independent orbit shot");
+            Equal(988, e.Stats.CurrentHealth, "094 fourth volley launches independent orbit shot");
 
             Reset("distance_lens");
             e = Target(6);
@@ -198,7 +198,7 @@ namespace NecrocisEditor
             Reset("resonant_bone");
             var group = new[] { Target(1.5f, -.5f), Target(), Target(1.5f, .5f) };
             Call(skills, "ExecuteWarriorSkill1Cleave");
-            foreach (var target in group) Equal(941, target.Stats.CurrentHealth, "102 one pulse after three distinct hits");
+            foreach (var target in group) Equal(938, target.Stats.CurrentHealth, "102 one pulse after three distinct hits");
 
             foreach (var order in Orders(new[] { "mana_reservoir", "heart_sniper", "compound_antigen", "frozen_fissure" }))
             {
@@ -211,7 +211,7 @@ namespace NecrocisEditor
                 gate = new Gate();
                 using (e.BindDamageGate(gate)) Call(skills, "ExecuteWarriorSkill1Cleave");
                 Check(gate.Hits.Count == 2, "103 preserves step 4 skill count");
-                Equal(91.5f, gate.Hits[0].damage, "081 x 103 x 125");
+                Equal(99.125f, gate.Hits[0].damage, "081 x 103 x 125");
                 Equal(11f, gate.Hits[1].damage, "122 resolves once");
                 Check(Row("mana_reservoir").linkItemCount == 0, "103 charge spent");
             }
@@ -219,14 +219,14 @@ namespace NecrocisEditor
             Reset("differentiation_cell");
             e = Target();
             Call(skills, "ExecuteWarriorSkill1Cleave");
-            Equal(941, e.Stats.CurrentHealth, "105 warrior arc");
+            Equal(940, e.Stats.CurrentHealth, "105 warrior arc");
             skills.ApplyJob(JobType.Mage);
             Reset("differentiation_cell");
             e = Target(.9f);
             Call(skills, "ExecuteMageSkill1");
             float before = e.Stats.CurrentHealth;
             yield return new WaitForSeconds(.55f);
-            Equal(before - 9, e.Stats.CurrentHealth, "105 delayed mage pulse");
+            Equal(before - 8, e.Stats.CurrentHealth, "105 delayed mage pulse");
 
             skills.ApplyJob(JobType.Archer);
             Reset("differentiation_cell");
@@ -235,7 +235,7 @@ namespace NecrocisEditor
             foreach (var arrow in Object.FindObjectsByType<SkillProjectile>(FindObjectsSortMode.None))
                 arrow.gameObject.SetActive(false);
             yield return new WaitForSeconds(.35f);
-            Equal(991, e.Stats.CurrentHealth, "105 archer independent afterimage arrow");
+            Equal(985, e.Stats.CurrentHealth, "105 archer independent afterimage arrow");
 
             Reset("resonant_bone");
             group = new[] { Target(2, -.5f), Target(2), Target(2, .5f) };
@@ -248,10 +248,10 @@ namespace NecrocisEditor
                 Physics.SyncTransforms();
                 Call(arrows[i], "TryApplyHit", group[i].GetComponent<Collider>());
             }
-            Check(Row("resonant_bone").linkItemCooldownRemaining == 0, "102 waits for outstanding projectiles");
+            Equal(4, (float)Row("resonant_bone").linkItemCooldownRemaining, "102 triggers on the third hit with arrows in flight");
             before = group[1].Stats.CurrentHealth;
             foreach (var arrow in arrows) arrow.gameObject.SetActive(false);
-            Equal(before - 9, group[1].Stats.CurrentHealth, "102 last arrow resolves only one pulse");
+            Equal(before, group[1].Stats.CurrentHealth, "102 last arrow cannot repeat the explosion");
 
             skills.ApplyJob(JobType.Mage);
             Reset("residual_muscle");
@@ -274,7 +274,7 @@ namespace NecrocisEditor
             Call(skills, "ExecuteMageSkill1");
             gate = new Gate();
             using (e.BindDamageGate(gate)) yield return (IEnumerator)Call(skills, "ExecuteMageSkill2", e);
-            Equal(19.2f, gate.Hits.Single().damage, "108 same target E to R");
+            Equal(20.8f, gate.Hits.Single().damage, "108 same target E to R");
             Reset("distance_lens");
             e = Target(5);
             gate = new Gate();

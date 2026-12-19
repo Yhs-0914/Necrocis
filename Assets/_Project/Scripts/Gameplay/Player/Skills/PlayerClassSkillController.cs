@@ -358,6 +358,8 @@ namespace Necrocis
             return Mathf.Max(floor, ready - OverlapBonus(Time.time));
         }
 
+        public int ManaCharges => GetComponent<CombatLinkItems>()?.ManaCharges ?? -1;
+
         public bool IsValveAccelerating => hasMedullaValve && IsSkillCoolingDown(SkillSlot.Skill1)
             && IsSkillCoolingDown(SkillSlot.Skill2)
             && (ReadyTime(SkillSlot.Skill1) > earliestE || ReadyTime(SkillSlot.Skill2) > earliestR);

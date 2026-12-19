@@ -259,11 +259,12 @@ namespace Necrocis
             float baseDamage = PlayerCombatCalculator.GetBasicAttackDamage(stats, meleeAttackDamage);
             BasicAttackDamage damage = HasItemEffects ? itemEffects.CaptureBasicDamage(baseDamage, out _) : (BasicAttackDamage)baseDamage;
             var finalDamage = damage.Scale(damageMultiplier).Scale(unstableMultiplier);
-            links?.ReleaseWave(finalDamage.Value);
+            links?.ReleaseWave();
             if (!IsCurrentVolley(volley) || playerController.IsDead) return;
             itemEffects?.NotifyBasicAttackPerformed(finalDamage.Value, meleeTargetMask, area.baseReach, direction);
             if (!IsCurrentVolley(volley) || playerController.IsDead) return;
             SpawnMeleeSlashVisual(boxCenter, direction, slashSprite, area.slashScale);
+            if (links?.CrossBoost == true) CombatLinkVisuals.CrossSlash(links.Origin + links.Owner.BodyOffset, direction, area.halfExtents.x);
 
             EnsureMeleeOverlapBuffer();
             bool canSwitchTarget = true;
@@ -456,7 +457,7 @@ namespace Necrocis
             {
                 links = GetComponent<CombatLinkItems>()?.BeginBasic(true, direction, rangedTargetMask, attackTime);
                 if (renderingSustainedPulse) sustainedLinks = links;
-                links?.ReleaseWave(damage.Value);
+                links?.ReleaseWave();
                 if (!IsCurrentVolley(volley) || playerController.IsDead) return;
                 itemEffects?.NotifyBasicAttackPerformedAt(damage.Value, rangedTargetMask, effectiveProjectileRange, direction, attackTime);
             }

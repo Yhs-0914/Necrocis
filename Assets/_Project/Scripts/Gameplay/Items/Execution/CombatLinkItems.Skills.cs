@@ -16,13 +16,16 @@ namespace Necrocis
             internal readonly Vector3 Origin, Direction;
             internal readonly LayerMask Mask;
             private readonly float damageMultiplier;
-            private int projectiles, resolving;
-            private bool bodyEnded, finished, pairedUsed, reflexTriggered;
-            private Vector3 lastPosition;
+            private readonly float power;
+            private readonly PlayerClassType job;
+            private bool bodyEnded, pairedUsed, reflexTriggered;
+            private Vector3? pendingResonance;
 
-            internal SkillCast(CombatLinkItems owner, bool isE, Vector3 direction, LayerMask mask)
+            internal SkillCast(CombatLinkItems owner, PlayerClassType job, bool isE, Vector3 direction, LayerMask mask)
             {
                 this.owner = owner; IsE = isE;
+                this.job = job;
+                power = owner.stats.AttackPower;
                 Origin = owner.player.transform.position; Direction = direction; Mask = mask;
                 ownerLife = owner.lifetime;
                 skillLife = owner.skillLifetime;
@@ -31,7 +34,7 @@ namespace Necrocis
                 if (isE && Has(PlayerItemIds.ManaReservoirId) && owner.states[PlayerItemIds.ManaReservoirId].Count >= 6)
                 {
                     owner.states[PlayerItemIds.ManaReservoirId].Count = 0;
-                    damageMultiplier *= 1.2f;
+                    damageMultiplier = 1.3f;
                 }
                 if (!isE && Has(PlayerItemIds.ResidualMuscleId)) owner.MarkReturn(this);
                 if (Has(PlayerItemIds.ResonantBoneId)) hits = new HashSet<long>();
@@ -39,14 +42,13 @@ namespace Necrocis
 
             internal bool Live => owner != null && owner.Alive && owner.lifetime == ownerLife && owner.skillLifetime == skillLife;
             internal bool Has(string id) => Live && owner.Has(id, acquiredBy);
-            internal void RetainProjectile() { if (!finished) projectiles++; }
-            internal void ReleaseProjectile() { projectiles = Math.Max(0, projectiles - 1); TryFinish(); }
             internal void EndBody()
             {
                 if (bodyEnded) return;
                 bodyEnded = true;
-                if (!IsE && Live) owner.FinishReturnCast(this);
-                TryFinish();
+                if (!Live) return;
+                if (!IsE) owner.FinishReturnCast(this);
+                else if (Has(PlayerItemIds.DifferentiationCellId)) EmitClassAttack();
             }
 
             internal DamageResult ApplyHit(EnemyController target, float damage, HealthEffectSource source, DirectSkillItemCast cast)
@@ -55,77 +57,74 @@ namespace Necrocis
                 // A job change or inventory restore can end the item context while
                 // an already-fired skill projectile is still completing its flight.
                 if (!Live) return cast.ApplyBaseDamage(target, damage, source);
-                resolving++;
-                try
+                long id = EnemyHitLife.Identity(target);
+                var life = new EnemyHitLife(target);
+                Vector3 position = target.transform.position;
+                float outgoing = damage * damageMultiplier;
+                bool usePair = !IsE && !pairedUsed && Has(PlayerItemIds.PairedNerveId) && owner.Ready(PlayerItemIds.PairedNerveId)
+                    && owner.pairedTargets.TryGetValue(id, out var mark) && mark.Target.IsCurrent && owner.Now < mark.Until;
+                if (usePair) outgoing *= 1.3f;
+                if (Has(PlayerItemIds.DistanceLensId)) outgoing *= DistanceBonus(Origin, position);
+                DamageResult result = cast.ApplyBaseDamage(target, outgoing, source);
+                if (!result.IsUnblockedHit || !Live) return result;
+
+                if (!reflexTriggered && Has(PlayerItemIds.ReflexGanglionId))
                 {
-                    long id = EnemyHitLife.Identity(target);
-                    var life = new EnemyHitLife(target);
-                    Vector3 position = target.transform.position;
-                    float outgoing = damage * damageMultiplier;
-                    bool usePair = !IsE && !pairedUsed && Has(PlayerItemIds.PairedNerveId) && owner.Ready(PlayerItemIds.PairedNerveId)
-                        && owner.pairedTargets.TryGetValue(id, out var mark) && mark.Target.IsCurrent && owner.Now < mark.Until;
-                    if (usePair) outgoing *= 1.2f;
-                    if (Has(PlayerItemIds.DistanceLensId)) outgoing *= DistanceBonus(Origin, position);
-                    DamageResult result = cast.ApplyBaseDamage(target, outgoing, source);
-                    if (!result.IsUnblockedHit || !Live) return result;
-                    hits?.Add(id);
-                    lastPosition = position;
-                    if (!reflexTriggered && Has(PlayerItemIds.ReflexGanglionId))
-                    {
-                        reflexTriggered = true;
-                        owner.ArmReflex();
-                    }
-                    if (IsE && Has(PlayerItemIds.PairedNerveId)) owner.pairedTargets[id] = new Mark(life, owner.Now + 5);
-                    if (usePair)
-                    {
-                        pairedUsed = true;
-                        owner.pairedTargets.Remove(id);
-                        owner.Cooldown(PlayerItemIds.PairedNerveId, 8);
-                    }
-                    return result;
+                    reflexTriggered = true;
+                    owner.ArmReflex();
                 }
-                finally { resolving--; TryFinish(); }
+                if (IsE && Has(PlayerItemIds.PairedNerveId) && life.IsActiveCandidate && !target.IsDead)
+                    owner.MarkPair(id, life);
+                if (usePair && Has(PlayerItemIds.PairedNerveId))
+                {
+                    pairedUsed = true;
+                    owner.RemoveMark(id);
+                    owner.Cooldown(PlayerItemIds.PairedNerveId, PairCooldown);
+                }
+                if (hits != null && hits.Count < 3 && hits.Add(id) && hits.Count == 3
+                    && Has(PlayerItemIds.ResonantBoneId) && owner.Ready(PlayerItemIds.ResonantBoneId))
+                {
+                    owner.Cooldown(PlayerItemIds.ResonantBoneId, ResonanceCooldown);
+                    pendingResonance = position;
+                }
+                return result;
             }
 
-            private void TryFinish()
+            // Finish the primary target's item effects before resolving the third-hit explosion.
+            internal void ResolveResonance()
             {
-                if (finished || !bodyEnded || projectiles != 0 || resolving != 0) return;
-                finished = true;
-                if (!Live) return;
-                if (hits != null && hits.Count >= 3 && Has(PlayerItemIds.ResonantBoneId) && owner.Ready(PlayerItemIds.ResonantBoneId))
-                {
-                    owner.Cooldown(PlayerItemIds.ResonantBoneId, 5);
-                    owner.Blast(PlayerItemIds.ResonantBoneId, lastPosition, 1.4f, owner.stats.AttackPower * .45f, Mask);
-                }
+                if (!pendingResonance.HasValue) return;
+                var position = pendingResonance.Value;
+                pendingResonance = null;
+                if (Has(PlayerItemIds.ResonantBoneId))
+                    owner.Blast(PlayerItemIds.ResonantBoneId, position, 1.8f, Mathf.Max(1f, power * .6f), Mask, 5);
             }
 
-            internal void EmitClassAttack(PlayerClassType job)
+            private void EmitClassAttack()
             {
-                if (!IsE || !Has(PlayerItemIds.DifferentiationCellId)) return;
-                float damage = owner.stats.AttackPower * .45f;
                 switch (job)
                 {
                     case PlayerClassType.Warrior:
-                        owner.Arc(PlayerItemIds.DifferentiationCellId, Origin, Direction, 1.6f, 100f, damage, Mask);
+                        owner.Arc(PlayerItemIds.DifferentiationCellId, Origin, Direction, 2f, 100f, power * .50f, Mask, 3);
                         break;
                     case PlayerClassType.Archer:
-                        CombatLinkShot.Spawn(owner, PlayerItemIds.DifferentiationCellId, Direction, Origin + Vector3.up * .8f, damage, 3f, Mask);
+                        CombatLinkShot.Spawn(owner, PlayerItemIds.DifferentiationCellId, Direction, Origin + Vector3.up * .8f, power * .75f, 6f, Mask);
                         break;
                     case PlayerClassType.Mage:
-                        owner.StartCoroutine(owner.DelayedClassPulse(this, damage));
+                        owner.StartCoroutine(owner.DelayedClassPulse(this, power * .40f));
                         break;
                 }
             }
         }
 
-        internal SkillCast BeginSkill(bool isE, Vector3 direction, LayerMask mask)
-            => states.Count > 0 && Alive ? new SkillCast(this, isE, direction, mask) : null;
+        internal SkillCast BeginSkill(PlayerClassType job, bool isE, Vector3 direction, LayerMask mask)
+            => states.Count > 0 && Alive ? new SkillCast(this, job, isE, direction, mask) : null;
 
         private System.Collections.IEnumerator DelayedClassPulse(SkillCast cast, float damage)
         {
             yield return new WaitForSeconds(.45f);
             if (!cast.Has(PlayerItemIds.DifferentiationCellId)) yield break;
-            Blast(PlayerItemIds.DifferentiationCellId, cast.Origin, 1.2f, damage, cast.Mask);
+            Blast(PlayerItemIds.DifferentiationCellId, cast.Origin, 2.5f, damage, cast.Mask, 4);
         }
     }
 }

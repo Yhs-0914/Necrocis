@@ -109,15 +109,12 @@ namespace Necrocis
         {
             itemCast = cast;
             skillOwner = owner;
-            cast.Links?.RetainProjectile();
         }
 
         private void ReleaseItemCast()
         {
-            var links = itemCast.Links;
             itemCast = default;
             skillOwner = null;
-            links?.ReleaseProjectile();
         }
 
         public void ConfigureHitDetection(float radius, float heightOffset, float verticalHalfHeight)
@@ -259,9 +256,11 @@ namespace Necrocis
                 float impactDamage = resolveDirectDamage != null ? resolveDirectDamage(enemy, damage) : damage;
                 var impact = itemCast.Fissure?.Prepare(enemy) ?? default;
                 var wick = itemCast.Wick.Prepare(enemy);
+                var links = itemCast.Links;
                 var directHit = itemCast.ApplyDamage(enemy, impactDamage, damageSource);
                 if (!IsCurrentFlight(generation)) return HitResult.Terminated;
                 skillOwner?.ApplyDirectSkillItemEffects(enemy, hitLife.Generation, impactDamage, directHitPosition, directHit, impact, wick);
+                links?.ResolveResonance();
                 if (!IsCurrentFlight(generation)) return HitResult.Terminated;
                 onDirectPlayerHit?.Invoke(enemy, hitLife.Generation, impactDamage, directHitPosition, directHit);
                 if (!IsCurrentFlight(generation)) return HitResult.Terminated;

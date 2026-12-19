@@ -138,8 +138,7 @@ namespace Necrocis
             Links = links;
         }
 
-        // The spell body and its projectiles share a cast. Last projectile release
-        // finishes the cast even when the caster has already ended its animation.
+        // Arrows keep the shared hit context after the caster finishes the action.
         public void Dispose() => Links?.EndBody();
 
         internal DamageResult ApplyDamage(EnemyController target, float damage, HealthEffectSource source)

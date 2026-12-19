@@ -34,6 +34,8 @@ public class PlayerSkillCooldownUIBinder : MonoBehaviour
     private const float SlotSpacing = 0f;
 
     private GameObject valveE, valveR, returnMarker;
+    private RectTransform manaGauge;
+    private int shownCharges = -1;
     private int lastAppliedScreenWidth = -1;
     private int lastAppliedScreenHeight = -1;
 
@@ -66,6 +68,7 @@ public class PlayerSkillCooldownUIBinder : MonoBehaviour
         Unsubscribe();
         UnsubscribeLevelEvents();
         SetHints(false, false);
+        SetManaCharges(-1);
 
         if (persistentInstance == this)
         {
@@ -75,6 +78,8 @@ public class PlayerSkillCooldownUIBinder : MonoBehaviour
 
     private void LateUpdate()
     {
+        SetManaCharges(skillController != null && skillDisplay != null && skillEUI != null && skillEUI.IsUnlocked
+            ? skillDisplay.ManaCharges : -1);
         bool active = skillController != null && skillDisplay != null && skillRUI != null && skillRUI.IsUnlocked;
         SetHints(active && skillEUI != null && skillEUI.IsUnlocked && skillDisplay.IsValveAccelerating,
             active && skillDisplay.CanReturnToMuscle);
@@ -84,6 +89,23 @@ public class PlayerSkillCooldownUIBinder : MonoBehaviour
         }
 
         ApplyResponsiveLayout();
+    }
+
+    private void SetManaCharges(int charges)
+    {
+        if (charges == shownCharges) return;
+        shownCharges = charges;
+        if (manaGauge == null && charges >= 0)
+        {
+            manaGauge = HintRoot(skillEUI, "103 Mana reservoir");
+            for (int i = 0; i < 6; ++i)
+                Bar(manaGauge, i * 20 - 50, -58, 16, 9, Color.white);
+        }
+        if (manaGauge == null) return;
+        manaGauge.gameObject.SetActive(charges >= 0);
+        for (int i = 0; i < 6 && charges >= 0; ++i)
+            manaGauge.GetChild(i).GetComponent<Image>().color = i >= charges ? new Color(.14f, .17f, .25f)
+                : charges == 6 ? new Color(1f, .89f, .45f) : new Color(.42f, .82f, 1f);
     }
 
     private void SetHints(bool valve, bool returning)

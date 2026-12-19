@@ -53,6 +53,7 @@ namespace Necrocis
             public SkillDisplay(PlayerClassSkillController skills){this.skills=skills;}
             public UnityEngine.Object Owner=>skills;
             private static PlayerClassSkillController.SkillSlot Slot(int value)=>value==1?PlayerClassSkillController.SkillSlot.Skill1:PlayerClassSkillController.SkillSlot.Skill2;
+            public int ManaCharges => skills.ManaCharges;
             public bool IsValveAccelerating => skills.IsValveAccelerating;
             public bool CanReturnToMuscle => skills.CanReturnToMuscle;
             public float GetRemainingCooldown(int slot)=>skills.GetRemainingCooldown(Slot(slot));

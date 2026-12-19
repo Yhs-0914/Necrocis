@@ -47,9 +47,8 @@ namespace Necrocis
         private DirectSkillItemCast BeginLinkedSkill(bool isE)
         {
             var cast = BeginDirectSkillItemCast();
-            var links = GetComponent<CombatLinkItems>()?.BeginSkill(isE, GetFacingDirection(), enemyMask);
+            var links = GetComponent<CombatLinkItems>()?.BeginSkill(currentClass, isE, GetFacingDirection(), enemyMask);
             if (links == null) return cast;
-            links.EmitClassAttack(currentClass);
             return new DirectSkillItemCast(cast, links);
         }
 
@@ -64,6 +63,7 @@ namespace Necrocis
             var wick = itemCast.Wick.Prepare(target);
             var hit = itemCast.ApplyDamage(target, impactDamage, source);
             ApplyDirectSkillItemEffects(target, generation, impactDamage, position, hit, impact, wick);
+            itemCast.Links?.ResolveResonance();
             // A class skill can have an innate contact effect (e.g. warrior E bleed)
             // even when its damage was blocked. Only item procs require an unblocked hit.
             return hit.HitAccepted && target != null && target.SpawnGeneration == generation && !target.IsDead;
