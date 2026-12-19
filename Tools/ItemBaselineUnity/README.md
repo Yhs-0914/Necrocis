@@ -134,3 +134,19 @@ W2 시점의 회귀 카탈로그는 70종(기존 68 + 신규 007·009)이었다.
 분열 설명을 명확히 했으므로 설명 검증에는 `Docs/Items/W3/split-013-015/description-map.json`을 사용한다. 원본 W0의59개 숫자는 그대로이며 014의 승인된 문구만 갱신한 사본이다. 원본을 덮어쓰지 않는다.
 
 예약 관측 fixture는 생성 직후 부모 표적 재접촉으로 탄이 사라지는 것을 막으려고 표적 콜라이더를 잠시 제어한다. 게임에는 이 제외 정책을 추가하지 않았다. 풀 검사는 원자적 쌍 예약이 아니라 필요한 비활성 용량과 포화 시 대여 확장을 확인한다. [분열 결과](../../Docs/Items/W3/split-013-015/RESULTS.md)에 원본 부족 용량 실패와 최종 검증을 보관했다.
+
+## 기본 Q 몬스터별 적중 검사
+
+`HubItemPlayMode`, `HubCombatFixture`, `MeleeRosterChecks`를 격리된 테스트 복사본의 Editor 폴더에 함께 둔다. 아래 두 명령은 각각 새 게임에서 시작한다. `UNITY`는 프로젝트에 맞는 Unity 실행 파일, `PROJECT`는 격리 표식이 있는 테스트 프로젝트, `RESULTS`는 새 결과 폴더의 절대 경로다.
+
+```sh
+mkdir -p "$RESULTS/world" "$RESULTS/final"
+"$UNITY" -batchmode -projectPath "$PROJECT" -executeMethod NecrocisEditor.MeleeRosterChecks.Run \
+  -meleeRosterReport "$RESULTS/world/result.json" -meleeCapture -logFile "$RESULTS/world/editor.log"
+"$UNITY" -batchmode -projectPath "$PROJECT" -executeMethod NecrocisEditor.MeleeRosterChecks.RunFinal \
+  -meleeRosterReport "$RESULTS/final/result.json" -meleeCapture -logFile "$RESULTS/final/editor.log"
+```
+
+`Run`은 4개 지역의 스폰 규칙과 몬스터 정의 목록을 대조하고 분열 개체·소환체·지역 보스 단계를 검사한다. `RunFinal`은 최종전 소환수, 기둥, 약화 보스, 본체와 반사·분리 상태를 검사한다. `-meleeCapture`를 빼면 이미지 저장을 건너뛴다.
+
+각 표적의 첫 공격은 아이템 없이 공격력 1로 Q 입력을 재생한다. `before`와 `after`는 이때의 HP다. 이후 체력을 복원하며 실제 근접공격 함수를 방향별로 호출한다. `losses`는 +X부터 Y축 기준 45도씩 회전한 8회 결과이고 `missLoss`는 사거리 밖 손실이다. 정상 표적의 기대값은 각각 1과 0이다. 보스의 반사·분리 중에는 적중 이벤트 1회, HP 손실 0을 별도로 확인한다.

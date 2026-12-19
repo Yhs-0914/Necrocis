@@ -49,25 +49,17 @@ namespace Necrocis
             "....77...................7887..........",
             "..........................77...........");
 
-        internal static Sprite Crescent => crescent != null ? crescent : crescent = Radial("Split blade", 112, p =>
+        internal static Sprite Crescent => crescent != null ? crescent : crescent = Radial("Echo", 136, p =>
         {
-            float r = p.magnitude;
-            float angle = Mathf.Atan2(p.x, p.y) * Mathf.Rad2Deg;
-            float t = Mathf.Abs(angle) / 50f;
-            if (t > 1) return 0;
-            float width = .17f * (1 - t * t);
-            float d = .975f - r;
-            if (d >= 0 && d < width)
-            {
-                if (d < .028f) return 6;
-                if (d < width * .6f) return 5;
-                return d < width * .85f ? 4 : 2;
-            }
-            // A second broken edge, three ridged teeth and tapered tips.
-            float tooth = Mathf.Repeat(angle + 12, 24f) / 24f;
-            if (t < .71f && d < width + .13f * tooth && d >= width && tooth > .32f)
-                return tooth > .86f ? 6 : 4;
-            if (t < .82f && d > .32f && d < .32f + width * .30f) return 5;
+            float t = Mathf.Atan2(p.x, p.y) * Mathf.Rad2Deg / 50f;
+            if (Mathf.Abs(t) > 1f) return 0;
+            float radius = .94f - .18f * (t - .25f) * (t - .25f);
+            float h = radius - p.magnitude;
+            float taper = 1f - t * t;
+            if (h >= 0 && h < taper * .13f)
+                return h < taper * .022f ? 4 : h < taper * .061f ? 6 : h < taper * .086f ? 3 : 2;
+            if (h < 0 && h > -.042f * taper && (t > .2f || t < -.09f)) return 3;
+            if (h > taper * .17f && h < taper * .22f && t < .4f) return 3;
             return 0;
         });
 

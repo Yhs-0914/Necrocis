@@ -134,7 +134,7 @@ namespace Necrocis
 
             // The damage is immediate. Offset only the secondary swing from the warrior's E.
             ItemLinkVisual.SpawnGround(CombatLinkArt.Crescent, origin, Vector2.one * (radius * 2f),
-                new Color(1f, 1f, 1f, .96f), .31f, direction, expand: true, overlay: true, delay: .16f);
+                Color.white, .24f, direction, expand: true, overlay: true, delay: .21f);
         }
 
         private static Sprite CreateGroundMark(string name, Func<Vector2, float> shape)
