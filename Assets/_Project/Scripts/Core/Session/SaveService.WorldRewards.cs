@@ -16,6 +16,7 @@ namespace Necrocis
         public static WorldRewardSaveData RememberWorldReward(WorldRewardSaveData reward)
         {
             var existing = FindWorldReward(reward.id);
+            SaveRepository.NormalizeReward(existing ?? reward);
             if (existing != null) return existing;
             if (HasActiveSession)
             {

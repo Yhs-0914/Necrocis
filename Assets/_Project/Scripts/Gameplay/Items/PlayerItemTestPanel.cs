@@ -380,6 +380,7 @@ namespace Necrocis
 
                 catalogMatches++;
                 string label = $"{entry.DisplayName} ({entry.ItemId})";
+                if (CampaignRewardRules.IsRetiredReward(entry.ItemId)) label = "[보상 제외] " + label;
                 if (!string.IsNullOrWhiteSpace(entry.Description))
                 {
                     label = $"{label} - {entry.Description}";
@@ -457,6 +458,12 @@ namespace Necrocis
             if (itemManager == null || string.IsNullOrWhiteSpace(selectedCatalogItemId))
             {
                 UpdateStatus("생성할 아이템을 먼저 선택하세요.");
+                return;
+            }
+
+            if (!itemManager.IsRewardCandidate(selectedCatalogItemId))
+            {
+                UpdateStatus("현재 보상으로 생성할 수 없습니다. 직접 추가로 시험하세요.");
                 return;
             }
 

@@ -25,7 +25,7 @@ namespace Necrocis
             }
             if (reward.collected) return reward;
             var offers = CampaignRewardRules.RefreshOffers(reward.itemChoices,
-                inventory.ItemEntries.Where(item => item != null).Select(item => item.ItemId),
+                inventory.RewardItemIds,
                 inventory.AcquiredItems.Select(item => item.ItemId), preferred, UnityEngine.Random.Range(1, int.MaxValue), LevelUpManager.GetCurrentJob(), LevelUpManager.GetCurrentLevel());
             bool changed = reward.itemChoices == null || !reward.itemChoices.SequenceEqual(offers, StringComparer.OrdinalIgnoreCase);
             reward.itemChoices = offers;

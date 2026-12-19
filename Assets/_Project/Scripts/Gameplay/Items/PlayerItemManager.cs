@@ -155,6 +155,7 @@ namespace Necrocis
 
         private readonly List<AcquiredPlayerItem> acquiredItems = new List<AcquiredPlayerItem>();
         private readonly Dictionary<string, PlayerItemEntry> entryMap = new Dictionary<string, PlayerItemEntry>(StringComparer.OrdinalIgnoreCase);
+        private readonly HashSet<string> rewardItemIds = new(StringComparer.OrdinalIgnoreCase);
         private IItemStatRecipient playerStats;
         private IItemEffectLifecycle combatEffects;
         private CombatLinkItems combatLinks;
@@ -169,6 +170,10 @@ namespace Necrocis
         public int ItemCount => acquiredItems.Count;
         public bool IsFull => false;
         public IReadOnlyList<PlayerItemEntry> ItemEntries => itemEntries;
+        // ItemEntries also serves F8 and saved inventory. Only approved definitions enter draws.
+        public IReadOnlyCollection<string> RewardItemIds => rewardItemIds;
+        public bool IsRewardCandidate(string id) => rewardItemIds.Contains(id)
+            && CampaignRewardRules.IsRewardUnlocked(id, LevelUpManager.GetCurrentLevel());
         public IReadOnlyList<AcquiredPlayerItem> AcquiredItems => acquiredItems;
         public bool IsRestoringSavedItems => isRestoringSavedItems;
         private SavedItemStateData restoringItemState;
@@ -263,6 +268,7 @@ namespace Necrocis
         {
             PurgeRemovedItemsFromCatalog();
             entryMap.Clear();
+            rewardItemIds.Clear();
             if (itemEntries == null)
             {
                 return;
@@ -278,7 +284,11 @@ namespace Necrocis
 
                 ClearRuntimeFallbackIconForSpecialItems(entry);
                 AssignFallbackIcon(entry);
-                if (ItemDefinitions.TryGet(entry.ItemId, out var definition)) entry.SetDescription(definition.LegacyDescription);
+                if (ItemDefinitions.TryGet(entry.ItemId, out var definition))
+                {
+                    entry.SetDescription(definition.LegacyDescription);
+                    if (!CampaignRewardRules.IsRetiredReward(definition.ItemId)) rewardItemIds.Add(definition.ItemId);
+                }
                 entry.BindDescription(ResolveDescription);
 
                 if (!entryMap.ContainsKey(entry.ItemId))
@@ -334,7 +344,7 @@ namespace Necrocis
         private void PurgeRemovedItemsFromCatalog()
         {
             itemEntries?.RemoveAll(entry => entry != null && PlayerItemIds.IsRemoved(entry.ItemId));
-            startingItemIds?.RemoveAll(PlayerItemIds.IsRemoved);
+            startingItemIds?.RemoveAll(PlayerItemIds.IsExcludedFromRewards);
         }
 
         private static readonly Dictionary<string, Sprite> FallbackIconCache = new Dictionary<string, Sprite>(StringComparer.OrdinalIgnoreCase);

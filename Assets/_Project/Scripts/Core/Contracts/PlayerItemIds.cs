@@ -123,6 +123,15 @@ namespace Necrocis
 
         public static bool IsRemoved(string itemId) => Removed.Contains(itemId);
 
+        // F8 and old inventories can resolve these items, but no new reward may grant them.
+        private static readonly HashSet<string> LegacyOnly = new(StringComparer.OrdinalIgnoreCase)
+        {
+            BloodDroneId, GuardianOrganId, RefluxOrganId, PulseBulletId, BioBarrierId
+        };
+
+        public static bool IsExcludedFromRewards(string id) =>
+            string.IsNullOrWhiteSpace(id) || IsRemoved(id) || LegacyOnly.Contains(id);
+
         // Only save import recognizes the former IDs. They must never be offered or acquired again.
         public static string MergedSaveId(string id)
         {

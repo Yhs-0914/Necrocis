@@ -88,10 +88,7 @@ namespace Necrocis
             return result;
         }
 
-        // Reflux Organ and Bio Barrier can still be owned in older saves. Removed IDs are purged on load.
-        public static bool IsRetiredReward(string id) =>
-            PlayerItemIds.IsRemoved(id) || string.Equals(id, PlayerItemIds.RefluxOrganId, StringComparison.OrdinalIgnoreCase)
-            || string.Equals(id, PlayerItemIds.BioBarrierId, StringComparison.OrdinalIgnoreCase);
+        public static bool IsRetiredReward(string id) => PlayerItemIds.IsExcludedFromRewards(id);
 
         // Gate reward rolls and previously stored offers only. F8 and inventory
         // restoration must still be able to resolve every registered ID.

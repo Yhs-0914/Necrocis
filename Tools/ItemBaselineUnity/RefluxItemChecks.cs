@@ -195,7 +195,7 @@ namespace NecrocisEditor
             Check(SaveService.TryContinue(GameDifficulty.Normal, out error) && SaveService.TryRestorePendingSession(out _, out error),
                 "continue with old unclaimed box " + error);
             var saved = SaveService.FindWorldReward(boxId);
-            Check(saved != null && !saved.collected && saved.itemChoices.SequenceEqual(oldChoices), "old box restored from disk");
+            Check(saved != null && !saved.collected && saved.itemChoices.SequenceEqual(oldChoices.Skip(1)), "old box restored without 047");
             var obj = new GameObject("Restore unopened reward");
             fixtures.Add(obj);
             var spawner = obj.AddComponent<WorldItemSpawner>();

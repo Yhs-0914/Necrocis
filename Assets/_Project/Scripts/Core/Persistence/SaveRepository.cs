@@ -81,6 +81,16 @@ namespace Necrocis
             return true;
         }
 
+        public static void NormalizeReward(WorldRewardSaveData reward)
+        {
+            if (reward == null || reward.collected || reward.itemChoices == null) return;
+            var choices = reward.itemChoices;
+            for (int i = 0; i < choices.Count; i++)
+                choices[i] = PlayerItemIds.MergedSaveId(choices[i]) ?? choices[i];
+            var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            choices.RemoveAll(id => PlayerItemIds.IsExcludedFromRewards(id) || !seen.Add(id));
+        }
+
         public static void NormalizeRun(RunSaveData run)
         {
             if (run == null) return;
@@ -94,18 +104,7 @@ namespace Necrocis
             run.world ??= new WorldRunSaveData();
             run.world.rewards ??= new List<WorldRewardSaveData>();
             foreach (WorldRewardSaveData reward in run.world.rewards)
-                if (reward != null && !reward.collected && reward.itemChoices != null)
-                {
-                    var choices = reward.itemChoices;
-                    for (int i = 0; i < choices.Count; i++)
-                    {
-                        string id = PlayerItemIds.MergedSaveId(choices[i]);
-                        if (id != null) choices[i] = id;
-                    }
-                    choices.RemoveAll(PlayerItemIds.IsRemoved);
-                    var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-                    choices.RemoveAll(id => !seen.Add(id));
-                }
+                NormalizeReward(reward);
             run.world.biomeElitePlans ??= new List<BiomeElitePlan>();
             run.world.defeatedBiomeEliteIds ??= new List<string>();
             run.world.biomeElitePlans.RemoveAll(p => p == null);

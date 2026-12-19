@@ -216,13 +216,19 @@ for (int seed = 0; seed < 512; seed++)
     starterCandidates.UnionWith(starter);
     starterSelections.Add(string.Join(",", starter));
 }
-var expectedStarterPool = catalog.Where(id => id != PlayerItemIds.RefluxOrganId
+var expectedStarterPool = catalog.Where(id => CampaignRewardRules.IsRewardUnlocked(id, 1)
     && PlayerStatItemCatalog.IsRewardCandidate(id) && ItemTierCatalog.IsRewardCandidate(id, null));
-Require(starterCandidates.SetEquals(expectedStarterPool), "all enabled starter items are offered and retired reflux is excluded");
+Require(starterCandidates.SetEquals(expectedStarterPool), "all active level 1 starter candidates are offered");
 Require(starterSelections.Count > 1, "new starter seeds produce different choices");
 Require(CampaignRewardRules.ChooseStarterOffers(null, null, 0).Count == 0, "empty starter catalog");
 Require(CampaignRewardRules.ChooseStarterOffers(new[] { "double_core", "DOUBLE_CORE", "triple_core", "", null }, null, 0).Count == 2, "small starter pool excludes duplicates and invalid IDs");
-Require(CampaignRewardRules.ChooseStarterOffers(new[] { "double_core", "triple_core", "blood_drone" }, null, 0).Count == 3, "starter choices have no role quotas");
+Require(CampaignRewardRules.ChooseStarterOffers(new[] { "double_core", "triple_core", "explosive_blood_cell" }, null, 0).Count == 3, "starter choices have no role quotas");
+foreach (var legacy in new[] { "blood_drone", "guardian_organ", "reflux_organ", "pulse_bullet", "bio_barrier" })
+{
+    Require(!starterCandidates.Contains(legacy), "legacy item never appears at start: " + legacy);
+    Require(CampaignRewardRules.ChooseOffers(new[] { legacy }, null, legacy, 0, level: 30).Count == 0,
+        "legacy item never drops even as a preferred late reward: " + legacy);
+}
 var owned = new[] { "double_core", "exoskeleton", "homing_cell" };
 for (int seed = 0; seed < 250; seed++)
 {

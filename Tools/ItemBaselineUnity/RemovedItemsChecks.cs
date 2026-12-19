@@ -19,6 +19,11 @@ namespace NecrocisEditor
             "spiral_fiber", "spinal_hook", "impact_marrow", "clasping_tendon", "rehearsal_tissue", "retaliation_cortex"
         };
 
+        private static readonly string[] LegacyOnly =
+        {
+            "blood_drone", "guardian_organ", "reflux_organ", "pulse_bullet", "bio_barrier"
+        };
+
         private static readonly string[] Names = { "착지 연골", "모서리 감각", "안정 족궁", "도주 정맥", "전염 점액", "산성 밀봉포",
             "나선 섬유", "척추 갈고리", "충격 골수", "집게 힘줄", "복기 조직", "반격 피질" };
         private const string Retained = PlayerItemIds.CiliatedSoleId;
@@ -56,7 +61,32 @@ namespace NecrocisEditor
                 catalog.Add(new PlayerItemManager.PlayerItemEntry(oldId, Names[i], "Old description", PlayerItemCategory.BasicProjectile));
                 starting.Add(oldId);
             }
+            starting.AddRange(LegacyOnly);
             inv.RebuildCatalog();
+            Check(inv.RewardItemIds.Count == 109 && inv.ItemEntries.Count == 114, "separate gameplay and F8 catalogs");
+            Check(!starting.Any(PlayerItemIds.IsExcludedFromRewards), "serialized starting items cannot grant retired IDs");
+            var all = inv.ItemEntries.Select(entry => entry.ItemId).ToArray();
+            var excluded = Removed.Concat(LegacyOnly).Concat(new[] { "long_synapse", "opening_cartilage" }).ToArray();
+            Check(new HashSet<string>(inv.RewardItemIds).SetEquals(all.Except(LegacyOnly)), "all and only eligible definitions enter the pool");
+            var spawner = owner.gameObject.AddComponent<WorldItemSpawner>();
+            spawner.SetAutoSpawnOnStart(false);
+            foreach (string id in excluded)
+            {
+                string[] stale = { id.ToUpperInvariant() };
+                Check(!inv.IsRewardCandidate(id) && !spawner.TrySpawnItemAt(id, Origin, false, true),
+                    "reject a forced box for " + id);
+                Check(CampaignRewardRules.ChooseStarterOffers(stale, null, 1).Count == 0
+                    && CampaignRewardRules.ChooseOffers(stale, null, id, 1, level: 30).Count == 0
+                    && CampaignRewardRules.RefreshOffers(stale, stale, null, id, 1, level: 30).Count == 0,
+                    "retired-only catalog cannot grant " + id);
+            }
+            for (int seed = 0; seed < 512; seed++)
+            {
+                var starter = CampaignRewardRules.ChooseStarterOffers(all, null, seed);
+                var drop = CampaignRewardRules.ChooseOffers(all, null, excluded[seed % excluded.Length], seed, JobType.Warrior, 30);
+                Check(starter.Count == 3 && drop.Count == 3 && !starter.Concat(drop).Intersect(excluded).Any(),
+                    "starter and drop exclude retired IDs for seed " + seed);
+            }
             foreach (string id in Removed)
             {
                 Check(CampaignRewardRules.IsRetiredReward(id)
@@ -64,12 +94,15 @@ namespace NecrocisEditor
                     && !CampaignRewardRules.ChooseOffers(new[] { id }, null, id, 1).Contains(id),
                     "removed item is ineligible for both rewards: " + id);
                 Check(!ItemDefinitions.TryGet(id, out _) && !inv.TryGetItemEntry(id, out _)
-                    && !inv.TryAcquireItem(id, out _) && !starting.Any(PlayerItemIds.IsRemoved), "old serialized entry stays removed: " + id);
+                    && !inv.TryAcquireItem(id, out _) && !starting.Any(PlayerItemIds.IsExcludedFromRewards), "old serialized entry stays removed: " + id);
             }
 
             var panel = owner.GetComponent<PlayerItemTestPanel>();
             var ui = owner.GetComponent<PlayerItemInventoryUI>();
-            Check(!ui.RequestReward(Removed, null), "a reward draft with only removed items cannot open");
+            Check(!ui.RequestReward(excluded, null), "a reward draft with only excluded items cannot open");
+            Check(ui.RequestReward(LegacyOnly.Concat(new[] { "homing_cell" }).ToList(), null), "mixed draft opens");
+            Check(Get<List<string>>(ui, "rewardOptions").SequenceEqual(new[] { "homing_cell" }), "only a live reward is displayed");
+            ui.SetOpen(false);
             Call(panel, "ShowPanel");
             var field = Get<InputField>(panel, "searchField");
             var rows = Get<Transform>(panel, "catalogContent");
@@ -78,6 +111,15 @@ namespace NecrocisEditor
                 field.text = query;
                 yield return null;
                 Check(rows.GetComponentsInChildren<Button>().Length == 0, "F8 has no match for " + query);
+            }
+            foreach (string id in LegacyOnly)
+            {
+                field.text = id;
+                yield return null;
+                var button = rows.GetComponentsInChildren<Button>().Single();
+                button.onClick.Invoke();
+                Call(panel, "AddSelectedCatalogItem");
+                Check(inv.ContainsItem(id), "F8 can directly grant " + id);
             }
             field.text = Retained;
             yield return null;
@@ -88,10 +130,13 @@ namespace NecrocisEditor
             string path = Path.Combine(report.saveRoot, "Saves", "normal.json");
             var oldRun = JsonUtility.FromJson<RunSaveData>(File.ReadAllText(path));
             oldRun.player.items.AddRange(Removed.Select(id => new SavedItemStateData { itemId = id }));
-            oldRun.world.rewards.Add(new WorldRewardSaveData { id = OldBox, itemChoices = Removed.ToList() });
             oldRun.world.rewards.Add(new WorldRewardSaveData
             {
-                id = MixedBox, itemChoices = new List<string> { Removed[0], PlayerItemIds.AcidicRuptureId }
+                id = OldBox, itemChoices = Removed.Concat(LegacyOnly.Select(id => id.ToUpperInvariant())).ToList()
+            });
+            oldRun.world.rewards.Add(new WorldRewardSaveData
+            {
+                id = MixedBox, itemChoices = new List<string> { LegacyOnly[0], PlayerItemIds.AcidicRuptureId, Removed[0] }
             });
             string oldJson = JsonUtility.ToJson(oldRun, true);
             string legacyDirectory = Path.Combine(report.saveRoot, "legacy", "Saves");
@@ -104,8 +149,8 @@ namespace NecrocisEditor
             CheckRestoredRun(owner);
             Check(SaveService.TrySaveActiveRun(out error), "write migrated Normal slot " + error);
             var migrated = JsonUtility.FromJson<RunSaveData>(File.ReadAllText(path));
-            Check(migrated.player.items.Select(item => item.itemId).SequenceEqual(new[] { Retained })
-                && !migrated.world.rewards.Single(reward => reward.id == OldBox).itemChoices.Any(PlayerItemIds.IsRemoved),
+            Check(migrated.player.items.Select(item => item.itemId).SequenceEqual(new[] { Retained }.Concat(LegacyOnly))
+                && !migrated.world.rewards.Single(reward => reward.id == OldBox).itemChoices.Any(PlayerItemIds.IsExcludedFromRewards),
                 "the next save physically drops removed item and reward entries");
 
             Reset(PlayerItemIds.AcidicRuptureId, PlayerItemIds.InfectionTransferenceId);
@@ -126,8 +171,8 @@ namespace NecrocisEditor
 
         private static void CheckRestoredRun(PlayerController owner)
         {
-            Check(inv.AcquiredItems.Select(item => item.ItemId).SequenceEqual(new[] { Retained }),
-                "legacy load keeps the retained item and skips the removed items");
+            Check(inv.AcquiredItems.Select(item => item.ItemId).SequenceEqual(new[] { Retained }.Concat(LegacyOnly)),
+                "legacy load keeps owned F8-only items and skips removed IDs");
             var old = SaveService.FindWorldReward(OldBox);
             var mixed = SaveService.FindWorldReward(MixedBox);
             Check(old != null && old.itemChoices.Count == 0 && mixed != null
@@ -136,7 +181,7 @@ namespace NecrocisEditor
             WorldItemRewardChoice.Prepare(mixed, inv, owner, null);
             Check(old.itemChoices.Count == 3 && mixed.itemChoices.Count == 3
                 && mixed.itemChoices[0] == PlayerItemIds.AcidicRuptureId
-                && !old.itemChoices.Concat(mixed.itemChoices).Any(PlayerItemIds.IsRemoved), "old boxes refill while keeping the valid previous choice");
+                && !old.itemChoices.Concat(mixed.itemChoices).Any(PlayerItemIds.IsExcludedFromRewards), "old boxes refill while keeping the valid previous choice");
         }
     }
 }

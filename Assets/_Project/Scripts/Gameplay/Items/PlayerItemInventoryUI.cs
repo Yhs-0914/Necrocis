@@ -55,7 +55,7 @@ namespace Necrocis
                 || InputManager.Instance?.Contexts.CanOpenAuxiliary != true) return false;
             var valid = new List<string>();
             foreach (string id in options)
-                if (CampaignRewardRules.IsRewardUnlocked(id, LevelUpManager.GetCurrentLevel()) && itemManager.CanAcquireItem(id) && !valid.Contains(id)) valid.Add(id);
+                if (itemManager.IsRewardCandidate(id) && itemManager.CanAcquireItem(id) && !valid.Contains(id)) valid.Add(id);
             if (valid.Count == 0) return false;
             rewardOptions = valid;
             rewardSelected = onSelected;
@@ -138,7 +138,7 @@ namespace Necrocis
             // Older saves may still have an unopened starter box in a biome.
             if (reward == null || reward.collected || reward.biome != BiomeType.None) return;
 
-            var catalog = itemManager.ItemEntries.Where(item => item != null).Select(item => item.ItemId);
+            var catalog = itemManager.RewardItemIds;
             var owned = itemManager.AcquiredItems.Select(item => item.ItemId);
             var job = LevelUpManager.GetCurrentJob();
             var offers = reward.itemChoices == null || reward.itemChoices.Count == 0
@@ -199,7 +199,7 @@ namespace Necrocis
         {
             if (inputScope?.CanInteract != true || rewardOptions == null || !rewardOptions.Contains(itemId)) return;
             Action<string> selected = rewardSelected;
-            if (!itemManager.TryAcquireItem(itemId, out _)) return;
+            if (!itemManager.IsRewardCandidate(itemId) || !itemManager.TryAcquireItem(itemId, out _)) return;
             requiresRewardSelection = false;
             SetOpen(false);
             selected?.Invoke(itemId);

@@ -204,7 +204,8 @@ namespace NecrocisEditor
             Check(Allies.Length==0 && Kills==1,"old host not respawned on load");
             Equal(.15f, Get<float>(effects,"infectedHostChance"), "production chance after restart");
             var oldBox=SaveService.FindWorldReward("074-legacy-box");
-            Check(oldBox!=null && oldBox.itemChoices.Contains(Barrier),"old unopened box restored from disk");
+            Check(oldBox != null && oldBox.itemChoices.SequenceEqual(new[] { "platelet_membrane" }),
+                "072 removed from the unopened box while keeping its valid neighbor");
             Check(inv.RemoveItem(Barrier),"remove legacy ownership to test exclusion independent of ownership");
             var refreshed=WorldItemRewardChoice.Prepare(oldBox,inv,owner,Barrier);
             Check(refreshed.itemChoices.Count==3 && refreshed.itemChoices.Contains("platelet_membrane") &&
