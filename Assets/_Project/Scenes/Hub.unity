@@ -5521,7 +5521,7 @@ MonoBehaviour:
     virusExplosionRadius: 1.8
     virusExplosionEffectPrefab: {fileID: 545757833818925850, guid: e85d0693183cd4c4ca091330d68d1599, type: 3}
     virusExplosionEffectLifetime: 1
-    enableAfterImage: 1
+    enableAfterImage: 0
     afterImageInterval: 0.03
     afterImageFadeDuration: 0.15
     afterImageStartAlpha: 0.4
@@ -5536,7 +5536,7 @@ MonoBehaviour:
     bleedTickInterval: 1
     bleedTickDamage: 1
     hitEffectPrefab: {fileID: 840110001, guid: 67f284e219c3405b98cdb7df65e8bf81, type: 3}
-    hitEffectLifetime: 0.35
+    hitEffectLifetime: 0.28
     fallbackEffectScale: 0.8
   warriorSkill2:
     cooldown: 9

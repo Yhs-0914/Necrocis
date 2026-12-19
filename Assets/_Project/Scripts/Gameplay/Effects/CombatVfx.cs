@@ -9,6 +9,7 @@ namespace Necrocis
     /// </summary>
     public static class CombatVfx
     {
+        private static int lastWideSkillImpulseFrame = -1;
         private const string ImpactPoolName = "CombatVfx.Impact";
         private const string MeleeArcPoolName = "CombatVfx.MeleeArc";
         private const string LevelUpPoolName = "CombatVfx.LevelUp";
@@ -55,7 +56,8 @@ namespace Necrocis
         public static void PlayEnemyHit(EnemyController enemy, float damage, bool lethal)
             => PlayEnemyHit(enemy, damage, lethal, bodyFlashOnly: false);
 
-        internal static void PlayEnemyHit(EnemyController enemy, float damage, bool lethal, bool bodyFlashOnly)
+        internal static void PlayEnemyHit(EnemyController enemy, float damage, bool lethal, bool bodyFlashOnly,
+            HealthEffectSource source = default)
         {
             if (enemy == null || !TryGetVisualContext(enemy.transform, out Vector3 center, out float targetScale))
             {
@@ -74,6 +76,23 @@ namespace Necrocis
                 return;
             }
 
+            const int fragments = 8, mist = 3;
+            // A wide attack supplies its own contact art. Keep the tint and a single
+            // impulse on each hit frame, even when poison explosions chain together.
+            if (!lethal && source.EffectId is "skill/warrior/E" or "skill/archer/R" or "skill/archer/R/virus-explosion")
+            {
+                if (damage > 0f && lastWideSkillImpulseFrame != Time.frameCount)
+                {
+                    lastWideSkillImpulseFrame = Time.frameCount;
+                    AddCameraShake(.045f, .09f);
+                }
+                CombatImpactVfx.SkipBurst(fragments, mist);
+                return;
+            }
+
+            // Item contacts such as 102 and 105 share the parent strike's impulse.
+            if (!lethal && bodyFlashOnly && lastWideSkillImpulseFrame == Time.frameCount
+                && source.EffectId.StartsWith("item/", StringComparison.Ordinal)) return;
             if (damage > 0f) AddCameraShake(lethal ? 0.16f : 0.045f, lethal ? 0.22f : 0.09f);
             if (bodyFlashOnly && !lethal) return;
 
@@ -93,8 +112,8 @@ namespace Necrocis
                 scale,
                 lethal ? BloodRed : new Color(1f, 0.12f, 0.18f, 0.86f),
                 lethal ? NecroticPurple : WarmCell,
-                lethal ? 18 : 8,
-                lethal ? 7 : 3,
+                lethal ? 18 : fragments,
+                lethal ? 7 : mist,
                 lethal ? 0.46f : 0.25f,
                 lethal,
                 0.78f);

@@ -335,7 +335,7 @@ namespace Necrocis
             }
             // An accepted fractional W hit still flashes the body while its HP remainder accumulates.
             if (!customImpact && (appliedDamage > 0f || bodyFlashOnly))
-                CombatVfx.PlayEnemyHit(this, appliedDamage, stats.IsDead, bodyFlashOnly);
+                CombatVfx.PlayEnemyHit(this, appliedDamage, stats.IsDead, bodyFlashOnly, source);
             if (fromPlayer && logDamageToConsole && config != null && !config.isElite)
             {
                 string enemyName = string.IsNullOrWhiteSpace(config.name) ? gameObject.name : config.name;

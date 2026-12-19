@@ -145,7 +145,7 @@ namespace Necrocis
             public GameObject virusExplosionEffectPrefab;
             [FormerlySerializedAs("poisonExplosionEffectLifetime")]
             public float virusExplosionEffectLifetime = 1f;
-            public bool enableAfterImage = true;
+            public bool enableAfterImage;
             public float afterImageInterval = 0.03f;
             public float afterImageFadeDuration = 0.15f;
             public float afterImageStartAlpha = 0.4f;
@@ -164,7 +164,7 @@ namespace Necrocis
             public float bleedTickInterval = 1f;
             public float bleedTickDamage = 1f;
             public GameObject hitEffectPrefab;
-            public float hitEffectLifetime = 0.35f;
+            public float hitEffectLifetime = 0.28f;
             public float fallbackEffectScale = 0.8f;
         }
 

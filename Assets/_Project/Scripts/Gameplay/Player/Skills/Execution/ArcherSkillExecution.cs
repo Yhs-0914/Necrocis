@@ -138,7 +138,7 @@ namespace Necrocis
                 projectile = projectileObject.AddComponent<SkillProjectile>();
             }
 
-            projectile.ConfigureVisualSorting(skillEffectSortingOrder);
+            projectile.ConfigureVisualSorting(SkillVisualLayers.BelowActors);
             projectile.ConfigureHitDetection(
                 archerSkill2.projectileHitRadius,
                 skillHitHeightOffset,
@@ -187,6 +187,9 @@ namespace Necrocis
                 projectileObject.transform.localScale = new Vector3(thickness, length * 0.5f, thickness);
             }
 
+            // The sprite's original bounds and root scale also size the auto-created collider.
+            // Thin the rendered spear only, after physics has been configured.
+            SkillVisualLayers.Spear(projectileObject);
             ConfigureArcherSkill2AfterImage(projectileObject);
             return projectileObject;
         }
@@ -200,6 +203,7 @@ namespace Necrocis
             }
 
             ProjectileAfterImageTrail afterImageTrail = projectileObject.GetComponent<ProjectileAfterImageTrail>();
+            if (afterImageTrail == null && !archerSkill2.enableAfterImage) return;
             if (afterImageTrail == null)
             {
                 afterImageTrail = projectileObject.AddComponent<ProjectileAfterImageTrail>();
@@ -310,13 +314,14 @@ namespace Necrocis
                 archerSkill2.virusExplosionRadius,
                 enemy => enemy.TakeDamage(damage, source.WithEffect("virus-explosion")), damage);
 
-            SpawnSkillEffect(
+            var explosion = SpawnSkillEffect(
                 archerSkill2.virusExplosionEffectPrefab,
                 center,
                 archerSkill2.virusExplosionEffectLifetime,
                 Mathf.Max(0.25f, archerSkill2.virusExplosionRadius * 0.9f),
                 new Color(1f, 0.45f, 0.2f, 0.45f),
                 effectScaleMultiplier);
+            SkillVisualLayers.Virus(explosion);
 
             if (enableDebugLogs)
             {

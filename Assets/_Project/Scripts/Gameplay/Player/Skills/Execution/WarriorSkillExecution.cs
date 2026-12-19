@@ -36,7 +36,7 @@ namespace Necrocis
             OrientSkillEffectToward(effect, center, facingDirection);
             // The prefab is authored at exactly the skill diameter (4.125 * 2).
             // Keep that size fixed so the visual edge stays aligned with the hit arc.
-            StartCoroutine(AnimateWarriorSkillEffect(effect, warriorSkill1.hitEffectLifetime, 1f, 1f));
+            StartCoroutine(AnimateWarriorSkillEffect(effect, warriorSkill1.hitEffectLifetime, 1f, 1f, cleave: true));
 
             if (enableDebugLogs)
             {
@@ -167,7 +167,8 @@ namespace Necrocis
             GameObject effect,
             float duration,
             float startScaleMultiplier,
-            float endScaleMultiplier)
+            float endScaleMultiplier,
+            bool cleave = false)
         {
             if (effect == null)
             {
@@ -177,6 +178,7 @@ namespace Necrocis
             float safeDuration = Mathf.Max(0.05f, duration);
             Vector3 baseScale = effect.transform.localScale;
             SpriteRenderer[] renderers = effect.GetComponentsInChildren<SpriteRenderer>(true);
+            if (cleave) SkillVisualLayers.Cleave(renderers);
             Color[] baseColors = new Color[renderers.Length];
             for (int i = 0; i < renderers.Length; i++)
             {
@@ -198,7 +200,9 @@ namespace Necrocis
                 float normalizedTime = Mathf.Clamp01(elapsed / safeDuration);
                 float easedTime = 1f - Mathf.Pow(1f - normalizedTime, 3f);
                 effect.transform.localScale = baseScale * Mathf.Lerp(startScaleMultiplier, endScaleMultiplier, easedTime);
-                float alphaMultiplier = 1f - normalizedTime * normalizedTime;
+                float alphaMultiplier = cleave
+                    ? .7f * (1f - Mathf.SmoothStep(0f, 1f, normalizedTime))
+                    : 1f - normalizedTime * normalizedTime;
 
                 for (int i = 0; i < renderers.Length; i++)
                 {
