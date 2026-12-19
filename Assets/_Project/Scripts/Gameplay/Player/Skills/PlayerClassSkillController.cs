@@ -318,22 +318,57 @@ namespace Necrocis
             return GetRemainingCooldown(slot) > 0f;
         }
 
-        internal void ReduceLinkedUltimateCooldown(float seconds)
+        // 107. Settle only at a cast or inventory change. Between those events project
+        // the exact overlap instead of subtracting a frame from two independent clocks.
+        private bool hasMedullaValve;
+        private float overlapStart, earliestE, earliestR;
+        internal void SetMedullaValve(bool enabledNow)
         {
-            if (nextSkill2ReadyTime <= Time.time || seconds <= 0f) return;
-            nextSkill2ReadyTime = Mathf.Max(Time.time, nextSkill2ReadyTime - seconds);
+            SettleOverlap(Time.time);
+            hasMedullaValve = enabledNow;
         }
 
-        public float GetRemainingCooldown(SkillSlot slot)
+        private float OverlapBonus(float now)
         {
-            float now = Time.time;
-            float nextReady = slot == SkillSlot.Skill1 ? nextSkill1ReadyTime : nextSkill2ReadyTime;
-            return Mathf.Max(0f, nextReady - now);
+            if (!hasMedullaValve) return 0;
+            float e = nextSkill1ReadyTime - overlapStart;
+            float r = nextSkill2ReadyTime - overlapStart;
+            if (e <= 0 || r <= 0) return 0;
+            // At 1.25x, the bonus at completion is 1/5 of the original remainder.
+            float untilE = e - Mathf.Min(e * .2f, Mathf.Max(0, nextSkill1ReadyTime - earliestE));
+            float untilR = r - Mathf.Min(r * .2f, Mathf.Max(0, nextSkill2ReadyTime - earliestR));
+            return .25f * Mathf.Clamp(now - overlapStart, 0f, Mathf.Min(untilE, untilR));
         }
 
-        public CooldownSnapshot GetCooldownSnapshot(SkillSlot slot) => slot==SkillSlot.Skill1
-            ? new CooldownSnapshot(nextSkill1ReadyTime,skill1CooldownDuration)
-            : new CooldownSnapshot(nextSkill2ReadyTime,skill2CooldownDuration);
+        private void SettleOverlap(float now)
+        {
+            float bonus = OverlapBonus(now);
+            if (bonus > 0)
+            {
+                nextSkill1ReadyTime = Mathf.Max(earliestE, nextSkill1ReadyTime - bonus);
+                nextSkill2ReadyTime = Mathf.Max(earliestR, nextSkill2ReadyTime - bonus);
+            }
+            overlapStart = now;
+        }
+
+        private float ReadyTime(SkillSlot slot)
+        {
+            float ready = slot == SkillSlot.Skill1 ? nextSkill1ReadyTime : nextSkill2ReadyTime;
+            float floor = slot == SkillSlot.Skill1 ? earliestE : earliestR;
+            return Mathf.Max(floor, ready - OverlapBonus(Time.time));
+        }
+
+        public bool IsValveAccelerating => hasMedullaValve && IsSkillCoolingDown(SkillSlot.Skill1)
+            && IsSkillCoolingDown(SkillSlot.Skill2)
+            && (ReadyTime(SkillSlot.Skill1) > earliestE || ReadyTime(SkillSlot.Skill2) > earliestR);
+
+        public bool CanReturnToMuscle => isActiveAndEnabled && !IsSkillExecutionPaused
+            && GetComponent<CombatLinkItems>() is CombatLinkItems links && links.CanReturn;
+
+        public float GetRemainingCooldown(SkillSlot slot) => Mathf.Max(0f, ReadyTime(slot) - Time.time);
+
+        public CooldownSnapshot GetCooldownSnapshot(SkillSlot slot) =>
+            new CooldownSnapshot(ReadyTime(slot), slot == SkillSlot.Skill1 ? skill1CooldownDuration : skill2CooldownDuration);
 
         public float GetConfiguredCooldown(SkillSlot slot)
         {
@@ -448,6 +483,9 @@ namespace Necrocis
                 return;
             }
 
+            // Re-entry is a movement command and never starts a second R cooldown.
+            if (GetComponent<CombatLinkItems>()?.HandleReturnInput() == true) return;
+
             switch (currentClass)
             {
                 case PlayerClassType.Mage:
@@ -517,6 +555,7 @@ namespace Necrocis
         private bool TryStartCooldown(ref float nextReadyTime, float cooldown, string label, SkillSlot slot)
         {
             float now = Time.time;
+            SettleOverlap(now);
             if (now < nextReadyTime)
             {
                 AudioManager.Instance?.PlaySFX("SkillCooldown");
@@ -531,6 +570,9 @@ namespace Necrocis
 
             float effectiveCooldown = PlayerCombatCalculator.GetSkillCooldown(cooldown, CurrentPlayerStats);
             nextReadyTime = now + effectiveCooldown;
+            float earliest = now + PlayerCombatCalculator.GetMinimumSkillCooldown(cooldown);
+            if (slot == SkillSlot.Skill1) earliestE = earliest;
+            else earliestR = earliest;
             var metrics = SaveService.BalanceMetrics;
             if (metrics != null)
             {
@@ -565,6 +607,7 @@ namespace Necrocis
         private void ResetCooldownState()
         {
             ReleaseWarriorDash(warriorDashExecution);
+            overlapStart = earliestE = earliestR = 0f;
             nextSkill1ReadyTime = 0f;
             nextSkill2ReadyTime = 0f;
             skill1CooldownDuration=skill2CooldownDuration=0f;

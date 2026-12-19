@@ -474,6 +474,7 @@ namespace Necrocis
                     beamProfile.ScaleDamage(damage),
                     beamRange,
                     repeat, playerController.GetHealthEffectSource("basic/beam"), beamProfile, explosion, accuracyOffset, CurrentBeamMuzzle(), links: links);
+                links?.EndBeamPulse();
                 return;
             }
 

@@ -47,7 +47,7 @@ namespace Necrocis
         private DirectSkillItemCast BeginLinkedSkill(bool isE)
         {
             var cast = BeginDirectSkillItemCast();
-            var links = GetComponent<CombatLinkItems>()?.BeginSkill(this, isE, GetFacingDirection(), enemyMask);
+            var links = GetComponent<CombatLinkItems>()?.BeginSkill(isE, GetFacingDirection(), enemyMask);
             if (links == null) return cast;
             links.EmitClassAttack(currentClass);
             return new DirectSkillItemCast(cast, links);

@@ -33,6 +33,7 @@ public class PlayerSkillCooldownUIBinder : MonoBehaviour
     private const float SlotSize = 176f;
     private const float SlotSpacing = 0f;
 
+    private GameObject valveE, valveR, returnMarker;
     private int lastAppliedScreenWidth = -1;
     private int lastAppliedScreenHeight = -1;
 
@@ -64,6 +65,7 @@ public class PlayerSkillCooldownUIBinder : MonoBehaviour
         SceneManager.sceneLoaded -= HandleSceneLoaded;
         Unsubscribe();
         UnsubscribeLevelEvents();
+        SetHints(false, false);
 
         if (persistentInstance == this)
         {
@@ -73,12 +75,68 @@ public class PlayerSkillCooldownUIBinder : MonoBehaviour
 
     private void LateUpdate()
     {
+        bool active = skillController != null && skillDisplay != null && skillRUI != null && skillRUI.IsUnlocked;
+        SetHints(active && skillEUI != null && skillEUI.IsUnlocked && skillDisplay.IsValveAccelerating,
+            active && skillDisplay.CanReturnToMuscle);
         if (lastAppliedScreenWidth == Screen.width && lastAppliedScreenHeight == Screen.height)
         {
             return;
         }
 
         ApplyResponsiveLayout();
+    }
+
+    private void SetHints(bool valve, bool returning)
+    {
+        if (valve && valveE == null) valveE = ValveFrame(skillEUI, 1);
+        if (valve && valveR == null) valveR = ValveFrame(skillRUI, -1);
+        if (returning && returnMarker == null)
+        {
+            var root = HintRoot(skillRUI, "106 Return");
+            var red = new Color(1f, .38f, .36f);
+            Bar(root, 44, 51, 36, 7, red);
+            Bar(root, 32, 57, 19, 7, red, 45);
+            Bar(root, 32, 45, 19, 7, red, -45);
+            Bar(root, 59, 43, 7, 19, red);
+            returnMarker = root.gameObject;
+        }
+        if (valveE != null) valveE.SetActive(valve);
+        if (valveR != null) valveR.SetActive(valve);
+        if (returnMarker != null) returnMarker.SetActive(returning);
+    }
+
+    private static GameObject ValveFrame(SkillCooldownUI slot, int side)
+    {
+        var root = HintRoot(slot, "107 Overlap");
+        var teal = new Color(.22f, .96f, .87f, .9f);
+        foreach (int sign in new[] { -1, 1 })
+        {
+            Bar(root, sign * 71, 0, 4, 144, teal);
+            Bar(root, 0, sign * 71, 144, 4, teal);
+        }
+        Bar(root, side * 80, 0, 18, 4, teal);
+        Bar(root, side * 83, 0, 9, 9, teal, 45);
+        return root.gameObject;
+    }
+
+    private static RectTransform HintRoot(SkillCooldownUI slot, string label)
+    {
+        var root = new GameObject(label, typeof(RectTransform)).GetComponent<RectTransform>();
+        root.SetParent(slot.transform, false);
+        root.sizeDelta = Vector2.zero;
+        return root;
+    }
+
+    private static void Bar(RectTransform root, int x, int y, int width, int height, Color color, float angle = 0)
+    {
+        var image = new GameObject("Line", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+        image.raycastTarget = false;
+        image.color = color;
+        var rect = image.rectTransform;
+        rect.SetParent(root, false);
+        rect.anchoredPosition = new Vector2(x, y);
+        rect.sizeDelta = new Vector2(width, height);
+        rect.localRotation = Quaternion.Euler(0, 0, angle);
     }
 
     private void HandleSceneLoaded(Scene _, LoadSceneMode __)
@@ -107,6 +165,8 @@ public class PlayerSkillCooldownUIBinder : MonoBehaviour
             return;
         }
 
+        if (skillEUI != null) skillEUI.ReadRemaining = () => skillController != null ? skillDisplay.GetRemainingCooldown(Skill1) : 0f;
+        if (skillRUI != null) skillRUI.ReadRemaining = () => skillController != null ? skillDisplay.GetRemainingCooldown(Skill2) : 0f;
         skillDisplay.CooldownStarted -= HandleCooldownStarted;
         skillDisplay.CooldownStarted += HandleCooldownStarted;
         skillDisplay.CooldownReset -= HandleCooldownReset;
@@ -120,6 +180,8 @@ public class PlayerSkillCooldownUIBinder : MonoBehaviour
             return;
         }
 
+        if (skillEUI != null) skillEUI.ReadRemaining = null;
+        if (skillRUI != null) skillRUI.ReadRemaining = null;
         skillDisplay.CooldownStarted -= HandleCooldownStarted;
         skillDisplay.CooldownReset -= HandleCooldownReset;
     }

@@ -192,7 +192,7 @@ namespace NecrocisEditor
                 Call(attack, "MeleeAttack");
                 Call(attack, "MeleeAttack");
             }
-            Equal(26, gate.Hits[0].damage, "101 first direct hit");
+            Equal(28, gate.Hits[0].damage, "101 next Q receives 40 percent");
             Equal(20, gate.Hits[1].damage, "101 consumed once");
 
             Reset("resonant_bone");
@@ -258,7 +258,7 @@ namespace NecrocisEditor
             e = Target();
             yield return (IEnumerator)Call(skills, "ExecuteMageSkill2", Target(4));
             Call(attack, "MeleeAttack");
-            Equal(973, e.Stats.CurrentHealth, "106 R followed by Q");
+            Equal(980, e.Stats.CurrentHealth, "106 no longer adds a shockwave to Q");
 
             skills.ApplyJob(JobType.Warrior);
             Reset("medulla_valve");
@@ -266,7 +266,7 @@ namespace NecrocisEditor
             e.Stats.SetCurrentHealth(1);
             Set(skills, "nextSkill2ReadyTime", Time.time + 6f);
             Call(skills, "ExecuteWarriorSkill1Cleave");
-            Equal(5.3f, skills.GetRemainingCooldown(PlayerClassSkillController.SkillSlot.Skill2), "107 kill shortens R");
+            Equal(6f, skills.GetRemainingCooldown(PlayerClassSkillController.SkillSlot.Skill2), "107 no shortening from an E kill");
 
             skills.ApplyJob(JobType.Mage);
             Reset("paired_nerve");

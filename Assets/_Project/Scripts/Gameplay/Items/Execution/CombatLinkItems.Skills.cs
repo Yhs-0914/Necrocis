@@ -9,7 +9,6 @@ namespace Necrocis
         internal sealed class SkillCast
         {
             private readonly CombatLinkItems owner;
-            private readonly PlayerClassSkillController controller;
             private readonly uint ownerLife, skillLife;
             private readonly ulong acquiredBy;
             private readonly HashSet<long> hits;
@@ -18,12 +17,12 @@ namespace Necrocis
             internal readonly LayerMask Mask;
             private readonly float damageMultiplier;
             private int projectiles, resolving;
-            private bool bodyEnded, finished, pairedUsed, medullaUsed;
+            private bool bodyEnded, finished, pairedUsed, reflexTriggered;
             private Vector3 lastPosition;
 
-            internal SkillCast(CombatLinkItems owner, PlayerClassSkillController controller, bool isE, Vector3 direction, LayerMask mask)
+            internal SkillCast(CombatLinkItems owner, bool isE, Vector3 direction, LayerMask mask)
             {
-                this.owner = owner; this.controller = controller; IsE = isE;
+                this.owner = owner; IsE = isE;
                 Origin = owner.player.transform.position; Direction = direction; Mask = mask;
                 ownerLife = owner.lifetime;
                 skillLife = owner.skillLifetime;
@@ -34,7 +33,7 @@ namespace Necrocis
                     owner.states[PlayerItemIds.ManaReservoirId].Count = 0;
                     damageMultiplier *= 1.2f;
                 }
-                if (!isE && Has(PlayerItemIds.ResidualMuscleId)) owner.states[PlayerItemIds.ResidualMuscleId].WindowUntil = owner.Now + 3;
+                if (!isE && Has(PlayerItemIds.ResidualMuscleId)) owner.MarkReturn(this);
                 if (Has(PlayerItemIds.ResonantBoneId)) hits = new HashSet<long>();
             }
 
@@ -42,7 +41,13 @@ namespace Necrocis
             internal bool Has(string id) => Live && owner.Has(id, acquiredBy);
             internal void RetainProjectile() { if (!finished) projectiles++; }
             internal void ReleaseProjectile() { projectiles = Math.Max(0, projectiles - 1); TryFinish(); }
-            internal void EndBody() { bodyEnded = true; TryFinish(); }
+            internal void EndBody()
+            {
+                if (bodyEnded) return;
+                bodyEnded = true;
+                if (!IsE && Live) owner.FinishReturnCast(this);
+                TryFinish();
+            }
 
             internal DamageResult ApplyHit(EnemyController target, float damage, HealthEffectSource source, DirectSkillItemCast cast)
             {
@@ -56,7 +61,6 @@ namespace Necrocis
                     long id = EnemyHitLife.Identity(target);
                     var life = new EnemyHitLife(target);
                     Vector3 position = target.transform.position;
-                    bool normalEnemy = !target.IsBossEncounter && !target.IsElite;
                     float outgoing = damage * damageMultiplier;
                     bool usePair = !IsE && !pairedUsed && Has(PlayerItemIds.PairedNerveId) && owner.Ready(PlayerItemIds.PairedNerveId)
                         && owner.pairedTargets.TryGetValue(id, out var mark) && mark.Target.IsCurrent && owner.Now < mark.Until;
@@ -66,19 +70,17 @@ namespace Necrocis
                     if (!result.IsUnblockedHit || !Live) return result;
                     hits?.Add(id);
                     lastPosition = position;
-                    if (Has(PlayerItemIds.ReflexGanglionId)) owner.states[PlayerItemIds.ReflexGanglionId].WindowUntil = owner.Now + 2;
+                    if (!reflexTriggered && Has(PlayerItemIds.ReflexGanglionId))
+                    {
+                        reflexTriggered = true;
+                        owner.ArmReflex();
+                    }
                     if (IsE && Has(PlayerItemIds.PairedNerveId)) owner.pairedTargets[id] = new Mark(life, owner.Now + 5);
                     if (usePair)
                     {
                         pairedUsed = true;
                         owner.pairedTargets.Remove(id);
                         owner.Cooldown(PlayerItemIds.PairedNerveId, 8);
-                    }
-                    if (IsE && !medullaUsed && Has(PlayerItemIds.MedullaValveId) && owner.Ready(PlayerItemIds.MedullaValveId) && result.Died && normalEnemy)
-                    {
-                        medullaUsed = true;
-                        owner.Cooldown(PlayerItemIds.MedullaValveId, 4);
-                        controller.ReduceLinkedUltimateCooldown(.7f);
                     }
                     return result;
                 }
@@ -116,8 +118,8 @@ namespace Necrocis
             }
         }
 
-        internal SkillCast BeginSkill(PlayerClassSkillController controller, bool isE, Vector3 direction, LayerMask mask)
-            => states.Count > 0 && Alive ? new SkillCast(this, controller, isE, direction, mask) : null;
+        internal SkillCast BeginSkill(bool isE, Vector3 direction, LayerMask mask)
+            => states.Count > 0 && Alive ? new SkillCast(this, isE, direction, mask) : null;
 
         private System.Collections.IEnumerator DelayedClassPulse(SkillCast cast, float damage)
         {

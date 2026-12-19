@@ -45,7 +45,8 @@ namespace Necrocis
         {
             skillLifetime++;
             pairedTargets.Clear();
-            if (states.TryGetValue(PlayerItemIds.ResidualMuscleId, out var residual)) residual.WindowUntil = 0;
+            CancelReturn();
+            ClearReflex();
         }
 
         private void Awake()
@@ -60,6 +61,7 @@ namespace Necrocis
         {
             inventory.ItemAcquired += Acquired;
             inventory.ItemRemoved += Removed;
+            SetValve(Has(PlayerItemIds.MedullaValveId));
             SceneManager.activeSceneChanged += SceneChanged;
         }
 
@@ -67,6 +69,7 @@ namespace Necrocis
         {
             inventory.ItemAcquired -= Acquired;
             inventory.ItemRemoved -= Removed;
+            SetValve(false);
             SceneManager.activeSceneChanged -= SceneChanged;
             ClearTransient();
         }
@@ -74,6 +77,7 @@ namespace Necrocis
         private void Acquired(PlayerItemManager sender, PlayerItemManager.AcquiredPlayerItem item)
         {
             if (!PlayerItemIds.IsCombatLink(item.ItemId)) return;
+            if (item.ItemId == PlayerItemIds.MedullaValveId) SetValve(true);
             states[item.ItemId] = new ItemState
             {
                 Acquired = ++acquisitionSerial,
@@ -84,6 +88,9 @@ namespace Necrocis
         private void Removed(PlayerItemManager sender, PlayerItemManager.AcquiredPlayerItem item)
         {
             if (!states.Remove(item.ItemId)) return;
+            if (item.ItemId == PlayerItemIds.MedullaValveId) SetValve(false);
+            if (item.ItemId == PlayerItemIds.ResidualMuscleId) CancelReturn();
+            if (item.ItemId == PlayerItemIds.ReflexGanglionId) ClearReflex();
             if (item.ItemId == PlayerItemIds.SutureStingerId) deferred.Clear();
             if (item.ItemId == PlayerItemIds.OrbitVesicleId) ClearOrbits();
             if (item.ItemId == PlayerItemIds.PairedNerveId) pairedTargets.Clear();
@@ -94,6 +101,8 @@ namespace Necrocis
         private void ClearTransient()
         {
             lifetime++;
+            CancelReturn();
+            ClearReflex();
             deferred.Clear();
             pairedTargets.Clear();
             ClearOrbits();
@@ -102,6 +111,7 @@ namespace Necrocis
         internal void Capture(SavedItemStateData entry)
         {
             if (!states.TryGetValue(entry.itemId, out var state)) return;
+            if (entry.itemId == PlayerItemIds.ResidualMuscleId || entry.itemId == PlayerItemIds.MedullaValveId) return;
             entry.linkItemCount = state.Count;
             entry.linkItemCooldownRemaining = Math.Max(0, state.ReadyAt - Now);
             entry.linkItemWindowRemaining = Math.Max(0, state.WindowUntil - Now);
@@ -116,6 +126,14 @@ namespace Necrocis
             foreach (var entry in saved)
             {
                 if (entry?.itemId == null || !states.TryGetValue(entry.itemId, out var state)) continue;
+                // Neither the old Q shockwave nor the old E-kill timer can restore a new ability.
+                if (entry.itemId == PlayerItemIds.ResidualMuscleId || entry.itemId == PlayerItemIds.MedullaValveId) continue;
+                if (entry.itemId == PlayerItemIds.ReflexGanglionId)
+                {
+                    state.ReadyAt = Now + Math.Max(0, Math.Min(3, entry.linkItemCooldownRemaining));
+                    if (Ready(entry.itemId)) state.WindowUntil = Now + Math.Max(0, Math.Min(3, entry.linkItemWindowRemaining));
+                    continue;
+                }
                 int maxCount = entry.itemId == PlayerItemIds.ManaReservoirId ? 6 : entry.itemId == PlayerItemIds.OrbitVesicleId ? 3 : 0;
                 state.Count = Mathf.Clamp(entry.linkItemCount, 0, maxCount);
                 state.ReadyAt = Now + Math.Max(0, Math.Min(30, entry.linkItemCooldownRemaining));
@@ -157,7 +175,7 @@ namespace Necrocis
             internal readonly uint Lifetime;
             private readonly ulong acquiredBy;
             private readonly bool crossAttack;
-            private bool charged, sutureClaimed, countClaimed, reflexClaimed, residualClaimed;
+            private bool charged, sutureClaimed, countClaimed, boostedByReflex;
             internal float SpeedMultiplier => Ranged && crossAttack ? 1.30f : 1f;
             internal float MeleeRange(float current) => crossAttack ? Mathf.Min(2f, current * 1.35f) : current;
 
@@ -167,10 +185,14 @@ namespace Necrocis
                 Origin = owner.player.transform.position; Mask = mask; Lifetime = owner.lifetime;
                 acquiredBy = owner.acquisitionSerial;
                 crossAttack = owner.StartCrossValveAttack(ranged, time);
+                // Bind the charge to the accepted attack, even if every target is missed.
+                boostedByReflex = owner.ConsumeReflex(time);
             }
 
             internal bool Live => Owner != null && Owner.Alive && Owner.lifetime == Lifetime;
             internal bool Has(string id) => Live && Owner.Has(id, acquiredBy);
+
+            internal void EndBeamPulse() => boostedByReflex = false;
 
             internal BasicAttackDamage ScaleHit(BasicAttackDamage damage, EnemyController enemy)
             {
@@ -178,8 +200,8 @@ namespace Necrocis
                 if (Ranged && Has(PlayerItemIds.DistanceLensId))
                     damage = damage.ScaleAuthored(DistanceBonus(Origin, enemy.transform.position));
                 if (crossAttack && Has(PlayerItemIds.CrossValveId)) damage = damage.ScaleAuthored(Ranged ? 1.25f : 1.15f);
-                if (Has(PlayerItemIds.ReflexGanglionId) && !reflexClaimed && Owner.Now < Owner.states[PlayerItemIds.ReflexGanglionId].WindowUntil && Owner.Ready(PlayerItemIds.ReflexGanglionId))
-                    damage = damage.ScaleAuthored(1.3f);
+                if (boostedByReflex && Has(PlayerItemIds.ReflexGanglionId))
+                    damage = damage.ScaleAuthored(1.4f);
                 return damage;
             }
 
@@ -191,23 +213,11 @@ namespace Necrocis
                     countClaimed = true;
                     if (Has(PlayerItemIds.ManaReservoirId)) Owner.states[PlayerItemIds.ManaReservoirId].Count = Math.Min(6, Owner.states[PlayerItemIds.ManaReservoirId].Count + 1);
                 }
-                if (!reflexClaimed && Has(PlayerItemIds.ReflexGanglionId) && Owner.Now < Owner.states[PlayerItemIds.ReflexGanglionId].WindowUntil && Owner.Ready(PlayerItemIds.ReflexGanglionId))
-                {
-                    reflexClaimed = true;
-                    Owner.states[PlayerItemIds.ReflexGanglionId].WindowUntil = 0;
-                    Owner.Cooldown(PlayerItemIds.ReflexGanglionId, 3);
-                }
                 if (Ranged && Has(PlayerItemIds.SutureStingerId) && !sutureClaimed && Owner.Ready(PlayerItemIds.SutureStingerId))
                 {
                     sutureClaimed = true;
                     Owner.Cooldown(PlayerItemIds.SutureStingerId, .8);
                     Owner.deferred.Add(new DeferredHit(PlayerItemIds.SutureStingerId, life, Owner.Now + .4, resolved * .25f));
-                }
-                if (!Ranged && !residualClaimed && Has(PlayerItemIds.ResidualMuscleId) && Owner.Now < Owner.states[PlayerItemIds.ResidualMuscleId].WindowUntil)
-                {
-                    residualClaimed = true;
-                    Owner.states[PlayerItemIds.ResidualMuscleId].WindowUntil = 0;
-                    Owner.Blast(PlayerItemIds.ResidualMuscleId, position, 1f, Owner.stats.AttackPower * .35f, Mask);
                 }
             }
 
@@ -254,6 +264,7 @@ namespace Necrocis
         {
             if (states.Count == 0) return;
             if (!Alive) { ClearTransient(); return; }
+            TickSkillLinks();
             if (Now >= nextMarkCleanup && pairedTargets.Count > 0)
             {
                 nextMarkCleanup = Now + .5;

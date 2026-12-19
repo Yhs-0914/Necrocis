@@ -38,6 +38,9 @@ namespace Necrocis
             return Mathf.Max(0f, baseCooldown * multiplier * Mathf.Max(0.01f, difficultyMultiplier));
         }
 
+        internal static float GetMinimumSkillCooldown(float baseCooldown)
+            => GetSkillCooldown(baseCooldown, null) * (1f - MaximumSkillCooldownReductionPercent * PercentToRatio);
+
         public static float GetSkillDamage(float baseDamage, PlayerStats stats)
         {
             float multiplier = DifficultyBalanceService.ActiveProfile?.player?.skillDamage ?? 1f;
