@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using Links = Necrocis.CombatLinkItemCatalog;
 
 namespace Necrocis
 {
@@ -20,7 +19,7 @@ namespace Necrocis
         {
             var visual = new GameObject("094 회전 혈소낭");
             var sprite = visual.AddComponent<SpriteRenderer>();
-            CombatLinkVisuals.Configure(sprite, Links.OrbitVesicle, .44f);
+            CombatLinkVisuals.Configure(sprite, PlayerItemIds.OrbitVesicleId, .44f);
             sprite.sortingOrder = 5310;
             visual.transform.position = player.transform.position + attack.Direction + Vector3.up * .9f;
             orbits.Add(new OrbitShot { Attack = attack, Visual = visual, VisualScale = visual.transform.localScale.x, Started = Now, Damage = damage });
@@ -31,7 +30,7 @@ namespace Necrocis
             for (int i = orbits.Count - 1; i >= 0; i--)
             {
                 var orbit = orbits[i];
-                if (!orbit.Attack.Has(Links.OrbitVesicle))
+                if (!orbit.Attack.Has(PlayerItemIds.OrbitVesicleId))
                 {
                     if (orbit.Visual != null) Destroy(orbit.Visual);
                     orbits.RemoveAt(i);
@@ -48,7 +47,7 @@ namespace Necrocis
                 Vector3 origin = orbit.Visual.transform.position;
                 Destroy(orbit.Visual);
                 orbits.RemoveAt(i);
-                CombatLinkShot.Spawn(this, Links.OrbitVesicle, orbit.Attack.Direction, origin, orbit.Damage, 8f, orbit.Attack.Mask);
+                CombatLinkShot.Spawn(this, PlayerItemIds.OrbitVesicleId, orbit.Attack.Direction, origin, orbit.Damage, 8f, orbit.Attack.Mask);
             }
         }
 
@@ -58,16 +57,16 @@ namespace Necrocis
             orbits.Clear();
         }
 
-        internal bool IsSourceLive(int item, uint sourceLifetime, uint itemGeneration)
-            => Alive && lifetime == sourceLifetime && Has(item) && generations[item] == itemGeneration;
+        internal bool IsSourceLive(string item, uint sourceLifetime, ulong acquiredBy)
+            => Alive && lifetime == sourceLifetime && Has(item, acquiredBy);
 
         internal uint Lifetime => lifetime;
-        internal uint ItemGeneration(int index) => generations[index];
+        internal ulong AcquisitionSerial => acquisitionSerial;
         internal Transform PlayerTransform => player.transform;
-        internal void Hit(int index, EnemyHitLife target, float damage)
+        internal void Hit(string id, EnemyHitLife target, float damage)
         {
-            if (!Alive || !Has(index) || !target.IsActiveCandidate || target.Enemy.IsDead || damage <= 0f) return;
-            target.Enemy.TakeBasicProjectileDamage(damage, Source(index));
+            if (!Alive || !Has(id) || !target.IsActiveCandidate || target.Enemy.IsDead || damage <= 0f) return;
+            target.Enemy.TakeBasicProjectileDamage(damage, Source(id));
         }
 
         private List<EnemyHitLife> InRadius(Vector3 origin, float radius, LayerMask mask)
@@ -95,14 +94,14 @@ namespace Necrocis
             return result;
         }
 
-        private void Blast(int item, Vector3 position, float radius, float damage, LayerMask mask)
+        private void Blast(string item, Vector3 position, float radius, float damage, LayerMask mask)
         {
             var hits = InRadius(position, radius, mask);
             CombatLinkVisuals.GroundWave(position, radius, item);
             foreach (var hit in hits) Hit(item, hit, damage);
         }
 
-        private void Arc(int item, Vector3 position, Vector3 direction, float radius, float angle, float damage, LayerMask mask)
+        private void Arc(string item, Vector3 position, Vector3 direction, float radius, float angle, float damage, LayerMask mask)
         {
             var hits = InRadius(position, radius, mask);
             float cosine = Mathf.Cos(angle * .5f * Mathf.Deg2Rad);
@@ -115,36 +114,6 @@ namespace Necrocis
                 if (Vector3.Dot(delta.normalized, direction) >= cosine) Hit(item, hit, damage);
             }
         }
-
-        private void Jet(int item, Vector3 position, Vector3 direction, float length, float damage, LayerMask mask)
-        {
-            float visualLength = VisibleJetLength(position + Vector3.up * .8f, direction, length);
-            CombatLinkVisuals.Jet(position, direction, visualLength);
-            foreach (var hit in InRadius(position, length, mask))
-            {
-                if (!hit.IsActiveCandidate) continue;
-                Vector3 delta = hit.Enemy.transform.position - position;
-                delta.y = 0f;
-                float along = Vector3.Dot(delta, direction);
-                if (along < 0f || along > length || (delta - direction * along).sqrMagnitude > .25f) continue;
-                Hit(item, hit, damage);
-                break;
-            }
-        }
-
-        private float VisibleJetLength(Vector3 start, Vector3 direction, float length)
-        {
-            if (!HomingTargeting.IsAimBlocked(start, direction, length, player.transform)) return length;
-            float near = 0;
-            float far = length;
-            for (int i = 0; i < 8; i++)
-            {
-                float middle = (near + far) * .5f;
-                if (HomingTargeting.IsAimBlocked(start, direction, middle, player.transform)) far = middle;
-                else near = middle;
-            }
-            return near;
-        }
     }
 
     internal sealed class CombatLinkShot : MonoBehaviour
@@ -154,8 +123,9 @@ namespace Necrocis
         private const float ContactEpsilon = .0001f;
         private static readonly Func<GameObject> Factory = Create;
         private CombatLinkItems owner;
-        private int item;
-        private uint lifetime, itemGeneration;
+        private string item;
+        private uint lifetime;
+        private ulong acquiredBy;
         private Vector3 direction;
         private float damage, remaining;
         private LayerMask mask;
@@ -165,18 +135,18 @@ namespace Necrocis
         private SpriteRenderer visual;
         private float nextTrail;
 
-        internal static void Spawn(CombatLinkItems owner, int item, Vector3 direction, Vector3 position, float damage, float range, LayerMask mask)
+        internal static void Spawn(CombatLinkItems owner, string item, Vector3 direction, Vector3 position, float damage, float range, LayerMask mask)
         {
             direction.y = 0f;
             if (direction.sqrMagnitude <= .000001f || range <= 0f) return;
             var root = RuntimePool.Acquire("ItemLinks.Shot", Factory);
             var shot = root.GetComponent<CombatLinkShot>();
             shot.owner = owner; shot.item = item; shot.lifetime = owner.Lifetime;
-            shot.itemGeneration = owner.ItemGeneration(item);
+            shot.acquiredBy = owner.AcquisitionSerial;
             shot.direction = direction.normalized; shot.damage = damage; shot.remaining = range; shot.mask = mask;
             root.transform.position = position;
             root.transform.localScale = Vector3.one;
-            CombatLinkVisuals.Configure(shot.visual, item, item == Links.OrbitVesicle ? .38f : .65f);
+            CombatLinkVisuals.Configure(shot.visual, item, item == PlayerItemIds.OrbitVesicleId ? .38f : .65f);
             shot.visual.transform.rotation = CombatLinkVisuals.Facing(direction, -90f);
             shot.nextTrail = Time.time + .05f;
         }
@@ -193,7 +163,7 @@ namespace Necrocis
 
         private void Update()
         {
-            if (owner == null || !owner.IsSourceLive(item, lifetime, itemGeneration)) { RuntimePool.Release(gameObject); return; }
+            if (owner == null || !owner.IsSourceLive(item, lifetime, acquiredBy)) { RuntimePool.Release(gameObject); return; }
             visual.transform.rotation = CombatLinkVisuals.Facing(direction, -90f);
             if (Time.time >= nextTrail)
             {
@@ -210,7 +180,7 @@ namespace Necrocis
                 Vector3 impact = start + direction * contact;
                 transform.position = impact;
                 var source = owner;
-                int sourceItem = item;
+                string sourceItem = item;
                 float sourceDamage = damage;
                 RuntimePool.Release(gameObject);
                 source.Hit(sourceItem, target, sourceDamage);

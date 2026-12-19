@@ -42,7 +42,7 @@ namespace NecrocisEditor
             Setup(owner);
             Reset();
             var entry = inv.ItemEntries.Single(item => item.ItemId == Clot);
-            Check(inv.ItemEntries.Count == 102, "Hub contains 102 items");
+            Check(inv.ItemEntries.Count == 114, "Hub contains 114 items");
             Check(entry.Icon != null && entry.Icon == Resources.Load<Sprite>("ItemIcons/" + Clot), "124 uses its catalog sprite");
             Check(entry.CardDescription.Contains("Q·W") && entry.CardDescription.Contains("1틱") && entry.CardDescription.Contains("4초"),
                 "124 card includes direct attacks, tick and cooldown");

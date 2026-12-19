@@ -19,9 +19,9 @@ namespace Necrocis
             || (roll >= 0f && roll < (tier == MonsterTier.Elite ? EliteItemDropChance : NormalItemDropChance));
 
         // The starter uses the same eligibility rules and draws without role quotas.
-        public static List<string> ChooseStarterOffers(IEnumerable<string> catalog, IEnumerable<string> owned, int seed, JobType job = JobType.None)
+        public static List<string> ChooseStarterOffers(IEnumerable<string> catalog, IEnumerable<string> owned, int seed, JobType job = JobType.None, int level = 1)
         {
-            var available = AvailableRewards(catalog, owned, job).OrderBy(id => id, StringComparer.Ordinal).ToList();
+            var available = AvailableRewards(catalog, owned, job, level).OrderBy(id => id, StringComparer.Ordinal).ToList();
             var random = new Random(seed);
             var result = new List<string>(3);
             while (result.Count < 3 && available.Count > 0)
@@ -47,7 +47,7 @@ namespace Necrocis
             : utility.Contains(id) || PiercingItemCatalog.TryGet(id, out _) || WallReflectionCatalog.TryGet(id, out _) || SlowItemCatalog.TryGet(id, out _) ? CampaignRewardRole.Utility : CampaignRewardRole.Attack;
 
         public static List<string> ChooseOffers(IEnumerable<string> catalog, IEnumerable<string> owned, string preferred,
-            int seed, JobType job = JobType.None) => DrawOffers(AvailableRewards(catalog, owned, job), preferred, seed);
+            int seed, JobType job = JobType.None, int level = 1) => DrawOffers(AvailableRewards(catalog, owned, job, level), preferred, seed);
 
         private static List<string> DrawOffers(IEnumerable<string> candidates, string preferred, int seed)
         {
@@ -71,9 +71,9 @@ namespace Necrocis
 
         // Keep saved choices stable; replace choices acquired from another box in the meantime.
         public static List<string> RefreshOffers(IEnumerable<string> previous, IEnumerable<string> catalog,
-            IEnumerable<string> owned, string preferred, int seed, JobType job = JobType.None)
+            IEnumerable<string> owned, string preferred, int seed, JobType job = JobType.None, int level = 1)
         {
-            var available = new HashSet<string>(AvailableRewards(catalog, owned, job), StringComparer.OrdinalIgnoreCase);
+            var available = new HashSet<string>(AvailableRewards(catalog, owned, job, level), StringComparer.OrdinalIgnoreCase);
             var saved = (previous ?? Array.Empty<string>()).Where(available.Contains)
                 .Distinct(StringComparer.OrdinalIgnoreCase).Take(3).ToList();
             // Old saves could contain several stages of one family. Retain its strongest
@@ -93,13 +93,28 @@ namespace Necrocis
             PlayerItemIds.IsRemoved(id) || string.Equals(id, PlayerItemIds.RefluxOrganId, StringComparison.OrdinalIgnoreCase)
             || string.Equals(id, PlayerItemIds.BioBarrierId, StringComparison.OrdinalIgnoreCase);
 
-        private static IEnumerable<string> AvailableRewards(IEnumerable<string> catalog, IEnumerable<string> owned, JobType job)
+        // Gate reward rolls and previously stored offers only. F8 and inventory
+        // restoration must still be able to resolve every registered ID.
+        private static readonly HashSet<string> RequiresE = new(StringComparer.OrdinalIgnoreCase)
+        {
+            PlayerItemIds.ReflexGanglionId, PlayerItemIds.ResonantBoneId, PlayerItemIds.ManaReservoirId,
+            PlayerItemIds.DifferentiationCellId, PlayerItemIds.FrozenFissureId, PlayerItemIds.CompoundAntigenId
+        };
+        private static readonly HashSet<string> RequiresR = new(StringComparer.OrdinalIgnoreCase)
+        {
+            PlayerItemIds.ResidualMuscleId, PlayerItemIds.MedullaValveId, PlayerItemIds.PairedNerveId
+        };
+
+        public static bool IsRewardUnlocked(string id, int level) =>
+            !IsRetiredReward(id) && (level >= 5 || !RequiresE.Contains(id)) && (level >= 10 || !RequiresR.Contains(id));
+
+        private static IEnumerable<string> AvailableRewards(IEnumerable<string> catalog, IEnumerable<string> owned, JobType job, int level)
         {
             var excluded = new HashSet<string>(owned ?? Array.Empty<string>(), StringComparer.OrdinalIgnoreCase);
             var highestByFamily = ItemTierCatalog.FindHighestByFamily(excluded);
             bool hasAntigenSetup = HasCompoundAntigenSetup(excluded, highestByFamily, job);
             return (catalog ?? Array.Empty<string>()).Where(id => !string.IsNullOrWhiteSpace(id)
-                    && !IsRetiredReward(id)
+                    && IsRewardUnlocked(id, level)
                     && (hasAntigenSetup || !string.Equals(id, PlayerItemIds.CompoundAntigenId, StringComparison.OrdinalIgnoreCase))
                     && PlayerStatItemCatalog.IsRewardCandidate(id)
                     && ItemTierCatalog.IsRewardCandidate(id, highestByFamily)

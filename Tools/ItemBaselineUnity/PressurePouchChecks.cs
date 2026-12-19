@@ -60,7 +60,7 @@ namespace NecrocisEditor
             Reset();
             Vector3 spawn = owner.transform.position;
             var entry = inv.ItemEntries.Single(item => item.ItemId == Pouch);
-            Check(inv.ItemEntries.Count == 102, "Hub contains 102 items");
+            Check(inv.ItemEntries.Count == 114, "Hub contains 114 items");
             Check(entry.Icon != null && entry.Icon == Resources.Load<Sprite>("ItemIcons/" + Pouch), "115 uses the original catalog sprite");
             Check(entry.CardDescription.Contains("3m") && entry.CardDescription.Contains("반경 밖") && entry.CardDescription.Contains("3초"),
                 "115 card shows range, displacement and cooldown");

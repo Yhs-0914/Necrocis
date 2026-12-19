@@ -1,5 +1,5 @@
 // Run only in a marked disposable project with HubItemPlayMode and HubCombatFixture.
-// Checks the source effects independently of the planned item merges and new balance.
+// Covers the 12 live combat links, including save continuity and cast/volley accounting.
 using System;
 using System.Collections;
 using System.Linq;
@@ -17,9 +17,9 @@ namespace NecrocisEditor
         private static readonly string[] Imported =
         {
             "compressed_alveolus", "suture_stinger", "orbit_vesicle", "distance_lens",
-            "burst_valve", "opening_cartilage", "reflex_ganglion", "resonant_bone",
+            "burst_valve", "reflex_ganglion", "resonant_bone",
             "mana_reservoir", "differentiation_cell", "residual_muscle", "medulla_valve",
-            "paired_nerve", "long_synapse"
+            "paired_nerve"
         };
 
         private static HubItemReport report;
@@ -69,9 +69,10 @@ namespace NecrocisEditor
         {
             Begin(owner);
             Reset();
-            Check(inv.ItemEntries.Count == 102 && ItemDefinitions.All.Count == 102, "campaign catalog unchanged");
-            Check(!inv.ItemEntries.Any(e => Imported.Contains(e.ItemId)), "no work-in-progress reward entries");
-            foreach (var id in new[] { "spiral_fiber", "spinal_hook", "impact_marrow", "clasping_tendon", "rehearsal_tissue", "retaliation_cortex" })
+            Check(inv.ItemEntries.Count == 114 && ItemDefinitions.All.Count == 114, "114 items in campaign and Hub");
+            Check(inv.ItemEntries.Where(e => PlayerItemIds.IsCombatLink(e.ItemId)).Select(e => e.ItemId)
+                .OrderBy(id => id).SequenceEqual(Imported.OrderBy(id => id)), "12 unique links in the live catalog");
+            foreach (var id in new[] { "spiral_fiber", "spinal_hook", "impact_marrow", "clasping_tendon", "rehearsal_tissue", "retaliation_cortex", "long_synapse", "opening_cartilage" })
                 Check(!inv.TryAcquireItem(id, out _), "excluded " + id);
 
             var panel = owner.GetComponent<PlayerItemTestPanel>();
@@ -150,19 +151,15 @@ namespace NecrocisEditor
             e = Target(6);
             var gate = new Gate();
             using (e.BindDamageGate(gate)) Hit(Shoot(), e);
-            Equal(23.6f, gate.Hits.Single().damage, "096 first distant hit");
+            Equal(24f, gate.Hits.Single().damage, "096 first distant hit");
 
             Reset("burst_valve");
             Call(attack, "MeleeAttack");
             e = Target();
-            Shoot().gameObject.SetActive(false);
-            Equal(993, e.Stats.CurrentHealth, "099 Q followed by W jet");
-
-            Reset("opening_cartilage");
-            Shoot().gameObject.SetActive(false);
-            Check(Row("opening_cartilage").linkItemWindowRemaining > 0, "100 W reserves range");
+            Hit(Shoot(), e);
+            Equal(975, e.Stats.CurrentHealth, "099 Q followed by boosted W, no jet");
             Call(attack, "MeleeAttack");
-            Check(Row("opening_cartilage").linkItemCooldownRemaining > 0, "100 next Q consumes range");
+            Equal(952, e.Stats.CurrentHealth, "099 W followed by boosted Q");
 
             Reset("mana_reservoir", "orbit_vesicle", "beam_organ");
             Target(2.5f);
@@ -278,11 +275,11 @@ namespace NecrocisEditor
             gate = new Gate();
             using (e.BindDamageGate(gate)) yield return (IEnumerator)Call(skills, "ExecuteMageSkill2", e);
             Equal(19.2f, gate.Hits.Single().damage, "108 same target E to R");
-            Reset("long_synapse");
+            Reset("distance_lens");
             e = Target(5);
             gate = new Gate();
             using (e.BindDamageGate(gate)) yield return (IEnumerator)Call(skills, "ExecuteMageSkill2", e);
-            Equal(18.4f, gate.Hits.Single().damage, "110 distance recorded at cast");
+            Equal(19.2f, gate.Hits.Single().damage, "096 applies to distant R");
 
             Reset(Imported);
             saved = inv.CaptureSavedItems();
@@ -290,7 +287,7 @@ namespace NecrocisEditor
             saved.Single(i => i.itemId == "mana_reservoir").linkItemCount = 3;
             saved.Single(i => i.itemId == "suture_stinger").linkItemCooldownRemaining = .8;
             inv.RestoreSavedItems(saved);
-            Check(SaveService.TrySaveActiveRun(out string error), "isolated save with source items " + error);
+            Check(SaveService.TrySaveActiveRun(out string error), "isolated save with merged items " + error);
         }
     }
 }

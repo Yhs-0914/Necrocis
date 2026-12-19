@@ -55,7 +55,7 @@ namespace Necrocis
                 || InputManager.Instance?.Contexts.CanOpenAuxiliary != true) return false;
             var valid = new List<string>();
             foreach (string id in options)
-                if (!CampaignRewardRules.IsRetiredReward(id) && itemManager.CanAcquireItem(id) && !valid.Contains(id)) valid.Add(id);
+                if (CampaignRewardRules.IsRewardUnlocked(id, LevelUpManager.GetCurrentLevel()) && itemManager.CanAcquireItem(id) && !valid.Contains(id)) valid.Add(id);
             if (valid.Count == 0) return false;
             rewardOptions = valid;
             rewardSelected = onSelected;
@@ -142,8 +142,8 @@ namespace Necrocis
             var owned = itemManager.AcquiredItems.Select(item => item.ItemId);
             var job = LevelUpManager.GetCurrentJob();
             var offers = reward.itemChoices == null || reward.itemChoices.Count == 0
-                ? CampaignRewardRules.ChooseStarterOffers(catalog, owned, UnityEngine.Random.Range(1, int.MaxValue), job)
-                : CampaignRewardRules.RefreshOffers(reward.itemChoices, catalog, owned, null, 0, job);
+                ? CampaignRewardRules.ChooseStarterOffers(catalog, owned, UnityEngine.Random.Range(1, int.MaxValue), job, LevelUpManager.GetCurrentLevel())
+                : CampaignRewardRules.RefreshOffers(reward.itemChoices, catalog, owned, null, 0, job, LevelUpManager.GetCurrentLevel());
             if (offers.Count == 0) return;
             if (reward.itemChoices == null || !reward.itemChoices.SequenceEqual(offers))
             {

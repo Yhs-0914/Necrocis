@@ -80,6 +80,28 @@ namespace Necrocis
         public const string ParasiticBombId = "parasitic_bomb";
         public const string FrenzyHormoneId = "frenzy_hormone";
 
+        public const string CompressedAlveolusId = "compressed_alveolus";
+        public const string SutureStingerId = "suture_stinger";
+        public const string OrbitVesicleId = "orbit_vesicle";
+        public const string DistanceLensId = "distance_lens";
+        public const string CrossValveId = "burst_valve";
+        public const string ReflexGanglionId = "reflex_ganglion";
+        public const string ResonantBoneId = "resonant_bone";
+        public const string ManaReservoirId = "mana_reservoir";
+        public const string DifferentiationCellId = "differentiation_cell";
+        public const string ResidualMuscleId = "residual_muscle";
+        public const string MedullaValveId = "medulla_valve";
+        public const string PairedNerveId = "paired_nerve";
+
+        private static readonly HashSet<string> CombatLinks = new(StringComparer.OrdinalIgnoreCase)
+        {
+            CompressedAlveolusId, SutureStingerId, OrbitVesicleId, DistanceLensId,
+            CrossValveId, ReflexGanglionId, ResonantBoneId, ManaReservoirId,
+            DifferentiationCellId, ResidualMuscleId, MedullaValveId, PairedNerveId,
+        };
+
+        public static bool IsCombatLink(string id) => CombatLinks.Contains(id);
+
         // Legacy IDs are used to discard old catalog and save entries.
         public const string LandingPadId = "landing_pad";
         public const string CornerNerveId = "corner_nerve";
@@ -88,12 +110,60 @@ namespace Necrocis
         public const string InfectiousMucusId = "infectious_mucus";
         public const string AcidSealId = "acid_seal";
 
+        private const string OpeningCartilageId = "opening_cartilage";
+        private const string LongSynapseId = "long_synapse";
+
         private static readonly HashSet<string> Removed = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
         {
             "parasitic_spore", "neural_overload", "coagulation_cell",
-            LandingPadId, CornerNerveId, SteadyStepId, EscapeVeinId, InfectiousMucusId, AcidSealId
+            LandingPadId, CornerNerveId, SteadyStepId, EscapeVeinId, InfectiousMucusId, AcidSealId,
+            "spiral_fiber", "spinal_hook", "impact_marrow", "clasping_tendon", "rehearsal_tissue", "retaliation_cortex",
+            OpeningCartilageId, LongSynapseId
         };
 
         public static bool IsRemoved(string itemId) => Removed.Contains(itemId);
+
+        // Only save import recognizes the former IDs. They must never be offered or acquired again.
+        public static string MergedSaveId(string id)
+        {
+            if (string.Equals(id, LongSynapseId, StringComparison.OrdinalIgnoreCase)
+                || string.Equals(id, DistanceLensId, StringComparison.OrdinalIgnoreCase)) return DistanceLensId;
+            if (string.Equals(id, OpeningCartilageId, StringComparison.OrdinalIgnoreCase)
+                || string.Equals(id, CrossValveId, StringComparison.OrdinalIgnoreCase)) return CrossValveId;
+            return null;
+        }
+
+        public static List<SavedItemStateData> NormalizeSavedItems(IReadOnlyList<SavedItemStateData> items)
+        {
+            var result = new List<SavedItemStateData>(items?.Count ?? 0);
+            if (items == null) return result;
+            var merged = new Dictionary<string, SavedItemStateData>(StringComparer.OrdinalIgnoreCase);
+            foreach (var state in items)
+            {
+                if (state == null) continue;
+                string id = MergedSaveId(state.itemId);
+                if (id == null)
+                {
+                    if (!IsRemoved(state.itemId)) result.Add(state);
+                    continue;
+                }
+
+                // Preserve the first position and prefer the surviving item's state,
+                // even when the old ID preceded it. Other repeatable items stay separate.
+                if (!merged.TryGetValue(id, out var survivor))
+                {
+                    survivor = new SavedItemStateData { itemId = id };
+                    merged.Add(id, survivor);
+                    result.Add(survivor);
+                }
+                if (id == CrossValveId && string.Equals(id, state.itemId, StringComparison.OrdinalIgnoreCase)
+                    && (state.linkItemLastAttack == LinkAttackKind.Melee || state.linkItemLastAttack == LinkAttackKind.Ranged))
+                {
+                    survivor.linkItemLastAttack = state.linkItemLastAttack;
+                    survivor.linkItemWindowRemaining = state.linkItemWindowRemaining;
+                }
+            }
+            return result;
+        }
     }
 }

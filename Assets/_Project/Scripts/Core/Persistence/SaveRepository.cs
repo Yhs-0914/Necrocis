@@ -87,16 +87,25 @@ namespace Necrocis
             run.player ??= new PlayerProgressSaveData();
             run.player.selectionHistory ??= new List<LevelUpStatChoice>();
             run.player.levelUpModifiers ??= new List<SavedStatModifierData>();
-            run.player.items ??= new List<SavedItemStateData>();
-            run.player.items.RemoveAll(item => item != null && PlayerItemIds.IsRemoved(item.itemId));
+            run.player.items = PlayerItemIds.NormalizeSavedItems(run.player.items);
             run.player.healthDeltas ??= new List<HealthDeltaRemainderData>();
             run.bosses ??= new BossProgressSaveData();
             run.checkpoint ??= new ResumeCheckpointSaveData();
             run.world ??= new WorldRunSaveData();
             run.world.rewards ??= new List<WorldRewardSaveData>();
             foreach (WorldRewardSaveData reward in run.world.rewards)
-                if (reward != null && !reward.collected)
-                    reward.itemChoices?.RemoveAll(PlayerItemIds.IsRemoved);
+                if (reward != null && !reward.collected && reward.itemChoices != null)
+                {
+                    var choices = reward.itemChoices;
+                    for (int i = 0; i < choices.Count; i++)
+                    {
+                        string id = PlayerItemIds.MergedSaveId(choices[i]);
+                        if (id != null) choices[i] = id;
+                    }
+                    choices.RemoveAll(PlayerItemIds.IsRemoved);
+                    var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                    choices.RemoveAll(id => !seen.Add(id));
+                }
             run.world.biomeElitePlans ??= new List<BiomeElitePlan>();
             run.world.defeatedBiomeEliteIds ??= new List<string>();
             run.world.biomeElitePlans.RemoveAll(p => p == null);

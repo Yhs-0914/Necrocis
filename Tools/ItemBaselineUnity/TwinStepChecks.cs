@@ -52,7 +52,7 @@ namespace NecrocisEditor
             Reset();
             Vector3 origin = new Vector3(120, owner.transform.position.y, 120);
             var entry = inv.ItemEntries.Single(item => item.ItemId == Twin);
-            Check(inv.ItemEntries.Count == 102, "Hub contains 102 items");
+            Check(inv.ItemEntries.Count == 114, "Hub contains 114 items");
             Check(entry.Icon != null && entry.Icon == Resources.Load<Sprite>("ItemIcons/" + Twin), "118 uses the original catalog sprite");
             Check(entry.CardDescription.Contains("1.5초 내 1.5m") && entry.CardDescription.Contains("-0.25초")
                 && entry.CardDescription.Contains("4초"), "118 card shows window, distance, reduction and rearm");

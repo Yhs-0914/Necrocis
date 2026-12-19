@@ -15,10 +15,12 @@ namespace NecrocisEditor
         private static readonly string[] Removed =
         {
             PlayerItemIds.LandingPadId, PlayerItemIds.CornerNerveId, PlayerItemIds.SteadyStepId,
-            PlayerItemIds.EscapeVeinId, PlayerItemIds.InfectiousMucusId, PlayerItemIds.AcidSealId
+            PlayerItemIds.EscapeVeinId, PlayerItemIds.InfectiousMucusId, PlayerItemIds.AcidSealId,
+            "spiral_fiber", "spinal_hook", "impact_marrow", "clasping_tendon", "rehearsal_tissue", "retaliation_cortex"
         };
 
-        private static readonly string[] Names = { "착지 연골", "모서리 감각", "안정 족궁", "도주 정맥", "전염 점액", "산성 밀봉포" };
+        private static readonly string[] Names = { "착지 연골", "모서리 감각", "안정 족궁", "도주 정맥", "전염 점액", "산성 밀봉포",
+            "나선 섬유", "척추 갈고리", "충격 골수", "집게 힘줄", "복기 조직", "반격 피질" };
         private const string Retained = PlayerItemIds.CiliatedSoleId;
         private const string OldBox = "removed-items-old-box";
         private const string MixedBox = "removed-items-mixed-box";
@@ -45,7 +47,7 @@ namespace NecrocisEditor
         {
             Begin(owner);
             Reset(Retained);
-            Check(ItemDefinitions.All.Count == 102 && inv.ItemEntries.Count == 102, "Hub contains 102 items");
+            Check(ItemDefinitions.All.Count == 114 && inv.ItemEntries.Count == 114, "Hub contains 114 items");
             var catalog = Get<List<PlayerItemManager.PlayerItemEntry>>(inv, "itemEntries");
             var starting = Get<List<string>>(inv, "startingItemIds");
             for (int i = 0; i < Removed.Length; i++)

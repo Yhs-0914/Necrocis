@@ -75,7 +75,6 @@ namespace Necrocis
         private int propAttackToken;
         private bool isDirectBasicShot;
         private CombatLinkItems.BasicAttack linkedAttack;
-        private Vector3 linkedLaunchPosition;
 
         private Vector3 defaultLocalScale = Vector3.one;
         private bool defaultScaleCached;
@@ -118,7 +117,6 @@ namespace Necrocis
             isDirectBasicShot = kind == SpawnKind.Normal && !auxiliary;
             canSetResonanceTarget = isDirectBasicShot;
             linkedAttack = isDirectBasicShot ? links : null;
-            linkedLaunchPosition = transform.position;
             flightHeight = transform.position.y;
             ownerTransform = PlayerController.Instance != null ? PlayerController.Instance.transform : null;
 
@@ -167,6 +165,7 @@ namespace Necrocis
                 remainingBounces = 0;
             }
 
+            if (linkedAttack != null) currentSpeed *= linkedAttack.SpeedMultiplier;
             reflectFlight = remainingBounces > 0;
             previousWall = default;
             wallTies.Clear();
@@ -375,11 +374,10 @@ namespace Necrocis
                 : piercingProfile.ScaleDamage(launch, currentHitCount);
             if (returning && outboundHitIds.Contains(enemyId)) hitDamage = hitDamage.ScaleAuthored(repeatDamageMultiplier);
 
-            var links = linkedAttack;
-            if (links != null)
-                hitDamage = links.ScaleHit(hitDamage, Vector3.ProjectOnPlane(transform.position - linkedLaunchPosition,
-                    Vector3.up).magnitude, currentHitCount == 0);
+            // Split children and explosions use the pre-link amount, just like beams.
             float sourceDamage = hitDamage.Value;
+            var links = linkedAttack;
+            if (links != null) hitDamage = links.ScaleHit(hitDamage, enemy);
             var itemHit = effects != null && effects.IsAvailable
                 ? effects.PrepareBasicTargetHit(enemy, hitDamage, canSetResonanceTarget)
                 : new ItemTargetHit(hitDamage);

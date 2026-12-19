@@ -49,7 +49,7 @@ namespace NecrocisEditor
             Reset();
             Vector3 origin = owner.transform.position;
             var entry = inv.ItemEntries.Single(item => item.ItemId == Joint);
-            Check(inv.ItemEntries.Count == 102, "Hub contains 102 items");
+            Check(inv.ItemEntries.Count == 114, "Hub contains 114 items");
             Check(entry.Icon != null && entry.Icon == Resources.Load<Sprite>("ItemIcons/" + Joint), "114 uses the original catalog sprite");
             Check(entry.CardDescription.Contains("100°") && entry.CardDescription.Contains("+2"), "114 card matches the trigger and bonus");
             var items = inv.ItemEntries.Select(item => item.ItemId).ToArray();

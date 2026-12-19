@@ -58,7 +58,7 @@ namespace NecrocisEditor
 
         private static void Ownership()
         {
-            Check(inv.ItemEntries.Count==102,"Hub contains 102 items");
+            Check(inv.ItemEntries.Count==114,"Hub contains 114 items");
             var seen=new HashSet<string>();
             for(int seed=0;seed<64;seed++)
             {

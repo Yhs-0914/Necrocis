@@ -286,11 +286,6 @@ namespace Necrocis
                     entryMap.Add(entry.ItemId, entry);
                 }
             }
-
-            // F8 can resolve the staged definitions without changing any campaign draws.
-            if (PlayerItemTestPanel.IsAvailable)
-                foreach (var entry in CombatLinkItemCatalog.Items)
-                    entryMap.TryAdd(entry.ItemId, entry);
         }
 
         private void EnsureTemplateCatalogEntries()
@@ -587,8 +582,8 @@ namespace Necrocis
             ApplyItemEffect(acquiredItem, statDefinition);
 
             EnsureCombatEffectsForInventoryChange();
-            if (PlayerItemTestPanel.IsAvailable && combatLinks == null
-                && CombatLinkItemCatalog.IndexOf(acquiredItem.ItemId) >= 0 && !TryGetComponent(out combatLinks))
+            if (combatLinks == null && PlayerItemIds.IsCombatLink(acquiredItem.ItemId)
+                && !TryGetComponent(out combatLinks))
                 combatLinks = gameObject.AddComponent<CombatLinkItems>();
             ItemAcquired?.Invoke(this, acquiredItem);
             RecordAcquisition(acquiredItem);
@@ -805,7 +800,7 @@ namespace Necrocis
         public void RestoreSavedItems(IReadOnlyList<SavedItemStateData> savedItems)
         {
             if (isChangingItems) return;
-            IReadOnlyList<SavedItemStateData> normalized = NormalizeTieredSavedItems(savedItems);
+            var normalized = NormalizeTieredSavedItems(PlayerItemIds.NormalizeSavedItems(savedItems));
             SplitRegenerationUsedForRun = false;
             isRestoringSavedItems = true;
             try

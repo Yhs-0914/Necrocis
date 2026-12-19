@@ -61,7 +61,7 @@ namespace NecrocisEditor
             Reset();
             Vector3 origin = owner.transform.position;
             var entry = inv.ItemEntries.Single(item => item.ItemId == Fiber);
-            Check(inv.ItemEntries.Count == 102, "Hub contains 102 items");
+            Check(inv.ItemEntries.Count == 114, "Hub contains 114 items");
             Check(entry.Icon != null && entry.Icon == Resources.Load<Sprite>("ItemIcons/" + Fiber), "113 uses the catalog sprite");
             Check(entry.CardDescription.Contains("즉시 공격력 50% 추가 피해"), "113 card matches the immediate damage");
             var catalog = inv.ItemEntries.Select(item => item.ItemId).ToArray();

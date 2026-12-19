@@ -64,6 +64,7 @@ namespace Necrocis
         public float value;
     }
 
+    public enum LinkAttackKind { None = 0, Melee = 1, Ranged = 2 }
     public enum GrotesqueGrowthForm { None = 0, Small = 1, Large = 2 }
     public enum MutationRampageStat { None = 0, AttackPower = 1, MoveSpeed = 2, AttackSpeed = 3 }
 
@@ -96,6 +97,7 @@ namespace Necrocis
         public double coldBloomCooldownRemaining;
         public double pressurePouchCooldownRemaining;
         public double twinStepCooldownRemaining;
+        public LinkAttackKind linkItemLastAttack;
         public int linkItemCount;
         public double linkItemCooldownRemaining;
         public double linkItemWindowRemaining;

@@ -1,6 +1,5 @@
 using System;
 using UnityEngine;
-using Links = Necrocis.CombatLinkItemCatalog;
 
 namespace Necrocis
 {
@@ -11,7 +10,6 @@ namespace Necrocis
         private static Sprite blood;
         private static Sprite ring;
         private static Sprite cone;
-        private static Sprite jet;
         private static readonly MaterialPropertyBlock pixels = new MaterialPropertyBlock();
         private static readonly int PixelGrid = Shader.PropertyToID("_PixelGrid");
         internal static void Density(SpriteRenderer renderer, float worldSize)
@@ -77,8 +75,8 @@ namespace Necrocis
             texture.Apply(false, true);
             return texture;
         }
-        internal static Sprite ProjectileSprite(int item) => item == Links.OrbitVesicle ? Blood : CombatVfxResources.GetArrowSprite();
-        internal static Color ProjectileColor(int item) => item == Links.OrbitVesicle ? Color.white : new Color(.95f, .79f, .53f);
+        internal static Sprite ProjectileSprite(string item) => item == PlayerItemIds.OrbitVesicleId ? Blood : CombatVfxResources.GetArrowSprite();
+        internal static Color ProjectileColor(string item) => item == PlayerItemIds.OrbitVesicleId ? Color.white : new Color(.95f, .79f, .53f);
         internal static Quaternion Facing(Vector3 direction, float offset = 0)
         {
             var camera = DontStarveCamera.GetActiveCamera();
@@ -87,7 +85,7 @@ namespace Necrocis
             float angle = Mathf.Atan2(Vector3.Dot(direction, camera.transform.up), Vector3.Dot(direction, camera.transform.right)) * Mathf.Rad2Deg;
             return camera.transform.rotation * Quaternion.AngleAxis(angle + offset, Vector3.forward);
         }
-        internal static void Configure(SpriteRenderer renderer, int item, float size)
+        internal static void Configure(SpriteRenderer renderer, string item, float size)
         {
             renderer.sharedMaterial = Material;
             renderer.sprite = ProjectileSprite(item);
@@ -95,43 +93,27 @@ namespace Necrocis
             renderer.transform.localScale = Vector3.one * TextureSpriteCache.GetUniformScaleForWorldSize(renderer.sprite, size);
             Density(renderer, size);
         }
-        internal static void GroundWave(Vector3 origin, float radius, int item)
+        internal static void GroundWave(Vector3 origin, float radius, string item)
         {
             if (ring == null) ring = CreateGroundMark("ItemLinks.GroundRing", p => Rim(p.magnitude));
-            Color color = item == Links.DifferentiationCell ? new Color(.68f, .78f, 1f, .86f)
-                : item == Links.ResonantBone ? new Color(.94f, .76f, .53f, .84f) : new Color(.96f, .42f, .33f, .84f);
+            Color color = item == PlayerItemIds.DifferentiationCellId ? new Color(.68f, .78f, 1f, .86f)
+                : item == PlayerItemIds.ResonantBoneId ? new Color(.94f, .76f, .53f, .84f) : new Color(.96f, .42f, .33f, .84f);
             ItemLinkVisual.SpawnGround(ring, origin, Vector2.one * (radius * 2f), color, .24f, Vector3.forward);
         }
 
-        internal static void Arc(Vector3 origin, Vector3 direction, float radius, int item)
+        internal static void Arc(Vector3 origin, Vector3 direction, float radius, string item)
         {
             if (cone == null)
                 cone = CreateGroundMark("ItemLinks.ForwardWave", p => p.y >= p.magnitude * .6427876f ? Rim(p.magnitude) : 0f);
-            Color edge = item == Links.DifferentiationCell ? new Color(.98f, .81f, .51f, .85f) : new Color(.71f, .86f, .66f, .8f);
+            Color edge = item == PlayerItemIds.DifferentiationCellId ? new Color(.98f, .81f, .51f, .85f) : new Color(.71f, .86f, .66f, .8f);
             ItemLinkVisual.SpawnGround(cone, origin, Vector2.one * (radius * 2f), edge, .19f, direction);
-            if (item != Links.DifferentiationCell) return;
+            if (item != PlayerItemIds.DifferentiationCellId) return;
             for (int i = -1; i <= 1; i++)
             {
                 var axis = Quaternion.AngleAxis(i * 25f, Vector3.up) * direction;
                 ItemLinkVisual.Spawn(CombatVfxResources.GetSlashSprite(), origin + Vector3.up * .55f + axis * radius * .68f,
                     radius * .44f, edge, .17f, axis);
             }
-        }
-
-        internal static void Jet(Vector3 origin, Vector3 direction, float length)
-        {
-            if (length < .10f) return;
-            if (jet == null)
-                jet = CreateGroundMark("ItemLinks.NarrowJet", p =>
-                {
-                    float along = (p.y + 1f) * .5f;
-                    float halfWidth = .68f * Mathf.Sin(along * Mathf.PI) + .12f;
-                    float across = Mathf.Abs(p.x);
-                    if (across < .10f + halfWidth * .2f || Mathf.Abs(across - halfWidth) < .09f) return 1f;
-                    return 0f;
-                });
-            ItemLinkVisual.SpawnGround(jet, origin + direction * length * .5f, new Vector2(1f, length),
-                new Color(.65f, .90f, .82f, .84f), .18f, direction);
         }
 
         private static float Rim(float radius) => radius >= .88f && radius < .98f ? 1f : 0f;
@@ -158,8 +140,8 @@ namespace Necrocis
             sprite.hideFlags = HideFlags.HideAndDontSave;
             return sprite;
         }
-        internal static void Trail(Vector3 at, int item, Vector3 direction)
-            => ItemLinkVisual.Spawn(ProjectileSprite(item), at, item == Links.OrbitVesicle ? .25f : .38f,
+        internal static void Trail(Vector3 at, string item, Vector3 direction)
+            => ItemLinkVisual.Spawn(ProjectileSprite(item), at, item == PlayerItemIds.OrbitVesicleId ? .25f : .38f,
                 new Color(.65f, .36f, .48f, .45f), .12f, direction, Vector3.zero, -90f);
     }
 

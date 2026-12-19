@@ -53,6 +53,7 @@ namespace NecrocisEditor
         {
             Begin(owner);
             Reset();
+            LevelUpManager.RestoreProgress(new PlayerProgressSaveData { level = 10, job = JobType.Warrior });
             var ui = owner.GetComponent<PlayerItemInventoryUI>();
             var args = Environment.GetCommandLineArgs();
             int subset = Array.IndexOf(args, "-cardIds");

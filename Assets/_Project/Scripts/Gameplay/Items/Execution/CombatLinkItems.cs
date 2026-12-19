@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using Links = Necrocis.CombatLinkItemCatalog;
 
 namespace Necrocis
 {
@@ -11,15 +10,22 @@ namespace Necrocis
     public sealed partial class CombatLinkItems : MonoBehaviour
     {
         private PlayerController player;
-        private int activeItems;
         private uint skillLifetime;
         private PlayerItemManager inventory;
         private PlayerItemCombatEffects effects;
         private PlayerStats stats;
-        private readonly double[] ready = new double[Links.Items.Count];
-        private readonly double[] windows = new double[Links.Items.Count];
-        private readonly int[] counts = new int[Links.Items.Count];
-        private readonly uint[] generations = new uint[Links.Items.Count];
+        // A launch captures the acquisition serial, never the catalog's display order.
+        // Reacquiring the same ID cannot attach its new state to an old projectile.
+        private sealed class ItemState
+        {
+            internal ulong Acquired;
+            internal double ReadyAt, WindowUntil;
+            internal int Count;
+            internal LinkAttackKind LastAttack;
+        }
+
+        private readonly Dictionary<string, ItemState> states = new(StringComparer.OrdinalIgnoreCase);
+        private ulong acquisitionSerial;
         private readonly List<DeferredHit> deferred = new List<DeferredHit>();
         private readonly List<OrbitShot> orbits = new List<OrbitShot>();
         private readonly Dictionary<long, Mark> pairedTargets = new Dictionary<long, Mark>();
@@ -29,16 +35,17 @@ namespace Necrocis
         private uint lifetime;
         private double Now => Time.timeAsDouble;
         private bool Alive => isActiveAndEnabled && player != null && !player.IsDead;
-        private bool Has(int index) => inventory != null && inventory.ContainsItem(Links.Items[index].ItemId);
-        private bool Ready(int index) => Has(index) && Now >= ready[index];
-        private void Cooldown(int index, double seconds) => ready[index] = Now + seconds;
-        private HealthEffectSource Source(int index) => effects.GetItemHealthEffectSource(Links.Items[index].ItemId, "hit");
+        private bool Has(string id, ulong acquiredBy = ulong.MaxValue) =>
+            states.TryGetValue(id, out var state) && state.Acquired <= acquiredBy && inventory.ContainsItem(id);
+        private bool Ready(string id) => Has(id) && Now >= states[id].ReadyAt;
+        private void Cooldown(string id, double seconds) => states[id].ReadyAt = Now + seconds;
+        private HealthEffectSource Source(string id) => effects.GetItemHealthEffectSource(id, "hit");
 
         internal void CancelSkillCasts()
         {
             skillLifetime++;
             pairedTargets.Clear();
-            windows[Links.ResidualMuscle] = 0;
+            if (states.TryGetValue(PlayerItemIds.ResidualMuscleId, out var residual)) residual.WindowUntil = 0;
         }
 
         private void Awake()
@@ -66,26 +73,20 @@ namespace Necrocis
 
         private void Acquired(PlayerItemManager sender, PlayerItemManager.AcquiredPlayerItem item)
         {
-            int index = Links.IndexOf(item.ItemId);
-            if (index < 0) return;
-            activeItems++;
-            generations[index]++;
-            counts[index] = 0;
-            ready[index] = windows[index] = 0;
-            if (index == Links.CompressedAlveolus) windows[index] = Now + 2.5;
+            if (!PlayerItemIds.IsCombatLink(item.ItemId)) return;
+            states[item.ItemId] = new ItemState
+            {
+                Acquired = ++acquisitionSerial,
+                WindowUntil = item.ItemId == PlayerItemIds.CompressedAlveolusId ? Now + 2.5 : 0
+            };
         }
 
         private void Removed(PlayerItemManager sender, PlayerItemManager.AcquiredPlayerItem item)
         {
-            int index = Links.IndexOf(item.ItemId);
-            if (index < 0) return;
-            generations[index]++;
-            counts[index] = 0;
-            windows[index] = ready[index] = 0;
-            activeItems--;
-            deferred.RemoveAll(hit => hit.Item == index);
-            if (index == Links.OrbitVesicle) ClearOrbits();
-            if (index == Links.PairedNerve) pairedTargets.Clear();
+            if (!states.Remove(item.ItemId)) return;
+            if (item.ItemId == PlayerItemIds.SutureStingerId) deferred.Clear();
+            if (item.ItemId == PlayerItemIds.OrbitVesicleId) ClearOrbits();
+            if (item.ItemId == PlayerItemIds.PairedNerveId) pairedTargets.Clear();
         }
 
         private void SceneChanged(Scene from, Scene to) => ClearTransient();
@@ -98,30 +99,53 @@ namespace Necrocis
             ClearOrbits();
         }
 
-        internal void Capture(SavedItemStateData state)
+        internal void Capture(SavedItemStateData entry)
         {
-            int index = Links.IndexOf(state.itemId);
-            if (index < 0) return;
-            state.linkItemCount = counts[index];
-            state.linkItemCooldownRemaining = Math.Max(0, ready[index] - Now);
-            state.linkItemWindowRemaining = Math.Max(0, windows[index] - Now);
+            if (!states.TryGetValue(entry.itemId, out var state)) return;
+            entry.linkItemCount = state.Count;
+            entry.linkItemCooldownRemaining = Math.Max(0, state.ReadyAt - Now);
+            entry.linkItemWindowRemaining = Math.Max(0, state.WindowUntil - Now);
+            if (entry.itemId == PlayerItemIds.CrossValveId && entry.linkItemWindowRemaining > 0)
+                entry.linkItemLastAttack = state.LastAttack;
         }
 
         internal void Restore(IReadOnlyList<SavedItemStateData> saved)
         {
             ClearTransient();
-            Array.Clear(counts, 0, counts.Length);
-            Array.Clear(ready, 0, ready.Length);
-            Array.Clear(windows, 0, windows.Length);
             if (saved == null) return;
             foreach (var entry in saved)
             {
-                int index = entry != null ? Links.IndexOf(entry.itemId) : -1;
-                if (index < 0 || !Has(index)) continue;
-                counts[index] = Mathf.Clamp(entry.linkItemCount, 0, index == Links.ManaReservoir ? 6 : 3);
-                ready[index] = Now + Math.Max(0, Math.Min(30, entry.linkItemCooldownRemaining));
-                windows[index] = Now + Math.Max(0, Math.Min(5, entry.linkItemWindowRemaining));
+                if (entry?.itemId == null || !states.TryGetValue(entry.itemId, out var state)) continue;
+                int maxCount = entry.itemId == PlayerItemIds.ManaReservoirId ? 6 : entry.itemId == PlayerItemIds.OrbitVesicleId ? 3 : 0;
+                state.Count = Mathf.Clamp(entry.linkItemCount, 0, maxCount);
+                state.ReadyAt = Now + Math.Max(0, Math.Min(30, entry.linkItemCooldownRemaining));
+                state.WindowUntil = Now + Math.Max(0, Math.Min(5, entry.linkItemWindowRemaining));
+                if (entry.itemId == PlayerItemIds.CrossValveId)
+                {
+                    state.LastAttack = entry.linkItemLastAttack;
+                    state.WindowUntil = Math.Min(state.WindowUntil, Now + CrossValveWindow);
+                }
             }
+        }
+
+        private const double CrossValveWindow = 1.5;
+
+        private bool StartCrossValveAttack(bool ranged, double time)
+        {
+            if (!states.TryGetValue(PlayerItemIds.CrossValveId, out var state)) return false;
+            var next = ranged ? LinkAttackKind.Ranged : LinkAttackKind.Melee;
+            bool alternate = state.LastAttack != LinkAttackKind.None && state.LastAttack != next
+                && time <= state.WindowUntil;
+            state.LastAttack = next;
+            state.WindowUntil = time + CrossValveWindow;
+            return alternate;
+        }
+
+        // 096 measures the target at impact against the original caster, even after a dash.
+        private static float DistanceBonus(Vector3 origin, Vector3 target)
+        {
+            float distance = FlatDistance(origin, target);
+            return distance >= 5f ? 1.20f : distance >= 3f ? 1.10f : 1f;
         }
 
         internal sealed class BasicAttack
@@ -131,32 +155,30 @@ namespace Necrocis
             internal readonly Vector3 Origin, Direction;
             internal readonly LayerMask Mask;
             internal readonly uint Lifetime;
-            private readonly uint[] owned;
+            private readonly ulong acquiredBy;
+            private readonly bool crossAttack;
             private bool charged, sutureClaimed, countClaimed, reflexClaimed, residualClaimed;
-            internal float RangeMultiplier { get; }
+            internal float SpeedMultiplier => Ranged && crossAttack ? 1.30f : 1f;
+            internal float MeleeRange(float current) => crossAttack ? Mathf.Min(2f, current * 1.35f) : current;
 
-            internal BasicAttack(CombatLinkItems owner, bool ranged, Vector3 direction, LayerMask mask)
+            internal BasicAttack(CombatLinkItems owner, bool ranged, Vector3 direction, LayerMask mask, double time)
             {
                 Owner = owner; Ranged = ranged; Direction = direction;
                 Origin = owner.player.transform.position; Mask = mask; Lifetime = owner.lifetime;
-                owned = (uint[])owner.generations.Clone();
-                RangeMultiplier = 1f;
-                if (!ranged && Has(Links.OpeningCartilage) && owner.Now < owner.windows[Links.OpeningCartilage] && owner.Ready(Links.OpeningCartilage))
-                {
-                    RangeMultiplier = 1.2f;
-                    owner.windows[Links.OpeningCartilage] = 0;
-                    owner.Cooldown(Links.OpeningCartilage, 2);
-                }
+                acquiredBy = owner.acquisitionSerial;
+                crossAttack = owner.StartCrossValveAttack(ranged, time);
             }
 
             internal bool Live => Owner != null && Owner.Alive && Owner.lifetime == Lifetime;
-            internal bool Has(int index) => Live && Owner.Has(index) && Owner.generations[index] == owned[index];
+            internal bool Has(string id) => Live && Owner.Has(id, acquiredBy);
 
-            internal BasicAttackDamage ScaleHit(BasicAttackDamage damage, float traveled = 0f, bool firstProjectileHit = false)
+            internal BasicAttackDamage ScaleHit(BasicAttackDamage damage, EnemyController enemy)
             {
                 if (!Live) return damage;
-                if (Ranged && Has(Links.DistanceLens) && firstProjectileHit && traveled >= 4f) damage = damage.ScaleAuthored(1.18f);
-                if (Has(Links.ReflexGanglion) && !reflexClaimed && Owner.Now < Owner.windows[Links.ReflexGanglion] && Owner.Ready(Links.ReflexGanglion))
+                if (Ranged && Has(PlayerItemIds.DistanceLensId))
+                    damage = damage.ScaleAuthored(DistanceBonus(Origin, enemy.transform.position));
+                if (crossAttack && Has(PlayerItemIds.CrossValveId)) damage = damage.ScaleAuthored(Ranged ? 1.25f : 1.15f);
+                if (Has(PlayerItemIds.ReflexGanglionId) && !reflexClaimed && Owner.Now < Owner.states[PlayerItemIds.ReflexGanglionId].WindowUntil && Owner.Ready(PlayerItemIds.ReflexGanglionId))
                     damage = damage.ScaleAuthored(1.3f);
                 return damage;
             }
@@ -167,25 +189,25 @@ namespace Necrocis
                 if (!countClaimed)
                 {
                     countClaimed = true;
-                    if (Has(Links.ManaReservoir)) Owner.counts[Links.ManaReservoir] = Math.Min(6, Owner.counts[Links.ManaReservoir] + 1);
+                    if (Has(PlayerItemIds.ManaReservoirId)) Owner.states[PlayerItemIds.ManaReservoirId].Count = Math.Min(6, Owner.states[PlayerItemIds.ManaReservoirId].Count + 1);
                 }
-                if (!reflexClaimed && Has(Links.ReflexGanglion) && Owner.Now < Owner.windows[Links.ReflexGanglion] && Owner.Ready(Links.ReflexGanglion))
+                if (!reflexClaimed && Has(PlayerItemIds.ReflexGanglionId) && Owner.Now < Owner.states[PlayerItemIds.ReflexGanglionId].WindowUntil && Owner.Ready(PlayerItemIds.ReflexGanglionId))
                 {
                     reflexClaimed = true;
-                    Owner.windows[Links.ReflexGanglion] = 0;
-                    Owner.Cooldown(Links.ReflexGanglion, 3);
+                    Owner.states[PlayerItemIds.ReflexGanglionId].WindowUntil = 0;
+                    Owner.Cooldown(PlayerItemIds.ReflexGanglionId, 3);
                 }
-                if (Ranged && Has(Links.SutureStinger) && !sutureClaimed && Owner.Ready(Links.SutureStinger))
+                if (Ranged && Has(PlayerItemIds.SutureStingerId) && !sutureClaimed && Owner.Ready(PlayerItemIds.SutureStingerId))
                 {
                     sutureClaimed = true;
-                    Owner.Cooldown(Links.SutureStinger, .8);
-                    Owner.deferred.Add(new DeferredHit(Links.SutureStinger, life, Owner.Now + .4, resolved * .25f));
+                    Owner.Cooldown(PlayerItemIds.SutureStingerId, .8);
+                    Owner.deferred.Add(new DeferredHit(PlayerItemIds.SutureStingerId, life, Owner.Now + .4, resolved * .25f));
                 }
-                if (!Ranged && !residualClaimed && Has(Links.ResidualMuscle) && Owner.Now < Owner.windows[Links.ResidualMuscle])
+                if (!Ranged && !residualClaimed && Has(PlayerItemIds.ResidualMuscleId) && Owner.Now < Owner.states[PlayerItemIds.ResidualMuscleId].WindowUntil)
                 {
                     residualClaimed = true;
-                    Owner.windows[Links.ResidualMuscle] = 0;
-                    Owner.Blast(Links.ResidualMuscle, position, 1f, Owner.stats.AttackPower * .35f, Mask);
+                    Owner.states[PlayerItemIds.ResidualMuscleId].WindowUntil = 0;
+                    Owner.Blast(PlayerItemIds.ResidualMuscleId, position, 1f, Owner.stats.AttackPower * .35f, Mask);
                 }
             }
 
@@ -193,38 +215,31 @@ namespace Necrocis
             {
                 if (charged || !Live) return;
                 charged = true;
-                if (Has(Links.CompressedAlveolus) && Owner.Now >= Owner.windows[Links.CompressedAlveolus])
-                    Owner.Arc(Links.CompressedAlveolus, Origin, Direction, 1.8f, 100f, baseDamage * .3f, Mask);
-                if (Has(Links.CompressedAlveolus)) Owner.windows[Links.CompressedAlveolus] = Owner.Now + 2.5;
-                if (Ranged)
+                if (Has(PlayerItemIds.CompressedAlveolusId))
                 {
-                    if (Has(Links.BurstValve) && Owner.Now < Owner.windows[Links.BurstValve] && Owner.Ready(Links.BurstValve))
-                    {
-                        Owner.windows[Links.BurstValve] = 0;
-                        Owner.Cooldown(Links.BurstValve, 2);
-                        Owner.Jet(Links.BurstValve, Origin, Direction, 2f, baseDamage * .35f, Mask);
-                    }
-                    if (Has(Links.OpeningCartilage)) Owner.windows[Links.OpeningCartilage] = Owner.Now + .9;
-                    if (Has(Links.OrbitVesicle) && ++Owner.counts[Links.OrbitVesicle] == 4)
-                    {
-                        Owner.counts[Links.OrbitVesicle] = 0;
-                        Owner.AddOrbit(this, baseDamage * .4f);
-                    }
+                    var state = Owner.states[PlayerItemIds.CompressedAlveolusId];
+                    bool release = Owner.Now >= state.WindowUntil;
+                    state.WindowUntil = Owner.Now + 2.5;
+                    if (release) Owner.Arc(PlayerItemIds.CompressedAlveolusId, Origin, Direction, 1.8f, 100f, baseDamage * .3f, Mask);
                 }
-                else if (Has(Links.BurstValve)) Owner.windows[Links.BurstValve] = Owner.Now + .9;
+                if (Ranged && Has(PlayerItemIds.OrbitVesicleId) && ++Owner.states[PlayerItemIds.OrbitVesicleId].Count == 4)
+                {
+                    Owner.states[PlayerItemIds.OrbitVesicleId].Count = 0;
+                    Owner.AddOrbit(this, baseDamage * .4f);
+                }
             }
         }
 
-        internal BasicAttack BeginBasic(bool ranged, Vector3 direction, LayerMask mask)
-            => activeItems > 0 && Alive ? new BasicAttack(this, ranged, direction, mask) : null;
+        internal BasicAttack BeginBasic(bool ranged, Vector3 direction, LayerMask mask, double attackTime)
+            => states.Count > 0 && Alive ? new BasicAttack(this, ranged, direction, mask, attackTime) : null;
 
         private readonly struct DeferredHit
         {
-            internal readonly int Item;
+            internal readonly string Item;
             internal readonly EnemyHitLife Target;
             internal readonly double Due;
             internal readonly float Damage;
-            internal DeferredHit(int item, EnemyHitLife target, double due, float damage)
+            internal DeferredHit(string item, EnemyHitLife target, double due, float damage)
             { Item = item; Target = target; Due = due; Damage = damage; }
         }
 
@@ -237,7 +252,7 @@ namespace Necrocis
 
         private void Update()
         {
-            if (activeItems == 0) return;
+            if (states.Count == 0) return;
             if (!Alive) { ClearTransient(); return; }
             if (Now >= nextMarkCleanup && pairedTargets.Count > 0)
             {

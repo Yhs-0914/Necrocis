@@ -46,8 +46,9 @@ namespace NecrocisEditor
         {
             Setup(owner);
             Clear();
+            LevelUpManager.RestoreProgress(new PlayerProgressSaveData { level = 5, job = JobType.Warrior });
             var entry = inv.ItemEntries.Single(item => item.ItemId == Item);
-            Check(inv.ItemEntries.Count == 102 && entry.Icon != null
+            Check(inv.ItemEntries.Count == 114 && entry.Icon != null
                 && entry.Icon == Resources.Load<Sprite>("ItemIcons/" + Item), "Hub registers 125 and uses its own sprite");
             Check(entry.CardDescription.Contains("2종") && entry.CardDescription.Contains("+22%")
                 && entry.Description.Contains("6초") && entry.Description.Contains("최대 2명"), "card and full text match the contract");
@@ -208,7 +209,7 @@ namespace NecrocisEditor
         {
             var catalog = inv.ItemEntries.Select(item => item.ItemId).ToArray();
             Check(CampaignRewardRules.Role(Item) == CampaignRewardRole.Attack, "125 is an attack reward");
-            bool Offered(string[] owned, JobType job) => CampaignRewardRules.ChooseOffers(catalog, owned, Item, 7, job).Contains(Item);
+            bool Offered(string[] owned, JobType job) => CampaignRewardRules.ChooseOffers(catalog, owned, Item, 7, job, 5).Contains(Item);
             Check(!Offered(null, JobType.Warrior) && !Offered(null, JobType.Archer)
                 && !Offered(new[] { Poisons[0], Poisons[1] }, JobType.Mage), "job alone or two copies of one kind cannot open eligibility");
             Check(Offered(new[] { Nerve }, JobType.Warrior) && Offered(new[] { Nerve }, JobType.Archer)
@@ -220,8 +221,8 @@ namespace NecrocisEditor
             Check(!Offered(new[] { Item, Nerve }, JobType.Warrior), "125 is unique");
             Check(CampaignRewardRules.ChooseStarterOffers(new[] { Item }, null, 7, JobType.Archer).Count == 0,
                 "actual starter rule does not offer 125 to a fresh run");
-            Check(CampaignRewardRules.RefreshOffers(new[] { Item }, catalog, null, null, 7, JobType.Warrior).All(id => id != Item)
-                && CampaignRewardRules.RefreshOffers(null, catalog, new[] { Nerve }, Item, 7, JobType.Warrior).Contains(Item),
+            Check(CampaignRewardRules.RefreshOffers(new[] { Item }, catalog, null, null, 7, JobType.Warrior, 5).All(id => id != Item)
+                && CampaignRewardRules.RefreshOffers(null, catalog, new[] { Nerve }, Item, 7, JobType.Warrior, 5).Contains(Item),
                 "world rewards revalidate saved offers and can refill with eligible 125");
         }
 

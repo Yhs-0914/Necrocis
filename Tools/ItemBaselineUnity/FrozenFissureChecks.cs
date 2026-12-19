@@ -43,15 +43,16 @@ namespace NecrocisEditor
         {
             Setup(owner);
             Clear();
+            LevelUpManager.RestoreProgress(new PlayerProgressSaveData { level = 5, job = JobType.Warrior });
             var entry = inv.ItemEntries.Single(item => item.ItemId == Fissure);
-            Check(inv.ItemEntries.Count == 102, "Hub contains 102 items");
+            Check(inv.ItemEntries.Count == 114, "Hub contains 114 items");
             Check(entry.Icon != null && entry.Icon == Resources.Load<Sprite>("ItemIcons/" + Fissure), "122 uses its catalog sprite");
             Check(entry.CardDescription.Contains("0.75초") && entry.CardDescription.Contains("55%"), "122 card shows cost and damage");
             Check(entry.Description.Contains("6초"), "122 full description shows per-target cooldown");
             string[] catalog = inv.ItemEntries.Select(item => item.ItemId).ToArray();
             Check(CampaignRewardRules.Role(Fissure) == CampaignRewardRole.Attack
-                && CampaignRewardRules.ChooseOffers(catalog, null, Fissure, 3).Contains(Fissure)
-                && !CampaignRewardRules.ChooseOffers(catalog, new[] { Fissure }, Fissure, 3).Contains(Fissure), "122 is a unique attack reward");
+                && CampaignRewardRules.ChooseOffers(catalog, null, Fissure, 3, level: 5).Contains(Fissure)
+                && !CampaignRewardRules.ChooseOffers(catalog, new[] { Fissure }, Fissure, 3, level: 5).Contains(Fissure), "122 is a unique attack reward");
             var ui = owner.GetComponent<PlayerItemInventoryUI>();
             Check(ui.RequestReward(new[] { Fissure }, _ => { }), "real 122 reward opens");
             yield return null;

@@ -225,9 +225,10 @@ namespace Necrocis
         private float GetMeleeCooldown(PlayerStats stats, IBasicAttackItemEffects effects)
             => PlayerCombatCalculator.GetBasicAttackCooldown(meleeCooldown, stats) * (effects?.GetAttackCooldownMultiplier(true) ?? 1f);
 
-        private (float offset, Vector3 halfExtents, float slashScale, float baseReach) GetMeleeArea(PlayerStats stats, Sprite slashSprite)
+        private (float offset, Vector3 halfExtents, float slashScale, float baseReach) GetMeleeArea(PlayerStats stats, Sprite slashSprite, CombatLinkItems.BasicAttack links = null)
         {
             float multiplier = HasItemEffects ? itemEffects.GetMeleeRangeMultiplier() : 1f;
+            if (links != null) multiplier = links.MeleeRange(multiplier);
             float offset = PlayerCombatCalculator.GetBasicAttackRange(meleeAttackOffset, stats);
             float width = PlayerCombatCalculator.GetBasicAttackRange(meleeAttackBoxSize.x, stats);
             float depth = PlayerCombatCalculator.GetBasicAttackRange(meleeAttackBoxSize.z, stats);
@@ -248,15 +249,8 @@ namespace Necrocis
             AudioManager.Instance?.PlayPlayerSfx(PlayerSoundId.MeleeAttack);
             Vector3 direction = GetAttackDirection();
             Sprite slashSprite = GetMeleeSlashSprite();
-            var links = GetComponent<CombatLinkItems>()?.BeginBasic(false, direction, meleeTargetMask);
-            var area = GetMeleeArea(stats, slashSprite);
-            if (links != null)
-            {
-                area.offset *= links.RangeMultiplier;
-                area.halfExtents.x *= links.RangeMultiplier;
-                area.halfExtents.z *= links.RangeMultiplier;
-                area.slashScale *= links.RangeMultiplier;
-            }
+            var links = GetComponent<CombatLinkItems>()?.BeginBasic(false, direction, meleeTargetMask, Time.timeAsDouble);
+            var area = GetMeleeArea(stats, slashSprite, links);
             Vector3 attackOrigin = transform.position;
             Vector3 boxCenter = attackOrigin + direction * area.offset;
             Quaternion rotation = Quaternion.LookRotation(direction);
@@ -299,7 +293,7 @@ namespace Necrocis
                     continue;
                 }
 
-                var linkedDamage = links?.ScaleHit(finalDamage) ?? finalDamage;
+                var linkedDamage = links?.ScaleHit(finalDamage, enemy) ?? finalDamage;
                 var itemHit = HasItemEffects ? itemEffects.PrepareBasicTargetHit(enemy, linkedDamage, canSwitchTarget) : new ItemTargetHit(linkedDamage);
                 float appliedDamage = itemHit.Damage;
                 var hitLife = new EnemyHitLife(enemy);
@@ -460,7 +454,7 @@ namespace Necrocis
             var links = renderingSustainedPulse ? sustainedLinks : null;
             if (notifyBasicAttack)
             {
-                links = GetComponent<CombatLinkItems>()?.BeginBasic(true, direction, rangedTargetMask);
+                links = GetComponent<CombatLinkItems>()?.BeginBasic(true, direction, rangedTargetMask, attackTime);
                 if (renderingSustainedPulse) sustainedLinks = links;
                 links?.ReleaseWave(damage.Value);
                 if (!IsCurrentVolley(volley) || playerController.IsDead) return;
@@ -712,8 +706,7 @@ namespace Necrocis
                     continue;
                 }
 
-                var linkedDamage = links?.ScaleHit(damage, Vector3.ProjectOnPlane(enemy.transform.position - origin,
-                    Vector3.up).magnitude, beamHitEnemies.Count == 1) ?? damage;
+                var linkedDamage = links?.ScaleHit(damage, enemy) ?? damage;
                 var itemHit = HasItemEffects ? itemEffects.PrepareBasicTargetHit(enemy, linkedDamage, canSwitchTarget) : new ItemTargetHit(linkedDamage);
                 float appliedDamage = itemHit.Damage;
                 var hitLife = new EnemyHitLife(enemy);

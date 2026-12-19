@@ -234,7 +234,7 @@ namespace NecrocisEditor
         private static void CaptureCatalog(PlayerItemManager inventory)
         {
             report.runtimeCatalogCount = inventory.ItemEntries.Count;
-            Check(report.runtimeCatalogCount == 102, "catalog includes recovery stages (102 total)");
+            Check(report.runtimeCatalogCount == 114, "catalog includes recovery stages (114 total)");
             Check(inventory.ItemEntries.Select(entry => entry.ItemId).Distinct(StringComparer.OrdinalIgnoreCase).Count() == inventory.ItemEntries.Count,
                 "actual Hub runtime catalog IDs are unique");
             foreach (var entry in inventory.ItemEntries.OrderBy(entry => entry.ItemId, StringComparer.Ordinal))

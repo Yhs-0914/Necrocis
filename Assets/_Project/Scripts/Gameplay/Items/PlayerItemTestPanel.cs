@@ -368,8 +368,7 @@ namespace Necrocis
             string query = searchField.text.Trim();
             int catalogMatches = 0;
             int acquiredMatches = 0;
-            var entries = new List<PlayerItemManager.PlayerItemEntry>(itemManager.ItemEntries);
-            entries.AddRange(CombatLinkItemCatalog.Items);
+            IReadOnlyList<PlayerItemManager.PlayerItemEntry> entries = itemManager.ItemEntries;
             for (int i = 0; i < entries.Count; i++)
             {
                 PlayerItemManager.PlayerItemEntry entry = entries[i];
@@ -381,7 +380,6 @@ namespace Necrocis
 
                 catalogMatches++;
                 string label = $"{entry.DisplayName} ({entry.ItemId})";
-                if (i >= itemManager.ItemEntries.Count) label = "[이식 검증] " + label;
                 if (!string.IsNullOrWhiteSpace(entry.Description))
                 {
                     label = $"{label} - {entry.Description}";

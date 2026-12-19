@@ -73,7 +73,7 @@ namespace NecrocisEditor
 
         private static void CheckCatalogAndOrders()
         {
-            Check(inv.ItemEntries.Count == 102, "Hub catalog 102");
+            Check(inv.ItemEntries.Count == 114, "Hub catalog 114");
             var seen = new HashSet<string>();
             for (int seed = 0; seed < 64; seed++)
             {
