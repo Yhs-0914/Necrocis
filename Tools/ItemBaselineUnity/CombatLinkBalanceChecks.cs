@@ -139,11 +139,26 @@ namespace NecrocisEditor
             yield return new WaitForSeconds(.27f);
             Equal(995, front.Stats.CurrentHealth, "094 first orbit contact once");
             Equal(995, side.Stats.CurrentHealth, "094 second orbit contact once");
-            Equal(1000, rear.Stats.CurrentHealth, "094 flight waits");
-            rear.gameObject.SetActive(false);
-            yield return new WaitForSeconds(.46f);
-            Equal(983, front.Stats.CurrentHealth, "094 separate flight can repeat victim");
+            Equal(1000, rear.Stats.CurrentHealth, "094 rear not contacted yet");
+            yield return new WaitForSeconds(.5f);
+            Equal(995, front.Stats.CurrentHealth, "094 no repeat when the circle closes");
             Equal(995, side.Stats.CurrentHealth, "094 no second sweep on same victim");
+            Equal(1000, rear.Stats.CurrentHealth, "094 two victims per turn");
+
+            Setup(JobType.Warrior, Orbit);
+            W(); W(); W();
+            var left = Target(0, -1.2f);
+            var far = Target(3.5f);
+            W();
+            yield return new WaitForSeconds(.36f);
+            Equal(1000, left.Stats.CurrentHealth, "094 second half starts after .35s");
+            yield return new WaitForSeconds(.22f);
+            Equal(995, left.Stats.CurrentHealth, "094 left hit during second half");
+            Check(GameObject.Find("094 회전 혈소낭") != null, "094 continues until end of turn");
+            yield return new WaitForSeconds(.54f);
+            Equal(1000, far.Stats.CurrentHealth, "094 no shot after completing the orbit");
+            Check(GameObject.Find("094 회전 혈소낭") == null, "094 one full turn then disappears");
+            Equal(0, Row(Orbit).linkItemCount, "094 next cycle starts at zero");
             Setup(JobType.Warrior, Orbit);
             W(); W(); W();
             front = Target(1.2f);
@@ -193,14 +208,14 @@ namespace NecrocisEditor
             for (int i = 0; i < 7; i++)
             {
                 Call(attack, "MeleeAttack");
-                Check(skills.ManaCharges == Math.Min(i + 1, 6), "103 count " + i);
+                Check(Row(Mana).linkItemCount == Math.Min(i + 1, 6), "103 count " + i);
             }
             inv.RestoreSavedItems(inv.CaptureSavedItems());
             using (var cast = Cast(false)) Contact(cast, e);
             Equal(850, e.Stats.CurrentHealth, "103 R does not spend six");
             using (var cast = Cast(true)) { Contact(cast, e); Contact(cast, e); }
             Equal(824, e.Stats.CurrentHealth, "103 full E cast x1.30");
-            Equal(0, skills.ManaCharges, "103 empty after E");
+            Equal(0, Row(Mana).linkItemCount, "103 empty after E");
             using (var cast = Cast(true)) Contact(cast, e);
             Equal(814, e.Stats.CurrentHealth, "103 no carryover");
 

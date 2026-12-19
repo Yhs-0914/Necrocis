@@ -103,13 +103,14 @@ namespace Necrocis
                 status?.ApplyDamageTakenIncrease(mageSkill2.damageTakenIncreaseRatio, mageSkill2.damageTakenIncreaseDuration);
             }
 
-            SpawnSkillEffect(
+            var explosion = SpawnSkillEffect(
                 mageSkill2.explosionEffectPrefab,
                 targetEffectPosition,
                 mageSkill2.explosionEffectLifetime,
                 mageSkill2.fallbackEffectScale,
                 new Color(1f, 0.5f, 0.2f, 0.45f),
                 targetEffectScaleMultiplier);
+            MageImpactForeground.Show(targetLife, explosion, mageSkill2.explosionEffectLifetime, skillEffectSortingOrder);
 
             if (enableDebugLogs)
             {

@@ -264,7 +264,6 @@ namespace Necrocis
             itemEffects?.NotifyBasicAttackPerformed(finalDamage.Value, meleeTargetMask, area.baseReach, direction);
             if (!IsCurrentVolley(volley) || playerController.IsDead) return;
             SpawnMeleeSlashVisual(boxCenter, direction, slashSprite, area.slashScale);
-            if (links?.CrossBoost == true) CombatLinkVisuals.CrossSlash(links.Origin + links.Owner.BodyOffset, direction, area.halfExtents.x);
 
             EnsureMeleeOverlapBuffer();
             bool canSwitchTarget = true;

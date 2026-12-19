@@ -7,7 +7,7 @@ namespace Necrocis
     public sealed partial class CombatLinkItems
     {
         private const float OrbitRadius = 1.2f;
-        private const float OrbitSeconds = .35f;
+        private const float OrbitSeconds = .7f;
         private RaycastHit[] orbitSweeps = new RaycastHit[8];
 
         // The root is below the rendered player on biome maps. Only move the art.
@@ -43,7 +43,7 @@ namespace Necrocis
         }
 
         private static Vector3 OrbitOffset(OrbitShot orbit, float progress)
-            => Quaternion.AngleAxis(progress * 180f, Vector3.up) * orbit.Attack.Direction * OrbitRadius + Vector3.up * .9f;
+            => Quaternion.AngleAxis(progress * 360f, Vector3.up) * orbit.Attack.Direction * OrbitRadius + Vector3.up * .9f;
 
         private void TickOrbits()
         {
@@ -73,16 +73,13 @@ namespace Necrocis
                 if (progress < 1f) continue;
                 Destroy(orbit.Visual);
                 orbits.RemoveAt(i);
-                // Flight has its own target budget, so it may hit an orbit victim again.
-                CombatLinkShot.Spawn(this, PlayerItemIds.OrbitVesicleId, orbit.Attack.Direction, center + offset,
-                    orbit.Power * .60f, 8f, orbit.Attack.Mask);
             }
         }
 
         private void SweepOrbit(OrbitShot orbit, Vector3 center, float progress)
         {
-            // Bound arc chord error even when a frame covers most of the half-turn.
-            int steps = Mathf.CeilToInt((progress - orbit.Progress) * 18f);
+            // Bound arc chord error even when a frame covers most of a full turn.
+            int steps = Mathf.CeilToInt((progress - orbit.Progress) * 36f);
             Vector3 start = orbit.Center + OrbitOffset(orbit, orbit.Progress);
             for (int step = 1; step <= steps && !orbit.Full; step++)
             {
@@ -211,10 +208,9 @@ namespace Necrocis
             shot.direction = direction.normalized; shot.damage = damage; shot.remaining = range; shot.mask = mask;
             root.transform.position = position;
             root.transform.localScale = Vector3.one;
-            bool vesicle = item == PlayerItemIds.OrbitVesicleId;
-            CombatLinkVisuals.Configure(shot.visual, item, vesicle ? .54f : .72f);
-            shot.visual.transform.localPosition = owner.BodyOffset - Vector3.up * (vesicle ? .9f : .8f);
-            shot.visual.transform.rotation = CombatLinkVisuals.Facing(direction, -90f);
+            CombatLinkVisuals.Configure(shot.visual, item, .92f);
+            shot.visual.transform.localPosition = owner.BodyOffset - Vector3.up * .8f;
+            shot.visual.transform.rotation = CombatLinkVisuals.Facing(direction);
             shot.nextTrail = Time.time + .05f;
         }
 
@@ -231,11 +227,11 @@ namespace Necrocis
         private void Update()
         {
             if (owner == null || !owner.IsSourceLive(item, lifetime, acquiredBy)) { RuntimePool.Release(gameObject); return; }
-            visual.transform.rotation = CombatLinkVisuals.Facing(direction, -90f);
+            visual.transform.rotation = CombatLinkVisuals.Facing(direction);
             if (Time.time >= nextTrail)
             {
                 nextTrail = Time.time + .05f;
-                CombatLinkVisuals.Trail(visual.transform.position, item, direction);
+                CombatLinkVisuals.ArrowEcho(visual.transform.position, direction);
             }
             float distance = Mathf.Min(12f * Time.deltaTime, remaining);
             if (distance <= 0f) return;

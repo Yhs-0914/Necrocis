@@ -23,7 +23,6 @@ namespace Necrocis
     public interface ISkillCooldownDisplay
     {
         UnityEngine.Object Owner {get;}
-        int ManaCharges {get;}
         bool IsValveAccelerating {get;}
         bool CanReturnToMuscle {get;}
         float GetRemainingCooldown(int slot);

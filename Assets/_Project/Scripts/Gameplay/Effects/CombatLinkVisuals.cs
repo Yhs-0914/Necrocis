@@ -8,8 +8,8 @@ namespace Necrocis
     {
         private static Material material;
         private static Sprite blood;
-        private static Sprite ring;
-        private static Sprite cone, pressure;
+        private static Sprite pressure;
+        private static readonly float[] BoneAngles = { 4, 47, 115, 159, 202, 267, 310 };
         private static readonly MaterialPropertyBlock pixels = new MaterialPropertyBlock();
         private static readonly int PixelGrid = Shader.PropertyToID("_PixelGrid");
         internal static void Density(SpriteRenderer renderer, float worldSize)
@@ -75,8 +75,6 @@ namespace Necrocis
             texture.Apply(false, true);
             return texture;
         }
-        internal static Sprite ProjectileSprite(string item) => item == PlayerItemIds.OrbitVesicleId ? Blood : CombatVfxResources.GetArrowSprite();
-        internal static Color ProjectileColor(string item) => item == PlayerItemIds.OrbitVesicleId ? Color.white : new Color(.95f, .79f, .53f);
         internal static Quaternion Facing(Vector3 direction, float offset = 0)
         {
             var camera = DontStarveCamera.GetActiveCamera();
@@ -88,8 +86,8 @@ namespace Necrocis
         internal static void Configure(SpriteRenderer renderer, string item, float size)
         {
             renderer.sharedMaterial = Material;
-            renderer.sprite = ProjectileSprite(item);
-            renderer.color = ProjectileColor(item);
+            renderer.sprite = item == PlayerItemIds.OrbitVesicleId ? Blood : CombatLinkArt.Arrow;
+            renderer.color = Color.white;
             renderer.transform.localScale = Vector3.one * TextureSpriteCache.GetUniformScaleForWorldSize(renderer.sprite, size);
             Density(renderer, size);
         }
@@ -97,19 +95,25 @@ namespace Necrocis
         {
             if (item == PlayerItemIds.ResonantBoneId)
             {
-                // Keep the centre open. The hit resolves immediately at the third target.
-                for (int i = 0; i < 12; i++)
+                // Break into asymmetrical bone fragments without consuming the combat RNG.
+                Vector3 center = origin + Vector3.up * .62f;
+                for (int i = 0; i < BoneAngles.Length; i++)
                 {
-                    var axis = Quaternion.AngleAxis(30 * i, Vector3.up) * Vector3.forward;
-                    ItemLinkVisual.Spawn(CombatVfxResources.GetFangSprite(), origin + Vector3.up * .84f + axis * .22f,
-                        i % 2 == 0 ? .44f : .32f, new Color(1f, .89f, .64f), .29f, axis,
-                        axis * (radius / .29f), -90f);
+                    var axis = Quaternion.AngleAxis(BoneAngles[i], Vector3.up) * Vector3.forward;
+                    var cross = Vector3.Cross(Vector3.up, axis);
+                    float side = i % 2 == 0 ? 1f : -1f;
+                    float size = .59f + (i % 3) * .14f;
+                    float delay = (i % 3) * .018f;
+                    ItemLinkVisual.Spawn(CombatLinkArt.Shard, center + axis * .29f, size, Color.white,
+                        .35f, axis, axis * ((radius - size * .48f) / .35f), -12 * side, delay, 43 * side);
+                    var chip = (axis + cross * .34f).normalized;
+                    ItemLinkVisual.Spawn(CombatLinkArt.Splinter, center + chip * .36f, .23f, Color.white,
+                        .29f, chip, chip * (radius / .29f), 0, delay + .04f, -94 * side);
                 }
                 return;
             }
-            if (ring == null) ring = CreateGroundMark("ItemLinks.GroundRing", p => Rim(p.magnitude));
-            Color color = new Color(.68f, .78f, 1f, .86f);
-            ItemLinkVisual.SpawnGround(ring, origin, Vector2.one * (radius * 2f), color, .24f, Vector3.forward);
+            ItemLinkVisual.SpawnGround(CombatLinkArt.Bloom, origin, Vector2.one * (radius * 2f),
+                new Color(1f, 1f, 1f, .93f), .37f, Vector3.forward, expand: true, overlay: true);
         }
 
         internal static void Arc(Vector3 origin, Vector3 direction, float radius, string item)
@@ -128,29 +132,10 @@ namespace Necrocis
                 return;
             }
 
-            Color edge = new Color(.98f, .81f, .51f, .85f);
-            ItemLinkVisual.SpawnGround(ForwardArc, origin, Vector2.one * (radius * 2f), edge, .42f, direction);
-            for (int i = -2; i <= 2; i++)
-            {
-                var axis = Quaternion.AngleAxis(i * 20f, Vector3.up) * direction;
-                ItemLinkVisual.Spawn(CombatVfxResources.GetFangSprite(), origin + axis * radius * .56f,
-                    radius * .37f, edge, .41f, axis, axis * radius, -90f);
-            }
+            // The damage is immediate. Offset only the secondary swing from the warrior's E.
+            ItemLinkVisual.SpawnGround(CombatLinkArt.Crescent, origin, Vector2.one * (radius * 2f),
+                new Color(1f, 1f, 1f, .96f), .31f, direction, expand: true, overlay: true, delay: .16f);
         }
-
-        private static Sprite ForwardArc => cone != null ? cone :
-            cone = CreateGroundMark("ItemLinks.ForwardWave", p => p.y >= p.magnitude * .6427876f ? Rim(p.magnitude) : 0f);
-
-        internal static void CrossSlash(Vector3 center, Vector3 direction, float width)
-            => ItemLinkVisual.SpawnGround(ForwardArc, center, new Vector2(width * 2.4f, width * 2.7f),
-                new Color(1f, .74f, .47f, .85f), .20f, direction, expand: true);
-
-        internal static void FlightTrail(Vector3 at, Vector3 heading, bool lens)
-            => ItemLinkVisual.Spawn(lens ? CombatVfxResources.GetChevronSprite() : CombatVfxResources.GetArrowSprite(),
-                at - heading * .24f, lens ? .24f : .34f,
-                lens ? new Color(.57f, .95f, 1f, .77f) : new Color(1f, .7f, .38f, .68f), .11f, heading, Vector3.zero, -90f);
-
-        private static float Rim(float radius) => radius >= .88f && radius < .98f ? 1f : 0f;
 
         private static Sprite CreateGroundMark(string name, Func<Vector2, float> shape)
         {
@@ -174,47 +159,50 @@ namespace Necrocis
             sprite.hideFlags = HideFlags.HideAndDontSave;
             return sprite;
         }
-        internal static void Trail(Vector3 at, string item, Vector3 direction)
-            => ItemLinkVisual.Spawn(ProjectileSprite(item), at, item == PlayerItemIds.OrbitVesicleId ? .25f : .38f,
-                new Color(.65f, .36f, .48f, .45f), .12f, direction, Vector3.zero, -90f);
+        internal static void ArrowEcho(Vector3 at, Vector3 direction)
+            => ItemLinkVisual.Spawn(CombatLinkArt.Arrow, at - direction * .22f, .56f,
+                new Color(.56f, .95f, .81f, .38f), .085f, direction);
     }
 
     internal sealed class ItemLinkVisual : MonoBehaviour
     {
         private static readonly Func<GameObject> Factory = Create;
         private SpriteRenderer sprite;
-        private float started, duration, angleOffset;
+        private float started, duration, angleOffset, spin;
         private Vector3 scale;
         private bool isGroundMark, expands;
         private Color tint;
         private Vector3 direction, drift, origin;
         internal static void Spawn(Sprite art, Vector3 at, float size, Color color, float duration,
-            Vector3 direction, Vector3 drift = default, float angleOffset = 0)
+            Vector3 direction, Vector3 drift = default, float angleOffset = 0, float delay = 0, float spin = 0)
         {
             if (art == null) return;
             var scale = Vector3.one * TextureSpriteCache.GetUniformScaleForWorldSize(art, size);
-            Spawn(art, at, scale, size, color, duration, direction, drift, angleOffset, false);
+            Spawn(art, at, scale, size, color, duration, direction, drift, angleOffset, false, delay: delay, spin: spin);
         }
-        internal static void SpawnGround(Sprite art, Vector3 at, Vector2 size, Color color, float duration, Vector3 direction, bool expand = false)
+        internal static void SpawnGround(Sprite art, Vector3 at, Vector2 size, Color color, float duration, Vector3 direction,
+            bool expand = false, bool overlay = false, float delay = 0)
         {
             Vector3 bounds = art.bounds.size;
             var scale = new Vector3(size.x / bounds.x, size.y / bounds.y, 1f);
             Spawn(art, at + Vector3.up * .09f, scale, Mathf.Max(size.x, size.y), color,
-                duration, direction, Vector3.zero, 0f, true, expand);
+                duration, direction, Vector3.zero, 0f, true, expand, overlay, delay);
         }
         private static void Spawn(Sprite art, Vector3 at, Vector3 scale, float pixelSize, Color color, float duration,
-            Vector3 direction, Vector3 drift, float angleOffset, bool isGroundMark, bool expand = false)
+            Vector3 direction, Vector3 drift, float angleOffset, bool isGroundMark, bool expand = false,
+            bool overlay = false, float delay = 0, float spin = 0)
         {
             var root = RuntimePool.Acquire("ItemLinks.PixelPop", Factory);
             var fx = root.GetComponent<ItemLinkVisual>();
             fx.sprite.sprite = art; fx.sprite.sharedMaterial = CombatLinkVisuals.Material;
             CombatLinkVisuals.Density(fx.sprite, pixelSize);
-            fx.sprite.sortingOrder = isGroundMark ? 130 : 5315;
-            fx.started = Time.time; fx.duration = Mathf.Max(.04f, duration); fx.tint = color;
+            fx.sprite.sortingOrder = isGroundMark && !overlay ? 130 : 5315;
+            fx.started = Time.time + delay; fx.spin = spin; fx.duration = Mathf.Max(.04f, duration); fx.tint = color;
             fx.origin = at; fx.drift = drift; fx.direction = direction; fx.angleOffset = angleOffset;
             fx.scale = scale;
             fx.isGroundMark = isGroundMark; fx.expands = expand;
             root.transform.position = at;
+            fx.sprite.enabled = delay <= 0;
             fx.Animate(0);
         }
         private static GameObject Create()
@@ -227,6 +215,8 @@ namespace Necrocis
         private void Update()
         {
             float elapsed = Time.time - started;
+            if (elapsed < 0f) return;
+            sprite.enabled = true;
             if (elapsed >= duration) { RuntimePool.Release(gameObject); return; }
             Animate(elapsed / duration);
         }
@@ -237,9 +227,9 @@ namespace Necrocis
             float expand = expands ? Mathf.Lerp(.25f, 1f, Mathf.Clamp01(t * 1.7f)) : isGroundMark ? 1f
                 : t < .25f ? Mathf.Lerp(.65f, 1f, t * 4f) : Mathf.Lerp(1f, 1.12f, (t - .25f) / .75f);
             transform.localScale = scale * expand;
-            transform.position = origin + drift * (t * duration);
+            transform.position = origin + drift * ((spin == 0 ? t : t * (2f - t)) * duration);
             transform.rotation = isGroundMark ? Quaternion.LookRotation(Vector3.down, direction)
-                : CombatLinkVisuals.Facing(direction, angleOffset);
+                : CombatLinkVisuals.Facing(direction, angleOffset + spin * t);
         }
     }
 }

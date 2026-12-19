@@ -158,9 +158,6 @@ namespace Necrocis
         private const double SutureCooldown = 1.2;
         private const double ResonanceCooldown = 4;
         private const double PairCooldown = 8;
-        internal int ManaCharges => Alive && states.TryGetValue(PlayerItemIds.ManaReservoirId, out var mana)
-            ? mana.Count : -1;
-
         private bool StartCrossValveAttack(bool ranged, double time)
         {
             if (!states.TryGetValue(PlayerItemIds.CrossValveId, out var state)) return false;
@@ -189,8 +186,6 @@ namespace Necrocis
             private readonly ulong acquiredBy;
             private readonly bool crossAttack;
             private bool charged, sutureClaimed, countClaimed, boostedByReflex;
-            internal bool CrossBoost => crossAttack && Has(PlayerItemIds.CrossValveId);
-            internal bool LensTrail(Vector3 at) => Has(PlayerItemIds.DistanceLensId) && FlatDistance(Origin, at) >= 3f;
             internal float SpeedMultiplier => Ranged && crossAttack ? 1.30f : 1f;
             internal float MeleeRange(float current) => crossAttack ? Mathf.Min(2f, current * 1.35f) : current;
 

@@ -75,7 +75,6 @@ namespace Necrocis
         private int propAttackToken;
         private bool isDirectBasicShot;
         private CombatLinkItems.BasicAttack linkedAttack;
-        private float nextLinkTrail;
 
         private Vector3 defaultLocalScale = Vector3.one;
         private bool defaultScaleCached;
@@ -118,7 +117,6 @@ namespace Necrocis
             isDirectBasicShot = kind == SpawnKind.Normal && !auxiliary;
             canSetResonanceTarget = isDirectBasicShot;
             linkedAttack = isDirectBasicShot ? links : null;
-            nextLinkTrail = Time.time + .04f;
             flightHeight = transform.position.y;
             ownerTransform = PlayerController.Instance != null ? PlayerController.Instance.transform : null;
 
@@ -214,12 +212,6 @@ namespace Necrocis
             uint generation = launchGeneration;
             if (hasImpacted || !IsCurrentFlight(generation)) return;
 
-            if (linkedAttack != null && Time.time >= nextLinkTrail)
-            {
-                nextLinkTrail = Time.time + .04f;
-                bool lens = linkedAttack.LensTrail(transform.position);
-                if (lens || linkedAttack.CrossBoost) CombatLinkVisuals.FlightTrail(transform.position, moveDirection, lens);
-            }
             float deltaTime = Time.deltaTime;
             Vector3 previousDirection = moveDirection;
             if (homingRadius > 0f && !returning) ApplyHoming(deltaTime);

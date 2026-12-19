@@ -145,7 +145,7 @@ namespace NecrocisEditor
             e = Target(3);
             Shoot().gameObject.SetActive(false);
             yield return new WaitForSeconds(.8f);
-            Equal(988, e.Stats.CurrentHealth, "094 fourth volley launches independent orbit shot");
+            Equal(1000, e.Stats.CurrentHealth, "094 never fires at a distant enemy");
 
             Reset("distance_lens");
             e = Target(6);
