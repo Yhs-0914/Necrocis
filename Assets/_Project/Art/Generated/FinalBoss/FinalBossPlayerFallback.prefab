@@ -444,7 +444,7 @@ MonoBehaviour:
   meleeSlashSpriteResourcePath: AttackVisuals/basic_melee_slash
   meleeSlashLifetime: 0.18
   meleeSlashScale: 0.95
-  meleeSlashHeightOffset: 2
+  meleeSlashHeightOffset: 2.5
   meleeSlashSortingOrder: 5050
 --- !u!114 &8336327161045252581
 MonoBehaviour:

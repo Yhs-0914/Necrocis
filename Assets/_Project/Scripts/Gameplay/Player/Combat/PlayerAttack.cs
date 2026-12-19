@@ -49,7 +49,7 @@ namespace Necrocis
         [SerializeField] private string meleeSlashSpriteResourcePath = "AttackVisuals/basic_melee_slash";
         [SerializeField] private float meleeSlashLifetime = 0.18f;
         [SerializeField] private float meleeSlashScale = 0.95f;
-        [SerializeField] private float meleeSlashHeightOffset = 2f;
+        [SerializeField] private float meleeSlashHeightOffset = 2.5f;
         [SerializeField] private int meleeSlashSortingOrder = 5050;
 
         private PlayerController playerController;

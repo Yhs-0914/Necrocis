@@ -50,12 +50,12 @@ namespace Necrocis
             generation = runtime.Generation;
         }
 
-        internal DamageResult Apply(EnemyController target, float damage, HealthEffectSource source)
+        internal DamageResult Apply(EnemyController target, BasicAttackDamage damage, HealthEffectSource source)
         {
             var life = target.LogicalLife;
             if (life == null || generation != runtime.Generation || activated >= MaxTargets
-                || !float.IsFinite(damage) || damage <= 0f || seen.Contains(life.Id) || !pending.Add(life.Id))
-                return target.TryTakeDamage(damage, source);
+                || !float.IsFinite(damage.Value) || damage.Value <= 0f || seen.Contains(life.Id) || !pending.Add(life.Id))
+                return DirectSkillItemCast.DealDamage(target, damage, source);
 
             double now = Time.timeAsDouble;
             var cooldown = activated + reserved < MaxTargets && HasTwoStatuses(target.StatusEffects)
@@ -63,7 +63,7 @@ namespace Necrocis
             if (cooldown != null) reserved++;
             var impact = new Impact(this, life.Id, cooldown, now);
             BasicAttackDamage amount = cooldown != null
-                ? BasicAttackDamage.FromHealthRatio((double)damage * DamageMultiplier) : damage;
+                ? BasicAttackDamage.FromPrecise(damage.LedgerAmount * DamageMultiplier) : damage;
             Vector3 position = target.transform.position;
             try
             {
@@ -144,7 +144,11 @@ namespace Necrocis
         internal DamageResult ApplyDamage(EnemyController target, float damage, HealthEffectSource source)
             => Links != null ? Links.ApplyHit(target, damage, source, this) : ApplyBaseDamage(target, damage, source);
 
-        internal DamageResult ApplyBaseDamage(EnemyController target, float damage, HealthEffectSource source)
-            => antigen?.Apply(target, damage, source) ?? target.TryTakeDamage(damage, source);
+        internal DamageResult ApplyBaseDamage(EnemyController target, BasicAttackDamage damage, HealthEffectSource source)
+            => antigen?.Apply(target, damage, source) ?? DealDamage(target, damage, source);
+
+        internal static DamageResult DealDamage(EnemyController target, BasicAttackDamage damage, HealthEffectSource source)
+            => damage.Precise ? target.TakeItemHit(new ItemTargetHit(damage), source)
+                : target.TryTakeDamage(damage.Value, source);
     }
 }

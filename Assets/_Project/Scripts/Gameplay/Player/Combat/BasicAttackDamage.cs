@@ -1,6 +1,6 @@
 namespace Necrocis
 {
-    // Keep the HP-derived fraction through the entire direct attack. Legacy attacks
+    // Keep HP-derived and marked-skill fractions through the entire attack. Legacy attacks
     // retain their original single-precision rounding between multipliers.
     public readonly struct BasicAttackDamage
     {
@@ -14,7 +14,8 @@ namespace Necrocis
             Precise = precise;
         }
 
-        public static BasicAttackDamage FromHealthRatio(double value) => new BasicAttackDamage(value, true);
+        public static BasicAttackDamage FromHealthRatio(double value) => FromPrecise(value);
+        internal static BasicAttackDamage FromPrecise(double value) => new BasicAttackDamage(value, true);
         public static implicit operator BasicAttackDamage(float value) => new BasicAttackDamage(value, false);
 
         public BasicAttackDamage Scale(float ratio) => Precise ? ScaleAuthored(ratio) : (BasicAttackDamage)(Value * ratio);
@@ -22,7 +23,7 @@ namespace Necrocis
         public BasicAttackDamage Scale(double ratio)
         {
             double result = LedgerAmount * ratio;
-            return Precise ? FromHealthRatio(result) : (BasicAttackDamage)(float)result;
+            return Precise ? FromPrecise(result) : (BasicAttackDamage)(float)result;
         }
     }
 }

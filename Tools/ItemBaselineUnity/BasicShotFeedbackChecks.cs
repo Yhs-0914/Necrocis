@@ -55,6 +55,8 @@ namespace NecrocisEditor
             var body = Get<SpriteRenderer>(player,"spriteRenderer");
             var camera = DontStarveCamera.GetActiveCamera();
             var fallback = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Art/Generated/FinalBoss/FinalBossPlayerFallback.prefab").GetComponent<PlayerController>();
+            Equal(2.5f, Get<float>(attack, "meleeSlashHeightOffset"), "Hub Q visual height");
+            Equal(2.5f, Get<float>(fallback.GetComponent<PlayerAttack>(), "meleeSlashHeightOffset"), "fallback Q visual height");
             foreach (var row in new[] { ("Up",0,1), ("UpRight",1,1), ("Right",1,0), ("DownRight",1,-1),
                 ("Down",0,-1), ("DownLeft",-1,-1), ("Left",-1,0), ("UpLeft",-1,1) })
             {

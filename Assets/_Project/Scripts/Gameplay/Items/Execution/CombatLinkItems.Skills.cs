@@ -60,11 +60,12 @@ namespace Necrocis
                 long id = EnemyHitLife.Identity(target);
                 var life = new EnemyHitLife(target);
                 Vector3 position = target.transform.position;
-                float outgoing = damage * damageMultiplier;
+                BasicAttackDamage outgoing = damage * damageMultiplier;
                 bool usePair = !IsE && !pairedUsed && Has(PlayerItemIds.PairedNerveId) && owner.Ready(PlayerItemIds.PairedNerveId)
                     && owner.pairedTargets.TryGetValue(id, out var mark) && mark.Target.IsCurrent && owner.Now < mark.Until;
-                if (usePair) outgoing *= 1.3f;
-                if (Has(PlayerItemIds.DistanceLensId)) outgoing *= DistanceBonus(Origin, position);
+                // Preserve the 30% bonus through settlement so five marked hits at base 16 apply 104 HP.
+                if (usePair) outgoing = BasicAttackDamage.FromPrecise(outgoing.LedgerAmount * 1.30d);
+                if (Has(PlayerItemIds.DistanceLensId)) outgoing = outgoing.Scale(DistanceBonus(Origin, position));
                 DamageResult result = cast.ApplyBaseDamage(target, outgoing, source);
                 if (!result.IsUnblockedHit || !Live) return result;
 
