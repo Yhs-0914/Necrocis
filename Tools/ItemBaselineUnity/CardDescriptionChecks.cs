@@ -24,6 +24,8 @@ namespace NecrocisEditor
             public int width, height, rewardCards, inventoryCards;
             public float leastSideMargin = float.MaxValue;
             public List<Row> rows = new List<Row>();
+            public List<string> rewardCardsWithoutIcon = new List<string>();
+            public List<string> inventoryCardsWithoutIcon = new List<string>();
         }
 
         private static Report report;
@@ -158,6 +160,17 @@ namespace NecrocisEditor
                 string id = ids[i];
                 Check(inv.TryGetItemEntry(id, out var entry), "catalog row " + id);
                 var card = cards[i];
+                var icon = card.Find("IconFrame/Icon")?.GetComponent<Image>();
+                if (entry.Icon == null)
+                {
+                    var placeholder = card.Find("IconFrame/NoIcon")?.GetComponent<Text>();
+                    Check(icon == null && placeholder != null && placeholder.text == "이미지 없음", "missing icon fallback " + id);
+                    (offer ? report.rewardCardsWithoutIcon : report.inventoryCardsWithoutIcon).Add(id);
+                }
+                else
+                {
+                    Check(icon != null && icon.sprite == entry.Icon, "catalog icon on card " + id);
+                }
                 var title = card.Find("Name").GetComponent<Text>();
                 var body = card.Find("Description").GetComponent<Text>();
                 var buttons = card.GetComponentsInChildren<Button>(true);

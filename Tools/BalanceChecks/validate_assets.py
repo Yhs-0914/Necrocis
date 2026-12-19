@@ -3,6 +3,7 @@
 Requires PyYAML. This reads serialized assets; it does not exercise Unity loading,
 physics or gameplay. Failed expectations are reported, never rewritten automatically.
 """
+from collections import Counter
 from pathlib import Path
 from itertools import permutations
 import argparse
@@ -127,31 +128,30 @@ require(len(liver_hazards) == 1 and liver_hazards[0]['hitCooldown'] == 1, 'liver
 inputs = {'growth': growth, 'stages': stages,
           'normal': asset('Assets/_Project/Resources/Balance/Difficulty/NormalDifficultyBalance.asset'),
           'hard': asset('Assets/_Project/Resources/Balance/Difficulty/HardDifficultyBalance.asset'), 'definitions': defs}
-definition_source = (ROOT / 'Assets/_Project/Scripts/Gameplay/Items/ItemDefinition.cs').read_text(encoding='utf-8-sig')
-inputs['itemIds'] = re.findall(r'new ItemDefinition\(\s*"([^"]+)"', definition_source)
-stat_source = (ROOT / 'Assets/_Project/Scripts/Gameplay/Items/PlayerStatItemCatalog.cs').read_text(encoding='utf-8-sig')
-inputs['itemIds'] += re.findall(r'new Definition\(\s*"([^"]+)"', stat_source)
-piercing_source = (ROOT / 'Assets/_Project/Scripts/Gameplay/Items/PiercingItemCatalog.cs').read_text(encoding='utf-8-sig')
-inputs['itemIds'] += re.findall(r'new Definition\(\s*"([^"]+)"', piercing_source)
-beam_source = (ROOT / 'Assets/_Project/Scripts/Gameplay/Items/BeamItemCatalog.cs').read_text(encoding='utf-8-sig')
-inputs['itemIds'] += re.findall(r'new Definition\(\s*"([^"]+)"', beam_source)
-split_source = (ROOT / 'Assets/_Project/Scripts/Gameplay/Items/SplitItemCatalog.cs').read_text(encoding='utf-8-sig')
-inputs['itemIds'] += re.findall(r'new Definition\(\s*"([^"]+)"', split_source)
-acid_source = (ROOT / 'Assets/_Project/Scripts/Gameplay/Items/AcidItemCatalog.cs').read_text(encoding='utf-8-sig')
-inputs['itemIds'] += re.findall(r'new Definition\(\s*"([^"]+)"', acid_source)
-wall_source = (ROOT / 'Assets/_Project/Scripts/Gameplay/Items/WallReflectionCatalog.cs').read_text(encoding='utf-8-sig')
-inputs['itemIds'] += re.findall(r'new Definition\(\s*"([^"]+)"', wall_source)
-poison_source = (ROOT / 'Assets/_Project/Scripts/Gameplay/Items/PoisonItemCatalog.cs').read_text(encoding='utf-8-sig')
-inputs['itemIds'] += re.findall(r'new Definition\(\s*"([^"]+)"', poison_source)
-slow_source = (ROOT / 'Assets/_Project/Scripts/Gameplay/Items/SlowItemCatalog.cs').read_text(encoding='utf-8-sig')
-inputs['itemIds'] += re.findall(r'new Definition\(\s*"([^"]+)"', slow_source)
-bleed_source = (ROOT / 'Assets/_Project/Scripts/Gameplay/Items/BleedItemCatalog.cs').read_text(encoding='utf-8-sig')
-inputs['itemIds'] += re.findall(r'new Definition\(\s*"([^"]+)"', bleed_source)
-shield_source = (ROOT / 'Assets/_Project/Scripts/Gameplay/Items/ShieldItemCatalog.cs').read_text(encoding='utf-8-sig')
-inputs['itemIds'] += re.findall(r'new Definition\(\s*"([^"]+)"', shield_source)
-recovery_source = (ROOT / 'Assets/_Project/Scripts/Gameplay/Items/RecoveryItemCatalog.cs').read_text(encoding='utf-8-sig')
-inputs['itemIds'] += re.findall(r'new Definition\(\s*"([^"]+)"', recovery_source)
-require(len(inputs['itemIds']) == 88 and len(set(inputs['itemIds'])) == 88, 'all 88 registered item IDs including the recovery family')
+# Preserve extraction order for the seeded reward checks in Program.cs. The
+# checked-in ID baseline is independent of both source order and reward eligibility.
+item_dir = ROOT / 'Assets/_Project/Scripts/Gameplay/Items'
+catalog_files = [
+    'ItemDefinition', 'PlayerStatItemCatalog', 'PiercingItemCatalog', 'BeamItemCatalog',
+    'SplitItemCatalog', 'AcidItemCatalog', 'WallReflectionCatalog', 'PoisonItemCatalog',
+    'SlowItemCatalog', 'BleedItemCatalog', 'ShieldItemCatalog', 'RecoveryItemCatalog',
+]
+inputs['itemIds'] = []
+for catalog in catalog_files:
+    source = (item_dir / (catalog + '.cs')).read_text(encoding='utf-8-sig')
+    inputs['itemIds'].extend(re.findall(r'^\s*new (?:Item)?Definition\(\s*"([^"]+)"', source, re.M))
+
+groups = json.loads(Path(__file__).with_name('expected_item_ids.json').read_text(encoding='utf-8'))
+expected_ids = [item_id for group in groups.values() for item_id in group]
+actual_ids = inputs['itemIds']
+missing = sorted(set(expected_ids) - set(actual_ids))
+unexpected = sorted(set(actual_ids) - set(expected_ids))
+duplicates = sorted(key for key, count in Counter(x.casefold() for x in actual_ids).items() if count > 1)
+require(len(expected_ids) == len(set(expected_ids)) and not (missing or unexpected or duplicates),
+        f'item catalog expected={len(expected_ids)} actual={len(actual_ids)} '
+        f'missing={missing} unexpected={unexpected} duplicates={duplicates}')
+observations.append({'field': 'itemIds', 'expected': len(expected_ids), 'actual': len(actual_ids),
+                     'missing': missing, 'unexpected': unexpected, 'duplicates': duplicates})
 require(inputs['normal']['elites']['fixedHitDamage'] == 3, 'normal elite damage is 1.5 hearts')
 require(inputs['hard']['elites']['fixedHitDamage'] == 4, 'hard elite damage is 2 hearts')
 output = args.output_dir.resolve()

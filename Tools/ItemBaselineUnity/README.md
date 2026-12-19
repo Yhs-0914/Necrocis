@@ -37,7 +37,9 @@ node Tools/ItemBaselineUnity/run.mjs \
 
 1. `CampaignBalanceChecks.Run`: 기존 Edit Mode 캠페인 검사.
 2. `ItemBalanceReviewChecks.Run`: 기존 빈 Play Mode 씬의 아이템 회귀 검사. 시작 인덱스 콜백과 겹치지 않게 Edit Mode에서 2초 후 시작한다. 기존 검사 기대값은 바꾸지 않는다.
-3. `ItemBaselineW0Checks.Run`: 실제 MainMenu 씬의 New Game/Normal 버튼 콜백→Hub 전환, 30프레임 이상 진행, 단일 플레이어·68개 카탈로그, 188개 숫자 필드/설명 기록, 반복 스탯 개별 제거·JSON 복원·격리된 실제 세션 저장 검사.
+3. `ItemBaselineW0Checks.Run`: 실제 MainMenu 씬의 New Game/Normal 버튼 콜백→Hub 전환, 30프레임 이상 진행, 단일 플레이어·114종 카탈로그, 숫자 필드 및 설명 기록, 반복 스탯 개별 제거·JSON 복원·격리된 실제 세션 저장 검사.
+
+별도 [CardDescriptionChecks](CardDescriptionChecks.cs)는 보상 카드와 인벤토리 카드가 카탈로그의 아이콘을 표시하는지 확인한다. 아이콘이 없어서 ‘이미지 없음’을 표시한 ID는 보고서의 `rewardCardsWithoutIcon`, `inventoryCardsWithoutIcon`에 각각 기록한다. 검사 통과 여부와 아이콘 누락 목록을 함께 확인한다.
 
 프로브는 실제 Unity 오브젝트에서 코드 기본/Hub runtime/fallback prefab 값을 읽는다. 차이를 없애려고 수치를 고치지 않는다. `hub-runtime.json`의 필드 값은 런타임 설정을 확인한 것이며, 모든 전투 효과의 피해량·UI 시각을 플레이로 검증했다는 뜻이 아니다. headless이므로 화면 배치·실제 렌더링은 미검증이다.
 

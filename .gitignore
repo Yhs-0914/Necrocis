@@ -124,6 +124,7 @@ output/share/*
 !/Tools/BalanceChecks/
 /Tools/BalanceChecks/*
 !/Tools/BalanceChecks/README.md
+!/Tools/BalanceChecks/expected_item_ids.json
 !/Tools/BalanceChecks/test_validate_assets.py
 !/Tools/ItemBaselineChecks/
 /Tools/ItemBaselineChecks/*

@@ -25,25 +25,33 @@ dotnet run --no-build --project Tools/BalanceChecks/BalanceChecks.csproj -- \
 - `asset_checks.json`, `asset_checks.txt`: 기존 자산 기준값, 실제값·수치 출처, 불일치 및 관찰 기록
 - `math_checks.json`: 검사한 assertion 수, 통과·실패 수, 모든 실패 메시지
 
-W0 복구 내용:
+## 아이템 등록 검사
+
+[expected_item_ids.json](expected_item_ids.json)은 승인된 등록 ID의 기준 목록이다. 090까지의 기존 88종, 091~110에서 통합한 12종, 111~130에서 남긴 14종을 합쳐 114종이다. 검사기는 게임 소스에서 읽은 ID를 이 목록과 비교하고 누락, 미승인 ID, 중복을 각각 기록한다. 추출 순서는 기존 시드 기반 보상 검사를 위해 유지한다.
+
+- 이 숫자에는 기존 저장 복원 전용 5종이 포함된다. F8과 일반 보상 후보는 109종이며 [RemovedItemsChecks](../ItemBaselineUnity/RemovedItemsChecks.cs)에서 따로 검사한다.
+- 등록 변경이 승인되면 해당 구간의 목록을 검토하고 [허브 실행 검사](../ItemBaselineUnity/ItemBaselineW0Checks.cs)와 함께 다시 실행한다. 예를 들어 100을 099로 통합한 경우 등록 목록에는 `burst_valve`만 두고, `opening_cartilage`는 저장 변환에서만 처리한다.
+- 총수가 같아도 ID가 바뀌면 실패한다. 일반 보상 레벨 조건이나 아이콘 유무는 등록 검사와 별개다.
+
+## W0 복구 내용
 
 - 이동한 Contracts 파일과 출처별 HP 잔여량 구현을 실제 소스에서 링크한다.
 - 저장 DTO를 하네스에서 복제하지 않고 `SaveModels.cs`와 관련 계약을 링크한다.
 - `ProgressionPolicyBindings.ResolveActiveConfig`를 하네스의 명시된 설정 공급원에 연결한다.
 - 제거된 소수 적HP/플레이어 정수HP 선택 API 검사를 현행 공통 정수HP·출처별 잔여 누적 계약으로 교체한다. 출처 독립·영속 출처 매핑 복원·개별 출처 제거·생명주기·preview 중복 적용 방지를 검사한다.
 - 피해 NaN/Infinity는 현재 ledger의 명시적 예외 계약을 검사한다. 게임 코드를 바꾸지 않는다.
-- 카탈로그 추출 위치를 `PlayerItemManager` 내부가 아닌 실제 `ItemDefinitions`+`PlayerStatItemCatalog`로 맞춘다.
+- 카탈로그 추출 위치를 `PlayerItemManager` 내부가 아닌 실제 `ItemDefinitions`와 계열별 카탈로그로 맞춘다.
 - `maxItemSlots` 직렬화 필드가 남았다는 사실만으로 3슬롯 제한이라 판단하지 않는다. 이 사용되지 않는 legacy 필드는 관찰 기록에 두고 실제 인벤토리 제한은 Unity 검증에서 확인한다.
 
 몬스터·성장·드랍·아이템 수치의 기존 기대값은 불일치를 없애려고 바꾸지 않는다. 구조/API 변경으로 검사 내용이 달라졌으므로 과거 assertion 수와 현재 수를 동일한 테스트 집합으로 비교하지 않는다.
 
 `export_values.py`와 `review_balance.py`는 과거 밸런스 보고서 생성 도구이며 위 W0 실행 경로에 포함하지 않는다. 이번 복구에서 해당 보고서나 게임 수치를 갱신하지 않았다.
 
-필수 컴포넌트 누락의 부정 사례 검사(게임 파일 변경 없음):
+## 잘못된 입력을 검출하는지 확인
 
 ```sh
 uv run --no-project --with PyYAML==6.0.3 --python 3.10 \
   Tools/BalanceChecks/test_validate_assets.py
 ```
 
-Hub와 최종전 fallback의 PlayerItemCombatEffects 블록을 메모리 입력에서 각각 제거해 실제 validator가 누락 실패를 기록하고 exit1을 반환하는지 검사한다.
+Hub와 최종전 fallback의 PlayerItemCombatEffects 블록을 메모리 입력에서 각각 제거해 검사기가 실패를 기록하고 종료 코드 1을 반환하는지 검사한다. 카탈로그에서도 ID 누락, 중복, 통합 전 ID 재등록을 메모리에서 재현한다.
