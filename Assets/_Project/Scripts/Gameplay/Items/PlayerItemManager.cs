@@ -170,7 +170,7 @@ namespace Necrocis
         public int ItemCount => acquiredItems.Count;
         public bool IsFull => false;
         public IReadOnlyList<PlayerItemEntry> ItemEntries => itemEntries;
-        // ItemEntries also serves F8 and saved inventory. Only approved definitions enter draws.
+        // ItemEntries includes old save definitions. Only approved definitions enter draws.
         public IReadOnlyCollection<string> RewardItemIds => rewardItemIds;
         public bool IsRewardCandidate(string id) => rewardItemIds.Contains(id)
             && CampaignRewardRules.IsRewardUnlocked(id, LevelUpManager.GetCurrentLevel());
@@ -739,17 +739,24 @@ namespace Necrocis
             return false;
         }
 
-        public void ClearAllItems()
+        public void ClearAllItems() => ClearItems(preserveLegacy: false);
+
+        internal void ClearTestPanelItems() => ClearItems(preserveLegacy: true);
+
+        private void ClearItems(bool preserveLegacy)
         {
             if (isChangingItems || acquiredItems.Count == 0)
             {
                 return;
             }
 
-            List<AcquiredPlayerItem> removedItems = new List<AcquiredPlayerItem>(acquiredItems);
-            for (int i = acquiredItems.Count - 1; i >= 0; i--)
+            // F8 must not delete hidden items restored from an older run.
+            bool ShouldRemove(AcquiredPlayerItem item) => !preserveLegacy || !PlayerItemIds.IsExcludedFromRewards(item.ItemId);
+            var removedItems = acquiredItems.FindAll(ShouldRemove);
+            if (removedItems.Count == 0) return;
+            for (int i = removedItems.Count - 1; i >= 0; i--)
             {
-                AcquiredPlayerItem acquiredItem = acquiredItems[i];
+                AcquiredPlayerItem acquiredItem = removedItems[i];
                 RemoveItemStatModifiers(acquiredItem);
                 if (acquiredItem.Implementation != null)
                 {
@@ -757,7 +764,7 @@ namespace Necrocis
                 }
             }
 
-            acquiredItems.Clear();
+            acquiredItems.RemoveAll(ShouldRemove);
 
             for (int i = 0; i < removedItems.Count; i++)
             {

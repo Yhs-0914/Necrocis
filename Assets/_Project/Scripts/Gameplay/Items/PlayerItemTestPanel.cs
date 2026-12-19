@@ -366,21 +366,23 @@ namespace Necrocis
             ClearRows(acquiredContent);
 
             string query = searchField.text.Trim();
+            int catalogTotal = 0, acquiredTotal = 0;
             int catalogMatches = 0;
             int acquiredMatches = 0;
             IReadOnlyList<PlayerItemManager.PlayerItemEntry> entries = itemManager.ItemEntries;
             for (int i = 0; i < entries.Count; i++)
             {
                 PlayerItemManager.PlayerItemEntry entry = entries[i];
-                if (entry == null || string.IsNullOrWhiteSpace(entry.ItemId)
-                    || !MatchesSearch(entry.DisplayName, entry.ItemId, query))
+                // F8 bypasses level requirements, but only for active items.
+                if (entry == null || PlayerItemIds.IsExcludedFromRewards(entry.ItemId)) continue;
+                catalogTotal++;
+                if (!MatchesSearch(entry.DisplayName, entry.ItemId, query))
                 {
                     continue;
                 }
 
                 catalogMatches++;
                 string label = $"{entry.DisplayName} ({entry.ItemId})";
-                if (CampaignRewardRules.IsRetiredReward(entry.ItemId)) label = "[보상 제외] " + label;
                 if (!string.IsNullOrWhiteSpace(entry.Description))
                 {
                     label = $"{label} - {entry.Description}";
@@ -399,14 +401,15 @@ namespace Necrocis
             for (int i = 0; i < acquired.Count; i++)
             {
                 PlayerItemManager.AcquiredPlayerItem item = acquired[i];
-                if (item == null || string.IsNullOrWhiteSpace(item.ItemId)
-                    || !MatchesSearch(item.DisplayName, item.ItemId, query))
+                if (item == null || PlayerItemIds.IsExcludedFromRewards(item.ItemId)) continue;
+                acquiredTotal++;
+                if (!MatchesSearch(item.DisplayName, item.ItemId, query))
                 {
                     continue;
                 }
 
                 acquiredMatches++;
-                string label = $"{i + 1}. {item.DisplayName} ({item.ItemId})";
+                string label = $"{acquiredTotal}. {item.DisplayName} ({item.ItemId})";
                 bool selected = string.Equals(selectedAcquiredItemId, item.ItemId, StringComparison.OrdinalIgnoreCase);
                 CreateItemRow(acquiredContent, label, selected, () =>
                 {
@@ -420,8 +423,8 @@ namespace Necrocis
             catalogEmptyText.gameObject.SetActive(filtering && catalogMatches == 0);
             acquiredEmptyText.gameObject.SetActive(filtering && acquiredMatches == 0);
             summaryText.text = filtering
-                ? $"보유 검색: {acquiredMatches}/{itemManager.ItemCount}개 | 카탈로그 검색: {catalogMatches}/{entries.Count}개"
-                : $"보유: {itemManager.ItemCount}개 (제한 없음) | 카탈로그: {entries.Count}";
+                ? $"보유 검색: {acquiredMatches}/{acquiredTotal}개 | 카탈로그 검색: {catalogMatches}/{catalogTotal}개"
+                : $"보유: {acquiredTotal}개 (제한 없음) | 카탈로그: {catalogTotal}";
         }
 
         private void ClearRows(Transform content)
@@ -436,7 +439,7 @@ namespace Necrocis
         private void AddSelectedCatalogItem()
         {
             if (!IsAvailable || inputScope?.CanInteract != true) return;
-            if (itemManager == null || string.IsNullOrWhiteSpace(selectedCatalogItemId))
+            if (itemManager == null || PlayerItemIds.IsExcludedFromRewards(selectedCatalogItemId))
             {
                 UpdateStatus("추가할 아이템을 먼저 선택하세요.");
                 return;
@@ -455,7 +458,7 @@ namespace Necrocis
         private void SpawnSelectedCatalogItemAtPlayer()
         {
             if (!IsAvailable || inputScope?.CanInteract != true) return;
-            if (itemManager == null || string.IsNullOrWhiteSpace(selectedCatalogItemId))
+            if (itemManager == null || PlayerItemIds.IsExcludedFromRewards(selectedCatalogItemId))
             {
                 UpdateStatus("생성할 아이템을 먼저 선택하세요.");
                 return;
@@ -530,7 +533,7 @@ namespace Necrocis
             }
 
             string itemId = selectedAcquiredItemId;
-            if (string.IsNullOrWhiteSpace(itemId))
+            if (PlayerItemIds.IsExcludedFromRewards(itemId))
             {
                 UpdateStatus("삭제할 보유 아이템을 먼저 선택하세요.");
                 return;
@@ -558,9 +561,9 @@ namespace Necrocis
                 return;
             }
 
-            itemManager.ClearAllItems();
+            itemManager.ClearTestPanelItems();
             selectedAcquiredItemId = null;
-            UpdateStatus("모든 보유 아이템을 삭제했습니다.");
+            UpdateStatus("테스트 목록의 보유 아이템을 모두 삭제했습니다.");
             RefreshLists();
         }
 

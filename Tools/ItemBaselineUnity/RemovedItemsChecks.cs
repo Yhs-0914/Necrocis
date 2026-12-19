@@ -63,7 +63,7 @@ namespace NecrocisEditor
             }
             starting.AddRange(LegacyOnly);
             inv.RebuildCatalog();
-            Check(inv.RewardItemIds.Count == 109 && inv.ItemEntries.Count == 114, "separate gameplay and F8 catalogs");
+            Check(inv.RewardItemIds.Count == 109 && inv.ItemEntries.Count == 114, "109 active items and 114 save definitions");
             Check(!starting.Any(PlayerItemIds.IsExcludedFromRewards), "serialized starting items cannot grant retired IDs");
             var all = inv.ItemEntries.Select(entry => entry.ItemId).ToArray();
             var excluded = Removed.Concat(LegacyOnly).Concat(new[] { "long_synapse", "opening_cartilage" }).ToArray();
@@ -106,29 +106,51 @@ namespace NecrocisEditor
             Call(panel, "ShowPanel");
             var field = Get<InputField>(panel, "searchField");
             var rows = Get<Transform>(panel, "catalogContent");
-            foreach (string query in Removed.Concat(Names))
+            var held = Get<Transform>(panel, "acquiredContent");
+            var summary = Get<Text>(panel, "summaryText");
+            var visible = rows.GetComponentsInChildren<Button>();
+            Check(visible.Length == 109 && summary.text.Contains("카탈로그: 109"), "F8 counts only active items");
+            Check(inv.RewardItemIds.All(id => visible.Any(b => b.GetComponentInChildren<Text>().text.Contains("(" + id + ")"))),
+                "F8 contains every active definition regardless of level");
+            foreach (string id in LegacyOnly)
+            {
+                // Simulate stale selection state without relying on the row being visible.
+                Set(panel, "selectedCatalogItemId", id.ToUpperInvariant());
+                Call(panel, "AddSelectedCatalogItem");
+                Call(panel, "SpawnSelectedCatalogItemAtPlayer");
+                Check(!inv.ContainsItem(id), "F8 cannot grant retired item " + id);
+            }
+
+            var legacy = LegacyOnly.Select(id => new SavedItemStateData { itemId = id }).ToList();
+            legacy.Add(new SavedItemStateData { itemId = Retained });
+            inv.RestoreSavedItems(legacy);
+            yield return null;
+            Check(held.GetComponentsInChildren<Button>().Single().GetComponentInChildren<Text>().text.StartsWith("1. ")
+                && summary.text.Contains("보유: 1개"), "F8 hides old holdings and numbers visible rows consecutively");
+            foreach (string query in excluded.Concat(Names).Concat(LegacyOnly.Select(id => ItemDefinitions.All.Single(d => d.ItemId == id).DisplayName)))
             {
                 field.text = query;
                 yield return null;
-                Check(rows.GetComponentsInChildren<Button>().Length == 0, "F8 has no match for " + query);
-            }
-            foreach (string id in LegacyOnly)
-            {
-                field.text = id;
-                yield return null;
-                var button = rows.GetComponentsInChildren<Button>().Single();
-                button.onClick.Invoke();
-                Call(panel, "AddSelectedCatalogItem");
-                Check(inv.ContainsItem(id), "F8 can directly grant " + id);
+                Check(rows.GetComponentsInChildren<Button>().Length == 0 && held.GetComponentsInChildren<Button>().Length == 0
+                    && summary.text.Contains("0/109") && summary.text.Contains("0/1"), "F8 has no match for " + query);
             }
             field.text = Retained;
             yield return null;
             Check(rows.GetComponentsInChildren<Button>().Length == 1, "F8 still finds a retained item");
+            Set(panel, "selectedAcquiredItemId", LegacyOnly[0]);
+            Call(panel, "RemoveSelectedAcquiredItem");
+            Check(inv.ContainsItem(LegacyOnly[0]), "stale F8 selection cannot remove hidden ownership");
+            Call(panel, "ClearAllItems");
+            Check(inv.AcquiredItems.Select(item => item.ItemId).SequenceEqual(LegacyOnly),
+                "F8 clear removes active items only");
             Call(panel, "HidePanel");
 
+            Reset(Retained);
+            Check(inv.ItemCount == 1, "normal reset still clears all ownership");
             Check(SaveService.TrySaveActiveRun(out string error), "save an isolated Normal slot " + error);
             string path = Path.Combine(report.saveRoot, "Saves", "normal.json");
             var oldRun = JsonUtility.FromJson<RunSaveData>(File.ReadAllText(path));
+            oldRun.player.items.AddRange(LegacyOnly.Select(id => new SavedItemStateData { itemId = id }));
             oldRun.player.items.AddRange(Removed.Select(id => new SavedItemStateData { itemId = id }));
             oldRun.world.rewards.Add(new WorldRewardSaveData
             {
@@ -172,7 +194,7 @@ namespace NecrocisEditor
         private static void CheckRestoredRun(PlayerController owner)
         {
             Check(inv.AcquiredItems.Select(item => item.ItemId).SequenceEqual(new[] { Retained }.Concat(LegacyOnly)),
-                "legacy load keeps owned F8-only items and skips removed IDs");
+                "legacy load keeps old ownership and skips removed IDs");
             var old = SaveService.FindWorldReward(OldBox);
             var mixed = SaveService.FindWorldReward(MixedBox);
             Check(old != null && old.itemChoices.Count == 0 && mixed != null

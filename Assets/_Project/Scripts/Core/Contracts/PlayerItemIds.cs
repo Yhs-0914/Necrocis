@@ -123,7 +123,7 @@ namespace Necrocis
 
         public static bool IsRemoved(string itemId) => Removed.Contains(itemId);
 
-        // F8 and old inventories can resolve these items, but no new reward may grant them.
+        // Preserve existing ownership on load. These IDs are unavailable in rewards and F8.
         private static readonly HashSet<string> LegacyOnly = new(StringComparer.OrdinalIgnoreCase)
         {
             BloodDroneId, GuardianOrganId, RefluxOrganId, PulseBulletId, BioBarrierId
