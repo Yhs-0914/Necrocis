@@ -145,6 +145,9 @@ namespace NecrocisEditor
             report.width = Screen.width;
             report.height = Screen.height;
             Check(report.inventoryCards == ids.Length && report.rewardCards == rewardIds.Length, "all eligible reward cards and all owned cards checked");
+            Check(report.rewardCardsWithoutIcon.Count == 0 && report.inventoryCardsWithoutIcon.Count == 0,
+                "missing icons on rewards [" + string.Join(", ", report.rewardCardsWithoutIcon) +
+                "] or inventory [" + string.Join(", ", report.inventoryCardsWithoutIcon) + "]");
         }
 
         private static RectTransform[] Cards(PlayerItemInventoryUI ui) => Get<Transform>(ui,"cardContainer")
@@ -169,7 +172,8 @@ namespace NecrocisEditor
                 }
                 else
                 {
-                    Check(icon != null && icon.sprite == entry.Icon, "catalog icon on card " + id);
+                    Check(icon != null && icon.isActiveAndEnabled && icon.sprite == entry.Icon && icon.preserveAspect
+                        && icon.color.a > 0f, "catalog icon on card " + id);
                 }
                 var title = card.Find("Name").GetComponent<Text>();
                 var body = card.Find("Description").GetComponent<Text>();

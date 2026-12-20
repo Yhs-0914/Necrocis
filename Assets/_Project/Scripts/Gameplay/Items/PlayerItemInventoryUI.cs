@@ -410,6 +410,9 @@ namespace Necrocis
             Text description = CreateText("Description", card.transform, 20, FontStyle.Normal, TextAnchor.MiddleCenter);
             SetRect(description.rectTransform, new Vector2(0f, -84f), new Vector2(width - 2 * CardTextInset, 140f));
             description.text = item.CardDescription;
+            // Preserve the authored lines when font metrics round up at a particular canvas scale.
+            while (description.fontSize > 16 && description.preferredWidth > description.rectTransform.rect.width)
+                description.fontSize--;
             description.color = MainTextColor;
 
             if (!offer) return;
