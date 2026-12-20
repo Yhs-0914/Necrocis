@@ -16,6 +16,7 @@ namespace NecrocisEditor
 {
     public static class DescriptionValueChecks
     {
+        private const float ExecutionThreshold = 0.10f;
         private const string HubPath = "Assets/_Project/Scenes/Hub.unity";
         private const string FallbackPath = "Assets/_Project/Art/Generated/FinalBoss/FinalBossPlayerFallback.prefab";
         private const BindingFlags InstanceFields = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
@@ -227,7 +228,7 @@ namespace NecrocisEditor
                 var stats = owner.GetComponent<CharacterStats>() ?? owner.AddComponent<CharacterStats>();
                 statsField.SetValue(enemy, stats);
                 stats.ConfigureBaseStats(new CharacterStatValue(CharacterStatType.MaxHealth, 100));
-                foreach (int health in new[] { 29, 30, 31 })
+                foreach (int health in new[] { 9, 10, 11 })
                 {
                     stats.SetCurrentHealth(health);
                     float normalized = stats.CurrentHealth / stats.MaxHealth;
@@ -235,11 +236,11 @@ namespace NecrocisEditor
                         + " max=" + stats.MaxHealth.ToString("R", CultureInfo.InvariantCulture)
                         + " storedRatio=" + normalized.ToString("R", CultureInfo.InvariantCulture)
                         + " ratioBits=" + BitConverter.ToInt32(BitConverter.GetBytes(normalized), 0).ToString("X8")
-                        + " thresholdBits=" + BitConverter.ToInt32(BitConverter.GetBytes(0.30f), 0).ToString("X8")
-                        + " compareTo=" + normalized.CompareTo(0.30f)
+                        + " thresholdBits=" + BitConverter.ToInt32(BitConverter.GetBytes(ExecutionThreshold), 0).ToString("X8")
+                        + " compareTo=" + normalized.CompareTo(ExecutionThreshold)
                         + " doubleRatio=" + ((double)stats.CurrentHealth / stats.MaxHealth).ToString("R", CultureInfo.InvariantCulture));
-                    bool actual = (bool)below.Invoke(effects, new object[] { enemy, 0.30f });
-                    Check(actual == (health < 30), "execution below30% boundary at HP=" + health, report);
+                    bool actual = (bool)below.Invoke(effects, new object[] { enemy, ExecutionThreshold });
+                    Check(actual == (health < 10), "execution below 10% boundary at HP=" + health, report);
                 }
                 foreach (int health in new[] { 59, 60, 61 })
                 {
@@ -258,13 +259,13 @@ namespace NecrocisEditor
                 foreach (int maximum in new[] { 1600, 1000000 })
                 {
                     stats.ConfigureBaseStats(new CharacterStatValue(CharacterStatType.MaxHealth, maximum));
-                    int thirtyPercent = maximum * 3 / 10;
+                    int tenPercent = maximum / 10;
                     int sixtyPercent = maximum * 6 / 10;
                     foreach (int delta in new[] { -1, 0, 1 })
                     {
-                        stats.SetCurrentHealth(thirtyPercent + delta);
-                        bool actualBelow = (bool)below.Invoke(effects, new object[] { enemy, 0.30f });
-                        Check(actualBelow == (delta < 0), "strict30% max=" + maximum + " deltaHP=" + delta, report);
+                        stats.SetCurrentHealth(tenPercent + delta);
+                        bool actualBelow = (bool)below.Invoke(effects, new object[] { enemy, ExecutionThreshold });
+                        Check(actualBelow == (delta < 0), "strict 10% max=" + maximum + " deltaHP=" + delta, report);
                         stats.SetCurrentHealth(sixtyPercent + delta);
                         bool actualAbove = (bool)above.Invoke(effects, new object[] { enemy, 0.60f });
                         Check(actualAbove == (delta >= 0), "inclusive60% max=" + maximum + " deltaHP=" + delta, report);
@@ -273,9 +274,9 @@ namespace NecrocisEditor
                 Check(!(bool)below.Invoke(effects, new object[] { enemy, float.NaN }), "below query keeps NaN comparison false", report);
                 Check(!(bool)above.Invoke(effects, new object[] { enemy, float.NaN }), "above query keeps NaN comparison false", report);
                 stats.ConfigureBaseStats(new CharacterStatValue(CharacterStatType.MaxHealth, 0));
-                Check(!(bool)below.Invoke(effects, new object[] { enemy, 0.30f }), "below query rejects zero MaxHealth", report);
+                Check(!(bool)below.Invoke(effects, new object[] { enemy, ExecutionThreshold }), "below query rejects zero MaxHealth", report);
                 Check(!(bool)above.Invoke(effects, new object[] { enemy, 0.60f }), "above query rejects zero MaxHealth", report);
-                Check(!(bool)below.Invoke(effects, new object[] { null, 0.30f }), "below query rejects null target", report);
+                Check(!(bool)below.Invoke(effects, new object[] { null, ExecutionThreshold }), "below query rejects null target", report);
                 Check(!(bool)above.Invoke(effects, new object[] { null, 0.60f }), "above query rejects null target", report);
             }
             finally { UnityEngine.Object.DestroyImmediate(owner); }
@@ -286,9 +287,9 @@ namespace NecrocisEditor
             var values = (ItemDescriptionValues)Activator.CreateInstance(typeof(ItemDescriptionValues), true);
             foreach (var pair in new Dictionary<string, float>
             {
-                { "executionInstinctHealthThreshold", 0.30f },
-                { "executionInstinctChance", 0.35f },
-                { "executionInstinctBossDamageMultiplier", 2f }
+                { "executionInstinctHealthThreshold", ExecutionThreshold },
+                { "executionInstinctChance", 0.20f },
+                { "executionInstinctBossDamageMultiplier", 1.5f }
             })
             {
                 var property = typeof(ItemDescriptionValues).GetProperty(pair.Key, InstanceFields);
@@ -298,7 +299,9 @@ namespace NecrocisEditor
             var describe = typeof(ItemDescriptionReadModel).GetMethod("DescribeEffect", BindingFlags.Static | BindingFlags.NonPublic);
             Require(describe != null, "actual Auto description formatter exists");
             string text = (string)describe.Invoke(null, new object[] { PlayerItemIds.ExecutionInstinctId, values });
-            Check(text != null && text.Contains("30% 미만") && !text.Contains("이하"), "Auto description uses the same strict threshold", report);
+            Check(text != null && text.Contains("10% 미만") && !text.Contains("이하"), "Auto description uses the same strict threshold", report);
+            Check(text != null && text.Contains("20% 확률") && text.Contains("50%를 추가"),
+                "Auto description shows the approved proc chance and boss bonus", report);
         }
 
         private static void CheckRejectedManifests(ApprovedField valid, Report report)

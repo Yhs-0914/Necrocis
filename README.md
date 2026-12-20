@@ -81,5 +81,5 @@ node Tools/ItemBaselineChecks/audit.mjs --out "$check_dir/items"
 ```sh
 node Tools/ItemBaselineUnity/run.mjs --editor "$UNITY_EDITOR" \
   --work-dir "$check_dir/project" --output "$check_dir/reports" \
-  --description-map Docs/Items/W4/player-hp-cap-20/description-map.json --repeatable-stats
+  --description-map Docs/Items/W4/description-map-090.json --repeatable-stats
 ```

@@ -54,15 +54,15 @@ node Tools/ItemBaselineUnity/run.mjs \
 
 ## 설명 기준 동기화 검증
 
-현재 설명으로 확정한 필드 목록이 있으면 선택적으로 네 번째 검사를 실행한다. 이 옵션도 값을 수정하지 않고 이미 적용한 값을 확인한다.
+현재 검사는 [090까지의 승인 기준](../../Docs/Items/W4/description-map-090.json)으로 84개 수치와 연결된 설명을 대조한다. 이 목록은 승인된 필드만 다루며 114개 등록 ID 검사는 [별도 기준](../BalanceChecks/expected_item_ids.json)을 사용한다. 과거 단계의 설명표는 당시 결과 재현용으로 유지한다.
 
 ```sh
 node Tools/ItemBaselineUnity/run.mjs \
   --editor /Applications/Unity/Hub/Editor/6000.3.9f1/Unity.app/Contents/MacOS/Unity \
-  --description-map Docs/Items/W0/description-sync-2026-11-16/approved-values.json
+  --description-map Docs/Items/W4/description-map-090.json
 ```
 
-`DescriptionValueChecks`는 승인 필드의 Hub/fallback 실제 로드값, 원래 인게임 설명 보존, 메모리에서 실행한 설명 정규화, 대표 수치 getter를 확인한다. 미승인 값은 별도 보존 목록으로 검사한다. 처형의 30% 미만과 심장 저격의 60% 이상 경계는 최대HP100·1600·1,000,000에서 경계 전/정확한 경계/경계 후를 구분하며, null·최대HP0·NaN 비교도 확인한다. 조회 과정에서 씬·프리팹 파일을 저장하지 않았는지 해시로 검사한다.
+`DescriptionValueChecks`는 승인 필드의 Hub/fallback 실제 로드값, 원래 인게임 설명 보존, 메모리에서 실행한 설명 정규화, 대표 수치 getter를 확인한다. 미승인 값은 별도 보존 목록으로 검사한다. 처형의 10% 미만과 심장 저격의 60% 이상 경계는 최대HP100·1600·1,000,000에서 경계 전/정확한 경계/경계 후를 구분하며, null·최대HP0·NaN 비교도 확인한다. 조회 과정에서 씬·프리팹 파일을 저장하지 않았는지 해시로 검사한다.
 
 출력은 `description-checks.json`이다. 승인 값 검사가 PASS여도 미승인 숫자 차이 또는 낮은 수준의 엔진 Error로그가 있으면 전체 실행 요약은 REVIEW_REQUIRED를 유지한다. 설명을 고쳐 실패를 숨기거나 코드 기본값을 자동 승인하지 않는다.
 
@@ -71,7 +71,7 @@ node Tools/ItemBaselineUnity/run.mjs \
 ```sh
 node Tools/ItemBaselineUnity/run.mjs \
   --editor /Applications/Unity/Hub/Editor/6000.3.9f1/Unity.app/Contents/MacOS/Unity \
-  --description-map Docs/Items/W0/description-sync-2026-11-16/approved-values.json \
+  --description-map Docs/Items/W4/description-map-090.json \
   --repeatable-stats
 ```
 
@@ -133,7 +133,7 @@ W2 시점의 회귀 카탈로그는 70종(기존 68 + 신규 007·009)이었다.
 - `NecrocisEditor.SplitCombatChecks.Run -splitCombatReport /path/to/new-results/split-combat.json`: 실제 풀의 추가 탄, 관통/왕복/광선 조합, 피해 기준, 재분열·적중 효과 차단, 공허 보존, 재진입·재발사·예약·풀 포화.
 - `NecrocisEditor.SplitPoolCapacityChecks.Run -splitPoolReport /path/to/new-results/split-pool.json`: 격리 Edit Mode에서 실제 Hub 풀의 원탄4+추가8 용량 검사. 초기 API가 없는 코드에서도 같은 fixture가 부족 용량을 보여 준다. 실제 분열 생성은 위 전투 검사에서 별도로 확인한다.
 
-분열 설명을 명확히 했으므로 설명 검증에는 `Docs/Items/W3/split-013-015/description-map.json`을 사용한다. 원본 W0의59개 숫자는 그대로이며 014의 승인된 문구만 갱신한 사본이다. 원본을 덮어쓰지 않는다.
+분열 단계의 과거 설명 검증은 `Docs/Items/W3/split-013-015/description-map.json`을 사용했다. 원본 W0의59개 숫자는 그대로이며 014의 승인된 문구만 갱신한 사본이다. 원본을 덮어쓰지 않는다.
 
 예약 관측 fixture는 생성 직후 부모 표적 재접촉으로 탄이 사라지는 것을 막으려고 표적 콜라이더를 잠시 제어한다. 게임에는 이 제외 정책을 추가하지 않았다. 풀 검사는 원자적 쌍 예약이 아니라 필요한 비활성 용량과 포화 시 대여 확장을 확인한다. [분열 결과](../../Docs/Items/W3/split-013-015/RESULTS.md)에 원본 부족 용량 실패와 최종 검증을 보관했다.
 
