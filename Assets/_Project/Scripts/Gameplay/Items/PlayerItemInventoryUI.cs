@@ -275,8 +275,9 @@ namespace Necrocis
                 new Color(0.32f, 0.085f, 0.12f, 0.96f));
             closeButton.onClick.AddListener(() => { if (inputScope?.CanInteract == true) SetOpen(false); });
 
+            const float viewportWidth = 1190f;
             GameObject scrollObject = CreateUiObject("ItemScroll", panel.transform);
-            SetRect(scrollObject.GetComponent<RectTransform>(), new Vector2(0f, -22f), new Vector2(1190f, 520f));
+            SetRect(scrollObject.GetComponent<RectTransform>(), new Vector2(0f, -22f), new Vector2(viewportWidth, 520f));
             itemScroll = scrollObject.AddComponent<ScrollRect>();
             itemScroll.horizontal = true;
             itemScroll.vertical = false;
@@ -302,6 +303,8 @@ namespace Necrocis
             layout.childControlHeight = false;
             layout.childForceExpandWidth = false;
             layout.childForceExpandHeight = false;
+            // Give short rows room to center while longer inventories grow from the left.
+            cards.AddComponent<LayoutElement>().minWidth = viewportWidth;
             cards.AddComponent<ContentSizeFitter>().horizontalFit = ContentSizeFitter.FitMode.PreferredSize;
             cardContainer = cards.transform;
 

@@ -389,7 +389,7 @@ namespace Necrocis
                 }
 
                 bool selected = string.Equals(selectedCatalogItemId, entry.ItemId, StringComparison.OrdinalIgnoreCase);
-                CreateItemRow(catalogContent, label, selected, () =>
+                CreateItemRow(catalogContent, entry.Icon, label, selected, () =>
                 {
                     selectedCatalogItemId = entry.ItemId;
                     detailText.text = $"선택: {entry.DisplayName} ({entry.ItemId})";
@@ -411,7 +411,7 @@ namespace Necrocis
                 acquiredMatches++;
                 string label = $"{acquiredTotal}. {item.DisplayName} ({item.ItemId})";
                 bool selected = string.Equals(selectedAcquiredItemId, item.ItemId, StringComparison.OrdinalIgnoreCase);
-                CreateItemRow(acquiredContent, label, selected, () =>
+                CreateItemRow(acquiredContent, item.Icon, label, selected, () =>
                 {
                     selectedAcquiredItemId = item.ItemId;
                     detailText.text = $"삭제 대상: {item.DisplayName} ({item.ItemId})";
@@ -615,7 +615,7 @@ namespace Necrocis
             }
         }
 
-        private void CreateItemRow(Transform parent, string label, bool selected, Action onClick)
+        private void CreateItemRow(Transform parent, Sprite icon, string label, bool selected, Action onClick)
         {
             GameObject row = CreateUiObject("Row", parent);
             RectTransform rowRect = row.GetComponent<RectTransform>();
@@ -629,14 +629,33 @@ namespace Necrocis
             Button button = row.AddComponent<Button>();
             button.onClick.AddListener(() => { if (inputScope?.CanInteract == true) onClick?.Invoke(); });
 
+            const float padding = 10f;
+            const float iconSize = 48f;
+            float textLeft = padding;
+            if (icon != null)
+            {
+                Image image = CreateUiObject("Icon", row.transform).AddComponent<Image>();
+                image.sprite = icon;
+                image.preserveAspect = true;
+                image.raycastTarget = false;
+                RectTransform iconRect = image.rectTransform;
+                iconRect.anchorMin = iconRect.anchorMax = new Vector2(0f, 0.5f);
+                iconRect.sizeDelta = new Vector2(iconSize, iconSize);
+                iconRect.anchoredPosition = new Vector2(padding + iconSize * 0.5f, 0f);
+                textLeft += iconSize + padding;
+            }
+
             Text rowText = CreateLabel("Text", row.transform, Vector2.zero, new Vector2(0f, 0f), 22, TextAnchor.MiddleLeft);
             rowText.text = label;
+            rowText.resizeTextForBestFit = true;
+            rowText.resizeTextMinSize = 16;
+            rowText.resizeTextMaxSize = rowText.fontSize;
             rowText.color = new Color(0.95f, 0.95f, 0.95f, 1f);
             RectTransform textRect = rowText.rectTransform;
             textRect.anchorMin = Vector2.zero;
             textRect.anchorMax = Vector2.one;
-            textRect.offsetMin = new Vector2(10f, 0f);
-            textRect.offsetMax = new Vector2(-10f, 0f);
+            textRect.offsetMin = new Vector2(textLeft, 0f);
+            textRect.offsetMax = new Vector2(-padding, 0f);
         }
 
         private void CreateActionButton(

@@ -158,6 +158,11 @@ namespace NecrocisEditor
             CheckPrompts(ui);
             var cards = Cards(ui);
             Check(cards.Length == ids.Length, "all visible card slots populated");
+            var viewport = Get<ScrollRect>(ui, "itemScroll").viewport;
+            float left = viewport.InverseTransformPoint(cards[0].TransformPoint(cards[0].rect.min)).x;
+            float right = viewport.InverseTransformPoint(cards.Last().TransformPoint(cards.Last().rect.max)).x;
+            Check(Mathf.Abs((left + right) * 0.5f - viewport.rect.center.x) < 0.5f,
+                $"centered {(offer ? "reward" : "inventory")} row of {cards.Length} cards");
             for (int i = 0; i < ids.Length; i++)
             {
                 string id = ids[i];
