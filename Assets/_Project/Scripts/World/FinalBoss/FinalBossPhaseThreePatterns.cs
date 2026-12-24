@@ -89,7 +89,7 @@ namespace Necrocis
             return new WaitForSeconds(seconds);
         }
 
-        private Vector3 PlayerPosition => PlayerController.Instance != null ? PlayerController.Instance.transform.position : Position;
+        private Vector3 PlayerPosition => PlayerController.Instance != null ? PlayerController.Instance.GroundHitPoint : Position;
         private static Vector3 Flat(Vector3 value) { value.y = 0f; return value; }
         private Vector3 DirectionToPlayer() => Flat(PlayerPosition - Position).sqrMagnitude > .001f
             ? Flat(PlayerPosition - Position).normalized : Vector3.back;
@@ -139,7 +139,7 @@ namespace Necrocis
                 return;
             }
 
-            Vector3 playerPosition = player.transform.position;
+            Vector3 playerPosition = player.GroundHitPoint;
             bool inDanger = false;
             foreach (FinalBossTelegraph warning in playerDangerWarnings)
             {
@@ -237,13 +237,13 @@ namespace Necrocis
                 FullWidth = fullWidth;
             }
 
-            public bool ContainsTraversedPoint(Vector3 point, Vector3 before, Vector3 after)
+            public bool ContainsTraversedPoint(FinalBossPhaseThreeController boss, Vector3 point, Vector3 before, Vector3 after)
             {
                 float start = Mathf.Max(0f, Vector3.Dot(before - Origin, Direction));
                 float end = Mathf.Min(MaxLength, Vector3.Dot(after - Origin, Direction));
                 // Preserve the inclusive lateral edge after subtracting world-space positions.
                 const float lateralRoundingTolerance = .00001f;
-                return InLane(point, Origin, Direction, start, end, FullWidth * .5f + lateralRoundingTolerance);
+                return boss.InLane(point, Origin, Direction, start, end, FullWidth * .5f + lateralRoundingTolerance);
             }
         }
 
@@ -282,7 +282,7 @@ namespace Necrocis
                 }
 
                 PlayerController player = PlayerController.Instance;
-                if (!hit && player != null && lane.ContainsTraversedPoint(player.transform.position, before, Position))
+                if (!hit && player != null && lane.ContainsTraversedPoint(this, player.GroundHitPoint, before, Position))
                 {
                     hit = true;
                     player.TakeDamage(FinalBossArena.CreateDamage(arena.Balance.phaseThree.dashDamage, "phase3/dash"));
@@ -323,7 +323,7 @@ namespace Necrocis
                 float length = Mathf.Lerp(1.4f, 9f, 1f - Mathf.Pow(1f - Mathf.Clamp01(t / .22f), 3f));
                 PoseTentacle(claw, origin, direction, length, 2.1f, .3f, 1f);
                 PlayerController player = PlayerController.Instance;
-                if (!attempted && player != null && InLane(player.transform.position, origin, direction, length, 1.2f))
+                if (!attempted && player != null && InLane(player.GroundHitPoint, origin, direction, length, 1.2f))
                 {
                     attempted = true;
                     if (player.BeginBossDisplacement())
@@ -438,7 +438,7 @@ namespace Necrocis
                 PoseTentacle(sweep, origin, dir, 7.5f, 1.8f, -1.1f, 1f);
                 wake.SetSweep(-360f * t / .85f, 70f);
                 PlayerController player = PlayerController.Instance;
-                if (!hit && player != null && InLane(player.transform.position, origin, dir, 7.5f, .9f))
+                if (!hit && player != null && InLane(player.GroundHitPoint, origin, dir, 7.5f, .9f))
                 { player.TakeDamage(FinalBossArena.CreateDamage(arena.Balance.phaseThree.tentacleDamage, "phase3/tentacle-swing")); hit = true; }
                 yield return null;
             }
@@ -476,7 +476,7 @@ namespace Necrocis
                 PoseTentacle(sprite, origin, direction, reach, width, (1f - extension) * 1.6f,
                     extension, Mathf.Min(1f, (.62f - t) * 8f));
                 PlayerController player = PlayerController.Instance;
-                if (!hit && t < .28f && player != null && InLane(player.transform.position, origin, direction, reach, width * .5f))
+                if (!hit && t < .28f && player != null && InLane(player.GroundHitPoint, origin, direction, reach, width * .5f))
                 { player.TakeDamage(FinalBossArena.CreateDamage(arena.Balance.phaseThree.tentacleDamage, "phase3/tentacle-thrust")); hit = true; }
                 yield return null;
             }
@@ -503,7 +503,7 @@ namespace Necrocis
                     Vector3 direction = Quaternion.AngleAxis(i / 2 * 60f + (i % 2 == 0 ? -10f : 10f) + wave * 6f,
                         Vector3.up) * Vector3.forward;
                     FinalBossHomingProjectile.Launch(EffectRoot, ports[i / 2].transform.position,
-                        direction, 1f, 5.2f, 48f, 4.5f, "FinalBoss/PhaseThree/HomingNeuralCell", "phase3/homing-swarm");
+                        direction, 1f, 5.2f, 48f, 4.5f, "FinalBoss/PhaseThree/HomingNeuralCell", "phase3/homing-swarm", this);
                 }
                 AudioManager.Instance?.PlaySFX("LiverBloodThrow", .5f);
                 yield return new WaitForSeconds(.65f);
@@ -546,34 +546,10 @@ namespace Necrocis
             yield return new WaitForSeconds(1.8f);
         }
 
-        // Use the same screen point the player sees at the bottom of the billboard.
-        private static Vector3 FallingCellFoot(PlayerController player, float floorY)
-        {
-            Vector3 ground = player.transform.position;
-            ground.y = floorY;
-            SpriteRenderer art = player.AuthoredSpriteRenderer;
-            Camera camera = DontStarveCamera.GetActiveCamera();
-            if (art == null || art.sprite == null || !art.enabled || camera == null) return ground;
-
-            Bounds bounds = art.localBounds;
-            Vector3 localFoot = bounds.center;
-            localFoot.y = bounds.min.y;
-            Vector3 screenFoot = camera.WorldToScreenPoint(art.transform.TransformPoint(localFoot));
-            Ray ray = camera.ScreenPointToRay(screenFoot);
-            Plane floor = new Plane(Vector3.up, ground);
-            return floor.Raycast(ray, out float distance) ? ray.GetPoint(distance) : ground;
-        }
         private IEnumerator FallingCell(Vector3 point, float radius, float windup, bool bomb)
         {
             const float fallDuration = .4f;
             point = Floor(point);
-            PlayerController target = PlayerController.Instance;
-            if (target != null)
-            {
-                Vector3 logicalFoot = target.transform.position;
-                logicalFoot.y = point.y;
-                point += FallingCellFoot(target, point.y) - logicalFoot;
-            }
             var warning = FinalBossTelegraph.CreateCircle(EffectRoot, point, radius, windup + fallDuration, WarningColor);
             warning.UseNeuralStyle(windup + fallDuration, keepUntilDismissed: true);
             yield return new WaitForSeconds(windup);
@@ -596,7 +572,10 @@ namespace Necrocis
             }
             if (sprite != null) Destroy(sprite.gameObject);
             PlayerController player = PlayerController.Instance;
-            bool hit = player != null && warning.ContainsGroundPoint(FallingCellFoot(player, point.y));
+            bool hit = player != null && warning.ContainsGroundPoint(player.GroundHitPoint);
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            if (ShowHitTests) DrawTestImpact(warning.transform);
+#endif
             warning.Dismiss();
             if (hit)
             {
@@ -661,11 +640,14 @@ namespace Necrocis
             Destroy(go);
         }
 
-        private static bool InLane(Vector3 point, Vector3 origin, Vector3 direction, float length, float halfWidth)
+        private bool InLane(Vector3 point, Vector3 origin, Vector3 direction, float length, float halfWidth)
             => InLane(point, origin, direction, 0f, length, halfWidth);
 
-        private static bool InLane(Vector3 point, Vector3 origin, Vector3 direction, float start, float end, float halfWidth)
+        private bool InLane(Vector3 point, Vector3 origin, Vector3 direction, float start, float end, float halfWidth)
         {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            if (ShowHitTests) DrawTestLane(origin, direction, start, end, halfWidth);
+#endif
             Vector3 delta = Flat(point - origin);
             float along = Vector3.Dot(delta, direction);
             return along >= start && along <= end && (delta - direction * along).magnitude <= halfWidth;
@@ -721,8 +703,9 @@ namespace Necrocis
                 Owner?.SetMobilePattern(patternLabel, TimerHint(), 1.2f);
             }
             PlayerController player = PlayerController.Instance;
+            Vector3 hitPoint = player != null ? player.GroundHitPoint : default;
             if (player != null && Time.time >= nextBoundaryHit
-                && (TimeRemaining <= 0f || !safeArea.Contains(new Vector2(player.transform.position.x, player.transform.position.z))))
+                && (TimeRemaining <= 0f || !safeArea.Contains(new Vector2(hitPoint.x, hitPoint.z))))
             { nextBoundaryHit = Time.time + 1f; player.TakeDamage(FinalBossArena.CreateDamage(TimeRemaining <= 0f ? arena.Balance.phaseThree.overtimeDamage : arena.Balance.phaseThree.boundaryDamage, TimeRemaining <= 0f ? "phase3/overtime" : "phase3/boundary")); }
             // The shrinking edge may overtake the boss too; gently move it into the playable interior.
             Vector3 target = Position;

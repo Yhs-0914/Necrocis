@@ -30,6 +30,7 @@ namespace Necrocis
         private Text summaryText;
         private Text detailText;
         private Text statusText;
+        private Text hitTestLabel;
         private InputField searchField;
         private string searchQuery = string.Empty;
         private Font panelFont;
@@ -102,6 +103,7 @@ namespace Necrocis
                 || !InputManager.Instance.Contexts.CanOpenAuxiliary) return;
             EnsureUi();
             canvasObject.SetActive(true);
+            RefreshHitTestLabel();
             inputScope = new ModalInputScope(this, canvasObject, false, HidePanel);
             RefreshLists();
             UpdateStatus($"{toggleKey}: 테스트 패널 열기/닫기");
@@ -180,12 +182,17 @@ namespace Necrocis
             CreateActionButton("RemoveButton", panelObject.transform, new Vector2(210f, -365f), new Vector2(260f, 68f), "선택 아이템 삭제", RemoveSelectedAcquiredItem, new Color(0.5f, 0.18f, 0.18f, 1f));
             CreateActionButton("ClearButton", panelObject.transform, new Vector2(500f, -365f), new Vector2(220f, 68f), "전체 삭제", ClearAllItems, new Color(0.41f, 0.14f, 0.14f, 1f));
             CreateActionButton("LevelUpButton", panelObject.transform, new Vector2(760f, -365f), new Vector2(240f, 68f), "레벨업 +1", AddTestLevel, new Color(0.24f, 0.35f, 0.57f, 1f));
-            CreateActionButton("AddGoldButton", panelObject.transform, new Vector2(-530f, -445f), new Vector2(340f, 58f), "골드 +100", AddTestGold, new Color(0.5f, 0.35f, 0.1f, 1f));
+            CreateActionButton("AddGoldButton", panelObject.transform, new Vector2(-789f, -445f), new Vector2(182f, 58f), "골드 +100", AddTestGold, new Color(0.5f, 0.35f, 0.1f, 1f));
+            hitTestLabel = CreateActionButton("PhaseThreeHitTests", panelObject.transform,
+                new Vector2(-531f, -445f), new Vector2(310f, 58f), "", ToggleHitTests, new Color(.52f, .16f, .29f, 1f));
+            hitTestLabel.resizeTextForBestFit = true;
+            hitTestLabel.resizeTextMinSize = 16;
+            hitTestLabel.resizeTextMaxSize = 24;
             CreateActionButton("HealButton", panelObject.transform, new Vector2(0f, -445f), new Vector2(340f, 58f), "플레이어 체력 전체 회복", RestorePlayerHealth, new Color(0.12f, 0.48f, 0.4f, 1f));
 
             CreateActionButton("CompleteBiomeBossesButton", panelObject.transform, new Vector2(520f, -445f), new Vector2(620f, 58f), "4개 맵 보스 처치 완료 (저장 반영)", CompleteBiomeBosses, new Color(0.38f, 0.24f, 0.53f, 1f));
 
-            CreateActionButton("SpawnTrainingEnemyButton", panelObject.transform, new Vector2(-265f, -445f), new Vector2(174f, 58f), "무한 잡몹 소환", SpawnTrainingEnemy, new Color(0.17f, 0.4f, 0.5f, 1f));
+            CreateActionButton("SpawnTrainingEnemyButton", panelObject.transform, new Vector2(-273f, -445f), new Vector2(182f, 58f), "무한 잡몹 소환", SpawnTrainingEnemy, new Color(0.17f, 0.4f, 0.5f, 1f));
 
             statusText = CreateLabel("Status", panelObject.transform, new Vector2(0f, -500f), new Vector2(1740f, 46f), 24, TextAnchor.MiddleCenter);
             statusText.color = new Color(0.97f, 0.83f, 0.35f, 1f);
@@ -712,7 +719,21 @@ namespace Necrocis
             textRect.offsetMax = new Vector2(-10f, 0f);
         }
 
-        private void CreateActionButton(
+        private void ToggleHitTests()
+        {
+            FinalBossPhaseThreeController.ShowHitTests = !FinalBossPhaseThreeController.ShowHitTests;
+            RefreshHitTestLabel();
+            UpdateStatus(FinalBossPhaseThreeController.ShowHitTests
+                ? "하늘색 십자: 피격점   빨강: 공격 판정   노랑: 착지 기록   초록: 안전 구역"
+                : "최종보스 3페이즈 판정 표시를 껐습니다.");
+        }
+
+        private void RefreshHitTestLabel()
+        {
+            hitTestLabel.text = "최종보스 3페이즈 판정 " + (FinalBossPhaseThreeController.ShowHitTests ? "ON" : "OFF");
+        }
+
+        private Text CreateActionButton(
             string name,
             Transform parent,
             Vector2 anchoredPosition,
@@ -740,6 +761,7 @@ namespace Necrocis
             textRect.anchorMax = Vector2.one;
             textRect.offsetMin = Vector2.zero;
             textRect.offsetMax = Vector2.zero;
+            return text;
         }
 
         private Text CreateLabel(

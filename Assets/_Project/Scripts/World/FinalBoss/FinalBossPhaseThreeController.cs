@@ -315,6 +315,9 @@ namespace Necrocis
         {
             if (!IsActive || bossVisual == null) return;
             UpdatePlayerDangerCue();
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            RefreshHitTests();
+#endif
             if (appearanceApplied) UpdateSpriteAnimation();
             if (appearanceApplied)
             {
@@ -388,6 +391,9 @@ namespace Necrocis
 
         public void StopMovement()
         {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            testLines.Clear();
+#endif
             ReleaseGrab();
             playerDangerWarnings.Clear();
             GetComponent<FinalBossPhaseTwoController>()?.SetMobileReflection(false);

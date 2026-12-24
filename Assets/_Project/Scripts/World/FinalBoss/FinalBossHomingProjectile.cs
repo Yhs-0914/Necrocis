@@ -10,6 +10,8 @@ namespace Necrocis
         private static int activeCount;
 
         private Vector3 direction;
+        private const float HitRadius = .62f;
+        private FinalBossPhaseThreeController phaseThree;
         private float damage;
         private HealthEffectSource damageSource;
         private float speed;
@@ -33,7 +35,8 @@ namespace Necrocis
             float turnRate,
             float duration,
             string spriteResource = null,
-            string effectId = "homing-cell")
+            string effectId = "homing-cell",
+            FinalBossPhaseThreeController phaseThree = null)
         {
             GameObject go = new GameObject("FinalBoss_HomingCell");
             go.transform.SetParent(parent, true);
@@ -61,8 +64,9 @@ namespace Necrocis
             projectile.visual = renderer;
             projectile.flightColor = renderer.color;
             projectile.baseScale = go.transform.localScale;
+            projectile.phaseThree = phaseThree;
             projectile.previousPlayerPosition = PlayerController.Instance != null
-                ? PlayerController.Instance.transform.position : position;
+                ? projectile.TargetPoint(PlayerController.Instance) : position;
             if (!string.IsNullOrEmpty(spriteResource))
             {
                 projectile.flightColor = Color.white;
@@ -119,6 +123,9 @@ namespace Necrocis
             activeCount = Mathf.Max(0, activeCount - 1);
         }
 
+        private Vector3 TargetPoint(PlayerController player) =>
+            phaseThree != null ? player.GroundHitPoint : player.transform.position;
+
         private void Update()
         {
             if (Time.deltaTime <= 0f) return;
@@ -130,7 +137,8 @@ namespace Necrocis
                 return;
             }
 
-            Vector3 toPlayer = player.transform.position - transform.position;
+            Vector3 playerPosition = TargetPoint(player);
+            Vector3 toPlayer = playerPosition - transform.position;
             toPlayer.y = 0f;
             // Commit to a heading after the tracking window so a successful dodge stays successful.
             if (turnSpeed > 0f && elapsed >= .2f && elapsed < 2.2f && toPlayer.sqrMagnitude > .0001f)
@@ -160,7 +168,6 @@ namespace Necrocis
                 transform.rotation = camera.transform.rotation * Quaternion.Euler(0f, 0f, angle);
             }
 
-            Vector3 playerPosition = player.transform.position;
             // Ignore scene-spawn teleports; ordinary motion uses a swept relative segment.
             if ((playerPosition - previousPlayerPosition).sqrMagnitude > 100f)
                 previousPlayerPosition = playerPosition;
@@ -168,8 +175,12 @@ namespace Necrocis
             Vector3 relativeEnd = transform.position - playerPosition;
             previousPlayerPosition = playerPosition;
             // The dissipating tail is visual only, so a nearly invisible cell cannot hurt the player.
-            if (elapsed >= lifeTime - .45f
-                || RelativeSegmentDistanceSquared(relativeStart, relativeEnd) > .62f * .62f) return;
+            if (elapsed >= lifeTime - .45f) return;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            if (phaseThree != null && FinalBossPhaseThreeController.ShowHitTests)
+                phaseThree.DrawTestProjectile(playerPosition + relativeStart, transform.position, HitRadius);
+#endif
+            if (RelativeSegmentDistanceSquared(relativeStart, relativeEnd) > HitRadius * HitRadius) return;
 
             player.TakeDamage(FinalBossArena.CreateDamage(damage, damageSource));
             Destroy(gameObject);
