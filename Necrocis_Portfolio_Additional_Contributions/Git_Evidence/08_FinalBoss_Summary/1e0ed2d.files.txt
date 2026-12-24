@@ -1,0 +1,50 @@
+1e0ed2d22e786a31ce7a1ebaa21c6c3a5e8e9582
+2026-09-29
+HOON3771
+FinalBoss_Map, BossPage_1st
+
+M	Assets/_Project/Art/Generated/FinalBoss/FinalBossBiomeConfig.asset
+A	Assets/_Project/Art/Generated/FinalBoss/PillarStates_v2.png
+A	Assets/_Project/Art/Generated/FinalBoss/PillarStates_v2.png.meta
+A	Assets/_Project/Art/Generated/FinalBoss/PillarStates_v2_prompt.md
+A	Assets/_Project/Art/Generated/FinalBoss/PillarStates_v2_prompt.md.meta
+M	Assets/_Project/Docs/FinalBossArena.md
+A	Assets/_Project/Editor/FinalBossPillarAssetImporter.cs
+A	Assets/_Project/Editor/FinalBossPillarAssetImporter.cs.meta
+M	Assets/_Project/Editor/FinalBossSceneBuilder.cs
+M	Assets/_Project/Editor/FinalBossSmokeRunner.cs
+A	Assets/_Project/Resources/FinalBoss.meta
+A	Assets/_Project/Resources/FinalBoss/Pillars.meta
+A	Assets/_Project/Resources/FinalBoss/Pillars/Pillar_Intestine_Broken.png
+A	Assets/_Project/Resources/FinalBoss/Pillars/Pillar_Intestine_Broken.png.meta
+A	Assets/_Project/Resources/FinalBoss/Pillars/Pillar_Intestine_Intact.png
+A	Assets/_Project/Resources/FinalBoss/Pillars/Pillar_Intestine_Intact.png.meta
+A	Assets/_Project/Resources/FinalBoss/Pillars/Pillar_Liver_Broken.png
+A	Assets/_Project/Resources/FinalBoss/Pillars/Pillar_Liver_Broken.png.meta
+A	Assets/_Project/Resources/FinalBoss/Pillars/Pillar_Liver_Intact.png
+A	Assets/_Project/Resources/FinalBoss/Pillars/Pillar_Liver_Intact.png.meta
+A	Assets/_Project/Resources/FinalBoss/Pillars/Pillar_Lung_Broken.png
+A	Assets/_Project/Resources/FinalBoss/Pillars/Pillar_Lung_Broken.png.meta
+A	Assets/_Project/Resources/FinalBoss/Pillars/Pillar_Lung_Intact.png
+A	Assets/_Project/Resources/FinalBoss/Pillars/Pillar_Lung_Intact.png.meta
+A	Assets/_Project/Resources/FinalBoss/Pillars/Pillar_Stomach_Broken.png
+A	Assets/_Project/Resources/FinalBoss/Pillars/Pillar_Stomach_Broken.png.meta
+A	Assets/_Project/Resources/FinalBoss/Pillars/Pillar_Stomach_Intact.png
+A	Assets/_Project/Resources/FinalBoss/Pillars/Pillar_Stomach_Intact.png.meta
+M	Assets/_Project/Scripts/ProceduralMap/MapGenerator.cs
+M	Assets/_Project/Scripts/World/Biomes/Configs/BiomeConfig.cs
+M	Assets/_Project/Scripts/World/FinalBoss/FinalBossArena.cs
+A	Assets/_Project/Scripts/World/FinalBoss/FinalBossPhaseOneController.cs
+A	Assets/_Project/Scripts/World/FinalBoss/FinalBossPhaseOneController.cs.meta
+A	Assets/_Project/Scripts/World/FinalBoss/FinalBossPillar.cs
+A	Assets/_Project/Scripts/World/FinalBoss/FinalBossPillar.cs.meta
+A	Assets/_Project/Scripts/World/FinalBoss/FinalBossWorldHealthBar.cs
+A	Assets/_Project/Scripts/World/FinalBoss/FinalBossWorldHealthBar.cs.meta
+A	Exports/FinalBossConcepts/2026-09-28/TilemapImplementation/arena-overview-pillar-broken.png
+M	Exports/FinalBossConcepts/2026-09-28/TilemapImplementation/arena-overview.png
+M	Exports/FinalBossConcepts/2026-09-28/TilemapImplementation/gameplay-center.png
+M	Exports/FinalBossConcepts/2026-09-28/TilemapImplementation/gameplay-entry.png
+A	Exports/FinalBossConcepts/2026-09-28/TilemapImplementation/gameplay-phase-one-visible-boss.png
+A	Exports/FinalBossConcepts/2026-09-28/TilemapImplementation/gameplay-phase-two-unlocked.png
+M	Exports/FinalBossConcepts/2026-09-28/TilemapImplementation/gameplay-wall-collision.png
+M	Exports/FinalBossConcepts/2026-09-28/TilemapImplementation/smoke-result.txt

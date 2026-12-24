@@ -1,0 +1,507 @@
+## Assets/_Project/Scripts/Gameplay/Player/Combat/PlayerAttack.cs
+
+dacc99f 2026-12-11 HOON3771 Move debug level-up to dev item panel
+551167d 2026-12-11 HOON3771 Add capacity-aware projectile rentals
+a903a48 2026-11-25 HOON3771 Map_Update + Item_Update
+f200912 2026-11-11 HOON3771 Merge remote-tracking branch 'origin/main' into songhoon_test
+3d16e4b 2026-11-11 HOON3771 Rebalance items and campaign progression
+01c92f5 2026-11-01 HOON3771 Balance Update
+9210298 2026-10-19 kjh4845 game maintenance, dependency seperate
+2a6857f 2026-10-11 kjh4845 Merge main and integrate monster definitions with separate final boss balance
+
+## Assets/_Project/Scripts/Gameplay/Player/Combat/Projectile.cs
+
+dacc99f 2026-12-11 HOON3771 Move debug level-up to dev item panel
+551167d 2026-12-11 HOON3771 Add capacity-aware projectile rentals
+a903a48 2026-11-25 HOON3771 Map_Update + Item_Update
+ceb8f33 2026-11-18 HOON3771 update
+f200912 2026-11-11 HOON3771 Merge remote-tracking branch 'origin/main' into songhoon_test
+01c92f5 2026-11-01 HOON3771 Balance Update
+9210298 2026-10-19 kjh4845 game maintenance, dependency seperate
+954a885 2026-10-05 kjh4845 elite monster verify
+
+## Assets/_Project/Scripts/Gameplay/Player/Skills/Execution/ArcherSkillExecution.cs
+
+92102984 2026-10-19 kjh4845 game maintenance, dependency seperate
+954a8857 2026-10-05 kjh4845 elite monster verify
+e36f4167 2026-08-23 HOON3771 Balance,spawner, Player Skill updates
+15db3a24 2026-05-13 kjh4845 system integrate, optimize, refactoring, folder organize
+
+## Assets/_Project/Scripts/Gameplay/Player/Skills/Execution/MageSkillExecution.cs
+
+92102984 2026-10-19 kjh4845 game maintenance, dependency seperate
+954a8857 2026-10-05 kjh4845 elite monster verify
+e36f4167 2026-08-23 HOON3771 Balance,spawner, Player Skill updates
+15db3a24 2026-05-13 kjh4845 system integrate, optimize, refactoring, folder organize
+
+## Assets/_Project/Scripts/Gameplay/Player/Skills/Execution/WarriorSkillExecution.cs
+
+92102984 2026-10-19 kjh4845 game maintenance, dependency seperate
+2a6857f6 2026-10-11 kjh4845 Merge main and integrate monster definitions with separate final boss balance
+954a8857 2026-10-05 kjh4845 elite monster verify
+fd32e545 2026-10-04 HOON3771 FinalBoss
+e36f4167 2026-08-23 HOON3771 Balance,spawner, Player Skill updates
+52b9f245 2026-06-07 kjh4845 Integrate gameplay fixes and performance optimizations
+7394aac0 2026-06-07 hamsikKKKKK 오디오 시스템 및 기본 플레이어 개선
+15db3a24 2026-05-13 kjh4845 system integrate, optimize, refactoring, folder organize
+
+## Assets/_Project/Scripts/Gameplay/Player/Skills/PlayerClassSkillController.cs
+
+f2009126 2026-11-11 HOON3771 Merge remote-tracking branch 'origin/main' into songhoon_test
+01c92f54 2026-11-01 HOON3771 Balance Update
+92102984 2026-10-19 kjh4845 game maintenance, dependency seperate
+fd32e545 2026-10-04 HOON3771 FinalBoss
+e36f4167 2026-08-23 HOON3771 Balance,spawner, Player Skill updates
+58a50a76 2026-08-01 HOON3771 vfx
+d1bf8ece 2026-07-17 hamsikKKKKK sound
+b952a974 2026-07-16 hamsikKKKKK sound
+
+## Assets/_Project/Scripts/Gameplay/Player/Skills/Runtime/SkillTargeting.cs
+
+92102984 2026-10-19 kjh4845 game maintenance, dependency seperate
+954a8857 2026-10-05 kjh4845 elite monster verify
+e36f4167 2026-08-23 HOON3771 Balance,spawner, Player Skill updates
+15db3a24 2026-05-13 kjh4845 system integrate, optimize, refactoring, folder organize
+
+## Assets/_Project/Scripts/Gameplay/Player/Skills/SkillProjectile.cs
+
+92102984 2026-10-19 kjh4845 game maintenance, dependency seperate
+954a8857 2026-10-05 kjh4845 elite monster verify
+e36f4167 2026-08-23 HOON3771 Balance,spawner, Player Skill updates
+371fddeb 2026-06-05 kjh4845 boss create
+15db3a24 2026-05-13 kjh4845 system integrate, optimize, refactoring, folder organize
+
+## Assets/_Project/Scripts/Gameplay/Player/Progression/LevelUpChoiceService.cs
+
+f2009126 2026-11-11 HOON3771 Merge remote-tracking branch 'origin/main' into songhoon_test
+92102984 2026-10-19 kjh4845 game maintenance, dependency seperate
+
+## Assets/_Project/Scripts/Gameplay/Player/Progression/LevelUpManager.cs
+
+dacc99f 2026-12-11 HOON3771 Move debug level-up to dev item panel
+f200912 2026-11-11 HOON3771 Merge remote-tracking branch 'origin/main' into songhoon_test
+01c92f5 2026-11-01 HOON3771 Balance Update
+9210298 2026-10-19 kjh4845 game maintenance, dependency seperate
+954a885 2026-10-05 kjh4845 elite monster verify
+22ccf28 2026-08-11 kjh4845 Merge origin/main into kjh4845 preserving core systems
+5724c6c 2026-08-08 HOON3771 item Inventory
+7fcfe57 2026-07-31 kjh4845 Add save difficulty UI and contact damage systems
+
+## Assets/_Project/Scripts/Gameplay/Player/Progression/LevelUpStatCatalog.cs
+
+f2009126 2026-11-11 HOON3771 Merge remote-tracking branch 'origin/main' into songhoon_test
+01c92f54 2026-11-01 HOON3771 Balance Update
+92102984 2026-10-19 kjh4845 game maintenance, dependency seperate
+cb9e423a 2026-06-08 kjh4845 Fix boss arena balance and config consolidation
+15db3a24 2026-05-13 kjh4845 system integrate, optimize, refactoring, folder organize
+
+## Assets/_Project/Scripts/Gameplay/Player/Runtime/Health.cs
+
+3e94faf 2026-11-30 HOON3771 item_image, item_price
+f200912 2026-11-11 HOON3771 Merge remote-tracking branch 'origin/main' into songhoon_test
+01c92f5 2026-11-01 HOON3771 Balance Update
+9210298 2026-10-19 kjh4845 game maintenance, dependency seperate
+954a885 2026-10-05 kjh4845 elite monster verify
+e36f416 2026-08-23 HOON3771 Balance,spawner, Player Skill updates
+7fcfe57 2026-07-31 kjh4845 Add save difficulty UI and contact damage systems
+3686ac1 2026-07-13 kjh4845 Add combat VFX and progressive main menu
+
+## Assets/_Project/Scripts/UI/HUD/ExpBarUI.cs
+
+0abdcd62 2026-08-13 HOON3771 ExpBar,Item_Inventory_UI,Balance
+bdc43d69 2026-05-31 HOON3771 item
+15db3a24 2026-05-13 kjh4845 system integrate, optimize, refactoring, folder organize
+
+## Assets/_Project/Scripts/UI/HUD/PlayerHeartUI.cs
+
+ceb8f33 2026-11-18 HOON3771 update
+f200912 2026-11-11 HOON3771 Merge remote-tracking branch 'origin/main' into songhoon_test
+01c92f5 2026-11-01 HOON3771 Balance Update
+9210298 2026-10-19 kjh4845 game maintenance, dependency seperate
+371fdde 2026-06-05 kjh4845 boss create
+8a6e743 2026-05-19 kjh4845 player death and damage feedback updates
+15db3a2 2026-05-13 kjh4845 system integrate, optimize, refactoring, folder organize
+
+## Assets/_Project/Scripts/UI/HUD/PlayerSkillCooldownUIBinder.cs
+
+92102984 2026-10-19 kjh4845 game maintenance, dependency seperate
+cb9e423a 2026-06-08 kjh4845 Fix boss arena balance and config consolidation
+bdc43d69 2026-05-31 HOON3771 item
+15db3a24 2026-05-13 kjh4845 system integrate, optimize, refactoring, folder organize
+
+## Assets/_Project/Scripts/UI/LevelUp/ClassChoiceUI.cs
+
+f2009126 2026-11-11 HOON3771 Merge remote-tracking branch 'origin/main' into songhoon_test
+01c92f54 2026-11-01 HOON3771 Balance Update
+92102984 2026-10-19 kjh4845 game maintenance, dependency seperate
+d1bf8ece 2026-07-17 hamsikKKKKK sound
+cb9e423a 2026-06-08 kjh4845 Fix boss arena balance and config consolidation
+15db3a24 2026-05-13 kjh4845 system integrate, optimize, refactoring, folder organize
+
+## Assets/_Project/Scripts/UI/LevelUp/LevelUpStackChoiceUI.cs
+
+ceb8f33 2026-11-18 HOON3771 update
+f200912 2026-11-11 HOON3771 Merge remote-tracking branch 'origin/main' into songhoon_test
+01c92f5 2026-11-01 HOON3771 Balance Update
+9210298 2026-10-19 kjh4845 game maintenance, dependency seperate
+e36f416 2026-08-23 HOON3771 Balance,spawner, Player Skill updates
+7fcfe57 2026-07-31 kjh4845 Add save difficulty UI and contact damage systems
+d1bf8ec 2026-07-17 hamsikKKKKK sound
+cb9e423 2026-06-08 kjh4845 Fix boss arena balance and config consolidation
+
+## Assets/_Project/Scripts/UI/LevelUp/LevelUpUI.cs
+
+ceb8f33 2026-11-18 HOON3771 update
+9210298 2026-10-19 kjh4845 game maintenance, dependency seperate
+d1bf8ec 2026-07-17 hamsikKKKKK sound
+15db3a2 2026-05-13 kjh4845 system integrate, optimize, refactoring, folder organize
+
+## Assets/_Project/Scripts/UI/Primitives/SkillCooldownUI.cs
+
+92102984 2026-10-19 kjh4845 game maintenance, dependency seperate
+
+## Assets/_Project/Scripts/Gameplay/Effects/CombatVfx.cs
+
+58a50a76 2026-08-01 HOON3771 vfx
+729b1196 2026-07-31 HOON3771 vfx
+3686ac1c 2026-07-13 kjh4845 Add combat VFX and progressive main menu
+
+## Assets/_Project/Scripts/Gameplay/Effects/CombatVfxResources.cs
+
+58a50a76 2026-08-01 HOON3771 vfx
+3686ac1c 2026-07-13 kjh4845 Add combat VFX and progressive main menu
+
+## Assets/_Project/Scripts/Gameplay/Effects/ItemPickupVfx.cs
+
+58a50a76 2026-08-01 HOON3771 vfx
+729b1196 2026-07-31 HOON3771 vfx
+
+## Assets/_Project/Scripts/Gameplay/Effects/JobChangeVfx.cs
+
+58a50a76 2026-08-01 HOON3771 vfx
+729b1196 2026-07-31 HOON3771 vfx
+
+## Assets/_Project/Scripts/Gameplay/Effects/LevelUpVfx.cs
+
+58a50a76 2026-08-01 HOON3771 vfx
+729b1196 2026-07-31 HOON3771 vfx
+
+## Assets/_Project/Scripts/Gameplay/Items/Execution/ItemAttackEffects.cs
+
+551167d 2026-12-11 HOON3771 Add capacity-aware projectile rentals
+3e94faf 2026-11-30 HOON3771 item_image, item_price
+a903a48 2026-11-25 HOON3771 Map_Update + Item_Update
+ceb8f33 2026-11-18 HOON3771 update
+f200912 2026-11-11 HOON3771 Merge remote-tracking branch 'origin/main' into songhoon_test
+9210298 2026-10-19 kjh4845 game maintenance, dependency seperate
+
+## Assets/_Project/Scripts/Gameplay/Items/Execution/ItemOwnershipTransitions.cs
+
+f2009126 2026-11-11 HOON3771 Merge remote-tracking branch 'origin/main' into songhoon_test
+92102984 2026-10-19 kjh4845 game maintenance, dependency seperate
+
+## Assets/_Project/Scripts/Gameplay/Items/ItemDefinition.cs
+
+a903a48 2026-11-25 HOON3771 Map_Update + Item_Update
+f200912 2026-11-11 HOON3771 Merge remote-tracking branch 'origin/main' into songhoon_test
+9210298 2026-10-19 kjh4845 game maintenance, dependency seperate
+
+## Assets/_Project/Scripts/Gameplay/Items/ItemDescriptionReadModel.cs
+
+a903a48 2026-11-25 HOON3771 Map_Update + Item_Update
+f200912 2026-11-11 HOON3771 Merge remote-tracking branch 'origin/main' into songhoon_test
+9210298 2026-10-19 kjh4845 game maintenance, dependency seperate
+
+## Assets/_Project/Scripts/Gameplay/Items/ItemInventoryBindings.cs
+
+f2009126 2026-11-11 HOON3771 Merge remote-tracking branch 'origin/main' into songhoon_test
+92102984 2026-10-19 kjh4845 game maintenance, dependency seperate
+
+## Assets/_Project/Scripts/Gameplay/Items/PlayerItemInventoryUI.cs
+
+0a88a18 2026-11-20 HOON3771 Merchant,HP_System
+ceb8f33 2026-11-18 HOON3771 update
+f200912 2026-11-11 HOON3771 Merge remote-tracking branch 'origin/main' into songhoon_test
+3d16e4b 2026-11-11 HOON3771 Rebalance items and campaign progression
+01c92f5 2026-11-01 HOON3771 Balance Update
+9210298 2026-10-19 kjh4845 game maintenance, dependency seperate
+0abdcd6 2026-08-13 HOON3771 ExpBar,Item_Inventory_UI,Balance
+5724c6c 2026-08-08 HOON3771 item Inventory
+
+## Assets/_Project/Scripts/Gameplay/Items/PlayerItemManager.cs
+
+0a88a18 2026-11-20 HOON3771 Merchant,HP_System
+ceb8f33 2026-11-18 HOON3771 update
+f200912 2026-11-11 HOON3771 Merge remote-tracking branch 'origin/main' into songhoon_test
+3d16e4b 2026-11-11 HOON3771 Rebalance items and campaign progression
+01c92f5 2026-11-01 HOON3771 Balance Update
+9210298 2026-10-19 kjh4845 game maintenance, dependency seperate
+3c5577e 2026-09-01 HOON3771 item Balance
+e36f416 2026-08-23 HOON3771 Balance,spawner, Player Skill updates
+
+## Assets/_Project/Scripts/Gameplay/Items/PlayerStatItemCatalog.cs
+
+3d16e4b1 2026-11-11 HOON3771 Rebalance items and campaign progression
+01c92f54 2026-11-01 HOON3771 Balance Update
+
+## Assets/_Project/Scripts/Gameplay/Items/WorldItemBoxPickup.cs
+
+ceb8f33 2026-11-18 HOON3771 update
+01c92f5 2026-11-01 HOON3771 Balance Update
+58a50a7 2026-08-01 HOON3771 vfx
+729b119 2026-07-31 HOON3771 vfx
+21edaeb 2026-07-26 HOON3771 Merge songhoon_test with HEAD-first projectile sprites
+d1bf8ec 2026-07-17 hamsikKKKKK sound
+3686ac1 2026-07-13 kjh4845 Add combat VFX and progressive main menu
+41937b8 2026-07-07 HOON3771 item image
+
+## Assets/_Project/Scripts/Gameplay/Items/WorldItemPickup.cs
+
+01c92f54 2026-11-01 HOON3771 Balance Update
+5724c6c6 2026-08-08 HOON3771 item Inventory
+58a50a76 2026-08-01 HOON3771 vfx
+729b1196 2026-07-31 HOON3771 vfx
+d1bf8ece 2026-07-17 hamsikKKKKK sound
+24fbdc97 2026-05-25 HOON3771 item
+
+## Assets/_Project/Scripts/Gameplay/Items/WorldItemRewardChoice.cs
+
+01c92f54 2026-11-01 HOON3771 Balance Update
+
+## Assets/_Project/Scripts/Gameplay/Items/WorldItemSpawner.Rewards.cs
+
+a903a48 2026-11-25 HOON3771 Map_Update + Item_Update
+0a88a18 2026-11-20 HOON3771 Merchant,HP_System
+ceb8f33 2026-11-18 HOON3771 update
+3d16e4b 2026-11-11 HOON3771 Rebalance items and campaign progression
+01c92f5 2026-11-01 HOON3771 Balance Update
+
+## Assets/_Project/Scripts/Gameplay/Player/Runtime/PlayerController.cs
+
+92102984 2026-10-19 kjh4845 game maintenance, dependency seperate
+66ff054f 2026-10-12 kjh4845 Preserve uncommitted final boss work before main integration
+90201c3e 2026-10-12 kjh4845 Merge kjh4845 gameplay work with main environmental hazards
+fe2b4d1a 2026-10-12 hamsikKKKKK Reapply "Merge pull request #10 from Yhs-0914/codex/lung-map-footstep-only"
+e27d6141 2026-10-12 hamsikKKKKK Revert "Merge pull request #10 from Yhs-0914/codex/lung-map-footstep-only"
+9aa1a93e 2026-10-12 hamsikKKKKK Add lung map hazards and disable player footsteps
+2a6857f6 2026-10-11 kjh4845 Merge main and integrate monster definitions with separate final boss balance
+954a8857 2026-10-05 kjh4845 elite monster verify
+
+## Assets/_Project/Scripts/Gameplay/Enemies/Core/Behaviors/EnemyCombat.cs
+
+ceb8f33 2026-11-18 HOON3771 update
+f200912 2026-11-11 HOON3771 Merge remote-tracking branch 'origin/main' into songhoon_test
+01c92f5 2026-11-01 HOON3771 Balance Update
+9210298 2026-10-19 kjh4845 game maintenance, dependency seperate
+90201c3 2026-10-12 kjh4845 Merge kjh4845 gameplay work with main environmental hazards
+8521812 2026-10-12 Yhs-0914 Add stomach acid flood cycle and safe traversal landings
+954a885 2026-10-05 kjh4845 elite monster verify
+22ccf28 2026-08-11 kjh4845 Merge origin/main into kjh4845 preserving core systems
+
+## Assets/_Project/Scripts/Gameplay/Enemies/Core/Behaviors/EnemyVisual.cs
+
+f2009126 2026-11-11 HOON3771 Merge remote-tracking branch 'origin/main' into songhoon_test
+01c92f54 2026-11-01 HOON3771 Balance Update
+92102984 2026-10-19 kjh4845 game maintenance, dependency seperate
+954a8857 2026-10-05 kjh4845 elite monster verify
+7fcfe577 2026-07-31 kjh4845 Add save difficulty UI and contact damage systems
+3686ac1c 2026-07-13 kjh4845 Add combat VFX and progressive main menu
+15db3a24 2026-05-13 kjh4845 system integrate, optimize, refactoring, folder organize
+
+## Assets/_Project/Scripts/Gameplay/Enemies/Spawning/EnemySpawner.cs
+
+ceb8f33 2026-11-18 HOON3771 update
+f200912 2026-11-11 HOON3771 Merge remote-tracking branch 'origin/main' into songhoon_test
+01c92f5 2026-11-01 HOON3771 Balance Update
+9210298 2026-10-19 kjh4845 game maintenance, dependency seperate
+954a885 2026-10-05 kjh4845 elite monster verify
+e36f416 2026-08-23 HOON3771 Balance,spawner, Player Skill updates
+0abdcd6 2026-08-13 HOON3771 ExpBar,Item_Inventory_UI,Balance
+7fcfe57 2026-07-31 kjh4845 Add save difficulty UI and contact damage systems
+
+## Assets/_Project/Scripts/World/Biomes/Configs/EnemySpawnConfig.cs
+
+01c92f54 2026-11-01 HOON3771 Balance Update
+0abdcd62 2026-08-13 HOON3771 ExpBar,Item_Inventory_UI,Balance
+15db3a24 2026-05-13 kjh4845 system integrate, optimize, refactoring, folder organize
+
+## Assets/_Project/Scripts/World/Biomes/Runtime/BiomeManager.EnemySpawns.cs
+
+92102984 2026-10-19 kjh4845 game maintenance, dependency seperate
+
+## Assets/_Project/Scripts/World/Biomes/Runtime/IntestineTransitHazard.cs
+
+ceb8f33 2026-11-18 HOON3771 update
+9210298 2026-10-19 kjh4845 game maintenance, dependency seperate
+b4b0f8d 2026-09-23 HOON3771 간맵 기믹 + 잡몹 이미지 변경
+9855ac3 2026-09-20 HOON3771 intestine_gimmick
+
+## Assets/_Project/Scripts/World/Biomes/Runtime/LiverToxicRain.cs
+
+ceb8f33 2026-11-18 HOON3771 update
+f200912 2026-11-11 HOON3771 Merge remote-tracking branch 'origin/main' into songhoon_test
+01c92f5 2026-11-01 HOON3771 Balance Update
+9210298 2026-10-19 kjh4845 game maintenance, dependency seperate
+b4b0f8d 2026-09-23 HOON3771 간맵 기믹 + 잡몹 이미지 변경
+
+## Assets/_Project/Scripts/World/Biomes/Runtime/LungBiomeHazardController.cs
+
+11dd85b0 2026-10-12 hamsikKKKKK Connect lung hazards to procedural map and verify runtime forces
+fe2b4d1a 2026-10-12 hamsikKKKKK Reapply "Merge pull request #10 from Yhs-0914/codex/lung-map-footstep-only"
+e27d6141 2026-10-12 hamsikKKKKK Revert "Merge pull request #10 from Yhs-0914/codex/lung-map-footstep-only"
+9aa1a93e 2026-10-12 hamsikKKKKK Add lung map hazards and disable player footsteps
+
+## Assets/_Project/Scripts/World/Biomes/Runtime/ProceduralBiomeBridge.cs
+
+a903a48 2026-11-25 HOON3771 Map_Update + Item_Update
+0a88a18 2026-11-20 HOON3771 Merchant,HP_System
+ceb8f33 2026-11-18 HOON3771 update
+9210298 2026-10-19 kjh4845 game maintenance, dependency seperate
+90201c3 2026-10-12 kjh4845 Merge kjh4845 gameplay work with main environmental hazards
+11dd85b 2026-10-12 hamsikKKKKK Connect lung hazards to procedural map and verify runtime forces
+8521812 2026-10-12 Yhs-0914 Add stomach acid flood cycle and safe traversal landings
+2a6857f 2026-10-11 kjh4845 Merge main and integrate monster definitions with separate final boss balance
+
+## Assets/_Project/Scripts/World/Biomes/Runtime/StomachAcidCycle.cs
+
+ceb8f33 2026-11-18 HOON3771 update
+9210298 2026-10-19 kjh4845 game maintenance, dependency seperate
+8521812 2026-10-12 Yhs-0914 Add stomach acid flood cycle and safe traversal landings
+
+## Assets/_Project/Scripts/Core/Contracts/CurrencyEconomy.cs
+
+3e94faf 2026-11-30 HOON3771 item_image, item_price
+0a88a18 2026-11-20 HOON3771 Merchant,HP_System
+ceb8f33 2026-11-18 HOON3771 update
+
+## Assets/_Project/Scripts/Core/Contracts/MerchantItemPricing.cs
+
+3e94faf 2026-11-30 HOON3771 item_image, item_price
+0a88a18 2026-11-20 HOON3771 Merchant,HP_System
+ceb8f33 2026-11-18 HOON3771 update
+
+## Assets/_Project/Scripts/Core/Session/SaveService.BiomeElites.cs
+
+ceb8f33 2026-11-18 HOON3771 update
+f200912 2026-11-11 HOON3771 Merge remote-tracking branch 'origin/main' into songhoon_test
+9210298 2026-10-19 kjh4845 game maintenance, dependency seperate
+
+## Assets/_Project/Scripts/Core/Session/SaveService.Currency.cs
+
+0a88a18 2026-11-20 HOON3771 Merchant,HP_System
+ceb8f33 2026-11-18 HOON3771 update
+
+## Assets/_Project/Scripts/Core/Session/SaveService.Merchants.cs
+
+ceb8f33 2026-11-18 HOON3771 update
+
+## Assets/_Project/Scripts/Gameplay/Merchants/MerchantPlacement.cs
+
+0a88a18 2026-11-20 HOON3771 Merchant,HP_System
+ceb8f33 2026-11-18 HOON3771 update
+
+## Assets/_Project/Scripts/Gameplay/Merchants/PlayerMerchantShopUI.cs
+
+0a88a18 2026-11-20 HOON3771 Merchant,HP_System
+ceb8f33 2026-11-18 HOON3771 update
+
+## Assets/_Project/Scripts/Gameplay/Merchants/WorldMerchantNpc.cs
+
+0a88a18 2026-11-20 HOON3771 Merchant,HP_System
+ceb8f33 2026-11-18 HOON3771 update
+
+## Assets/_Project/Scripts/Gameplay/Merchants/WorldMerchantShop.cs
+
+0a88a18 2026-11-20 HOON3771 Merchant,HP_System
+ceb8f33 2026-11-18 HOON3771 update
+
+## Assets/_Project/Scripts/Gameplay/Merchants/WorldMerchantSpawner.cs
+
+0a88a18 2026-11-20 HOON3771 Merchant,HP_System
+ceb8f33 2026-11-18 HOON3771 update
+
+## Assets/_Project/Scripts/UI/HUD/PlayerCurrencyUI.cs
+
+0a88a18 2026-11-20 HOON3771 Merchant,HP_System
+ceb8f33 2026-11-18 HOON3771 update
+
+## Assets/_Project/Scripts/Core/Balance/CampaignRewardRules.cs
+
+ceb8f33 2026-11-18 HOON3771 update
+f200912 2026-11-11 HOON3771 Merge remote-tracking branch 'origin/main' into songhoon_test
+3d16e4b 2026-11-11 HOON3771 Rebalance items and campaign progression
+01c92f5 2026-11-01 HOON3771 Balance Update
+
+## Assets/_Project/Scripts/Core/Contracts/CampaignRewardSaveData.cs
+
+0a88a18 2026-11-20 HOON3771 Merchant,HP_System
+f200912 2026-11-11 HOON3771 Merge remote-tracking branch 'origin/main' into songhoon_test
+
+## Assets/_Project/Scripts/Core/Session/SaveService.WorldRewards.cs
+
+f2009126 2026-11-11 HOON3771 Merge remote-tracking branch 'origin/main' into songhoon_test
+
+## Assets/_Project/Scripts/Gameplay/Enemies/BiomeElites/ResidueRubble.cs
+
+a903a48e 2026-11-25 HOON3771 Map_Update + Item_Update
+92102984 2026-10-19 kjh4845 game maintenance, dependency seperate
+954a8857 2026-10-05 kjh4845 elite monster verify
+
+## Assets/_Project/Scripts/Gameplay/Items/WorldItemSpawner.cs
+
+0a88a18 2026-11-20 HOON3771 Merchant,HP_System
+ceb8f33 2026-11-18 HOON3771 update
+01c92f5 2026-11-01 HOON3771 Balance Update
+7fcfe57 2026-07-31 kjh4845 Add save difficulty UI and contact damage systems
+21edaeb 2026-07-26 HOON3771 Merge songhoon_test with HEAD-first projectile sprites
+3686ac1 2026-07-13 kjh4845 Add combat VFX and progressive main menu
+41937b8 2026-07-07 HOON3771 item image
+9b48d4f 2026-06-05 HOON3771 itemBox
+
+## Assets/_Project/Scripts/Gameplay/Items/WorldRecoveryPickup.cs
+
+0a88a18 2026-11-20 HOON3771 Merchant,HP_System
+ceb8f33 2026-11-18 HOON3771 update
+f200912 2026-11-11 HOON3771 Merge remote-tracking branch 'origin/main' into songhoon_test
+01c92f5 2026-11-01 HOON3771 Balance Update
+
+## Assets/_Project/Scripts/Gameplay/Items/WorldRecoveryPlacement.cs
+
+0a88a18 2026-11-20 HOON3771 Merchant,HP_System
+
+## Assets/_Project/Scripts/World/Biomes/Runtime/GoldenVessel.cs
+
+a903a48 2026-11-25 HOON3771 Map_Update + Item_Update
+
+## Assets/_Project/Scripts/Core/Balance/MonsterBalanceResolver.cs
+
+f2009126 2026-11-11 HOON3771 Merge remote-tracking branch 'origin/main' into songhoon_test
+3d16e4b1 2026-11-11 HOON3771 Rebalance items and campaign progression
+01c92f54 2026-11-01 HOON3771 Balance Update
+92102984 2026-10-19 kjh4845 game maintenance, dependency seperate
+2a6857f6 2026-10-11 kjh4845 Merge main and integrate monster definitions with separate final boss balance
+954a8857 2026-10-05 kjh4845 elite monster verify
+
+## Assets/_Project/Scripts/Core/Balance/MonsterProgressionProfile.cs
+
+3d16e4b1 2026-11-11 HOON3771 Rebalance items and campaign progression
+01c92f54 2026-11-01 HOON3771 Balance Update
+954a8857 2026-10-05 kjh4845 elite monster verify
+
+## Assets/_Project/Scripts/Core/Contracts/CampaignBalanceMetrics.cs
+
+f2009126 2026-11-11 HOON3771 Merge remote-tracking branch 'origin/main' into songhoon_test
+
+## Assets/_Project/Scripts/Core/Difficulty/DifficultyBalanceService.cs
+
+01c92f54 2026-11-01 HOON3771 Balance Update
+0abdcd62 2026-08-13 HOON3771 ExpBar,Item_Inventory_UI,Balance
+7fcfe577 2026-07-31 kjh4845 Add save difficulty UI and contact damage systems
+
+## Assets/_Project/Scripts/Gameplay/Player/Progression/LevelProgressionConfig.cs
+
+3d16e4b1 2026-11-11 HOON3771 Rebalance items and campaign progression
+01c92f54 2026-11-01 HOON3771 Balance Update
+e36f4167 2026-08-23 HOON3771 Balance,spawner, Player Skill updates
+0abdcd62 2026-08-13 HOON3771 ExpBar,Item_Inventory_UI,Balance
+cb9e423a 2026-06-08 kjh4845 Fix boss arena balance and config consolidation

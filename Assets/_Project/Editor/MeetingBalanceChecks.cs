@@ -35,7 +35,12 @@ namespace NecrocisEditor
                 var inventory = go.GetComponent<PlayerItemManager>();
                 Invoke(inventory, "Awake");
                 inventory.PopulateBasicProjectileTemplateItems();
-                Equal(68, inventory.ItemEntries.Count, "catalog contains 68 items");
+                // The catalog includes save-only items. Offers use the smaller active set.
+                Equal(114, inventory.ItemEntries.Count, "registered items including save-only entries");
+                var ids = inventory.ItemEntries.Select(item => item.ItemId).ToHashSet(StringComparer.OrdinalIgnoreCase);
+                Require(ids.Count == inventory.ItemEntries.Count && ids.SetEquals(ItemDefinitions.All.Select(item => item.ItemId)),
+                    "registered IDs are unique and match the definitions");
+                Equal(109, inventory.RewardItemIds.Count, "active reward pool before eligibility filters");
                 float baseAttack = player.AttackPower, baseHealth = player.MaxHealth;
                 for (int i = 0; i < 12; i++) Require(inventory.TryAcquireItem("dense_muscle", out _), "repeatable pickup " + i);
                 Require(!inventory.IsFull && inventory.ItemCount == 12, "inventory exceeds old three-slot cap");
@@ -161,9 +166,9 @@ namespace NecrocisEditor
         private static void CheckLevelUpGrowth(PlayerStats player, GameObject go)
         {
             var ui = go.AddComponent<LevelUpStackChoiceUI>();
-            var uiType = typeof(LevelUpStackChoiceUI);
-            var choiceType = uiType.GetNestedType("StackStatType", BindingFlags.NonPublic);
-            var apply = uiType.GetMethod("ApplyStat", Private);
+            var apply = typeof(LevelUpStackChoiceUI).GetMethod("ApplyStat", Private, null,
+                new[] { typeof(LevelUpRewardType), typeof(IPlayerGrowthRecipient) }, null);
+            Require(apply != null, "growth UI accepts a reward type and recipient");
             foreach (var (type, amount, mode) in new[]
             {
                 (CharacterStatType.AttackPower, 1f, CharacterStatModifierMode.Flat),
@@ -180,19 +185,26 @@ namespace NecrocisEditor
                 float initial = player.RuntimeStats.GetValue(type);
                 if (type == CharacterStatType.MaxHealth) player.TakeDamage(4f);
                 float initialHealth = player.CurrentHealth;
-                var choice = Enum.Parse(choiceType, type.ToString());
-                apply.Invoke(ui, new[] { choice });
+                var choice = (LevelUpRewardType)type;
+                apply.Invoke(ui, new object[] { choice, player });
                 Equal(mode == CharacterStatModifierMode.Flat ? initial + amount : initial * (1f + amount),
                     player.RuntimeStats.GetValue(type), "actual growth screen applies " + type);
                 if (type == CharacterStatType.MaxHealth)
-                    Equal(initialHealth + 2f, player.CurrentHealth, "health choice heals exactly one heart");
-                apply.Invoke(ui, new[] { choice });
+                    Equal(initialHealth, player.CurrentHealth, "level-up capacity alone does not heal");
+                apply.Invoke(ui, new object[] { choice, player });
                 Equal(mode == CharacterStatModifierMode.Flat ? initial + amount * 2f : initial * (1f + amount * 2f),
                     player.RuntimeStats.GetValue(type), "repeated growth adds without compounding " + type);
                 var saved = new PlayerProgressSaveData();
                 LevelUpManager.CaptureProgress(saved);
                 Require(saved.levelUpModifiers.Count == 2, "growth choice stores both grants " + type);
                 Equal(amount, saved.levelUpModifiers[0].value, "saved growth matches runtime amount " + type);
+                if (type == CharacterStatType.MaxHealth)
+                {
+                    Equal(initialHealth, player.CurrentHealth, "repeated capacity grants still do not heal");
+                    apply.Invoke(ui, new object[] { LevelUpRewardType.RestoreHealth, player });
+                    Equal(initialHealth + 2f, player.CurrentHealth, "separate heal choice restores one heart");
+                    Equal(initial + 2f * amount, player.MaxHealth, "healing does not grant capacity");
+                }
             }
             player.ResetStats();
             player.ResetBaseStats(true);

@@ -1,0 +1,83 @@
+diff --git a/Assets/_Project/Scripts/Gameplay/Player/Combat/EnemyHitSnapshot.cs b/Assets/_Project/Scripts/Gameplay/Player/Combat/EnemyHitSnapshot.cs
+index e7df37d..3411d2f 100644
+--- a/Assets/_Project/Scripts/Gameplay/Player/Combat/EnemyHitSnapshot.cs
++++ b/Assets/_Project/Scripts/Gameplay/Player/Combat/EnemyHitSnapshot.cs
+@@ -50,9 +50,45 @@ namespace Necrocis
+         {
+             if(count==0)return System.Array.Empty<EnemyHitSnapshot>();
+             var result=new EnemyHitSnapshot[count];
+-            for(int i=0;i<count;i++)result[i]=new EnemyHitSnapshot(colliders[i]);
++            CopyCompleted(colliders, count, result);
+             return result;
+         }
++
++        private static void CopyCompleted(Collider[] colliders, int count, EnemyHitSnapshot[] destination)
++        {
++            for (int i = 0; i < count; i++)
++                destination[i] = new EnemyHitSnapshot(colliders[i]);
++        }
++
++        private static ScratchLease<EnemyHitSnapshot> CaptureCompletedOwned(Collider[] colliders, int count)
++        {
++            var lease = ScratchLease<EnemyHitSnapshot>.Rent(count);
++            try
++            {
++                CopyCompleted(colliders, count, lease.Buffer);
++                return lease;
++            }
++            catch
++            {
++                lease.Dispose();
++                throw;
++            }
++        }
++
++        // The caller owns the captured candidates until its synchronous hit callbacks finish.
++        public static ScratchLease<EnemyHitSnapshot> CapsuleOwned(Vector3 first, Vector3 second, float radius,
++            int mask, QueryTriggerInteraction trigger, ref Collider[] buffer)
++        {
++            int count = CompletePhysicsQueries.FillCapsule(first, second, radius, mask, trigger, ref buffer);
++            return CaptureCompletedOwned(buffer, count);
++        }
++
++        public static ScratchLease<EnemyHitSnapshot> SphereOwned(Vector3 center, float radius,
++            int mask, QueryTriggerInteraction trigger, ref Collider[] buffer)
++        {
++            int count = CompletePhysicsQueries.FillSphere(center, radius, mask, trigger, ref buffer);
++            return CaptureCompletedOwned(buffer, count);
++        }
+         public static EnemyHitSnapshot[] Box(Vector3 center,Vector3 halfExtents,Quaternion rotation,int mask,QueryTriggerInteraction trigger,ref Collider[] buffer)
+         {
+             int count=CompletePhysicsQueries.FillBox(center,halfExtents,rotation,mask,trigger,ref buffer);
+diff --git a/Assets/_Project/Scripts/Gameplay/Player/Combat/Projectile.cs b/Assets/_Project/Scripts/Gameplay/Player/Combat/Projectile.cs
+index c93573b..82aa57b 100644
+--- a/Assets/_Project/Scripts/Gameplay/Player/Combat/Projectile.cs
++++ b/Assets/_Project/Scripts/Gameplay/Player/Combat/Projectile.cs
+@@ -397,10 +397,10 @@ namespace Necrocis
+             Vector3 capsuleTop = hitCenter + Vector3.up * halfHeight;
+             Vector3 capsuleBottom = hitCenter - Vector3.up * halfHeight;
+ 
+-            var hits=EnemyHitSnapshot.Capsule(capsuleTop,capsuleBottom,
++            using var hits = EnemyHitSnapshot.CapsuleOwned(capsuleTop, capsuleBottom,
+                 radius,targetMask,QueryTriggerInteraction.Collide,ref hitBuffer);
+-            var hitData=hits;
+-            int count=hits.Length;
++            var hitData = hits.Buffer;
++            int count = hits.Length;
+ 
+             for (int i = 0; i < count; i++)
+             {
+@@ -710,10 +710,10 @@ namespace Necrocis
+             IProjectileItemEffects effects = HasItemEffects ? itemEffects : null;
+             if (effects == null) return;
+             float radius = effects.GetExplosionRadius();
+-            var hits=EnemyHitSnapshot.Sphere(transform.position,radius,
++            using var hits = EnemyHitSnapshot.SphereOwned(transform.position, radius,
+                 targetMask,QueryTriggerInteraction.Collide,ref explosionBuffer);
+-            var hitData=hits;
+-            int hitCount=hits.Length;
++            var hitData = hits.Buffer;
++            int hitCount = hits.Length;
+             var explosionEnemies=new HashSet<EnemyController>();
+ 
+             HealthEffectSource explosionSource = effects.GetItemHealthEffectSource(PlayerItemIds.ExplosiveBloodCellId, "explosion");

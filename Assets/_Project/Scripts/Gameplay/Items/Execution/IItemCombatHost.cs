@@ -8,6 +8,7 @@ namespace Necrocis
         IItemCombatSettings Settings { get; }
         Transform Transform { get; }
         bool HasStatsOwner { get; }
+        SavedItemStateData TakeRestoringItemState(string id);
         bool RunRevivalUsed { get; set; }
         bool HasManagedStatsOwner { get; }
         CharacterStats Recipient { get; }
@@ -18,28 +19,39 @@ namespace Necrocis
         bool HasPlayerController { get; }
         Transform PlayerTransform { get; }
         bool PlayerIsMoving { get; }
+        void TrackRampageWalking(bool owned);
+        void TrackRuptureMovement(bool owned);
+        void TrackCiliatedSoleMovement(bool owned);
+        void TrackFrictionMucus(bool owned);
+        void TrackAfterimageFiber(bool owned);
+        void TrackElasticJointWalking(bool owned);
+        void TrackPressurePouch(bool owned);
+        void TrackBloodtrailWalking(bool owned);
+        void TrackTwinStep(bool owned);
         Vector3 GlobalPlayerPosition { get; }
         object ModifierSource { get; }
         IProjectileItemEffects ProjectileEffects { get; }
         List<EnemyController> SharedTargets { get; }
         ItemKillEffectState KillState { get; }
         ItemCompanionRuntime Companions { get; }
+        void ClearInfectedHosts();
         int ExistingCompanionCount { get; }
         SpriteRenderer UnstableCoreOverlay { get; }
         bool Enabled { get; set; }
         bool InventoryContains(string id);
         void CopyItemIdsTo(HashSet<string> target);
         void SleepEmptyInventory();
+        double CombatDeadline();
+        double? LastActiveChannelPulse { get; }
+        void SyncCombatRecovery();
         void Heal(float amount,HealthEffectSource source);
         void TakeDamage(float amount,HealthEffectSource source);
-        void ApplyBypassDamage(float amount,HealthEffectSource source);
+        void PayHealthCost(float amount,HealthEffectSource source);
         HealthEffectSource GetItemHealthEffectSource(string id,string effect);
         Vector3 GetPlayerVisualCenter();
-        void SpawnLineVisual(string objectName,Vector3 start,Vector3 end,Color startColor,Color endColor,float startWidth,float endWidth,float duration,string textureResourcePath=null,int sortingOrder=5230);
+        void PlayOrganTentacleStrike(EnemyController enemy);
         void SpawnOverheatExplosionVisual();
-        void SpawnTentacleBindVisual(Vector3 position,float duration);
         void ClearPlateletMembraneOutline();
         void UpdatePlateletMembraneOutline();
-        void ClearKillChainStatBuff(object source,ref float value);
     }
 }

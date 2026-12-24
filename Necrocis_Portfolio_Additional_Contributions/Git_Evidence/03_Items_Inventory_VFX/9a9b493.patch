@@ -1,0 +1,2966 @@
+diff --git a/Assets/_Project/Scripts/Gameplay/Effects/CombatVfx.cs b/Assets/_Project/Scripts/Gameplay/Effects/CombatVfx.cs
+index 30886d3c..738cd63e 100644
+--- a/Assets/_Project/Scripts/Gameplay/Effects/CombatVfx.cs
++++ b/Assets/_Project/Scripts/Gameplay/Effects/CombatVfx.cs
+@@ -11,14 +11,12 @@ namespace Necrocis
+     {
+         private const string ImpactPoolName = "CombatVfx.Impact";
+         private const string MeleeArcPoolName = "CombatVfx.MeleeArc";
+-        private const string ItemPickupPoolName = "CombatVfx.ItemPickup";
+         private const string LevelUpPoolName = "CombatVfx.LevelUp";
+         private const string JobChangePoolName = "CombatVfx.JobChange";
+         private const string BossEncounterPoolName = "CombatVfx.BossEncounter.V3";
+ 
+         private static readonly Func<GameObject> CreateImpactFunc = CombatImpactVfx.CreateObject;
+         private static readonly Func<GameObject> CreateMeleeArcFunc = MeleeArcVfx.CreateObject;
+-        private static readonly Func<GameObject> CreateItemPickupFunc = ItemPickupVfx.CreateObject;
+         private static readonly Func<GameObject> CreateLevelUpFunc = LevelUpVfx.CreateObject;
+         private static readonly Func<GameObject> CreateJobChangeFunc = JobChangeVfx.CreateObject;
+         private static readonly Func<GameObject> CreateBossEncounterFunc = BossEncounterVfx.CreateObject;
+@@ -55,6 +53,9 @@ namespace Necrocis
+         }
+ 
+         public static void PlayEnemyHit(EnemyController enemy, float damage, bool lethal)
++            => PlayEnemyHit(enemy, damage, lethal, bodyFlashOnly: false);
++
++        internal static void PlayEnemyHit(EnemyController enemy, float damage, bool lethal, bool bodyFlashOnly)
+         {
+             if (enemy == null || !TryGetVisualContext(enemy.transform, out Vector3 center, out float targetScale))
+             {
+@@ -73,6 +74,9 @@ namespace Necrocis
+                 return;
+             }
+ 
++            if (damage > 0f) AddCameraShake(lethal ? 0.16f : 0.045f, lethal ? 0.22f : 0.09f);
++            if (bodyFlashOnly && !lethal) return;
++
+             Vector3 direction = Vector3.zero;
+             PlayerController player = PlayerController.Instance;
+             if (player != null)
+@@ -94,8 +98,6 @@ namespace Necrocis
+                 lethal ? 0.46f : 0.25f,
+                 lethal,
+                 0.78f);
+-
+-            AddCameraShake(lethal ? 0.16f : 0.045f, lethal ? 0.22f : 0.09f);
+         }
+ 
+         public static void PlayPlayerHit(Transform player, Vector3 sourcePosition, float damage, bool lethal)
+@@ -156,6 +158,9 @@ namespace Necrocis
+         }
+ 
+         public static void PlayRangedMuzzle(Vector3 origin, Vector3 direction)
++            => PlayRangedMuzzle(origin, direction, null);
++
++        internal static void PlayRangedMuzzle(Vector3 origin, Vector3 direction, SpriteRenderer body)
+         {
+             SpawnImpact(
+                 origin,
+@@ -167,7 +172,8 @@ namespace Necrocis
+                 2,
+                 0.19f,
+                 true,
+-                0.94f);
++                0.94f,
++                body);
+         }
+ 
+         public static void PlayProjectileImpact(Vector3 position, Vector3 direction)
+@@ -185,6 +191,11 @@ namespace Necrocis
+                 0.9f);
+         }
+ 
++        public static void PlayWallReflection(Vector3 contact, Vector3 outgoing)
++        {
++            SpawnImpact(contact, outgoing, 0.35f, BoneWhite, WarmCell, 4, 0, 0.15f, true, 0.9f);
++        }
++
+         public static void PlayHostileProjectileImpact(Vector3 position, Vector3 direction)
+         {
+             SpawnImpact(
+@@ -227,47 +238,6 @@ namespace Necrocis
+                 0.88f);
+         }
+ 
+-        public static void PlayItemPickup(
+-            Vector3 visualPosition,
+-            Transform collector,
+-            PlayerItemCategory category)
+-        {
+-            if (collector == null || !IsNearView(visualPosition))
+-            {
+-                return;
+-            }
+-
+-            Color primary = GetItemCategoryColor(category);
+-            Color accent = Color.Lerp(primary, BoneWhite, 0.72f);
+-            Vector3 collectorCenter = collector.position + Vector3.up * 0.7f;
+-            float collectorScale = 1f;
+-            if (TryGetPlayerPresentationContext(
+-                    collector,
+-                    out _,
+-                    out Vector3 presentationCenter,
+-                    out float presentationScale))
+-            {
+-                collectorCenter = presentationCenter;
+-                collectorScale = presentationScale;
+-            }
+-
+-            GameObject pickupObject = RuntimePool.Acquire(ItemPickupPoolName, CreateItemPickupFunc);
+-            if (pickupObject != null && pickupObject.TryGetComponent(out ItemPickupVfx pickupVfx))
+-            {
+-                pickupVfx.Show(
+-                    visualPosition,
+-                    collector,
+-                    collectorCenter,
+-                    primary,
+-                    accent,
+-                    collectorScale);
+-            }
+-            else
+-            {
+-                RuntimePool.Release(pickupObject);
+-            }
+-        }
+-
+         public static void PlayLevelUp(Transform player)
+         {
+             if (player == null
+@@ -412,7 +382,8 @@ namespace Necrocis
+             int mist,
+             float duration,
+             bool ring,
+-            float directionalBias)
++            float directionalBias,
++            SpriteRenderer muzzleBody = null)
+         {
+             if (!IsNearView(position))
+             {
+@@ -436,7 +407,8 @@ namespace Necrocis
+                 mist,
+                 duration,
+                 ring,
+-                directionalBias);
++                directionalBias,
++                muzzleBody);
+         }
+ 
+         private static bool TryGetVisualContext(Transform target, out Vector3 center, out float scale)
+@@ -729,21 +701,6 @@ namespace Necrocis
+                 && viewport.y <= 0.9f;
+         }
+ 
+-        private static Color GetItemCategoryColor(PlayerItemCategory category)
+-        {
+-            return category switch
+-            {
+-                PlayerItemCategory.AttackStyle => new Color(1f, 0.28f, 0.08f, 0.95f),
+-                PlayerItemCategory.HighRiskHighReturn => new Color(0.76f, 0.08f, 0.62f, 0.95f),
+-                PlayerItemCategory.SurvivalDefense => new Color(0.18f, 0.88f, 0.92f, 0.95f),
+-                PlayerItemCategory.SummonPet => new Color(0.28f, 0.92f, 0.42f, 0.95f),
+-                PlayerItemCategory.ChainClear => new Color(0.32f, 0.56f, 1f, 0.95f),
+-                PlayerItemCategory.BossSpecialized => new Color(1f, 0.72f, 0.12f, 0.98f),
+-                PlayerItemCategory.FunRandom => new Color(1f, 0.24f, 0.78f, 0.95f),
+-                _ => new Color(0.96f, 0.08f, 0.2f, 0.95f)
+-            };
+-        }
+-
+         private static void AddCameraShake(float strength, float duration)
+         {
+             DontStarveCamera camera = DontStarveCamera.Instance;
+diff --git a/Assets/_Project/Scripts/Gameplay/Effects/CombatVfxResources.cs b/Assets/_Project/Scripts/Gameplay/Effects/CombatVfxResources.cs
+index f9376b5f..d9204432 100644
+--- a/Assets/_Project/Scripts/Gameplay/Effects/CombatVfxResources.cs
++++ b/Assets/_Project/Scripts/Gameplay/Effects/CombatVfxResources.cs
+@@ -20,6 +20,7 @@ namespace Necrocis
+         private static Texture2D particleTexture;
+         private static Material particleMaterial;
+         private static Material mistMaterial;
++        private static Material bloodCellBurstMaterial;
+         private static Material lineMaterial;
+ 
+         public static Sprite GetSoftCircleSprite()
+@@ -482,6 +483,42 @@ namespace Necrocis
+             return lineMaterial;
+         }
+ 
++        internal static Material GetBloodCellBurstMaterial()
++        {
++            if (bloodCellBurstMaterial == null)
++                bloodCellBurstMaterial = CreateUnlitMaterial("BloodCellBurst", CreateBurstDropletTexture());
++            return bloodCellBurstMaterial;
++        }
++
++        // A transparent gutter keeps the point-filtered outline intact as each fleck rotates.
++        private static Texture2D CreateBurstDropletTexture()
++        {
++            string[] rows = {
++                "............", "....1.......", "....12......", ".....12.....",
++                ".....123....", "....12321...", "...1234321..", "..12344321..",
++                "..12344321..", "..12233321..", "...1223221..", "....12221...",
++                ".....111....", "............"
++            };
++            Color32[] inks = {
++                new(0, 0, 0, 0), new(99, 33, 51, 255), new(174, 48, 61, 255),
++                new(232, 76, 72, 255), new(255, 160, 119, 255)
++            };
++            var texture = new Texture2D(rows[0].Length, rows.Length, TextureFormat.RGBA32, false) {
++                name = "BloodCellBurstDroplet", filterMode = FilterMode.Point,
++                wrapMode = TextureWrapMode.Clamp, hideFlags = HideFlags.HideAndDontSave
++            };
++            var pixels = new Color32[texture.width * texture.height];
++            for (int y = 0; y < rows.Length; y++)
++            for (int x = 0; x < texture.width; x++)
++            {
++                char ink = rows[y][x];
++                pixels[(texture.height - y - 1) * texture.width + x] = inks[ink == '.' ? 0 : ink - '0'];
++            }
++            texture.SetPixels32(pixels);
++            texture.Apply(false, true);
++            return texture;
++        }
++
+         public static Material GetMistMaterial()
+         {
+             if (mistMaterial != null)
+diff --git a/Assets/_Project/Scripts/Gameplay/Effects/ItemPickupVfx.cs b/Assets/_Project/Scripts/Gameplay/Effects/ItemPickupVfx.cs
+deleted file mode 100644
+index 87ef0b1b..00000000
+--- a/Assets/_Project/Scripts/Gameplay/Effects/ItemPickupVfx.cs
++++ /dev/null
+@@ -1,324 +0,0 @@
+-using UnityEngine;
+-
+-namespace Necrocis
+-{
+-    [DisallowMultipleComponent]
+-    internal sealed class ItemPickupVfx : MonoBehaviour
+-    {
+-        private const int TrailSortingOrder = 5240;
+-        private const int SparkSortingOrder = 5250;
+-        private const int FlashSortingOrder = 5260;
+-        private const int SparkCount = 5;
+-
+-        private readonly SpriteRenderer[] sparks = new SpriteRenderer[SparkCount];
+-
+-        private LineRenderer trail;
+-        private SpriteRenderer sourceFlash;
+-        private SpriteRenderer targetFlash;
+-        private RuntimePoolAutoReturn autoReturn;
+-        private Transform collector;
+-        private Vector3 collectorOffset;
+-        private Vector3 startPosition;
+-        private Color primaryColor;
+-        private Color accentColor;
+-        private float duration;
+-        private float elapsed;
+-        private float effectScale;
+-
+-        public static GameObject CreateObject()
+-        {
+-            GameObject root = new GameObject("ItemPickupFx");
+-            root.SetActive(false);
+-
+-            ItemPickupVfx effect = root.AddComponent<ItemPickupVfx>();
+-            effect.trail = CreateTrail(root.transform);
+-            effect.sourceFlash = CreateSpriteRenderer(
+-                root.transform,
+-                "PickupSpark",
+-                CombatVfxResources.GetStarSprite(),
+-                FlashSortingOrder);
+-            effect.targetFlash = CreateSpriteRenderer(
+-                root.transform,
+-                "CollectorSpark",
+-                CombatVfxResources.GetStarSprite(),
+-                FlashSortingOrder + 1);
+-
+-            for (int i = 0; i < SparkCount; i++)
+-            {
+-                effect.sparks[i] = CreateSpriteRenderer(
+-                    root.transform,
+-                    $"AbsorbSpark{i + 1}",
+-                    CombatVfxResources.GetStarSprite(),
+-                    SparkSortingOrder + i);
+-            }
+-
+-            effect.autoReturn = RuntimePool.EnsureAutoReturn(root);
+-            return root;
+-        }
+-
+-        public void Show(
+-            Vector3 visualPosition,
+-            Transform collectorTarget,
+-            Vector3 collectorCenter,
+-            Color primary,
+-            Color accent,
+-            float scale)
+-        {
+-            EnsureComponents();
+-
+-            transform.SetParent(null, false);
+-            transform.position = Vector3.zero;
+-            transform.rotation = Quaternion.identity;
+-
+-            collector = collectorTarget;
+-            collectorOffset = collectorTarget != null
+-                ? collectorCenter - collectorTarget.position
+-                : Vector3.zero;
+-            startPosition = visualPosition;
+-            primaryColor = primary;
+-            accentColor = accent;
+-            duration = 0.56f;
+-            elapsed = 0f;
+-            effectScale = Mathf.Clamp(scale * 2f, 1.3f, 3f);
+-
+-            trail.enabled = true;
+-            trail.positionCount = 7;
+-            sourceFlash.enabled = true;
+-            sourceFlash.transform.position = startPosition;
+-            sourceFlash.transform.localScale = Vector3.one * effectScale * 0.32f;
+-            sourceFlash.color = WithAlpha(accentColor, 1f);
+-
+-            targetFlash.enabled = true;
+-            targetFlash.transform.position = GetCollectorPosition();
+-            targetFlash.transform.localScale = Vector3.one * 0.02f;
+-            targetFlash.color = WithAlpha(accentColor, 0f);
+-
+-            for (int i = 0; i < sparks.Length; i++)
+-            {
+-                if (sparks[i] == null)
+-                {
+-                    continue;
+-                }
+-
+-                sparks[i].enabled = true;
+-                sparks[i].transform.position = startPosition;
+-                sparks[i].transform.localScale = Vector3.one * effectScale * (0.15f - i * 0.01f);
+-                sparks[i].color = WithAlpha(Color.Lerp(primaryColor, accentColor, i * 0.18f), 0f);
+-            }
+-
+-            ApplyBillboardOrientation();
+-            UpdateTrail(startPosition, 0f, 1f);
+-            autoReturn.Schedule(duration);
+-            enabled = true;
+-        }
+-
+-        private void Update()
+-        {
+-            elapsed += Time.unscaledDeltaTime;
+-            float t = Mathf.Clamp01(elapsed / duration);
+-            Vector3 targetPosition = GetCollectorPosition();
+-            float headT = Smooth01(Mathf.Clamp01(t / 0.76f));
+-            float trailFade = Mathf.Clamp01((0.88f - t) / 0.2f);
+-
+-            ApplyBillboardOrientation();
+-            UpdateTrail(targetPosition, headT, trailFade);
+-            UpdateSourceFlash(t);
+-            UpdateTravelSparks(t, targetPosition);
+-            UpdateTargetFlash(t, targetPosition);
+-
+-            if (t >= 1f)
+-            {
+-                RuntimePool.Release(gameObject);
+-            }
+-        }
+-
+-        private void UpdateSourceFlash(float t)
+-        {
+-            if (sourceFlash == null)
+-            {
+-                return;
+-            }
+-
+-            float localT = Mathf.Clamp01(t / 0.32f);
+-            sourceFlash.transform.position = startPosition;
+-            sourceFlash.transform.localScale = Vector3.one
+-                * effectScale
+-                * Mathf.Lerp(0.32f, 0.9f, Mathf.Sin(localT * Mathf.PI));
+-            sourceFlash.transform.Rotate(0f, 0f, 280f * Time.unscaledDeltaTime, Space.Self);
+-            sourceFlash.color = WithAlpha(accentColor, 1f - localT);
+-        }
+-
+-        private void UpdateTravelSparks(float t, Vector3 targetPosition)
+-        {
+-            for (int i = 0; i < sparks.Length; i++)
+-            {
+-                SpriteRenderer spark = sparks[i];
+-                if (spark == null)
+-                {
+-                    continue;
+-                }
+-
+-                float delayedT = Mathf.Clamp01((t - i * 0.045f) / 0.76f);
+-                float travelT = Smooth01(delayedT);
+-                spark.transform.position = EvaluatePath(travelT, targetPosition);
+-                float pulse = Mathf.Sin(delayedT * Mathf.PI);
+-                spark.transform.localScale = Vector3.one
+-                    * effectScale
+-                    * Mathf.Lerp(0.065f, 0.23f - i * 0.014f, pulse);
+-                spark.transform.Rotate(0f, 0f, (180f + i * 35f) * Time.unscaledDeltaTime, Space.Self);
+-                spark.color = WithAlpha(
+-                    Color.Lerp(primaryColor, accentColor, i * 0.18f),
+-                    pulse * (0.92f - i * 0.08f));
+-            }
+-        }
+-
+-        private void UpdateTargetFlash(float t, Vector3 targetPosition)
+-        {
+-            if (targetFlash == null)
+-            {
+-                return;
+-            }
+-
+-            float flashT = Mathf.Clamp01((t - 0.63f) / 0.37f);
+-            float pulse = Mathf.Sin(flashT * Mathf.PI);
+-            targetFlash.transform.position = targetPosition;
+-            targetFlash.transform.localScale = Vector3.one
+-                * effectScale
+-                * Mathf.Lerp(0.03f, 0.74f, pulse);
+-            targetFlash.transform.Rotate(0f, 0f, -360f * Time.unscaledDeltaTime, Space.Self);
+-            targetFlash.color = WithAlpha(accentColor, pulse);
+-        }
+-
+-        private void UpdateTrail(Vector3 targetPosition, float headT, float alpha)
+-        {
+-            if (trail == null)
+-            {
+-                return;
+-            }
+-
+-            float tailT = Mathf.Max(0f, headT - 0.34f);
+-            int count = Mathf.Max(2, trail.positionCount);
+-            for (int i = 0; i < count; i++)
+-            {
+-                float segmentT = Mathf.Lerp(tailT, headT, i / (count - 1f));
+-                trail.SetPosition(i, EvaluatePath(segmentT, targetPosition));
+-            }
+-
+-            Color transparentPrimary = WithAlpha(primaryColor, 0f);
+-            trail.startColor = transparentPrimary;
+-            trail.endColor = WithAlpha(accentColor, alpha * 0.9f);
+-            trail.startWidth = effectScale * 0.05f;
+-            trail.endWidth = effectScale * 0.15f;
+-        }
+-
+-        private Vector3 EvaluatePath(float t, Vector3 targetPosition)
+-        {
+-            Vector3 straight = Vector3.Lerp(startPosition, targetPosition, t);
+-            float arcHeight = Mathf.Max(0.42f, Vector3.Distance(startPosition, targetPosition) * 0.18f);
+-            return straight + Vector3.up * Mathf.Sin(t * Mathf.PI) * arcHeight;
+-        }
+-
+-        private Vector3 GetCollectorPosition()
+-        {
+-            return collector != null
+-                ? collector.position + collectorOffset
+-                : startPosition + Vector3.up * 0.65f;
+-        }
+-
+-        private void ApplyBillboardOrientation()
+-        {
+-            Quaternion rotation = GetCameraRotation();
+-            if (sourceFlash != null)
+-            {
+-                sourceFlash.transform.rotation = rotation;
+-            }
+-            if (targetFlash != null)
+-            {
+-                targetFlash.transform.rotation = rotation;
+-            }
+-            for (int i = 0; i < sparks.Length; i++)
+-            {
+-                if (sparks[i] != null)
+-                {
+-                    sparks[i].transform.rotation = rotation;
+-                }
+-            }
+-        }
+-
+-        private void EnsureComponents()
+-        {
+-            if (trail == null)
+-            {
+-                trail = transform.Find("AbsorbTrail")?.GetComponent<LineRenderer>();
+-            }
+-            if (sourceFlash == null)
+-            {
+-                sourceFlash = transform.Find("PickupSpark")?.GetComponent<SpriteRenderer>();
+-            }
+-            if (targetFlash == null)
+-            {
+-                targetFlash = transform.Find("CollectorSpark")?.GetComponent<SpriteRenderer>();
+-            }
+-            if (autoReturn == null)
+-            {
+-                autoReturn = RuntimePool.EnsureAutoReturn(gameObject);
+-            }
+-            for (int i = 0; i < SparkCount; i++)
+-            {
+-                if (sparks[i] == null)
+-                {
+-                    sparks[i] = transform.Find($"AbsorbSpark{i + 1}")?.GetComponent<SpriteRenderer>();
+-                }
+-            }
+-        }
+-
+-        private static LineRenderer CreateTrail(Transform parent)
+-        {
+-            GameObject trailObject = new GameObject("AbsorbTrail");
+-            trailObject.transform.SetParent(parent, false);
+-            LineRenderer renderer = trailObject.AddComponent<LineRenderer>();
+-            renderer.useWorldSpace = true;
+-            renderer.loop = false;
+-            renderer.positionCount = 7;
+-            renderer.numCornerVertices = 2;
+-            renderer.numCapVertices = 2;
+-            renderer.textureMode = LineTextureMode.Stretch;
+-            renderer.sortingOrder = TrailSortingOrder;
+-            renderer.sharedMaterial = CombatVfxResources.GetLineMaterial();
+-            renderer.enabled = false;
+-            return renderer;
+-        }
+-
+-        private static SpriteRenderer CreateSpriteRenderer(
+-            Transform parent,
+-            string objectName,
+-            Sprite sprite,
+-            int sortingOrder)
+-        {
+-            GameObject spriteObject = new GameObject(objectName);
+-            spriteObject.transform.SetParent(parent, false);
+-            SpriteRenderer renderer = spriteObject.AddComponent<SpriteRenderer>();
+-            renderer.sprite = sprite;
+-            renderer.sortingOrder = sortingOrder;
+-            renderer.enabled = false;
+-            return renderer;
+-        }
+-
+-        private static Quaternion GetCameraRotation()
+-        {
+-            Camera camera = DontStarveCamera.GetActiveCamera();
+-            return camera != null ? camera.transform.rotation : Quaternion.Euler(45f, 0f, 0f);
+-        }
+-
+-        private static float Smooth01(float t)
+-        {
+-            return t * t * (3f - 2f * t);
+-        }
+-
+-        private static Color WithAlpha(Color color, float alpha)
+-        {
+-            color.a = Mathf.Clamp01(alpha);
+-            return color;
+-        }
+-    }
+-}
+diff --git a/Assets/_Project/Scripts/Gameplay/Items/Execution/ItemAttackEffects.cs b/Assets/_Project/Scripts/Gameplay/Items/Execution/ItemAttackEffects.cs
+index bfdfb248..d11afcb8 100644
+--- a/Assets/_Project/Scripts/Gameplay/Items/Execution/ItemAttackEffects.cs
++++ b/Assets/_Project/Scripts/Gameplay/Items/Execution/ItemAttackEffects.cs
+@@ -4,78 +4,63 @@ using UnityEngine;
+ using static Necrocis.PlayerItemIds;
+ namespace Necrocis
+ {
+-    internal sealed class ItemAttackEffects
++    internal sealed partial class ItemAttackEffects
+     {
+         private readonly IItemCombatHost host;
+         private IItemCombatSettings settings => host.Settings;
+         private readonly IItemOwnershipView ownership;
+         private readonly ItemCombatQueries queries;
+         private readonly ItemTimedModifiers timed;
+-        internal ItemAttackEffects(IItemCombatHost host,IItemOwnershipView ownership,ItemCombatQueries queries,ItemTimedModifiers timed){this.host=host;this.ownership=ownership;this.queries=queries;this.timed=timed;}
+-        internal float tentacleNextAutoAttackTime;
+-        internal float overheatLastAttackTime = float.NegativeInfinity;
+-        internal float overheatNextDecayTime = float.PositiveInfinity;
+-        internal int overheatStacks;
+-        internal readonly Dictionary<EnemyLogicalLife, ResonanceState> resonanceStatesByEnemyId = new Dictionary<EnemyLogicalLife, ResonanceState>();
+-        internal readonly List<EnemyLogicalLife> tempResonanceRemovalIds = new List<EnemyLogicalLife>();
+-        internal float unstableCoreNextRerollTime;
+-        internal float unstableCoreCurrentMultiplier = 1f;
+-        internal bool unstableCoreInitialized;
+-        internal readonly List<EnemyController> randomEnemyCandidates = new List<EnemyController>();
+-
+-        internal struct ResonanceState
+-        {
+-            public int Stacks;
+-            public float LastHitTime;
+-        }
+-
+-        public Vector3 ResolveBeamDirection(Vector3 direction, float range)
+-        {
+-            if (!ownership.HasHomingCell) return direction;
+-            EnemyController best = null;
+-            float distance = range * range;
+-            foreach (var enemy in EnemyController.ActiveEnemyControllers)
+-            {
+-                if (!ItemEnemyQueries.IsTargetable(enemy)) continue;
+-                Vector3 delta = enemy.transform.position - host.Transform.position;
+-                delta.y = 0f;
+-                if (delta.sqrMagnitude <= 0.0001f || delta.sqrMagnitude > distance
+-                    || Vector3.Dot(direction.normalized, delta.normalized) < 0.7071f) continue;
+-                best = enemy;
+-                distance = delta.sqrMagnitude;
+-            }
+-            if (best == null) return direction;
+-            Vector3 aimed = best.transform.position - host.Transform.position;
++        internal AcidItemEffects Acid { get; }
++        internal PeriodicItemEffects Poison { get; }
++        internal PeriodicItemEffects Bleed { get; }
++        internal SlowItemEffects Slow { get; }
++        internal ItemAttackEffects(IItemCombatHost host,IItemOwnershipView ownership,ItemCombatQueries queries,ItemTimedModifiers timed)
++        {
++            this.host=host;this.ownership=ownership;this.queries=queries;this.timed=timed;
++            Acid=new AcidItemEffects(host,ownership);
++            Poison = new PeriodicItemEffects(host, ownership, PeriodicStatus.Poison);
++            Bleed = new PeriodicItemEffects(host, ownership, PeriodicStatus.Bleed);
++            Slow = new SlowItemEffects(host, ownership);
++        }
++        private uint sessionVersion;
++
++        internal void InvalidateSession() { unchecked { sessionVersion++; } }
++        internal readonly BioResonanceRuntime resonance = new BioResonanceRuntime();
++        private readonly VoidCellTargeting voidTargets = new VoidCellTargeting();
++
++        public bool TryGetGuidedBeamDirection(Vector3 origin, Vector3 direction, float range, out Vector3 aim)
++        {
++            aim = direction;
++            if (!ownership.HasHomingCell) return false;
++            var target = HomingTargeting.Nearest(origin, direction, range, HomingTargeting.BeamConeCosine, host.Transform);
++            if (target == null) return false;
++            Vector3 aimed = target.transform.position - origin;
+             aimed.y = 0f;
+-            return aimed.normalized;
++            aim = aimed.normalized;
++            return true;
+         }
+ 
+-        public void ApplyBeamExplosion(Vector3 center, EnemyController primary, float sourceDamage)
++        internal ExplosionAttackProfile CaptureExplosionProfile(bool beam)
+         {
+-            if (!ownership.HasExplosiveBloodCell) return;
+-            float radius = GetExplosionRadius();
+-            float damage = sourceDamage * GetExplosionDamageMultiplier();
+-            HealthEffectSource source = host.GetItemHealthEffectSource(ExplosiveBloodCellId, "beam-explosion");
+-            using var targets = EnemyHitLife.CaptureOwned(EnemyController.ActiveEnemyControllers);
+-            for (int i = 0; i < targets.Length; i++)
+-            {
+-                var life = targets.Buffer[i];
+-                EnemyController enemy = life.Enemy;
+-                if (!life.IsActiveCandidate || enemy == primary || !ItemEnemyQueries.IsTargetable(enemy)) continue;
+-                Vector3 delta = enemy.transform.position - center;
+-                delta.y = 0f;
+-                if (delta.sqrMagnitude > radius * radius) continue;
+-                float applied = ApplyPerTargetDamageModifiers(enemy, damage);
+-                enemy.TakeDamage(applied, source);
+-                TryApplyPostDamageExecutionInstinct(enemy, applied, life.Generation);
+-                ApplyCommonOnHitEffects(enemy, applied, center, life.Generation);
+-            }
++            if (!ownership.HasExplosiveBloodCell) return default;
++            return new ExplosionAttackProfile(GetRangedBasicDamageMultiplier(), GetExplosionRadius(),
++                GetExplosionDamageMultiplier(), host.GetItemHealthEffectSource(ExplosiveBloodCellId, beam ? "beam-explosion" : "explosion"));
+         }
+ 
+         public int BeamHitBufferSize => Mathf.Max(1, settings.beamHitBufferSize);
+-        public float BeamRadius => Mathf.Max(0.05f, settings.beamRadius) * GetScaleMultiplier() * (ownership.HasPulseBullet ? 1.2f : 1f);
+-        public float BeamDamageMultiplier => Mathf.Max(0.05f, settings.beamDamageMultiplier)
+-            * (1f + (ownership.HasPiercingMucus ? 0.2f : 0f) + (ownership.HasRefluxOrgan ? 0.2f : 0f) + (ownership.HasVascularReflection ? 0.15f : 0f));
++        public float BeamRadius => BeamRadiusForScale(GetScaleMultiplier());
++        public float BeamRadiusForScale(float scale) => Mathf.Max(0.05f, settings.beamRadius) * scale * (ownership.HasPulseBullet ? 1.2f : 1f);
++        public float BeamDamageMultiplier => CaptureBeamProfile().DamageMultiplier;
++        public BeamAttackProfile CaptureBeamProfile()
++        {
++            var definition = ownership.BeamDefinition;
++            // The no-beam getter keeps the existing 80% baseline; HasBeamOrgan controls attack conversion.
++            decimal baseRatio = (decimal)(definition?.DamageMultiplier ?? .8f);
++            decimal bonuses = (decimal)(ownership.PiercingDefinition?.ConversionDamageBonus ?? 0f)
++                + (ownership.HasRefluxOrgan ? .2m : 0m) + (ownership.WallReflection?.BeamBonus ?? 0m);
++            return new BeamAttackProfile(definition?.MaxTargets ?? int.MaxValue, baseRatio * (1m + bonuses), CaptureSplitProfile(), definition?.Tier ?? 0, GetScaleMultiplier());
++        }
+         public float CellProliferationDamageMultiplier => Mathf.Max(0.05f, settings.cellProliferationDamageMultiplier);
+ 
+         public int GetForwardProjectileCount()
+@@ -130,7 +115,9 @@ namespace Necrocis
+ 
+         public bool RollCellProliferation()
+         {
+-            return ownership.HasItem(CellProliferationId) && UnityEngine.Random.value <= settings.cellProliferationChance;
++            if (!ownership.HasItem(CellProliferationId)) return false;
++            float chance = settings.cellProliferationChance;
++            return chance >= 1f || (chance > 0f && UnityEngine.Random.value < chance);
+         }
+ 
+         public float GetRangeMultiplier()
+@@ -145,23 +132,25 @@ namespace Necrocis
+ 
+         public int GetPiercingHitCount()
+         {
+-            return ownership.HasPiercingMucus ? Mathf.Max(1, settings.piercingHitCount) : 1;
++            return ownership.PiercingDefinition?.MaxTargets ?? 1;
+         }
+ 
+         public float GetPiercingHitDamageMultiplier(int previousHitCount)
+         {
+-            if (!ownership.HasPiercingMucus || previousHitCount <= 0)
+-            {
+-                return 1f;
+-            }
++            return CapturePiercingProfile().DamageMultiplier(previousHitCount);
++        }
+ 
+-            float falloff = Mathf.Clamp(settings.piercingSubsequentHitDamageMultiplier, 0.05f, 1f);
+-            return Mathf.Pow(falloff, previousHitCount);
++        public PiercingProjectileProfile CapturePiercingProfile()
++        {
++            var definition = ownership.PiercingDefinition;
++            return definition == null ? PiercingProjectileProfile.None
++                : new PiercingProjectileProfile(definition.MaxTargets, definition.SubsequentDamageRatio,
++                    definition.ConversionDamageBonus);
+         }
+ 
+         public int GetReflectionBounceCount()
+         {
+-            return ownership.HasVascularReflection ? Mathf.Max(1, settings.reflectionBounceCount) : 0;
++            return ownership.WallReflection?.Reflections ?? 0;
+         }
+ 
+         public float GetBoomerangReturnDistance()
+@@ -206,17 +195,25 @@ namespace Necrocis
+ 
+         public float GetSplitAngle()
+         {
+-            return Mathf.Max(90f, settings.splitAngle);
++            return SplitItemCatalog.SideAngleDegrees;
+         }
+ 
+         public float GetSplitDamageMultiplier()
+         {
+-            return Mathf.Max(0.05f, settings.splitDamageMultiplier);
++            return ownership.SplitDefinition?.ChildDamageRatio ?? .35f;
+         }
+ 
+         public float GetSplitRangeMultiplier()
+         {
+-            return Mathf.Max(0.05f, settings.splitRangeMultiplier);
++            return SplitItemCatalog.ChildRangeRatio;
++        }
++
++        public SplitAttackProfile CaptureSplitProfile()
++        {
++            var definition = ownership.SplitDefinition;
++            return definition == null ? SplitAttackProfile.None
++                : new SplitAttackProfile(definition.Id, definition.ChildDamageRatio,
++                    host.GetItemHealthEffectSource(definition.Id, "projectile"), GetScaleMultiplier());
+         }
+ 
+         public float GetExplosionRadius()
+@@ -240,21 +237,18 @@ namespace Necrocis
+         {
+             float speedMultiplier = 1f;
+ 
+-            if (ownership.HasOverheatedOrgan && overheatStacks > 0)
+-            {
+-                float bonus = 1f + Mathf.Max(0f, settings.overheatPerStackAttackSpeedBonus) * overheatStacks;
+-                speedMultiplier *= bonus;
+-            }
++            if (ownership.HasOverheatedOrgan)
++                speedMultiplier *= 1f + Mathf.Max(0f, settings.overheatPerStackAttackSpeedBonus) * timed.overheatRuntime.StacksAt(Time.timeAsDouble);
+ 
+             if (ownership.HasBloodPressureBurst && host.HasStatsOwner && host.MaxHealth > 0f)
+             {
+-                float healthRatio = Mathf.Clamp01(host.CurrentHealth / host.MaxHealth);
+-                int missingTenPercentSteps = Mathf.Clamp(Mathf.FloorToInt((1f - healthRatio) * 10f + 0.0001f), 0, 9);
+-                float additiveAttackSpeed =
+-                    Mathf.Max(0f, settings.bloodPressureBaseAttackSpeedAdd)
+-                    + Mathf.Max(0f, settings.bloodPressurePerTenPercentMissingAdd) * missingTenPercentSteps;
+-                float burstMultiplier = 1f + additiveAttackSpeed;
+-                speedMultiplier *= burstMultiplier;
++                // Whole HP units: compare before division so the inclusive thresholds work for odd maximum HP as well.
++                double hpTimes100 = (double)host.CurrentHealth * 100;
++                double max = host.MaxHealth;
++                if (hpTimes100 <= max * settings.bloodPressureCriticalHealthPercent)
++                    speedMultiplier *= 1f + settings.bloodPressureCriticalSpeedBonus;
++                else if (hpTimes100 <= max * settings.bloodPressureLowHealthPercent)
++                    speedMultiplier *= 1f + settings.bloodPressureLowSpeedBonus;
+             }
+ 
+             if (ownership.HasMuscleSpasm && meleeAttack)
+@@ -288,6 +282,23 @@ namespace Necrocis
+         }
+ 
+         public float GetOutgoingBasicDamageFlatBonus()
++        {
++            CaptureBasicDamage(0f, Time.timeAsDouble, out float flatBonus);
++            return flatBonus;
++        }
++
++        public BasicAttackDamage CaptureBasicDamage(float baseDamage, double attackTime, out float flatBonus)
++        {
++            flatBonus = OtherBasicDamageBonus(attackTime);
++            if (!ownership.HasHyperplasiaHeart || !host.HasStatsOwner || host.MaxHealth <= 0f) return baseDamage + flatBonus;
++            double maximum = host.MaxHealth;
++            double missing = maximum - Mathf.Clamp(host.CurrentHealth, 0f, host.MaxHealth);
++            double bonus = flatBonus + missing * Mathf.Max(0f, settings.hyperplasiaMissingHealthAttackBonusMax) / maximum;
++            flatBonus = (float)bonus;
++            return BasicAttackDamage.FromHealthRatio(baseDamage + bonus);
++        }
++
++        private float OtherBasicDamageBonus(double attackTime)
+         {
+             float bonus = 0f;
+             if (ownership.HasMutantEye)
+@@ -297,27 +308,18 @@ namespace Necrocis
+ 
+             if (ownership.HasRampageBloodFlow)
+             {
+-                bonus += Mathf.Max(0, timed.rampageAttackBonus) * settings.rampageAttackBonusPerStack;
+-            }
+-
+-            if (ownership.HasHyperplasiaHeart && host.HasStatsOwner && host.MaxHealth > 0f)
+-            {
+-                float healthRatio = Mathf.Clamp01(host.CurrentHealth / host.MaxHealth);
+-                bonus += (1f - healthRatio) * Mathf.Max(0f, settings.hyperplasiaMissingHealthAttackBonusMax);
++                bonus += timed.rampage.Stacks * settings.rampageAttackBonusPerStack;
+             }
+ 
+             if (ownership.HasDecayOrgan)
+             {
+-                bonus += Mathf.Max(0, timed.decayRuntime.AttackBonus) * settings.decayOrganAttackBonusPerStack;
++                bonus += timed.decayRuntime.StacksAt(attackTime) * settings.decayOrganAttackBonusPerStack;
+             }
+ 
+-            if (ownership.HasRuptureMuscle && timed.ruptureMuscleStacks > 0)
+-            {
+-                int effectiveRuptureStacks = Mathf.FloorToInt(Mathf.Max(0f, timed.ruptureMuscleStacks));
+-                bonus += Mathf.Max(0f, settings.ruptureMuscleAttackBonusPerStack) * effectiveRuptureStacks;
+-            }
++            if (ownership.HasRuptureMuscle)
++                bonus += timed.rupture.StacksAt(attackTime) * Mathf.Max(0f, settings.ruptureMuscleAttackBonusPerStack);
+ 
+-            if (ownership.HasSeveranceReflex && Time.time <= timed.severanceReflexBuffUntil)
++            if (timed.severance.ActiveAt(attackTime))
+             {
+                 bonus += Mathf.Max(0f, settings.severanceReflexFlatAttackBonus);
+             }
+@@ -340,32 +342,6 @@ namespace Necrocis
+             return ownership.HasMutantEye ? Mathf.Max(0f, settings.mutantEyeAccuracyPenaltyAngle) : 0f;
+         }
+ 
+-        public float RollUnstableCoreDamageMultiplier()
+-        {
+-            if (!ownership.HasUnstableCore)
+-            {
+-                unstableCoreCurrentMultiplier = 1f;
+-                unstableCoreInitialized = false;
+-                return 1f;
+-            }
+-
+-            if (!unstableCoreInitialized || Time.time >= unstableCoreNextRerollTime)
+-            {
+-                float attackPower = host.HasStatsOwner ? Mathf.Max(0.01f, host.AttackPower) : 1f;
+-                float minDamage = attackPower * Mathf.Max(0f, settings.unstableCoreMinAttackRatio);
+-                float maxDamage = attackPower * Mathf.Max(
+-                    settings.unstableCoreMinAttackRatio,
+-                    settings.unstableCoreMaxAttackRatio);
+-                maxDamage = Mathf.Max(minDamage, maxDamage);
+-                float rolledDamage = UnityEngine.Random.Range(minDamage, maxDamage);
+-                unstableCoreCurrentMultiplier = rolledDamage / attackPower;
+-                unstableCoreNextRerollTime = Time.time + Mathf.Max(0.1f, settings.unstableCoreRerollInterval);
+-                unstableCoreInitialized = true;
+-            }
+-
+-            return unstableCoreCurrentMultiplier;
+-        }
+-
+         public float RollUnstableCellProjectileSpeedMultiplier(out float damageMultiplier)
+         {
+             damageMultiplier = 1f;
+@@ -385,92 +361,44 @@ namespace Necrocis
+             return speedMultiplier;
+         }
+ 
+-        public void NotifyBasicAttackPerformed(float attackDamage, LayerMask mask, float range, Vector3 forwardDirection)
++        public void NotifyBasicAttackPerformed(float attackDamage, LayerMask mask, float range, Vector3 forwardDirection, double attackTime)
+         {
+-            float now = Time.time;
++            bool hadRupture = timed.rupture.Owned;
++            uint ruptureGeneration = timed.rupture.Generation;
++            HealthEffectSource? voidSource = null;
++            float chance = settings.voidCellChance;
++            if (ownership.HasVoidCell && chance > 0f && (chance >= 1f || UnityEngine.Random.value < chance))
++                voidSource = host.GetItemHealthEffectSource(VoidCellId, "projectile");
+ 
+-            if (ownership.HasOverheatedOrgan)
++            if (ownership.HasOverheatedOrgan && timed.overheatRuntime.Add(Time.timeAsDouble, settings.overheatStackWindow, settings.overheatMaxStacks))
+             {
+-                if (now - overheatLastAttackTime <= Mathf.Max(0.1f, settings.overheatStackWindow))
+-                {
+-                    overheatStacks = Mathf.Clamp(overheatStacks + 1, 1, Mathf.Max(1, settings.overheatMaxStacks));
+-                }
+-                else
+-                {
+-                    overheatStacks = 1;
+-                }
+-
+-                overheatLastAttackTime = now;
+-                overheatNextDecayTime = now + Mathf.Max(0.25f, settings.overheatDecayInterval);
+-
+-                if (overheatStacks >= Mathf.Max(1, settings.overheatMaxStacks))
+-                {
+-                    TriggerOverheatExplosion(attackDamage);
+-                    overheatStacks = 0;
+-                    overheatLastAttackTime = float.NegativeInfinity;
+-                    overheatNextDecayTime = float.PositiveInfinity;
+-                }
++                uint version = sessionVersion;
++                TriggerOverheatExplosion(attackDamage);
++                if (version != sessionVersion || host.IsDead) return;
+             }
+ 
+-            if (ownership.HasVoidCell && UnityEngine.Random.value <= Mathf.Clamp01(settings.voidCellChance))
++            if (voidSource.HasValue)
+             {
+-                SpawnVoidCellProjectile(attackDamage, mask, range, forwardDirection);
++                SpawnVoidCellProjectile(attackDamage, mask, range, voidSource.Value);
+             }
+ 
+-            if (ownership.HasRuptureMuscle)
++            if (hadRupture)
+             {
+-                timed.ruptureMuscleStacks = Mathf.Clamp(timed.ruptureMuscleStacks + 0.5f, 0f, Mathf.Max(1f, settings.ruptureMuscleMaxStacks));
+-                timed.ruptureMuscleLastAttackTime = now;
++                timed.rupture.Record(attackTime, ruptureGeneration);
++                timed.SyncRuptureMovement(Time.timeAsDouble);
+             }
+         }
+ 
+-        public float ApplyPerTargetDamageModifiers(EnemyController enemy, float damage)
++        public ItemTargetHit PrepareTargetHit(EnemyController enemy, BasicAttackDamage damage, bool canSwitch)
+         {
+-            float adjustedDamage = Mathf.Max(0f, damage);
+-            if (enemy == null)
+-            {
+-                return adjustedDamage;
+-            }
+-
++            BasicAttackDamage adjusted = damage.Value < 0f ? (BasicAttackDamage)0f : damage;
++            if (enemy == null) return new ItemTargetHit(adjusted);
+             if (ownership.HasHeartSniper && queries.IsEnemyAboveHealthRatio(enemy, Mathf.Clamp01(settings.heartSniperHealthThreshold)))
+-            {
+-                adjustedDamage *= 1f + Mathf.Max(0f, settings.heartSniperDamageBonusRatio);
+-            }
+-
+-            if (!ownership.HasBioResonance || enemy == null)
+-            {
+-                return adjustedDamage;
+-            }
+-
+-            var enemyId=enemy.LogicalLife;
+-            if(enemyId==null||enemyId.IsRetired)return adjustedDamage;
+-            float now = enemyId.Clock(Time.time);
+-            int maxStacks = Mathf.Max(1, settings.bioResonanceMaxStacks);
+-            float window = Mathf.Max(0.1f, settings.bioResonanceStackWindow);
+-
+-            if (!resonanceStatesByEnemyId.TryGetValue(enemyId, out ResonanceState state))
+-            {
+-                state = new ResonanceState
+-                {
+-                    Stacks = 0,
+-                    LastHitTime = float.NegativeInfinity
+-                };
+-            }
+-
+-            int effectiveStacks = 0;
+-            if (now - state.LastHitTime <= window)
+-            {
+-                effectiveStacks = Mathf.Clamp(state.Stacks, 0, maxStacks);
+-            }
+-
+-            float stackBonus = Mathf.Max(0f, settings.bioResonanceStackDamageBonus) * effectiveStacks;
+-            adjustedDamage *= 1f + stackBonus;
+-
+-            state.Stacks = Mathf.Clamp(effectiveStacks + 1, 1, maxStacks);
+-            state.LastHitTime = now;
+-            resonanceStatesByEnemyId[enemyId] = state;
+-
+-            return adjustedDamage;
++                adjusted = adjusted.Scale(1f + Mathf.Max(0f, settings.heartSniperDamageBonusRatio));
++            return ownership.HasBioResonance
++                ? resonance.Prepare(enemy.LogicalLife, adjusted, canSwitch, Time.timeAsDouble,
++                    settings.bioResonanceStackWindow, settings.bioResonanceMaxStacks, settings.bioResonanceStackDamageBonus)
++                : new ItemTargetHit(adjusted);
+         }
+ 
+         public void TryApplyPostDamageExecutionInstinct(EnemyController enemy, float appliedDamage, uint? expectedGeneration = null)
+@@ -511,7 +439,7 @@ namespace Necrocis
+         public void ApplyCommonOnHitEffects(
+             EnemyController enemy,
+             float hitDamage,
+-            Vector3 hitPosition, uint? expectedGeneration = null)
++            Vector3 hitPosition, uint? expectedGeneration = null, ItemHitOrigin origin = ItemHitOrigin.DirectAttack, DamageResult directHit = default)
+         {
+             if (enemy == null)
+             {
+@@ -519,10 +447,9 @@ namespace Necrocis
+             }
+ 
+             // Spawn acid puddle immediately at hit position even when the enemy dies on impact.
+-            if (ownership.HasAcidicRupture)
++            if (origin == ItemHitOrigin.DirectAttack || origin == ItemHitOrigin.SplitProjectile)
+             {
+-                float tickDamage = Mathf.Max(0.1f, settings.acidTickDamage);
+-                AcidPuddle.Spawn(hitPosition, tickDamage, settings.acidDuration, GetExplosionRadius(), settings.acidTickInterval);
++                Acid.Spawn(hitPosition);
+             }
+ 
+             uint generation = expectedGeneration ?? enemy.SpawnGeneration;
+@@ -531,42 +458,35 @@ namespace Necrocis
+                 return;
+             }
+ 
+-            EnemyStatusEffectController status = queries.EnsureStatusController(enemy);
+-
+-            if (ownership.HasToxicMucosa)
+-            {
+-                float tickDamage = Mathf.Max(0.05f, hitDamage * settings.poisonTickDamageRatio);
+-                status?.ApplyPoison(settings.poisonDuration, settings.poisonTickInterval, tickDamage, host.GetItemHealthEffectSource(ToxicMucosaId, "poison"));
+-            }
+-
+-            if (enemy == null || enemy.SpawnGeneration != generation) return;
+-            if (ownership.HasFreezingNerve)
++            if (origin == ItemHitOrigin.DirectAttack || origin == ItemHitOrigin.SplitProjectile)
+             {
+-                status?.ApplyMoveSpeedSlow(settings.freezeSlowRatio, settings.freezeDuration);
+-            }
+-
+-            if (enemy == null || enemy.SpawnGeneration != generation) return;
+-            if (ownership.HasHemorrhageOrgan)
+-            {
+-                float tickDamage = Mathf.Max(0.05f, hitDamage * settings.bleedTickDamageRatio);
+-                status?.ApplyBleed(settings.bleedDuration, settings.bleedTickInterval, tickDamage, host.GetItemHealthEffectSource(HemorrhageOrganId, "bleed"));
++                Poison.Apply(enemy, generation, hitDamage, directHit);
++                Slow.Apply(enemy, generation, directHit);
++                Bleed.Apply(enemy, generation, hitDamage, directHit);
+             }
+         }
+ 
+         public void SpawnSplitProjectiles(Vector3 origin, Vector3 forwardDirection, float damage, LayerMask mask, float range)
++            => SpawnCapturedSplitProjectiles(origin, forwardDirection, damage, mask, range, CaptureSplitProfile());
++
++        public void SpawnCapturedSplitProjectiles(Vector3 origin, Vector3 forwardDirection, float damage, LayerMask mask,
++            float range, SplitAttackProfile profile)
+         {
++            if (!profile.Enabled) return;
++            var pool = queries.ResolvePool();
++            if (pool == null || !pool.EnsureInactiveCapacity(2)) return;
+             Vector3 forward = forwardDirection.sqrMagnitude > 0.0001f
+                 ? forwardDirection.normalized
+                 : Vector3.forward;
+             float angle = GetSplitAngle();
+-            float sideDamage = damage * GetSplitDamageMultiplier();
+-            float sideRange = range * GetSplitRangeMultiplier();
++            float sideDamage = profile.ScaleDamage(damage);
++            float sideRange = BeamAttackProfile.Scale(range, GetSplitRangeMultiplier());
+ 
+-            SpawnChildProjectile(origin, Quaternion.Euler(0f, angle, 0f) * forward, sideDamage, mask, sideRange, Projectile.SpawnKind.SplitChild, host.GetItemHealthEffectSource(SplitTissueId, "projectile"));
+-            SpawnChildProjectile(origin, Quaternion.Euler(0f, -angle, 0f) * forward, sideDamage, mask, sideRange, Projectile.SpawnKind.SplitChild, host.GetItemHealthEffectSource(SplitTissueId, "projectile"));
++            SpawnChildProjectile(origin, Quaternion.Euler(0f, angle, 0f) * forward, sideDamage, mask, sideRange, Projectile.SpawnKind.SplitChild, profile.Source, profile.ChildSize);
++            SpawnChildProjectile(origin, Quaternion.Euler(0f, -angle, 0f) * forward, sideDamage, mask, sideRange, Projectile.SpawnKind.SplitChild, profile.Source, profile.ChildSize);
+         }
+ 
+-        public void SpawnChildProjectile(Vector3 origin, Vector3 direction, float damage, LayerMask mask, float range, Projectile.SpawnKind spawnKind, HealthEffectSource source)
++        public void SpawnChildProjectile(Vector3 origin, Vector3 direction, float damage, LayerMask mask, float range, Projectile.SpawnKind spawnKind, HealthEffectSource source, float inheritedSize = 1f)
+         {
+             PlayerProjectilePool pool = queries.ResolvePool();
+             if (pool == null)
+@@ -589,7 +509,7 @@ namespace Necrocis
+                 return;
+             }
+ 
+-            projectile.LaunchWithItemContext(direction, damage, mask, range, host.ProjectileEffects, spawnKind, source);
++            projectile.LaunchWithItemContext(direction, damage, mask, range, host.ProjectileEffects, spawnKind, source, inheritedSize);
+             ProjectileDirectionalSprite directionalSprite = projectileObject.GetComponent<ProjectileDirectionalSprite>();
+             if (directionalSprite == null)
+             {
+@@ -599,232 +519,51 @@ namespace Necrocis
+             directionalSprite.SetDirection(direction);
+         }
+ 
+-        public void UpdateTentacleAutoAttack()
+-        {
+-            if (!ownership.hasOrganTentacleItem || !host.HasStatsOwner || host.IsDead)
+-            {
+-                return;
+-            }
+-
+-            if (Time.time < tentacleNextAutoAttackTime)
+-            {
+-                return;
+-            }
+-
+-            tentacleNextAutoAttackTime = Time.time + Mathf.Max(0.15f, settings.organTentacleAutoAttackInterval);
+-
+-            using var enemies = EnemyHitLife.CaptureOwned(EnemyController.ActiveEnemyControllers);
+-            var enemyData=enemies.Buffer;
+-            if (enemies.Length == 0)
+-            {
+-                return;
+-            }
+-
+-            Vector3 center = host.Transform.position;
+-            float radiusSqr = Mathf.Max(0.5f, settings.organTentacleAutoAttackRadius);
+-            radiusSqr *= radiusSqr;
+-            float damage = Mathf.Max(0.1f, host.AttackPower * Mathf.Max(0.05f, settings.organTentacleAutoAttackDamageMultiplier));
+-            int hitLimit = Mathf.Max(1, settings.organTentacleMaxTargets);
+-            int hitCount = 0;
+-
+-            HealthEffectSource source = host.GetItemHealthEffectSource(OrganTentacleId, "strike");
+-            for (int i = 0; i < enemies.Length && hitCount < hitLimit; i++)
+-            {
+-                EnemyController enemy = enemyData[i].Enemy;
+-                if (!enemyData[i].IsActiveCandidate || enemy.IsDead)
+-                {
+-                    continue;
+-                }
+-
+-                Vector3 toEnemy = enemy.transform.position - center;
+-                toEnemy.y = 0f;
+-                if (toEnemy.sqrMagnitude > radiusSqr)
+-                {
+-                    continue;
+-                }
+-
+-                float adjustedDamage = ApplyPerTargetDamageModifiers(enemy, damage);
+-                var hitLife = new EnemyHitLife(enemy);
+-                Vector3 hitPosition = enemy.transform.position;
+-                enemy.TakeDamage(adjustedDamage, source);
+-                TryApplyPostDamageExecutionInstinct(enemy, adjustedDamage, hitLife.Generation);
+-                ApplyCommonOnHitEffects(enemy, adjustedDamage, hitPosition, hitLife.Generation);
+-                Vector3 tentacleStart = host.GetPlayerVisualCenter();
+-                Vector3 tentacleEnd = enemy.transform.position + Vector3.up * 0.4f;
+-                Vector3 tentacleMidpoint = (tentacleStart + tentacleEnd) * 0.5f;
+-                Vector3 extendedHalfLength = (tentacleEnd - tentacleStart) * 0.625f;
+-                host.SpawnLineVisual(
+-                    "OrganTentacleStrike",
+-                    tentacleMidpoint - extendedHalfLength,
+-                    tentacleMidpoint + extendedHalfLength,
+-                    Color.white,
+-                    Color.white,
+-                    0.52f,
+-                    0.24f,
+-                    0.2f,
+-                    OrganTentacleEffectPath);
+-                hitCount++;
+-            }
+-        }
+-
+-        public void UpdateDecayStates()
+-        {
+-            float now = Time.time;
+-            if (ownership.hasOverheatedOrganItem)
+-            {
+-                if (overheatStacks > 0 && now >= overheatNextDecayTime)
+-                {
+-                    overheatStacks = 0;
+-                    overheatLastAttackTime = float.NegativeInfinity;
+-                    overheatNextDecayTime = float.PositiveInfinity;
+-                }
+-            }
+-            else
+-            {
+-                overheatStacks = 0;
+-                overheatLastAttackTime = float.NegativeInfinity;
+-                overheatNextDecayTime = float.PositiveInfinity;
+-            }
+-
+-            if (!ownership.hasBioResonanceItem)
+-            {
+-                resonanceStatesByEnemyId.Clear();
+-                return;
+-            }
+-
+-            if (resonanceStatesByEnemyId.Count == 0)
+-            {
+-                return;
+-            }
+-
+-            float cleanupThreshold = Mathf.Max(0.2f, settings.bioResonanceStackWindow * 4f);
+-            tempResonanceRemovalIds.Clear();
+-            foreach (KeyValuePair<EnemyLogicalLife, ResonanceState> pair in resonanceStatesByEnemyId)
+-            {
+-                if (pair.Key.IsRetired || pair.Key.Clock(now) - pair.Value.LastHitTime > cleanupThreshold)
+-                {
+-                    tempResonanceRemovalIds.Add(pair.Key);
+-                }
+-            }
+-
+-            for (int i = 0; i < tempResonanceRemovalIds.Count; i++)
+-            {
+-                resonanceStatesByEnemyId.Remove(tempResonanceRemovalIds[i]);
+-            }
+-        }
+-
+         public void TriggerOverheatExplosion(float attackDamage)
+         {
+-            host.SpawnOverheatExplosionVisual();
+-
++            uint version = sessionVersion;
+             Vector3 center = host.Transform.position;
+-            HealthEffectSource explosionSource = host.GetItemHealthEffectSource(OverheatedOrganId, "explosion");
+-            float radius = Mathf.Max(0.1f, settings.overheatExplosionRadius);
+-            float radiusSqr = radius * radius;
+-            float explosionDamage = Mathf.Max(
+-                0.1f,
+-                attackDamage * Mathf.Max(0.05f, settings.overheatExplosionDamageMultiplier));
++            var explosionSource = host.GetItemHealthEffectSource(OverheatedOrganId, "explosion");
++            var selfSource = host.GetItemHealthEffectSource(OverheatedOrganId, "self");
++            float cost = Mathf.Max(0, settings.overheatExplosionSelfDamage);
++            float radius = Mathf.Max(.1f, settings.overheatExplosionRadius);
++            float damage = BeamAttackProfile.Scale(attackDamage, Mathf.Max(.05f, settings.overheatExplosionDamageMultiplier));
+             using var enemies = EnemyHitLife.CaptureOwned(EnemyController.ActiveEnemyControllers);
+-            var enemyData=enemies.Buffer;
+-            if (enemies.Length > 0)
+-            {
+-                for (int i = 0; i < enemies.Length; i++)
+-                {
+-                    EnemyController enemy = enemyData[i].Enemy;
+-                    if (!enemyData[i].IsActiveCandidate || enemy.IsDead)
+-                    {
+-                        continue;
+-                    }
+-
+-                    Vector3 toEnemy = enemy.transform.position - center;
+-                    toEnemy.y = 0f;
+-                    if (toEnemy.sqrMagnitude > radiusSqr)
+-                    {
+-                        continue;
+-                    }
+-
+-                    float appliedDamage = ApplyPerTargetDamageModifiers(enemy, explosionDamage);
+-                    var hitLife = new EnemyHitLife(enemy);
+-                    Vector3 hitPosition = enemy.transform.position;
+-                    enemy.TakeDamage(appliedDamage, explosionSource);
+-                    TryApplyPostDamageExecutionInstinct(enemy, appliedDamage, hitLife.Generation);
+-                    ApplyCommonOnHitEffects(enemy, appliedDamage, hitPosition, hitLife.Generation);
+-                }
+-            }
+-
+-
+-        }
+-
+-        public void SpawnVoidCellProjectile(float attackDamage, LayerMask mask, float range, Vector3 fallbackDirection)
+-        {
+-            EnemyController target = FindRandomEnemyWithinRadius(12f);
+-            if (target == null)
++            bool canSwitchTarget = true;
++            host.SpawnOverheatExplosionVisual();
++            for (int i = 0; i < enemies.Length; i++)
+             {
+-                return;
+-            }
+-
+-            Vector3 targetPos = target.transform.position;
+-            Vector2 randomCircle = UnityEngine.Random.insideUnitCircle.normalized * Mathf.Max(0.3f, settings.voidCellSpawnRadius);
+-            Vector3 spawnPos = targetPos + new Vector3(randomCircle.x, 0f, randomCircle.y);
+-            spawnPos.y = host.Transform.position.y + 0.2f;
++                if (version != sessionVersion) return;
++                var life = enemies.Buffer[i];
++                var enemy = life.Enemy;
++                if (!life.IsActiveCandidate || enemy.IsDead) continue;
++                Vector3 hitPosition = enemy.transform.position;
++                Vector3 delta = hitPosition - center;
++                delta.y = 0f;
++                if (delta.sqrMagnitude > radius * radius) continue;
+ 
+-            Vector3 shootDir = targetPos - spawnPos;
+-            shootDir.y = 0f;
+-            if (shootDir.sqrMagnitude <= 0.0001f)
+-            {
+-                shootDir = fallbackDirection.sqrMagnitude > 0.0001f ? fallbackDirection.normalized : Vector3.forward;
++                var hit = PrepareTargetHit(enemy, damage, canSwitchTarget);
++                float adjusted = hit.Damage;
++                if (enemy.TakeItemHit(hit, explosionSource).IsUnblockedHit) canSwitchTarget = false;
++                if (version != sessionVersion) return;
++                TryApplyPostDamageExecutionInstinct(enemy, adjusted, life.Generation);
++                if (version != sessionVersion) return;
++                ApplyCommonOnHitEffects(enemy, adjusted, hitPosition, life.Generation, ItemHitOrigin.IndirectItem);
+             }
+-
+-            SpawnChildProjectile(
+-                spawnPos,
+-                shootDir.normalized,
+-                Mathf.Max(0.05f, attackDamage * Mathf.Max(0.05f, settings.voidCellDamageMultiplier)),
+-                mask,
+-                Mathf.Max(0.25f, range * 0.6f),
+-                Projectile.SpawnKind.SplitChild, host.GetItemHealthEffectSource(VoidCellId, "projectile"));
++            if (version == sessionVersion && !host.IsDead) host.PayHealthCost(cost, selfSource);
+         }
+ 
+-        public EnemyController FindRandomEnemyWithinRadius(float radius)
++        private void SpawnVoidCellProjectile(float attackDamage, LayerMask mask, float range, HealthEffectSource source)
+         {
+-            var enemies = EnemyController.ActiveEnemyControllers;
+-            if (enemies == null || enemies.Count == 0)
+-            {
+-                return null;
+-            }
+-
+-            randomEnemyCandidates.Clear();
+-            Vector3 center = host.GlobalPlayerPosition;
+-            float radiusSqr = Mathf.Max(0.5f, radius);
+-            radiusSqr *= radiusSqr;
+-
+-            for (int i = 0; i < enemies.Count; i++)
+-            {
+-                EnemyController enemy = enemies[i];
+-                if (enemy == null || enemy.IsDead)
+-                {
+-                    continue;
+-                }
+-
+-                Vector3 toEnemy = enemy.transform.position - center;
+-                toEnemy.y = 0f;
+-                if (toEnemy.sqrMagnitude > radiusSqr)
+-                {
+-                    continue;
+-                }
+-
+-                randomEnemyCandidates.Add(enemy);
+-            }
+-
+-            if (randomEnemyCandidates.Count == 0)
+-            {
+-                return null;
+-            }
++            var pool = queries.ResolvePool();
++            if (pool == null || !pool.IsPrefabAssigned) return;
++            float rangeBudget = Mathf.Max(.25f, range * .6f);
++            float bodyRadius = PlayerAttackGeometry.ColliderRadius(pool.PooledPrefab.GetComponent<Collider>());
++            if (!voidTargets.TryFind(host.Transform, mask, rangeBudget, settings.voidCellSpawnRadius, bodyRadius,
++                    out var position, out var direction)) return;
+ 
+-            int index = UnityEngine.Random.Range(0, randomEnemyCandidates.Count);
+-            EnemyController selected = randomEnemyCandidates[index];
+-            randomEnemyCandidates.Clear();
+-            return selected;
++            float damage = BeamAttackProfile.Scale(attackDamage, settings.voidCellDamageMultiplier);
++            SpawnChildProjectile(position, direction, damage, mask, rangeBudget, Projectile.SpawnKind.VoidCellChild, source);
+         }
+-        private const string OrganTentacleEffectPath = "ItemEffects/organ_tentacle_effect";
+     }
+ }
+diff --git a/Assets/_Project/Scripts/Gameplay/Items/Execution/ItemOwnershipTransitions.cs b/Assets/_Project/Scripts/Gameplay/Items/Execution/ItemOwnershipTransitions.cs
+index c7ba089a..02233929 100644
+--- a/Assets/_Project/Scripts/Gameplay/Items/Execution/ItemOwnershipTransitions.cs
++++ b/Assets/_Project/Scripts/Gameplay/Items/Execution/ItemOwnershipTransitions.cs
+@@ -13,9 +13,6 @@ namespace Necrocis
+         internal ItemOwnershipTransitions(IItemCombatHost host){this.host=host;}
+         public bool IsPersistentRuntimeOwned(string id)
+         {
+-            if(string.Equals(id,RecoveryFactorId,StringComparison.OrdinalIgnoreCase))return hasRecoveryFactorItem;
+-            if(string.Equals(id,PlateletMembraneId,StringComparison.OrdinalIgnoreCase))return hasPlateletMembraneItem;
+-            if(string.Equals(id,DecayOrganId,StringComparison.OrdinalIgnoreCase))return hasDecayOrganItem;
+             if(string.Equals(id,BloodContractId,StringComparison.OrdinalIgnoreCase))return hasBloodContractItem;
+             if(string.Equals(id,SplitRegenerationId,StringComparison.OrdinalIgnoreCase))return hasSplitRegenerationItem;
+             return false;
+@@ -24,8 +21,8 @@ namespace Necrocis
+         public bool hasAnyCachedItems { get; private set; }
+         public bool hasPersistentStatItems { get; private set; }
+         public bool hasDefensiveUpdateItems { get; private set; }
+-        public bool hasPlateletMembraneItem { get; private set; }
+-        public bool hasRecoveryFactorItem { get; private set; }
++        public bool hasPlateletMembraneItem => timed.shieldRuntime.Stage != null;
++        public bool hasRecoveryFactorItem => timed.recoveryRuntime.Stage != null;
+         public bool hasBioBarrierItem { get; private set; }
+         public bool hasSplitRegenerationItem { get; private set; }
+         public bool hasBloodContractItem { get; private set; }
+@@ -51,25 +48,69 @@ namespace Necrocis
+         public bool hasGrotesqueGrowthItem { get; private set; }
+         public bool hasMutationRampageItem { get; private set; }
+         public bool hasFrenzyHormoneItem { get; private set; }
+-        public bool hasDecayStateItems { get; private set; }
+         public bool hasOverheatedOrganItem { get; private set; }
+-        public bool hasBioResonanceItem { get; private set; }
+         public bool hasUnstableCoreItem { get; private set; }
+         internal readonly HashSet<string> acquiredItemIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+ 
+         public bool HasHomingCell => HasItem(HomingCellId);
+         public bool HasRefluxOrgan => HasItem(RefluxOrganId);
+-        public bool HasPiercingMucus => HasItem(PiercingMucusId);
++        public bool HasPiercingMucus => PiercingDefinition != null;
++        public PiercingItemCatalog.Definition PiercingDefinition
++        {
++            get
++            {
++                for (int i = PiercingItemCatalog.Items.Count - 1; i >= 0; i--)
++                {
++                    var definition = PiercingItemCatalog.Items[i];
++                    if (HasItem(definition.Id)) return definition;
++                }
++                return null;
++            }
++        }
+         public bool HasLaryngealNerve => HasItem(LaryngealNerveId);
+-        public bool HasBeamOrgan => HasItem(BeamOrganId);
+-        public bool HasSplitTissue => HasItem(SplitTissueId);
++        public bool HasBeamOrgan => BeamDefinition != null;
++        public BeamItemCatalog.Definition BeamDefinition
++        {
++            get
++            {
++                BeamItemCatalog.Definition highest = null;
++                foreach (var definition in BeamItemCatalog.Items)
++                    if (HasItem(definition.Id) && BeamItemCatalog.IsHigher(definition, highest)) highest = definition;
++                return highest;
++            }
++        }
++        public bool HasSplitTissue => SplitDefinition != null;
++        public SplitItemCatalog.Definition SplitDefinition
++        {
++            get
++            {
++                SplitItemCatalog.Definition highest = null;
++                foreach (var definition in SplitItemCatalog.Items)
++                    if (HasItem(definition.Id) && SplitItemCatalog.IsHigher(definition, highest)) highest = definition;
++                return highest;
++            }
++        }
+         public bool HasExplosiveBloodCell => HasItem(ExplosiveBloodCellId);
+-        public bool HasAcidicRupture => HasItem(AcidicRuptureId);
++        public bool HasAcidicRupture => AcidDefinition != null;
++        public AcidItemCatalog.Definition AcidDefinition
++        {
++            get
++            {
++                AcidItemCatalog.Definition highest = null;
++                foreach (var definition in AcidItemCatalog.Items)
++                    if (HasItem(definition.Id) && (highest == null || definition.Tier > highest.Tier)) highest = definition;
++                return highest;
++            }
++        }
+         public bool HasPulseBullet => HasItem(PulseBulletId);
+-        public bool HasVascularReflection => HasItem(VascularReflectionId);
+-        public bool HasToxicMucosa => HasItem(ToxicMucosaId);
+-        public bool HasFreezingNerve => HasItem(FreezingNerveId);
+-        public bool HasHemorrhageOrgan => HasItem(HemorrhageOrganId);
++        public bool HasVascularReflection => WallReflection != null;
++        public WallReflectionCatalog.Definition WallReflection { get; private set; }
++        public bool HasToxicMucosa => PoisonDefinition != null;
++        public PoisonItemCatalog.Definition PoisonDefinition { get; private set; }
++        public bool HasFreezingNerve => SlowDefinition != null;
++        public SlowItemCatalog.Definition SlowDefinition { get; private set; }
++        public bool HasHemorrhageOrgan => BleedDefinition != null;
++        public BleedItemCatalog.Definition BleedDefinition { get; private set; }
+         public bool HasOverheatedOrgan => HasItem(OverheatedOrganId);
+         public bool HasMutantEye => HasItem(MutantEyeId);
+         public bool HasOrganTentacle => HasItem(OrganTentacleId);
+@@ -89,8 +130,8 @@ namespace Necrocis
+         public bool HasSeveranceReflex => HasItem(SeveranceReflexId);
+         public bool HasBioGamble => HasItem(BioGambleId);
+         public bool HasExoskeleton => HasItem(ExoskeletonId);
+-        public bool HasPlateletMembrane => HasItem(PlateletMembraneId);
+-        public bool HasRecoveryFactor => HasItem(RecoveryFactorId);
++        public bool HasPlateletMembrane => hasPlateletMembraneItem;
++        public bool HasRecoveryFactor => hasRecoveryFactorItem;
+         public bool HasReflectiveSkin => HasItem(ReflectiveSkinId);
+         public bool HasBioBarrier => HasItem(BioBarrierId);
+         public bool HasSplitRegeneration => HasItem(SplitRegenerationId);
+@@ -128,7 +169,6 @@ namespace Necrocis
+             }
+ 
+             RebuildItemCache();
+-            if (acquiredItem.ItemId == RecoveryFactorId) timed.recoveryRuntime.Schedule(Time.time, settings.recoveryFactorInterval);
+         }
+ 
+         public void HandleItemRemoved(PlayerItemManager _, PlayerItemManager.AcquiredPlayerItem removedItem)
+@@ -148,7 +188,19 @@ namespace Necrocis
+         {
+             acquiredItemIds.Clear();itemCacheInitialized=true;
+             host.CopyItemIdsTo(acquiredItemIds);
++            SlowDefinition = (SlowItemCatalog.Definition)ItemTierCatalog.FindHighest(SlowItemCatalog.FamilyId, acquiredItemIds);
++            BleedDefinition = (BleedItemCatalog.Definition)ItemTierCatalog.FindHighest(BleedItemCatalog.FamilyId, acquiredItemIds);
++            PoisonDefinition = (PoisonItemCatalog.Definition)ItemTierCatalog.FindHighest(PoisonItemCatalog.FamilyId, acquiredItemIds);
++            WallReflection = (WallReflectionCatalog.Definition)ItemTierCatalog.FindHighest(WallReflectionCatalog.FamilyId, acquiredItemIds);
++            var recovery = (RecoveryItemCatalog.Definition)ItemTierCatalog.FindHighest(RecoveryItemCatalog.FamilyId, acquiredItemIds);
++            var restoring = recovery == null ? null : host.TakeRestoringItemState(recovery.Id);
++            if (recovery != null && timed.recoveryRuntime.Stage != null && timed.recoveryRuntime.Stage != recovery && restoring == null)
++                host.SyncCombatRecovery();
++            timed.recoveryRuntime.SetStage(recovery, Time.timeAsDouble, restoring);
++            var shield = (ShieldItemCatalog.Definition)ItemTierCatalog.FindHighest(ShieldItemCatalog.FamilyId, acquiredItemIds);
++            bool shieldChanged = timed.shieldRuntime.SetStage(shield, Time.timeAsDouble, shield == null ? null : host.TakeRestoringItemState(shield.Id));
+             RefreshItemRuntimeFlags();
++            if (shieldChanged) host.UpdatePlateletMembraneOutline();
+         }
+ 
+         public void EnsureActiveForInventoryChange()
+@@ -176,18 +228,30 @@ namespace Necrocis
+                 || HasCachedItem(ImperfectRegenerationId)
+                 || HasCachedItem(ExoskeletonId);
+ 
+-            hasPlateletMembraneItem = HasCachedItem(PlateletMembraneId);
+-            hasRecoveryFactorItem = HasCachedItem(RecoveryFactorId);
+             hasBioBarrierItem = HasCachedItem(BioBarrierId);
+             hasSplitRegenerationItem = HasCachedItem(SplitRegenerationId);
+ 
+             hasBloodContractItem = HasCachedItem(BloodContractId);
+             hasSeveranceReflexItem = HasCachedItem(SeveranceReflexId);
++            if (hasSeveranceReflexItem && host.TakeRestoringItemState(SeveranceReflexId) is SavedItemStateData savedReflex)
++                timed.severance.Restore(Time.timeAsDouble, savedReflex.severanceReflexSecondsRemaining, host.Settings.severanceReflexDuration);
+             hasRampageBloodFlowItem = HasCachedItem(RampageBloodFlowId);
++            var savedRampage = hasRampageBloodFlowItem ? host.TakeRestoringItemState(RampageBloodFlowId) : null;
++            if (savedRampage != null)
++                timed.rampage.Restore(savedRampage, host.Settings.rampageMoveSecondsPerBonus, host.Settings.rampageIdleSecondsPerDecay, host.Settings.rampageMaxAttackBonus);
++            if (!hasRampageBloodFlowItem) timed.rampage.Clear();
++            host.TrackRampageWalking(hasRampageBloodFlowItem);
+             hasDecayOrganItem = HasCachedItem(DecayOrganId);
++            timed.SyncDecayOwnership(hasDecayOrganItem ? host.TakeRestoringItemState(DecayOrganId) : null);
+             hasRuptureMuscleItem = HasCachedItem(RuptureMuscleId);
++            timed.SyncRuptureOwnership(hasRuptureMuscleItem ? host.TakeRestoringItemState(RuptureMuscleId) : null);
+             hasImperfectRegenItem = HasCachedItem(ImperfectRegenerationId);
++            if (!hasImperfectRegenItem) timed.imperfectRegen.Clear();
++            else if (host.TakeRestoringItemState(ImperfectRegenerationId) is SavedItemStateData savedRegen)
++                timed.RestoreImperfectRegen(savedRegen);
+             hasOrganTentacleItem = HasCachedItem(OrganTentacleId);
++            timed.tentacleClock.SetOwned(hasOrganTentacleItem, Time.timeAsDouble, host.Settings.organTentacleAutoAttackInterval,
++                hasOrganTentacleItem ? host.TakeRestoringItemState(OrganTentacleId) : null);
+ 
+             hasSporeColonyItem = HasCachedItem(SporeColonyId);
+             hasBloodDroneItem = HasCachedItem(BloodDroneId);
+@@ -205,8 +269,13 @@ namespace Necrocis
+             hasFrenzyHormoneItem = HasCachedItem(FrenzyHormoneId);
+ 
+             hasOverheatedOrganItem = HasCachedItem(OverheatedOrganId);
+-            hasBioResonanceItem = HasCachedItem(BioResonanceId);
++            var savedHeat = hasOverheatedOrganItem ? host.TakeRestoringItemState(OverheatedOrganId) : null;
++            if (savedHeat != null)
++                timed.overheatRuntime.Restore(savedHeat, Time.timeAsDouble, host.Settings.overheatStackWindow, host.Settings.overheatMaxStacks);
+             hasUnstableCoreItem = HasCachedItem(UnstableCoreId);
++            if (hasUnstableCoreItem)
++                timed.unstableCore.Acquire(Time.timeAsDouble, host.Settings.unstableCoreMinAttackRatio,
++                    host.Settings.unstableCoreMaxAttackRatio, host.Settings.unstableCoreRerollInterval, host.TakeRestoringItemState(UnstableCoreId));
+ 
+             RefreshDerivedUpdateFlags();
+             timed.SyncPersistentStatModifiers();
+@@ -222,7 +291,7 @@ namespace Necrocis
+                 || hasRecoveryFactorItem
+                 || hasBioBarrierItem
+                 || hasSplitRegenerationItem;
+-            hasMovementTrackingItems = hasRampageBloodFlowItem || hasBioBarrierItem;
++            hasMovementTrackingItems = hasBioBarrierItem;
+             hasBioCompanionUpdateItems =
+                 hasSporeColonyItem
+                 || hasBloodDroneItem
+@@ -242,26 +311,20 @@ namespace Necrocis
+                 || timed.grotesqueGrowthModifierApplied
+                 || timed.mutationRampageModifierApplied
+                 || timed.frenzyHormoneModifierApplied;
+-            hasDecayStateItems = hasOverheatedOrganItem || hasBioResonanceItem || attack.resonanceStatesByEnemyId.Count > 0 || attack.overheatStacks > 0;
+         }
+ 
+         public void ResetInactiveItemRuntimeState()
+         {
++            attack.Acid.SyncOwnership();
+             float now = Time.time;
+             foreach(var runtime in timed.PersistentRuntimes.Values)
+                 if(IsPersistentRuntimeOwned(runtime.ItemId))runtime.OnAcquire(now,timed.PersistentSettings);
+ 
+             if (!hasPlateletMembraneItem)
+             {
+-                timed.shieldRuntime.OnRemove(now,timed.PersistentSettings);
+                 host.ClearPlateletMembraneOutline();
+             }
+ 
+-            if (!hasRecoveryFactorItem)
+-            {
+-                timed.recoveryRuntime.OnRemove(now,timed.PersistentSettings);
+-            }
+-
+             if (!hasBioBarrierItem)
+             {
+                 timed.bioBarrierIdleTime = 0f;
+@@ -279,10 +342,6 @@ namespace Necrocis
+                     host.Recipient.RemoveModifiersFromSource(host.ModifierSource);
+             }
+ 
+-            if (!hasSeveranceReflexItem)
+-            {
+-                timed.severanceReflexBuffUntil = float.NegativeInfinity;
+-            }
+ 
+             if (!hasMovementTrackingItems)
+             {
+@@ -291,31 +350,6 @@ namespace Necrocis
+                 timed.movementIntensity = 0f;
+             }
+ 
+-            if (!hasRampageBloodFlowItem)
+-            {
+-                timed.rampageMoveAccumulatedTime = 0f;
+-                timed.rampageIdleAccumulatedTime = 0f;
+-                timed.rampageAttackBonus = 0;
+-            }
+-
+-            if (!hasDecayOrganItem)
+-            {
+-                timed.decayRuntime.OnRemove(now,timed.PersistentSettings);
+-            }
+-
+-            if (!hasRuptureMuscleItem)
+-            {
+-                timed.ruptureMuscleStacks = 0f;
+-                timed.ruptureMuscleLastAttackTime = float.NegativeInfinity;
+-                timed.ApplyRuptureMovePenalty(0f);
+-            }
+-
+-            if (!hasImperfectRegenItem)
+-            {
+-                timed.imperfectRegenPendingHeal = 0f;
+-                timed.imperfectRegenHealReadyTime = float.PositiveInfinity;
+-                timed.imperfectRegenCooldownUntil = float.NegativeInfinity;
+-            }
+ 
+             if (!hasSporeColonyItem)
+             {
+@@ -381,28 +415,10 @@ namespace Necrocis
+                 timed.frenzyHormoneCooldownUntil = float.NegativeInfinity;
+             }
+ 
+-            if (!hasOverheatedOrganItem)
+-            {
+-                attack.overheatStacks = 0;
+-                attack.overheatLastAttackTime = float.NegativeInfinity;
+-                attack.overheatNextDecayTime = float.PositiveInfinity;
+-            }
+-
+-            if (!hasBioResonanceItem)
+-            {
+-                attack.resonanceStatesByEnemyId.Clear();
+-            }
++            if (!hasOverheatedOrganItem) timed.overheatRuntime.Clear();
+ 
+-            if (!hasUnstableCoreItem)
+-            {
+-                attack.unstableCoreCurrentMultiplier = 1f;
+-                attack.unstableCoreInitialized = false;
+-                attack.unstableCoreNextRerollTime = 0f;
+-                if (host.UnstableCoreOverlay != null)
+-                {
+-                    host.UnstableCoreOverlay.enabled = false;
+-                }
+-            }
++            if (!hasUnstableCoreItem && host.UnstableCoreOverlay != null)
++                host.UnstableCoreOverlay.enabled = false;
+         }
+ 
+         public void SleepIfInventoryEmpty()
+diff --git a/Assets/_Project/Scripts/Gameplay/Items/ItemDefinition.cs b/Assets/_Project/Scripts/Gameplay/Items/ItemDefinition.cs
+index 51b4cae8..0a31fc44 100644
+--- a/Assets/_Project/Scripts/Gameplay/Items/ItemDefinition.cs
++++ b/Assets/_Project/Scripts/Gameplay/Items/ItemDefinition.cs
+@@ -12,74 +12,121 @@ namespace Necrocis
+         public string DisplayName { get; }
+         public string LegacyDescription { get; }
+         public PlayerItemCategory Category { get; }
+-        public ItemDefinition(string id, string name, string description, PlayerItemCategory category)
+-        { ItemId = id; DisplayName = name; LegacyDescription = description; Category = category; }
++        public string CardDescription { get; }
++        public ItemDefinition(string id, string name, string description, PlayerItemCategory category, string cardDescription = null)
++        {
++            ItemId = id;
++            DisplayName = name;
++            LegacyDescription = description;
++            Category = category;
++            CardDescription = cardDescription ?? description;
++        }
+     }
+ 
+     public static class ItemDefinitions
+     {
+         private static readonly ReadOnlyCollection<ItemDefinition> definitions = Array.AsReadOnly(new[]
+         {
+-            new ItemDefinition("double_core", "이중핵", "발사체 2개 발사 (각 70% 피해, 삼중핵과 함께 보유 시 4발·각 50%)", PlayerItemCategory.BasicProjectile),
+-            new ItemDefinition("triple_core", "삼중핵", "발사체 3개 발사 (각 50% 피해, 이중핵과 함께 보유 시 4발)", PlayerItemCategory.BasicProjectile),
+-            new ItemDefinition("homing_cell", "유도 세포", "적을 추적하는 유도 투사체 (광선은 전방 45도 안의 가까운 적을 조준)", PlayerItemCategory.BasicProjectile),
+-            new ItemDefinition("hypertrophy_cell", "비대 세포", "투사체 크기·충돌 범위 45%, 사거리 25% 증가 (광선 폭·사거리에도 적용)", PlayerItemCategory.BasicProjectile),
+-            new ItemDefinition("reflux_organ", "역류 장기", "왕복 경로마다 최대 3명 타격, 복귀 피해 60% (광선 사용 시 피해 +20%)", PlayerItemCategory.BasicProjectile),
+-            new ItemDefinition("piercing_mucus", "관통 점액", "최대 3명 관통, 관통마다 피해 25% 감소 (광선 사용 시 피해 +20%)", PlayerItemCategory.BasicProjectile),
+-            new ItemDefinition("laryngeal_nerve", "후두 신경", "뒤쪽으로 75% 피해의 추가 투사체 발사", PlayerItemCategory.BasicProjectile),
+-            new ItemDefinition("beam_organ", "광선 기관", "80% 피해의 관통 광선 공격 (다중핵·후방·증식·분열·폭발 적용, 궤도 효과는 광선 보너스로 전환)", PlayerItemCategory.BasicProjectile),
+-            new ItemDefinition("split_tissue", "분열 조직", "적 명중 시 양옆으로 각각 35% 피해의 추가 투사체 생성 (추가 분열 없음)", PlayerItemCategory.BasicProjectile),
+-            new ItemDefinition("explosive_blood_cell", "폭발 혈구", "원거리 직접 피해 70%, 주변 적에게 같은 피해의 폭발 공격", PlayerItemCategory.BasicProjectile),
+-            new ItemDefinition("acidic_rupture", "산성 파열", "적중 위치에 4초간 초당 0.5 피해의 산성 장판 생성 (최대 2개, 근처 장판은 지속 갱신)", PlayerItemCategory.BasicProjectile),
+-            new ItemDefinition("cell_proliferation", "세포 증식", "공격마다 25% 확률로 0.5초 후 70% 피해의 추가 공격", PlayerItemCategory.BasicProjectile),
+-            new ItemDefinition("pulse_bullet", "맥동 탄환", "투사체가 이동하며 크기와 충돌 범위가 변화 (광선 사용 시 폭 +20%)", PlayerItemCategory.BasicProjectile),
+-            new ItemDefinition("vascular_reflection", "혈관 반사", "벽에 튕기는 반사 투사체 (광선 사용 시 피해 +15%)", PlayerItemCategory.BasicProjectile),
+-            new ItemDefinition("toxic_mucosa", "독성 점막", "적중 시 4초간 1초마다 적중 피해의 15% 중독 피해 (지속 갱신, 강한 중독 유지)", PlayerItemCategory.BasicProjectile),
+-            new ItemDefinition("freezing_nerve", "빙결 신경", "공격 적중 시 2초간 적 이동속도 30% 감소", PlayerItemCategory.BasicProjectile),
+-            new ItemDefinition("hemorrhage_organ", "출혈 기관", "적중 시 3.2초간 0.8초마다 적중 피해의 15% 출혈 피해 (지속 갱신, 강한 출혈 유지)", PlayerItemCategory.BasicProjectile),
+-            new ItemDefinition("overheated_organ", "과열 기관", "연속 공격마다 공격속도 +6% (10중첩 시 주변 150% 피해 후 중첩 초기화, 자해 없음)", PlayerItemCategory.BasicProjectile),
+-            new ItemDefinition("mutant_eye", "돌연변이 안구", "발사 방향이 좌우 20도 내에서 무작위 변화, 기본 공격 피해 +2.5", PlayerItemCategory.BasicProjectile),
+-            new ItemDefinition("organ_tentacle", "장기 촉수", "주변 적 최대 2명을 1.2초마다 공격력의 30% 피해로 자동 공격", PlayerItemCategory.BasicProjectile),
+-            new ItemDefinition("rampage_bloodflow", "폭주 혈류", "이동 6초마다 기본 공격 피해 +0.75 (최대 +2.25), 정지 시 4초마다 감소", PlayerItemCategory.BasicProjectile),
+-            new ItemDefinition("muscle_spasm", "근육 경련", "근접 공격 범위 1.7배, 근접 공격속도 20% 감소 (원거리 공속 유지)", PlayerItemCategory.BasicProjectile),
+-            new ItemDefinition("unstable_core", "불안정 핵", "5초마다 기본 공격 피해가 90~150% 사이에서 변경", PlayerItemCategory.BasicProjectile),
+-            new ItemDefinition("bio_resonance", "생체 공명", "3초 내 같은 적 연속 공격 시 피해 +10% (최대 +30%)", PlayerItemCategory.BasicProjectile),
+-            new ItemDefinition("blood_pressure_burst", "혈압 폭발", "잃은 체력 10%당 공격속도 +6% (최대 +54%)", PlayerItemCategory.BasicProjectile),
+-            new ItemDefinition("void_cell", "공허 세포", "공격 시 20% 확률로 적 주변에서 70% 피해의 추가 탄환 생성", PlayerItemCategory.BasicProjectile),
+-            new ItemDefinition("forbidden_growth", "금단 성장", "최대 체력 -2, 공격력 +3", PlayerItemCategory.BasicProjectile),
+-            new ItemDefinition("overclock_nerve", "과속 신경", "최대 체력 -2, 이동속도 +2 증가", PlayerItemCategory.BasicProjectile),
+-            new ItemDefinition("blood_contract", "피의 계약", "적 20명 처치마다 최대 체력 +1 및 회복 (최대 +4), 완료 전 받는 피해 1.25배·80킬 완료 시 페널티 해제", PlayerItemCategory.BasicProjectile),
+-            new ItemDefinition("hyperplasia_heart", "과증식 심장", "잃은 체력에 비례해 기본 공격 피해 증가 (최대 +3)", PlayerItemCategory.BasicProjectile),
+-            new ItemDefinition("decay_organ", "부패 장기", "전투 시간 90초마다 기본 공격 피해 +0.5 (최대 +3)", PlayerItemCategory.BasicProjectile),
+-            new ItemDefinition("rupture_muscle", "파열 근육", "공격 2회마다 기본 공격 피해 +1·이동속도 -0.15 (최대 3중첩)", PlayerItemCategory.BasicProjectile),
+-            new ItemDefinition("imperfect_regeneration", "불완전 재생", "최대 체력 -2, 피격 2초 후 체력 +1 회복 (15초 쿨타임)", PlayerItemCategory.BasicProjectile),
+-            new ItemDefinition("severance_reflex", "절단 반사", "피격 후 5초간 기본 공격 피해 +3", PlayerItemCategory.BasicProjectile),
+-            new ItemDefinition("bio_gamble", "생체 도박", "기본 성장량 보장, 30% 확률로 성장량 2배", PlayerItemCategory.BasicProjectile),
+-            new ItemDefinition("exoskeleton", "외골격", "받는 피해 25% 감소, 대신 이동속도 -1.5", PlayerItemCategory.BasicProjectile),
+-            new ItemDefinition("platelet_membrane", "혈소판 막", "피해 1을 흡수하는 보호막 (소진 후 20초에 재생성)", PlayerItemCategory.BasicProjectile),
+-            new ItemDefinition("recovery_factor", "회복 인자", "전투 시간 45초마다 체력 +1 회복", PlayerItemCategory.BasicProjectile),
+-            new ItemDefinition("reflective_skin", "반사 피부", "피격 시 실제 받은 피해의 75% 반사", PlayerItemCategory.BasicProjectile),
+-            new ItemDefinition("bio_barrier", "생체 장막", "정지 0.5초마다 받는 피해 10% 감소 (최대 30%)", PlayerItemCategory.BasicProjectile),
+-            new ItemDefinition("split_regeneration", "분열 재생", "한 런에 한 번, 체력이 0이 되기 직전 체력 4로 부활하고 1.5초 무적", PlayerItemCategory.BasicProjectile),
+-            new ItemDefinition("infected_host", "감염 숙주", "잡몹 처치 시 15% 확률로 6초간 30% 피해의 아군 생성 (최대 2명)", PlayerItemCategory.BasicProjectile),
+-            new ItemDefinition("spore_colony", "포자 군집", "일정 시간마다 적에게 달려드는 작은 포자 생명체 소환", PlayerItemCategory.BasicProjectile),
+-            new ItemDefinition("blood_drone", "혈액 드론", "1초마다 가까운 적에게 공격력의 25% 피해", PlayerItemCategory.BasicProjectile),
+-            new ItemDefinition("guardian_organ", "수호 장기", "플레이어 주변을 맴돌며 4초마다 적 투사체 하나 방어", PlayerItemCategory.BasicProjectile),
+-            new ItemDefinition("tentacle_colony", "촉수 군체", "3초마다 적 2명에게 1.2초간 50% 둔화와 10% 피해", PlayerItemCategory.BasicProjectile),
+-            new ItemDefinition("electric_neural_network", "전기 신경망", "적 처치 시 최대 3명에게 공격력 40%의 연쇄 전류 (최소 피해 1, 5초 쿨타임)", PlayerItemCategory.BasicProjectile),
+-            new ItemDefinition("infection_transference", "감염 전이", "적 처치 시 주변 3명에게 3초간 초당 공격력 15% 감염 피해 (최소 0.5, 5초 쿨타임)", PlayerItemCategory.BasicProjectile),
+-            new ItemDefinition("macrophage", "대식 세포", "적 처치 시 5초간 공격력 +0.75 (최대 3중첩)", PlayerItemCategory.BasicProjectile),
+-            new ItemDefinition("gluttonous_organ", "폭식 장기", "적 처치 시 3초 동안 이동속도 증가 (최대 4스택)", PlayerItemCategory.BasicProjectile),
+-            new ItemDefinition("heart_sniper", "심장 저격", "체력 60% 이상인 적에게 직접 공격 피해 25% 증가", PlayerItemCategory.BasicProjectile),
+-            new ItemDefinition("bloodflow_acceleration", "혈류 가속", "보스·엘리트 근처에서 공격속도 25% 증가", PlayerItemCategory.BasicProjectile),
+-            new ItemDefinition("focused_nerve", "집중 신경", "주변 적 1명 이하일 때 기본 공격 피해 +2.5, 2~3명일 때 +1.25", PlayerItemCategory.BasicProjectile),
+-            new ItemDefinition("execution_instinct", "처형 본능", "체력 30% 미만 적을 35% 확률로 처형 (보스·엘리트는 추가 피해 100%)", PlayerItemCategory.BasicProjectile),
+-            new ItemDefinition("berserk_cell", "광폭 세포", "보스전 진입 시 15초간 공격력 +0.5, 이동속도 +0.5, 공격속도 +25%", PlayerItemCategory.BasicProjectile),
+-            new ItemDefinition("unstable_cell", "불안정 세포", "투사체 속도 50~150%, 느린 탄 30%는 피해 130% (광선도 30% 확률로 피해 130%)", PlayerItemCategory.BasicProjectile),
+-            new ItemDefinition("grotesque_growth", "기괴 성장", "10초마다 소형화·이동속도 +1 또는 대형화·공격력 +2·이동속도 -0.25", PlayerItemCategory.BasicProjectile),
+-            new ItemDefinition("mutation_rampage", "돌연변이 폭주", "15초마다 10초간 공격력 +2·이동속도 +1.5·공격속도 +30% 중 하나 (약화 없음)", PlayerItemCategory.BasicProjectile),
+-            new ItemDefinition("parasitic_bomb", "기생 폭탄", "적 처치 시 20% 확률로 처치한 적 위치에 반경 4·공격력 100% 폭발", PlayerItemCategory.BasicProjectile),
+-            new ItemDefinition("frenzy_hormone", "광란 호르몬", "피격 시 공격력 +2·이동속도 +1.5·공격속도 +30% 중 하나 (5초 지속, 8초 쿨타임)", PlayerItemCategory.BasicProjectile),
++            new ItemDefinition("double_core", "이중핵", "발사체 2개 발사 (각 70% 피해, 삼중핵과 함께 보유 시 4발·각 50%)", PlayerItemCategory.BasicProjectile,
++                cardDescription: "탄 2발 발사 · 각 70% 피해"),
++            new ItemDefinition("triple_core", "삼중핵", "발사체 3개 발사 (각 50% 피해, 이중핵과 함께 보유 시 4발)", PlayerItemCategory.BasicProjectile,
++                cardDescription: "탄 3발 발사 · 각 50% 피해"),
++            new ItemDefinition("homing_cell", "유도 세포", "발사 시 유도를 가진 원탄은 8m 안에서 벽에 가리지 않은 가장 가까운 적을 추적한다. 관통으로 이미 맞힌 적은 건너뛴다. 광선은 사거리 안에서 전방 좌우 45° 이내의 적을 조준한다.", PlayerItemCategory.BasicProjectile,
++                cardDescription: "탄이 적을 따라감"),
++            new ItemDefinition("hypertrophy_cell", "비대 세포", "투사체 크기와 수평 명중 반경 +45%, 사거리 +25%. 왕복탄의 전환 거리와 광선 폭·사거리에도 적용된다. 분열탄은 부모의 크기와 사거리 기준을 이어받고, 증식 광선은 예약 당시의 폭·사거리를 사용한다.", PlayerItemCategory.BasicProjectile,
++                cardDescription: "투사체 크기 +45%\n사거리 +25%"),
++            new ItemDefinition("reflux_organ", "역류 장기", "탄이 왕복하며 편도당 최대 3명을 타격한다. 복귀 중 처음 맞는 적은 100%, 갈 때 맞힌 적은 60% 피해를 받는다. 광선 사용 시 피해 +20%.", PlayerItemCategory.BasicProjectile,
++                cardDescription: "왕복 · 편도당 최대 3명\n복귀 재적중 피해 60%"),
++            new ItemDefinition("laryngeal_nerve", "후두 신경", "W 공격 시 시선 반대로 1발을 추가 발사한다. 후방 피해는 다중탄 분산 전 기본탄 또는 광선 한 줄 피해의 75%. 유도 광선에서는 정면 광선 중앙축의 반대로 발사한다.", PlayerItemCategory.BasicProjectile,
++                cardDescription: "뒤로 1발 추가 발사\n피해 75%"),
++            new ItemDefinition("explosive_blood_cell", "폭발 혈구", "W 직격 피해가 70%가 된다. 직격한 적마다 반경 2m에서 주변 적에게 같은 기준 피해를 준다. 직접 맞은 적은 자기 폭발 피해를 받지 않는다.", PlayerItemCategory.BasicProjectile,
++                cardDescription: "직격 피해 70%\n주변 2m에 같은 피해"),
++            new ItemDefinition("cell_proliferation", "세포 증식", "일반 W는 발사 묶음마다, 유지형 광선은 피해 주기마다 시작할 때 25% 확률로 한 번 추첨한다. 성공하면 0.5초 뒤 원래 기준 피해의 70%로 한 번 더 공격한다. 추가 공격은 다시 증식하지 않는다.", PlayerItemCategory.BasicProjectile,
++                cardDescription: "W 25% 확률로 증식\n0.5초 뒤 70% 피해"),
++            new ItemDefinition("pulse_bullet", "맥동 탄환", "투사체가 이동하며 크기와 충돌 범위가 변화 (광선 사용 시 폭 +20%)", PlayerItemCategory.BasicProjectile,
++                cardDescription: "비행 중 탄 크기 변화"),
++            new ItemDefinition("overheated_organ", "과열 기관", "1.4초 안에 Q·W 기본 공격을 이어가면 공격속도가 중첩당 6% 증가한다. 10번째 공격 직전 중첩을 소모해 주변 2.5m에 그 공격 기준 피해의 150%를 주고 자신의 HP 1을 소모한다.", PlayerItemCategory.BasicProjectile,
++                cardDescription: "연속 공격 시 공속 +6%\n10회 폭발 · 체력 −1"),
++            new ItemDefinition("mutant_eye", "돌연변이 안구", "Q·W 기본 공격 피해 +2.5. W 정면 발사축이 묶음마다 좌우 최대 20도 흔들린 뒤 다중탄이 퍼진다. 유지형 광선은 피해 주기마다 판정하며 유도 표적이 있으면 정확히 조준한다.", PlayerItemCategory.BasicProjectile,
++                cardDescription: "기본 공격 피해 +2.5\nW 조준 좌우 20° 흔들림"),
++            new ItemDefinition("organ_tentacle", "장기 촉수", "1.2초마다 반경 4.5m 안에서 벽에 가리지 않은 가까운 적 최대 2명에게 공격력의 30% 피해를 준다(최소 0.1). 같은 거리에서는 먼저 생성된 적을 우선한다.", PlayerItemCategory.BasicProjectile,
++                cardDescription: "가까운 적 최대 2명 타격\n1.2초마다 공격력의 30%"),
++            new ItemDefinition("rampage_bloodflow", "폭주 혈류", "실제로 걸은 시간 8초마다 Q·W 기본 피해 +0.25(최대 3중첩, +0.75). 걷지 않는 시간이 4초 이어질 때마다 1중첩 감소한다. 걷던 시간은 보존하며 대시·강제 이동은 정지로 센다.", PlayerItemCategory.BasicProjectile,
++                cardDescription: "걷기 8초당 기본 피해 +0.25\n정지 4초당 1중첩 감소"),
++            new ItemDefinition("muscle_spasm", "근육 경련", "Q 기본 공격의 검격과 수평 적중 범위가 1.7배가 되고 Q 공격속도가 20% 감소한다. W와 직업 스킬은 그대로다.", PlayerItemCategory.BasicProjectile,
++                cardDescription: "Q 공격 범위 1.7배\nQ 공격속도 -20%"),
++            new ItemDefinition("unstable_core", "불안정 핵", "획득 즉시 Q·W 기본 공격 피해 배율을 70~150%에서 균등 추첨한다. 게임 시간 5초마다 새 배율을 쓰며, 이미 발사·예약된 공격은 원래 피해를 유지한다.", PlayerItemCategory.BasicProjectile,
++                cardDescription: "기본 공격 피해 70~150%\n5초마다 재추첨"),
++            new ItemDefinition("bio_resonance", "생체 공명", "같은 적을 3초 안에 다시 맞힐 때마다 피해 +10%(최대 +30%). 공격의 첫 유효 적중이 대상을 정한다. 부가 타격은 현재 대상에서만 공명을 쌓는다.", PlayerItemCategory.BasicProjectile,
++                cardDescription: "같은 적 3초 내 재적중\n피해 +10%씩 · 최대 +30%"),
++            new ItemDefinition("blood_pressure_burst", "혈압 폭발", "현재 HP가 최대 HP의 50% 이하이면 기본 공격속도 +20%, 25% 이하이면 총 +40%. Q·W와 유지형 광선의 다음 공격 가능 시각에 반영한다.", PlayerItemCategory.BasicProjectile,
++                cardDescription: "HP 50% 이하 공속 +20%\nHP 25% 이하 총 +40%"),
++            new ItemDefinition("void_cell", "공허 세포", "Q·W 기본 공격마다 20% 확률로 보이는 적 주변에 추가 탄환 1발을 생성한다. 피해는 다중탄·광선 분산 전 기본 공격 피해의 70%다. 유지형 광선은 일반 W 간격마다 추첨한다.", PlayerItemCategory.BasicProjectile,
++                cardDescription: "기본 공격 시 20% 확률\n적 옆에 70% 피해 탄환"),
++            new ItemDefinition("forbidden_growth", "금단 성장", "최대 HP -2(최소 1), 공격력 +3. 현재 HP가 새 최대치를 넘으면 그만큼만 줄어든다.", PlayerItemCategory.BasicProjectile,
++                cardDescription: "최대 HP -2\n공격력 +3"),
++            new ItemDefinition("overclock_nerve", "과속 신경", "최대 HP -2(최소 1), 이동속도 +2. 이동속도 보너스는 일반 걷기에 적용된다.", PlayerItemCategory.BasicProjectile,
++                cardDescription: "최대 HP -2\n이동속도 +2"),
++            new ItemDefinition("blood_contract", "피의 계약", "적 20명 처치마다 최대 HP +1(상한 20), 실제 증가분만큼 현재 HP 회복(최대 4회). 계약 중 방어 후 피해가 남은 피격 4회마다 그 타격에 피해 1 추가. 80킬 달성 즉시 해제.", PlayerItemCategory.BasicProjectile,
++                cardDescription: "20킬 최대HP+1·증가분 회복\n80킬 전 4회 피격마다 피해 +1"),
++            new ItemDefinition("hyperplasia_heart", "과증식 심장", "잃은 HP 비율 × 3만큼 Q·W 기본 피해가 증가한다. 공격을 시작할 때의 현재·최대 HP로 계산한다.", PlayerItemCategory.BasicProjectile,
++                cardDescription: "잃은 HP 비율 × 3\nQ·W 기본 피해에 추가"),
++            new ItemDefinition("decay_organ", "부패 장기", "누적 전투 시간 90초마다 Q·W 기본 피해 +0.5(최대 +3). 전투를 벗어나면 남은 시간이 보존된다.", PlayerItemCategory.BasicProjectile,
++                cardDescription: "누적 전투 90초마다\nQ·W 피해 +0.5 (최대 +3)"),
++            new ItemDefinition("rupture_muscle", "파열 근육", "Q·W 기본 공격 2회마다 다음 기본 공격 피해 +1, 이동속도 -0.15(최대 3중첩). 마지막 기본 공격 후 3초마다 1중첩 감소한다. 다중탄은 한 묶음, 유지형 광선은 일반 W 주기마다 1회로 센다.", PlayerItemCategory.BasicProjectile,
++                cardDescription: "2회 공격마다 피해 +1\n이속 -0.15 · 최대 3중첩"),
++            new ItemDefinition("imperfect_regeneration", "불완전 재생", "최대 HP -2(최소 1). 피격으로 HP가 줄면 2초 뒤 HP 1 회복. 연속 피격은 예약을 갱신하지 않으며, 회복 예정 시각부터 15초 동안 다시 발동하지 않는다.", PlayerItemCategory.BasicProjectile,
++                cardDescription: "최대 HP -2 · 쿨 15초\n피격 2초 뒤 HP 1 회복"),
++            new ItemDefinition("severance_reflex", "절단 반사", "피격으로 HP가 줄면 3초간 Q·W 기본 피해 +3. 다시 맞으면 지속시간만 갱신된다.", PlayerItemCategory.BasicProjectile,
++                cardDescription: "피격 후 3초간\nQ·W 기본 피해 +3"),
++            new ItemDefinition("bio_gamble", "생체 도박", "레벨업 때 선택한 능력치 증가량이 0배(20%), 1배(60%), 2배(20%) 중 하나로 결정된다.", PlayerItemCategory.BasicProjectile,
++                cardDescription: "레벨업 능력치 증가량\n0배20%  1배60%  2배20%"),
++            new ItemDefinition("exoskeleton", "외골격", "받는 피해 25% 감소, 대신 이동속도 -1.5", PlayerItemCategory.BasicProjectile,
++                cardDescription: "받는 피해 -25%\n이동속도 -1.5"),
++            new ItemDefinition("reflective_skin", "반사 피부", "피격 시 실제 받은 피해의 75% 반사", PlayerItemCategory.BasicProjectile,
++                cardDescription: "피격으로 잃은 체력의\n75%를 반사"),
++            new ItemDefinition("bio_barrier", "생체 장막", "정지 0.5초마다 받는 피해 10% 감소 (최대 30%)", PlayerItemCategory.BasicProjectile,
++                cardDescription: "멈춰 있으면 받는 피해 감소\n최대 30%"),
++            new ItemDefinition("split_regeneration", "분열 재생", "한 런에 한 번, 체력이 0이 되기 직전 체력 4로 부활하고 1.5초 무적", PlayerItemCategory.BasicProjectile,
++                cardDescription: "모험당 한 번\n체력 4로 부활"),
++            new ItemDefinition("infected_host", "감염 숙주", "잡몹 처치 시 15% 확률로 6초간 30% 피해의 아군 생성 (최대 2명)", PlayerItemCategory.BasicProjectile,
++                cardDescription: "일반 적 처치 시\n15% 확률로 아군 소환"),
++            new ItemDefinition("spore_colony", "포자 군집", "일정 시간마다 적에게 달려드는 작은 포자 생명체 소환", PlayerItemCategory.BasicProjectile,
++                cardDescription: "적에게 돌진하는 포자 소환"),
++            new ItemDefinition("blood_drone", "혈액 드론", "1초마다 가까운 적에게 공격력의 25% 피해", PlayerItemCategory.BasicProjectile,
++                cardDescription: "1초마다 가까운 적에게\n공격력의 25% 피해"),
++            new ItemDefinition("guardian_organ", "수호 장기", "플레이어 주변을 맴돌며 4초마다 적 투사체 하나 방어", PlayerItemCategory.BasicProjectile,
++                cardDescription: "4초마다 적 탄환 1개 방어"),
++            new ItemDefinition("tentacle_colony", "촉수 군체", "3초마다 적 2명에게 1.2초간 50% 둔화와 10% 피해", PlayerItemCategory.BasicProjectile,
++                cardDescription: "3초마다 적 2명을 공격해\n이동속도 50% 감소"),
++            new ItemDefinition("electric_neural_network", "전기 신경망", "적 처치 시 최대 3명에게 공격력 40%의 연쇄 전류 (최소 피해 1, 5초 쿨타임)", PlayerItemCategory.BasicProjectile,
++                cardDescription: "적 처치 시 최대 3명에게\n연쇄 번개"),
++            new ItemDefinition("infection_transference", "감염 전이", "적 처치 시 주변 3명에게 3초간 초당 공격력 15% 감염 피해 (최소 0.5, 5초 쿨타임)", PlayerItemCategory.BasicProjectile,
++                cardDescription: "적 처치 시\n주변 적 3명까지 감염"),
++            new ItemDefinition("macrophage", "대식 세포", "적 처치 시 5초간 공격력 +0.75 (최대 3중첩)", PlayerItemCategory.BasicProjectile,
++                cardDescription: "처치 후 5초간 공격력 +0.75\n최대 3중첩"),
++            new ItemDefinition("gluttonous_organ", "폭식 장기", "적 처치 시 3초 동안 이동속도 증가 (최대 4스택)", PlayerItemCategory.BasicProjectile,
++                cardDescription: "처치 후 3초간 이동속도 증가"),
++            new ItemDefinition("heart_sniper", "심장 저격", "체력 60% 이상인 적에게 직접 공격 피해 25% 증가 (분열탄 포함)", PlayerItemCategory.BasicProjectile,
++                cardDescription: "체력 60% 이상인 적에게\n직접 공격 피해 +25%"),
++            new ItemDefinition("bloodflow_acceleration", "혈류 가속", "보스·엘리트 근처에서 공격속도 25% 증가", PlayerItemCategory.BasicProjectile,
++                cardDescription: "보스·엘리트 근처에서\n공격속도 +25%"),
++            new ItemDefinition("focused_nerve", "집중 신경", "주변 적 1명 이하일 때 기본 공격 피해 +2.5, 2~3명일 때 +1.25", PlayerItemCategory.BasicProjectile,
++                cardDescription: "주변 적이 적을수록\n기본 공격 피해 최대 +2.5"),
++            new ItemDefinition("execution_instinct", "처형 본능", "체력 30% 미만 적을 35% 확률로 처형 (보스·엘리트는 추가 피해 100%)", PlayerItemCategory.BasicProjectile,
++                cardDescription: "체력 30% 미만 적 확률 처형\n보스·엘리트는 추가 피해"),
++            new ItemDefinition("berserk_cell", "광폭 세포", "보스전 진입 시 15초간 공격력 +0.5, 이동속도 +0.5, 공격속도 +25%", PlayerItemCategory.BasicProjectile,
++                cardDescription: "보스전 첫 15초간\n공격력·이동속도·공속 증가"),
++            new ItemDefinition("unstable_cell", "불안정 세포", "투사체 속도 50~150%, 느린 탄 30%는 피해 130% (광선도 30% 확률로 피해 130%)", PlayerItemCategory.BasicProjectile,
++                cardDescription: "탄 속도가 무작위로 변하고\n느린 탄의 피해 증가"),
++            new ItemDefinition("grotesque_growth", "기괴 성장", "10초마다 소형화·이동속도 +1 또는 대형화·공격력 +2·이동속도 -0.25", PlayerItemCategory.BasicProjectile,
++                cardDescription: "10초마다 몸 크기와\n능력치가 함께 변화"),
++            new ItemDefinition("mutation_rampage", "돌연변이 폭주", "15초마다 10초간 공격력 +2·이동속도 +1.5·공격속도 +30% 중 하나 (약화 없음)", PlayerItemCategory.BasicProjectile,
++                cardDescription: "15초마다 무작위 능력치 강화"),
++            new ItemDefinition("parasitic_bomb", "기생 폭탄", "적 처치 시 20% 확률로 처치한 적 위치에 반경 4·공격력 100% 폭발", PlayerItemCategory.BasicProjectile,
++                cardDescription: "적 처치 시 20% 확률로 폭발"),
++            new ItemDefinition("frenzy_hormone", "광란 호르몬", "피격 시 공격력 +2·이동속도 +1.5·공격속도 +30% 중 하나 (5초 지속, 8초 쿨타임)", PlayerItemCategory.BasicProjectile,
++                cardDescription: "피격 시 3초간\n무작위 능력치 강화"),
+         });
+         private static readonly Dictionary<string, ItemDefinition> byId = BuildIndex();
+         public static IReadOnlyList<ItemDefinition> All => new List<ItemDefinition>(byId.Values);
+@@ -92,8 +139,28 @@ namespace Necrocis
+         {
+             var result = new Dictionary<string, ItemDefinition>(StringComparer.OrdinalIgnoreCase);
+             foreach (var definition in definitions) result.Add(definition.ItemId, definition);
++            foreach (var item in PiercingItemCatalog.Items) result.Add(item.Id,
++                new ItemDefinition(item.Id, item.Name, item.Description, PlayerItemCategory.BasicProjectile, item.CardDescription));
++            foreach (var item in BeamItemCatalog.Items) result.Add(item.Id,
++                new ItemDefinition(item.Id, item.Name, item.Description, PlayerItemCategory.BasicProjectile, item.CardDescription));
++            foreach (var item in SplitItemCatalog.Items) result.Add(item.Id,
++                new ItemDefinition(item.Id, item.Name, item.Description, PlayerItemCategory.BasicProjectile, item.CardDescription));
++            foreach (var item in BleedItemCatalog.Items) result.Add(item.Id,
++                new ItemDefinition(item.Id, item.Name, item.Description, PlayerItemCategory.BasicProjectile, item.CardDescription));
++            foreach (var item in RecoveryItemCatalog.Items) result.Add(item.Id,
++                new ItemDefinition(item.Id, item.Name, item.Description, PlayerItemCategory.BasicProjectile, item.CardDescription));
++            foreach (var item in ShieldItemCatalog.Items) result.Add(item.Id,
++                new ItemDefinition(item.Id, item.Name, item.Description, PlayerItemCategory.BasicProjectile, item.CardDescription));
++            foreach (var item in SlowItemCatalog.Items) result.Add(item.Id,
++                new ItemDefinition(item.Id, item.Name, item.Description, PlayerItemCategory.BasicProjectile, item.CardDescription));
++            foreach (var item in PoisonItemCatalog.Items) result.Add(item.Id,
++                new ItemDefinition(item.Id, item.Name, item.Description, PlayerItemCategory.BasicProjectile, item.CardDescription));
++            foreach (var item in WallReflectionCatalog.Items) result.Add(item.Id,
++                new ItemDefinition(item.Id, item.Name, item.Description, PlayerItemCategory.BasicProjectile, item.CardDescription));
++            foreach (var item in AcidItemCatalog.Items) result.Add(item.Id,
++                new ItemDefinition(item.Id, item.Name, item.Description, PlayerItemCategory.BasicProjectile, item.CardDescription));
+             foreach (var item in PlayerStatItemCatalog.Items) result.Add(item.Id, new ItemDefinition(item.Id, item.Name, item.Description,
+-                item.Stat == CharacterStatType.MaxHealth ? PlayerItemCategory.SurvivalDefense : PlayerItemCategory.AttackStyle));
++                item.Stat == CharacterStatType.MaxHealth ? PlayerItemCategory.SurvivalDefense : PlayerItemCategory.AttackStyle, item.CardDescription));
+             return result;
+         }
+     }
+diff --git a/Assets/_Project/Scripts/Gameplay/Items/ItemDescriptionReadModel.cs b/Assets/_Project/Scripts/Gameplay/Items/ItemDescriptionReadModel.cs
+index f984b4f4..34ef8e96 100644
+--- a/Assets/_Project/Scripts/Gameplay/Items/ItemDescriptionReadModel.cs
++++ b/Assets/_Project/Scripts/Gameplay/Items/ItemDescriptionReadModel.cs
+@@ -14,12 +14,29 @@ namespace Necrocis
+             if (mode == ItemDescriptionMode.Custom || mode == ItemDescriptionMode.Legacy
+                 && !string.Equals(raw, definition.LegacyDescription, StringComparison.Ordinal)) return raw ?? string.Empty;
+             if (string.Equals(id, PlayerItemIds.BioGambleId, StringComparison.OrdinalIgnoreCase))
+-                return gambleEnabled ? "기본 성장량 보장, 30% 확률로 성장량 2배"
++                return gambleEnabled ? definition.LegacyDescription
+                     : "현재 생체 도박 효과 비활성";
+             return effectDescription?.Invoke(id) ?? definition.LegacyDescription;
+         }
++        internal static string ForCard(string id, string description)
++        {
++            if (ItemDefinitions.TryGet(id, out var item) && description == item.LegacyDescription)
++                return item.CardDescription;
++            return description ?? string.Empty;
++        }
++
+         internal static string DescribeEffect(string id, ItemDescriptionValues values)
+         {
++            if (PiercingItemCatalog.TryGet(id, out var piercing)) return piercing.Description;
++            if (BeamItemCatalog.TryGet(id, out var beam)) return beam.Description;
++            if (SplitItemCatalog.TryGet(id, out var split)) return split.Description;
++            if (BleedItemCatalog.TryGet(id, out var bleed)) return bleed.Description;
++            if (ShieldItemCatalog.TryGet(id, out var shield)) return shield.Description;
++            if (RecoveryItemCatalog.TryGet(id, out var recovery)) return recovery.Description;
++            if (SlowItemCatalog.TryGet(id, out var slow)) return slow.Description;
++            if (PoisonItemCatalog.TryGet(id, out var poison)) return poison.Description;
++            if (WallReflectionCatalog.TryGet(id, out var wall)) return wall.Description;
++            if (AcidItemCatalog.TryGet(id, out var acid)) return acid.Description;
+             string approved = ItemDefinitions.TryGet(id, out var definition) ? definition.LegacyDescription : null;
+             switch(id?.ToLowerInvariant())
+             {
+@@ -28,39 +45,31 @@ namespace Necrocis
+                 case PlayerItemIds.HomingCellId: return approved;
+                 case PlayerItemIds.HypertrophyCellId: return approved;
+                 case PlayerItemIds.RefluxOrganId: return approved;
+-                case PlayerItemIds.PiercingMucusId: return approved;
+-                case PlayerItemIds.LaryngealNerveId: return $"뒤쪽으로 {P(Mathf.Max(.05f,values.backShotDamageMultiplier))}% 피해의 추가 투사체 발사";
+-                case PlayerItemIds.BeamOrganId: return approved;
+-                case PlayerItemIds.SplitTissueId: return approved;
+-                case PlayerItemIds.ExplosiveBloodCellId: return $"원거리 피해가 {P(Mathf.Clamp(values.explosiveBloodCellRangedDamageMultiplier,.05f,1f))}%가 되고 반경 {F(Mathf.Max(.2f,values.explosionRadius))}의 범위 폭발 공격으로 변경";
++                case PlayerItemIds.LaryngealNerveId: return $"W 공격 시 시선 반대로 1발을 추가 발사한다. 후방 피해는 다중탄 분산 전 기본탄 또는 광선 한 줄 피해의 {P(Mathf.Max(.05f,values.backShotDamageMultiplier))}%. 유도 광선에서는 정면 광선 중앙축의 반대로 발사한다.";
++                case PlayerItemIds.ExplosiveBloodCellId: return $"W 직격 피해가 {P(Mathf.Clamp(values.explosiveBloodCellRangedDamageMultiplier,.05f,1f))}%가 된다. 직격한 적마다 반경 {F(Mathf.Max(.2f,values.explosionRadius))}m에서 주변 적에게 같은 기준 피해를 준다. 직접 맞은 적은 자기 폭발 피해를 받지 않는다.";
+                 case PlayerItemIds.AcidicRuptureId: return approved;
+-                case PlayerItemIds.CellProliferationId: return $"{P(Mathf.Clamp01(values.cellProliferationChance))}% 확률로 {P(Mathf.Max(.05f,values.cellProliferationDamageMultiplier))}% 피해의 공격이 한 번 더 발동";
++                case PlayerItemIds.CellProliferationId: return $"일반 W는 발사 묶음마다, 유지형 광선은 피해 주기마다 시작할 때 {P(Mathf.Clamp01(values.cellProliferationChance))}% 확률로 한 번 추첨한다. 성공하면 0.5초 뒤 원래 기준 피해의 {P(Mathf.Max(.05f,values.cellProliferationDamageMultiplier))}%로 한 번 더 공격한다. 추가 공격은 다시 증식하지 않는다.";
+                 case PlayerItemIds.PulseBulletId: return approved;
+                 case PlayerItemIds.VascularReflectionId: return approved;
+-                case PlayerItemIds.ToxicMucosaId: if(values.poisonDuration<=0f || values.poisonTickInterval<=0f) return "중독 효과 비활성"; return $"적중 시 {F(Mathf.Max(0f,values.poisonDuration))}초간 {F(Mathf.Max(.05f,values.poisonTickInterval))}초마다 적중 피해의 {P(Mathf.Max(0f,values.poisonTickDamageRatio))}% 중독 피해 (최소 0.05)";
+-                case PlayerItemIds.FreezingNerveId: return $"공격 적중 시 {F(Mathf.Max(0f,values.freezeDuration))}초간 적 이동속도 {P(Mathf.Clamp01(values.freezeSlowRatio))}% 감소";
+-                case PlayerItemIds.HemorrhageOrganId: if(values.bleedDuration<=0f || values.bleedTickInterval<=0f) return "출혈 효과 비활성"; return $"적중 시 {F(Mathf.Max(0f,values.bleedDuration))}초간 {F(Mathf.Max(.05f,values.bleedTickInterval))}초마다 적중 피해의 {P(Mathf.Max(0f,values.bleedTickDamageRatio))}% 출혈 피해 (최소 0.05)";
+                 case PlayerItemIds.OverheatedOrganId: return approved;
+-                case PlayerItemIds.MutantEyeId: return $"발사 방향이 좌우 {F(Mathf.Max(0f,values.mutantEyeAccuracyPenaltyAngle))}도 내에서 무작위 변화, 기본 공격 피해 +{F(Mathf.Max(0f,values.mutantEyeFlatDamageBonus))}";
+-                case PlayerItemIds.OrganTentacleId: return $"주변 적 최대 {F(Mathf.Max(1,values.organTentacleMaxTargets))}명을 {F(Mathf.Max(.15f,values.organTentacleAutoAttackInterval))}초마다 공격력의 {P(Mathf.Max(.05f,values.organTentacleAutoAttackDamageMultiplier))}% 피해로 공격 (최소 0.1), 기본 공격 피해 {P(1f-Mathf.Clamp(values.organTentacleBaseAttackPenaltyMultiplier,.2f,1f))}% 감소";
+-                case PlayerItemIds.RampageBloodFlowId: return approved;
+-                case PlayerItemIds.MuscleSpasmId: return approved;
+-                case PlayerItemIds.UnstableCoreId: return $"기본 공격 피해 {P(Mathf.Max(0f,values.unstableCoreMinAttackRatio))}~{P(Mathf.Max(Mathf.Max(0f,values.unstableCoreMinAttackRatio),values.unstableCoreMaxAttackRatio))}% (재추첨 간격 {F(Mathf.Max(.1f,values.unstableCoreRerollInterval))}초)";
+-                case PlayerItemIds.BioResonanceId: return $"{F(Mathf.Max(.1f,values.bioResonanceStackWindow))}초 내 같은 적 연속 공격 시 피해 +{P(Mathf.Max(0f,values.bioResonanceStackDamageBonus))}% (최대 +{P(Mathf.Max(0f,values.bioResonanceStackDamageBonus)*Mathf.Max(1,values.bioResonanceMaxStacks))}%)";
+-                case PlayerItemIds.BloodPressureBurstId: return $"기본 공격속도 +{P(Mathf.Max(0f,values.bloodPressureBaseAttackSpeedAdd))}%, 잃은 체력 10%마다 +{P(Mathf.Max(0f,values.bloodPressurePerTenPercentMissingAdd))}% (최대 +{P(Mathf.Max(0f,values.bloodPressureBaseAttackSpeedAdd)+Mathf.Max(0f,values.bloodPressurePerTenPercentMissingAdd)*10f)}%)";
+-                case PlayerItemIds.VoidCellId: return $"공격 시 {P(Mathf.Clamp01(values.voidCellChance))}% 확률로 적 주변에서 {P(Mathf.Max(.05f,values.voidCellDamageMultiplier))}% 피해의 추가 탄환 생성";
+-                case PlayerItemIds.ForbiddenGrowthId: return $"최대 체력 -{F(Mathf.Max(0f,values.forbiddenGrowthMaxHealthPenalty))}, 공격력 +{F(Mathf.Max(0f,values.forbiddenGrowthFlatAttackBonus))}";
+-                case PlayerItemIds.OverclockNerveId: return $"최대 체력 -{F(Mathf.Max(0f,values.overclockNerveMaxHealthPenalty))}, 이동속도 +{F(Mathf.Max(0f,values.overclockNerveFlatMoveSpeedBonus))}";
+-                case PlayerItemIds.BloodContractId: return approved;
+-                case PlayerItemIds.HyperplasiaHeartId: return $"잃은 체력에 비례해 기본 공격 피해 증가 (최대 +{F(Mathf.Max(0f,values.hyperplasiaMissingHealthAttackBonusMax))})";
+-                case PlayerItemIds.DecayOrganId: return approved;
+-                case PlayerItemIds.RuptureMuscleId: return $"공격 2회마다 기본 공격 피해 +{F(Mathf.Max(0f,values.ruptureMuscleAttackBonusPerStack))}·이동속도 -{F(Mathf.Max(0f,values.ruptureMuscleMovePenaltyPerStack))} (최대 {F(Mathf.Max(1f,values.ruptureMuscleMaxStacks))}중첩)";
+-                case PlayerItemIds.ImperfectRegenerationId: return $"최대 체력 -{F(Mathf.Max(0f,values.imperfectRegenMaxHealthPenalty))}, 피격 {F(Mathf.Max(.1f,values.imperfectRegenDelay))}초 후 체력 +{F(Mathf.Max(0f,values.imperfectRegenHealPerTrigger))} 회복 ({F(Mathf.Max(0f,values.imperfectRegenCooldownDuration))}초 쿨타임)";
+-                case PlayerItemIds.SeveranceReflexId: return $"피격 후 {F(Mathf.Max(.1f,values.severanceReflexDuration))}초간 기본 공격 피해 +{F(Mathf.Max(0f,values.severanceReflexFlatAttackBonus))}";
++                case PlayerItemIds.MutantEyeId: return $"Q·W 기본 공격 피해 +{F(Mathf.Max(0f,values.mutantEyeFlatDamageBonus))}. W 정면 발사축이 묶음마다 좌우 최대 {F(Mathf.Max(0f,values.mutantEyeAccuracyPenaltyAngle))}도 흔들린 뒤 다중탄이 퍼진다. 유지형 광선은 피해 주기마다 판정하며 유도 표적이 있으면 정확히 조준한다.";
++                case PlayerItemIds.OrganTentacleId: return DescribeOrganTentacle(values);
++                case PlayerItemIds.RampageBloodFlowId: return $"실제로 걸은 시간 {F(values.rampageMoveSecondsPerBonus)}초마다 Q·W 기본 피해 +{F(values.rampageAttackBonusPerStack)}(최대 {values.rampageMaxAttackBonus}중첩, +{F(values.rampageAttackBonusPerStack * values.rampageMaxAttackBonus)}). 걷지 않는 시간이 {F(values.rampageIdleSecondsPerDecay)}초 이어질 때마다 1중첩 감소한다. 걷던 시간은 보존하며 대시·강제 이동은 정지로 센다.";
++                case PlayerItemIds.MuscleSpasmId: return $"Q 기본 공격의 검격과 수평 적중 범위가 {F(Mathf.Max(1f, values.muscleSpasmMeleeRangeMultiplier))}배가 되고 Q 공격속도가 {P(1f - Mathf.Clamp(values.muscleSpasmAttackSpeedMultiplier, .25f, 1f))}% 감소한다. W와 직업 스킬은 그대로다.";
++                case PlayerItemIds.UnstableCoreId: return $"획득 즉시 Q·W 기본 공격 피해 배율을 {P(values.unstableCoreMinAttackRatio)}~{P(values.unstableCoreMaxAttackRatio)}%에서 균등 추첨한다. 게임 시간 {F(values.unstableCoreRerollInterval)}초마다 새 배율을 쓰며, 이미 발사·예약된 공격은 원래 피해를 유지한다.";
++                case PlayerItemIds.BioResonanceId: return $"같은 적을 {F(values.bioResonanceStackWindow)}초 안에 다시 맞힐 때마다 피해 +{P(values.bioResonanceStackDamageBonus)}%(최대 +{P(values.bioResonanceStackDamageBonus * values.bioResonanceMaxStacks)}%). 공격의 첫 유효 적중이 대상을 정한다. 부가 타격은 현재 대상에서만 공명을 쌓는다.";
++                case PlayerItemIds.BloodPressureBurstId: return $"현재 HP가 최대 HP의 {values.bloodPressureLowHealthPercent}% 이하이면 기본 공격속도 +{P(values.bloodPressureLowSpeedBonus)}%, {values.bloodPressureCriticalHealthPercent}% 이하이면 총 +{P(values.bloodPressureCriticalSpeedBonus)}%. Q·W와 유지형 광선의 다음 공격 가능 시각에 반영한다.";
++                case PlayerItemIds.VoidCellId: return $"Q·W 기본 공격마다 {P(values.voidCellChance)}% 확률로 보이는 적 주변에 추가 탄환 1발을 생성한다. 피해는 다중탄·광선 분산 전 기본 공격 피해의 {P(values.voidCellDamageMultiplier)}%다. 유지형 광선은 일반 W 간격마다 추첨한다.";
++                case PlayerItemIds.ForbiddenGrowthId: return $"최대 HP -{F(Mathf.Max(0f,values.forbiddenGrowthMaxHealthPenalty))}(최소 1), 공격력 +{F(Mathf.Max(0f,values.forbiddenGrowthFlatAttackBonus))}. 현재 HP가 새 최대치를 넘으면 그만큼만 줄어든다.";
++                case PlayerItemIds.OverclockNerveId: return $"최대 HP -{F(Mathf.Max(0f,values.overclockNerveMaxHealthPenalty))}(최소 1), 이동속도 +{F(Mathf.Max(0f,values.overclockNerveFlatMoveSpeedBonus))}. 이동속도 보너스는 일반 걷기에 적용된다.";
++                case PlayerItemIds.BloodContractId: return $"적 {values.bloodContractKillsPerHeal}명 처치마다 최대 HP +{F(values.bloodContractHealthGainAmount)}(상한 20), 실제 증가분만큼 현재 HP 회복(최대 {values.bloodContractMaxHealthGainCount}회). 계약 중 방어 후 피해가 남은 피격 {values.bloodContractHitsPerPenalty}회마다 그 타격에 피해 {values.bloodContractExtraDamage} 추가. {values.bloodContractKillsPerHeal * values.bloodContractMaxHealthGainCount}킬 달성 즉시 해제.";
++                case PlayerItemIds.HyperplasiaHeartId: return $"잃은 HP 비율 × {F(Mathf.Max(0f,values.hyperplasiaMissingHealthAttackBonusMax))}만큼 Q·W 기본 피해가 증가한다. 공격을 시작할 때의 현재·최대 HP로 계산한다.";
++                case PlayerItemIds.DecayOrganId: return $"누적 전투 시간 {F(values.decayOrganSecondsPerAttackBonus)}초마다 Q·W 기본 피해 +{F(values.decayOrganAttackBonusPerStack)}(최대 +{F(values.decayOrganMaxAttackBonus * values.decayOrganAttackBonusPerStack)}). 전투를 벗어나면 남은 시간이 보존된다.";
++                case PlayerItemIds.RuptureMuscleId: return $"Q·W 기본 공격 2회마다 다음 기본 공격 피해 +{F(values.ruptureMuscleAttackBonusPerStack)}, 이동속도 -{F(values.ruptureMuscleMovePenaltyPerStack)}(최대 {values.ruptureMuscleMaxStacks}중첩). 마지막 기본 공격 후 {F(values.ruptureMuscleDecayDelay)}초마다 1중첩 감소한다. 다중탄은 한 묶음, 유지형 광선은 일반 W 주기마다 1회로 센다.";
++                case PlayerItemIds.ImperfectRegenerationId: return $"최대 HP -{F(values.imperfectRegenMaxHealthPenalty)}(최소 1). 피격으로 HP가 줄면 {F(values.imperfectRegenDelay)}초 뒤 HP {F(values.imperfectRegenHealPerTrigger)} 회복. 연속 피격은 예약을 갱신하지 않으며, 회복 예정 시각부터 {F(values.imperfectRegenCooldownDuration)}초 동안 다시 발동하지 않는다.";
++                case PlayerItemIds.SeveranceReflexId: return $"피격으로 HP가 줄면 {F(values.severanceReflexDuration)}초간 Q·W 기본 피해 +{F(values.severanceReflexFlatAttackBonus)}. 다시 맞으면 지속시간만 갱신된다.";
+                 case PlayerItemIds.ExoskeletonId: return $"받는 피해 {P(Mathf.Clamp01(values.exoskeletonDamageReductionRatio))}% 감소, 이동속도 -{F(Mathf.Max(0f,values.exoskeletonMoveSpeedPenalty))}";
+-                case PlayerItemIds.PlateletMembraneId: return $"보호막 소모 후 {F(Mathf.Max(.1f,values.plateletMembraneInterval))}초마다 피해 {F(Mathf.Max(0f,values.plateletMembraneShieldAmount))}을 막는 보호막 생성";
+-                case PlayerItemIds.RecoveryFactorId: return $"{F(Mathf.Max(.1f,values.recoveryFactorInterval))}초마다 체력 +{F(Mathf.Max(0f,values.recoveryFactorHealAmount))} 회복";
+-                case PlayerItemIds.ReflectiveSkinId: return $"보호막 흡수 후 남은 피격 피해의 {P(Mathf.Max(0f,values.reflectiveSkinDamageRatio))}%를 공격자에게 반사";
++                case PlayerItemIds.ReflectiveSkinId: return $"피격 시 실제로 감소한 체력의 {P(Mathf.Max(0f,values.reflectiveSkinDamageRatio))}%를 공격자에게 반사";
+                 case PlayerItemIds.BioBarrierId: return $"정지 {F(Mathf.Max(.1f,values.bioBarrierIdleSecondsPerStep))}초마다 받는 피해 {P(Mathf.Max(0f,values.bioBarrierReductionPerStep))}% 감소 (최대 {P(Mathf.Clamp01(values.bioBarrierMaxReduction))}%)";
+                 case PlayerItemIds.SplitRegenerationId: return approved;
+                 case PlayerItemIds.InfectedHostId: return $"일반 적 처치 시 {P(Mathf.Clamp01(values.infectedHostChance))}% 확률로 {F(Mathf.Max(.1f,values.infectedHostLifetime))}초간 공격력의 {P(Mathf.Max(.05f,values.infectedHostDamageMultiplier))}% 피해를 주는 아군 생성 (최대 {F(Mathf.Max(1,values.infectedHostMaxAllies))}명)";
+@@ -72,10 +81,10 @@ namespace Necrocis
+                 case PlayerItemIds.InfectionTransferenceId: return approved;
+                 case PlayerItemIds.MacrophageId: return $"적 처치 시 {F(Mathf.Max(.1f,values.macrophageDuration))}초간 공격력 +{F(Mathf.Max(0f,values.macrophageAttackBonusPerStack))} (최대 {F(Mathf.Max(1,values.macrophageMaxStacks))}중첩)";
+                 case PlayerItemIds.GluttonousOrganId: return $"적 처치 시 {F(Mathf.Max(.1f,values.gluttonousOrganDuration))}초간 이동속도 +{F(Mathf.Max(0f,values.gluttonousOrganMoveBonusPerStack))} (최대 {F(Mathf.Max(1,values.gluttonousOrganMaxStacks))}중첩)";
+-                case PlayerItemIds.HeartSniperId: return $"체력 {P(Mathf.Clamp01(values.heartSniperHealthThreshold))}% 이상인 적에게 직접 공격 피해 {P(Mathf.Max(0f,values.heartSniperDamageBonusRatio))}% 증가";
++                case PlayerItemIds.HeartSniperId: return $"체력 {P(Mathf.Clamp01(values.heartSniperHealthThreshold))}% 이상인 적에게 직접 공격 피해 {P(Mathf.Max(0f,values.heartSniperDamageBonusRatio))}% 증가 (분열탄 포함)";
+                 case PlayerItemIds.BloodflowAccelerationId: return $"반경 {F(Mathf.Max(.1f,values.bloodflowAccelerationRadius))} 내 보스·엘리트 근처에서 기본 공격속도 {P(Mathf.Max(0f,values.bloodflowAccelerationAttackSpeedBonus))}% 증가";
+                 case PlayerItemIds.FocusedNerveId: return $"반경 {F(Mathf.Max(.1f,values.focusedNerveRadius))} 내 적 1명 이하일 때 기본 공격 피해 +{F(Mathf.Max(0f,values.focusedNerveHighAttackBonus))}, 2~3명일 때 +{F(Mathf.Max(0f,values.focusedNerveLowAttackBonus))}";
+-                case PlayerItemIds.ExecutionInstinctId: return $"체력 {P(Mathf.Clamp01(values.executionInstinctHealthThreshold))}% 이하인 적을 {P(Mathf.Clamp01(values.executionInstinctChance))}% 확률로 처형 (처형 제한 대상은 피해 {F(Mathf.Max(1f,values.executionInstinctBossDamageMultiplier))}배)";
++                case PlayerItemIds.ExecutionInstinctId: return $"체력 {P(Mathf.Clamp01(values.executionInstinctHealthThreshold))}% 미만인 적을 {P(Mathf.Clamp01(values.executionInstinctChance))}% 확률로 처형 (처형 제한 대상은 피해 {F(Mathf.Max(1f,values.executionInstinctBossDamageMultiplier))}배)";
+                 case PlayerItemIds.BerserkCellId: return $"보스 접근 시 {F(Mathf.Max(.1f,values.berserkCellDuration))}초간 공격력 +{F(Mathf.Max(0f,values.berserkCellAttackBonus))}, 이동속도 +{F(Mathf.Max(0f,values.berserkCellMoveBonus))}, 기본 공격속도 +{P(Mathf.Max(0f,values.berserkCellAttackSpeedBonus))}%";
+                 case PlayerItemIds.UnstableCellId: return approved;
+                 case PlayerItemIds.GrotesqueGrowthId: return $"{F(Mathf.Max(.1f,values.grotesqueGrowthInterval))}초마다 소형화·이동속도 +{F(Mathf.Max(0f,values.grotesqueGrowthSmallMoveBonus))} 또는 대형화·공격력 +{F(Mathf.Max(0f,values.grotesqueGrowthLargeAttackBonus))}·이동속도 -{F(Mathf.Max(0f,values.grotesqueGrowthLargeMovePenalty))}";
+@@ -85,6 +94,13 @@ namespace Necrocis
+                 default: return null;
+             }
+         }
++        private static string DescribeOrganTentacle(ItemDescriptionValues values)
++        {
++            string attack = $"{F(values.organTentacleAutoAttackInterval)}초마다 반경 {F(values.organTentacleAutoAttackRadius)}m 안에서 벽에 가리지 않은 가까운 적 최대 {values.organTentacleMaxTargets}명에게 공격력의 {P(values.organTentacleAutoAttackDamageMultiplier)}% 피해를 준다(최소 0.1). 같은 거리에서는 먼저 생성된 적을 우선한다.";
++            float penalty = 1f - Mathf.Clamp(values.organTentacleBaseAttackPenaltyMultiplier, .2f, 1f);
++            return penalty > 0f ? attack + $" 기본 공격 피해 {P(penalty)}% 감소." : attack;
++        }
++
+         private static string F(float value) => value.ToString("0.##", CultureInfo.InvariantCulture);
+         private static string P(float ratio) => F(ratio * 100f);
+         private static string Signed(int value) => value > 0 ? "+" + value.ToString(CultureInfo.InvariantCulture) : value.ToString(CultureInfo.InvariantCulture);
+diff --git a/Assets/_Project/Scripts/Gameplay/Items/ItemInventoryBindings.cs b/Assets/_Project/Scripts/Gameplay/Items/ItemInventoryBindings.cs
+index c368a100..16529567 100644
+--- a/Assets/_Project/Scripts/Gameplay/Items/ItemInventoryBindings.cs
++++ b/Assets/_Project/Scripts/Gameplay/Items/ItemInventoryBindings.cs
+@@ -22,6 +22,7 @@ namespace Necrocis
+     {
+         public static Func<GameObject,IItemStatRecipient> StatRecipient;
+         public static Action<IItemStatRecipient,float> Heal;
++        public static Action<PlayerItemManager> NormalizeCapacity;
+         public static Func<int> SlotOverride;
+         public static Func<ItemDescriptionPolicy> DescriptionPolicy;
+         public static Action<PlayerItemBase,IItemStatRecipient> ApplyImplementation;
+diff --git a/Assets/_Project/Scripts/Gameplay/Items/PlayerItemInventoryUI.cs b/Assets/_Project/Scripts/Gameplay/Items/PlayerItemInventoryUI.cs
+index cb2c60a4..f7449f98 100644
+--- a/Assets/_Project/Scripts/Gameplay/Items/PlayerItemInventoryUI.cs
++++ b/Assets/_Project/Scripts/Gameplay/Items/PlayerItemInventoryUI.cs
+@@ -11,7 +11,7 @@ namespace Necrocis
+ {
+     /// <summary>
+     /// I 키로 열고 닫는 플레이어 아이템 인벤토리.
+-    /// 현재 보유 아이템의 정보 확인과 버리기를 담당한다.
++    /// 보유 아이템을 표시하고 획득할 보상을 선택한다.
+     /// </summary>
+     [DisallowMultipleComponent]
+     [RequireComponent(typeof(PlayerItemManager))]
+@@ -20,6 +20,8 @@ namespace Necrocis
+         private const string PanelSpritePath = "UI/Inventory/inventory_panel";
+         private const string CardSpritePath = "UI/Inventory/inventory_card";
+ 
++        private const float CardTextInset = 56f;
++
+         private static readonly Color OverlayColor = new Color(0f, 0f, 0f, 0.85f);
+         private static readonly Color PanelFallbackColor = new Color(0.19f, 0.075f, 0.11f, 0.98f);
+         private static readonly Color CardColor = Color.white;
+@@ -39,9 +41,7 @@ namespace Necrocis
+         private Sprite cardSprite;
+         private bool isOpen;
+         private ModalInputScope inputScope;
+-        private string replacementItemId;
+-        private Action replacementCollected;
+-        private Text replacementHint;
++        private Text inventoryHeading;
+         private List<string> rewardOptions;
+         private Action<string> rewardSelected;
+         private ScrollRect itemScroll;
+@@ -55,7 +55,7 @@ namespace Necrocis
+                 || InputManager.Instance?.Contexts.CanOpenAuxiliary != true) return false;
+             var valid = new List<string>();
+             foreach (string id in options)
+-                if (itemManager.CanAcquireItem(id) && !valid.Contains(id)) valid.Add(id);
++                if (!CampaignRewardRules.IsRetiredReward(id) && itemManager.CanAcquireItem(id) && !valid.Contains(id)) valid.Add(id);
+             if (valid.Count == 0) return false;
+             rewardOptions = valid;
+             rewardSelected = onSelected;
+@@ -66,14 +66,6 @@ namespace Necrocis
+ 
+         public bool IsOpen => isOpen;
+ 
+-        public void RequestReplacement(string itemId, Action onCollected)
+-        {
+-            if (isOpen || itemManager == null || itemManager.ContainsItem(itemId)) return;
+-            replacementItemId = itemId;
+-            replacementCollected = onCollected;
+-            SetOpen(true);
+-        }
+-
+         private void Awake()
+         {
+             itemManager = GetComponent<PlayerItemManager>();
+@@ -160,9 +152,7 @@ namespace Necrocis
+ 
+             RequestReward(offers, selected =>
+             {
+-                var player = GetComponent<PlayerController>();
+-                if (player != null)
+-                    WorldItemRewardChoice.PlayPickup(player, selected, transform.position + Vector3.up * 0.45f);
++                WorldItemRewardChoice.PlayPickupSound(itemManager, selected);
+                 SaveService.CompleteWorldReward(reward);
+             }, requireSelection: true);
+         }
+@@ -185,8 +175,6 @@ namespace Necrocis
+             }
+             else
+             {
+-                replacementItemId = null;
+-                replacementCollected = null;
+                 rewardOptions = null;
+                 rewardSelected = null;
+                 if (canvasObject != null)
+@@ -206,29 +194,6 @@ namespace Necrocis
+             }
+         }
+ 
+-        private void DiscardItem(string itemId)
+-        {
+-            if (inputScope?.CanInteract != true || itemManager == null || string.IsNullOrWhiteSpace(itemId))
+-            {
+-                return;
+-            }
+-
+-            if (!string.IsNullOrEmpty(replacementItemId))
+-            {
+-                if (!itemManager.TryReplaceItem(itemId, replacementItemId)) return;
+-                Action collected = replacementCollected;
+-                SetOpen(false);
+-                collected?.Invoke();
+-                AudioManager.Instance?.PlaySFX("ItemPickup");
+-                return;
+-            }
+-
+-            if (itemManager.RemoveItem(itemId))
+-            {
+-                Debug.Log($"[PlayerItemInventoryUI] 아이템 버림: {itemId}");
+-            }
+-        }
+-
+         private void SelectReward(string itemId)
+         {
+             if (inputScope?.CanInteract != true || rewardOptions == null || !rewardOptions.Contains(itemId)) return;
+@@ -341,13 +306,12 @@ namespace Necrocis
+ 
+             Text hint = CreateText("Hint", panel.transform, 22, FontStyle.Normal, TextAnchor.MiddleCenter);
+             inventoryHint = hint;
+-            SetRect(hint.rectTransform, new Vector2(0f, -326f), new Vector2(1100f, 40f));
+-            hint.text = "I 키로 닫기  ·  휠 / 드래그로 전체 보기  ·  보유 개수 제한 없음";
++            SetRect(hint.rectTransform, new Vector2(0f, -299f), new Vector2(1100f, 30f));
+             hint.color = MutedTextColor;
+ 
+-            replacementHint = CreateText("ReplacementHint", panel.transform, 22, FontStyle.Normal, TextAnchor.MiddleCenter);
+-            SetRect(replacementHint.rectTransform, new Vector2(0f, 312f), new Vector2(1250f, 88f));
+-            replacementHint.color = MainTextColor;
++            inventoryHeading = CreateText("InventoryHeading", panel.transform, 22, FontStyle.Normal, TextAnchor.MiddleCenter);
++            SetRect(inventoryHeading.rectTransform, new Vector2(0f, 255f), new Vector2(1100f, 32f));
++            inventoryHeading.color = MainTextColor;
+ 
+             canvasObject.SetActive(false);
+         }
+@@ -359,18 +323,17 @@ namespace Necrocis
+                 return;
+             }
+ 
+-            replacementHint.text = !string.IsNullOrEmpty(replacementItemId)
+-                && itemManager.TryGetItemEntry(replacementItemId, out var incoming)
+-                ? $"{incoming.DisplayName}\n{incoming.Description}\n교체할 아이템을 선택하세요. I 키로 취소할 수 있습니다."
+-                : string.Empty;
+-            if (rewardOptions != null) replacementHint.text = requiresRewardSelection
+-                ? $"시작 아이템 선택\n아이템 {rewardOptions.Count}개 중 1개를 선택하고 모험을 시작하세요."
+-                : $"아이템 {rewardOptions.Count}개 중 1개를 선택하세요.\nI 키로 닫으면 상자에 다시 접근해 선택할 수 있습니다.";
+-            else if (string.IsNullOrEmpty(replacementItemId)) replacementHint.text = $"보유 아이템 {itemManager.ItemCount}개 · 개수 제한 없음";
++            if (rewardOptions != null)
++            {
++                inventoryHeading.text = requiresRewardSelection ? "시작 아이템을 선택하세요" : "아이템을 선택하세요";
++                inventoryHint.text = requiresRewardSelection ? string.Empty : "I 키로 닫기";
++            }
++            else
++            {
++                inventoryHeading.text = $"보유 아이템 {itemManager.ItemCount}개 · 개수 제한 없음";
++                inventoryHint.text = "휠 / 드래그로 넘기기  ·  I 키로 닫기";
++            }
+             closeButton.gameObject.SetActive(!requiresRewardSelection);
+-            inventoryHint.text = requiresRewardSelection
+-                ? "선택한 아이템을 즉시 획득합니다. · 이번 모험에서 1회만 선택할 수 있습니다."
+-                : "I 키로 닫기  ·  휠 / 드래그로 전체 보기  ·  보유 개수 제한 없음";
+ 
+             for (int i = cardContainer.childCount - 1; i >= 0; i--)
+             {
+@@ -411,7 +374,7 @@ namespace Necrocis
+             GameObject card = CreateCardRoot($"Item_{slotIndex + 1}", width, CardColor);
+ 
+             Text name = CreateText("Name", card.transform, 29, FontStyle.Bold, TextAnchor.MiddleCenter);
+-            SetRect(name.rectTransform, new Vector2(0f, 174f), new Vector2(width - 52f, 54f));
++            SetRect(name.rectTransform, new Vector2(0f, 174f), new Vector2(width - 2 * CardTextInset, 54f));
+             name.text = GetItemName(item);
+             name.color = MainTextColor;
+ 
+@@ -443,20 +406,17 @@ namespace Necrocis
+                 noIcon.color = MutedTextColor;
+             }
+ 
+-            Text description = CreateText("Description", card.transform, 20, FontStyle.Normal, TextAnchor.UpperCenter);
+-            SetRect(description.rectTransform, new Vector2(0f, -94f), new Vector2(width - 52f, 140f));
+-            description.text = string.IsNullOrWhiteSpace(item.Description) ? "아이템 설명이 없습니다." : item.Description;
++            Text description = CreateText("Description", card.transform, 20, FontStyle.Normal, TextAnchor.MiddleCenter);
++            SetRect(description.rectTransform, new Vector2(0f, -84f), new Vector2(width - 2 * CardTextInset, 140f));
++            description.text = item.CardDescription;
+             description.color = MainTextColor;
+ 
++            if (!offer) return;
++
+             string itemId = item.ItemId;
+-            Button discardButton = CreateButton(
+-                "DiscardButton",
+-                card.transform,
+-                new Vector2(0f, -194f),
+-                new Vector2(width - 92f, 48f),
+-                offer ? "선택" : string.IsNullOrEmpty(replacementItemId) ? "버리기" : "이 아이템과 교체",
+-                AccentColor);
+-            discardButton.onClick.AddListener(() => { if (offer) SelectReward(itemId); else DiscardItem(itemId); });
++            Button selectButton = CreateButton(
++                "ActionButton", card.transform, new Vector2(0f, -194f), new Vector2(width - 92f, 48f), "선택", AccentColor);
++            selectButton.onClick.AddListener(() => SelectReward(itemId));
+         }
+ 
+         private void CreateEmptyCard(int slotIndex, float width)
+diff --git a/Assets/_Project/Scripts/Gameplay/Items/PlayerItemManager.cs b/Assets/_Project/Scripts/Gameplay/Items/PlayerItemManager.cs
+index a68ca02f..c9ec316c 100644
+--- a/Assets/_Project/Scripts/Gameplay/Items/PlayerItemManager.cs
++++ b/Assets/_Project/Scripts/Gameplay/Items/PlayerItemManager.cs
+@@ -10,7 +10,12 @@ namespace Necrocis
+         InvalidItemId,
+         NotFoundInCatalog,
+         DuplicateNotAllowed,
+-        SlotsFull
++        SlotsFull,
++        StatRecipientUnavailable,
++        ConflictingStatImplementation,
++        HigherOrEqualFamilyTierOwned,
++        ConflictingFamilyImplementation,
++        ItemChangeInProgress
+     }
+ 
+     [DisallowMultipleComponent]
+@@ -40,6 +45,7 @@ namespace Necrocis
+             public string ItemId => itemId;
+             public string DisplayName => displayName;
+             public string Description => readDescription?.Invoke(this) ?? description;
++            public string CardDescription => ItemDescriptionReadModel.ForCard(itemId, Description);
+             internal string RawDescription => description;
+             public ItemDescriptionMode DescriptionMode { get => descriptionMode; set => descriptionMode = value; }
+             internal void BindDescription(Func<PlayerItemEntry, string> resolver) => readDescription = resolver;
+@@ -107,9 +113,11 @@ namespace Necrocis
+             [SerializeField] private Sprite icon;
+             [SerializeField] private PlayerItemBase implementation;
+ 
++            internal float GrantedCapacity { get; set; }
+             public string ItemId => itemId;
+             public string DisplayName => displayName;
+             public string Description => definition != null ? definition.Description : description;
++            public string CardDescription => ItemDescriptionReadModel.ForCard(itemId, Description);
+             public PlayerItemCategory Category => category;
+             public Sprite Icon => icon;
+             public PlayerItemBase Implementation => implementation;
+@@ -151,13 +159,13 @@ namespace Necrocis
+ 
+         [Header("Template")]
+         [SerializeField] private bool autoPopulateBasicProjectileItems = true;
+-        [SerializeField] private bool enablePickupNotification = true;
+ 
+         private readonly List<AcquiredPlayerItem> acquiredItems = new List<AcquiredPlayerItem>();
+         private readonly Dictionary<string, PlayerItemEntry> entryMap = new Dictionary<string, PlayerItemEntry>(StringComparer.OrdinalIgnoreCase);
+         private IItemStatRecipient playerStats;
+         private IItemEffectLifecycle combatEffects;
+         private bool isRestoringSavedItems;
++        private bool isChangingItems;
+         public bool SplitRegenerationUsedForRun { get; set; }
+ 
+         public event Action<PlayerItemManager, AcquiredPlayerItem> ItemAcquired;
+@@ -169,7 +177,15 @@ namespace Necrocis
+         public IReadOnlyList<PlayerItemEntry> ItemEntries => itemEntries;
+         public IReadOnlyList<AcquiredPlayerItem> AcquiredItems => acquiredItems;
+         public bool IsRestoringSavedItems => isRestoringSavedItems;
+-        public bool PickupNotificationsEnabled => enablePickupNotification;
++        private SavedItemStateData restoringItemState;
++
++        internal SavedItemStateData TakeRestoringItemState(string id)
++        {
++            var state = restoringItemState;
++            if (state == null || !string.Equals(state.itemId, id, StringComparison.OrdinalIgnoreCase)) return null;
++            restoringItemState = null;
++            return state;
++        }
+ 
+         private void Awake()
+         {
+@@ -414,6 +430,12 @@ namespace Necrocis
+                 return;
+             }
+ 
++            if (ItemDefinitions.TryGet(entry.ItemId, out var definition))
++            {
++                entry.AssignIconIfMissing(Resources.Load<Sprite>("ItemIcons/" + definition.ItemId));
++                if (entry.HasIcon) return;
++            }
++
+             switch (entry.ItemId)
+             {
+                 case PlayerItemIds.BeamOrganId:
+@@ -557,6 +579,12 @@ namespace Necrocis
+         {
+             failureReason = PlayerItemAcquireFailureReason.None;
+ 
++            if (isChangingItems)
++            {
++                failureReason = PlayerItemAcquireFailureReason.ItemChangeInProgress;
++                return false;
++            }
++
+             if (string.IsNullOrWhiteSpace(itemId))
+             {
+                 failureReason = PlayerItemAcquireFailureReason.InvalidItemId;
+@@ -575,64 +603,140 @@ namespace Necrocis
+                 return false;
+             }
+ 
+-            if (!allowDuplicateItems && !PlayerStatItemCatalog.IsRepeatable(itemId) && ContainsItem(itemId))
++            if (!TryPlanAcquisition(entry, out int replacementIndex, out failureReason)) return false;
++
++            if (!ValidateStatItemApplication(entry, out var statDefinition, out failureReason))
+             {
+-                failureReason = PlayerItemAcquireFailureReason.DuplicateNotAllowed;
+                 return false;
+             }
+ 
+-            AcquiredPlayerItem acquiredItem = new AcquiredPlayerItem(entry);
+-            acquiredItems.Add(acquiredItem);
+-            ApplyStatItem(acquiredItem);
+-
+-            if (acquiredItem.Implementation != null)
++            if (replacementIndex >= 0)
+             {
+-                ItemInventoryBindings.ApplyImplementation(acquiredItem.Implementation,playerStats);
++                CommitTierUpgrade(replacementIndex, entry, statDefinition);
++                return true;
+             }
+ 
++            AcquiredPlayerItem acquiredItem = new AcquiredPlayerItem(entry);
++            acquiredItems.Add(acquiredItem);
++            ApplyItemEffect(acquiredItem, statDefinition);
++
+             EnsureCombatEffectsForInventoryChange();
+             ItemAcquired?.Invoke(this, acquiredItem);
+-            if (!isRestoringSavedItems) SaveService.RecordItemChoice(itemId);
+-            Debug.Log($"[PlayerItemManager] 아이템 획득: {acquiredItem.DisplayName} ({acquiredItem.ItemId}) [보유 {acquiredItems.Count}개]");
++            RecordAcquisition(acquiredItem);
+             return true;
+         }
+ 
+-        public bool CanAcquireItem(string itemId) => entryMap.ContainsKey(itemId ?? string.Empty)
+-            && (allowDuplicateItems || PlayerStatItemCatalog.IsRepeatable(itemId) || !ContainsItem(itemId));
++        private void RecordAcquisition(AcquiredPlayerItem item)
++        {
++            if (isRestoringSavedItems) return;
++            SaveService.RecordItemChoice(item.ItemId);
++            Debug.Log($"[PlayerItemManager] 아이템 획득: {item.DisplayName} ({item.ItemId}) [보유 {acquiredItems.Count}개]");
++        }
+ 
+-        private void ApplyStatItem(AcquiredPlayerItem item)
++        public bool CanAcquireItem(string itemId)
+         {
+-            if (playerStats == null || !PlayerStatItemCatalog.TryGet(item.ItemId, out var definition)) return;
+-            playerStats.ApplyPlayerItemStatModifiers(new[] { new PlayerItemStatModifierData
+-                { statType = (PlayerItemStatType)Enum.Parse(typeof(PlayerItemStatType), definition.Stat.ToString()), value = definition.Amount, mode = definition.Mode } }, item);
+-            if (!isRestoringSavedItems && definition.Stat == CharacterStatType.MaxHealth)
+-                ItemInventoryBindings.Heal?.Invoke(playerStats, definition.Amount);
++            return !isChangingItems && entryMap.TryGetValue(itemId ?? string.Empty, out var entry)
++                && TryPlanAcquisition(entry, out _, out _)
++                && ValidateStatItemApplication(entry, out _, out _);
+         }
+ 
+-        public bool TryReplaceItem(string previousItemId, string incomingItemId)
++        private bool TryPlanAcquisition(PlayerItemEntry entry, out int replacementIndex,
++            out PlayerItemAcquireFailureReason failureReason)
+         {
+-            if (string.IsNullOrEmpty(incomingItemId) || !entryMap.TryGetValue(incomingItemId, out var entry)
+-                || ContainsItem(incomingItemId)) return false;
+-            int index = acquiredItems.FindIndex(item => string.Equals(item.ItemId, previousItemId, StringComparison.OrdinalIgnoreCase));
+-            if (index < 0) return false;
+-            var previous = acquiredItems[index];
+-            if (previous.Implementation != null) ItemInventoryBindings.RemoveImplementation(previous.Implementation, playerStats);
+-            playerStats?.RemoveModifiersFromSource(previous);
+-            var replacement = new AcquiredPlayerItem(entry);
+-            acquiredItems[index] = replacement;
+-            ApplyStatItem(replacement);
+-            if (replacement.Implementation != null) ItemInventoryBindings.ApplyImplementation(replacement.Implementation, playerStats);
+-            EnsureCombatEffectsForInventoryChange();
+-            // Both notifications observe the completed inventory, never a temporary empty slot.
+-            ItemRemoved?.Invoke(this, previous);
+-            ItemAcquired?.Invoke(this, replacement);
+-            SaveService.RecordItemChoice(incomingItemId);
++            replacementIndex = -1;
++            failureReason = PlayerItemAcquireFailureReason.None;
++            if (ItemTierCatalog.TryGet(entry.ItemId, out var candidate))
++            {
++                if (entry.Implementation != null)
++                {
++                    failureReason = PlayerItemAcquireFailureReason.ConflictingFamilyImplementation;
++                    return false;
++                }
++                int ownedIndex = FindHighestFamilyIndex(candidate.FamilyId, out var owned);
++                if (!ItemTierCatalog.IsHigher(candidate, owned))
++                {
++                    failureReason = PlayerItemAcquireFailureReason.HigherOrEqualFamilyTierOwned;
++                    return false;
++                }
++                replacementIndex = ownedIndex;
++                return true;
++            }
++            if (!allowDuplicateItems && !PlayerStatItemCatalog.IsRepeatable(entry.ItemId) && ContainsItem(entry.ItemId))
++            {
++                failureReason = PlayerItemAcquireFailureReason.DuplicateNotAllowed;
++                return false;
++            }
+             return true;
+         }
+ 
++        private int FindHighestFamilyIndex(string familyId, out ITieredItemDefinition highest)
++        {
++            highest = null;
++            int index = -1;
++            for (int i = 0; i < acquiredItems.Count; i++)
++            {
++                if (!ItemTierCatalog.TryGet(acquiredItems[i].ItemId, out var candidate)
++                    || !string.Equals(candidate.FamilyId, familyId, StringComparison.OrdinalIgnoreCase)
++                    || !ItemTierCatalog.IsHigher(candidate, highest)) continue;
++                highest = candidate;
++                index = i;
++            }
++            return index;
++        }
++
++        private bool ValidateStatItemApplication(PlayerItemEntry entry,
++            out PlayerStatItemCatalog.Definition definition, out PlayerItemAcquireFailureReason failureReason)
++        {
++            failureReason = PlayerItemAcquireFailureReason.None;
++            if (!PlayerStatItemCatalog.TryGet(entry.ItemId, out definition)) return true;
++            failureReason = PlayerStatItemEffects.Validate(definition, entry.Implementation, playerStats, isRestoringSavedItems);
++            return failureReason == PlayerItemAcquireFailureReason.None;
++        }
++
++        private void ApplyItemEffect(AcquiredPlayerItem item, PlayerStatItemCatalog.Definition statDefinition)
++        {
++            if (statDefinition != null)
++            {
++                PlayerStatItemEffects.Apply(statDefinition, playerStats, item, isRestoringSavedItems, restoringItemState);
++            }
++            else if (item.Implementation != null)
++            {
++                ItemInventoryBindings.ApplyImplementation(item.Implementation, playerStats);
++            }
++        }
++
++        private void RemoveItemStatModifiers(AcquiredPlayerItem item)
++        {
++            if (PlayerStatItemCatalog.IsRepeatable(item.ItemId))
++                PlayerStatItemEffects.Remove(playerStats, item);
++            else
++                playerStats?.RemoveModifiersFromSource(item);
++        }
++
++        private void CommitTierUpgrade(int index, PlayerItemEntry entry, PlayerStatItemCatalog.Definition statDefinition)
++        {
++            isChangingItems = true;
++            try
++            {
++                var previous = acquiredItems[index];
++                if (previous.Implementation != null) ItemInventoryBindings.RemoveImplementation(previous.Implementation, playerStats);
++                RemoveItemStatModifiers(previous);
++                combatEffects?.RetireItemHealthSources(previous.ItemId);
++                var replacement = new AcquiredPlayerItem(entry);
++                acquiredItems[index] = replacement;
++                ApplyItemEffect(replacement, statDefinition);
++                EnsureCombatEffectsForInventoryChange();
++                // Both notifications observe the completed inventory. Nested mutations are rejected during this transition.
++                ItemRemoved?.Invoke(this, previous);
++                ItemAcquired?.Invoke(this, replacement);
++                RecordAcquisition(replacement);
++            }
++            finally { isChangingItems = false; }
++        }
++
+         public bool RemoveItem(string itemId)
+         {
+-            if (string.IsNullOrWhiteSpace(itemId))
++            if (isChangingItems || string.IsNullOrWhiteSpace(itemId))
+             {
+                 return false;
+             }
+@@ -651,9 +755,10 @@ namespace Necrocis
+                 }
+ 
+                 acquiredItems.RemoveAt(i);
+-                playerStats?.RemoveModifiersFromSource(acquiredItem);
++                RemoveItemStatModifiers(acquiredItem);
+                 combatEffects?.RetireItemHealthSources(acquiredItem.ItemId);
+                 ItemRemoved?.Invoke(this, acquiredItem);
++                ItemInventoryBindings.NormalizeCapacity?.Invoke(this);
+                 return true;
+             }
+ 
+@@ -662,7 +767,7 @@ namespace Necrocis
+ 
+         public void ClearAllItems()
+         {
+-            if (acquiredItems.Count == 0)
++            if (isChangingItems || acquiredItems.Count == 0)
+             {
+                 return;
+             }
+@@ -671,7 +776,7 @@ namespace Necrocis
+             for (int i = acquiredItems.Count - 1; i >= 0; i--)
+             {
+                 AcquiredPlayerItem acquiredItem = acquiredItems[i];
+-                playerStats?.RemoveModifiersFromSource(acquiredItem);
++                RemoveItemStatModifiers(acquiredItem);
+                 if (acquiredItem.Implementation != null)
+                 {
+                     ItemInventoryBindings.RemoveImplementation(acquiredItem.Implementation,playerStats);
+@@ -685,6 +790,21 @@ namespace Necrocis
+                 combatEffects?.RetireItemHealthSources(removedItems[i].ItemId);
+                 ItemRemoved?.Invoke(this, removedItems[i]);
+             }
++            if (!isRestoringSavedItems) ItemInventoryBindings.NormalizeCapacity?.Invoke(this);
++        }
++
++        internal float TrimCapacityGrants(CharacterStats stats, float excess)
++        {
++            for (int i = acquiredItems.Count - 1; i >= 0 && excess > 0f; i--)
++            {
++                var item = acquiredItems[i];
++                float removed = Mathf.Min(item.GrantedCapacity, excess);
++                if (removed <= 0f) continue;
++                item.GrantedCapacity -= removed;
++                stats.SetSourceModifier(CharacterStatType.MaxHealth, item.GrantedCapacity, CharacterStatModifierMode.Flat, item);
++                excess -= removed;
++            }
++            return excess;
+         }
+ 
+         public List<SavedItemStateData> CaptureSavedItems()
+@@ -700,6 +820,11 @@ namespace Necrocis
+                 }
+ 
+                 SavedItemStateData state = new SavedItemStateData { itemId = item.ItemId };
++                if (PlayerStatItemCatalog.TryGet(item.ItemId, out var stat) && stat.Stat == CharacterStatType.MaxHealth)
++                {
++                    state.hasRecordedCapacity = true;
++                    state.recordedCapacity = item.GrantedCapacity;
++                }
+                 combatEffects?.CapturePersistentItemState(state);
+                 result.Add(state);
+             }
+@@ -709,21 +834,24 @@ namespace Necrocis
+ 
+         public void RestoreSavedItems(IReadOnlyList<SavedItemStateData> savedItems)
+         {
++            if (isChangingItems) return;
++            IReadOnlyList<SavedItemStateData> normalized = NormalizeTieredSavedItems(savedItems);
+             SplitRegenerationUsedForRun = false;
+             isRestoringSavedItems = true;
+             try
+             {
+                 ClearAllItems();
+-                if (savedItems != null)
++                if (normalized != null)
+                 {
+-                    for (int i = 0; i < savedItems.Count; i++)
++                    for (int i = 0; i < normalized.Count; i++)
+                     {
+-                        SavedItemStateData state = savedItems[i];
++                        SavedItemStateData state = normalized[i];
+                         if (state == null || string.IsNullOrWhiteSpace(state.itemId))
+                         {
+                             continue;
+                         }
+ 
++                        restoringItemState = state;
+                         if (!TryAcquireItem(state.itemId, out PlayerItemAcquireFailureReason failureReason))
+                         {
+                             Debug.LogWarning(
+@@ -732,14 +860,41 @@ namespace Necrocis
+                     }
+                 }
+ 
+-                GetComponent<IItemEffectLifecycle>()?.RestorePersistentItemStates(savedItems);
++                GetComponent<IItemEffectLifecycle>()?.RestorePersistentItemStates(normalized);
++                ItemInventoryBindings.NormalizeCapacity?.Invoke(this);
+             }
+             finally
+             {
++                restoringItemState = null;
+                 isRestoringSavedItems = false;
+             }
+         }
+ 
++        private static IReadOnlyList<SavedItemStateData> NormalizeTieredSavedItems(IReadOnlyList<SavedItemStateData> savedItems)
++        {
++            if (savedItems == null) return null;
++            var highestByFamily = new Dictionary<string, ITieredItemDefinition>(StringComparer.OrdinalIgnoreCase);
++            var selectedIndices = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
++            for (int i = 0; i < savedItems.Count; i++)
++            {
++                if (savedItems[i] == null || !ItemTierCatalog.TryGet(savedItems[i].itemId, out var candidate)) continue;
++                highestByFamily.TryGetValue(candidate.FamilyId, out var highest);
++                if (!ItemTierCatalog.IsHigher(candidate, highest)) continue;
++                highestByFamily[candidate.FamilyId] = candidate;
++                selectedIndices[candidate.FamilyId] = i;
++            }
++            if (selectedIndices.Count == 0) return savedItems;
++            var result = new List<SavedItemStateData>(savedItems.Count);
++            for (int i = 0; i < savedItems.Count; i++)
++            {
++                var state = savedItems[i];
++                if (state != null && ItemTierCatalog.TryGet(state.itemId, out var definition)
++                    && i != selectedIndices[definition.FamilyId]) continue;
++                result.Add(state);
++            }
++            return result;
++        }
++
+         public bool ContainsItem(string itemId)
+         {
+             if (string.IsNullOrWhiteSpace(itemId))
+diff --git a/Assets/_Project/Scripts/Gameplay/Items/PlayerStatItemCatalog.cs b/Assets/_Project/Scripts/Gameplay/Items/PlayerStatItemCatalog.cs
+index a90c2877..d40d6a41 100644
+--- a/Assets/_Project/Scripts/Gameplay/Items/PlayerStatItemCatalog.cs
++++ b/Assets/_Project/Scripts/Gameplay/Items/PlayerStatItemCatalog.cs
+@@ -1,9 +1,10 @@
+ using System;
+ using System.Collections.Generic;
++using System.Globalization;
+ 
+ namespace Necrocis
+ {
+-    // Simple, repeatable rewards keep three distinct offers available even late in a run.
++    // Repeatable rewards share one definition for display, modifiers, and acquisition healing.
+     public static class PlayerStatItemCatalog
+     {
+         public sealed class Definition
+@@ -11,37 +12,164 @@ namespace Necrocis
+             public string Id { get; }
+             public string Name { get; }
+             public string Description { get; }
+-            public CharacterStatType Stat { get; }
++            public string CardDescription { get; }
++            public PlayerItemStatType ItemStat { get; }
++            public CharacterStatType Stat => ItemStat.ToCharacterStatType();
+             public float Amount { get; }
+             public CharacterStatModifierMode Mode { get; }
++            public float HealOnAcquire { get; }
++            public bool EnabledForRewards { get; }
++            public IReadOnlyList<PlayerItemStatModifierData> Modifiers { get; }
+ 
+-            public Definition(string id, string name, string description, CharacterStatType stat, float amount,
+-                CharacterStatModifierMode mode = CharacterStatModifierMode.Flat)
++            public Definition(string id, string name, PlayerItemStatType stat, float amount,
++                CharacterStatModifierMode mode = CharacterStatModifierMode.Flat, bool enabledForRewards = false)
+             {
+-                Id = id; Name = name; Description = description; Stat = stat; Amount = amount; Mode = mode;
++                ValidateIdentity(id, name);
++                ValidateStatMode(stat, mode);
++                decimal displayAmount = ValidateAmount(stat, amount);
++
++                Id = id;
++                Name = name;
++                ItemStat = stat;
++                Amount = amount;
++                Mode = mode;
++                EnabledForRewards = enabledForRewards;
++                HealOnAcquire = stat == PlayerItemStatType.MaxHealth ? amount : 0f;
++                CardDescription = FormatCardDescription(stat, displayAmount);
++                if (stat == PlayerItemStatType.MaxHealth)
++                {
++                    string hearts = displayAmount == 1m ? "반 칸" : displayAmount == 2m ? "한 칸" : Format(displayAmount / 2m) + "칸";
++                    Description = $"최대 체력 +{Format(displayAmount)} ({hearts}), 최대 HP 20까지 실제 증가분만큼 회복 (중복 누적)";
++                }
++                else
++                {
++                    Description = CardDescription + (mode == CharacterStatModifierMode.PercentAdd ? " (중복 획득 시 합산)" : " (중복 획득 시 누적)");
++                }
++                Modifiers = Array.AsReadOnly(new[] { new PlayerItemStatModifierData(stat, amount, mode) });
++            }
++
++            private static void ValidateIdentity(string id, string name)
++            {
++                if (string.IsNullOrEmpty(id) || id[0] < 'a' || id[0] > 'z')
++                    throw new ArgumentException("A stat item ID must start with a lowercase ASCII letter.", nameof(id));
++                foreach (char character in id)
++                {
++                    if ((character < 'a' || character > 'z')
++                        && (character < '0' || character > '9') && character != '_')
++                        throw new ArgumentException("A stat item ID may contain only lowercase ASCII letters, digits, and underscores.", nameof(id));
++                }
++                if (string.IsNullOrWhiteSpace(name) || !string.Equals(name, name.Trim(), StringComparison.Ordinal))
++                    throw new ArgumentException("A stat item name must be nonempty and have no surrounding whitespace.", nameof(name));
++            }
++
++            private static void ValidateStatMode(PlayerItemStatType stat, CharacterStatModifierMode mode)
++            {
++                CharacterStatModifierMode expectedMode;
++                switch (stat)
++                {
++                    case PlayerItemStatType.MaxHealth:
++                    case PlayerItemStatType.AttackPower:
++                    case PlayerItemStatType.MoveSpeed:
++                        expectedMode = CharacterStatModifierMode.Flat;
++                        break;
++                    case PlayerItemStatType.AttackSpeed:
++                    case PlayerItemStatType.AttackRange:
++                        expectedMode = CharacterStatModifierMode.PercentAdd;
++                        break;
++                    default:
++                        throw new ArgumentOutOfRangeException(nameof(stat), stat, "Unsupported repeatable stat item type.");
++                }
++                if (!Enum.IsDefined(typeof(CharacterStatModifierMode), mode))
++                    throw new ArgumentOutOfRangeException(nameof(mode), mode, "Unknown stat modifier mode.");
++                if (mode != expectedMode)
++                    throw new ArgumentException("The repeatable stat item type and modifier mode do not match.", nameof(mode));
++            }
++
++            private static decimal ValidateAmount(PlayerItemStatType stat, float amount)
++            {
++                if (float.IsNaN(amount) || float.IsInfinity(amount) || amount <= 0f)
++                    throw new ArgumentOutOfRangeException(nameof(amount), amount, "Stat item amounts must be finite and positive.");
++                if (stat == PlayerItemStatType.MaxHealth && amount != Math.Floor(amount))
++                    throw new ArgumentOutOfRangeException(nameof(amount), amount, "Maximum-health rewards must use whole HP units.");
++
++                decimal displayAmount;
++                try { displayAmount = (decimal)amount; }
++                catch (OverflowException)
++                {
++                    throw new ArgumentOutOfRangeException(nameof(amount), amount, "The amount cannot be represented in an item description.");
++                }
++                // Avoid hiding a numerical change behind rounded text. Current values round-trip exactly.
++                if ((float)displayAmount != amount)
++                    throw new ArgumentOutOfRangeException(nameof(amount), amount, "The amount must have a stable decimal display representation.");
++                if ((stat == PlayerItemStatType.AttackSpeed || stat == PlayerItemStatType.AttackRange)
++                    && displayAmount > decimal.MaxValue / 100m)
++                    throw new ArgumentOutOfRangeException(nameof(amount), amount, "The percentage cannot be represented in an item description.");
++                return displayAmount;
+             }
++
++            private static string FormatCardDescription(PlayerItemStatType stat, decimal amount)
++            {
++                string value = Format(amount);
++                switch (stat)
++                {
++                    case PlayerItemStatType.AttackPower:
++                        return $"공격력 +{value}";
++                    case PlayerItemStatType.MaxHealth:
++                        return $"최대 HP +{value} · 증가분 회복";
++                    case PlayerItemStatType.AttackSpeed:
++                        return $"공격속도 +{Format(amount * 100m)}%";
++                    case PlayerItemStatType.MoveSpeed:
++                        return $"이동속도 +{value}";
++                    case PlayerItemStatType.AttackRange:
++                        return $"공격 범위 +{Format(amount * 100m)}%";
++                    default:
++                        throw new ArgumentOutOfRangeException(nameof(stat), stat, null);
++                }
++            }
++
++            private static string Format(decimal value)
++                => value.ToString("0.############################", CultureInfo.InvariantCulture);
+         }
+ 
+         public static IReadOnlyList<Definition> Items { get; } = Array.AsReadOnly(new[]
+         {
+-            new Definition("dense_muscle", "응축 근육", "공격력 +1 (중복 획득 시 누적)", CharacterStatType.AttackPower, 1f),
+-            new Definition("hardened_muscle", "경화 근육", "공격력 +2 (중복 획득 시 누적)", CharacterStatType.AttackPower, 2f),
+-            new Definition("vital_cell", "생명 세포", "최대 체력 +1 (반 칸), 획득 시 체력 +1 회복 (중복 누적)", CharacterStatType.MaxHealth, 1f),
+-            new Definition("vital_organ", "생명 장기", "최대 체력 +2 (한 칸), 획득 시 체력 +2 회복 (중복 누적)", CharacterStatType.MaxHealth, 2f),
+-            new Definition("swift_cell", "신속 세포", "공격속도 +15% (중복 획득 시 합산)", CharacterStatType.AttackSpeed, 0.15f, CharacterStatModifierMode.PercentAdd),
+-            new Definition("elastic_fiber", "탄성 섬유", "이동속도 +0.5 (중복 획득 시 누적)", CharacterStatType.MoveSpeed, 0.5f),
+-            new Definition("elongated_fiber", "신장 섬유", "공격 범위 +10% (중복 획득 시 합산)", CharacterStatType.AttackRange, 0.1f, CharacterStatModifierMode.PercentAdd),
+-            new Definition("active_fiber", "활성 섬유", "이동속도 +1 (중복 획득 시 누적)", CharacterStatType.MoveSpeed, 1f)
++            new Definition("dense_muscle", "응축 근육", PlayerItemStatType.AttackPower, 1f, enabledForRewards: true),
++            new Definition("hardened_muscle", "경화 근육", PlayerItemStatType.AttackPower, 2f, enabledForRewards: true),
++            new Definition("vital_cell", "생명 세포", PlayerItemStatType.MaxHealth, 1f, enabledForRewards: true),
++            new Definition("vital_organ", "생명 장기", PlayerItemStatType.MaxHealth, 2f, enabledForRewards: true),
++            new Definition("swift_cell", "신속 세포", PlayerItemStatType.AttackSpeed, 0.15f, CharacterStatModifierMode.PercentAdd, enabledForRewards: true),
++            new Definition("elastic_fiber", "탄성 섬유", PlayerItemStatType.MoveSpeed, 0.5f, enabledForRewards: true),
++            new Definition("elongated_fiber", "신장 섬유", PlayerItemStatType.AttackRange, 0.1f, CharacterStatModifierMode.PercentAdd, enabledForRewards: true),
++            new Definition("active_fiber", "활성 섬유", PlayerItemStatType.MoveSpeed, 1f, enabledForRewards: true)
+         });
+ 
++        private static readonly Dictionary<string, Definition> byId = BuildIndex();
++
++        private static Dictionary<string, Definition> BuildIndex()
++        {
++            var result = new Dictionary<string, Definition>(StringComparer.OrdinalIgnoreCase);
++            foreach (var definition in Items)
++            {
++                if (definition == null || result.ContainsKey(definition.Id))
++                    throw new InvalidOperationException("Repeatable stat item definitions must have unique IDs.");
++                result.Add(definition.Id, definition);
++            }
++            return result;
++        }
++
+         public static bool TryGet(string id, out Definition definition)
+         {
+-            foreach (var item in Items)
+-                if (string.Equals(item.Id, id, StringComparison.OrdinalIgnoreCase)) { definition = item; return true; }
+             definition = null;
+-            return false;
++            return !string.IsNullOrWhiteSpace(id) && byId.TryGetValue(id, out definition);
+         }
+ 
+         public static bool IsRepeatable(string id) => TryGet(id, out _);
++
++        public static bool IsRewardEligible(Definition definition)
++            => definition != null && definition.EnabledForRewards;
++
++        // Non-stat items keep their existing reward policy during this limited migration.
++        public static bool IsRewardCandidate(string id)
++            => !TryGet(id, out var definition) || IsRewardEligible(definition);
+     }
+ }
+diff --git a/Assets/_Project/Scripts/Gameplay/Items/WorldItemBoxPickup.cs b/Assets/_Project/Scripts/Gameplay/Items/WorldItemBoxPickup.cs
+index 1bf24249..c95559a8 100644
+--- a/Assets/_Project/Scripts/Gameplay/Items/WorldItemBoxPickup.cs
++++ b/Assets/_Project/Scripts/Gameplay/Items/WorldItemBoxPickup.cs
+@@ -174,8 +174,7 @@ namespace Necrocis
+             rewardRequested = ui.RequestReward(reward.itemChoices, selected =>
+             {
+                 if (this == null || reward.collected) return;
+-                WorldItemRewardChoice.PlayPickup(player, selected,
+-                    itemVisual != null ? itemVisual.position : transform.position + Vector3.up * itemRestHeight);
++                WorldItemRewardChoice.PlayPickupSound(itemManager, selected);
+                 SaveService.CompleteWorldReward(reward);
+                 collected = true;
+                 Destroy(gameObject);
+diff --git a/Assets/_Project/Scripts/Gameplay/Items/WorldItemPickup.cs b/Assets/_Project/Scripts/Gameplay/Items/WorldItemPickup.cs
+index eeac2526..af8bd1d8 100644
+--- a/Assets/_Project/Scripts/Gameplay/Items/WorldItemPickup.cs
++++ b/Assets/_Project/Scripts/Gameplay/Items/WorldItemPickup.cs
+@@ -72,7 +72,7 @@ namespace Necrocis
+             rewardRequested = ui.RequestReward(reward.itemChoices, selected =>
+             {
+                 if (this == null || reward.collected) return;
+-                WorldItemRewardChoice.PlayPickup(player, selected, transform.position + Vector3.up * 0.45f);
++                WorldItemRewardChoice.PlayPickupSound(itemManager, selected);
+                 SaveService.CompleteWorldReward(reward);
+                 collected = true;
+                 Destroy(gameObject);
+diff --git a/Assets/_Project/Scripts/Gameplay/Items/WorldItemRewardChoice.cs b/Assets/_Project/Scripts/Gameplay/Items/WorldItemRewardChoice.cs
+index 81ed9ebc..8050d98b 100644
+--- a/Assets/_Project/Scripts/Gameplay/Items/WorldItemRewardChoice.cs
++++ b/Assets/_Project/Scripts/Gameplay/Items/WorldItemRewardChoice.cs
+@@ -34,13 +34,11 @@ namespace Necrocis
+             return reward;
+         }
+ 
+-        public static void PlayPickup(PlayerController player, string selected, Vector3 position)
++        public static void PlayPickupSound(PlayerItemManager inventory, string selected)
+         {
+             var category = PlayerItemCategory.BasicProjectile;
+-            var inventory = player.GetComponent<PlayerItemManager>();
+             if (inventory != null && inventory.TryGetItemEntry(selected, out var entry)) category = entry.Category;
+             AudioManager.Instance?.PlayItemCategorySFX(category);
+-            CombatVfx.PlayItemPickup(position, player.transform, category);
+         }
+     }
+ }
+diff --git a/Assets/_Project/Scripts/Gameplay/Items/WorldItemSpawner.Rewards.cs b/Assets/_Project/Scripts/Gameplay/Items/WorldItemSpawner.Rewards.cs
+index ed8ffaa5..f519b5bb 100644
+--- a/Assets/_Project/Scripts/Gameplay/Items/WorldItemSpawner.Rewards.cs
++++ b/Assets/_Project/Scripts/Gameplay/Items/WorldItemSpawner.Rewards.cs
+@@ -89,7 +89,7 @@ namespace Necrocis
+             if (inventory == null) return false;
+             PlayerItemManager.PlayerItemEntry entry = null;
+             foreach (string id in reward.itemChoices ?? new List<string>())
+-                if (inventory.TryGetItemEntry(id, out entry)) break;
++                if (!CampaignRewardRules.IsRetiredReward(id) && inventory.TryGetItemEntry(id, out entry)) break;
+             if (entry == null)
+             {
+                 reward.itemChoices = CampaignRewardRules.ChooseOffers(inventory.ItemEntries.Where(item => item != null).Select(item => item.ItemId),
+diff --git a/Assets/_Project/Scripts/Gameplay/Player/Runtime/PlayerController.cs b/Assets/_Project/Scripts/Gameplay/Player/Runtime/PlayerController.cs
+index 8636156e..7229bd07 100644
+--- a/Assets/_Project/Scripts/Gameplay/Player/Runtime/PlayerController.cs
++++ b/Assets/_Project/Scripts/Gameplay/Player/Runtime/PlayerController.cs
+@@ -9,6 +9,7 @@ namespace Necrocis
+     {
+         public static event System.Action OnPlayerDied;
+         public event System.Action DeathPresentationRequested;
++        internal event System.Action<double> BeforeWalkingStep;
+         internal static PlayerController ExistingInstance => instance;
+         internal SpriteRenderer AuthoredSpriteRenderer => spriteRenderer;
+ 
+@@ -375,7 +376,7 @@ namespace Necrocis
+         /// </summary>
+         private void UpdateAnimationState()
+         {
+-            if (isPlayingAttackAnim) return;
++            if (channelPose || isPlayingAttackAnim) return;
+             Sprite[] newAnimation;
+             float newFrameRate;
+ 
+@@ -438,6 +439,7 @@ namespace Necrocis
+         /// </summary>
+         private void UpdateAnimation()
+         {
++            if (channelPose && !isPlayingDeathAnimation) return;
+             if (isPlayingAttackAnim && Time.time >= attackAnimEndTime)
+             {
+                 isPlayingAttackAnim = false;
+@@ -473,8 +475,18 @@ namespace Necrocis
+         /// <summary>
+         /// ?대룞 泥섎━
+         /// </summary>
++        // Sample the accepted ordinary step after PhysX has resolved contacts. Skill movement,
++        // dash and teleports never issue a walk observation.
++        private double walkStepTime = double.NegativeInfinity;
++        private double forcedStepTime = double.NegativeInfinity;
++        private Vector3 walkStepOrigin, walkStepDirection;
++        private Vector3 MotorPosition => characterController == null && rb != null ? rb.position : transform.position;
++        internal bool WalkedThisPhysicsStep => walkStepTime == Time.fixedTimeAsDouble && forcedStepTime != walkStepTime
++            && Vector3.Dot(MotorPosition - walkStepOrigin, walkStepDirection) > .00001f;
++
+         private void Move()
+         {
++            walkStepTime = double.NegativeInfinity;
+             if (MovementExecutions.BlocksOrdinaryInput)
+             {
+                 movement = Vector3.zero;
+@@ -505,8 +517,15 @@ namespace Necrocis
+                 return;
+             }
+ 
++            BeforeWalkingStep?.Invoke(Time.fixedTimeAsDouble);
+             Vector3 moveVector = movement * MoveSpeed * Time.fixedDeltaTime;
++            walkStepOrigin = MotorPosition;
+             bool moved = TryMoveWithHeight(moveVector);
++            if (moved)
++            {
++                walkStepTime = Time.fixedTimeAsDouble;
++                walkStepDirection = movement;
++            }
+ 
+             if (!moved && rb != null)
+             {
+@@ -654,6 +673,7 @@ namespace Necrocis
+                 movedAny = true;
+             }
+ 
++            if (movedAny) forcedStepTime = Time.fixedTimeAsDouble;
+             return movedAny;
+         }
+         // ApplyMove: 蹂寃??ы빆???고???媛앹껜??諛섏쁺?⑸땲??
+@@ -690,6 +710,7 @@ namespace Necrocis
+         public void SetBossDisplacementPosition(Vector3 position)
+         {
+             if (!IsBossDisplaced) return;
++            forcedStepTime = Time.fixedTimeAsDouble;
+             transform.position = position;
+             if (rb != null) rb.position = position;
+         }
+@@ -733,6 +754,7 @@ namespace Necrocis
+         /// </summary>
+         public void SpawnAt(Vector3 position)
+         {
++            forcedStepTime = Time.fixedTimeAsDouble;
+             transform.position = position;
+ 
+             if (rb != null)
+@@ -787,6 +809,7 @@ namespace Necrocis
+ 
+         private void ResetRuntimeAfterDeath()
+         {
++            EndBeamChannelPose(interrupted: true);
+             MovementExecutions.CancelAll();
+             IsBossDisplaced = false;
+             deathHandled = false;
+@@ -1110,6 +1133,7 @@ namespace Necrocis
+ 
+         private void OnDisable()
+         {
++            EndBeamChannelPose(interrupted: true);
+             MovementExecutions.CancelAll();
+             if (playerStatsEventsBound && playerStats != null) playerStats.HealthChanged -= HandlePlayerHealthChanged;
+             playerStatsEventsBound = false;

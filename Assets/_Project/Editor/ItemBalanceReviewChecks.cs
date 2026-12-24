@@ -27,6 +27,7 @@ namespace NecrocisEditor
             oldOptions = EditorSettings.enterPlayModeOptions;
             EditorSettings.enterPlayModeOptionsEnabled = true;
             EditorSettings.enterPlayModeOptions = EnterPlayModeOptions.DisableDomainReload;
+            GameplayFocusOwner.TestFocusOverride = true;
             SaveService.UseStorageRootForTests(Path.GetFullPath("tmp/item-review-saves"));
             EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             new GameObject("ReviewAudioListener").AddComponent<AudioListener>();
@@ -65,12 +66,15 @@ namespace NecrocisEditor
                 var inventory = go.GetComponent<PlayerItemManager>();
                 inventory.PopulateBasicProjectileTemplateItems();
                 var effects = go.GetComponent<PlayerItemCombatEffects>();
-                Require(inventory.ItemEntries.Count == 68, "catalog contains 68 items");
+                Require(ItemDefinitions.All.Count == 114 && inventory.ItemEntries.Count == ItemDefinitions.All.Count,
+                    "catalog contains the previous 102 and 12 combat link items");
                 float attack = stats.AttackPower, health = stats.MaxHealth;
 
                 Acquire(inventory, "forbidden_growth");
                 Equal(attack + 3, stats.AttackPower, "forbidden growth grants useful attack");
                 Equal(health - 2, stats.MaxHealth, "forbidden growth health cost");
+                Require(inventory.TryGetItemEntry("forbidden_growth", out var forbidden) && forbidden.Description.Contains("-2")
+                    && forbidden.Description.Contains("+3"), "forbidden growth description matches restored effect");
                 Require(inventory.RemoveItem("forbidden_growth"), "remove forbidden growth");
                 Equal(attack, stats.AttackPower, "removing curse restores attack");
                 Equal(health, stats.MaxHealth, "removing curse restores maximum health");
@@ -114,13 +118,14 @@ namespace NecrocisEditor
                 inventory.ClearAllItems();
 
                 Acquire(inventory, "blood_contract");
-                Equal(1.25f, effects.GetIncomingDamageMultiplier(), "unfinished contract has cost");
+                Equal(1f, effects.GetIncomingDamageMultiplier(), "contract uses discrete hits");
+                for (int i = 1; i <= 4; i++) Equal(i == 4 ? 2f : 1f, effects.ProcessIncomingDamage(1), "contract valid hit " + i);
                 for (int i = 0; i < 80; i++) effects.NotifyEnemyDefeatedByPlayer(null);
                 Equal(health + 4, stats.MaxHealth, "contract earns all four health rewards");
-                Equal(1, effects.GetIncomingDamageMultiplier(), "completed contract removes cost");
+                for (int i = 0; i < 4; i++) Equal(1, effects.ProcessIncomingDamage(1), "completed contract removes hit surcharge");
                 saved = inventory.CaptureSavedItems();
                 inventory.ClearAllItems(); inventory.RestoreSavedItems(saved);
-                Equal(1, effects.GetIncomingDamageMultiplier(), "contract completion survives save restoration");
+                for (int i = 0; i < 4; i++) Equal(1, effects.ProcessIncomingDamage(1), "restored completed contract has no surcharge");
                 Equal(health + 4, stats.MaxHealth, "restored contract health does not compound");
                 inventory.ClearAllItems();
 
@@ -128,27 +133,45 @@ namespace NecrocisEditor
                 Acquire(inventory, "overheated_organ");
                 float current = stats.CurrentHealth;
                 for (int i = 0; i < 10; i++) effects.NotifyBasicAttackPerformed(3, ~0, 8, Vector3.forward);
-                Equal(current, stats.CurrentHealth, "overheating cannot damage player");
+                Equal(current - 1, stats.CurrentHealth, "overheat spends one HP for one burst");
                 Equal(1, effects.GetAttackCooldownMultiplier(), "overheat resets stacks after burst");
                 inventory.ClearAllItems();
 
-                Acquire(inventory, "decay_organ");
-                var timed = effects.GetType().GetProperty("Timed", Private).GetValue(effects);
-                var decay = timed.GetType().GetField("decayRuntime", Private).GetValue(timed);
-                decay.GetType().GetMethod("Restore").Invoke(decay, new object[] {
-                    new SavedItemStateData { decayOrganElapsedSeconds = 540.1f }, Time.time,
-                    timed.GetType().GetProperty("PersistentSettings").GetValue(timed) });
-                Invoke(effects, "UpdateDecayOrganState");
+                inventory.RestoreSavedItems(new[] { new SavedItemStateData { itemId = "decay_organ", decayOrganElapsedSeconds = 540.1 } });
                 Equal(3, effects.GetOutgoingBasicDamageFlatBonus(), "decay rewards sustained combat with attack +3");
                 inventory.ClearAllItems();
-                Acquire(inventory, "mutation_rampage");
-                for (int i = 0; i < 30; i++)
+                // 088 has both positive and negative rolls. Restore each outcome deterministically.
+                foreach (var stat in new[] { MutationRampageStat.AttackPower, MutationRampageStat.MoveSpeed, MutationRampageStat.AttackSpeed })
+                foreach (bool weak in new[] { false, true })
                 {
-                    Invoke(effects, "ApplyRandomMutationRampageModifier");
-                    Require(stats.AttackPower >= attack && stats.MoveSpeed >= move && stats.AttackSpeed >= 1,
-                        "mutation never weakens stats " + i);
+                    inventory.RestoreSavedItems(new[] { new SavedItemStateData
+                    {
+                        itemId = PlayerItemIds.MutationRampageId, mutationRampageStat = stat,
+                        mutationRampageIsDebuff = weak, mutationRampageEffectRemaining = 7, mutationRampageRollRemaining = 15
+                    } });
+                    Equal(attack + (stat == MutationRampageStat.AttackPower ? (weak ? -.5f : 1f) : 0f), stats.AttackPower, "088 power");
+                    Equal(move + (stat == MutationRampageStat.MoveSpeed ? (weak ? -.75f : 1f) : 0f), stats.MoveSpeed, "088 movement");
+                    Equal(attackSpeed * (stat == MutationRampageStat.AttackSpeed ? (weak ? .75f : 1.5f) : 1f), stats.AttackSpeed, "088 speed");
                 }
                 inventory.ClearAllItems();
+
+                var growth = ScriptableObject.CreateInstance<LevelProgressionConfig>();
+                Require(growth.bioGambleMinDelta == 0 && growth.bioGambleMaxDelta == 2, "bio gamble allows zero to double growth");
+                var randomState = UnityEngine.Random.state;
+                try
+                {
+                    UnityEngine.Random.InitState(1111);
+                    bool doubled = false, skipped = false;
+                    for (int roll = 0; roll < 100; roll++)
+                    {
+                        int multiplier = growth.RollGrowthMultiplier();
+                        Require(multiplier >= 0 && multiplier <= 2, "bio gamble multiplier in range " + roll);
+                        doubled |= multiplier == 2;
+                        skipped |= multiplier == 0;
+                    }
+                    Require(doubled && skipped, "bio gamble can skip or double growth");
+                }
+                finally { UnityEngine.Random.state = randomState; UnityEngine.Object.Destroy(growth); }
 
                 var target = Enemy(new Vector3(0, 0, 4));
                 var nearby = Enemy(new Vector3(1, 0, 4));
@@ -167,23 +190,36 @@ namespace NecrocisEditor
                 var status = target.GetComponent<EnemyStatusEffectController>();
                 status.Initialize(target);
                 status.ApplyPoison(4, 1, 10); status.ApplyPoison(3, 1, .5f);
-                Equal(10, Get<float>(status, "poisonTickDamage"), "weak infection cannot replace strong poison");
+                Equal(10, status.GetPoisonTickDamage(target.GetHealthEffectSource("legacy-poison")), "weak infection cannot replace strong poison");
                 status.ApplyBleed(3.2f, .8f, 8); status.ApplyBleed(3.2f, .8f, 1);
-                Equal(8, Get<float>(status, "bleedTickDamage"), "weak child projectile cannot replace strong bleed");
+                Equal(8, status.GetBleedTickDamage(target.GetHealthEffectSource("legacy-bleed")), "weak child projectile cannot replace strong bleed");
                 status.ResetEffects();
+                var strongSource = HealthEffectSource.ForOwner(go, "review-strong-dot");
+                var weakSource = HealthEffectSource.ForOwner(go, "review-weak-dot");
+                status.ApplyPoison(4, 1, 10, strongSource);
+                status.ApplyPoison(8, 1, .5f, weakSource);
+                Equal(10, status.GetPoisonTickDamage(strongSource), "independent poison keeps strong damage");
+                Equal(.5f, status.GetPoisonTickDamage(weakSource), "independent poison keeps weak damage");
+                status.ApplyBleed(3.2f, .8f, 8, strongSource);
+                status.ApplyBleed(6.4f, .8f, 1, weakSource);
+                Equal(8, status.GetBleedTickDamage(strongSource), "independent bleed keeps strong damage");
+                Equal(1, status.GetBleedTickDamage(weakSource), "independent bleed keeps weak damage");
+                status.ResetEffects();
+                Require(!status.IsPoisoned && !status.IsBleeding, "reset retires all active sources");
 
-                var puddle = AcidPuddle.Spawn(target.transform.position, .5f, 4, 2, 1);
+                Acquire(inventory, "acidic_rupture");
+                var puddle = effects.ApplyAcidOnDirectSkillHit(target.transform.position);
                 float pendingTick = Get<float>(puddle, "nextTickTime");
                 for (int i = 0; i < 20; i++)
-                    Require(AcidPuddle.Spawn(target.transform.position, .5f, 4, 2, 1) == puddle, "rapid hits refresh existing acid " + i);
+                    Require(effects.ApplyAcidOnDirectSkillHit(target.transform.position) == puddle, "rapid hits refresh existing acid " + i);
                 Equal(pendingTick, Get<float>(puddle, "nextTickTime"), "acid refresh preserves pending tick");
-                AcidPuddle.Spawn(new Vector3(30, 0, 0), .5f, 4, 2, 1);
-                Require(AcidPuddle.Spawn(new Vector3(60, 0, 0), .5f, 4, 2, 1) == null, "third area cannot evict unticked acid");
-                Set(puddle, "nextTickTime", Time.time - 1);
-                Invoke(puddle, "Update");
+                effects.ApplyAcidOnDirectSkillHit(new Vector3(30, 0, 0));
+                Require(effects.ApplyAcidOnDirectSkillHit(new Vector3(60, 0, 0)) == null, "third area cannot evict unticked acid");
+                // This legacy blank-scene fixture can be paused by the input focus owner.
+                // Validate fractional settlement directly; real clock/pause coverage is in AcidItemChecks.
+                Invoke(puddle, "ApplyTickDamage");
                 Equal(100f, target.Stats.CurrentHealth, "main health ledger retains the first half-damage tick");
-                Set(puddle, "nextTickTime", Time.time - 1);
-                Invoke(puddle, "Update");
+                Invoke(puddle, "ApplyTickDamage");
                 Equal(99f, target.Stats.CurrentHealth, "acid ticks accumulate through main health accounting");
                 bool? companionAllowsHost = null;
                 var originalReaction = EnemyDefeatBindings.PlayerKillReaction;
@@ -206,14 +242,13 @@ namespace NecrocisEditor
                 var targetCollider = returnTarget.GetComponent<Collider>();
                 handleHit.Invoke(projectile, new object[] { targetCollider });
                 Equal(97, returnTarget.Stats.CurrentHealth, "outbound projectile hits normally");
-                Get<HashSet<long>>(projectile, "hitEnemyIds").Clear();
-                Set(projectile, "returning", true);
+                Set(projectile, "ownerTransform", go.transform);
+                Invoke(projectile, "BeginBoomerangReturn");
                 handleHit.Invoke(projectile, new object[] { targetCollider });
-                Equal(97, returnTarget.Stats.CurrentHealth, "return pass cannot re-hit within 0.2 seconds");
-                var hitTimes = Get<Dictionary<long, float>>(projectile, "lastEnemyHitTimes");
-                foreach (long key in new List<long>(hitTimes.Keys)) hitTimes[key] = Time.time - .21f;
+                Equal(96, returnTarget.Stats.CurrentHealth, "return leg immediately applies 60% repeat damage");
+                Equal(.8f, returnTarget.Stats.DamageRemainder(HealthEffectSource.Legacy), "fractional return damage retained");
                 handleHit.Invoke(projectile, new object[] { targetCollider });
-                Equal(96, returnTarget.Stats.CurrentHealth, "return hit resumes after cooldown using main health accounting");
+                Equal(96, returnTarget.Stats.CurrentHealth, "same life is hit only once per return leg");
                 UnityEngine.Object.Destroy(projectileObject);
                 passed = true;
             }
@@ -241,6 +276,7 @@ namespace NecrocisEditor
             EditorSettings.enterPlayModeOptionsEnabled = oldOptionsEnabled;
             EditorSettings.enterPlayModeOptions = oldOptions;
             SaveService.ResetStaticStateForTests();
+            GameplayFocusOwner.TestFocusOverride = null;
             Directory.CreateDirectory("output/item-review");
             File.WriteAllLines("output/item-review/unity-checks.txt", checks);
             Debug.Log("[ItemReview] " + (passed ? "PASS" : "FAIL") + ": " + checks.Count + " checks");

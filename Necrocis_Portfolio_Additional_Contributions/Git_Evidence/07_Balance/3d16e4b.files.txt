@@ -1,0 +1,34 @@
+3d16e4b12a10cee495141540c7a0415c270a5338
+2026-11-11
+HOON3771
+Rebalance items and campaign progression
+
+M	Assets/_Project/Art/Generated/FinalBoss/FinalBossPlayerFallback.prefab
+M	Assets/_Project/Data/MonsterBalance/MonsterProgressionProfile.asset
+M	Assets/_Project/Editor/CampaignBalanceChecks.cs
+A	Assets/_Project/Editor/ItemBalanceReviewChecks.cs
+A	Assets/_Project/Editor/ItemBalanceReviewChecks.cs.meta
+M	Assets/_Project/Editor/MeetingBalanceChecks.cs
+M	Assets/_Project/Editor/MonsterBalance/MonsterBalanceCatalogEditor.cs
+M	Assets/_Project/Editor/MonsterBalance/MonsterBalanceSmokeRunner.cs
+M	Assets/_Project/Resources/Balance/Difficulty/HardLevelProgressionConfig.asset
+M	Assets/_Project/Resources/Balance/LevelProgressionConfig.asset
+M	Assets/_Project/Scripts/Core/Balance/CampaignRewardRules.cs
+M	Assets/_Project/Scripts/Core/Balance/MonsterBalanceResolver.cs
+M	Assets/_Project/Scripts/Core/Balance/MonsterProgressionProfile.cs
+M	Assets/_Project/Scripts/Core/Save/SaveService.cs
+M	Assets/_Project/Scripts/Gameplay/Enemies/Core/Behaviors/EnemyBalance.cs
+M	Assets/_Project/Scripts/Gameplay/Enemies/StatusEffects/EnemyStatusEffectController.cs
+M	Assets/_Project/Scripts/Gameplay/Items/AcidPuddle.cs
+M	Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.cs
+M	Assets/_Project/Scripts/Gameplay/Items/PlayerItemInventoryUI.cs
+M	Assets/_Project/Scripts/Gameplay/Items/PlayerItemManager.cs
+M	Assets/_Project/Scripts/Gameplay/Items/PlayerStatItemCatalog.cs
+M	Assets/_Project/Scripts/Gameplay/Items/WorldItemSpawner.Rewards.cs
+M	Assets/_Project/Scripts/Gameplay/Player/Combat/PlayerAttack.cs
+M	Assets/_Project/Scripts/Gameplay/Player/Progression/LevelProgressionConfig.cs
+A	Docs/Balance/ITEM_CHANGES_2026-11-10.md
+A	Docs/Balance/ITEM_REVIEW_2026-11-10.md
+M	Tools/BalanceChecks/EngineShim.cs
+M	Tools/BalanceChecks/Program.cs
+M	Tools/BalanceChecks/validate_assets.py

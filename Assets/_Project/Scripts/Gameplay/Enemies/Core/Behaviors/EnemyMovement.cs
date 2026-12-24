@@ -5,14 +5,23 @@ namespace Necrocis
 {
     public partial class EnemyController
     {
+        private bool persistentPlayerAggro;
+        private bool CanKeepPlayerAggro => config != null && !IsStationary && !IsBossEncounter
+            && (Balance != null ? Balance.Current.Tier == MonsterTier.Normal
+                : !config.isElite && (config.monsterDefinition == null || config.monsterDefinition.tier == MonsterTier.Normal));
+        public bool HasLivingPlayerTarget => playerTransform != null && PlayerController.Instance != null
+            && !PlayerController.Instance.IsDead;
+        public bool HasPersistentPlayerAggro => persistentPlayerAggro && CanKeepPlayerAggro && !IsDead && HasLivingPlayerTarget;
 
         public bool IsPlayerInChaseRange()
         {
-            if (playerTransform == null) return false;
+            if (!HasLivingPlayerTarget) return false;
             if (!ignoreMidBossArenaRestriction && (WorldQueries != null && WorldQueries.IsPlayerInsideLockedEncounter(playerTransform.position)))
             {
                 return false;
             }
+
+            if (HasPersistentPlayerAggro) return true;
 
             float chaseRadius = config.chaseRadius;
             if (chaseRadius < 0f
@@ -30,7 +39,7 @@ namespace Necrocis
 
         public bool IsPlayerInAttackRange()
         {
-            if (playerTransform == null) return false;
+            if (!HasLivingPlayerTarget) return false;
             if (!ignoreMidBossArenaRestriction && (WorldQueries != null && WorldQueries.IsPlayerInsideLockedEncounter(playerTransform.position)))
             {
                 return false;
@@ -45,6 +54,7 @@ namespace Necrocis
 
         public bool IsOutOfLeash()
         {
+            if (HasPersistentPlayerAggro) return false;
             float leashRadius = config.leashRadius;
             return leashRadius < 0f
                 || GetPlanarDistanceSqr(GetCurrentPosition(), anchorPosition) > leashRadius * leashRadius;
@@ -75,11 +85,35 @@ namespace Necrocis
         }
 
 
+        private bool steeringAroundPlayer;
+
         public void SetChaseDestination()
         {
             if (playerTransform == null) return;
+            steeringAroundPlayer = false;
             Vector3 chase = playerTransform.position;
-            chase.y = GetCurrentPosition().y;
+            Vector3 current = GetCurrentPosition();
+            chase.y = current.y;
+            if (!IsBossEncounter && !IsElite && !IsCharger && !config.isRanged)
+            {
+                // Stable per-spawn lanes avoid steering jitter and leave the combat RNG untouched.
+                int lane = (int)(unchecked((uint)GetInstanceID() + SpawnGeneration) % 3u) - 1;
+                Vector3 approach = chase - current;
+                float distance = approach.magnitude;
+                float directRange = Mathf.Max(2f, config.attackRange + .75f);
+                float offset = Mathf.Clamp((distance - directRange) * .42f, 0f, 2.2f);
+                if (lane != 0 && offset > 0f)
+                {
+                    Vector3 flank = chase + Vector3.Cross(Vector3.up, approach / distance) * (offset * lane);
+                    var world = WorldQueries;
+                    if (world == null || !world.HasTerrain ||
+                        (world.IsValidCell(world.WorldToCell(flank)) && world.IsWalkableCell(world.WorldToCell(flank))))
+                    {
+                        chase = flank;
+                        steeringAroundPlayer = true;
+                    }
+                }
+            }
             SetDestination(chase);
         }
 
@@ -133,6 +167,13 @@ namespace Necrocis
             }
 
             bool moved = TryMove(currentPosition, step);
+            if (!moved && steeringAroundPlayer && currentState == EnemyChaseState.Instance && playerTransform != null)
+            {
+                Vector3 direct = playerTransform.position - currentPosition;
+                direct.y = 0f;
+                step = Vector3.ClampMagnitude(direct, step.magnitude);
+                moved = TryMove(currentPosition, step);
+            }
             if (!moved)
             {
                 hasDestination = false;
@@ -168,6 +209,59 @@ namespace Necrocis
             {
                 hasDestination = false;
             }
+        }
+
+        internal Vector3 MovementPosition => GetCurrentPosition();
+
+        internal void ApplyBoundedKnockback(Vector3 origin, Vector3 direction, float distance, Transform source)
+        {
+            if (IsDead || IsPatternPositionLocked || distance <= 0f || direction == Vector3.zero) return;
+
+            Vector3 start = GetCurrentPosition();
+            Bounds bounds = boxCollider != null && boxCollider.enabled
+                ? boxCollider.bounds : new Bounds(start + Vector3.up * .4f, Vector3.one * .8f);
+            Vector3 half = bounds.extents;
+            var footprint = new Vector2(half.x, half.z);
+            IEnemyWorldQueries world = WorldQueries;
+            if (!EncounterSpatialQueries.CanPlayerTraverse(origin, start, Vector2.zero)
+                || (world != null && !world.CanEnemyMove(origin, start, Vector2.zero)))
+                return;
+
+            // Check line of effect at body height before sweeping the enemy's footprint.
+            Vector3 wave = start - origin;
+            wave.y = 0;
+            if (wave.sqrMagnitude > .000001f)
+            {
+                Vector3 waveOrigin = new Vector3(origin.x, bounds.center.y, origin.z);
+                foreach (var hit in Physics.RaycastAll(waveOrigin, wave.normalized, wave.magnitude,
+                    Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+                    if (Projectile.IsObstacleCollider(hit.collider, transform, source)) return;
+            }
+
+            // Keep a small gap above flat ground so an existing floor contact doesn't stop a horizontal sweep.
+            half.y = Mathf.Max(.01f, half.y - .025f);
+            foreach (var hit in Physics.BoxCastAll(bounds.center, half, direction, Quaternion.identity, distance,
+                Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+                if (Projectile.IsObstacleCollider(hit.collider, transform, source))
+                    distance = Mathf.Min(distance, Mathf.Max(0, hit.distance - .01f));
+
+            const float stepSize = .05f;
+            Vector3 accepted = start;
+            float ground = world != null && world.HasTerrain ? world.GetGroundHeight(start) : 0f;
+            int steps = Mathf.CeilToInt(distance / stepSize);
+            for (int step = 1; step <= steps; step++)
+            {
+                Vector3 next = start + direction * Mathf.Min(distance, step * stepSize);
+                if (!EncounterSpatialQueries.CanPlayerTraverse(accepted, next, footprint)
+                    || (world != null && !world.CanEnemyMove(accepted, next, footprint)))
+                    break;
+                if (world != null && world.HasTerrain && Mathf.Abs(world.GetGroundHeight(next) - ground) > .01f)
+                    break;
+                accepted = next;
+            }
+            if ((accepted - start).sqrMagnitude <= .000001f) return;
+            MoveToPosition(accepted);
+            hasDestination = false;
         }
 
 

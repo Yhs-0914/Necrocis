@@ -1,0 +1,7 @@
+fa1021e1743a3f05e89e615de29ff5da3b5b7b18
+2026-04-14
+hamsikKKKKK
+Add warrior class sprites & skill: bite attack with bleed debuff
+
+M	Assets/_Project/Scripts/Player/PlayerController.cs
+M	Assets/_Project/Scripts/Player/Skills/PlayerClassSkillController.cs

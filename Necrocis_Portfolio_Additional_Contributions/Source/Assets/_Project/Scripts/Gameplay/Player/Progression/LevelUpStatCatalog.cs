@@ -1,0 +1,32 @@
+using System.Collections.Generic;
+
+namespace Necrocis
+{
+    // 레벨업 시 선택 가능한 스탯 종류
+
+
+    /// <summary>
+    /// 스탯 선택지의 효과를 정의하는 데이터 클래스.
+    /// flatStats: 고정값 증가 (예: 공격력 +3)
+    /// percentStats: 퍼센트 증가 (예: 이동속도 +3%, 내부적으로 /100 변환은 PlayerStats에서 처리)
+    /// </summary>
+    public class LevelUpStatEffect
+    {
+        public Dictionary<CharacterStatType, float> flatStats = new Dictionary<CharacterStatType, float>();
+        public Dictionary<CharacterStatType, float> percentStats = new Dictionary<CharacterStatType, float>();
+    }
+
+    /// <summary>
+    /// 각 LevelUpStatChoice에 대한 구체적 효과를 정의하는 정적 클래스.
+    /// PlayerStats.ApplyLevelUpStatChoice()에서 이 데이터를 참조하여 모디파이어를 적용한다.
+    /// </summary>
+    public static class LevelUpStatCatalog
+    {
+        // Read the current profile for both descriptions and grants; do not retain
+        // the first difficulty's values across runs or an Inspector balance edit.
+        public static LevelUpStatEffect GetStatEffect(LevelUpStatChoice choice)
+        {
+            return LevelUpManager.Config.BuildStatEffectMap()[choice];
+        }
+    }
+}

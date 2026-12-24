@@ -34,6 +34,8 @@ namespace Necrocis
         private float phaseElapsed;
         private StomachAcidView hud;
         private ProceduralMap.MapGenerator floodMap;
+        private MidBossArenaController bossArena;
+        private bool suspendedInBossArena;
         [Header("Lava / Acid Damage")]
         [SerializeField, Min(0f)] private float damagePerTick = 1f;
         [SerializeField, Min(0.1f)] private float damageInterval = 1f;
@@ -65,6 +67,8 @@ namespace Necrocis
         public float NormalizedGauge => currentGauge / Mathf.Max(1f, maximumGauge);
         public float AcidLevel => acidLevel;
 
+        public void SetBossArena(MidBossArenaController arena) => bossArena = arena;
+
         public float PhaseSecondsRemaining => Mathf.Max(0f, currentPhase switch
         {
             Phase.Warning => warningDuration - phaseElapsed,
@@ -79,7 +83,11 @@ namespace Necrocis
             hud = new StomachAcidView(this);
         }
 
-        private void OnEnable() => ResetCycle();
+        private void OnEnable()
+        {
+            suspendedInBossArena = false;
+            ResetCycle();
+        }
 
         private void OnDisable()
         {
@@ -89,7 +97,19 @@ namespace Necrocis
 
         private void LateUpdate()
         {
-            hud?.Refresh();
+            PlayerController player = PlayerController.Instance;
+            if (IsInsideBossArena(player))
+            {
+                if (!suspendedInBossArena)
+                {
+                    suspendedInBossArena = true;
+                    ResetCycle();
+                    hud?.Hide();
+                }
+                return;
+            }
+
+            suspendedInBossArena = false;
             if (floodMap == null)
             {
                 foreach (var map in FindObjectsByType<ProceduralMap.MapGenerator>(FindObjectsSortMode.None))
@@ -99,16 +119,21 @@ namespace Necrocis
                     break;
                 }
             }
+            AdvanceCycle(Time.deltaTime);
+            hud?.Refresh();
             if (floodMap != null) floodMap.SetAcidFloodLevel(acidLevel);
-            ApplyAcidDamage();
+            ApplyAcidDamage(player);
         }
 
-        private void ApplyAcidDamage()
+        private bool IsInsideBossArena(PlayerController player) =>
+            player != null && bossArena != null && bossArena.isActiveAndEnabled
+            && bossArena.ContainsWorldPosition(player.transform.position);
+
+        private void ApplyAcidDamage(PlayerController player)
         {
             if (Time.deltaTime <= 0f || floodMap == null || !floodMap.IsReady ||
                 damagePerTick <= 0f || Time.time < nextDamageTime) return;
 
-            PlayerController player = PlayerController.Instance;
             if (player == null || !player.isActiveAndEnabled || player.IsDead || player.IsDashInvincible) return;
             ProceduralTerrainMotor motor = player.GetComponent<ProceduralTerrainMotor>();
             if (motor != null && motor.IsTraversing) return;
@@ -118,24 +143,24 @@ namespace Necrocis
 
             nextDamageTime = Time.time + Mathf.Max(0.1f, damageInterval);
             health.TakeDamage(new EnemyDamageRequest(Mathf.Max(0f, damagePerTick * DifficultyBalanceService.GetIncomingDamageMultiplier(null)),
-                null, HealthEffectSource.ForOwner(this, "player-acid")));
+                null, HealthEffectSource.ForOwner(this, "player-acid"), EnemyDamageKind.Environment));
         }
 
         private void OnDestroy() => hud?.Dispose();
 
-        private void Update()
+        private void AdvanceCycle(float deltaTime)
         {
-            if (Time.deltaTime <= 0f) return;
+            if (deltaTime <= 0f) return;
 
             if (currentPhase == Phase.Charging)
             {
-                AddGauge(gaugePerSecond * Time.deltaTime);
+                AddGauge(gaugePerSecond * deltaTime);
                 return;
             }
 
             if (currentPhase == Phase.Flooded)
-                ApplyEnemyFloodDamage(Mathf.Min(Time.deltaTime, Mathf.Max(0f, floodDuration - phaseElapsed)));
-            phaseElapsed += Time.deltaTime;
+                ApplyEnemyFloodDamage(Mathf.Min(deltaTime, Mathf.Max(0f, floodDuration - phaseElapsed)));
+            phaseElapsed += deltaTime;
             switch (currentPhase)
             {
                 case Phase.Warning:
@@ -166,7 +191,7 @@ namespace Necrocis
         /// <summary>Shared entry point for future kills, hits and environmental puddles.</summary>
         public void AddGauge(float amount)
         {
-            if (!isActiveAndEnabled || currentPhase != Phase.Charging ||
+            if (!isActiveAndEnabled || IsInsideBossArena(PlayerController.Instance) || currentPhase != Phase.Charging ||
                 amount <= 0f || float.IsNaN(amount) || float.IsInfinity(amount)) return;
 
             currentGauge = Mathf.Min(currentGauge + amount, Mathf.Max(1f, maximumGauge));

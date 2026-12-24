@@ -1,0 +1,78 @@
+Mono path[0] = 'C:/Users/kimsong/Documents/GitHub/unity/Necrocis/tmp/release-input-fix/capture-automated/Necrocis_Data/Managed'
+Mono config path = 'C:/Users/kimsong/Documents/GitHub/unity/Necrocis/tmp/release-input-fix/capture-automated/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.3.9f1 (7a9955a4f2fa)
+[Subsystems] Discovering subsystems at path C:/Users/kimsong/Documents/GitHub/unity/Necrocis/tmp/release-input-fix/capture-automated/Necrocis_Data/UnitySubsystems
+[D3D12 Device Filter] Vendor Name: NVIDIA
+[D3D12 Device Filter] Device Name: NVIDIA GeForce RTX 4070
+[D3D12 Device Filter] Driver Version: 32.0.16.1088
+[D3D12 Device Filter] Feature Level: 12.2
+[D3D12 Device Filter] Graphics Memory: 12010 MB
+[D3D12 Device Filter] Processor Count: 12
+[D3D12 Device Filter] Device Type: Discrete
+GfxDevice: creating device client; kGfxThreadingModeSplitJobs
+d3d12: failed to query info queue interface (0x80004002).
+Direct3D:
+    Version:         Direct3D 12 [level 12.2]
+    Renderer:        NVIDIA GeForce RTX 4070 (ID=0x2786)
+    Vendor:          NVIDIA
+    VRAM:            12010 MB
+    App VRAM Budget: 11242 MB
+    Driver:          32.0.16.1088
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.258 seconds
+- Finished resetting the current domain, in  0.003 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+Using Windows.Gaming.Input
+UnloadTime: 0.626800 ms
+[AudioManager] SFX 파일 없음: Resources/Audio/Player/스킬 사용
+CAPTURE_STORAGE C:/Users/kimsong/AppData/LocalLow/NecrocisQA/NecrocisCaptureRun_20261211 graphics=Direct3D12 dev=False
+CAPTURE_PASS MainMenu loaded
+CAPTURE_CLICK NewGameButton
+CAPTURE_CLICK NormalDifficultyButton
+The referenced script (Unknown) on this Behaviour is missing!
+The referenced script on this Behaviour (Game Object 'SceneLoader') is missing!
+Unloading 6 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 4.733400 ms
+[HubMapRenderer] 배경 설정 완료 - Shader: Sprites/Default, Texture: HubRoom (2)
+[HubMapRenderer] 맵 초기화 완료 (30x30)
+[HubRoom] 벽 콜라이더 생성 완료
+[HubBiomePortal] Intestine 포털 초기화 완료
+[HubBiomePortal] Liver 포털 초기화 완료
+[HubBiomePortal] Stomach 포털 초기화 완료
+[HubBiomePortal] Lung 포털 초기화 완료
+[HubRoom] 중간방 생성 완료!
+[InputManager] Initialized
+CAPTURE_PASS Normal new game loaded Hub
+Unloading 19 unused Assets to reduce memory usage. Loaded Objects now: 4328.
+Total: 3.119200 ms (FindLiveObjects: 0.271100 ms CreateObjectMapping: 0.062700 ms MarkObjects: 2.760100 ms  DeleteObjects: 0.025200 ms)
+
+CAPTURE_PASS Hub player spawned
+CAPTURE_PROGRESS level=1 hp=10
+CAPTURE_CLICK DiscardButton
+[PlayerItem] 아이템 획득: 장기 촉수
+[PlayerItemManager] 아이템 획득: 장기 촉수 (organ_tentacle) [보유 1개]
+CAPTURE_PASS Real starter-item choice added one item
+CAPTURE_STARTER organ_tentacle
+CAPTURE_PASS Ordinary build ignores P level-up and F8 panel
+CAPTURE_PASS Arrow moved player
+CAPTURE_PASS Fresh save has locked altar
+[Altar] 부산물이 부족합니다. (0/4)
+[Altar] 부족한 부산물: 장, 간, 위, 폐
+CAPTURE_PASS Altar interaction stayed in Hub
+CAPTURE_PASS Escape opened pause menu
+CAPTURE_CLICK SaveQuitButton
+[PauseMenu] 저장 후 게임 종료 요청
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

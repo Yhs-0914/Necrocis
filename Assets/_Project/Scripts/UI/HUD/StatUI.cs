@@ -195,7 +195,8 @@ namespace Necrocis
                 sb.AppendLine($"Q 피해: {view.MeleeDamage:0.##} / 간격: {view.MeleeInterval:0.##}초");
                 sb.AppendLine($"W 기준 피해: {view.RangedDamage:0.##} / 간격: {view.RangedInterval:0.##}초");
                 sb.AppendLine("탄별·관통·폭발 보정 별도");
-                if(view.Items.HasRandomMultiplier)sb.AppendLine(view.Items.RandomMultiplierInitialized?"현재 확정된 무작위 배율 기준":"무작위 배율 미확정 · 기본 배율 기준");
+                if (view.Items.HasRandomMultiplier && view.Items.RandomMultiplierInitialized)
+                    sb.AppendLine($"불안정 핵 배율: {view.Items.CurrentRandomMultiplier * 100f:0.0}%");
                 if(view.Items.HasTargetConditionalBonus)sb.AppendLine("대상별 추가 보정은 적중 시 적용");
             }
             string rendered = sb.ToString();

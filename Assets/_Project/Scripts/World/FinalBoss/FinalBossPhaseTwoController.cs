@@ -81,6 +81,7 @@ namespace Necrocis
         private MapGenerator map;
         private Transform bossVisual;
         private SpriteRenderer bossRenderer;
+        private BossPlayerMarker playerMarker;
         private Color bossBaseColor = Color.white;
         private Vector3 bossBaseScale = Vector3.one;
         private Transform runtimeRoot;
@@ -169,6 +170,7 @@ namespace Necrocis
             GameObject runtimeObject = new GameObject("FinalBoss Phase Two Runtime");
             runtimeObject.transform.SetParent(transform, false);
             runtimeRoot = runtimeObject.transform;
+            if (bossRenderer != null) playerMarker = BossPlayerMarker.Create(runtimeRoot, bossRenderer);
             LoadPatternSprites();
             CreateBossDamageTarget();
 
@@ -210,6 +212,7 @@ namespace Necrocis
                 EnemyController.GetPoolArchetypeId(rule));
             bossDamageTarget.ConfigureWithContext(null, rule, targetPosition, targetPosition,
                 EnemySpawnContextFactory.CaptureForBiome(BiomeManager.Active, rule, targetPosition, EnemyEncounterRole.Boss, true));
+            bossDamageTarget.SetStatusBody(bossRenderer);
             bossDamageTarget.SetAiSuppressed(true);
             bossDamageTarget.Stats.SetBaseStat(CharacterStatType.MaxHealth,
                 bossMaxHealth * arena.Balance.GetDifficulty(WorldProgressBindings.Session.ActiveDifficulty).health, true);
@@ -222,12 +225,13 @@ namespace Necrocis
                 runtimeRoot,
                 bossDamageTarget.Stats.CurrentHealth,
                 bossDamageTarget.Stats.MaxHealth);
+            bossDamageTarget.Stats.HealthChanged += HandleBossHealthChanged;
         }
 
         private IEnumerator AttackLoop()
         {
             awakening = true;
-            healthBar?.SetPattern("AWAKENING", ElectricColor, "THE FOUR SEALS ARE BROKEN", phaseStartDelay);
+            healthBar?.SetPattern("AWAKENING", ElectricColor, "네 개의 봉인이 모두 파괴됐습니다", phaseStartDelay);
             AudioManager.Instance?.PlaySFX("BossPhaseChange", .8f);
             Vector3 originalScale = bossVisual != null ? bossVisual.localScale : Vector3.one;
             float elapsed = 0f;
@@ -257,7 +261,7 @@ namespace Necrocis
                 if (!enraged && Health <= MaxHealth * .5f)
                 {
                     enraged = true;
-                    healthBar?.SetPattern("NEURAL OVERDRIVE", BombColor, "THE CEREBRUM'S PULSE QUICKENS", 1.1f);
+                    healthBar?.SetPattern("NEURAL OVERDRIVE", BombColor, "공격 속도가 빨라집니다", 1.1f);
                     AudioManager.Instance?.PlaySFX("BossRoar", .65f);
                     recoil = .05f;
                     DontStarveCamera.Instance?.AddCombatImpulse(.15f, .22f);
@@ -273,7 +277,7 @@ namespace Necrocis
                 // Let this volley dissipate before exposing the next pattern's warning.
                 if (pattern == PhaseTwoPattern.HomingVolley || pattern == PhaseTwoPattern.CellBarrage)
                 {
-                    healthBar?.SetPattern("CELLS IN FLIGHT", GetPatternColor(pattern), "WEAVE BETWEEN THE CELLS");
+                    healthBar?.SetPattern("CELLS IN FLIGHT", GetPatternColor(pattern), "세포 사이로 피하세요");
                     while (active && FinalBossHomingProjectile.ActiveCount > 0) yield return null;
                 }
                 CurrentPattern = PhaseTwoPattern.None;
@@ -285,7 +289,7 @@ namespace Necrocis
                     if (pattern == PhaseTwoPattern.ReflectionShield || pattern == PhaseTwoPattern.HalfArenaSweep)
                         recovery = Mathf.Max(2.1f, recovery);
                     healthBar?.SetPattern("CORE EXPOSED", new Color(.48f, .92f, .72f),
-                        "ATTACK THE CEREBRUM", recovery);
+                        "지금 대뇌를 공격하세요", recovery);
                     yield return new WaitForSeconds(recovery);
                 }
             }
@@ -455,7 +459,7 @@ namespace Necrocis
                 missileWarningDuration, new Color(1f, .15f, .5f, .55f));
             yield return new WaitForSeconds(missileWarningDuration);
             bossTell?.Dismiss();
-            healthBar?.SetPattern("HOMING CELLS", GetPatternColor(PhaseTwoPattern.HomingVolley), "KEEP MOVING TO BREAK THEIR TRACKING");
+            healthBar?.SetPattern("HOMING CELLS", GetPatternColor(PhaseTwoPattern.HomingVolley), "계속 움직여 추적을 피하세요");
 
             for (int i = 0; i < missileCount && active; i++)
             {
@@ -498,7 +502,7 @@ namespace Necrocis
                 // Stagger the gaps between waves, with straight trajectories the player can read.
                 float stagger = wave % 2 == 0 ? -angleStep * .25f : angleStep * .25f;
                 healthBar?.SetPattern("CELL BARRAGE", GetPatternColor(PhaseTwoPattern.CellBarrage),
-                    $"WAVE {wave + 1}/{waves}  //  WEAVE THROUGH THE GAPS");
+                    $"{wave + 1}/{waves}차 · 탄 사이로 피하세요");
                 PlayAttackAccent("LiverBloodBurst", .4f);
                 for (int i = 0; i < count; i++)
                 {
@@ -699,7 +703,7 @@ namespace Necrocis
         private IEnumerator ReflectionRoutine()
         {
             healthBar?.SetPattern("REFLECTION INCOMING", ReflectionColor,
-                "STOP ATTACKING WHEN THE SHIELD FORMS", reflectionWarningDuration);
+                "보호막이 생기면 공격을 멈추세요", reflectionWarningDuration);
             Vector3 center = GroundPosition(bossVisual != null ? bossVisual.position + Vector3.forward * 1.6f : ArenaCenter);
             FinalBossTelegraph warning = FinalBossTelegraph.CreateCircle(runtimeRoot, center, 6.2f,
                 reflectionWarningDuration, WarningColor);
@@ -733,7 +737,7 @@ namespace Necrocis
             PlayAttackAccent("BossPhaseChange", .35f);
             nextReflectionHitTime = 0f;
             healthBar?.SetPattern("REFLECTION ACTIVE", ReflectionColor,
-                "DAMAGE IS REFLECTED BACK TO YOU", reflectionActiveDuration);
+                "공격 중지 · 피해가 돌아옵니다", reflectionActiveDuration);
             if (bossRenderer != null) bossRenderer.color = new Color(.72f, .38f, 1f, bossBaseColor.a);
             elapsed = 0f;
             while (elapsed < reflectionActiveDuration)
@@ -787,10 +791,11 @@ namespace Necrocis
                     nextHitSoundTime = Time.time + .15f;
                 }
             }
-            healthBar?.SetValue(
-                target.Stats.HealthNormalized,
-                target.Stats.CurrentHealth,
-                target.Stats.MaxHealth);
+        }
+
+        private void HandleBossHealthChanged(CharacterStats stats, CharacterHealthChangedEventArgs health)
+        {
+            healthBar?.SetValue(health.NormalizedCurrent, health.CurrentValue, health.MaxValue);
         }
 
         private void BeginPhaseThree()
@@ -803,6 +808,7 @@ namespace Necrocis
             foreach (Transform child in runtimeRoot)
             {
                 if (child == bossDamageTarget.transform || (healthBar != null && child == healthBar.transform)) continue;
+                if (playerMarker != null && child == playerMarker.transform) continue;
                 oldHazards.Add(child.gameObject);
             }
             if (bossHitFlash != null) bossHitFlash.enabled = false;
@@ -870,7 +876,7 @@ namespace Necrocis
             {
                 healthBar.transform.SetParent(transform, false);
                 healthBar.SetValue(0f, 0f, MaxHealth);
-                healthBar.SetPattern("CEREBRUM SILENCED", new Color(.55f, .86f, 1f), "FINAL BOSS DEFEATED", 3f);
+                healthBar.SetPattern("CEREBRUM SILENCED", new Color(.55f, .86f, 1f), "최종 보스를 처치했습니다", 3f);
             }
             var rewardBiome = BiomeManager.Active;
             if (rewardBiome != null)
@@ -935,12 +941,12 @@ namespace Necrocis
         {
             switch (pattern)
             {
-                case PhaseTwoPattern.ElectricLines: return "STEP BETWEEN THE CHARGED LANES";
-                case PhaseTwoPattern.HomingVolley: return "KEEP MOVING TO BREAK THEIR TRACKING";
-                case PhaseTwoPattern.CellBombs: return "LEAVE THE MARKED LANDING ZONES";
-                case PhaseTwoPattern.HalfArenaSweep: return "MOVE TO THE UNMARKED HALF";
-                case PhaseTwoPattern.ReflectionShield: return "PREPARE TO HOLD FIRE";
-                case PhaseTwoPattern.CellBarrage: return "KEEP YOUR DISTANCE AND WEAVE THROUGH THE GAPS";
+                case PhaseTwoPattern.ElectricLines: return "전류가 흐르는 선 사이로 피하세요";
+                case PhaseTwoPattern.HomingVolley: return "계속 움직여 추적을 피하세요";
+                case PhaseTwoPattern.CellBombs: return "낙하 표시 밖으로 이동하세요";
+                case PhaseTwoPattern.HalfArenaSweep: return "표시가 없는 쪽으로 이동하세요";
+                case PhaseTwoPattern.ReflectionShield: return "잠시 후 공격을 멈추세요";
+                case PhaseTwoPattern.CellBarrage: return "거리를 벌리고 탄 사이로 피하세요";
                 default: return "";
             }
         }
@@ -1195,6 +1201,8 @@ namespace Necrocis
             {
                 bossDamageTarget.DamageTaken -= HandleBossDamageTaken;
                 bossDamageTarget.Defeated -= HandleBossDefeated;
+                if (bossDamageTarget.Stats != null)
+                    bossDamageTarget.Stats.HealthChanged -= HandleBossHealthChanged;
             }
         }
 

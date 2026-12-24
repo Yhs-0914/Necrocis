@@ -1,0 +1,4 @@
+loadout,dense,swiftStacks,rep,attacks,interval,procs,splitParents,expected,requested,rents,launched,full,peak,returned,newProjectiles,enemyHits,enemyDamage,reqFront,reqRear,reqSplit,reqExtra,reqExtraRear,okFront,okRear,okSplit,okExtra,okExtraRear,rentTicks,returnTicks
+combined,1,12,1,12,0.267857164,4,64,208,208,208,208,0,40,208,15,149,149,48,12,128,16,4,48,12,128,16,4,20483,26407
+combined,1,12,2,12,0.267857164,1,52,169,169,169,169,0,33,169,0,98,98,48,12,104,4,1,48,12,104,4,1,2216,26939
+combined,1,12,3,12,0.267857164,5,68,221,221,221,221,0,51,221,11,156,156,48,12,136,20,5,48,12,136,20,5,9727,24310

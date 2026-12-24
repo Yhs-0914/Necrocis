@@ -1,0 +1,235 @@
+2d8b8e796717bea9d26e6c1d2c4378c65cf46467
+2026-04-03
+HOON3771
+Add enemy status effects & player skills
+
+M	Assets/01. Scenes/Hub.unity
+M	Assets/02.Scripts/Core/GameInitializer.cs
+M	Assets/02.Scripts/Enemy/EnemyController.cs
+A	Assets/02.Scripts/Enemy/StatusEffects.meta
+A	Assets/02.Scripts/Enemy/StatusEffects/EnemySkillBridge.cs
+A	Assets/02.Scripts/Enemy/StatusEffects/EnemySkillBridge.cs.meta
+A	Assets/02.Scripts/Enemy/StatusEffects/EnemyStatusEffectController.cs
+A	Assets/02.Scripts/Enemy/StatusEffects/EnemyStatusEffectController.cs.meta
+M	Assets/02.Scripts/Input/InputManager.cs
+M	Assets/02.Scripts/Player/ObjectPooler.cs
+M	Assets/02.Scripts/Player/PlayerAttack.cs
+M	Assets/02.Scripts/Player/PlayerController.cs
+M	Assets/02.Scripts/Player/PlayerStats.cs
+M	Assets/02.Scripts/Player/Projectile.cs
+A	Assets/02.Scripts/Player/Skills.meta
+A	Assets/02.Scripts/Player/Skills/PlayerClassSkillController.cs
+A	Assets/02.Scripts/Player/Skills/PlayerClassSkillController.cs.meta
+A	Assets/02.Scripts/Player/Skills/SkillProjectile.cs
+A	Assets/02.Scripts/Player/Skills/SkillProjectile.cs.meta
+M	Assets/02.Scripts/Player/StatManager.cs
+M	Assets/02.Scripts/Player/StatUI.cs
+D	Assets/03.Prefeb/Projectile.prefab
+D	Assets/03.Prefeb/Projectile.prefab.meta
+A	Assets/03.Prefeb/bullet.prefab
+A	Assets/03.Prefeb/bullet.prefab.meta
+A	Assets/04. Images/Matthew Guz.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Documentation.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Documentation/Readme IMPORTANT.pdf
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Documentation/Readme IMPORTANT.pdf.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Documentation/Readme IMPORTANT.txt
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Documentation/Readme IMPORTANT.txt.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/1.2.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/1.2/Basic.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/1.2/Basic/Basic.mat
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/1.2/Basic/Basic.mat.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/1.2/Basic/Shockwave 1.mat
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/1.2/Basic/Shockwave 1.mat.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/1.2/Basic/Shockwave 2.mat
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/1.2/Basic/Shockwave 2.mat.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/1.2/Basic/Shockwave 3.mat
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/1.2/Basic/Shockwave 3.mat.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/1.2/Basic/Shockwave 5.mat
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/1.2/Basic/Shockwave 5.mat.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/1.2/Basic/Shockwave.mat
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/1.2/Basic/Shockwave.mat.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/1.2/Basic/Spark 2.mat
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/1.2/Basic/Spark 2.mat.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/1.2/Basic/Spark.mat
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/1.2/Basic/Spark.mat.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/1.2/Shadow.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/1.2/Shadow/Flash.mat
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/1.2/Shadow/Flash.mat.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/1.2/Shadow/Impact 1.mat
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/1.2/Shadow/Impact 1.mat.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/1.2/Shadow/Impact.mat
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/1.2/Shadow/Impact.mat.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Basic Hit.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Basic Hit/Basic Crit 2.mat
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Basic Hit/Basic Crit 2.mat.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Basic Hit/Basic Flash.mat
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Basic Hit/Basic Flash.mat.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Basic Hit/Basic Hit.mat
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Basic Hit/Basic Hit.mat.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Basic Hit/Basic Shockwave 2.mat
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Basic Hit/Basic Shockwave 2.mat.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Basic Hit/Basic Shockwave.mat
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Basic Hit/Basic Shockwave.mat.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Fire Hit.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Fire Hit/Fire Flash B.mat
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Fire Hit/Fire Flash B.mat.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Fire Hit/Fire Flash.mat
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Fire Hit/Fire Flash.mat.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Fire Hit/Fire Hit B.mat
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Fire Hit/Fire Hit B.mat.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Fire Hit/Fire Hit.mat
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Fire Hit/Fire Hit.mat.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Fire Hit/Fire Shockwave 2.mat
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Fire Hit/Fire Shockwave 2.mat.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Fire Hit/Fire Shockwave.mat
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Fire Hit/Fire Shockwave.mat.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Fire Hit/Fire Smoke.mat
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Fire Hit/Fire Smoke.mat.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Fire Hit/Fire Spark.mat
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Fire Hit/Fire Spark.mat.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Floor.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Floor/Floor.mat
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Floor/Floor.mat.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Floor/Texture.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Floor/Texture/Albedo.png
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Floor/Texture/Albedo.png.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Floor/Texture/Height.png
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Floor/Texture/Height.png.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Ice Hit.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Ice Hit/Ice Flash.mat
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Ice Hit/Ice Flash.mat.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Ice Hit/Ice Hit.mat
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Ice Hit/Ice Hit.mat.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Ice Hit/Ice Shockwave.mat
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Ice Hit/Ice Shockwave.mat.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Ice Hit/Ice Smoke.mat
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Ice Hit/Ice Smoke.mat.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Ice Hit/Ice Spark.mat
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Ice Hit/Ice Spark.mat.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Lightning Hit (Blue).meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Lightning Hit (Blue)/Lightning HitB.mat
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Lightning Hit (Blue)/Lightning HitB.mat.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Lightning Hit (Blue)/Lightning ShockwaveB.mat
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Lightning Hit (Blue)/Lightning ShockwaveB.mat.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Lightning Hit (Blue)/Lightning SparkB.mat
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Lightning Hit (Blue)/Lightning SparkB.mat.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Lightning Hit (Blue)/Lightning TrailB.mat
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Lightning Hit (Blue)/Lightning TrailB.mat.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Love Hit.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Love Hit/Love Flash.mat
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Love Hit/Love Flash.mat.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Love Hit/Love Hit.mat
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Love Hit/Love Hit.mat.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Love Hit/Love Shockwave.mat
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Love Hit/Love Shockwave.mat.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Love Hit/Love Spark.mat
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Love Hit/Love Spark.mat.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Magic Hit.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Magic Hit/Magic Flash.mat
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Magic Hit/Magic Flash.mat.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Magic Hit/Magic Hit.mat
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Magic Hit/Magic Hit.mat.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Magic Hit/Magic Shockwave.mat
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Magic Hit/Magic Shockwave.mat.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Magic Hit/Magic Simbol 2.mat
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Magic Hit/Magic Simbol 2.mat.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Magic Hit/Magic Simbol.mat
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Materials/Magic Hit/Magic Simbol.mat.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Prefab.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Prefab/1.2.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Prefab/1.2/Basic Hit 8  (NEW).prefab
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Prefab/1.2/Basic Hit 8  (NEW).prefab.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Prefab/1.2/Shadow Hit (NEW).prefab
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Prefab/1.2/Shadow Hit (NEW).prefab.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Prefab/Basic Hit .prefab
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Prefab/Basic Hit .prefab.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Prefab/Basic Hit 2.prefab
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Prefab/Basic Hit 2.prefab.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Prefab/Basic Hit 7.prefab
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Prefab/Basic Hit 7.prefab.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Prefab/Fire Hit .prefab
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Prefab/Fire Hit .prefab.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Prefab/Ice Hit .prefab
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Prefab/Ice Hit .prefab.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Prefab/Lightning Hit Blue.prefab
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Prefab/Lightning Hit Blue.prefab.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Prefab/Love Hit .prefab
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Prefab/Love Hit .prefab.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Prefab/Magic Hit 2.prefab
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Prefab/Magic Hit 2.prefab.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Scene Demo.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Scene Demo/HIT EFFECTS FREE Scene Demo.unity
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Scene Demo/HIT EFFECTS FREE Scene Demo.unity.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Scene Demo/SampleScene_Profiles.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Scene Demo/SampleScene_Profiles/PP Volumen Profile.asset
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Scene Demo/SampleScene_Profiles/PP Volumen Profile.asset.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Scene Demo/Script.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Scene Demo/Script/Prefab Manager.cs
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Scene Demo/Script/Prefab Manager.cs.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Textures.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Textures/1-Crit.png
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Textures/1-Crit.png.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Textures/1-Crit_.tiff
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Textures/1-Crit_.tiff.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Textures/1-Crit_2.png
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Textures/1-Crit_2.png.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Textures/1-Fire_.png
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Textures/1-Fire_.png.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Textures/1-Ice Hit.png
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Textures/1-Ice Hit.png.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Textures/1-Love.png
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Textures/1-Love.png.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Textures/1-Love1.png
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Textures/1-Love1.png.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Textures/1-Particle 2.png
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Textures/1-Particle 2.png.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Textures/1-Particle.png
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Textures/1-Particle.png.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Textures/1-Point.png
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Textures/1-Point.png.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Textures/1-Shockwave 1.tiff
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Textures/1-Shockwave 1.tiff.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Textures/1-Shockwave 2.png
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Textures/1-Shockwave 2.png.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Textures/1-Shockwave.tiff
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Textures/1-Shockwave.tiff.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Textures/1-Smoke.tiff
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Textures/1-Smoke.tiff.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Textures/1-Sparks.tiff
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Textures/1-Sparks.tiff.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Textures/1.2.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Textures/1.2/Basic.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Textures/1.2/Basic/Impact 2.png
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Textures/1.2/Basic/Impact 2.png.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Textures/1.2/Basic/Impact.png
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Textures/1.2/Basic/Impact.png.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Textures/1.2/Basic/Point.png
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Textures/1.2/Basic/Point.png.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Textures/1.2/Basic/Shockwave.png
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Textures/1.2/Basic/Shockwave.png.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Textures/1.2/Basic/Spark 1.png
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Textures/1.2/Basic/Spark 1.png.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Textures/1.2/Basic/Spark 2.png
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Textures/1.2/Basic/Spark 2.png.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Textures/1.2/Basic/Spark 3.png
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Textures/1.2/Basic/Spark 3.png.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Textures/1.2/Basic/Spark 6.png
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Textures/1.2/Basic/Spark 6.png.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Textures/1.2/Basic/Spark.png
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Textures/1.2/Basic/Spark.png.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Textures/1.2/Shadow.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Textures/1.2/Shadow/Impact (3).png
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Textures/1.2/Shadow/Impact (3).png.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Textures/1.2/Shadow/Impact (4).png
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Textures/1.2/Shadow/Impact (4).png.meta
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Textures/1.2/Shadow/Impact (5).png
+A	Assets/04. Images/Matthew Guz/Hits Effects FREE/Textures/1.2/Shadow/Impact (5).png.meta
+A	Assets/09. Materials/Bullet_Material.mat
+A	Assets/09. Materials/Bullet_Material.mat.meta
+M	Assets/TutorialInfo/Scripts/Editor/ReadmeEditor.cs
+A	Assets/_Recovery/0 (1).unity
+A	Assets/_Recovery/0 (1).unity.meta
+M	Packages/manifest.json
+M	Packages/packages-lock.json

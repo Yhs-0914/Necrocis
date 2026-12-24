@@ -34,6 +34,7 @@ namespace Necrocis
         [SerializeField] private Color barColor = new Color(0.3f, 0.7f, 1f, 1f);
         [SerializeField] private Color bgColor = new Color(0.15f, 0.15f, 0.15f, 0.8f);
 
+        private const string CanvasName = "ExpBarCanvas";
         private static readonly Vector2 ResponsiveReferenceResolution = new Vector2(1920f, 1080f);
         private const float ResponsiveMatchWidthOrHeight = 0.5f;
         private const float ExpBarBottomMargin = -150f;
@@ -43,7 +44,7 @@ namespace Necrocis
         private static readonly Vector2 LevelTextSize = new Vector2(150f, 88f);
         private static readonly Vector2 ExpTextPosition = new Vector2(53f, 2f);
         private static readonly Vector2 ExpTextSize = new Vector2(360f, 88f);
-        private const int HudFontSize = 24;
+        private const int HudFontSize = 28;
         private static readonly Color HudTextColor = new Color(1f, 0.92f, 0.95f, 1f);
         private static readonly Color HudTextOutlineColor = new Color(0.12f, 0.015f, 0.07f, 0.95f);
         private static readonly Vector2 HudTextOutlineDistance = new Vector2(1.5f, -1.5f);
@@ -99,11 +100,32 @@ namespace Necrocis
             UpdateDisplay();
         }
 
-        private void HandleSceneLoaded(Scene _, LoadSceneMode __)
+        private void HandleSceneLoaded(Scene scene, LoadSceneMode _)
         {
             EnsureUIReady();
+            RemoveDuplicateCanvases(scene);
             ApplyResponsiveLayout();
             UpdateDisplay();
+        }
+
+        private void RemoveDuplicateCanvases(Scene scene)
+        {
+            if (!keepCanvasAcrossScenes || persistentCanvas == null || persistentCanvas.name != CanvasName)
+            {
+                return;
+            }
+
+            // The Hub loads a fresh canvas even when the player and its bound HUD survived the trip.
+            foreach (GameObject root in scene.GetRootGameObjects())
+            {
+                if (root == persistentCanvas || root.name != CanvasName || !root.TryGetComponent<Canvas>(out _))
+                {
+                    continue;
+                }
+
+                root.SetActive(false);
+                Destroy(root);
+            }
         }
 
         private void EnsureUIReady()
@@ -134,7 +156,7 @@ namespace Necrocis
         private void TryAutoBindExistingUI()
         {
             Transform expBarRoot = null;
-            GameObject expBarCanvas = GameObject.Find("ExpBarCanvas");
+            GameObject expBarCanvas = GameObject.Find(CanvasName);
             if (expBarCanvas != null)
             {
                 expBarRoot = expBarCanvas.transform;
@@ -295,7 +317,7 @@ namespace Necrocis
         {
             if (persistentCanvas == null)
             {
-                persistentCanvas = GameObject.Find("ExpBarCanvas");
+                persistentCanvas = GameObject.Find(CanvasName);
             }
 
             if (persistentCanvas != null)
@@ -304,7 +326,7 @@ namespace Necrocis
                 return;
             }
 
-            GameObject canvasObj = new GameObject("ExpBarCanvas");
+            GameObject canvasObj = new GameObject(CanvasName);
             canvasObj.transform.SetParent(null);
 
             Canvas canvas = canvasObj.AddComponent<Canvas>();

@@ -23,6 +23,7 @@ namespace Necrocis
         private bool circleShape;
         private float countdownDuration;
         private bool floorOverlay;
+        private bool waitForDismissal;
 
         // Collapsed floor is a persistent matte, not an impact warning. Warning outlines
         // become nearly opaque black seams when stretched around the shrinking arena.
@@ -36,9 +37,10 @@ namespace Necrocis
             return overlay;
         }
 
-        public void UseNeuralStyle(float windup)
+        public void UseNeuralStyle(float windup, bool keepUntilDismissed = false)
         {
             neuralStyle = true;
+            waitForDismissal = keepUntilDismissed;
             countdownDuration = Mathf.Max(.01f, windup);
             color.a = .16f;
             ApplyColor(color);
@@ -145,7 +147,7 @@ namespace Necrocis
                     countdown.SetPosition(i, WarningPerimeter(charge * i / (count - 1)));
                 countdown.startColor = countdown.endColor = Color.Lerp(new Color(1f, .5f, .25f, .85f),
                     new Color(1f, .18f, .24f, 1f), charge);
-                if (elapsed >= duration) Destroy(gameObject);
+                if (!waitForDismissal && elapsed >= duration) Destroy(gameObject);
                 return;
             }
             float pulse = impact
@@ -175,6 +177,15 @@ namespace Necrocis
             if (boundary != null) boundary.enabled = false;
             if (countdown != null) countdown.enabled = false;
             if (gameObject != null) Destroy(gameObject);
+        }
+
+        internal bool ContainsGroundPoint(Vector3 position)
+        {
+            Vector3 local = transform.InverseTransformPoint(position);
+            const float roundingTolerance = .00001f;
+            return circleShape
+                ? local.x * local.x + local.z * local.z <= 1f + roundingTolerance
+                : Mathf.Abs(local.x) <= .5f + roundingTolerance && Mathf.Abs(local.z) <= .5f + roundingTolerance;
         }
 
         private void ApplyColor(Color value)

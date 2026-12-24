@@ -15,7 +15,7 @@ namespace Necrocis
         float GuardianOrganOrbitRadius { get; }
         float GuardianOrganBlockRadius { get; }
         float GuardianOrganCooldown { get; }
-        EnemyController FindClosestEnemy(Vector3 center, float radius);
+        EnemyController FindClosestEnemy(Vector3 center, float radius, bool preferNormal = false);
         float GetCompanionBaseDamage();
         Vector3 GetPlayerVisualCenter();
         void ReleaseBioSummon(PlayerBioSummon summon);

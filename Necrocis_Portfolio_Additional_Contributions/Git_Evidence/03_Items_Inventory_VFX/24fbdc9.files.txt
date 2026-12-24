@@ -1,0 +1,17 @@
+24fbdc97250436b9ec5744446471d7bdf37ba0bf
+2026-05-25
+HOON3771
+item
+
+M	Assets/_Project/Scenes/Hub.unity
+M	Assets/_Project/Scripts/Core/Bootstrap/GameInitializer.cs
+A	Assets/_Project/Scripts/Gameplay/Items/PlayerItemCategory.cs
+A	Assets/_Project/Scripts/Gameplay/Items/PlayerItemCategory.cs.meta
+A	Assets/_Project/Scripts/Gameplay/Items/PlayerItemManager.cs
+A	Assets/_Project/Scripts/Gameplay/Items/PlayerItemManager.cs.meta
+A	Assets/_Project/Scripts/Gameplay/Items/WorldItemPickup.cs
+A	Assets/_Project/Scripts/Gameplay/Items/WorldItemPickup.cs.meta
+A	Assets/_Project/Scripts/Gameplay/Items/WorldItemSpawner.cs
+A	Assets/_Project/Scripts/Gameplay/Items/WorldItemSpawner.cs.meta
+M	Assets/_Project/Scripts/World/Biomes/BossArena/MidBossArenaController.cs
+M	Assets/_Project/Scripts/World/Biomes/Runtime/BiomeManager.cs

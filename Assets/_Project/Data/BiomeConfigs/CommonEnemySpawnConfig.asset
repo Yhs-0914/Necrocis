@@ -1,0 +1,352 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 092be99e08c743a5bbb6e405e5f20f7d, type: 3}
+  m_Name: CommonEnemySpawnConfig
+  m_EditorClassIdentifier: 
+  normalKillsPerElite: 40
+  enemySpawnRules:
+  - monsterDefinition: {fileID: 11400000, guid: 650bae08b30304f06acc8eb4119faeac, type: 2}
+    name: Macrophage
+    receivingProfile: {fileID: 0}
+    density: 0.05
+    minDistance: 6
+    poissonSalt: 501
+    allowedRegions: 
+    maxAlive: 2
+    activationRadius: 55
+    respawnCooldown: 5
+    spawnRadius: 2
+    moveSpeed: 1
+    stoppingDistance: 0.1
+    wanderRadius: 6
+    chaseRadius: 10
+    leashRadius: 14
+    idleDelayRange: {x: 0.8, y: 1.6}
+    maxHealth: 6
+    attackDamage: 1
+    attackRange: 4
+    attackCooldown: 1
+    expReward: 10
+    enableContactDamage: 1
+    contactDamage: 1
+    contactKnockbackDistance: 0.45
+    additionalBaseStats: []
+    separationDistance: 1.2
+    separationStrength: 1.1
+    heightOffset: 0
+    scale: {x: 1.1, y: 1.1, z: 1.1}
+    sortingOrder: 1000
+    useBillboard: 1
+    useYSort: 1
+    animationSpeed: 0.14
+    addCollider: 1
+    isTrigger: 0
+    colliderSize: {x: 0.75, y: 1.1, z: 0.75}
+    colliderCenter: {x: 0, y: 0.55, z: 0}
+    idleSprites:
+    - {fileID: -1137617529, guid: 3e2e5d8192011494b9e071e033ae9adf, type: 3}
+    - {fileID: 47732035, guid: 3e2e5d8192011494b9e071e033ae9adf, type: 3}
+    - {fileID: -2112942602, guid: 3e2e5d8192011494b9e071e033ae9adf, type: 3}
+    - {fileID: 201702834, guid: 3e2e5d8192011494b9e071e033ae9adf, type: 3}
+    - {fileID: 736631994, guid: 3e2e5d8192011494b9e071e033ae9adf, type: 3}
+    - {fileID: 1225240302, guid: 3e2e5d8192011494b9e071e033ae9adf, type: 3}
+    - {fileID: -468804449, guid: 3e2e5d8192011494b9e071e033ae9adf, type: 3}
+    - {fileID: -1337087085, guid: 3e2e5d8192011494b9e071e033ae9adf, type: 3}
+    idleSpritesUp: []
+    idleSpritesDown: []
+    moveSprites:
+    - {fileID: 1979966403, guid: f5c11e5ec545d5a48ad7039b9dd3cff5, type: 3}
+    - {fileID: 1534210158, guid: f5c11e5ec545d5a48ad7039b9dd3cff5, type: 3}
+    - {fileID: -1876251983, guid: f5c11e5ec545d5a48ad7039b9dd3cff5, type: 3}
+    - {fileID: -1605393171, guid: f5c11e5ec545d5a48ad7039b9dd3cff5, type: 3}
+    - {fileID: 987380077, guid: f5c11e5ec545d5a48ad7039b9dd3cff5, type: 3}
+    - {fileID: 135733936, guid: f5c11e5ec545d5a48ad7039b9dd3cff5, type: 3}
+    - {fileID: -686505990, guid: f5c11e5ec545d5a48ad7039b9dd3cff5, type: 3}
+    - {fileID: 109867631, guid: f5c11e5ec545d5a48ad7039b9dd3cff5, type: 3}
+    - {fileID: 373557875, guid: f5c11e5ec545d5a48ad7039b9dd3cff5, type: 3}
+    moveSpritesUp: []
+    moveSpritesDown: []
+    attackSprites:
+    - {fileID: -219287335, guid: 4dafe0200454bca46bf8bd010a4b7b3d, type: 3}
+    - {fileID: -971799592, guid: 4dafe0200454bca46bf8bd010a4b7b3d, type: 3}
+    - {fileID: -775118714, guid: 4dafe0200454bca46bf8bd010a4b7b3d, type: 3}
+    - {fileID: 413590118, guid: 4dafe0200454bca46bf8bd010a4b7b3d, type: 3}
+    - {fileID: 1668681315, guid: 4dafe0200454bca46bf8bd010a4b7b3d, type: 3}
+    - {fileID: 22756975, guid: 4dafe0200454bca46bf8bd010a4b7b3d, type: 3}
+    attackSpritesUp: []
+    attackSpritesDown: []
+    attackAnimationSpeed: 0.12
+    isRanged: 0
+    projectileSpeed: 8
+    projectileLifeTime: 3
+    projectileSprite: {fileID: 0}
+    projectileScale: {x: 0.4, y: 0.4, z: 0.4}
+    projectileSpawnOffset: 0.5
+    expandColliderOnAttack: 1
+    attackColliderSize: {x: 2.2, y: 2, z: 2.2}
+    attackColliderCenter: {x: 0, y: 0.55, z: 0}
+    deathSprites:
+    - {fileID: -2111205726, guid: e71d8a9447a17c24a9f8687a83d15b05, type: 3}
+    - {fileID: -1471284020, guid: e71d8a9447a17c24a9f8687a83d15b05, type: 3}
+    - {fileID: -411185497, guid: e71d8a9447a17c24a9f8687a83d15b05, type: 3}
+    - {fileID: -1910751373, guid: e71d8a9447a17c24a9f8687a83d15b05, type: 3}
+    - {fileID: 1898929759, guid: e71d8a9447a17c24a9f8687a83d15b05, type: 3}
+    - {fileID: 1018222662, guid: e71d8a9447a17c24a9f8687a83d15b05, type: 3}
+    - {fileID: 72321375, guid: e71d8a9447a17c24a9f8687a83d15b05, type: 3}
+    deathAnimationSpeed: 0.15
+    isElite: 0
+    tintColor: {r: 1, g: 1, b: 1, a: 1}
+    killTriggerEnemyName: 
+    killTriggerCount: 5
+    splitsOnDeath: 0
+    splitCount: 2
+    splitEnemyName: 
+    splitVfxSprites: []
+    splitVfxScale: 3
+    splitVfxSpeed: 0.08
+    splitVfxDuration: 0.6
+    chargesAtPlayer: 0
+    chargeSpeed: 6
+    chargeAccelTime: 0.3
+    leavesDebrisOnDeath: 0
+    debrisDuration: 5
+    debrisAggroRadius: 8
+    debrisVfxSprites: []
+    debrisVfxScale: 15
+    debrisVfxSpeed: 0.12
+  - monsterDefinition: {fileID: 11400000, guid: b025256d6048b45cba4d3e38214b1bac, type: 2}
+    name: NKCell
+    receivingProfile: {fileID: 0}
+    density: 0.07
+    minDistance: 5
+    poissonSalt: 502
+    allowedRegions: 
+    maxAlive: 3
+    activationRadius: 58
+    respawnCooldown: 4
+    spawnRadius: 2.5
+    moveSpeed: 1
+    stoppingDistance: 0.1
+    wanderRadius: 5
+    chaseRadius: 7
+    leashRadius: 10
+    idleDelayRange: {x: 0.4, y: 1.1}
+    maxHealth: 6
+    attackDamage: 1
+    attackRange: 1.5
+    attackCooldown: 1
+    expReward: 10
+    enableContactDamage: 1
+    contactDamage: 1
+    contactKnockbackDistance: 0.45
+    additionalBaseStats: []
+    separationDistance: 1.05
+    separationStrength: 1.2
+    heightOffset: 0
+    scale: {x: 1, y: 1, z: 1}
+    sortingOrder: 1000
+    useBillboard: 1
+    useYSort: 1
+    animationSpeed: 0.12
+    addCollider: 1
+    isTrigger: 0
+    colliderSize: {x: 0.65, y: 0.95, z: 0.65}
+    colliderCenter: {x: 0, y: 0.48, z: 0}
+    idleSprites: []
+    idleSpritesUp: []
+    idleSpritesDown: []
+    moveSprites:
+    - {fileID: -1544605449, guid: 039cc8b607c89c64490f75aa76a051f0, type: 3}
+    - {fileID: 2027095881, guid: 039cc8b607c89c64490f75aa76a051f0, type: 3}
+    - {fileID: 1992763265, guid: 039cc8b607c89c64490f75aa76a051f0, type: 3}
+    - {fileID: 1391394553, guid: 039cc8b607c89c64490f75aa76a051f0, type: 3}
+    - {fileID: 337536432, guid: 039cc8b607c89c64490f75aa76a051f0, type: 3}
+    - {fileID: -1652513432, guid: 039cc8b607c89c64490f75aa76a051f0, type: 3}
+    moveSpritesUp: []
+    moveSpritesDown: []
+    attackSprites:
+    - {fileID: 825505137, guid: 9d123d7e0d9bbf34a96cbf1b388f8094, type: 3}
+    - {fileID: 571128862, guid: 9d123d7e0d9bbf34a96cbf1b388f8094, type: 3}
+    - {fileID: 1145099231, guid: 9d123d7e0d9bbf34a96cbf1b388f8094, type: 3}
+    - {fileID: 1988958951, guid: 9d123d7e0d9bbf34a96cbf1b388f8094, type: 3}
+    - {fileID: -482292116, guid: 9d123d7e0d9bbf34a96cbf1b388f8094, type: 3}
+    - {fileID: -1922756896, guid: 9d123d7e0d9bbf34a96cbf1b388f8094, type: 3}
+    - {fileID: 996157903, guid: 9d123d7e0d9bbf34a96cbf1b388f8094, type: 3}
+    - {fileID: 563158263, guid: 9d123d7e0d9bbf34a96cbf1b388f8094, type: 3}
+    attackSpritesUp:
+    - {fileID: 2033729180, guid: 30a24569100dcb24ba73683442c66a66, type: 3}
+    - {fileID: 1779583467, guid: 30a24569100dcb24ba73683442c66a66, type: 3}
+    - {fileID: -117476007, guid: 30a24569100dcb24ba73683442c66a66, type: 3}
+    - {fileID: -1817654751, guid: 30a24569100dcb24ba73683442c66a66, type: 3}
+    - {fileID: -1676340987, guid: 30a24569100dcb24ba73683442c66a66, type: 3}
+    - {fileID: -815587913, guid: 30a24569100dcb24ba73683442c66a66, type: 3}
+    - {fileID: 1248002117, guid: 30a24569100dcb24ba73683442c66a66, type: 3}
+    - {fileID: 1442518114, guid: 30a24569100dcb24ba73683442c66a66, type: 3}
+    attackSpritesDown:
+    - {fileID: -117964699, guid: f8aed745ee603ff4096407dde1eb3602, type: 3}
+    - {fileID: -690286543, guid: f8aed745ee603ff4096407dde1eb3602, type: 3}
+    - {fileID: 1441875146, guid: f8aed745ee603ff4096407dde1eb3602, type: 3}
+    - {fileID: 415334962, guid: f8aed745ee603ff4096407dde1eb3602, type: 3}
+    - {fileID: -307749300, guid: f8aed745ee603ff4096407dde1eb3602, type: 3}
+    - {fileID: -337518213, guid: f8aed745ee603ff4096407dde1eb3602, type: 3}
+    - {fileID: -637370052, guid: f8aed745ee603ff4096407dde1eb3602, type: 3}
+    - {fileID: 692280130, guid: f8aed745ee603ff4096407dde1eb3602, type: 3}
+    attackAnimationSpeed: 0.1
+    isRanged: 0
+    projectileSpeed: 8
+    projectileLifeTime: 3
+    projectileSprite: {fileID: 0}
+    projectileScale: {x: 0.4, y: 0.4, z: 0.4}
+    projectileSpawnOffset: 0.5
+    expandColliderOnAttack: 0
+    attackColliderSize: {x: 0.65, y: 0.95, z: 0.65}
+    attackColliderCenter: {x: 0, y: 0.48, z: 0}
+    deathSprites:
+    - {fileID: -109314948, guid: 7b7be8f1b3de1064895771ab3d76843f, type: 3}
+    - {fileID: 304461449, guid: 7b7be8f1b3de1064895771ab3d76843f, type: 3}
+    - {fileID: -1745218972, guid: 7b7be8f1b3de1064895771ab3d76843f, type: 3}
+    - {fileID: -1361830396, guid: 7b7be8f1b3de1064895771ab3d76843f, type: 3}
+    - {fileID: 2061767378, guid: 7b7be8f1b3de1064895771ab3d76843f, type: 3}
+    - {fileID: 1290875614, guid: 7b7be8f1b3de1064895771ab3d76843f, type: 3}
+    - {fileID: 291855256, guid: 7b7be8f1b3de1064895771ab3d76843f, type: 3}
+    deathAnimationSpeed: 0.12
+    isElite: 0
+    tintColor: {r: 1, g: 1, b: 1, a: 1}
+    killTriggerEnemyName: 
+    killTriggerCount: 5
+    splitsOnDeath: 0
+    splitCount: 2
+    splitEnemyName: 
+    splitVfxSprites: []
+    splitVfxScale: 3
+    splitVfxSpeed: 0.08
+    splitVfxDuration: 0.6
+    chargesAtPlayer: 0
+    chargeSpeed: 6
+    chargeAccelTime: 0.3
+    leavesDebrisOnDeath: 0
+    debrisDuration: 5
+    debrisAggroRadius: 8
+    debrisVfxSprites: []
+    debrisVfxScale: 15
+    debrisVfxSpeed: 0.12
+  - monsterDefinition: {fileID: 11400000, guid: 38da51144b79d46af83b7d0260844d36, type: 2}
+    name: BCell
+    receivingProfile: {fileID: 0}
+    density: 0.04
+    minDistance: 7
+    poissonSalt: 503
+    allowedRegions: 
+    maxAlive: 2
+    activationRadius: 55
+    respawnCooldown: 6
+    spawnRadius: 2
+    moveSpeed: 0.8
+    stoppingDistance: 0.1
+    wanderRadius: 4
+    chaseRadius: 10
+    leashRadius: 14
+    idleDelayRange: {x: 0.6, y: 1.4}
+    maxHealth: 4
+    attackDamage: 1
+    attackRange: 7
+    attackCooldown: 1.5
+    expReward: 15
+    enableContactDamage: 1
+    contactDamage: 1
+    contactKnockbackDistance: 0.45
+    additionalBaseStats: []
+    separationDistance: 1.3
+    separationStrength: 1
+    heightOffset: 0
+    scale: {x: 1, y: 1, z: 1}
+    sortingOrder: 1000
+    useBillboard: 1
+    useYSort: 1
+    animationSpeed: 0.14
+    addCollider: 1
+    isTrigger: 0
+    colliderSize: {x: 0.9, y: 1.5, z: 0.9}
+    colliderCenter: {x: 0, y: 0.75, z: 0}
+    idleSprites:
+    - {fileID: 355525813, guid: 04bdec1d73eb40c4ea4a39881ac00ea8, type: 3}
+    - {fileID: -777785260, guid: 04bdec1d73eb40c4ea4a39881ac00ea8, type: 3}
+    - {fileID: 349434348, guid: 04bdec1d73eb40c4ea4a39881ac00ea8, type: 3}
+    - {fileID: 806756571, guid: 04bdec1d73eb40c4ea4a39881ac00ea8, type: 3}
+    - {fileID: -274461405, guid: 04bdec1d73eb40c4ea4a39881ac00ea8, type: 3}
+    - {fileID: 1126141625, guid: 04bdec1d73eb40c4ea4a39881ac00ea8, type: 3}
+    - {fileID: -1527034294, guid: 04bdec1d73eb40c4ea4a39881ac00ea8, type: 3}
+    - {fileID: -1740408080, guid: 04bdec1d73eb40c4ea4a39881ac00ea8, type: 3}
+    idleSpritesUp: []
+    idleSpritesDown: []
+    moveSprites:
+    - {fileID: 355525813, guid: 04bdec1d73eb40c4ea4a39881ac00ea8, type: 3}
+    - {fileID: -777785260, guid: 04bdec1d73eb40c4ea4a39881ac00ea8, type: 3}
+    - {fileID: 349434348, guid: 04bdec1d73eb40c4ea4a39881ac00ea8, type: 3}
+    - {fileID: 806756571, guid: 04bdec1d73eb40c4ea4a39881ac00ea8, type: 3}
+    - {fileID: -274461405, guid: 04bdec1d73eb40c4ea4a39881ac00ea8, type: 3}
+    - {fileID: 1126141625, guid: 04bdec1d73eb40c4ea4a39881ac00ea8, type: 3}
+    - {fileID: -1527034294, guid: 04bdec1d73eb40c4ea4a39881ac00ea8, type: 3}
+    - {fileID: -1740408080, guid: 04bdec1d73eb40c4ea4a39881ac00ea8, type: 3}
+    moveSpritesUp: []
+    moveSpritesDown: []
+    attackSprites:
+    - {fileID: -993250770, guid: 2318814a73e859b48afb23381a76291a, type: 3}
+    - {fileID: -972252379, guid: 2318814a73e859b48afb23381a76291a, type: 3}
+    - {fileID: 564778616, guid: 2318814a73e859b48afb23381a76291a, type: 3}
+    - {fileID: -41725028, guid: 2318814a73e859b48afb23381a76291a, type: 3}
+    - {fileID: 195609161, guid: 2318814a73e859b48afb23381a76291a, type: 3}
+    - {fileID: -1827731989, guid: 2318814a73e859b48afb23381a76291a, type: 3}
+    - {fileID: -307867673, guid: 2318814a73e859b48afb23381a76291a, type: 3}
+    - {fileID: 578063590, guid: 2318814a73e859b48afb23381a76291a, type: 3}
+    attackSpritesUp: []
+    attackSpritesDown: []
+    attackAnimationSpeed: 0.12
+    isRanged: 1
+    projectileSpeed: 6
+    projectileLifeTime: 3
+    projectileSprite: {fileID: 0}
+    projectileScale: {x: 0.3, y: 0.3, z: 0.3}
+    projectileSpawnOffset: 0.5
+    expandColliderOnAttack: 0
+    attackColliderSize: {x: 2, y: 2, z: 2}
+    attackColliderCenter: {x: 0, y: 0.45, z: 0}
+    deathSprites:
+    - {fileID: -1796989649, guid: 733bbb0dbbcce0b48ad8aadd1c2c762f, type: 3}
+    - {fileID: -605929553, guid: 733bbb0dbbcce0b48ad8aadd1c2c762f, type: 3}
+    - {fileID: -1643347948, guid: 733bbb0dbbcce0b48ad8aadd1c2c762f, type: 3}
+    - {fileID: 739811864, guid: 733bbb0dbbcce0b48ad8aadd1c2c762f, type: 3}
+    - {fileID: 1582215997, guid: 733bbb0dbbcce0b48ad8aadd1c2c762f, type: 3}
+    - {fileID: -1411479431, guid: 733bbb0dbbcce0b48ad8aadd1c2c762f, type: 3}
+    - {fileID: -2116991119, guid: 733bbb0dbbcce0b48ad8aadd1c2c762f, type: 3}
+    - {fileID: -1125953015, guid: 733bbb0dbbcce0b48ad8aadd1c2c762f, type: 3}
+    deathAnimationSpeed: 0.15
+    isElite: 0
+    tintColor: {r: 1, g: 1, b: 1, a: 1}
+    killTriggerEnemyName: 
+    killTriggerCount: 5
+    splitsOnDeath: 0
+    splitCount: 2
+    splitEnemyName: 
+    splitVfxSprites: []
+    splitVfxScale: 3
+    splitVfxSpeed: 0.08
+    splitVfxDuration: 0.6
+    chargesAtPlayer: 0
+    chargeSpeed: 6
+    chargeAccelTime: 0.3
+    leavesDebrisOnDeath: 0
+    debrisDuration: 5
+    debrisAggroRadius: 8
+    debrisVfxSprites: []
+    debrisVfxScale: 15
+    debrisVfxSpeed: 0.12

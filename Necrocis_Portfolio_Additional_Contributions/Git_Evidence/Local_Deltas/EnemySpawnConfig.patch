@@ -1,0 +1,36 @@
+diff --git a/Assets/_Project/Scripts/World/Biomes/Configs/EnemySpawnConfig.cs b/Assets/_Project/Scripts/World/Biomes/Configs/EnemySpawnConfig.cs
+index 207acae0..1340c78d 100644
+--- a/Assets/_Project/Scripts/World/Biomes/Configs/EnemySpawnConfig.cs
++++ b/Assets/_Project/Scripts/World/Biomes/Configs/EnemySpawnConfig.cs
+@@ -10,15 +10,28 @@ namespace Necrocis
+         [Min(1)] public int normalKillsPerElite = 40;
+ 
+         [Header("Enemy Spawn Rules")]
++        [Tooltip("Optional asset with enemy rules shared by multiple biomes.")]
++        [SerializeField] private EnemySpawnConfig sharedSpawnConfig;
+         public List<EnemySpawnRuleConfig> enemySpawnRules = new List<EnemySpawnRuleConfig>();
+ 
+         public int NormalKillsPerElite => Mathf.Max(1, normalKillsPerElite);
+ 
+         public IReadOnlyList<EnemySpawnRuleConfig> GetEnemySpawnRules()
+         {
+-            return enemySpawnRules != null
+-                ? enemySpawnRules
+-                : System.Array.Empty<EnemySpawnRuleConfig>();
++            var sharedRules = sharedSpawnConfig != null && sharedSpawnConfig != this
++                ? sharedSpawnConfig.enemySpawnRules
++                : null;
++            if (sharedRules == null || sharedRules.Count == 0)
++            {
++                return enemySpawnRules != null
++                    ? enemySpawnRules
++                    : System.Array.Empty<EnemySpawnRuleConfig>();
++            }
++
++            var rules = new List<EnemySpawnRuleConfig>(sharedRules.Count + (enemySpawnRules?.Count ?? 0));
++            rules.AddRange(sharedRules);
++            if (enemySpawnRules != null) rules.AddRange(enemySpawnRules);
++            return rules;
+         }
+     }
+ }

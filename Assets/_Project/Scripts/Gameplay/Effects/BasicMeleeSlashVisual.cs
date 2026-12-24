@@ -13,6 +13,7 @@ namespace Necrocis
         private Scene birthScene;
         private float began, duration;
         private bool showing;
+        private bool hit, blocked;
 
         public static GameObject CreateObject()
         {
@@ -42,6 +43,15 @@ namespace Necrocis
             spriteRenderer.sortingOrder = sortingOrder;
             spriteRenderer.enabled = true;
             showing = true;
+            hit = blocked = false;
+        }
+
+        // A single sweep may hit several targets. A confirmed hit takes precedence.
+        internal void RegisterContact(DamageResult result)
+        {
+            if (!showing || !result.HitAccepted) return;
+            hit |= result.HpApplied > 0f;
+            blocked |= result.HpBlock != DamageBlockReason.None;
         }
 
         private void OnEnable()
@@ -62,7 +72,14 @@ namespace Necrocis
                 RuntimePool.Release(gameObject);
                 return;
             }
-            spriteRenderer.color = new Color(1, 1, 1, Mathf.Lerp(1, 0, elapsed / duration));
+            float t = elapsed / duration;
+            Color tint = hit ? new Color(1f, .73f, .43f)
+                : blocked ? CombatVfx.GuardTint : Color.white;
+            // Hold the bright edge briefly on contact, then clear the target silhouette.
+            float fade = hit ? Mathf.InverseLerp(.25f, 1f, t) : t;
+            Color color = Color.Lerp(tint, Color.white, Mathf.Clamp01(t * 2f));
+            color.a = 1f - Mathf.SmoothStep(0f, 1f, fade);
+            spriteRenderer.color = color;
         }
 
         private void OnDisable()

@@ -70,7 +70,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 0
-  orthographic size: 5
+  orthographic size: 7
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -155,14 +155,14 @@ MonoBehaviour:
   allowHdr: 0
   height: 10
   distance: 5
-  angle: 45
+  angle: 60
   useSmoothFollow: 0
   smoothSpeed: 5
   centerTargetInView: 1
   useTargetRendererCenter: 1
   targetForwardScreenOffset: 0
-  orthoSize: 5
-  zoomSpeed: 1
+  orthoSize: 7
+  zoomSpeed: 0.75
   minZoom: 3
   maxZoom: 10
   maximumCombatShake: 0.32

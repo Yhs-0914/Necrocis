@@ -6,32 +6,58 @@ namespace Necrocis
     // Active five-choice policy. Legacy four-choice callers keep their existing adapter.
     public static partial class LevelUpChoiceService
     {
-        public static List<CharacterStatType> BuildChoices()
+        public static List<LevelUpRewardType> BuildChoices()
         {
-            var values=new List<CharacterStatType>{CharacterStatType.AttackPower,CharacterStatType.AttackRange,CharacterStatType.AttackSpeed,CharacterStatType.Magic,CharacterStatType.MoveSpeed,CharacterStatType.MaxHealth};
-            for(int i=values.Count-1;i>0;i--){int j=Random.Range(0,i+1);(values[i],values[j])=(values[j],values[i]);}
-            values.RemoveAt(5);return values;
-        }
-        public static int? ApplyChoiceTo(IPlayerGrowthRecipient player,bool ownsBioGamble,LevelProgressionConfig config,CharacterStatType stat,string source, System.Action<CharacterStatType,float,CharacterStatModifierMode> recordResolved)
-        {
-            if(player==null || !player.IsAvailable)return null;
-            if(config!=null && config.bioGambleEnabled && ownsBioGamble)
+            var pool = new List<LevelUpRewardType>
             {
-                if (!config.TryGetLevelUpStatValue(stat, out var growth)) return null;
-                int delta = config.RollGrowthMultiplier();
-                float value = config.GetRuntimeModifierValue(growth) * delta;
-                player.ApplyModifier(new CharacterStatModifier(stat, value, growth.mode, source));
-                recordResolved(stat, value, growth.mode);
-                if (growth.healWhenPositive && stat == CharacterStatType.MaxHealth && value > 0f) player.Heal(value);
-                return delta;
+                LevelUpRewardType.AttackPower, LevelUpRewardType.AttackRange, LevelUpRewardType.AttackSpeed,
+                LevelUpRewardType.Magic, LevelUpRewardType.MoveSpeed, LevelUpRewardType.MaxHealth, LevelUpRewardType.RestoreHealth
+            };
+            // Draw without replacement. Healing stays eligible at full HP.
+            const int offered = 5;
+            for (int i = 0; i < offered; i++)
+            {
+                int j = Random.Range(i, pool.Count);
+                (pool[i], pool[j]) = (pool[j], pool[i]);
             }
-            if(config==null || !config.TryGetLevelUpStatValue(stat,out var setting))
-            {Debug.LogWarning($"[LevelUpStackChoiceUI] Missing level-up stat config for {stat}.");return null;}
-            float modifier=config.GetRuntimeModifierValue(setting);
-            player.ApplyModifier(new CharacterStatModifier(stat,modifier,setting.mode,source));recordResolved(stat,modifier,setting.mode);
-            if(setting.healWhenPositive && stat==CharacterStatType.MaxHealth && setting.mode==CharacterStatModifierMode.Flat && setting.value>0f)player.Heal(setting.value);
-            return null;
+            return pool.GetRange(0, offered);
         }
+
+        public static int? ApplyChoiceTo(IPlayerGrowthRecipient player, bool ownsBioGamble, LevelProgressionConfig config,
+            CharacterStatType stat, string source, System.Action<CharacterStatType,float,CharacterStatModifierMode> recordResolved)
+            => ApplyRewardTo(player, ownsBioGamble, config, (LevelUpRewardType)stat, source, recordResolved);
+
+        public static int? ApplyRewardTo(IPlayerGrowthRecipient player, bool ownsBioGamble, LevelProgressionConfig config,
+            LevelUpRewardType reward, string source, System.Action<CharacterStatType,float,CharacterStatModifierMode> recordResolved)
+        {
+            if (player == null || !player.IsAvailable || config == null) return null;
+            bool heal = reward == LevelUpRewardType.RestoreHealth;
+            var stat = (CharacterStatType)reward;
+            LevelUpStatValueConfig setting = null;
+            if (!heal && !config.TryGetLevelUpStatValue(stat, out setting)) return null;
+            int? roll = ownsBioGamble && config.bioGambleEnabled ? config.RollGrowthMultiplier() : (int?)null;
+            int multiplier = roll ?? 1;
+            if (heal)
+            {
+                float amount = Mathf.Max(0, config.levelUpHealAmount) * multiplier;
+                if (amount > 0f) player.Heal(amount);
+            }
+            else
+            {
+                float value = config.GetRuntimeModifierValue(setting) * multiplier;
+                if (stat == CharacterStatType.MaxHealth) value = PlayerHealthRules.CapacityGrant(player.MaxHealth, value);
+                player.ApplyModifier(new CharacterStatModifier(stat, value, setting.mode, source));
+                recordResolved(stat, value, setting.mode);
+            }
+            return roll;
+        }
+
+        public static void RecordSelection(LevelUpRewardType reward)
+        {
+            LevelUpManager.RecordSelection(reward == LevelUpRewardType.RestoreHealth
+                ? LevelUpStatChoice.RestoreHealth : ToLegacyChoice((CharacterStatType)reward));
+        }
+
         public static LevelUpStatChoice ToLegacyChoice(CharacterStatType stat) => stat switch
         {
             CharacterStatType.AttackPower=>LevelUpStatChoice.AttackPowerUp,

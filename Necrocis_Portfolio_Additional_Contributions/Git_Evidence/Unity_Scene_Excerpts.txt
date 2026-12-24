@@ -1,0 +1,191 @@
+Assets/_Project/Scenes/FinalBoss.unity
+Assets/_Project/Scripts/World/Biomes/Runtime/ProceduralBiomeBridge.cs
+727:   m_EditorHideFlags: 0
+728:   m_Script: {fileID: 11500000, guid: 18c7a9b2d5e64f71a3c8b9d0246e5f10, type: 3}
+729:   m_Name: 
+730:   m_EditorClassIdentifier: Assembly-CSharp::Necrocis.ProceduralBiomeBridge
+
+Assets/_Project/Data/BiomeConfigs/StomachBiomeConfig.asset
+926:   sourceBiomes:
+927:   - {fileID: 11400000, guid: ec818977ff60b4efc8b65e18c1044c1a, type: 2}
+928:   - {fileID: 11400000, guid: 52a5dbb38fd747e782c6aa1a8bb22b37, type: 2}
+929:   - {fileID: 11400000, guid: bff445e73af0d49d5ad293ec1504d9a0, type: 2}
+
+Assets/_Project/Data/BiomeConfigs/IntestineBiomeConfig.asset
+927:   - {fileID: 11400000, guid: ec818977ff60b4efc8b65e18c1044c1a, type: 2}
+928:   - {fileID: 11400000, guid: 52a5dbb38fd747e782c6aa1a8bb22b37, type: 2}
+929:   - {fileID: 11400000, guid: bff445e73af0d49d5ad293ec1504d9a0, type: 2}
+930:   - {fileID: 11400000, guid: fd3065cddbe4f4ccaa32e3103c046e92, type: 2}
+
+Assets/_Project/Data/BiomeConfigs/LiverBiomeConfig.asset
+928:   - {fileID: 11400000, guid: 52a5dbb38fd747e782c6aa1a8bb22b37, type: 2}
+929:   - {fileID: 11400000, guid: bff445e73af0d49d5ad293ec1504d9a0, type: 2}
+930:   - {fileID: 11400000, guid: fd3065cddbe4f4ccaa32e3103c046e92, type: 2}
+931: --- !u!1 &867547854
+
+Assets/_Project/Data/BiomeConfigs/LungBiomeConfig.asset
+929:   - {fileID: 11400000, guid: bff445e73af0d49d5ad293ec1504d9a0, type: 2}
+930:   - {fileID: 11400000, guid: fd3065cddbe4f4ccaa32e3103c046e92, type: 2}
+931: --- !u!1 &867547854
+932: GameObject:
+
+Assets/_Project/Scenes/Hub.unity
+Assets/_Project/Prefabs/bullet.prefab
+726:   m_EditorClassIdentifier: Necrocis.Pooling::Necrocis.PlayerProjectilePool
+727:   objectToPool: {fileID: 6400152538108438740, guid: 544f062a84149db41bd3fcd823def264, type: 3}
+728:   amountToPool: 25
+729:   maxCapacity: 66
+
+Assets/_Project/Scripts/UI/HUD/PlayerSkillCooldownUIBinder.cs
+1910:   m_EditorHideFlags: 0
+1911:   m_Script: {fileID: 11500000, guid: fcdce0f5292966c4b908709e90514576, type: 3}
+1912:   m_Name: 
+1913:   m_EditorClassIdentifier: Assembly-CSharp::PlayerSkillCooldownUIBinder
+
+Assets/_Project/Scripts/UI/HUD/ExpBarUI.cs
+5317:   m_EditorHideFlags: 0
+5318:   m_Script: {fileID: 11500000, guid: d9b6de3ca78ea0542b709496bc2f0191, type: 3}
+5319:   m_Name: 
+5320:   m_EditorClassIdentifier: Assembly-CSharp::Necrocis.ExpBarUI
+
+Assets/_Project/Scripts/Gameplay/Player/Skills/PlayerClassSkillController.cs
+5438:   m_EditorHideFlags: 0
+5439:   m_Script: {fileID: 11500000, guid: b05995c90308985428a0488a7ee6c8a9, type: 3}
+5440:   m_Name: 
+5441:   m_EditorClassIdentifier: Assembly-CSharp::Necrocis.PlayerClassSkillController
+
+Assets/_Project/Prefabs/Mage_1skill.prefab
+5464:     stunDuration: 0.75
+5465:     areaEffectPrefab: {fileID: 3983581763031629201, guid: f73f946bcf806594fb157aac0fee0209, type: 3}
+5466:     areaEffectLifetime: 1
+5467:     fallbackEffectScale: 10
+
+Assets/_Project/Prefabs/Mage_2skill_Mark.prefab
+5476:     damageTakenIncreaseDuration: 4
+5477:     markEffectPrefab: {fileID: 6458501098902630320, guid: cf3d327d8753b394bb815654ed1f9694, type: 3}
+5478:     markEffectLifetime: 0.8
+5479:     markFallbackEffectScale: 0.8
+
+Assets/_Project/Prefabs/Mage_2skill.prefab
+5485:     effectMaxScaleMultiplier: 2.5
+5486:     explosionEffectPrefab: {fileID: 827007673572255353, guid: 6b33e3138bc5f0d4680d9129b6702575, type: 3}
+5487:     explosionEffectLifetime: 1
+5488:     fallbackEffectScale: 3
+
+Assets/_Project/Prefabs/Acher_1skill.prefab
+5496:     projectileLifeTime: 2
+5497:     projectilePrefab: {fileID: 4631496915048584632, guid: c1cbf5f8078a0444d8f033977407ff70, type: 3}
+5498:     projectileScale: 0.5
+5499:     poisonDuration: 4
+
+Assets/_Project/Prefabs/Ahcer_2skill.prefab
+5514:     projectileLifeTime: 0.65
+5515:     projectilePrefab: {fileID: 5377739703324984544, guid: 21c6d35c963bab846bfde230ca8d29fa, type: 3}
+5516:     projectileScale: 0.45
+5517:     prefabDirectionAxis: 1
+
+Assets/_Project/Prefabs/Acher_2skill_Explosion.prefab
+5522:     virusExplosionRadius: 1.8
+5523:     virusExplosionEffectPrefab: {fileID: 545757833818925850, guid: e85d0693183cd4c4ca091330d68d1599, type: 3}
+5524:     virusExplosionEffectLifetime: 1
+5525:     enableAfterImage: 1
+
+Assets/_Project/Prefabs/Warrior_E_Cleave.prefab
+5538:     bleedTickDamage: 1
+5539:     hitEffectPrefab: {fileID: 840110001, guid: 67f284e219c3405b98cdb7df65e8bf81, type: 3}
+5540:     hitEffectLifetime: 0.35
+5541:     fallbackEffectScale: 0.8
+
+Assets/_Project/Prefabs/Warrior_R_Impact.prefab
+5548:     searchAngle: 90
+5549:     hitEffectPrefab: {fileID: 840120001, guid: e1b7d39d0ac54e2098105cb7a35a0da4, type: 3}
+5550:     hitEffectLifetime: 0.5
+5551:     fallbackEffectScale: 1
+
+Assets/_Project/Scripts/UI/LevelUp/ClassChoiceUI.cs
+5577:   m_EditorHideFlags: 0
+5578:   m_Script: {fileID: 11500000, guid: fafe0884e70d7cf40950abd0140a8b7c, type: 3}
+5579:   m_Name: 
+5580:   m_EditorClassIdentifier: Assembly-CSharp::ClassChoice
+
+Assets/_Project/Scripts/UI/LevelUp/LevelUpStackChoiceUI.cs
+5602:   m_EditorHideFlags: 0
+5603:   m_Script: {fileID: 11500000, guid: 08a542240d59f2d44aabdd79ce9e2148, type: 3}
+5604:   m_Name: 
+5605:   m_EditorClassIdentifier: Assembly-CSharp::StackChoice
+
+Assets/_Project/Scripts/UI/HUD/PlayerHeartUI.cs
+5638:   m_EditorHideFlags: 0
+5639:   m_Script: {fileID: 11500000, guid: ba7b090d5a1132b4fbf989b7e6f0dd6c, type: 3}
+5640:   m_Name: 
+5641:   m_EditorClassIdentifier: Assembly-CSharp::Necrocis.PlayerHeartUI
+
+Assets/_Project/Scenes/Intestine.unity
+Assets/_Project/Scripts/World/Biomes/Runtime/IntestineTransitHazard.cs
+530:   m_EditorHideFlags: 0
+531:   m_Script: {fileID: 11500000, guid: c6cf815a8a014f75b9c8e038dedc8a3d, type: 3}
+532:   m_Name:
+533:   m_EditorClassIdentifier: Assembly-CSharp::Necrocis.IntestineTransitHazard
+
+Assets/_Project/Scripts/World/Biomes/Runtime/ProceduralBiomeBridge.cs
+557:   m_EditorHideFlags: 0
+558:   m_Script: {fileID: 11500000, guid: 18c7a9b2d5e64f71a3c8b9d0246e5f10, type: 3}
+559:   m_Name:
+560:   m_EditorClassIdentifier: Assembly-CSharp::Necrocis.ProceduralBiomeBridge
+
+Assets/_Project/Data/BiomeConfigs/IntestineBiomeConfig.asset
+560:   m_EditorClassIdentifier: Assembly-CSharp::Necrocis.ProceduralBiomeBridge
+561:   config: {fileID: 11400000, guid: 52a5dbb38fd747e782c6aa1a8bb22b37, type: 2}
+562:   proceduralChunkSize: 32
+563:   proceduralLoadDistance: 2
+
+Assets/_Project/Scenes/Liver.unity
+Assets/_Project/Scripts/World/Biomes/Runtime/LiverToxicRain.cs
+403:   m_EditorHideFlags: 0
+404:   m_Script: {fileID: 11500000, guid: 8a984a291eeb4915b4f84652e5d2d503, type: 3}
+405:   m_Name:
+406:   m_EditorClassIdentifier: Assembly-CSharp::Necrocis.LiverToxicRain
+
+Assets/_Project/Scripts/World/Biomes/Runtime/ProceduralBiomeBridge.cs
+432:   m_EditorHideFlags: 0
+433:   m_Script: {fileID: 11500000, guid: 18c7a9b2d5e64f71a3c8b9d0246e5f10, type: 3}
+434:   m_Name:
+435:   m_EditorClassIdentifier: Assembly-CSharp::Necrocis.ProceduralBiomeBridge
+
+Assets/_Project/Data/BiomeConfigs/LiverBiomeConfig.asset
+435:   m_EditorClassIdentifier: Assembly-CSharp::Necrocis.ProceduralBiomeBridge
+436:   config: {fileID: 11400000, guid: bff445e73af0d49d5ad293ec1504d9a0, type: 2}
+437:   proceduralChunkSize: 32
+438:   proceduralLoadDistance: 2
+
+Assets/_Project/Scenes/Lung.unity
+Assets/_Project/Scripts/World/Biomes/Runtime/ProceduralBiomeBridge.cs
+402:   m_EditorHideFlags: 0
+403:   m_Script: {fileID: 11500000, guid: 18c7a9b2d5e64f71a3c8b9d0246e5f10, type: 3}
+404:   m_Name:
+405:   m_EditorClassIdentifier: Assembly-CSharp::Necrocis.ProceduralBiomeBridge
+
+Assets/_Project/Data/BiomeConfigs/LungBiomeConfig.asset
+405:   m_EditorClassIdentifier: Assembly-CSharp::Necrocis.ProceduralBiomeBridge
+406:   config: {fileID: 11400000, guid: fd3065cddbe4f4ccaa32e3103c046e92, type: 2}
+407:   proceduralChunkSize: 32
+408:   proceduralLoadDistance: 2
+
+Assets/_Project/Scenes/Stomach.unity
+Assets/_Project/Scripts/World/Biomes/Runtime/ProceduralBiomeBridge.cs
+529:   m_EditorHideFlags: 0
+530:   m_Script: {fileID: 11500000, guid: 18c7a9b2d5e64f71a3c8b9d0246e5f10, type: 3}
+531:   m_Name:
+532:   m_EditorClassIdentifier: Assembly-CSharp::Necrocis.ProceduralBiomeBridge
+
+Assets/_Project/Data/BiomeConfigs/StomachBiomeConfig.asset
+532:   m_EditorClassIdentifier: Assembly-CSharp::Necrocis.ProceduralBiomeBridge
+533:   config: {fileID: 11400000, guid: ec818977ff60b4efc8b65e18c1044c1a, type: 2}
+534:   proceduralChunkSize: 32
+535:   proceduralLoadDistance: 2
+
+Assets/_Project/Scripts/World/Biomes/Runtime/StomachAcidCycle.cs
+723:   m_EditorHideFlags: 0
+724:   m_Script: {fileID: 11500000, guid: c28a852dab4c49cdb17b35cff734986a, type: 3}
+725:   m_Name:
+726:   m_EditorClassIdentifier: Assembly-CSharp::Necrocis.StomachAcidCycle

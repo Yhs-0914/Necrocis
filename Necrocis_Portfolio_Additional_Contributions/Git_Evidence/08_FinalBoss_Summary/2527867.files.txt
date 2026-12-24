@@ -1,0 +1,44 @@
+2527867dbeb55b95f77258274708183158924138
+2026-09-25
+HOON3771
+final Boss + map
+
+A	Assets/Packages/com.ncai.varcosound/Editor/VARCOSound.Editor.dll.meta
+A	Assets/_Project/Art/Generated/FinalBoss.meta
+A	Assets/_Project/Art/Generated/FinalBoss/CerebrumArena.mat
+A	Assets/_Project/Art/Generated/FinalBoss/CerebrumArena.mat.meta
+A	Assets/_Project/Art/Generated/FinalBoss/CerebrumArena_Dormant.png
+A	Assets/_Project/Art/Generated/FinalBoss/CerebrumArena_Dormant.png.meta
+A	Assets/_Project/Art/Generated/FinalBoss/FinalBossCameraFallback.prefab
+A	Assets/_Project/Art/Generated/FinalBoss/FinalBossCameraFallback.prefab.meta
+A	Assets/_Project/Art/Generated/FinalBoss/FinalBossPlayerFallback.prefab
+A	Assets/_Project/Art/Generated/FinalBoss/FinalBossPlayerFallback.prefab.meta
+A	Assets/_Project/Docs/FinalBossArena.md
+A	Assets/_Project/Docs/FinalBossArena.md.meta
+A	Assets/_Project/Editor/FinalBossSceneBuilder.cs
+A	Assets/_Project/Editor/FinalBossSceneBuilder.cs.meta
+A	Assets/_Project/Editor/FinalBossSmokeRunner.cs
+A	Assets/_Project/Editor/FinalBossSmokeRunner.cs.meta
+A	Assets/_Project/Scenes/FinalBoss.unity
+A	Assets/_Project/Scenes/FinalBoss.unity.meta
+M	Assets/_Project/Scripts/Core/Bootstrap/GameManager.cs
+M	Assets/_Project/Scripts/Core/Bootstrap/SceneLoader.cs
+M	Assets/_Project/Scripts/Core/Save/SaveService.cs
+M	Assets/_Project/Scripts/Gameplay/Player/Runtime/PlayerController.cs
+A	Assets/_Project/Scripts/World/FinalBoss.meta
+A	Assets/_Project/Scripts/World/FinalBoss/FinalBossArena.cs
+A	Assets/_Project/Scripts/World/FinalBoss/FinalBossArena.cs.meta
+M	Assets/_Project/Scripts/World/Hub/Altar.cs
+A	Exports/FinalBossConcepts/2026-09-25/Implementation/arena-overview.png
+A	Exports/FinalBossConcepts/2026-09-25/Implementation/direct-smoke-result.txt
+A	Exports/FinalBossConcepts/2026-09-25/Implementation/gameplay-center.png
+A	Exports/FinalBossConcepts/2026-09-25/Implementation/gameplay-direct-preview.png
+A	Exports/FinalBossConcepts/2026-09-25/Implementation/gameplay-dormant-boss.png
+A	Exports/FinalBossConcepts/2026-09-25/Implementation/gameplay-entry.png
+A	Exports/FinalBossConcepts/2026-09-25/Implementation/smoke-result.txt
+A	Exports/FinalBossConcepts/2026-09-25/arena-phase1-dormant-boss.png
+A	Exports/FinalBossConcepts/2026-09-25/arena-phase1.png
+A	Exports/FinalBossConcepts/2026-09-25/cerebrum-boss.png
+A	Exports/FinalBossConcepts/2026-09-25/dormant-boss-prompt.md
+A	Exports/FinalBossConcepts/2026-09-25/prompts.md
+M	ProjectSettings/EditorBuildSettings.asset

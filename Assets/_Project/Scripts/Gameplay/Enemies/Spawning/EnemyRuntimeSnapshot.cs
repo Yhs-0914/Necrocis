@@ -15,6 +15,8 @@ namespace Necrocis
         internal Vector3 Position,Anchor,Destination,Scale,Velocity,AngularVelocity,VisualPosition,VisualScale,ColliderSize,ColliderCenter,ChargeDirection;
         internal Quaternion Rotation,VisualRotation;
         internal float Idle,Attack,ChargeElapsed,ChargeSpeed,ChargeCooldown,GroundHeight;
+        internal int HealthScalingPlayerLevel;
+        internal float PlayerLevelHealthMultiplier, PlayerLevelHealthBonus;
         internal bool HasDestination,MovingAnimation,AttackAnimation,Expanded,AiSuppressed,Charging,HitByPlayer,SuppressCredit,ExperienceGranted,DefeatRaised,SuppressXp,HasGround,ColliderEnabled,ContactEnabled;
         internal int Facing,SortingLayer,SortingOrder;
         internal Vector2Int GroundCell;
@@ -23,7 +25,7 @@ namespace Necrocis
         internal Color Color;
         internal bool FlipX,FlipY;
         internal EnemyEncounterRole Role;
-        internal bool IgnoreArena;
+        internal bool IgnoreArena, PersistentPlayerAggro;
         internal AggroRuntimeSnapshot[] Aggro;
         public Vector3 SavedPosition=>Position;
         public float SavedHealth=>Stats.Health;
@@ -56,6 +58,10 @@ namespace Necrocis
                 Charging=isCharging,ChargeDirection=chargeDirection,ChargeElapsed=chargeElapsed,ChargeSpeed=chargeCurrentSpeed,ChargeCooldown=chargeCooldownTimer,
                 HitByPlayer=hitByPlayer,SuppressCredit=suppressKillCredit,ExperienceGranted=experienceGranted,DefeatRaised=defeatEventRaised,SuppressXp=SuppressExperienceReward,
                 HasGround=hasCachedGroundHeight,GroundHeight=cachedGroundHeight,GroundCell=cachedGroundGrid,LoopFrames=currentLoopFrames,Role=EncounterRole,IgnoreArena=ignoreMidBossArenaRestriction,Aggro=aggro,
+                PersistentPlayerAggro=persistentPlayerAggro,
+                HealthScalingPlayerLevel = healthScalingPlayerLevel,
+                PlayerLevelHealthMultiplier = playerLevelHealthMultiplier,
+                PlayerLevelHealthBonus = playerLevelHealthBonus,
                 ColliderSize=boxCollider.size,ColliderCenter=boxCollider.center,ColliderEnabled=boxCollider.enabled,ContactEnabled=contactDamage.enabled,
                 DisplayedSprite=spriteRenderer.sprite,Color=spriteRenderer.color,FlipX=spriteRenderer.flipX,FlipY=spriteRenderer.flipY,SortingLayer=spriteRenderer.sortingLayerID,SortingOrder=spriteRenderer.sortingOrder,
                 VisualPosition=visualRoot.localPosition,VisualScale=visualRoot.localScale,VisualRotation=visualRoot.localRotation};
@@ -71,7 +77,7 @@ namespace Necrocis
         internal void PrepareSuspension(EnemyRuntimeSnapshot snapshot)
         {
             if(snapshot==null||!ReferenceEquals(snapshot.Life,logicalLife))throw new ArgumentException("Wrong logical enemy snapshot.");
-            logicalLife.BindLedger(snapshot.Stats.Ledger);logicalLife.Suspend(Time.time);preservingSuspendedLife=true;
+            logicalLife.BindLedger(snapshot.Stats.Ledger);logicalLife.Suspend(Time.timeAsDouble);preservingSuspendedLife=true;
             // Exclude the old physical lifetime before cleanup can invoke synchronous subscribers.
             retiringLifetime=true;ActiveMembership.Remove(this);ActiveEnemies.Remove(this);UnregisterSpatialCell();SpawnGeneration++;
         }
@@ -84,10 +90,16 @@ namespace Necrocis
         private void ApplySuspendedState(EnemyRuntimeSnapshot state)
         {
             pendingResume=state;uint restoringGeneration=SpawnGeneration;
+            persistentPlayerAggro=state.PersistentPlayerAggro;
             bool Current()=>this!=null&&SpawnGeneration==restoringGeneration&&ReferenceEquals(pendingResume,state);
             stats.RestoreRuntime(state.Stats,Current);
             if(!Current())return;
+            healthScalingPlayerLevel = state.HealthScalingPlayerLevel;
+            playerLevelHealthMultiplier = state.PlayerLevelHealthMultiplier;
+            playerLevelHealthBonus = state.PlayerLevelHealthBonus;
             statusEffectController.RestoreSuspension(state.Status);
+            if(!Current())return;
+            RefreshPlayerLevelHealth();
             if(!Current())return;
             anchorPosition=state.Anchor;destination=state.Destination;hasDestination=state.HasDestination;idleTimer=state.Idle;attackTimer=state.Attack;facingDirection=state.Facing;usingMoveAnimation=state.MovingAnimation;attackAnimPlaying=state.AttackAnimation;colliderExpanded=state.Expanded;aiSuppressed=state.AiSuppressed;
             isCharging=state.Charging;chargeDirection=state.ChargeDirection;chargeElapsed=state.ChargeElapsed;chargeCurrentSpeed=state.ChargeSpeed;chargeCooldownTimer=state.ChargeCooldown;
@@ -104,8 +116,10 @@ namespace Necrocis
         public bool PublishSuspendedRestore()
         {
             var state=pendingResume;if(!preparingResume||state==null)throw new InvalidOperationException("No prepared enemy.");
-            stats.RuntimeHealthLedger.RestoreRuntime(state.Stats.Ledger);logicalLife.BindLedger(stats.RuntimeHealthLedger);logicalLife.Resume(Time.time);
+            stats.RuntimeHealthLedger.RestoreRuntime(state.Stats.Ledger);logicalLife.BindLedger(stats.RuntimeHealthLedger);logicalLife.Resume(Time.timeAsDouble);
             uint generation = SpawnGeneration;
+            statusEffectController.RefreshPreparedStatuses();
+            if (!IsPreparedSnapshot(state) || SpawnGeneration != generation) return false;
             preparingResume=false;retiringLifetime=false;PublishConfiguredLife();
             if (!IsPublishedSnapshot(state, generation)) return false;
             statusEffectController.ResumeSuspensionRoutines(state.Status);
@@ -143,6 +157,13 @@ namespace Necrocis
     }
     public partial class EnemyController
     {
+        internal bool TransferSpawnOwner(IEnemySpawnOwner expected, IEnemySpawnOwner replacement)
+        {
+            if (!ReferenceEquals(owner, expected) || replacement == null || IsDead || IsRetiringLifetime) return false;
+            owner = replacement;
+            notifiedOwner = false;
+            return true;
+        }
         internal void BindLooseSuspensionOwner(IEnemySuspensionOwner value)
         {if(owner!=null)throw new InvalidOperationException("An enemy already has a spawn owner.");owner=value;notifiedOwner=false;}
         public bool TrySuspendByOwner()=>owner is IEnemySuspensionOwner suspension&&suspension.TrySuspend(this);

@@ -44,22 +44,28 @@ namespace Necrocis
         [Min(0)] public int normalEnemyHealthBonusPerBand = 2;
         [Tooltip("엘리트는 구간마다 기본 체력에 이 비율을 더합니다. 복리로 증가하지 않습니다.")]
         [Min(0f)] public float eliteEnemyHealthIncreasePerBand = 0.12f;
+        [Tooltip("보스는 구간마다 기본 체력에 이 비율을 더합니다. 복리로 증가하지 않습니다.")]
+        [Min(0f)] public float bossHealthIncreasePerBand = 0.10f;
 
         [Header("Player Base Stats")]
         public List<CharacterStatValue> playerBaseStats = CreateDefaultPlayerBaseStats();
+
+        [Min(0)] public int levelUpHealAmount = 2;
 
         [Header("Level Up Stat Values")]
         public List<LevelUpStatValueConfig> levelUpStatValues = CreateDefaultLevelUpStatValues();
 
         [Header("Bio Gamble")]
         public bool bioGambleEnabled = true;
-        public int bioGambleMinDelta = 1;
+        public int bioGambleMinDelta = 0;
         public int bioGambleMaxDelta = 2;
 
         public int RollGrowthMultiplier()
         {
-            float roll = UnityEngine.Random.value;
-            return roll < 0.7f ? 1 : 2;
+            // One equally likely ticket per percentage point, shared by both choice interfaces.
+            int roll = UnityEngine.Random.Range(0, 100);
+            if (roll < 20) return 0;
+            return roll < 80 ? 1 : 2;
         }
 
         public int MaxLevel => Mathf.Max(1, maxLevel);
@@ -87,9 +93,14 @@ namespace Necrocis
 
         public float GetEnemyHealthMultiplier(int currentLevel, MonsterTier tier)
         {
-            if (tier != MonsterTier.Elite) return 1f;
+            float increasePerBand = tier switch
+            {
+                MonsterTier.Elite => eliteEnemyHealthIncreasePerBand,
+                MonsterTier.Boss => bossHealthIncreasePerBand,
+                _ => 0f
+            };
             int band = (Mathf.Clamp(currentLevel, 1, MaxLevel) - 1) / Mathf.Max(1, enemyHealthLevelInterval);
-            return 1f + band * Mathf.Max(0f, eliteEnemyHealthIncreasePerBand);
+            return 1f + band * Mathf.Max(0f, increasePerBand);
         }
 
         public float GetEnemyHealthBonus(int currentLevel, MonsterTier tier)
@@ -177,6 +188,7 @@ namespace Necrocis
         {
             Dictionary<LevelUpStatChoice, LevelUpStatEffect> effects = new Dictionary<LevelUpStatChoice, LevelUpStatEffect>();
             effects[LevelUpStatChoice.HealthUp] = BuildEffect(CharacterStatType.MaxHealth);
+            effects[LevelUpStatChoice.RestoreHealth] = new LevelUpStatEffect { healing = Mathf.Max(0, levelUpHealAmount) };
             effects[LevelUpStatChoice.SpeedUp] = BuildEffect(CharacterStatType.MoveSpeed);
             effects[LevelUpStatChoice.AttackPowerUp] = BuildEffect(CharacterStatType.AttackPower);
             effects[LevelUpStatChoice.AttackSpeedRangeUp] = BuildEffect(CharacterStatType.AttackSpeed, CharacterStatType.AttackRange);
@@ -269,7 +281,7 @@ namespace Necrocis
                 new LevelUpStatValueConfig(CharacterStatType.AttackSpeed, CharacterStatModifierMode.PercentAdd, 20f),
                 new LevelUpStatValueConfig(CharacterStatType.Magic, CharacterStatModifierMode.Flat, 25f),
                 new LevelUpStatValueConfig(CharacterStatType.MoveSpeed, CharacterStatModifierMode.PercentAdd, 5f),
-                new LevelUpStatValueConfig(CharacterStatType.MaxHealth, CharacterStatModifierMode.Flat, 2f, true)
+                new LevelUpStatValueConfig(CharacterStatType.MaxHealth, CharacterStatModifierMode.Flat, 2f)
             };
         }
     }
@@ -280,7 +292,6 @@ namespace Necrocis
         public CharacterStatType statType;
         public CharacterStatModifierMode mode;
         public float value;
-        public bool healWhenPositive;
 
         public LevelUpStatValueConfig()
         {
@@ -289,13 +300,11 @@ namespace Necrocis
         public LevelUpStatValueConfig(
             CharacterStatType statType,
             CharacterStatModifierMode mode,
-            float value,
-            bool healWhenPositive = false)
+            float value)
         {
             this.statType = statType;
             this.mode = mode;
             this.value = value;
-            this.healWhenPositive = healWhenPositive;
         }
     }
 }

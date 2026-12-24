@@ -158,14 +158,11 @@ MonoBehaviour:
         attackColliderSize: {x: 2, y: 2, z: 2}
         attackColliderCenter: {x: 0, y: 0.55, z: 0}
         deathSprites:
-        - {fileID: -2111205726, guid: e71d8a9447a17c24a9f8687a83d15b05, type: 3}
-        - {fileID: -1471284020, guid: e71d8a9447a17c24a9f8687a83d15b05, type: 3}
-        - {fileID: -411185497, guid: e71d8a9447a17c24a9f8687a83d15b05, type: 3}
-        - {fileID: -1910751373, guid: e71d8a9447a17c24a9f8687a83d15b05, type: 3}
-        - {fileID: 1898929759, guid: e71d8a9447a17c24a9f8687a83d15b05, type: 3}
-        - {fileID: 1018222662, guid: e71d8a9447a17c24a9f8687a83d15b05, type: 3}
-        - {fileID: 72321375, guid: e71d8a9447a17c24a9f8687a83d15b05, type: 3}
-        deathAnimationSpeed: 0.15
+        - {fileID: 121430001, guid: e092d6329b7724effb8d2aad8a8062f5, type: 3}
+        - {fileID: 121430002, guid: e092d6329b7724effb8d2aad8a8062f5, type: 3}
+        - {fileID: 121430003, guid: e092d6329b7724effb8d2aad8a8062f5, type: 3}
+        - {fileID: 121430004, guid: e092d6329b7724effb8d2aad8a8062f5, type: 3}
+        deathAnimationSpeed: 0.25
         isElite: 0
         tintColor: {r: 1, g: 1, b: 1, a: 1}
         killTriggerEnemyName: 
@@ -248,8 +245,8 @@ MonoBehaviour:
         attackPowerDebuffRatio: 0.15
         attackPowerDebuffDuration: 5
         bloodBombArcHeight: 1.4
-        bloodBombProjectileScale: 4
-        bloodBombSprite: {fileID: 473467103, guid: a71f4732a4349ab45b4b1d038597c5f8, type: 3}
+        bloodBombProjectileScale: 1.15
+        bloodBombSprite: {fileID: 0}
         healingPosePreDelay: 1
         healingPoseCooldown: 15
         healingPoseDuration: 5

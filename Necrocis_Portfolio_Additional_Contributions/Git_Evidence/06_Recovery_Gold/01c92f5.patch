@@ -1,0 +1,1066 @@
+diff --git a/Assets/_Project/Scripts/Core/Balance/CampaignRewardRules.cs b/Assets/_Project/Scripts/Core/Balance/CampaignRewardRules.cs
+new file mode 100644
+index 00000000..efac9a71
+--- /dev/null
++++ b/Assets/_Project/Scripts/Core/Balance/CampaignRewardRules.cs
+@@ -0,0 +1,110 @@
++using System;
++using System.Collections.Generic;
++using System.Linq;
++
++namespace Necrocis
++{
++    public enum CampaignRewardRole { Attack, Survival, Utility }
++
++    public static class CampaignRewardRules
++    {
++        public const int NormalKillsPerRecovery = 30;
++        public const int RecoveriesPerRegion = 3;
++        public const float RecoveryHealth = 2f;
++        public const float NormalItemDropChance = 0.01f;
++        public const float EliteItemDropChance = 0.10f;
++
++        public static bool ShouldDropItem(MonsterTier tier, float roll) => tier == MonsterTier.Boss
++            || (roll >= 0f && roll < (tier == MonsterTier.Elite ? EliteItemDropChance : NormalItemDropChance));
++
++        // A visible change to combat immediately, without a random defensive-only opening.
++        public static List<string> ChooseStarterOffers(IEnumerable<string> catalog, IEnumerable<string> owned, JobType job)
++        {
++            var available = new HashSet<string>(catalog ?? Array.Empty<string>(), StringComparer.OrdinalIgnoreCase);
++            available.ExceptWith(owned ?? Array.Empty<string>());
++            string[] preferred = job == JobType.Warrior
++                ? new[] { "muscle_spasm", "blood_drone", "electric_neural_network", "infected_host" }
++                : new[] { "double_core", "piercing_mucus", "explosive_blood_cell", "split_tissue" };
++            return RefreshOffers(preferred.Where(available.Contains), catalog, owned, null, 0);
++        }
++
++        private static readonly HashSet<string> survival = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
++        { "exoskeleton", "platelet_membrane", "recovery_factor", "reflective_skin", "bio_barrier",
++          "split_regeneration", "imperfect_regeneration", "blood_contract", "guardian_organ", "vital_cell", "vital_organ" };
++        private static readonly HashSet<string> utility = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
++        { "homing_cell", "hypertrophy_cell", "piercing_mucus", "pulse_bullet", "vascular_reflection",
++          "freezing_nerve", "overclock_nerve", "muscle_spasm", "gluttonous_organ", "tentacle_colony", "elastic_fiber" };
++
++        public static CampaignRewardRole Role(string id) => survival.Contains(id) ? CampaignRewardRole.Survival
++            : utility.Contains(id) ? CampaignRewardRole.Utility : CampaignRewardRole.Attack;
++
++        public static List<string> ChooseOffers(IEnumerable<string> catalog, IEnumerable<string> owned, string preferred, int seed)
++        {
++            var excluded = new HashSet<string>(owned ?? Array.Empty<string>(), StringComparer.OrdinalIgnoreCase);
++            var available = (catalog ?? Array.Empty<string>()).Where(id => !string.IsNullOrWhiteSpace(id)
++                    && (!excluded.Contains(id) || PlayerStatItemCatalog.IsRepeatable(id)))
++                .Distinct(StringComparer.OrdinalIgnoreCase).OrderBy(id => id, StringComparer.Ordinal).ToList();
++            var random = new Random(seed);
++            var result = new List<string>(3);
++            foreach (CampaignRewardRole role in Enum.GetValues(typeof(CampaignRewardRole)))
++            {
++                var pool = available.Where(id => Role(id) == role).ToList();
++                if (pool.Count == 0) continue;
++                string choice = pool.Find(id => string.Equals(id, preferred, StringComparison.OrdinalIgnoreCase)) ?? pool[random.Next(pool.Count)];
++                result.Add(choice);
++                available.Remove(choice);
++            }
++            while (result.Count < 3 && available.Count > 0)
++            {
++                int index = random.Next(available.Count);
++                result.Add(available[index]);
++                available.RemoveAt(index);
++            }
++            return result;
++        }
++
++        // Keep saved choices stable; replace choices acquired from another box in the meantime.
++        public static List<string> RefreshOffers(IEnumerable<string> previous, IEnumerable<string> catalog,
++            IEnumerable<string> owned, string preferred, int seed)
++        {
++            var excluded = new HashSet<string>(owned ?? Array.Empty<string>(), StringComparer.OrdinalIgnoreCase);
++            var available = new HashSet<string>((catalog ?? Array.Empty<string>()).Where(id => !string.IsNullOrWhiteSpace(id)
++                && (!excluded.Contains(id) || PlayerStatItemCatalog.IsRepeatable(id))), StringComparer.OrdinalIgnoreCase);
++            var result = (previous ?? Array.Empty<string>()).Where(available.Contains)
++                .Distinct(StringComparer.OrdinalIgnoreCase).Take(3).ToList();
++            if (result.Count == 3) return result;
++            foreach (string id in ChooseOffers(available, Array.Empty<string>(), preferred, seed))
++                if (!result.Contains(id, StringComparer.OrdinalIgnoreCase) && result.Count < 3) result.Add(id);
++            return result;
++        }
++
++        public static bool RecoveryDue(int normalKills, int alreadyCreated) => alreadyCreated < RecoveriesPerRegion
++            && normalKills >= (alreadyCreated + 1) * NormalKillsPerRecovery;
++
++        public static bool TryUseEncounter(ICollection<string> used, string key)
++        {
++            if (string.IsNullOrEmpty(key) || used.Contains(key)) return false;
++            used.Add(key);
++            return true;
++        }
++    }
++
++    [Serializable]
++    public sealed class WorldRewardSaveData
++    {
++        public string id;
++        public BiomeType biome;
++        public float x, y, z;
++        public bool recovery;
++        public bool collected;
++        public List<string> itemChoices = new List<string>();
++    }
++
++    [Serializable]
++    public sealed class RegionRecoverySaveData
++    {
++        public BiomeType biome;
++        public int normalKills;
++        public int dropsCreated;
++    }
++}
+diff --git a/Assets/_Project/Scripts/Core/Save/SaveService.WorldRewards.cs b/Assets/_Project/Scripts/Core/Save/SaveService.WorldRewards.cs
+new file mode 100644
+index 00000000..4bc4378b
+--- /dev/null
++++ b/Assets/_Project/Scripts/Core/Save/SaveService.WorldRewards.cs
+@@ -0,0 +1,68 @@
++using System;
++using System.Collections.Generic;
++using System.Linq;
++using UnityEngine;
++
++namespace Necrocis
++{
++    public static partial class SaveService
++    {
++        public static IReadOnlyList<WorldRewardSaveData> WorldRewards => HasActiveSession
++            ? (activeRun.world.rewards ??= new List<WorldRewardSaveData>()) : Array.Empty<WorldRewardSaveData>();
++
++        public static WorldRewardSaveData FindWorldReward(string id) => string.IsNullOrEmpty(id) ? null
++            : WorldRewards.FirstOrDefault(value => value.id == id);
++
++        public static WorldRewardSaveData RememberWorldReward(WorldRewardSaveData reward)
++        {
++            var existing = FindWorldReward(reward.id);
++            if (existing != null) return existing;
++            if (HasActiveSession)
++            {
++                activeRun.world.rewards.Add(reward);
++                SaveRewardProgress();
++            }
++            return reward;
++        }
++
++        // The caller grants the item/heal first, then saves inventory and consumption together.
++        public static void CompleteWorldReward(WorldRewardSaveData reward)
++        {
++            reward.collected = true;
++            BalanceMetrics?.Record(reward.recovery ? "recovery_pickup" : "reward_claim", reward.id);
++            SaveRewardProgress();
++        }
++
++        private static void SaveRewardProgress()
++        {
++            if (HasActiveSession && !TrySaveActiveRun(out string error))
++                Debug.LogWarning("[WorldReward] " + error);
++        }
++
++        public static bool TryUseBerserkEncounter(string key)
++        {
++            if (!HasActiveSession) return true;
++            activeRun.world.berserkEncounters ??= new List<string>();
++            if (!CampaignRewardRules.TryUseEncounter(activeRun.world.berserkEncounters, key)) return false;
++            SaveRewardProgress();
++            return true;
++        }
++
++        public static WorldRewardSaveData RegisterNormalKillForRecovery(BiomeType biome, Vector3 position)
++        {
++            if (!HasActiveSession || biome == BiomeType.None) return null;
++            activeRun.world.recoveryProgress ??= new List<RegionRecoverySaveData>();
++            var progress = activeRun.world.recoveryProgress.FirstOrDefault(value => value.biome == biome);
++            if (progress == null)
++            {
++                progress = new RegionRecoverySaveData { biome = biome };
++                activeRun.world.recoveryProgress.Add(progress);
++            }
++            progress.normalKills++;
++            if (!CampaignRewardRules.RecoveryDue(progress.normalKills, progress.dropsCreated)) return null;
++            string id = "region." + biome + ".recovery." + progress.dropsCreated++;
++            return RememberWorldReward(new WorldRewardSaveData
++            { id = id, biome = biome, recovery = true, x = position.x, y = position.y, z = position.z });
++        }
++    }
++}
+diff --git a/Assets/_Project/Scripts/Gameplay/Enemies/Core/Behaviors/EnemyCombat.cs b/Assets/_Project/Scripts/Gameplay/Enemies/Core/Behaviors/EnemyCombat.cs
+index 11020b6d..bea2a636 100644
+--- a/Assets/_Project/Scripts/Gameplay/Enemies/Core/Behaviors/EnemyCombat.cs
++++ b/Assets/_Project/Scripts/Gameplay/Enemies/Core/Behaviors/EnemyCombat.cs
+@@ -247,7 +247,9 @@ namespace Necrocis
+             ApplyIncomingDamage(damage, true);
+         }
+ 
+-        private void ApplyIncomingDamage(float damage, bool fromPlayer)
++        public void TakeCompanionDamage(float damage) => ApplyIncomingDamage(damage, true, false);
++
++        private void ApplyIncomingDamage(float damage, bool fromPlayer, bool allowHostSpawn = true)
+         {
+             if (IsDead) return;
+             if (stats == null)
+@@ -263,13 +265,30 @@ namespace Necrocis
+                 return;
+             }
+ 
++            float previousHealth = stats.CurrentHealth;
+             float appliedDamage = stats.ApplyDamage(finalDamage);
+             if (appliedDamage > 0f)
+             {
+                 if (fromPlayer)
+                 {
++                    PlayerController.Instance?.GetComponent<PlayerItemCombatEffects>()?.NotifyCombatInteraction();
+                     hitByPlayer = true;
+                     DamageTaken?.Invoke(this, appliedDamage);
++                    var metrics = SaveService.BalanceMetrics;
++                    if (metrics != null)
++                    {
++                        float effectiveDamage = Mathf.Max(0f, previousHealth - stats.CurrentHealth);
++                        metrics.enemyDamageDealt += effectiveDamage;
++                        var biome = BiomeManager.Active;
++                        if (biome != null && biome.BiomeType != BiomeType.None)
++                        {
++                            var row = metrics.Region(biome.BiomeType);
++                            if (IsBossEncounter) row.bossDamage += effectiveDamage;
++                            else if (IsElite) row.eliteDamage += effectiveDamage;
++                            else row.normalDamage += effectiveDamage;
++                        }
++                        if (FinalBossArena.Instance != null && IsBossEncounter) metrics.finalBossDamage += effectiveDamage;
++                    }
+                 }
+                 CombatVfx.PlayEnemyHit(this, appliedDamage, stats.IsDead);
+             }
+@@ -291,7 +310,7 @@ namespace Necrocis
+                 if (!suppressKillCredit && PlayerController.Instance != null)
+                 {
+                     PlayerItemCombatEffects itemEffects = PlayerController.Instance.GetComponent<PlayerItemCombatEffects>();
+-                    itemEffects?.NotifyEnemyDefeatedByPlayer(this);
++                    itemEffects?.NotifyEnemyDefeatedByPlayer(this, allowHostSpawn);
+                 }
+ 
+                 RaiseDefeated();
+@@ -307,13 +326,34 @@ namespace Necrocis
+         {
+             if (config == null || experienceGranted) return;
+             experienceGranted = true;
+-            if (SuppressExperienceReward || suppressKillCredit) return;
++            // Region rewards belong to the arena, including the two-body lung encounter.
++            if (SuppressExperienceReward || suppressKillCredit || IsBossEncounter) return;
+             float multiplier = DifficultyBalanceService
+                 .GetEnemyBalance(IsBossEncounter)
+                 .experienceReward;
+             if (Balance != null) LevelUpManager.AddResolvedEnemyKillExp(Balance.Current.Experience);
+             else LevelUpManager.AddEnemyKillExp(config.expReward, multiplier);
+ 
++            int experience = Balance != null ? Balance.Current.Experience : config.expReward;
++            var biome = BiomeManager.Active;
++            if (biome != null && experience > 0)
++            {
++                var itemSpawner = biome.GetComponent<WorldItemSpawner>();
++                if (itemSpawner == null) itemSpawner = biome.gameObject.AddComponent<WorldItemSpawner>();
++                itemSpawner.TrySpawnEnemyReward(this);
++            }
++            if (biome != null && experience > 0)
++            {
++                var row = SaveService.BalanceMetrics?.Region(biome.BiomeType);
++                if (row != null)
++                {
++                    if (IsElite) row.eliteKills++; else row.normalKills++;
++                    row.experience += experience;
++                }
++                if (!IsElite)
++                    WorldRecoveryPickup.Spawn(SaveService.RegisterNormalKillForRecovery(biome.BiomeType, transform.position));
++            }
++
+             // 엘리트 스포너에 킬 알림
+             if (EliteSpawner.Instance != null && !IsElite && !IsBossEncounter)
+             {
+diff --git a/Assets/_Project/Scripts/Gameplay/Items/WorldItemSpawner.Rewards.cs b/Assets/_Project/Scripts/Gameplay/Items/WorldItemSpawner.Rewards.cs
+new file mode 100644
+index 00000000..352037eb
+--- /dev/null
++++ b/Assets/_Project/Scripts/Gameplay/Items/WorldItemSpawner.Rewards.cs
+@@ -0,0 +1,127 @@
++using System.Collections.Generic;
++using System.Linq;
++using UnityEngine;
++
++namespace Necrocis
++{
++    public partial class WorldItemSpawner
++    {
++        private readonly HashSet<string> activeRewardIds = new HashSet<string>();
++        private bool starterRewardHandled;
++
++        private void Update()
++        {
++            if (!spawned || starterRewardHandled || SaveService.IsRestorePending) return;
++            const string rewardId = "campaign.starter-mutation";
++            if (SaveService.FindWorldReward(rewardId) != null)
++            {
++                starterRewardHandled = true;
++                return;
++            }
++            var player = PlayerController.Instance;
++            var inventory = PlayerItemManager.Instance;
++            var biome = BiomeManager.Active;
++            var job = LevelUpManager.GetCurrentJob();
++            if (player == null || inventory == null || biome == null || biome.gameObject != gameObject
++                || biome.BiomeType == BiomeType.None || job == JobType.None) return;
++            // Use the player's reachable entry tile, never a random point across a wall.
++            var grid = biome.WorldToGrid(player.transform.position);
++            if (!biome.IsValidPosition(grid.x, grid.y) || !biome.IsWalkable(grid.x, grid.y)) return;
++            var offers = CampaignRewardRules.ChooseStarterOffers(
++                inventory.ItemEntries.Where(item => item != null).Select(item => item.ItemId),
++                inventory.AcquiredItems.Select(item => item.ItemId), job);
++            if (offers.Count == 0) { starterRewardHandled = true; return; }
++            var position = biome.GridToWorld(grid.x, grid.y);
++            position.y = biome.GetGroundHeight(grid.x, grid.y) + itemGroundOffset;
++            var reward = SaveService.RememberWorldReward(new WorldRewardSaveData
++            {
++                id = rewardId, biome = biome.BiomeType,
++                x = position.x, y = position.y, z = position.z, itemChoices = offers
++            });
++            starterRewardHandled = SpawnStoredReward(reward);
++        }
++
++        private WorldRewardSaveData PrepareReward(string id, PlayerItemManager.PlayerItemEntry preferred, Vector3 position)
++        {
++            var saved = SaveService.FindWorldReward(id);
++            if (saved != null) return saved;
++            var inventory = PlayerItemManager.Instance;
++            var offers = CampaignRewardRules.ChooseOffers(inventory.ItemEntries.Where(item => item != null).Select(item => item.ItemId),
++                inventory.AcquiredItems.Select(item => item.ItemId), preferred?.ItemId, Random.Range(1, int.MaxValue));
++            return SaveService.RememberWorldReward(new WorldRewardSaveData
++            {
++                id = id, biome = BiomeManager.Active != null ? BiomeManager.Active.BiomeType : BiomeType.None,
++                x = position.x, y = position.y, z = position.z, itemChoices = offers
++            });
++        }
++
++        public bool TrySpawnEnemyReward(EnemyController enemy)
++        {
++            if (enemy == null || enemy.IsBossEncounter || enemy.SuppressExperienceReward) return false;
++            var tier = enemy.IsElite ? MonsterTier.Elite : MonsterTier.Normal;
++            if (!CampaignRewardRules.ShouldDropItem(tier, Random.value)) return false;
++            return TrySpawnChoiceRewardAt("drop." + System.Guid.NewGuid().ToString("N"), enemy.transform.position);
++        }
++
++        private bool TrySpawnChoiceRewardAt(string id, Vector3 position, PlayerItemManager.PlayerItemEntry preferred = null,
++            bool snapToGround = true, float searchRadius = 4f)
++        {
++            var biome = BiomeManager.Active;
++            var inventory = PlayerItemManager.Instance;
++            if (inventory == null) return false;
++            var existing = SaveService.FindWorldReward(id);
++            if (existing != null) return SpawnStoredReward(existing);
++            Vector3 spawnPosition;
++            if (biome == null || !snapToGround) spawnPosition = position + Vector3.up * itemGroundOffset;
++            else if (!TryFindNearestWalkableSpawnPosition(biome, position, searchRadius, out spawnPosition))
++            {
++                // Boss arenas may use a separate floor. Keep the guaranteed reward reachable.
++                spawnPosition = PlayerController.Instance != null ? PlayerController.Instance.transform.position : position;
++                spawnPosition.y += itemGroundOffset;
++            }
++            return SpawnStoredReward(PrepareReward(id, preferred, spawnPosition));
++        }
++
++        private bool SpawnStoredReward(WorldRewardSaveData reward)
++        {
++            if (reward == null || reward.collected || activeRewardIds.Contains(reward.id)) return true;
++            var inventory = PlayerItemManager.Instance;
++            if (inventory == null) return false;
++            PlayerItemManager.PlayerItemEntry entry = null;
++            foreach (string id in reward.itemChoices ?? new List<string>())
++                if (inventory.TryGetItemEntry(id, out entry)) break;
++            if (entry == null)
++            {
++                reward.itemChoices = CampaignRewardRules.ChooseOffers(inventory.ItemEntries.Where(item => item != null).Select(item => item.ItemId),
++                    inventory.AcquiredItems.Select(item => item.ItemId), null, Random.Range(1, int.MaxValue));
++                if (reward.itemChoices.Count == 0 || !inventory.TryGetItemEntry(reward.itemChoices[0], out entry)) return false;
++                if (SaveService.HasActiveSession) SaveService.TrySaveActiveRun(out _);
++            }
++            var pickup = SpawnItemObject(entry, new Vector3(reward.x, reward.y, reward.z));
++            pickup.BindReward(reward);
++            activeRewardIds.Add(reward.id);
++            return true;
++        }
++
++        private void RestorePendingRewards(BiomeType biome)
++        {
++            foreach (var reward in SaveService.WorldRewards)
++            {
++                if (reward.biome != biome || reward.collected) continue;
++                if (reward.recovery) WorldRecoveryPickup.Spawn(reward);
++                else SpawnStoredReward(reward);
++            }
++            if (SaveService.HasActiveSession && SaveService.IsBossDefeated(biome)
++                && SaveService.FindWorldReward("region." + biome + ".boss") == null && PlayerController.Instance != null)
++                TrySpawnBossRewardAt(PlayerController.Instance.transform.position);
++        }
++
++        public bool TrySpawnBossRewardAt(Vector3 position)
++        {
++            var biome = BiomeManager.Active;
++            if (biome == null) return false;
++            string id = "region." + biome.BiomeType + ".boss";
++            return TrySpawnChoiceRewardAt(id, position);
++        }
++    }
++}
+diff --git a/Assets/_Project/Scripts/Gameplay/Items/WorldItemSpawner.cs b/Assets/_Project/Scripts/Gameplay/Items/WorldItemSpawner.cs
+index 0a051614..f877d708 100644
+--- a/Assets/_Project/Scripts/Gameplay/Items/WorldItemSpawner.cs
++++ b/Assets/_Project/Scripts/Gameplay/Items/WorldItemSpawner.cs
+@@ -4,24 +4,14 @@ using UnityEngine;
+ namespace Necrocis
+ {
+     [DisallowMultipleComponent]
+-    public class WorldItemSpawner : MonoBehaviour
++    public partial class WorldItemSpawner : MonoBehaviour
+     {
+         private const string ItemBoxSpriteConfigResourcePath = "WorldItemBoxSpriteConfig";
+ 
+         [Header("Biome Scope")]
+         [SerializeField] private bool spawnOnlyInIntestine = false;
+ 
+-        [Header("Spawn")]
+-        [SerializeField, Min(1)] private int spawnCount = 3;
+-        [SerializeField, Min(1)] private int maxPositionAttemptsPerItem = 220;
+-        [SerializeField, Min(0)] private int edgePadding = 10;
+-        [SerializeField, Min(0f)] private float minDistanceBetweenItems = 14f;
+-        [SerializeField, Min(0f)] private float minDistanceFromPlayer = 10f;
+-        [SerializeField] private bool enforceWideDistribution = true;
+-        [SerializeField, Min(8)] private int spreadSampleCount = 280;
+         [SerializeField] private float itemGroundOffset = 0.15f;
+-        [SerializeField, Min(1)] private int intestineSpreadGenerationTries = 14;
+-        [SerializeField, Min(16)] private int intestineSpreadSampleCount = 1400;
+ 
+         [Header("Visual")]
+         [SerializeField] private Sprite fallbackWorldItemSprite;
+@@ -36,7 +26,6 @@ namespace Necrocis
+         [SerializeField] private bool autoSpawnOnStart = true;
+ 
+         private bool spawned;
+-        private readonly List<Vector3> spawnedPositions = new List<Vector3>();
+         private WorldItemBoxSpriteConfig itemBoxSpriteConfig;
+ 
+         private void Start()
+@@ -47,28 +36,6 @@ namespace Necrocis
+             }
+         }
+ 
+-        private void OnValidate()
+-        {
+-            if (!enforceWideDistribution)
+-            {
+-                return;
+-            }
+-
+-            maxPositionAttemptsPerItem = Mathf.Max(maxPositionAttemptsPerItem, 220);
+-            edgePadding = Mathf.Max(edgePadding, 10);
+-            minDistanceBetweenItems = Mathf.Max(minDistanceBetweenItems, 14f);
+-            minDistanceFromPlayer = Mathf.Max(minDistanceFromPlayer, 10f);
+-            spreadSampleCount = Mathf.Max(spreadSampleCount, 280);
+-
+-            if (spawnOnlyInIntestine)
+-            {
+-                minDistanceBetweenItems = Mathf.Max(minDistanceBetweenItems, 110f);
+-                minDistanceFromPlayer = Mathf.Max(minDistanceFromPlayer, 24f);
+-                intestineSpreadGenerationTries = Mathf.Max(intestineSpreadGenerationTries, 14);
+-                intestineSpreadSampleCount = Mathf.Max(intestineSpreadSampleCount, 1400);
+-            }
+-        }
+-
+         public void SpawnItemsNow()
+         {
+             if (spawned)
+@@ -105,216 +72,26 @@ namespace Necrocis
+                 return;
+             }
+ 
+-            if (spawnOnlyInIntestine && biome.BiomeType == BiomeType.Intestine)
+-            {
+-                minDistanceBetweenItems = Mathf.Max(minDistanceBetweenItems, 110f);
+-                minDistanceFromPlayer = Mathf.Max(minDistanceFromPlayer, 24f);
+-                edgePadding = Mathf.Max(edgePadding, 10);
+-                maxPositionAttemptsPerItem = Mathf.Max(maxPositionAttemptsPerItem, 220);
+-                intestineSpreadGenerationTries = Mathf.Max(intestineSpreadGenerationTries, 14);
+-                intestineSpreadSampleCount = Mathf.Max(intestineSpreadSampleCount, 1400);
+-            }
+-
+-            Shuffle(candidates);
+-            float spawnMultiplier = DifficultyBalanceService.ActiveProfile?.items?.worldSpawnCount ?? 1f;
+-            int configuredSpawnCount = Mathf.Max(
+-                0,
+-                Mathf.RoundToInt(spawnCount * Mathf.Max(0f, spawnMultiplier)));
+-            int targetCount = Mathf.Min(configuredSpawnCount, candidates.Count);
+-            Transform playerTransform = PlayerController.Instance != null ? PlayerController.Instance.transform : null;
+-
+-            List<Vector3> positions = null;
+-            if (biome.BiomeType == BiomeType.Intestine)
+-            {
+-                positions = GenerateIntestineUltraSpreadPositions(biome, playerTransform, targetCount);
+-            }
+-            else if (enforceWideDistribution)
+-            {
+-                positions = GenerateSpreadPositions(biome, playerTransform, targetCount);
+-            }
+-
+-            int actualSpawnCount = positions != null ? Mathf.Min(positions.Count, targetCount) : targetCount;
+-            for (int i = 0; i < actualSpawnCount; i++)
+-            {
+-                PlayerItemManager.PlayerItemEntry entry = candidates[i];
+-                Vector3 spawnPosition;
+-
+-                if (positions != null)
+-                {
+-                    spawnPosition = positions[i];
+-                }
+-                else if (!TryFindSpawnPosition(biome, playerTransform, out spawnPosition))
+-                {
+-                    continue;
+-                }
+-
+-                SpawnItemObject(entry, spawnPosition);
+-                spawnedPositions.Add(spawnPosition);
+-            }
+-
++            // Random map caches have been replaced by enemy drops. Restore only
++            // rewards already saved, including unopened caches from older runs.
+             spawned = true;
++            RestorePendingRewards(biome.BiomeType);
+         }
+ 
+         public bool TrySpawnSingleRandomItemNear(Vector3 centerWorldPosition, float radius = 2f)
+-        {
+-            PlayerItemManager itemManager = PlayerItemManager.Instance;
+-            if (itemManager == null)
+-            {
+-                return false;
+-            }
+-
+-            if (itemManager.ItemEntries == null || itemManager.ItemEntries.Count == 0)
+-            {
+-                itemManager.PopulateBasicProjectileTemplateItems();
+-            }
+-
+-            List<PlayerItemManager.PlayerItemEntry> candidates = BuildCandidates(itemManager.ItemEntries);
+-            if (candidates.Count == 0)
+-            {
+-                return false;
+-            }
+-
+-            BiomeManager biome = BiomeManager.Active;
+-            if (biome == null)
+-            {
+-                return false;
+-            }
+-
+-            if (spawnOnlyInIntestine && biome.BiomeType != BiomeType.Intestine)
+-            {
+-                return false;
+-            }
+-
+-            Shuffle(candidates);
+-            float safeRadius = Mathf.Max(0.5f, radius);
+-
+-            for (int i = 0; i < maxPositionAttemptsPerItem; i++)
+-            {
+-                Vector2 offset = Random.insideUnitCircle * safeRadius;
+-                Vector3 candidateWorld = new Vector3(centerWorldPosition.x + offset.x, centerWorldPosition.y, centerWorldPosition.z + offset.y);
+-                Vector2Int grid = biome.WorldToGrid(candidateWorld);
+-                if (!biome.IsValidPosition(grid.x, grid.y) || !biome.IsWalkable(grid.x, grid.y))
+-                {
+-                    continue;
+-                }
+-
+-                Vector3 spawnPos = biome.GridToWorld(grid.x, grid.y);
+-                spawnPos.y = biome.GetGroundHeight(grid.x, grid.y) + itemGroundOffset;
+-
+-                if (IsTooCloseToExisting(spawnPos))
+-                {
+-                    continue;
+-                }
+-
+-                PlayerItemManager.PlayerItemEntry selected = candidates[Random.Range(0, candidates.Count)];
+-                SpawnItemObject(selected, spawnPos);
+-                spawnedPositions.Add(spawnPos);
+-                return true;
+-            }
+-
+-            return false;
+-        }
++            => TrySpawnChoiceRewardAt("drop." + System.Guid.NewGuid().ToString("N"), centerWorldPosition, searchRadius: radius);
+ 
+         public bool TrySpawnSingleRandomItemAt(Vector3 worldPosition)
+-        {
+-            PlayerItemManager itemManager = PlayerItemManager.Instance;
+-            if (itemManager == null)
+-            {
+-                return false;
+-            }
+-
+-            if (itemManager.ItemEntries == null || itemManager.ItemEntries.Count == 0)
+-            {
+-                itemManager.PopulateBasicProjectileTemplateItems();
+-            }
+-
+-            List<PlayerItemManager.PlayerItemEntry> candidates = BuildCandidates(itemManager.ItemEntries);
+-            if (candidates.Count == 0)
+-            {
+-                return false;
+-            }
+-
+-            BiomeManager biome = BiomeManager.Active;
+-            if (biome == null)
+-            {
+-                return false;
+-            }
+-
+-            if (spawnOnlyInIntestine && biome.BiomeType != BiomeType.Intestine)
+-            {
+-                return false;
+-            }
++            => TrySpawnChoiceRewardAt("drop." + System.Guid.NewGuid().ToString("N"), worldPosition);
+ 
+-            Vector2Int grid = biome.WorldToGrid(worldPosition);
+-            if (!biome.IsValidPosition(grid.x, grid.y) || !biome.IsWalkable(grid.x, grid.y))
+-            {
+-                return TrySpawnSingleRandomItemNear(worldPosition, 2.5f);
+-            }
+-
+-            Vector3 spawnPos = biome.GridToWorld(grid.x, grid.y);
+-            spawnPos.y = biome.GetGroundHeight(grid.x, grid.y) + itemGroundOffset;
+-
+-            PlayerItemManager.PlayerItemEntry selected = candidates[Random.Range(0, candidates.Count)];
+-            SpawnItemObject(selected, spawnPos);
+-            spawnedPositions.Add(spawnPos);
+-            return true;
+-        }
+-
+-        public bool TrySpawnItemAt(
+-            string itemId,
+-            Vector3 worldPosition,
+-            bool snapToWalkableGround = true,
+-            bool ignoreBiomeScope = false)
++        public bool TrySpawnItemAt(string itemId, Vector3 worldPosition,
++            bool snapToWalkableGround = true, bool ignoreBiomeScope = false)
+         {
+-            if (string.IsNullOrWhiteSpace(itemId))
+-            {
+-                return false;
+-            }
+-
+-            PlayerItemManager itemManager = PlayerItemManager.Instance;
+-            if (itemManager == null)
+-            {
+-                return false;
+-            }
+-
+-            if (itemManager.ItemEntries == null || itemManager.ItemEntries.Count == 0)
+-            {
+-                itemManager.PopulateBasicProjectileTemplateItems();
+-            }
+-
+-            if (!itemManager.TryGetItemEntry(itemId, out PlayerItemManager.PlayerItemEntry entry) || entry == null)
+-            {
+-                return false;
+-            }
+-
+-            BiomeManager biome = BiomeManager.Active;
+-            if (!ignoreBiomeScope && spawnOnlyInIntestine && (biome == null || biome.BiomeType != BiomeType.Intestine))
+-            {
+-                return false;
+-            }
+-
+-            Vector3 spawnPos = worldPosition;
+-            if (snapToWalkableGround && biome != null)
+-            {
+-                Vector2Int grid = biome.WorldToGrid(worldPosition);
+-                if (biome.IsValidPosition(grid.x, grid.y) && biome.IsWalkable(grid.x, grid.y))
+-                {
+-                    spawnPos = biome.GridToWorld(grid.x, grid.y);
+-                    spawnPos.y = biome.GetGroundHeight(grid.x, grid.y) + itemGroundOffset;
+-                }
+-                else if (!TryFindNearestWalkableSpawnPosition(biome, worldPosition, 2.5f, out spawnPos))
+-                {
+-                    return false;
+-                }
+-            }
+-            else
+-            {
+-                spawnPos.y += itemGroundOffset;
+-            }
+-
+-            SpawnItemObject(entry, spawnPos);
+-            spawnedPositions.Add(spawnPos);
+-            return true;
++            var inventory = PlayerItemManager.Instance;
++            if (inventory == null || !inventory.TryGetItemEntry(itemId, out var preferred)) return false;
++            var biome = BiomeManager.Active;
++            if (!ignoreBiomeScope && spawnOnlyInIntestine && (biome == null || biome.BiomeType != BiomeType.Intestine)) return false;
++            return TrySpawnChoiceRewardAt("item." + System.Guid.NewGuid().ToString("N"), worldPosition, preferred, snapToWalkableGround);
+         }
+ 
+         public void SetAutoSpawnOnStart(bool enabled)
+@@ -344,243 +121,29 @@ namespace Necrocis
+             return result;
+         }
+ 
+-        private bool TryFindSpawnPosition(BiomeManager biome, Transform playerTransform, out Vector3 spawnPosition)
+-        {
+-            int minX = Mathf.Clamp(edgePadding, 0, Mathf.Max(0, biome.MapWidth - 1));
+-            int minY = Mathf.Clamp(edgePadding, 0, Mathf.Max(0, biome.MapHeight - 1));
+-            int maxX = Mathf.Clamp(biome.MapWidth - edgePadding, 1, biome.MapWidth);
+-            int maxY = Mathf.Clamp(biome.MapHeight - edgePadding, 1, biome.MapHeight);
+-
+-            for (int i = 0; i < maxPositionAttemptsPerItem; i++)
+-            {
+-                int x = Random.Range(minX, maxX);
+-                int y = Random.Range(minY, maxY);
+-                if (!biome.IsValidPosition(x, y) || !biome.IsWalkable(x, y))
+-                {
+-                    continue;
+-                }
+-
+-                spawnPosition = biome.GridToWorld(x, y);
+-                spawnPosition.y = biome.GetGroundHeight(x, y) + itemGroundOffset;
+-
+-                if (playerTransform != null && Vector3.Distance(playerTransform.position, spawnPosition) < minDistanceFromPlayer)
+-                {
+-                    continue;
+-                }
+-
+-                if (!IsTooCloseToExisting(spawnPosition))
+-                {
+-                    return true;
+-                }
+-            }
+-
+-            spawnPosition = default;
+-            return false;
+-        }
+-
+         private bool TryFindNearestWalkableSpawnPosition(
+-            BiomeManager biome,
+-            Vector3 centerWorldPosition,
+-            float radius,
+-            out Vector3 spawnPosition)
+-        {
+-            float safeRadius = Mathf.Max(0.5f, radius);
+-            for (int i = 0; i < maxPositionAttemptsPerItem; i++)
+-            {
+-                Vector2 offset = Random.insideUnitCircle * safeRadius;
+-                Vector3 candidateWorld = new Vector3(
+-                    centerWorldPosition.x + offset.x,
+-                    centerWorldPosition.y,
+-                    centerWorldPosition.z + offset.y);
+-
+-                Vector2Int grid = biome.WorldToGrid(candidateWorld);
+-                if (!biome.IsValidPosition(grid.x, grid.y) || !biome.IsWalkable(grid.x, grid.y))
+-                {
+-                    continue;
+-                }
+-
+-                spawnPosition = biome.GridToWorld(grid.x, grid.y);
+-                spawnPosition.y = biome.GetGroundHeight(grid.x, grid.y) + itemGroundOffset;
+-                return true;
+-            }
+-
+-            spawnPosition = default;
+-            return false;
+-        }
+-
+-        private bool IsTooCloseToExisting(Vector3 position)
++            BiomeManager biome, Vector3 centerWorldPosition, float radius, out Vector3 spawnPosition)
+         {
+-            float minDistanceSqr = minDistanceBetweenItems * minDistanceBetweenItems;
+-            for (int i = 0; i < spawnedPositions.Count; i++)
++            Vector2Int origin = biome.WorldToGrid(centerWorldPosition);
++            int searchRadius = Mathf.Max(1, Mathf.CeilToInt(radius));
++            for (int ring = 0; ring <= searchRadius; ring++)
+             {
+-                if ((spawnedPositions[i] - position).sqrMagnitude < minDistanceSqr)
++                for (int y = -ring; y <= ring; y++)
++                for (int x = -ring; x <= ring; x++)
+                 {
++                    if (ring > 0 && Mathf.Abs(x) != ring && Mathf.Abs(y) != ring) continue;
++                    int gx = origin.x + x, gy = origin.y + y;
++                    if (!biome.IsValidPosition(gx, gy) || !biome.IsWalkable(gx, gy)) continue;
++                    spawnPosition = biome.GridToWorld(gx, gy);
++                    spawnPosition.y = biome.GetGroundHeight(gx, gy) + itemGroundOffset;
+                     return true;
+                 }
+             }
+-
++            spawnPosition = default;
+             return false;
+         }
+ 
+-        private List<Vector3> GenerateSpreadPositions(BiomeManager biome, Transform playerTransform, int targetCount)
+-        {
+-            List<Vector3> candidates = BuildCandidatePositions(biome, playerTransform, Mathf.Max(spreadSampleCount, targetCount * 24));
+-            return BuildUltraSpreadSet(candidates, targetCount);
+-        }
+-
+-        private List<Vector3> BuildCandidatePositions(BiomeManager biome, Transform playerTransform, int sampleCount)
+-        {
+-            List<Vector3> result = new List<Vector3>();
+-            int minX = Mathf.Clamp(edgePadding, 0, Mathf.Max(0, biome.MapWidth - 1));
+-            int minY = Mathf.Clamp(edgePadding, 0, Mathf.Max(0, biome.MapHeight - 1));
+-            int maxX = Mathf.Clamp(biome.MapWidth - edgePadding, 1, biome.MapWidth);
+-            int maxY = Mathf.Clamp(biome.MapHeight - edgePadding, 1, biome.MapHeight);
+-
+-            for (int i = 0; i < sampleCount; i++)
+-            {
+-                int x = Random.Range(minX, maxX);
+-                int y = Random.Range(minY, maxY);
+-                if (!biome.IsValidPosition(x, y) || !biome.IsWalkable(x, y))
+-                {
+-                    continue;
+-                }
+-
+-                Vector3 pos = biome.GridToWorld(x, y);
+-                pos.y = biome.GetGroundHeight(x, y) + itemGroundOffset;
+-                if (playerTransform != null && Vector3.Distance(playerTransform.position, pos) < minDistanceFromPlayer)
+-                {
+-                    continue;
+-                }
+-
+-                result.Add(pos);
+-            }
+-
+-            return result;
+-        }
+-
+-        private static float GetNearestDistance(Vector3 position, List<Vector3> references)
+-        {
+-            float nearestDistanceSqr = float.MaxValue;
+-            for (int i = 0; i < references.Count; i++)
+-            {
+-                float distSqr = (references[i] - position).sqrMagnitude;
+-                if (distSqr < nearestDistanceSqr)
+-                {
+-                    nearestDistanceSqr = distSqr;
+-                }
+-            }
+-
+-            return Mathf.Sqrt(nearestDistanceSqr);
+-        }
+-
+-        private List<Vector3> GenerateIntestineUltraSpreadPositions(BiomeManager biome, Transform playerTransform, int targetCount)
+-        {
+-            List<Vector3> best = new List<Vector3>();
+-            if (targetCount <= 0 || biome == null)
+-            {
+-                return best;
+-            }
+-
+-            float requiredDistance = Mathf.Max(minDistanceBetweenItems, Mathf.Min(biome.MapWidth, biome.MapHeight) * 0.34f);
+-            float bestMinDistance = float.NegativeInfinity;
+-
+-            for (int attempt = 0; attempt < intestineSpreadGenerationTries; attempt++)
+-            {
+-                List<Vector3> candidates = BuildCandidatePositions(
+-                    biome,
+-                    playerTransform,
+-                    Mathf.Max(intestineSpreadSampleCount, targetCount * 120));
+-
+-                if (candidates.Count < targetCount)
+-                {
+-                    continue;
+-                }
+-
+-                List<Vector3> current = BuildUltraSpreadSet(candidates, targetCount);
+-                if (current.Count < targetCount)
+-                {
+-                    continue;
+-                }
+-
+-                float minDistance = GetMinimumPairwiseDistance(current);
+-                if (minDistance > bestMinDistance)
+-                {
+-                    bestMinDistance = minDistance;
+-                    best = current;
+-                }
+-
+-                if (minDistance >= requiredDistance)
+-                {
+-                    return current;
+-                }
+-            }
+-
+-            return best;
+-        }
+-
+-        private List<Vector3> BuildUltraSpreadSet(List<Vector3> candidates, int targetCount)
+-        {
+-            List<Vector3> selected = new List<Vector3>();
+-            if (candidates == null || candidates.Count == 0 || targetCount <= 0)
+-            {
+-                return selected;
+-            }
+-
+-            int firstIndex = Random.Range(0, candidates.Count);
+-            selected.Add(candidates[firstIndex]);
+-            candidates.RemoveAt(firstIndex);
+-
+-            while (selected.Count < targetCount && candidates.Count > 0)
+-            {
+-                int bestIndex = -1;
+-                float bestNearest = float.NegativeInfinity;
+-
+-                for (int i = 0; i < candidates.Count; i++)
+-                {
+-                    float nearest = GetNearestDistance(candidates[i], selected);
+-                    if (nearest > bestNearest)
+-                    {
+-                        bestNearest = nearest;
+-                        bestIndex = i;
+-                    }
+-                }
+-
+-                if (bestIndex < 0)
+-                {
+-                    break;
+-                }
+-
+-                selected.Add(candidates[bestIndex]);
+-                candidates.RemoveAt(bestIndex);
+-            }
+-
+-            return selected;
+-        }
+-
+-        private static float GetMinimumPairwiseDistance(List<Vector3> points)
+-        {
+-            if (points == null || points.Count < 2)
+-            {
+-                return 0f;
+-            }
+-
+-            float minDistanceSqr = float.MaxValue;
+-            for (int i = 0; i < points.Count - 1; i++)
+-            {
+-                for (int j = i + 1; j < points.Count; j++)
+-                {
+-                    float distSqr = (points[i] - points[j]).sqrMagnitude;
+-                    if (distSqr < minDistanceSqr)
+-                    {
+-                        minDistanceSqr = distSqr;
+-                    }
+-                }
+-            }
+-
+-            return Mathf.Sqrt(minDistanceSqr);
+-        }
+-
+-        private void SpawnItemObject(PlayerItemManager.PlayerItemEntry entry, Vector3 worldPosition)
++        private WorldItemBoxPickup SpawnItemObject(PlayerItemManager.PlayerItemEntry entry, Vector3 worldPosition)
+         {
+             Sprite itemSprite = entry.Icon != null ? entry.Icon : fallbackWorldItemSprite;
+             Sprite closedSprite = ResolveItemBoxClosedSprite();
+@@ -628,6 +191,7 @@ namespace Necrocis
+ 
+             WorldItemBoxPickup pickup = itemObject.AddComponent<WorldItemBoxPickup>();
+             pickup.Initialize(entry.ItemId, entry.DisplayName, closedSprite, openSprite, itemSprite, sortingOrder);
++            return pickup;
+         }
+ 
+         private float ResolveItemBoxScale(Sprite sprite)
+@@ -701,15 +265,5 @@ namespace Necrocis
+             return itemBoxSpriteConfig;
+         }
+ 
+-        private static void Shuffle<T>(List<T> list)
+-        {
+-            for (int i = list.Count - 1; i > 0; i--)
+-            {
+-                int randomIndex = Random.Range(0, i + 1);
+-                T temp = list[i];
+-                list[i] = list[randomIndex];
+-                list[randomIndex] = temp;
+-            }
+-        }
+     }
+ }
+diff --git a/Assets/_Project/Scripts/Gameplay/Items/WorldRecoveryPickup.cs b/Assets/_Project/Scripts/Gameplay/Items/WorldRecoveryPickup.cs
+new file mode 100644
+index 00000000..e08a8105
+--- /dev/null
++++ b/Assets/_Project/Scripts/Gameplay/Items/WorldRecoveryPickup.cs
+@@ -0,0 +1,69 @@
++using System.Collections.Generic;
++using UnityEngine;
++
++namespace Necrocis
++{
++    public sealed class WorldRecoveryPickup : MonoBehaviour
++    {
++        private static readonly HashSet<WorldRewardSaveData> active = new HashSet<WorldRewardSaveData>();
++        private WorldRewardSaveData reward;
++
++        public static void Spawn(WorldRewardSaveData state)
++        {
++            if (state == null || state.collected || active.Contains(state)) return;
++            var biome = BiomeManager.Active;
++            if (biome == null || biome.BiomeType != state.biome) return;
++            Vector2Int grid = biome.WorldToGrid(new Vector3(state.x, state.y, state.z));
++            bool valid = biome.IsValidPosition(grid.x, grid.y) && biome.IsWalkable(grid.x, grid.y);
++            if (!valid)
++            {
++                for (int radius = 1; radius <= 4 && !valid; radius++)
++                    for (int x = -radius; x <= radius && !valid; x++)
++                        for (int y = -radius; y <= radius && !valid; y++)
++                        {
++                            var candidate = new Vector2Int(grid.x + x, grid.y + y);
++                            if (!biome.IsValidPosition(candidate.x, candidate.y) || !biome.IsWalkable(candidate.x, candidate.y)) continue;
++                            Vector3 position = biome.GridToWorld(candidate.x, candidate.y);
++                            state.x = position.x; state.z = position.z;
++                            grid = candidate;
++                            valid = true;
++                        }
++            }
++            if (!valid) return;
++            var go = new GameObject("Recovery_" + state.id);
++            go.transform.SetParent(biome.transform, true);
++            go.transform.position = new Vector3(state.x, biome.GetGroundHeight(grid.x, grid.y), state.z);
++            var pickup = go.AddComponent<WorldRecoveryPickup>();
++            pickup.reward = state;
++            active.Add(state);
++            var trigger = go.AddComponent<SphereCollider>();
++            trigger.isTrigger = true;
++            trigger.radius = .8f;
++            trigger.center = Vector3.up * .55f;
++            var visual = new GameObject("Heart");
++            visual.transform.SetParent(go.transform, false);
++            visual.transform.localPosition = Vector3.up * .65f;
++            var renderer = visual.AddComponent<SpriteRenderer>();
++            var hud = FindFirstObjectByType<PlayerHeartUI>();
++            renderer.sprite = hud != null && hud.FullHeartSprite != null ? hud.FullHeartSprite : TextureSpriteCache.GetCircleSprite();
++            renderer.color = hud != null && hud.FullHeartSprite != null ? Color.white : new Color(1f, .15f, .25f);
++            renderer.sortingOrder = 1000;
++            visual.transform.localScale = Vector3.one * TextureSpriteCache.GetUniformScaleForWorldSize(renderer.sprite, .9f);
++            visual.AddComponent<Billboard>().SetUpdateMode(Billboard.UpdateMode.Once);
++        }
++
++        private void OnTriggerStay(Collider other)
++        {
++            var player = other.GetComponentInParent<PlayerController>();
++            var stats = player != null ? player.Stats : null;
++            if (reward == null || reward.collected || stats == null || stats.IsDead
++                || (stats.CurrentHealth >= stats.MaxHealth && stats.RuntimeStats.DamageRemainder <= 0f)) return;
++            stats.Heal(CampaignRewardRules.RecoveryHealth);
++            SaveService.CompleteWorldReward(reward);
++            AudioManager.Instance?.PlaySFX("ItemPickup");
++            Destroy(gameObject);
++        }
++
++        private void OnDestroy() { if (reward != null) active.Remove(reward); }
++    }
++}

@@ -1,0 +1,87 @@
+https://github.com/Yhs-0914/Necrocis/pull/6
+merge 5f73e86
+base parent 509fd17ed0470032563ba9b3edc77b17afc67c57
+feature parent db2291c7fa9e64734fa72f12ea7cd3cf1a517068
+
+Incoming non-merge commits
+e36f4167 2026-08-23 HOON3771 Balance,spawner, Player Skill updates
+b99e46f3 2026-08-14 HOON3771 FinalBossMap
+0abdcd62 2026-08-13 HOON3771 ExpBar,Item_Inventory_UI,Balance
+
+Merge vs base parent files
+A	Assets/_Project/Art/Concepts.meta
+A	Assets/_Project/Art/Concepts/FinalBoss.meta
+A	Assets/_Project/Art/Concepts/FinalBoss/CerebrumBossArena_Concept_v1.png
+A	Assets/_Project/Art/Concepts/FinalBoss/CerebrumBossArena_Concept_v1.png.meta
+A	Assets/_Project/Art/Concepts/FinalBoss/CerebrumBossArena_Concept_v1_prompt.md
+A	Assets/_Project/Art/Concepts/FinalBoss/CerebrumBossArena_Concept_v1_prompt.md.meta
+A	Assets/_Project/Art/Concepts/FinalBoss/CerebrumBossArena_DyingMemory_v2.png
+A	Assets/_Project/Art/Concepts/FinalBoss/CerebrumBossArena_DyingMemory_v2.png.meta
+A	Assets/_Project/Art/Concepts/FinalBoss/CerebrumBossArena_DyingMemory_v2_prompt.md
+A	Assets/_Project/Art/Concepts/FinalBoss/CerebrumBossArena_DyingMemory_v2_prompt.md.meta
+A	Assets/_Project/Art/Images/Skill/Mage/Mage_2skill_1_3_clean.png
+A	Assets/_Project/Art/Images/Skill/Mage/Mage_2skill_1_3_clean.png.meta
+M	Assets/_Project/Art/Images/Skill/Mage/Mage_2skill_Effect.anim
+A	Assets/_Project/Art/Images/Skill/Warrior.meta
+A	Assets/_Project/Art/Images/Skill/Warrior/Warrior_E_Cleave.png
+A	Assets/_Project/Art/Images/Skill/Warrior/Warrior_E_Cleave.png.meta
+A	Assets/_Project/Art/Images/Skill/Warrior/Warrior_R_Impact.png
+A	Assets/_Project/Art/Images/Skill/Warrior/Warrior_R_Impact.png.meta
+M	Assets/_Project/Art/Images/UI/ExpBar/ExpBar_1.png
+M	Assets/_Project/Art/Images/UI/ExpBar/ExpBar_10%.png
+M	Assets/_Project/Art/Images/UI/ExpBar/ExpBar_20%.png
+M	Assets/_Project/Art/Images/UI/ExpBar/ExpBar_30%.png
+M	Assets/_Project/Art/Images/UI/ExpBar/ExpBar_40%.png
+M	Assets/_Project/Art/Images/UI/ExpBar/ExpBar_50%.png
+M	Assets/_Project/Art/Images/UI/ExpBar/ExpBar_60%.png
+M	Assets/_Project/Art/Images/UI/ExpBar/ExpBar_70%.png
+M	Assets/_Project/Art/Images/UI/ExpBar/ExpBar_80%.png
+M	Assets/_Project/Art/Images/UI/ExpBar/ExpBar_90%.png
+M	Assets/_Project/Art/Images/UI/ExpBar/ExpBar_Full_1.png
+M	Assets/_Project/Data/BiomeConfigs/IntestineEnemySpawnConfig.asset
+A	Assets/_Project/Prefabs/Warrior_E_Cleave.prefab
+A	Assets/_Project/Prefabs/Warrior_E_Cleave.prefab.meta
+A	Assets/_Project/Prefabs/Warrior_R_Impact.prefab
+A	Assets/_Project/Prefabs/Warrior_R_Impact.prefab.meta
+M	Assets/_Project/Prefabs/bullet.prefab
+M	Assets/_Project/Resources/Balance/Difficulty/HardDifficultyBalance.asset
+M	Assets/_Project/Resources/Balance/Difficulty/HardLevelProgressionConfig.asset
+M	Assets/_Project/Resources/Balance/Difficulty/NormalDifficultyBalance.asset
+M	Assets/_Project/Resources/Balance/LevelProgressionConfig.asset
+M	Assets/_Project/Resources/UI/GameUiTheme.asset
+A	Assets/_Project/Resources/UI/Inventory.meta
+A	Assets/_Project/Resources/UI/Inventory/inventory_card.png
+A	Assets/_Project/Resources/UI/Inventory/inventory_card.png.meta
+A	Assets/_Project/Resources/UI/Inventory/inventory_panel.png
+A	Assets/_Project/Resources/UI/Inventory/inventory_panel.png.meta
+M	Assets/_Project/Scenes/Hub.unity
+M	Assets/_Project/Scenes/Intestine.unity
+M	Assets/_Project/Scripts/Core/Difficulty/DifficultyBalanceProfile.cs
+M	Assets/_Project/Scripts/Core/Difficulty/DifficultyBalanceService.cs
+M	Assets/_Project/Scripts/Core/Stats/CharacterStats.cs
+M	Assets/_Project/Scripts/Gameplay/Enemies/Spawning/EliteSpawner.cs
+M	Assets/_Project/Scripts/Gameplay/Enemies/Spawning/EnemySpawner.cs
+M	Assets/_Project/Scripts/Gameplay/Items/AcidPuddle.cs
+M	Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.cs
+M	Assets/_Project/Scripts/Gameplay/Items/PlayerItemInventoryUI.cs
+M	Assets/_Project/Scripts/Gameplay/Items/PlayerItemManager.cs
+M	Assets/_Project/Scripts/Gameplay/Items/PlayerItemTestPanel.cs
+M	Assets/_Project/Scripts/Gameplay/Player/Combat/PlayerAttack.cs
+M	Assets/_Project/Scripts/Gameplay/Player/Combat/PlayerCombatCalculator.cs
+M	Assets/_Project/Scripts/Gameplay/Player/Combat/Projectile.cs
+M	Assets/_Project/Scripts/Gameplay/Player/Combat/ProjectileDirectionalSprite.cs
+M	Assets/_Project/Scripts/Gameplay/Player/Progression/LevelProgressionConfig.cs
+M	Assets/_Project/Scripts/Gameplay/Player/Runtime/Health.cs
+M	Assets/_Project/Scripts/Gameplay/Player/Skills/Execution/ArcherSkillExecution.cs
+M	Assets/_Project/Scripts/Gameplay/Player/Skills/Execution/MageSkillExecution.cs
+M	Assets/_Project/Scripts/Gameplay/Player/Skills/Execution/WarriorSkillExecution.cs
+M	Assets/_Project/Scripts/Gameplay/Player/Skills/PlayerClassSkillController.cs
+M	Assets/_Project/Scripts/Gameplay/Player/Skills/Runtime/SkillProjectilesAndEffects.cs
+M	Assets/_Project/Scripts/Gameplay/Player/Skills/Runtime/SkillTargeting.cs
+M	Assets/_Project/Scripts/Gameplay/Player/Skills/SkillProjectile.cs
+M	Assets/_Project/Scripts/UI/GameUiTheme.cs
+M	Assets/_Project/Scripts/UI/HUD/ExpBarUI.cs
+M	Assets/_Project/Scripts/UI/LevelUp/LevelUpStackChoiceUI.cs
+M	Assets/_Project/Scripts/World/Biomes/Configs/EnemySpawnConfig.cs
+M	Assets/_Project/Scripts/World/Biomes/Runtime/ConfigurableBiomeManager.cs
+M	Assets/_Project/Scripts/World/Biomes/Runtime/ProceduralBiomeBridge.cs

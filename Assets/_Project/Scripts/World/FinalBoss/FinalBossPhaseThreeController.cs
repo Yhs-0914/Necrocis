@@ -111,6 +111,7 @@ namespace Necrocis
             }
             SpriteYSort sorting = bossVisual.GetComponent<SpriteYSort>();
             if (sorting != null) sorting.SetUpdateMode(SpriteYSort.UpdateMode.Continuous);
+            damageTarget.LogicalLife?.BeginCombatPhase();
             IsActive = true;
             detaching = true;
             StartCoroutine(Detach());
@@ -314,6 +315,10 @@ namespace Necrocis
         private void LateUpdate()
         {
             if (!IsActive || bossVisual == null) return;
+            UpdatePlayerDangerCue();
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            RefreshHitTests();
+#endif
             if (appearanceApplied) UpdateSpriteAnimation();
             if (appearanceApplied)
             {
@@ -387,7 +392,11 @@ namespace Necrocis
 
         public void StopMovement()
         {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            testLines.Clear();
+#endif
             ReleaseGrab();
+            playerDangerWarnings.Clear();
             GetComponent<FinalBossPhaseTwoController>()?.SetMobileReflection(false);
             if (effectRoot != null)
             {

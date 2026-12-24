@@ -1,0 +1,7 @@
+﻿repository_path,line,result
+tmp/recovery-organ-MerchantChecks.log,828,MERCHANT_PASS assertions=508
+tmp/recovery-organ-CurrencyEconomyChecks.log,1171,CURRENCY_ECONOMY_PASS assertions=376
+tmp/merchant-budget-stock-check.log,1208,CURRENCY_ECONOMY_PASS assertions=372
+tmp/pool4/evidence/MeetingBalanceChecks.log,771,[MeetingBalance] PASS: 145 assertions.
+tmp/pool4/evidence/ItemBalanceReviewChecks.log,840,[ItemReview] PASS: 230 checks
+tmp/pool5c/evidence/CampaignBalanceChecks.log,360,[CampaignBalance] PASS: 433 assertions. Logs/CampaignBalance/checks.txt

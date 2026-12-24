@@ -1,0 +1,20 @@
+729b119691a3919dfed7ad99744a8ccf6627bc81
+2026-07-31
+HOON3771
+vfx
+
+M	Assets/TextMesh Pro/Examples & Extras/Resources/Fonts & Materials/Anton SDF.asset
+M	Assets/_Project/Scenes/MainMenu.unity
+A	Assets/_Project/Scripts/Gameplay/Effects/BossEncounterVfx.cs
+A	Assets/_Project/Scripts/Gameplay/Effects/BossEncounterVfx.cs.meta
+M	Assets/_Project/Scripts/Gameplay/Effects/CombatVfx.cs
+A	Assets/_Project/Scripts/Gameplay/Effects/ItemPickupVfx.cs
+A	Assets/_Project/Scripts/Gameplay/Effects/ItemPickupVfx.cs.meta
+A	Assets/_Project/Scripts/Gameplay/Effects/JobChangeVfx.cs
+A	Assets/_Project/Scripts/Gameplay/Effects/JobChangeVfx.cs.meta
+A	Assets/_Project/Scripts/Gameplay/Effects/LevelUpVfx.cs
+A	Assets/_Project/Scripts/Gameplay/Effects/LevelUpVfx.cs.meta
+M	Assets/_Project/Scripts/Gameplay/Items/WorldItemBoxPickup.cs
+M	Assets/_Project/Scripts/Gameplay/Items/WorldItemPickup.cs
+M	Assets/_Project/Scripts/Gameplay/Player/Runtime/PlayerController.cs
+M	Assets/_Project/Scripts/World/Biomes/BossArena/MidBossArenaController.cs

@@ -1,0 +1,81 @@
+Mono path[0] = 'C:/Users/kimsong/Documents/GitHub/unity/Necrocis/tmp/release-input-fix/capture-automated/Necrocis_Data/Managed'
+Mono config path = 'C:/Users/kimsong/Documents/GitHub/unity/Necrocis/tmp/release-input-fix/capture-automated/MonoBleedingEdge/etc'
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.3.9f1 (7a9955a4f2fa)
+[Subsystems] Discovering subsystems at path C:/Users/kimsong/Documents/GitHub/unity/Necrocis/tmp/release-input-fix/capture-automated/Necrocis_Data/UnitySubsystems
+[D3D12 Device Filter] Vendor Name: NVIDIA
+[D3D12 Device Filter] Device Name: NVIDIA GeForce RTX 4070
+[D3D12 Device Filter] Driver Version: 32.0.16.1088
+[D3D12 Device Filter] Feature Level: 12.2
+[D3D12 Device Filter] Graphics Memory: 12010 MB
+[D3D12 Device Filter] Processor Count: 12
+[D3D12 Device Filter] Device Type: Discrete
+GfxDevice: creating device client; kGfxThreadingModeSplitJobs
+d3d12: failed to query info queue interface (0x80004002).
+Direct3D:
+    Version:         Direct3D 12 [level 12.2]
+    Renderer:        NVIDIA GeForce RTX 4070 (ID=0x2786)
+    Vendor:          NVIDIA
+    VRAM:            12010 MB
+    App VRAM Budget: 11242 MB
+    Driver:          32.0.16.1088
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.163 seconds
+- Finished resetting the current domain, in  0.003 seconds
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+Using Windows.Gaming.Input
+UnloadTime: 0.652600 ms
+[AudioManager] SFX 파일 없음: Resources/Audio/Player/스킬 사용
+CAPTURE_STORAGE C:/Users/kimsong/AppData/LocalLow/NecrocisQA/NecrocisCaptureRun_20261211 graphics=Direct3D12 dev=False
+CAPTURE_PASS MainMenu loaded
+CAPTURE_CLICK ContinueButton
+The referenced script (Unknown) on this Behaviour is missing!
+The referenced script on this Behaviour (Game Object 'SceneLoader') is missing!
+Unloading 6 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 3.242800 ms
+[HubMapRenderer] 배경 설정 완료 - Shader: Sprites/Default, Texture: HubRoom (2)
+[HubMapRenderer] 맵 초기화 완료 (30x30)
+[HubRoom] 벽 콜라이더 생성 완료
+[HubBiomePortal] Intestine 포털 초기화 완료
+[HubBiomePortal] Liver 포털 초기화 완료
+[HubBiomePortal] Stomach 포털 초기화 완료
+[HubBiomePortal] Lung 포털 초기화 완료
+[HubRoom] 중간방 생성 완료!
+[InputManager] Initialized
+CAPTURE_PASS Continue reloaded Hub
+Unloading 18 unused Assets to reduce memory usage. Loaded Objects now: 4328.
+Total: 2.689900 ms (FindLiveObjects: 0.262400 ms CreateObjectMapping: 0.064100 ms MarkObjects: 2.349500 ms  DeleteObjects: 0.013600 ms)
+
+[PlayerItemManager] 아이템 획득: 장기 촉수 (organ_tentacle) [보유 1개]
+CAPTURE_PASS Hub player spawned
+CAPTURE_PROGRESS level=1 hp=10
+CAPTURE_PASS Starter item and level restored
+CAPTURE_RESTORED organ_tentacle
+CAPTURE_PASS An active biome portal is available
+CAPTURE_PORTAL Intestine
+[HubBiomePortal] 장 바이옴으로 이동! (크기: 120x120)
+[GameManager] 상태 변경: InBiome
+[GameManager] Intestine 바이옴 진입 (진입 횟수: 1)
+[SceneLoader] Intestine 씬 로딩 시작...
+Unloading 5 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.952600 ms
+[MidBossArena] 중간보스 스폰: IntestineBoss @ (150.00, 0.00, 150.00)
+[SceneLoader] Intestine 씬 로딩 완료!
+CAPTURE_PASS Portal loaded its biome
+Unloading 413 unused Assets to reduce memory usage. Loaded Objects now: 5787.
+Total: 3.718500 ms (FindLiveObjects: 0.450300 ms CreateObjectMapping: 0.091700 ms MarkObjects: 2.854600 ms  DeleteObjects: 0.321700 ms)
+
+CAPTURE_COMPLETE
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.

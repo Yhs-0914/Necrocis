@@ -31,6 +31,7 @@ namespace Necrocis
         private bool arenaLocked;
         private bool bossDefeated;
         private bool bossIntroPlaying;
+        private BossPlayerMarker playerMarker;
         private bool approachBoundaryActive;
         private BossArenaPresentation arenaPresentation;
 
@@ -65,6 +66,7 @@ namespace Necrocis
 
         private void OnEnable()
         {
+            if (playerMarker != null) playerMarker.enabled = arenaLocked && !bossDefeated;
             if (!ActiveArenas.Contains(this))
             {
                 ActiveArenas.Add(this);
@@ -74,6 +76,7 @@ namespace Necrocis
         private void OnDisable()
         {
             ActiveArenas.Remove(this);
+            if (playerMarker != null) playerMarker.enabled = false;
             BossIntroPresentation.Cancel(this);
             bossIntroPlaying = false;
         }
@@ -152,6 +155,7 @@ namespace Necrocis
         private void OnDestroy()
         {
             ActiveArenas.Remove(this);
+            if (playerMarker != null) playerMarker.enabled = false;
             BossIntroPresentation.Cancel(this);
 
             if (activeBoss != null)
@@ -228,6 +232,8 @@ namespace Necrocis
                 }
             }
 
+            if (renderers.Count > 0)
+                playerMarker = BossPlayerMarker.Create(transform, renderers.ToArray());
             BiomeType encounterBiome = biome != null ? biome.BiomeType : BiomeType.None;
             return BossIntroPresentation.Show(this, encounterBiome, renderers, HandleBossIntroCompleted);
         }
@@ -251,6 +257,7 @@ namespace Necrocis
             }
 
             SetBossEncounterActive(true);
+            WorldProgressBindings.Encounters.BeginBossCombat(biome.BiomeType);
             PlayBossEncounterVfx();
             AudioManager.Instance?.PlayTimedSFX("BossSpawn", 5f);
             PlayBossEncounterImpactSfx();
@@ -474,6 +481,7 @@ namespace Necrocis
 
             arenaLocked = false;
             bossDefeated = true;
+            if (playerMarker != null) playerMarker.enabled = false;
             arenaPresentation?.SetState(BossArenaPresentationState.Cleared);
             BossIntroPresentation.Cancel(this);
             bossIntroPlaying = false;
@@ -514,6 +522,9 @@ namespace Necrocis
 
             SpawnReturnPortal(returnPortalPosition);
             SpawnBonusItemDrop(bossDeathPos);
+            if (biome != null && isActiveAndEnabled)
+                StartCoroutine(BossClearBanner.Show(transform, biome.BiomeType,
+                    returnPortalConfig == null || returnPortalConfig.enabled));
 
             Debug.Log("[MidBossArena] 중간보스 처치 - 봉쇄 해제, 귀환 포탈 생성");
         }

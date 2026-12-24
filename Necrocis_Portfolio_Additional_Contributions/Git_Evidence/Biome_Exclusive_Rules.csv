@@ -1,0 +1,13 @@
+﻿asset,rule,ranged_88eb074,hp_88eb074,damage_88eb074,xp_88eb074,density_88eb074,working_tree,current_rule_line,current_monster_definition
+IntestineEnemySpawnConfig,IntestineFoldworm,0,6,1,10,0.02,present,246,Assets/_Project/Data/MonsterBalance/Definitions/normal.intestinefoldworm.asset
+IntestineEnemySpawnConfig,IntestineVillusHand,0,6,1,10,0.02,present,341,Assets/_Project/Data/MonsterBalance/Definitions/normal.intestinevillushand.asset
+IntestineEnemySpawnConfig,IntestineKnottedEel,0,8,1,12,0.02,present,436,Assets/_Project/Data/MonsterBalance/Definitions/normal.intestineknottedeel.asset
+LiverEnemySpawnConfig,LiverSutureCell,1,4,1,15,0.05,present,19,Assets/_Project/Data/MonsterBalance/Definitions/normal.liversuturecell.asset
+LiverEnemySpawnConfig,LiverClot,0,8,1,12,0.05,present,114,Assets/_Project/Data/MonsterBalance/Definitions/normal.liverclot.asset
+LiverEnemySpawnConfig,LiverCoagulationCore,1,6,1,15,0.05,present,209,Assets/_Project/Data/MonsterBalance/Definitions/normal.livercoagulationcore.asset
+LungEnemySpawnConfig,LungBreathBubble,1,4,1,15,0.05,present,19,Assets/_Project/Data/MonsterBalance/Definitions/normal.lungbreathbubble.asset
+LungEnemySpawnConfig,LungCiliaBrush,0,6,1,10,0.05,present,114,Assets/_Project/Data/MonsterBalance/Definitions/normal.lungciliabrush.asset
+LungEnemySpawnConfig,LungOverinflatedAlveoli,1,6,1,15,0.05,present,209,Assets/_Project/Data/MonsterBalance/Definitions/normal.lungoverinflatedalveoli.asset
+StomachEnemySpawnConfig,StomachGulp,1,4,1,15,0.05,present,19,Assets/_Project/Data/MonsterBalance/Definitions/normal.stomachgulp.asset
+StomachEnemySpawnConfig,StomachMucusSnail,0,6,1,10,0.05,present,114,Assets/_Project/Data/MonsterBalance/Definitions/normal.stomachmucussnail.asset
+StomachEnemySpawnConfig,StomachOverfedSac,1,6,1,15,0.05,present,209,Assets/_Project/Data/MonsterBalance/Definitions/normal.stomachoverfedsac.asset

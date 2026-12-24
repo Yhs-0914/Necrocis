@@ -1,0 +1,131 @@
+diff --git a/Assets/_Project/Scripts/Gameplay/Enemies/Core/Behaviors/EnemyCombat.cs b/Assets/_Project/Scripts/Gameplay/Enemies/Core/Behaviors/EnemyCombat.cs
+index 6e5b5ad..0dcf4d9 100644
+--- a/Assets/_Project/Scripts/Gameplay/Enemies/Core/Behaviors/EnemyCombat.cs
++++ b/Assets/_Project/Scripts/Gameplay/Enemies/Core/Behaviors/EnemyCombat.cs
+@@ -319,6 +319,9 @@ namespace Necrocis
+             if (config == null || experienceGranted) return;
+             experienceGranted = true;
+             if (SuppressExperienceReward || suppressKillCredit || IsBossEncounter) return;
++            // Boss helpers share the boss encounter role; final-arena waves are summons too.
++            if (FinalBossArena.Instance == null)
++                SaveService.CreditCurrency(IsElite ? CurrencyEconomy.EliteKill : CurrencyEconomy.NormalKill);
+             float multiplier = DifficultyBalanceService
+                 .GetEnemyBalance(IsBossEncounter)
+                 .experienceReward;
+diff --git a/Assets/_Project/Scripts/Gameplay/Enemies/Spawning/EnemySpawner.cs b/Assets/_Project/Scripts/Gameplay/Enemies/Spawning/EnemySpawner.cs
+index ca74f13..d44ceb3 100644
+--- a/Assets/_Project/Scripts/Gameplay/Enemies/Spawning/EnemySpawner.cs
++++ b/Assets/_Project/Scripts/Gameplay/Enemies/Spawning/EnemySpawner.cs
+@@ -92,6 +92,7 @@ namespace Necrocis
+             ClearSpawnedEnemies();
+             if(version!=configurationVersion)return;
+             stateStore=null;
++            detachedPursuers.Clear();
+             Identity = identity;
+             spawnRandom = new SpawnPositionRandom(identity.StableHash);
+ 
+@@ -148,6 +149,8 @@ namespace Necrocis
+             float playerDistanceSqr = playerDelta.x * playerDelta.x + playerDelta.z * playerDelta.z;
+             if (activationRadius < 0f || playerDistanceSqr > activationRadius * activationRadius)
+             {
++                // Legacy standalone spawners have no visit store to take over a chase.
++                if (HasActivePursuer && !(stateStore is IEnemyPursuitStore)) return;
+                 if(!SuspendSpawnedEnemies())
+                 {
+                     if(activeEnemies.Count>0)ClearSpawnedEnemies();
+@@ -168,7 +171,7 @@ namespace Necrocis
+                 return;
+             }
+ 
+-            if (activeEnemies.Count >= maxAlive || Time.time < nextSpawnTime)
++            if (OccupiedSpawnSlots >= maxAlive || Time.time < nextSpawnTime)
+             {
+                 return;
+             }
+@@ -234,7 +237,7 @@ namespace Necrocis
+             WorldDifficultyBalance worldBalance = GetActiveWorldBalance();
+             if (config == null) return;
+             int maxAlive = GetMaxAlive(worldBalance);
+-            if (enemy != null && enemy.IsDead && initializedWave && activeEnemies.Count < maxAlive)
++            if (enemy != null && enemy.IsDead && initializedWave && OccupiedSpawnSlots < maxAlive)
+             {
+                 nextSpawnTime = Time.time + GetDifficultyRespawnCooldown(worldBalance);
+             }
+@@ -242,7 +245,7 @@ namespace Necrocis
+ 
+         private bool TrySpawnWave(int maxAlive)
+         {
+-            while (activeEnemies.Count < maxAlive)
++            while (OccupiedSpawnSlots < maxAlive)
+             {
+                 if (!SpawnEnemy())
+                 {
+@@ -250,7 +253,7 @@ namespace Necrocis
+                 }
+             }
+ 
+-            return activeEnemies.Count > 0;
++            return OccupiedSpawnSlots > 0;
+         }
+ 
+         private bool SpawnEnemy()
+@@ -344,6 +347,8 @@ namespace Necrocis
+ 
+         private void CleanupReleasedEnemies()
+         {
++            if (detachedPursuers.RemoveAll(life => life.IsRetired) > 0 && initializedWave)
++                nextSpawnTime = Time.time + GetDifficultyRespawnCooldown(GetActiveWorldBalance());
+             for (int i = activeEnemies.Count - 1; i >= 0; i--)
+             {
+                 if (activeEnemies[i] == null)
+diff --git a/Assets/_Project/Scripts/World/Biomes/Runtime/IntestineTransitHazard.cs b/Assets/_Project/Scripts/World/Biomes/Runtime/IntestineTransitHazard.cs
+index a314ecf..83194f0 100644
+--- a/Assets/_Project/Scripts/World/Biomes/Runtime/IntestineTransitHazard.cs
++++ b/Assets/_Project/Scripts/World/Biomes/Runtime/IntestineTransitHazard.cs
+@@ -208,7 +208,7 @@ namespace Necrocis
+             if (!OverlapsLane(bounds, left, right)) return;
+             nextHit = Time.time + hitCooldown;
+             player.TakeDamage(new EnemyDamageRequest(Mathf.Max(0f, damage * DifficultyBalanceService.GetIncomingDamageMultiplier(null)),
+-                null, HealthEffectSource.ForOwner(this, "convoy")));
++                null, HealthEffectSource.ForOwner(this, "convoy")).AsTerrain());
+             if (player.IsDead) return;
+             PlayerStatusEffectController status = player.GetComponent<PlayerStatusEffectController>();
+             if (status == null) status = player.gameObject.AddComponent<PlayerStatusEffectController>();
+diff --git a/Assets/_Project/Scripts/World/Biomes/Runtime/LiverToxicRain.cs b/Assets/_Project/Scripts/World/Biomes/Runtime/LiverToxicRain.cs
+index 55dfda6..95b0c69 100644
+--- a/Assets/_Project/Scripts/World/Biomes/Runtime/LiverToxicRain.cs
++++ b/Assets/_Project/Scripts/World/Biomes/Runtime/LiverToxicRain.cs
+@@ -227,7 +227,7 @@ namespace Necrocis
+             if (dx * dx + dz * dz > radius * radius) return;
+             nextHit = Time.time + Mathf.Max(0.1f, hitCooldown);
+             player.TakeDamage(new EnemyDamageRequest(Mathf.Max(0f, damage * DifficultyBalanceService.GetIncomingDamageMultiplier(null)),
+-                null, HealthEffectSource.ForOwner(this, "toxic-rain")));
++                null, HealthEffectSource.ForOwner(this, "toxic-rain")).AsTerrain());
+         }
+ 
+         private void EnsureWarningSprite()
+diff --git a/Assets/_Project/Scripts/World/Biomes/Runtime/ProceduralBiomeBridge.cs b/Assets/_Project/Scripts/World/Biomes/Runtime/ProceduralBiomeBridge.cs
+index f7a1c72..8236b59 100644
+--- a/Assets/_Project/Scripts/World/Biomes/Runtime/ProceduralBiomeBridge.cs
++++ b/Assets/_Project/Scripts/World/Biomes/Runtime/ProceduralBiomeBridge.cs
+@@ -163,6 +163,7 @@ namespace Necrocis
+                 }
+                 if (existingCycle == null) gameObject.AddComponent<StomachAcidCycle>();
+             }
++            WorldMerchantSpawner.Ensure(this);
+             context.MarkEncounterPrepared();
+         }
+ 
+diff --git a/Assets/_Project/Scripts/World/Biomes/Runtime/StomachAcidCycle.cs b/Assets/_Project/Scripts/World/Biomes/Runtime/StomachAcidCycle.cs
+index 210aacb..112ecc3 100644
+--- a/Assets/_Project/Scripts/World/Biomes/Runtime/StomachAcidCycle.cs
++++ b/Assets/_Project/Scripts/World/Biomes/Runtime/StomachAcidCycle.cs
+@@ -118,7 +118,7 @@ namespace Necrocis
+ 
+             nextDamageTime = Time.time + Mathf.Max(0.1f, damageInterval);
+             health.TakeDamage(new EnemyDamageRequest(Mathf.Max(0f, damagePerTick * DifficultyBalanceService.GetIncomingDamageMultiplier(null)),
+-                null, HealthEffectSource.ForOwner(this, "player-acid")));
++                null, HealthEffectSource.ForOwner(this, "player-acid")).AsTerrain());
+         }
+ 
+         private void OnDestroy() => hud?.Dispose();

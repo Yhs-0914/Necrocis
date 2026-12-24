@@ -1,0 +1,12 @@
+diff --git a/Assets/_Project/Resources/Balance/LevelProgressionConfig.asset b/Assets/_Project/Resources/Balance/LevelProgressionConfig.asset
+index 5c249b98..8562a895 100644
+--- a/Assets/_Project/Resources/Balance/LevelProgressionConfig.asset
++++ b/Assets/_Project/Resources/Balance/LevelProgressionConfig.asset
+@@ -33,6 +33,7 @@ MonoBehaviour:
+   enemyHealthLevelInterval: 5
+   normalEnemyHealthBonusPerBand: 2
+   eliteEnemyHealthIncreasePerBand: 0.12
++  bossHealthIncreasePerBand: 0.1
+   playerBaseStats:
+   - statType: 0
+     value: 10

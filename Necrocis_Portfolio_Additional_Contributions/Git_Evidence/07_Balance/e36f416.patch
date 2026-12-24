@@ -1,0 +1,41 @@
+diff --git a/Assets/_Project/Resources/Balance/Difficulty/HardLevelProgressionConfig.asset b/Assets/_Project/Resources/Balance/Difficulty/HardLevelProgressionConfig.asset
+index f20176a2..cb6302a4 100644
+--- a/Assets/_Project/Resources/Balance/Difficulty/HardLevelProgressionConfig.asset
++++ b/Assets/_Project/Resources/Balance/Difficulty/HardLevelProgressionConfig.asset
+@@ -67,6 +67,6 @@ MonoBehaviour:
+     mode: 0
+     value: 1
+     healWhenPositive: 1
+-  bioGambleEnabled: 0
+-  bioGambleMinDelta: -2
++  bioGambleEnabled: 1
++  bioGambleMinDelta: -1
+   bioGambleMaxDelta: 3
+diff --git a/Assets/_Project/Resources/Balance/LevelProgressionConfig.asset b/Assets/_Project/Resources/Balance/LevelProgressionConfig.asset
+index 29c840b9..372a77f3 100644
+--- a/Assets/_Project/Resources/Balance/LevelProgressionConfig.asset
++++ b/Assets/_Project/Resources/Balance/LevelProgressionConfig.asset
+@@ -67,6 +67,6 @@ MonoBehaviour:
+     mode: 0
+     value: 1
+     healWhenPositive: 1
+-  bioGambleEnabled: 0
+-  bioGambleMinDelta: -2
++  bioGambleEnabled: 1
++  bioGambleMinDelta: -1
+   bioGambleMaxDelta: 3
+diff --git a/Assets/_Project/Scripts/Gameplay/Player/Progression/LevelProgressionConfig.cs b/Assets/_Project/Scripts/Gameplay/Player/Progression/LevelProgressionConfig.cs
+index 3389e6ea..20848d95 100644
+--- a/Assets/_Project/Scripts/Gameplay/Player/Progression/LevelProgressionConfig.cs
++++ b/Assets/_Project/Scripts/Gameplay/Player/Progression/LevelProgressionConfig.cs
+@@ -37,8 +37,8 @@ namespace Necrocis
+         public List<LevelUpStatValueConfig> levelUpStatValues = CreateDefaultLevelUpStatValues();
+ 
+         [Header("Bio Gamble")]
+-        public bool bioGambleEnabled;
+-        public int bioGambleMinDelta = -2;
++        public bool bioGambleEnabled = true;
++        public int bioGambleMinDelta = -1;
+         public int bioGambleMaxDelta = 3;
+ 
+         public int MaxLevel => Mathf.Max(1, maxLevel);

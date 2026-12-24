@@ -13,17 +13,22 @@ namespace Necrocis
     [RequireComponent(typeof(PlayerItemManager))]
     public class PlayerItemTestPanel : MonoBehaviour
     {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
         [Header("Panel")]
         [SerializeField] private bool enablePanel = true;
         [SerializeField] private KeyCode toggleKey = KeyCode.F8;
         [SerializeField] private int sortingOrder = 220;
 
         private PlayerItemManager itemManager;
+        private Text hitTestLabel;
         private ModalInputScope inputScope;
         private GameObject canvasObject;
         private GameObject panelObject;
         private Transform catalogContent;
         private Transform acquiredContent;
+        private InputField searchField;
+        private Text catalogEmptyText;
+        private Text acquiredEmptyText;
         private Text titleText;
         private Text summaryText;
         private Text detailText;
@@ -32,6 +37,7 @@ namespace Necrocis
         private string selectedCatalogItemId;
         private string selectedAcquiredItemId;
 
+#endif
         public static bool IsAvailable
         {
             get
@@ -44,6 +50,7 @@ namespace Necrocis
             }
         }
 
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
         private void Awake()
         {
             if (!IsAvailable) { enabled = false; return; }
@@ -95,8 +102,10 @@ namespace Necrocis
                 || !InputManager.Instance.Contexts.CanOpenAuxiliary) return;
             EnsureUi();
             canvasObject.SetActive(true);
+            RefreshHitTestLabel();
             inputScope = new ModalInputScope(this, canvasObject, false, HidePanel);
             RefreshLists();
+            searchField.ActivateInputField();
             UpdateStatus($"{toggleKey}: 테스트 패널 열기/닫기");
         }
 
@@ -157,27 +166,107 @@ namespace Necrocis
             detailText = CreateLabel("Detail", panelObject.transform, new Vector2(0f, 365f), new Vector2(1740f, 60f), 24, TextAnchor.MiddleCenter);
             detailText.color = new Color(0.93f, 0.93f, 0.93f, 1f);
 
-            CreateLabel("CatalogLabel", panelObject.transform, new Vector2(-450f, 315f), new Vector2(840f, 40f), 26, TextAnchor.MiddleLeft).text = "전체 아이템 목록";
-            CreateLabel("AcquiredLabel", panelObject.transform, new Vector2(450f, 315f), new Vector2(840f, 40f), 26, TextAnchor.MiddleLeft).text = "현재 보유 아이템";
+            CreateSearchField();
+            CreateLabel("CatalogLabel", panelObject.transform, new Vector2(-450f, 262f), new Vector2(840f, 38f), 26, TextAnchor.MiddleLeft).text = "전체 아이템 목록";
+            CreateLabel("AcquiredLabel", panelObject.transform, new Vector2(450f, 262f), new Vector2(840f, 38f), 26, TextAnchor.MiddleLeft).text = "현재 보유 아이템";
 
-            catalogContent = CreateScrollList(panelObject.transform, new Vector2(-450f, -10f), new Vector2(840f, 620f));
-            acquiredContent = CreateScrollList(panelObject.transform, new Vector2(450f, -10f), new Vector2(840f, 620f));
+            catalogContent = CreateScrollList(panelObject.transform, new Vector2(-450f, -40f), new Vector2(840f, 560f));
+            acquiredContent = CreateScrollList(panelObject.transform, new Vector2(450f, -40f), new Vector2(840f, 560f));
+            catalogEmptyText = CreateSearchEmptyMessage(catalogContent);
+            acquiredEmptyText = CreateSearchEmptyMessage(acquiredContent);
 
             CreateActionButton("RefreshButton", panelObject.transform, new Vector2(-690f, -365f), new Vector2(220f, 68f), "새로고침", RefreshLists, new Color(0.2f, 0.3f, 0.42f, 1f));
             CreateActionButton("AddButton", panelObject.transform, new Vector2(-430f, -365f), new Vector2(260f, 68f), "선택 아이템 추가", AddSelectedCatalogItem, new Color(0.18f, 0.44f, 0.22f, 1f));
             CreateActionButton("SpawnButton", panelObject.transform, new Vector2(-120f, -365f), new Vector2(300f, 68f), "플레이어 위치 생성", SpawnSelectedCatalogItemAtPlayer, new Color(0.44f, 0.32f, 0.12f, 1f));
             CreateActionButton("RemoveButton", panelObject.transform, new Vector2(210f, -365f), new Vector2(260f, 68f), "선택 아이템 삭제", RemoveSelectedAcquiredItem, new Color(0.5f, 0.18f, 0.18f, 1f));
             CreateActionButton("ClearButton", panelObject.transform, new Vector2(500f, -365f), new Vector2(220f, 68f), "전체 삭제", ClearAllItems, new Color(0.41f, 0.14f, 0.14f, 1f));
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
             CreateActionButton("LevelUpButton", panelObject.transform, new Vector2(760f, -365f), new Vector2(240f, 68f), "레벨업 +1", AddTestLevel, new Color(0.24f, 0.35f, 0.57f, 1f));
-#endif
+            CreateActionButton("AddGoldButton", panelObject.transform, new Vector2(-789f, -445f), new Vector2(182f, 58f), "골드 +100", AddTestGold, new Color(0.5f, 0.35f, 0.1f, 1f));
+            hitTestLabel = CreateActionButton("PhaseThreeHitTests", panelObject.transform,
+                new Vector2(-531f, -445f), new Vector2(310f, 58f), "", ToggleHitTests, new Color(.52f, .16f, .29f, 1f));
+            hitTestLabel.resizeTextForBestFit = true;
+            hitTestLabel.resizeTextMinSize = 16;
+            hitTestLabel.resizeTextMaxSize = 24;
             CreateActionButton("HealButton", panelObject.transform, new Vector2(0f, -445f), new Vector2(340f, 58f), "플레이어 체력 전체 회복", RestorePlayerHealth, new Color(0.12f, 0.48f, 0.4f, 1f));
 
             CreateActionButton("CompleteBiomeBossesButton", panelObject.transform, new Vector2(520f, -445f), new Vector2(620f, 58f), "4개 맵 보스 처치 완료 (저장 반영)", CompleteBiomeBosses, new Color(0.38f, 0.24f, 0.53f, 1f));
 
+            CreateActionButton("SpawnTrainingEnemyButton", panelObject.transform, new Vector2(-273f, -445f), new Vector2(182f, 58f), "무한 잡몹 소환", SpawnTrainingEnemy, new Color(0.17f, 0.4f, 0.5f, 1f));
+
             statusText = CreateLabel("Status", panelObject.transform, new Vector2(0f, -500f), new Vector2(1740f, 46f), 24, TextAnchor.MiddleCenter);
             statusText.color = new Color(0.97f, 0.83f, 0.35f, 1f);
             canvasObject.SetActive(false);
+        }
+
+        private void CreateSearchField()
+        {
+            GameObject root = CreateUiObject("SearchField", panelObject.transform);
+            RectTransform rect = (RectTransform)root.transform;
+            rect.anchoredPosition = new Vector2(-60f, 310f);
+            rect.sizeDelta = new Vector2(720f, 42f);
+
+            Image background = root.AddComponent<Image>();
+            background.color = new Color(0.13f, 0.2f, 0.27f, 1f);
+            searchField = root.AddComponent<InputField>();
+            searchField.targetGraphic = background;
+            searchField.textComponent = CreateSearchText(root.transform, "Text", "");
+            searchField.placeholder = CreateSearchText(root.transform, "Placeholder", "아이템 이름 또는 ID 검색");
+            searchField.placeholder.color = new Color(0.71f, 0.77f, 0.83f, 1f);
+            searchField.onValueChanged.AddListener(ApplySearch);
+
+            CreateActionButton("ClearSearchButton", panelObject.transform, new Vector2(360f, 310f),
+                new Vector2(104f, 42f), "지우기", () =>
+                {
+                    searchField.text = string.Empty;
+                    searchField.ActivateInputField();
+                }, new Color(0.2f, 0.3f, 0.42f, 1f));
+        }
+
+        private Text CreateSearchText(Transform parent, string name, string value)
+        {
+            Text label = CreateLabel(name, parent, Vector2.zero, Vector2.zero, 24, TextAnchor.MiddleLeft);
+            label.text = value;
+            label.raycastTarget = false;
+            label.horizontalOverflow = HorizontalWrapMode.Overflow;
+            RectTransform rect = label.rectTransform;
+            rect.anchorMin = Vector2.zero;
+            rect.anchorMax = Vector2.one;
+            rect.offsetMin = new Vector2(14f, 2f);
+            rect.offsetMax = new Vector2(-14f, -2f);
+            return label;
+        }
+
+        private Text CreateSearchEmptyMessage(Transform content)
+        {
+            Text label = CreateLabel("NoSearchResults", content.parent, Vector2.zero,
+                new Vector2(600f, 40f), 24, TextAnchor.MiddleCenter);
+            label.text = "검색 결과가 없습니다.";
+            label.raycastTarget = false;
+            label.gameObject.SetActive(false);
+            return label;
+        }
+
+        private void ApplySearch(string _)
+        {
+            selectedCatalogItemId = null;
+            selectedAcquiredItemId = null;
+            detailText.text = string.Empty;
+            RefreshLists();
+            ScrollToTop(catalogContent);
+            ScrollToTop(acquiredContent);
+        }
+
+        private static void ScrollToTop(Transform content)
+        {
+            ScrollRect scroll = content.GetComponentInParent<ScrollRect>();
+            scroll.StopMovement();
+            ((RectTransform)content).anchoredPosition = Vector2.zero;
+        }
+
+        private static bool MatchesSearch(string name, string id, string query)
+        {
+            return query.Length == 0 || id.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0
+                || (name ?? string.Empty).IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0;
         }
 
         private static void EnsureEventSystem()
@@ -287,25 +376,26 @@ namespace Necrocis
                 return;
             }
 
-            for (int i = catalogContent.childCount - 1; i >= 0; i--)
-            {
-                Destroy(catalogContent.GetChild(i).gameObject);
-            }
+            ClearRows(catalogContent);
+            ClearRows(acquiredContent);
 
-            for (int i = acquiredContent.childCount - 1; i >= 0; i--)
-            {
-                Destroy(acquiredContent.GetChild(i).gameObject);
-            }
-
+            string query = searchField.text.Trim();
+            int catalogTotal = 0, acquiredTotal = 0;
+            int catalogMatches = 0;
+            int acquiredMatches = 0;
             IReadOnlyList<PlayerItemManager.PlayerItemEntry> entries = itemManager.ItemEntries;
             for (int i = 0; i < entries.Count; i++)
             {
                 PlayerItemManager.PlayerItemEntry entry = entries[i];
-                if (entry == null || string.IsNullOrWhiteSpace(entry.ItemId))
+                // F8 bypasses level requirements, but only for active items.
+                if (entry == null || PlayerItemIds.IsExcludedFromRewards(entry.ItemId)) continue;
+                catalogTotal++;
+                if (!MatchesSearch(entry.DisplayName, entry.ItemId, query))
                 {
                     continue;
                 }
 
+                catalogMatches++;
                 string label = $"{entry.DisplayName} ({entry.ItemId})";
                 if (!string.IsNullOrWhiteSpace(entry.Description))
                 {
@@ -313,7 +403,7 @@ namespace Necrocis
                 }
 
                 bool selected = string.Equals(selectedCatalogItemId, entry.ItemId, StringComparison.OrdinalIgnoreCase);
-                CreateItemRow(catalogContent, label, selected, () =>
+                CreateItemRow(catalogContent, entry.Icon, label, selected, () =>
                 {
                     selectedCatalogItemId = entry.ItemId;
                     detailText.text = $"선택: {entry.DisplayName} ({entry.ItemId})";
@@ -325,14 +415,17 @@ namespace Necrocis
             for (int i = 0; i < acquired.Count; i++)
             {
                 PlayerItemManager.AcquiredPlayerItem item = acquired[i];
-                if (item == null || string.IsNullOrWhiteSpace(item.ItemId))
+                if (item == null || PlayerItemIds.IsExcludedFromRewards(item.ItemId)) continue;
+                acquiredTotal++;
+                if (!MatchesSearch(item.DisplayName, item.ItemId, query))
                 {
                     continue;
                 }
 
-                string label = $"{i + 1}. {item.DisplayName} ({item.ItemId})";
+                acquiredMatches++;
+                string label = $"{acquiredTotal}. {item.DisplayName} ({item.ItemId})";
                 bool selected = string.Equals(selectedAcquiredItemId, item.ItemId, StringComparison.OrdinalIgnoreCase);
-                CreateItemRow(acquiredContent, label, selected, () =>
+                CreateItemRow(acquiredContent, item.Icon, label, selected, () =>
                 {
                     selectedAcquiredItemId = item.ItemId;
                     detailText.text = $"삭제 대상: {item.DisplayName} ({item.ItemId})";
@@ -340,13 +433,27 @@ namespace Necrocis
                 });
             }
 
-            summaryText.text = $"보유: {itemManager.ItemCount}개 (제한 없음) | 카탈로그: {entries.Count}";
+            bool filtering = query.Length > 0;
+            catalogEmptyText.gameObject.SetActive(filtering && catalogMatches == 0);
+            acquiredEmptyText.gameObject.SetActive(filtering && acquiredMatches == 0);
+            summaryText.text = filtering
+                ? $"보유 검색: {acquiredMatches}/{acquiredTotal}개 | 카탈로그 검색: {catalogMatches}/{catalogTotal}개"
+                : $"보유: {acquiredTotal}개 (제한 없음) | 카탈로그: {catalogTotal}";
+        }
+
+        private void ClearRows(Transform content)
+        {
+            foreach (Transform child in content)
+            {
+                child.gameObject.SetActive(false);
+                Destroy(child.gameObject);
+            }
         }
 
         private void AddSelectedCatalogItem()
         {
             if (!IsAvailable || inputScope?.CanInteract != true) return;
-            if (itemManager == null || string.IsNullOrWhiteSpace(selectedCatalogItemId))
+            if (itemManager == null || PlayerItemIds.IsExcludedFromRewards(selectedCatalogItemId))
             {
                 UpdateStatus("추가할 아이템을 먼저 선택하세요.");
                 return;
@@ -365,9 +472,15 @@ namespace Necrocis
         private void SpawnSelectedCatalogItemAtPlayer()
         {
             if (!IsAvailable || inputScope?.CanInteract != true) return;
-            if (itemManager == null || string.IsNullOrWhiteSpace(selectedCatalogItemId))
+            if (itemManager == null || PlayerItemIds.IsExcludedFromRewards(selectedCatalogItemId))
             {
                 UpdateStatus("생성할 아이템을 먼저 선택하세요.");
+                return;
+            }
+
+            if (!itemManager.IsRewardCandidate(selectedCatalogItemId))
+            {
+                UpdateStatus("현재 보상으로 생성할 수 없습니다. 직접 추가로 시험하세요.");
                 return;
             }
 
@@ -394,6 +507,49 @@ namespace Necrocis
             }
 
             UpdateStatus($"생성 실패: {selectedCatalogItemId}");
+        }
+
+        private void SpawnTrainingEnemy()
+        {
+            if (!IsAvailable || inputScope?.CanInteract != true) return;
+
+            PlayerController player = PlayerController.Instance != null
+                ? PlayerController.Instance
+                : GetComponent<PlayerController>();
+            if (player == null)
+            {
+                UpdateStatus("플레이어를 찾을 수 없어 잡몹을 소환하지 못했습니다.");
+                return;
+            }
+
+            Sprite sprite = TextureSpriteCache.LoadResourceSprite("FinalBoss/PhaseTwo/HomingNeuralCell");
+            if (sprite == null) sprite = TextureSpriteCache.GetCircleSprite();
+
+            var config = new EnemySpawnRuleConfig
+            {
+                name = "연습용 잡몹",
+                enableContactDamage = false,
+                isTrigger = true,
+                idleSprites = new[] { sprite },
+                scale = Vector3.one * TextureSpriteCache.GetUniformScaleForWorldSize(sprite, 1.1f)
+            };
+
+            Vector3 position = player.transform.position;
+            var enemy = new GameObject(config.name).AddComponent<EnemyController>();
+            enemy.Configure(null, config, position, position);
+            enemy.SetAiSuppressed(true);
+            enemy.SetPatternPositionLocked(true);
+            enemy.SuppressExperienceReward = true;
+            enemy.BindDamageGate(new TrainingEnemyDamageGate());
+            Physics.SyncTransforms();
+
+            UpdateStatus("현재 위치에 무한 체력 잡몹 1마리를 소환했습니다.");
+        }
+
+        private sealed class TrainingEnemyDamageGate : IEnemyDamageGate
+        {
+            public DamageBlockReason EvaluateDamage(EnemyController target, float finalDamage, HealthDeltaPreview preview)
+                => DamageBlockReason.Invincible;
         }
 
         private WorldItemSpawner ResolveWorldItemSpawner()
@@ -434,7 +590,7 @@ namespace Necrocis
             }
 
             string itemId = selectedAcquiredItemId;
-            if (string.IsNullOrWhiteSpace(itemId))
+            if (PlayerItemIds.IsExcludedFromRewards(itemId))
             {
                 UpdateStatus("삭제할 보유 아이템을 먼저 선택하세요.");
                 return;
@@ -462,9 +618,9 @@ namespace Necrocis
                 return;
             }
 
-            itemManager.ClearAllItems();
+            itemManager.ClearTestPanelItems();
             selectedAcquiredItemId = null;
-            UpdateStatus("모든 보유 아이템을 삭제했습니다.");
+            UpdateStatus("테스트 목록의 보유 아이템을 모두 삭제했습니다.");
             RefreshLists();
         }
 
@@ -487,7 +643,14 @@ namespace Necrocis
             UpdateStatus("보스 처치 및 부산물 4/4 완료. F8을 닫고 허브 중앙 포탈로 들어가세요. (현재 저장에 반영)");
         }
 
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        private void AddTestGold()
+        {
+            if (!IsAvailable || inputScope?.CanInteract != true) return;
+            long previous = SaveService.CurrencyBalance;
+            SaveService.CreditCurrency(100);
+            UpdateStatus($"골드 +{SaveService.CurrencyBalance - previous:N0} (보유 골드: {SaveService.CurrencyBalance:N0})");
+        }
+
         private void AddTestLevel()
         {
             if (inputScope?.CanInteract != true) return;
@@ -497,11 +660,10 @@ namespace Necrocis
                 return;
             }
 
-            // Release the test panel's modal input before opening level-up choices.
+            // Release the test panel's modal input before opening the level-up or class selection UI.
             HidePanel();
             LevelUpManager.DebugLevelUp();
         }
-#endif
 
         private void RestorePlayerHealth()
         {
@@ -532,7 +694,7 @@ namespace Necrocis
             }
         }
 
-        private void CreateItemRow(Transform parent, string label, bool selected, Action onClick)
+        private void CreateItemRow(Transform parent, Sprite icon, string label, bool selected, Action onClick)
         {
             GameObject row = CreateUiObject("Row", parent);
             RectTransform rowRect = row.GetComponent<RectTransform>();
@@ -546,17 +708,50 @@ namespace Necrocis
             Button button = row.AddComponent<Button>();
             button.onClick.AddListener(() => { if (inputScope?.CanInteract == true) onClick?.Invoke(); });
 
+            const float padding = 10f;
+            const float iconSize = 48f;
+            float textLeft = padding;
+            if (icon != null)
+            {
+                Image image = CreateUiObject("Icon", row.transform).AddComponent<Image>();
+                image.sprite = icon;
+                image.preserveAspect = true;
+                image.raycastTarget = false;
+                RectTransform iconRect = image.rectTransform;
+                iconRect.anchorMin = iconRect.anchorMax = new Vector2(0f, 0.5f);
+                iconRect.sizeDelta = new Vector2(iconSize, iconSize);
+                iconRect.anchoredPosition = new Vector2(padding + iconSize * 0.5f, 0f);
+                textLeft += iconSize + padding;
+            }
+
             Text rowText = CreateLabel("Text", row.transform, Vector2.zero, new Vector2(0f, 0f), 22, TextAnchor.MiddleLeft);
             rowText.text = label;
+            rowText.resizeTextForBestFit = true;
+            rowText.resizeTextMinSize = 16;
+            rowText.resizeTextMaxSize = rowText.fontSize;
             rowText.color = new Color(0.95f, 0.95f, 0.95f, 1f);
             RectTransform textRect = rowText.rectTransform;
             textRect.anchorMin = Vector2.zero;
             textRect.anchorMax = Vector2.one;
-            textRect.offsetMin = new Vector2(10f, 0f);
-            textRect.offsetMax = new Vector2(-10f, 0f);
+            textRect.offsetMin = new Vector2(textLeft, 0f);
+            textRect.offsetMax = new Vector2(-padding, 0f);
         }
 
-        private void CreateActionButton(
+        private void ToggleHitTests()
+        {
+            FinalBossPhaseThreeController.ShowHitTests = !FinalBossPhaseThreeController.ShowHitTests;
+            RefreshHitTestLabel();
+            UpdateStatus(FinalBossPhaseThreeController.ShowHitTests
+                ? "하늘색 십자: 피격점   빨강: 공격 판정   노랑: 착지 기록   초록: 안전 구역"
+                : "최종보스 3페이즈 판정 표시를 껐습니다.");
+        }
+
+        private void RefreshHitTestLabel()
+        {
+            hitTestLabel.text = "최종보스 3페이즈 판정 " + (FinalBossPhaseThreeController.ShowHitTests ? "ON" : "OFF");
+        }
+
+        private Text CreateActionButton(
             string name,
             Transform parent,
             Vector2 anchoredPosition,
@@ -584,6 +779,7 @@ namespace Necrocis
             textRect.anchorMax = Vector2.one;
             textRect.offsetMin = Vector2.zero;
             textRect.offsetMax = Vector2.zero;
+            return text;
         }
 
         private Text CreateLabel(
@@ -615,5 +811,8 @@ namespace Necrocis
             obj.transform.SetParent(parent, false);
             return obj;
         }
+#else
+        private void Awake() => enabled = false;
+#endif
     }
 }

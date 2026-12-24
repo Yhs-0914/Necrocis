@@ -13,6 +13,7 @@ namespace Necrocis
             Vector3 facingDirection = GetFacingDirection();
             float damage = PlayerCombatCalculator.GetSkillDamage(warriorSkill1.damage, CurrentPlayerStats);
             HealthEffectSource source = GetSkillHealthEffectSource("warrior/E");
+            using var itemCast = BeginLinkedSkill(isE: true);
             float bleedTickDamage = PlayerCombatCalculator.GetSkillDamage(warriorSkill1.bleedTickDamage, CurrentPlayerStats);
             int hitCount = ApplyForwardArcSkill(
                 center,
@@ -21,9 +22,7 @@ namespace Necrocis
                 warriorSkill1.maxTargets,
                 enemy =>
                 {
-                    uint generation=enemy.SpawnGeneration;
-                    enemy.TakeDamage(damage, source);
-                    if(enemy==null || enemy.SpawnGeneration!=generation)return;
+                    if (!ResolveSkillContact(enemy, damage, source, itemCast)) return;
                     EnemyStatusEffectController status = EnsureStatusController(enemy);
                     status?.ApplyBleed(warriorSkill1.bleedDuration, warriorSkill1.bleedTickInterval, bleedTickDamage, source.WithEffect("bleed"));
                 }, damage);
@@ -34,10 +33,10 @@ namespace Necrocis
                 warriorSkill1.hitEffectLifetime,
                 warriorSkill1.fallbackEffectScale,
                 new Color(0.85f, 0.1f, 0.1f, 0.6f));
-            OrientSkillEffectToward(effect, center, facingDirection);
+            OrientSkillEffectToward(effect, facingDirection, Vector3.right);
             // The prefab is authored at exactly the skill diameter (4.125 * 2).
             // Keep that size fixed so the visual edge stays aligned with the hit arc.
-            StartCoroutine(AnimateWarriorSkillEffect(effect, warriorSkill1.hitEffectLifetime, 1f, 1f));
+            StartCoroutine(AnimateWarriorSkillEffect(effect, warriorSkill1.hitEffectLifetime, 1f, 1f, cleave: true));
 
             if (enableDebugLogs)
             {
@@ -54,6 +53,7 @@ namespace Necrocis
             try
             {
                 HealthEffectSource source = GetSkillHealthEffectSource("warrior/R");
+                using var itemCast = BeginLinkedSkill(isE: false);
                 AudioManager.Instance?.PlaySFX("WarriorSkill2");
 
                 // 전방 적 탐색
@@ -111,8 +111,7 @@ namespace Necrocis
                     float damage = PlayerCombatCalculator.GetSkillDamage(warriorSkill2.damage, CurrentPlayerStats);
                     var hitLife=new EnemyHitLife(hitTarget);
                     Vector3 originalEffectPosition=GetTargetEffectPosition(hitTarget);
-                    hitTarget.TakeDamage(damage, source);
-                    if(hitLife.IsCurrent)
+                    if (ResolveSkillContact(hitTarget, damage, source, itemCast))
                     {
                         EnemyStatusEffectController status = EnsureStatusController(hitTarget);
                         status?.ApplyStun(warriorSkill2.rootDuration);
@@ -138,37 +137,12 @@ namespace Necrocis
             finally { ReleaseWarriorDash(execution); }
         }
 
-        private static void OrientSkillEffectToward(GameObject effect, Vector3 origin, Vector3 direction)
-        {
-            if (effect == null || direction.sqrMagnitude <= 0.0001f)
-            {
-                return;
-            }
-
-            Camera activeCamera = DontStarveCamera.GetActiveCamera();
-            if (activeCamera == null)
-            {
-                effect.transform.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(direction.z, direction.x) * Mathf.Rad2Deg);
-                return;
-            }
-
-            Vector3 screenOrigin = activeCamera.WorldToScreenPoint(origin);
-            Vector3 screenForward = activeCamera.WorldToScreenPoint(origin + direction.normalized);
-            Vector2 screenDirection = screenForward - screenOrigin;
-            if (screenDirection.sqrMagnitude <= 0.0001f)
-            {
-                return;
-            }
-
-            float screenAngle = Mathf.Atan2(screenDirection.y, screenDirection.x) * Mathf.Rad2Deg;
-            effect.transform.rotation = Quaternion.Euler(0f, 0f, screenAngle);
-        }
-
         private static IEnumerator AnimateWarriorSkillEffect(
             GameObject effect,
             float duration,
             float startScaleMultiplier,
-            float endScaleMultiplier)
+            float endScaleMultiplier,
+            bool cleave = false)
         {
             if (effect == null)
             {
@@ -178,6 +152,7 @@ namespace Necrocis
             float safeDuration = Mathf.Max(0.05f, duration);
             Vector3 baseScale = effect.transform.localScale;
             SpriteRenderer[] renderers = effect.GetComponentsInChildren<SpriteRenderer>(true);
+            if (cleave) SkillVisualLayers.Cleave(renderers);
             Color[] baseColors = new Color[renderers.Length];
             for (int i = 0; i < renderers.Length; i++)
             {
@@ -199,7 +174,9 @@ namespace Necrocis
                 float normalizedTime = Mathf.Clamp01(elapsed / safeDuration);
                 float easedTime = 1f - Mathf.Pow(1f - normalizedTime, 3f);
                 effect.transform.localScale = baseScale * Mathf.Lerp(startScaleMultiplier, endScaleMultiplier, easedTime);
-                float alphaMultiplier = 1f - normalizedTime * normalizedTime;
+                float alphaMultiplier = cleave
+                    ? .7f * (1f - Mathf.SmoothStep(0f, 1f, normalizedTime))
+                    : 1f - normalizedTime * normalizedTime;
 
                 for (int i = 0; i < renderers.Length; i++)
                 {

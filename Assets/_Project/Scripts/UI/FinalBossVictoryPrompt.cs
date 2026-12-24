@@ -56,7 +56,7 @@ namespace Necrocis
             Cursor.visible = true;
             canvasObject.SetActive(true);
             if (!string.IsNullOrEmpty(clearSaveError))
-                status.text = "클리어 저장 실패. Yes를 누르면 저장을 재시도합니다.";
+                status.text = "저장에 실패했습니다. ‘메인 메뉴로’를 누르면 다시 저장합니다.";
             NoButton.Select();
             inputScope = new ModalInputScope(this, canvasObject, true, allowAuxiliary: false);
             AudioManager.Instance?.PlaySFX("SettingsOpen");
@@ -123,20 +123,37 @@ namespace Necrocis
             Image dim = CreateImage("Backdrop", canvasObject.transform, new Color(.005f, .002f, .006f, .76f));
             Stretch(dim.rectTransform);
             Image panel = CreateImage("VictoryPanel", dim.transform, new Color(.055f, .012f, .024f, .98f));
-            SetRect(panel.rectTransform, Vector2.one * .5f, new Vector2(820f, 430f), Vector2.zero);
+            SetRect(panel.rectTransform, Vector2.one * .5f, new Vector2(860f, 500f), Vector2.zero);
             Outline border = panel.gameObject.AddComponent<Outline>();
             border.effectColor = new Color(.67f, .12f, .08f, .95f);
             border.effectDistance = new Vector2(3f, -3f);
             Font font = GameUiTheme.LoadFont();
-            Text title = CreateText("Title", panel.transform, "최종보스 처치", font, 42, new Color(1f, .84f, .53f));
-            SetRect(title.rectTransform, Vector2.one * .5f, new Vector2(700f, 66f), new Vector2(0f, 136f));
+            Text title = CreateText("Title", panel.transform, "대뇌 처치", font, 54, new Color(1f, .84f, .53f));
+            SetRect(title.rectTransform, Vector2.one * .5f, new Vector2(700f, 66f), new Vector2(0f, 168f));
             title.alignment = TextAnchor.MiddleCenter;
-            Text question = CreateText("Question", panel.transform, "게임 메인메뉴로 돌아가겠습니까?", font, 32, new Color(1f, .91f, .8f));
-            SetRect(question.rectTransform, Vector2.one * .5f, new Vector2(730f, 100f), new Vector2(0f, 32f));
+            var progress = PlayerDisplayBindings.Progression;
+            if (progress != null)
+            {
+                string job = progress.Job switch
+                {
+                    JobType.Warrior => "전사",
+                    JobType.Archer => "궁수",
+                    JobType.Mage => "법사",
+                    _ => "미전직"
+                };
+                var summary = CreateText("RunSummary", panel.transform,
+                    $"{job}   ·   Lv.{progress.Level}", font, 28, new Color(.8f, .94f, .9f));
+                SetRect(summary.rectTransform, Vector2.one * .5f, new Vector2(720, 48), new Vector2(0, 96));
+                summary.alignment = TextAnchor.MiddleCenter;
+            }
+            var divider = CreateImage("Divider", panel.transform, new Color(.78f, .45f, .25f, .72f));
+            SetRect(divider.rectTransform, Vector2.one * .5f, new Vector2(660, 2), new Vector2(0, 55));
+            Text question = CreateText("Question", panel.transform, "메인 메뉴로 돌아가시겠습니까?", font, 30, new Color(1f, .91f, .8f));
+            SetRect(question.rectTransform, Vector2.one * .5f, new Vector2(730f, 66f), new Vector2(0f, -5f));
             question.alignment = TextAnchor.MiddleCenter;
             question.horizontalOverflow = HorizontalWrapMode.Wrap;
-            YesButton = CreateChoice(panel.transform, "YesButton", "Yes", new Vector2(-178f, -100f), font);
-            NoButton = CreateChoice(panel.transform, "NoButton", "No", new Vector2(178f, -100f), font);
+            YesButton = CreateChoice(panel.transform, "YesButton", "메인 메뉴로", new Vector2(-178f, -100f), font);
+            NoButton = CreateChoice(panel.transform, "NoButton", "여기 남기", new Vector2(178f, -100f), font);
             YesButton.onClick.AddListener(ReturnToMainMenu);
             NoButton.onClick.AddListener(Decline);
             Navigation navigation = new Navigation { mode = Navigation.Mode.Explicit, selectOnLeft = NoButton, selectOnRight = NoButton };
@@ -144,20 +161,24 @@ namespace Necrocis
             navigation.selectOnLeft = navigation.selectOnRight = YesButton;
             NoButton.navigation = navigation;
             status = CreateText("Status", panel.transform, string.Empty, font, 22, new Color(1f, .55f, .45f));
-            SetRect(status.rectTransform, Vector2.one * .5f, new Vector2(700f, 36f), new Vector2(0f, -165f));
+            SetRect(status.rectTransform, Vector2.one * .5f, new Vector2(780f, 76f), new Vector2(0f, -187f));
             status.alignment = TextAnchor.MiddleCenter;
+            status.horizontalOverflow = HorizontalWrapMode.Wrap;
+            status.resizeTextForBestFit = true;
+            status.resizeTextMinSize = 16;
+            status.resizeTextMaxSize = 22;
         }
 
         private static Button CreateChoice(Transform parent, string name, string label, Vector2 position, Font font)
         {
-            Image image = CreateImage(name, parent, new Color(.14f, .035f, .035f, .9f));
+            Image image = CreateImage(name, parent, Color.white);
             SetRect(image.rectTransform, Vector2.one * .5f, new Vector2(300f, 70f), position);
             Button button = image.gameObject.AddComponent<Button>();
             button.targetGraphic = image;
             ColorBlock colors = button.colors;
-            colors.highlightedColor = new Color(1f, .65f, .3f);
-            colors.selectedColor = new Color(1f, .65f, .3f);
-            colors.pressedColor = new Color(.7f, .3f, .1f);
+            colors.normalColor = new Color(.21f, .06f, .09f);
+            colors.highlightedColor = colors.selectedColor = new Color(.49f, .16f, .11f);
+            colors.pressedColor = new Color(.33f, .08f, .05f);
             colors.fadeDuration = .1f;
             button.colors = colors;
             Outline outline = image.gameObject.AddComponent<Outline>();

@@ -1,0 +1,13 @@
+85218121f4b8185477e6c5e1fee8f7ae08e3e16a
+2026-10-12
+Yhs-0914
+Add stomach acid flood cycle and safe traversal landings
+
+M	Assets/_Project/Scenes/Stomach.unity
+M	Assets/_Project/Scripts/Gameplay/Enemies/Core/Behaviors/EnemyCombat.cs
+M	Assets/_Project/Scripts/Gameplay/Enemies/Core/Behaviors/EnemyPooling.cs
+M	Assets/_Project/Scripts/Gameplay/Player/Runtime/ProceduralTerrainMotor.cs
+M	Assets/_Project/Scripts/ProceduralMap/MapGenerator.cs
+M	Assets/_Project/Scripts/World/Biomes/Runtime/ProceduralBiomeBridge.cs
+A	Assets/_Project/Scripts/World/Biomes/Runtime/StomachAcidCycle.cs
+A	Assets/_Project/Scripts/World/Biomes/Runtime/StomachAcidCycle.cs.meta

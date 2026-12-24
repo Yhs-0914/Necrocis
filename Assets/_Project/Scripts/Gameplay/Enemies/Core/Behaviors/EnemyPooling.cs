@@ -82,6 +82,7 @@ namespace Necrocis
             config = config.CreateRuntimeCopy();
             this.owner = owner;
             this.config = config;
+            persistentPlayerAggro = false;
             experienceGranted = false;
             PatternOwnsContact = false;
             SuppressExperienceReward = false;
@@ -116,6 +117,7 @@ namespace Necrocis
             transform.localScale = Vector3.one;
 
             EnsureComponents();
+            statusBodyOverride = null;
             stats.BeginHealthLifetime();
             statusEffectController?.Initialize(this);
             statusEffectController?.ResetEffects();
@@ -215,6 +217,7 @@ namespace Necrocis
 
         private void OnDisable()
         {
+            if (!preservingSuspendedLife && !preparingResume) persistentPlayerAggro = false;
             if(!preservingSuspendedLife&&!preparingResume)logicalLife?.Retire();
             ResetDamageGate();
             stats?.BeginHealthLifetime();

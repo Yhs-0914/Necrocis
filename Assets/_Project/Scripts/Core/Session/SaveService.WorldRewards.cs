@@ -16,6 +16,7 @@ namespace Necrocis
         public static WorldRewardSaveData RememberWorldReward(WorldRewardSaveData reward)
         {
             var existing = FindWorldReward(reward.id);
+            SaveRepository.NormalizeReward(existing ?? reward);
             if (existing != null) return existing;
             if (HasActiveSession)
             {
@@ -39,12 +40,18 @@ namespace Necrocis
                 Debug.LogWarning("[WorldReward] " + error);
         }
 
-        public static bool TryUseBerserkEncounter(string key)
+        public static bool TryUseBerserkEncounter(string key, Action onFirstStart = null)
         {
             if (!HasActiveSession) return true;
             activeRun.world.berserkEncounters ??= new List<string>();
-            if (string.IsNullOrEmpty(key) || activeRun.world.berserkEncounters.Contains(key)) return false;
-            activeRun.world.berserkEncounters.Add(key);
+            if (string.IsNullOrEmpty(key)) return false;
+            // Older slots recorded the same regional boss under region.<biome>.<visit>.
+            var used = activeRun.world.berserkEncounters;
+            if (used.Contains(key) || (key.StartsWith("region.", StringComparison.Ordinal) &&
+                used.Exists(old => old != null && old.StartsWith(key + ".", StringComparison.Ordinal))))
+                return false;
+            used.Add(key);
+            onFirstStart?.Invoke();
             SaveRewardProgress();
             return true;
         }

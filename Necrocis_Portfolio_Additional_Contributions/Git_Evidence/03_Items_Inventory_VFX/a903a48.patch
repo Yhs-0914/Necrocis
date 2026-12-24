@@ -1,0 +1,94 @@
+diff --git a/Assets/_Project/Scripts/Gameplay/Items/Execution/ItemAttackEffects.cs b/Assets/_Project/Scripts/Gameplay/Items/Execution/ItemAttackEffects.cs
+index 933dd6d..fee0e16 100644
+--- a/Assets/_Project/Scripts/Gameplay/Items/Execution/ItemAttackEffects.cs
++++ b/Assets/_Project/Scripts/Gameplay/Items/Execution/ItemAttackEffects.cs
+@@ -50,10 +50,11 @@ namespace Necrocis
+             return aimed.normalized;
+         }
+ 
+-        public void ApplyBeamExplosion(Vector3 center, EnemyController primary, float sourceDamage)
++        public void ApplyBeamExplosion(Vector3 center, EnemyController primary, float sourceDamage, Vector3? beamContact)
+         {
+             if (!ownership.HasExplosiveBloodCell) return;
+             float radius = GetExplosionRadius();
++            ExplosiveBloodCellVfx.Play(center, radius, beamContact);
+             float damage = sourceDamage * GetExplosionDamageMultiplier();
+             HealthEffectSource source = host.GetItemHealthEffectSource(ExplosiveBloodCellId, "beam-explosion");
+             using var targets = EnemyHitLife.CaptureOwned(EnemyController.ActiveEnemyControllers);
+@@ -650,20 +651,7 @@ namespace Necrocis
+                 enemy.TakeDamage(adjustedDamage, source);
+                 TryApplyPostDamageExecutionInstinct(enemy, adjustedDamage, hitLife.Generation);
+                 ApplyCommonOnHitEffects(enemy, adjustedDamage, hitPosition, hitLife.Generation);
+-                Vector3 tentacleStart = host.GetPlayerVisualCenter();
+-                Vector3 tentacleEnd = enemy.transform.position + Vector3.up * 0.4f;
+-                Vector3 tentacleMidpoint = (tentacleStart + tentacleEnd) * 0.5f;
+-                Vector3 extendedHalfLength = (tentacleEnd - tentacleStart) * 0.625f;
+-                host.SpawnLineVisual(
+-                    "OrganTentacleStrike",
+-                    tentacleMidpoint - extendedHalfLength,
+-                    tentacleMidpoint + extendedHalfLength,
+-                    Color.white,
+-                    Color.white,
+-                    0.52f,
+-                    0.24f,
+-                    0.2f,
+-                    OrganTentacleEffectPath);
++                host.SpawnTentacleStrikeVisual(hitPosition);
+                 hitCount++;
+             }
+         }
+@@ -826,6 +814,5 @@ namespace Necrocis
+             randomEnemyCandidates.Clear();
+             return selected;
+         }
+-        private const string OrganTentacleEffectPath = "ItemEffects/organ_tentacle_effect";
+     }
+ }
+diff --git a/Assets/_Project/Scripts/Gameplay/Items/ItemDefinition.cs b/Assets/_Project/Scripts/Gameplay/Items/ItemDefinition.cs
+index 51b4cae..80384fd 100644
+--- a/Assets/_Project/Scripts/Gameplay/Items/ItemDefinition.cs
++++ b/Assets/_Project/Scripts/Gameplay/Items/ItemDefinition.cs
+@@ -63,7 +63,7 @@ namespace Necrocis
+             new ItemDefinition("split_regeneration", "분열 재생", "한 런에 한 번, 체력이 0이 되기 직전 체력 4로 부활하고 1.5초 무적", PlayerItemCategory.BasicProjectile),
+             new ItemDefinition("infected_host", "감염 숙주", "잡몹 처치 시 15% 확률로 6초간 30% 피해의 아군 생성 (최대 2명)", PlayerItemCategory.BasicProjectile),
+             new ItemDefinition("spore_colony", "포자 군집", "일정 시간마다 적에게 달려드는 작은 포자 생명체 소환", PlayerItemCategory.BasicProjectile),
+-            new ItemDefinition("blood_drone", "혈액 드론", "1초마다 가까운 적에게 공격력의 25% 피해", PlayerItemCategory.BasicProjectile),
++            new ItemDefinition("blood_drone", "혈액 드론", "1초마다 드론 반경 9 안의 적에게 유도 혈탄 발사 (공격력의 25% 피해, 가까운 일반 적 우선)", PlayerItemCategory.BasicProjectile),
+             new ItemDefinition("guardian_organ", "수호 장기", "플레이어 주변을 맴돌며 4초마다 적 투사체 하나 방어", PlayerItemCategory.BasicProjectile),
+             new ItemDefinition("tentacle_colony", "촉수 군체", "3초마다 적 2명에게 1.2초간 50% 둔화와 10% 피해", PlayerItemCategory.BasicProjectile),
+             new ItemDefinition("electric_neural_network", "전기 신경망", "적 처치 시 최대 3명에게 공격력 40%의 연쇄 전류 (최소 피해 1, 5초 쿨타임)", PlayerItemCategory.BasicProjectile),
+diff --git a/Assets/_Project/Scripts/Gameplay/Items/ItemDescriptionReadModel.cs b/Assets/_Project/Scripts/Gameplay/Items/ItemDescriptionReadModel.cs
+index f984b4f..2ec72f1 100644
+--- a/Assets/_Project/Scripts/Gameplay/Items/ItemDescriptionReadModel.cs
++++ b/Assets/_Project/Scripts/Gameplay/Items/ItemDescriptionReadModel.cs
+@@ -65,7 +65,7 @@ namespace Necrocis
+                 case PlayerItemIds.SplitRegenerationId: return approved;
+                 case PlayerItemIds.InfectedHostId: return $"일반 적 처치 시 {P(Mathf.Clamp01(values.infectedHostChance))}% 확률로 {F(Mathf.Max(.1f,values.infectedHostLifetime))}초간 공격력의 {P(Mathf.Max(.05f,values.infectedHostDamageMultiplier))}% 피해를 주는 아군 생성 (최대 {F(Mathf.Max(1,values.infectedHostMaxAllies))}명)";
+                 case PlayerItemIds.SporeColonyId: return $"{F(Mathf.Max(.1f,values.sporeSpawnInterval))}초마다 적에게 달려드는 포자 소환 ({F(Mathf.Max(.1f,values.sporeLifetime))}초 유지, 공격력의 {P(Mathf.Max(.05f,values.sporeDamageMultiplier))}% 피해)";
+-                case PlayerItemIds.BloodDroneId: return $"{F(Mathf.Max(.1f,values.bloodDroneFireInterval))}초마다 가까운 적에게 공격력의 {P(Mathf.Max(.05f,values.bloodDroneDamageMultiplier))}% 피해";
++                case PlayerItemIds.BloodDroneId: return $"{F(Mathf.Max(.1f,values.bloodDroneFireInterval))}초마다 드론 반경 {F(Mathf.Max(.1f,values.bloodDroneTargetRadius))} 안의 적에게 유도 혈탄 발사 (공격력의 {P(Mathf.Max(.05f,values.bloodDroneDamageMultiplier))}% 피해, 가까운 일반 적 우선)";
+                 case PlayerItemIds.GuardianOrganId: return $"플레이어 주변을 맴돌며 {F(Mathf.Max(.1f,values.guardianOrganCooldown))}초마다 적 투사체 하나 방어";
+                 case PlayerItemIds.TentacleColonyId: return $"{F(Mathf.Max(.1f,values.tentacleBindInterval))}초마다 적 {F(Mathf.Max(1,values.tentacleMaxTargets))}명에게 {F(Mathf.Max(.1f,values.tentacleBindDuration))}초간 {P(Mathf.Clamp01(values.tentacleSlowRatio))}% 둔화와 공격력의 {P(Mathf.Max(0f,values.tentacleDamageMultiplier))}% 피해";
+                 case PlayerItemIds.ElectricNeuralNetworkId: return approved;
+diff --git a/Assets/_Project/Scripts/Gameplay/Items/WorldItemSpawner.Rewards.cs b/Assets/_Project/Scripts/Gameplay/Items/WorldItemSpawner.Rewards.cs
+index 3fd1e31..441a9d1 100644
+--- a/Assets/_Project/Scripts/Gameplay/Items/WorldItemSpawner.Rewards.cs
++++ b/Assets/_Project/Scripts/Gameplay/Items/WorldItemSpawner.Rewards.cs
+@@ -68,7 +68,6 @@ namespace Necrocis
+                 || terrain.Data.GetCell(cell.x, cell.y).HasLava))
+                 || (merchant != null && merchant.Merchant != null && (merchant.Merchant.Cell - cell).sqrMagnitude < 36)
+                 || System.Array.Exists(recoveryCells, other => (other - cell).sqrMagnitude < 36);
+-            var target = entrance + Vector2Int.right * 10;
+             var candidates = MerchantPlacement.FindCandidates(biome.MapWidth, biome.MapHeight, entrance,
+                 merchant?.BossArea, Walkable, biome.CanStepBetweenHeights, Excluded);
+             if (candidates.Count == 0)
+@@ -77,7 +76,8 @@ namespace Necrocis
+                 fieldBoxHandled = true;
+                 return;
+             }
+-            var spot = candidates.OrderBy(candidate => (candidate.Cell - target).sqrMagnitude).First().Cell;
++            int boxSeed = unchecked(biome.Seed * 397 ^ (int)biome.BiomeType ^ 0x424F58);
++            var spot = candidates[new System.Random(boxSeed).Next(candidates.Count)].Cell;
+             var position = biome.GridToWorldWithHeight(spot.x, spot.y, itemGroundOffset);
+             var reward = existing ?? PrepareReward(id, null, position);
+             if (existing != null)

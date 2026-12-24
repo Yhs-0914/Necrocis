@@ -1,0 +1,1860 @@
+diff --git a/Assets/_Project/Scripts/Gameplay/Player/Progression/LevelUpChoiceService.cs b/Assets/_Project/Scripts/Gameplay/Player/Progression/LevelUpChoiceService.cs
+new file mode 100644
+index 00000000..794da3da
+--- /dev/null
++++ b/Assets/_Project/Scripts/Gameplay/Player/Progression/LevelUpChoiceService.cs
+@@ -0,0 +1,46 @@
++using System.Collections.Generic;
++using UnityEngine;
++
++namespace Necrocis
++{
++    // Active five-choice policy. Legacy four-choice callers keep their existing adapter.
++    public static partial class LevelUpChoiceService
++    {
++        public static List<CharacterStatType> BuildChoices()
++        {
++            var values=new List<CharacterStatType>{CharacterStatType.AttackPower,CharacterStatType.AttackRange,CharacterStatType.AttackSpeed,CharacterStatType.Magic,CharacterStatType.MoveSpeed,CharacterStatType.MaxHealth};
++            for(int i=values.Count-1;i>0;i--){int j=Random.Range(0,i+1);(values[i],values[j])=(values[j],values[i]);}
++            values.RemoveAt(5);return values;
++        }
++        public static int? ApplyChoiceTo(IPlayerGrowthRecipient player,bool ownsBioGamble,LevelProgressionConfig config,CharacterStatType stat,string source, System.Action<CharacterStatType,float,CharacterStatModifierMode> recordResolved)
++        {
++            if(player==null || !player.IsAvailable)return null;
++            if(config!=null && config.bioGambleEnabled && ownsBioGamble)
++            {
++                int delta=Random.Range(config.bioGambleMinDelta,Mathf.Max(config.bioGambleMinDelta,config.bioGambleMaxDelta)+1);
++                bool percent=stat==CharacterStatType.AttackRange || stat==CharacterStatType.AttackSpeed || stat==CharacterStatType.MoveSpeed;
++                float value=percent?delta/100f:delta;
++                var mode=percent?CharacterStatModifierMode.PercentAdd:CharacterStatModifierMode.Flat;
++                player.ApplyModifier(new CharacterStatModifier(stat,value,mode,source));recordResolved(stat,value,mode);
++                if(stat==CharacterStatType.MaxHealth && delta>0)player.Heal(delta);
++                return delta;
++            }
++            if(config==null || !config.TryGetLevelUpStatValue(stat,out var setting))
++            {Debug.LogWarning($"[LevelUpStackChoiceUI] Missing level-up stat config for {stat}.");return null;}
++            float modifier=config.GetRuntimeModifierValue(setting);
++            player.ApplyModifier(new CharacterStatModifier(stat,modifier,setting.mode,source));recordResolved(stat,modifier,setting.mode);
++            if(setting.healWhenPositive && stat==CharacterStatType.MaxHealth && setting.mode==CharacterStatModifierMode.Flat && setting.value>0f)player.Heal(setting.value);
++            return null;
++        }
++        public static LevelUpStatChoice ToLegacyChoice(CharacterStatType stat) => stat switch
++        {
++            CharacterStatType.AttackPower=>LevelUpStatChoice.AttackPowerUp,
++            CharacterStatType.AttackRange=>LevelUpStatChoice.AttackSpeedRangeUp,
++            CharacterStatType.AttackSpeed=>LevelUpStatChoice.AttackSpeedRangeUp,
++            CharacterStatType.Magic=>LevelUpStatChoice.MagicUp,
++            CharacterStatType.MoveSpeed=>LevelUpStatChoice.SpeedUp,
++            _=>LevelUpStatChoice.HealthUp
++        };
++        public static void RecordSelection(CharacterStatType stat) => LevelUpManager.RecordSelection(ToLegacyChoice(stat));
++    }
++}
+diff --git a/Assets/_Project/Scripts/Gameplay/Player/Progression/LevelUpManager.cs b/Assets/_Project/Scripts/Gameplay/Player/Progression/LevelUpManager.cs
+index ecf18e70..5d58a44d 100644
+--- a/Assets/_Project/Scripts/Gameplay/Player/Progression/LevelUpManager.cs
++++ b/Assets/_Project/Scripts/Gameplay/Player/Progression/LevelUpManager.cs
+@@ -6,13 +6,7 @@ using UnityEngine;
+ namespace Necrocis
+ {
+     // 직업 종류 (레벨 10에서 선택)
+-    public enum JobType
+-    {
+-        None,    // 미선택
+-        Warrior, // 전사: 공격력/방어력 특화
+-        Mage,    // 마법사: 마력/쿨타임 특화
+-        Archer   // 궁수: 공격속도/사거리 특화
+-    }
++
+ 
+     /// <summary>
+     /// 경험치, 레벨업, 직업 선택을 관리하는 정적 클래스.
+@@ -400,7 +394,7 @@ namespace Necrocis
+         {
+             get
+             {
+-                LevelProgressionConfig difficultyConfig = DifficultyBalanceService.GetProgressionConfig();
++                LevelProgressionConfig difficultyConfig = ProgressionPolicyBindings.ResolveActiveConfig?.Invoke();
+                 if (difficultyConfig != null)
+                 {
+                     return difficultyConfig;
+diff --git a/Assets/_Project/Scripts/Gameplay/Player/Progression/LevelUpStatCatalog.cs b/Assets/_Project/Scripts/Gameplay/Player/Progression/LevelUpStatCatalog.cs
+index 8e0674bd..991062ae 100644
+--- a/Assets/_Project/Scripts/Gameplay/Player/Progression/LevelUpStatCatalog.cs
++++ b/Assets/_Project/Scripts/Gameplay/Player/Progression/LevelUpStatCatalog.cs
+@@ -3,14 +3,7 @@ using System.Collections.Generic;
+ namespace Necrocis
+ {
+     // 레벨업 시 선택 가능한 스탯 종류
+-    public enum LevelUpStatChoice
+-    {
+-        HealthUp,            // 체력 증가
+-        SpeedUp,             // 이동속도 증가
+-        AttackPowerUp,       // 공격력 증가
+-        AttackSpeedRangeUp,  // 공격속도/사거리 증가
+-        MagicUp              // 마력 증가
+-    }
++
+ 
+     /// <summary>
+     /// 스탯 선택지의 효과를 정의하는 데이터 클래스.
+diff --git a/Assets/_Project/Scripts/Gameplay/Player/Runtime/Health.cs b/Assets/_Project/Scripts/Gameplay/Player/Runtime/Health.cs
+index f21098d9..05a41440 100644
+--- a/Assets/_Project/Scripts/Gameplay/Player/Runtime/Health.cs
++++ b/Assets/_Project/Scripts/Gameplay/Player/Runtime/Health.cs
+@@ -13,6 +13,8 @@ namespace Necrocis
+     {
+         [Tooltip("피격 후 무적 시간(초)")]
+         [SerializeField] private float invincibilityDuration = 0.5f;
++        [Tooltip("분열 재생 부활 후 보호 시간(초)")]
++        [SerializeField] private float revivalInvincibilityDuration = 0.5f;
+         [SerializeField] private float hitFlashInterval = 0.08f;
+         [SerializeField] private Color hitFlashColor = new Color(1f, 0.18f, 0.12f, 1f);
+ 
+@@ -21,10 +23,12 @@ namespace Necrocis
+         private readonly List<SpriteRenderer> cachedSpriteRenderers = new List<SpriteRenderer>();
+         private readonly List<Color> cachedSpriteColors = new List<Color>();
+         private PlayerController playerController;
+-        private PlayerItemCombatEffects itemEffects;
++        private PlayerStats playerStats;
++        private CharacterStats subscribedStats;
++        private PlayerDamageCoordinator damageCoordinator;
+ 
+         // PlayerStats의 CharacterStats를 참조 (PlayerStats가 아직 없으면 null 반환)
+-        private CharacterStats Stats => PlayerStats.Instance?.RuntimeStats;
++        private CharacterStats Stats => playerStats != null ? playerStats.RuntimeStats : null;
+ 
+         public float CurrentHealth => Stats?.CurrentHealth ?? 0f;
+         public float MaxHealth => Stats?.MaxHealth ?? 0f;
+@@ -35,6 +39,7 @@ namespace Necrocis
+         public event Action OnDeath;                         // 사망 시
+ 
+         private bool subscribed; // CharacterStats 이벤트 구독 완료 여부
++        private bool runtimeBound;
+ 
+         private void Awake()
+         {
+@@ -44,7 +49,8 @@ namespace Necrocis
+                 playerController = GetComponentInParent<PlayerController>();
+             }
+ 
+-            itemEffects = GetComponent<PlayerItemCombatEffects>();
++            playerStats = GetComponent<PlayerStats>() ?? GetComponentInParent<PlayerStats>();
++            damageCoordinator = GetComponent<PlayerDamageCoordinator>();
+         }
+ 
+         private void OnEnable()
+@@ -58,137 +64,78 @@ namespace Necrocis
+                 TrySubscribe();
+         }
+ 
+-        // PlayerStats가 준비되면 HP 변경 이벤트 구독
+-        // OnEnable 시점에 PlayerStats가 없을 수 있어서 Update에서도 재시도
++        public void BindRuntime(PlayerController owner, PlayerStats ownerStats, PlayerDamageCoordinator coordinator)
++        {
++            Unsubscribe();
++            playerController = owner;
++            playerStats = ownerStats;
++            damageCoordinator = coordinator;
++            runtimeBound = true;
++            TrySubscribe();
++        }
++
+         private void TrySubscribe()
+         {
+-            if (subscribed || Stats == null) return;
+-            Stats.HealthChanged += HandleHealthChanged;
++            if (subscribed || !runtimeBound || !isActiveAndEnabled) return;
++            if (playerStats == null) playerStats = GetComponent<PlayerStats>() ?? GetComponentInParent<PlayerStats>();
++            if (damageCoordinator == null) damageCoordinator = GetComponent<PlayerDamageCoordinator>();
++            if (Stats == null || damageCoordinator == null) return;
++            subscribedStats = Stats;
++            subscribedStats.HealthChanged += HandleHealthChanged;
+             subscribed = true;
+         }
+ 
+-        private void OnDisable()
++        private void Unsubscribe()
+         {
+-            if (Stats != null)
+-                Stats.HealthChanged -= HandleHealthChanged;
++            if (subscribedStats != null) subscribedStats.HealthChanged -= HandleHealthChanged;
++            subscribedStats = null;
+             subscribed = false;
++        }
++
++        private void OnDisable()
++        {
++            Unsubscribe();
+             StopInvincibilityRoutine();
+             RestoreSpriteColors();
+         }
+ 
+         private void HandleHealthChanged(CharacterStats sender, CharacterHealthChangedEventArgs args)
+         {
+-            OnHealthChanged?.Invoke(args.CurrentValue, args.MaxValue);
+-
+-            if (args.CurrentValue <= 0f && args.PreviousValue > 0f)
+-            {
+-                if (TryReviveFromSplitRegeneration(args.MaxValue))
+-                {
+-                    return;
+-                }
+-
+-                OnDeath?.Invoke();
+-
+-                playerController?.HandleDeath();
+-            }
++            OnHealthChanged?.Invoke(sender.CurrentHealth, sender.MaxHealth);
+         }
+ 
+-        private bool TryReviveFromSplitRegeneration(float maxHealth)
+-        {
+-            if (Stats != null && Stats.CurrentHealth > 0f)
+-            {
+-                return true;
+-            }
++        internal void NotifyResolvedDeath() => OnDeath?.Invoke();
++        internal void BeginHitProtection() => StartInvincibility(invincibilityDuration, true);
++        internal void BeginRevivalProtection() => StartInvincibility(revivalInvincibilityDuration, true);
+ 
+-            PlayerItemCombatEffects effects = ResolveItemEffects();
+-            if (effects == null || Stats == null)
+-            {
+-                return false;
+-            }
+-
+-            if (!effects.TryConsumeSplitRegeneration(0f, maxHealth, out float reviveHealth))
+-            {
+-                return false;
+-            }
+-
+-            Stats.RestoreHealth(reviveHealth);
+-            StartInvincibility(invincibilityDuration, true);
+-            return true;
+-        }
+-
+-        // 데미지 처리: 무적/사망 체크 → 실제 데미지 적용 → 무적 시작
+         public void TakeDamage(float damageAmount, EnemyController sourceEnemy = null)
+         {
+-            TakeDamage(new EnemyDamageRequest(Mathf.Max(0f, damageAmount * DifficultyBalanceService.GetIncomingDamageMultiplier(sourceEnemy)), sourceEnemy));
++            TryTakeDamage(new EnemyDamageRequest(Mathf.Max(0f,
++                damageAmount * DifficultyBalanceService.GetIncomingDamageMultiplier(sourceEnemy)), sourceEnemy));
+         }
+ 
+-        public void TakeDamage(EnemyDamageRequest request)
+-        {
+-            float damageAmount = request.Amount;
+-            EnemyController sourceEnemy = request.Source;
+-            if (isInvincible || IsDead || damageAmount <= 0f) return;
+-            if (Stats == null) return;
+-
+-            float actualDamage = damageAmount;
+-            PlayerItemCombatEffects effects = ResolveItemEffects();
+-            if (effects != null)
+-            {
+-                actualDamage = effects.ProcessIncomingDamage(actualDamage, sourceEnemy);
+-            }
+-
+-            if (actualDamage <= 0f)
+-            {
+-                return;
+-            }
+-
+-            if (effects != null)
+-            {
+-                float currentHealth = Stats.CurrentHealth;
+-                float maxHealth = Stats.MaxHealth;
+-                if (actualDamage >= currentHealth
+-                    && effects.TryConsumeSplitRegeneration(currentHealth, maxHealth, out float reviveHealth))
+-                {
+-                    float targetHealth = Mathf.Clamp(reviveHealth, 0f, maxHealth);
+-                    if (currentHealth > targetHealth)
+-                    {
+-                        Stats.ApplyDamage(currentHealth - targetHealth);
+-                    }
+-                    else if (targetHealth > currentHealth)
+-                    {
+-                        Stats.RestoreHealth(targetHealth - currentHealth);
+-                    }
+-
+-                    StartInvincibility(invincibilityDuration, true);
+-                    return;
+-                }
+-            }
++        public void TakeDamage(EnemyDamageRequest request) => TryTakeDamage(request);
+ 
+-            AudioManager.Instance?.PlaySFX("PlayerHit"); // [Sound] 피격
+-            float appliedDamage = Stats.ApplyDamage(actualDamage);
+-            if (appliedDamage > 0f)
+-            {
+-                Vector3 sourcePosition = sourceEnemy != null
+-                    ? sourceEnemy.transform.position
+-                    : transform.position - Vector3.forward;
+-                CombatVfx.PlayPlayerHit(transform, sourcePosition, appliedDamage, IsDead);
+-            }
+-
+-            if (!IsDead)
+-            {
+-                StartInvincibility(invincibilityDuration, true);
+-            }
++        public DamageResult TryTakeDamage(EnemyDamageRequest request)
++        {
++            return damageCoordinator != null ? damageCoordinator.TryApplyIncoming(request) : DamageResult.Invalid;
+         }
+ 
+-        public void Heal(float amount)
++        public void Heal(float amount) => Heal(amount, playerStats != null
++            ? playerStats.GetHealthEffectSource("legacy-heal", "player:legacy-heal") : HealthEffectSource.Legacy);
++
++        public void Heal(float amount, HealthEffectSource source)
+         {
+             if (IsDead || amount <= 0f) return;
+-            Stats?.RestoreHealth(amount);
++            Stats?.RestoreHealth(amount, source);
+         }
+ 
+         public void ResetHealth()
+         {
+             StopInvincibilityRoutine();
+             RestoreSpriteColors();
++            if (damageCoordinator != null) damageCoordinator.BeginLifetime();
++            else Stats?.BeginHealthLifetime();
+             Stats?.ResetHealthToMax();
+         }
+ 
+@@ -321,14 +268,5 @@ namespace Necrocis
+             }
+         }
+ 
+-        private PlayerItemCombatEffects ResolveItemEffects()
+-        {
+-            if (itemEffects == null)
+-            {
+-                itemEffects = GetComponent<PlayerItemCombatEffects>();
+-            }
+-
+-            return itemEffects;
+-        }
+     }
+ }
+diff --git a/Assets/_Project/Scripts/UI/HUD/PlayerHeartUI.cs b/Assets/_Project/Scripts/UI/HUD/PlayerHeartUI.cs
+index a7ca1cae..a38856ff 100644
+--- a/Assets/_Project/Scripts/UI/HUD/PlayerHeartUI.cs
++++ b/Assets/_Project/Scripts/UI/HUD/PlayerHeartUI.cs
+@@ -18,7 +18,8 @@ namespace Necrocis
+         [SerializeField] private bool autoFindHealth = true;
+ 
+         [Header("References")]
+-        [SerializeField] private Health health;
++        [SerializeField] private MonoBehaviour health;
++        private IHealthDisplay healthDisplay;
+         [SerializeField] private RectTransform heartContainer;
+ 
+         [Header("Sprites")]
+@@ -37,16 +38,17 @@ namespace Necrocis
+ 
+         [Header("Heart Mapping")]
+         [SerializeField] private int healthPerHeart = 2;
++        [Tooltip("Hearts per row. Total heart count always follows maximum HP; zero uses one row.")]
+         [SerializeField] private int maxVisibleHearts = 12;
+         [SerializeField] private Color emptyHeartTint = new Color(1f, 1f, 1f, 0.35f);
+ 
+         private static GameObject persistentCanvas;
+         private readonly List<Image> heartImages = new List<Image>();
+ 
++        private RectTransform boundLayoutContainer;
+         private bool subscribed;
+         private int cachedHeartCount = -1;
+         private Vector2 cachedAppliedHeartSize = new Vector2(-1f, -1f);
+-        private float cachedAppliedSpacing = -1f;
+         private Vector2 cachedAppliedAnchorPos = new Vector2(float.MinValue, float.MinValue);
+ 
+         private void Awake()
+@@ -91,21 +93,11 @@ namespace Necrocis
+ 
+         private void ResolveHealth()
+         {
+-            if (health != null)
+-            {
+-                return;
+-            }
+-
+-            if (!autoFindHealth)
+-            {
+-                return;
+-            }
+-
+-            health = GetComponent<Health>();
+-            if (health == null)
+-            {
+-                health = FindFirstObjectByType<Health>();
+-            }
++            if(health!=null && healthDisplay?.Owner==health)return;
++            if(health==null && !autoFindHealth)return;
++            TryUnsubscribeHealth();
++            healthDisplay=PlayerDisplayBindings.Health(health!=null?health.gameObject:gameObject);
++            health=healthDisplay?.Owner as MonoBehaviour;
+         }
+ 
+         private void TrySubscribeHealth()
+@@ -115,19 +107,19 @@ namespace Necrocis
+                 return;
+             }
+ 
+-            health.OnHealthChanged += HandleHealthChanged;
++            healthDisplay.OnHealthChanged += HandleHealthChanged;
+             subscribed = true;
+         }
+ 
+         private void TryUnsubscribeHealth()
+         {
+-            if (!subscribed || health == null)
++            if (!subscribed || healthDisplay == null)
+             {
+                 subscribed = false;
+                 return;
+             }
+ 
+-            health.OnHealthChanged -= HandleHealthChanged;
++            healthDisplay.OnHealthChanged -= HandleHealthChanged;
+             subscribed = false;
+         }
+ 
+@@ -143,7 +135,7 @@ namespace Necrocis
+                 return;
+             }
+ 
+-            RefreshHearts(health.CurrentHealth, health.MaxHealth);
++            RefreshHearts(healthDisplay.CurrentHealth, healthDisplay.MaxHealth);
+         }
+ 
+         private void EnsureUIReady()
+@@ -265,19 +257,14 @@ namespace Necrocis
+ 
+         private void RefreshHearts(float currentHealth, float maxHealth)
+         {
+-            if (heartContainer == null || maxHealth <= 0f)
+-            {
+-                return;
+-            }
++            if (heartContainer == null) return;
++            SynchronizeContainerIdentity();
++            if (maxHealth <= 0f) { EnsureHeartImageCount(0); ApplyContainerLayoutSettings(); return; }
+ 
+             int valuePerHeart = Mathf.Max(1, healthPerHeart);
+             int maxHealthUnits = Mathf.Max(0, Mathf.RoundToInt(maxHealth));
+             int currentHealthUnits = Mathf.Clamp(Mathf.RoundToInt(currentHealth), 0, maxHealthUnits);
+             int totalHearts = Mathf.Max(1, (maxHealthUnits + valuePerHeart - 1) / valuePerHeart);
+-            if (maxVisibleHearts > 0)
+-            {
+-                totalHearts = Mathf.Min(totalHearts, maxVisibleHearts);
+-            }
+             EnsureHeartImageCount(totalHearts);
+             ApplyContainerLayoutSettings();
+             ApplyHeartSizeToExisting(force: false);
+@@ -331,6 +318,14 @@ namespace Necrocis
+             LayoutRebuilder.ForceRebuildLayoutImmediate(heartContainer);
+         }
+ 
++        private void SynchronizeContainerIdentity()
++        {
++            if(boundLayoutContainer==heartContainer)return;
++            boundLayoutContainer=heartContainer;heartImages.Clear();cachedHeartCount=-1;
++            cachedAppliedHeartSize=new Vector2(-1f,-1f);
++            cachedAppliedAnchorPos=new Vector2(float.MinValue,float.MinValue);
++        }
++
+         private void ApplyContainerLayoutSettings()
+         {
+             if (heartContainer == null)
+@@ -338,22 +333,34 @@ namespace Necrocis
+                 return;
+             }
+ 
++            if(Application.isPlaying)SynchronizeContainerIdentity();
+             if (cachedAppliedAnchorPos != anchoredPosition)
+             {
+                 heartContainer.anchoredPosition = anchoredPosition;
+                 cachedAppliedAnchorPos = anchoredPosition;
+             }
+ 
+-            HorizontalLayoutGroup layout = heartContainer.GetComponent<HorizontalLayoutGroup>();
+-            if (layout == null)
++            if (!Application.isPlaying)
+             {
++                var authoredLayout=heartContainer.GetComponent<HorizontalLayoutGroup>();
++                if(authoredLayout!=null)authoredLayout.spacing=spacing;
+                 return;
+             }
+ 
+-            if (!Mathf.Approximately(cachedAppliedSpacing, spacing))
+-            {
+-                layout.spacing = spacing;
+-                cachedAppliedSpacing = spacing;
++            // Layout is explicit so existing authored single-row containers migrate without
++            // two LayoutGroups competing during Unity's deferred component destruction.
++            var oldLayout=heartContainer.GetComponent<HorizontalLayoutGroup>();
++            if(oldLayout!=null){oldLayout.enabled=false;Destroy(oldLayout);}
++            var fitter=heartContainer.GetComponent<ContentSizeFitter>();if(fitter!=null)fitter.enabled=false;
++            int columns=maxVisibleHearts>0?maxVisibleHearts:Mathf.Max(1,heartImages.Count);
++            int usedColumns=Mathf.Min(columns,heartImages.Count);
++            int rows=(heartImages.Count+columns-1)/columns;
++            var size=new Vector2(Mathf.Max(1f,heartSize.x),Mathf.Max(1f,heartSize.y));
++            heartContainer.sizeDelta=new Vector2(usedColumns*size.x+Mathf.Max(0,usedColumns-1)*spacing,rows*size.y+Mathf.Max(0,rows-1)*spacing);
++            for(int i=0;i<heartImages.Count;i++)
++            {
++                var rect=heartImages[i].rectTransform;rect.anchorMin=rect.anchorMax=rect.pivot=new Vector2(0f,1f);
++                rect.anchoredPosition=new Vector2(i%columns*(size.x+spacing),-(i/columns)*(size.y+spacing));
+             }
+         }
+ 
+diff --git a/Assets/_Project/Scripts/UI/HUD/PlayerSkillCooldownUIBinder.cs b/Assets/_Project/Scripts/UI/HUD/PlayerSkillCooldownUIBinder.cs
+index d867e8d2..159f16a3 100644
+--- a/Assets/_Project/Scripts/UI/HUD/PlayerSkillCooldownUIBinder.cs
++++ b/Assets/_Project/Scripts/UI/HUD/PlayerSkillCooldownUIBinder.cs
+@@ -9,7 +9,9 @@ public class PlayerSkillCooldownUIBinder : MonoBehaviour
+     private static PlayerSkillCooldownUIBinder persistentInstance;
+ 
+     [Header("References")]
+-    [SerializeField] private PlayerClassSkillController skillController;
++    [SerializeField] private MonoBehaviour skillController;
++    private ISkillCooldownDisplay skillDisplay;
++    private const int Skill1=1,Skill2=2;
+     [SerializeField] private SkillCooldownUI skillEUI;
+     [SerializeField] private SkillCooldownUI skillRUI;
+ 
+@@ -91,12 +93,10 @@ public class PlayerSkillCooldownUIBinder : MonoBehaviour
+ 
+     private void TryResolveController()
+     {
+-        if (skillController != null)
+-        {
+-            return;
+-        }
+-
+-        skillController = FindFirstObjectByType<PlayerClassSkillController>();
++        if(skillController!=null && skillDisplay?.Owner==skillController)return;
++        Unsubscribe();
++        skillDisplay=PlayerDisplayBindings.Skills(skillController!=null?skillController.gameObject:gameObject);
++        skillController=skillDisplay?.Owner as MonoBehaviour;
+     }
+ 
+     private void Subscribe()
+@@ -107,24 +107,24 @@ public class PlayerSkillCooldownUIBinder : MonoBehaviour
+             return;
+         }
+ 
+-        skillController.CooldownStarted -= HandleCooldownStarted;
+-        skillController.CooldownStarted += HandleCooldownStarted;
+-        skillController.CooldownReset -= HandleCooldownReset;
+-        skillController.CooldownReset += HandleCooldownReset;
++        skillDisplay.CooldownStarted -= HandleCooldownStarted;
++        skillDisplay.CooldownStarted += HandleCooldownStarted;
++        skillDisplay.CooldownReset -= HandleCooldownReset;
++        skillDisplay.CooldownReset += HandleCooldownReset;
+     }
+ 
+     private void Unsubscribe()
+     {
+-        if (skillController == null)
++        if (skillDisplay == null)
+         {
+             return;
+         }
+ 
+-        skillController.CooldownStarted -= HandleCooldownStarted;
+-        skillController.CooldownReset -= HandleCooldownReset;
++        skillDisplay.CooldownStarted -= HandleCooldownStarted;
++        skillDisplay.CooldownReset -= HandleCooldownReset;
+     }
+ 
+-    private void HandleCooldownStarted(PlayerClassSkillController.SkillSlot slot, float duration)
++    private void HandleCooldownStarted(int slot, float duration)
+     {
+         SkillCooldownUI targetUI = GetTargetUI(slot);
+         if (targetUI == null || !IsSlotUnlocked(slot))
+@@ -135,7 +135,7 @@ public class PlayerSkillCooldownUIBinder : MonoBehaviour
+         targetUI.StartCooldown(duration);
+     }
+ 
+-    private void HandleCooldownReset(PlayerClassSkillController.SkillSlot slot)
++    private void HandleCooldownReset(int slot)
+     {
+         SkillCooldownUI targetUI = GetTargetUI(slot);
+         targetUI?.ForceReady();
+@@ -148,11 +148,11 @@ public class PlayerSkillCooldownUIBinder : MonoBehaviour
+             return;
+         }
+ 
+-        SyncSlot(PlayerClassSkillController.SkillSlot.Skill1);
+-        SyncSlot(PlayerClassSkillController.SkillSlot.Skill2);
++        SyncSlot(Skill1);
++        SyncSlot(Skill2);
+     }
+ 
+-    private void SyncSlot(PlayerClassSkillController.SkillSlot slot)
++    private void SyncSlot(int slot)
+     {
+         SkillCooldownUI targetUI = GetTargetUI(slot);
+         if (targetUI == null)
+@@ -166,11 +166,11 @@ public class PlayerSkillCooldownUIBinder : MonoBehaviour
+             return;
+         }
+ 
+-        float remain = skillController.GetRemainingCooldown(slot);
++        float remain = skillDisplay.GetRemainingCooldown(slot);
+         if (remain > 0f)
+         {
+-            float configured = skillController.GetConfiguredCooldown(slot);
+-            targetUI.StartCooldown(remain, configured);
++            var snapshot = skillDisplay.GetCooldownSnapshot(slot);
++            targetUI.StartCooldown(remain, snapshot.EffectiveDuration);
+             return;
+         }
+ 
+@@ -179,19 +179,19 @@ public class PlayerSkillCooldownUIBinder : MonoBehaviour
+ 
+     private void SubscribeLevelEvents()
+     {
+-        LevelUpManager.OnLevelUp -= HandleLevelProgressOrJobChanged;
+-        LevelUpManager.OnLevelUp += HandleLevelProgressOrJobChanged;
+-        LevelUpManager.OnJobSelect -= HandleLevelProgressOrJobChanged;
+-        LevelUpManager.OnJobSelect += HandleLevelProgressOrJobChanged;
+-        LevelUpManager.OnJobChanged -= HandleJobChanged;
+-        LevelUpManager.OnJobChanged += HandleJobChanged;
++        PlayerDisplayBindings.Progression.LevelChanged -= HandleLevelProgressOrJobChanged;
++        PlayerDisplayBindings.Progression.LevelChanged += HandleLevelProgressOrJobChanged;
++        PlayerDisplayBindings.Progression.JobSelection -= HandleLevelProgressOrJobChanged;
++        PlayerDisplayBindings.Progression.JobSelection += HandleLevelProgressOrJobChanged;
++        PlayerDisplayBindings.Progression.JobChanged -= HandleJobChanged;
++        PlayerDisplayBindings.Progression.JobChanged += HandleJobChanged;
+     }
+ 
+     private void UnsubscribeLevelEvents()
+     {
+-        LevelUpManager.OnLevelUp -= HandleLevelProgressOrJobChanged;
+-        LevelUpManager.OnJobSelect -= HandleLevelProgressOrJobChanged;
+-        LevelUpManager.OnJobChanged -= HandleJobChanged;
++        PlayerDisplayBindings.Progression.LevelChanged -= HandleLevelProgressOrJobChanged;
++        PlayerDisplayBindings.Progression.JobSelection -= HandleLevelProgressOrJobChanged;
++        PlayerDisplayBindings.Progression.JobChanged -= HandleJobChanged;
+     }
+ 
+     private void HandleLevelProgressOrJobChanged()
+@@ -208,19 +208,19 @@ public class PlayerSkillCooldownUIBinder : MonoBehaviour
+ 
+     private void SyncUnlockState()
+     {
+-        skillEUI?.SetUnlocked(IsSlotUnlocked(PlayerClassSkillController.SkillSlot.Skill1));
+-        skillRUI?.SetUnlocked(IsSlotUnlocked(PlayerClassSkillController.SkillSlot.Skill2));
++        skillEUI?.SetUnlocked(IsSlotUnlocked(Skill1));
++        skillRUI?.SetUnlocked(IsSlotUnlocked(Skill2));
+     }
+ 
+-    private bool IsSlotUnlocked(PlayerClassSkillController.SkillSlot slot)
++    private bool IsSlotUnlocked(int slot)
+     {
+-        int skillSlotIndex = slot == PlayerClassSkillController.SkillSlot.Skill1 ? 1 : 2;
+-        return LevelUpManager.IsSkillUnlocked(skillSlotIndex);
++        int skillSlotIndex = slot == Skill1 ? 1 : 2;
++        return PlayerDisplayBindings.Progression.IsSkillUnlocked(skillSlotIndex);
+     }
+ 
+-    private SkillCooldownUI GetTargetUI(PlayerClassSkillController.SkillSlot slot)
++    private SkillCooldownUI GetTargetUI(int slot)
+     {
+-        return slot == PlayerClassSkillController.SkillSlot.Skill1 ? skillEUI : skillRUI;
++        return slot == Skill1 ? skillEUI : skillRUI;
+     }
+ 
+     private void ApplyKeyLabels()
+diff --git a/Assets/_Project/Scripts/UI/HUD/SkillCooldownUI.cs b/Assets/_Project/Scripts/UI/HUD/SkillCooldownUI.cs
+deleted file mode 100644
+index d27e0383..00000000
+--- a/Assets/_Project/Scripts/UI/HUD/SkillCooldownUI.cs
++++ /dev/null
+@@ -1,371 +0,0 @@
+-using System;
+-using System.Collections;
+-using UnityEngine;
+-using UnityEngine.UI;
+-using TMPro;
+-
+-[DisallowMultipleComponent]
+-public class SkillCooldownUI : MonoBehaviour
+-{
+-    private static readonly string[] RemainingTimeFormats = { "F0", "F1", "F2", "F3" };
+-
+-    [Header("UI References")]
+-    [SerializeField] private Image iconImage;
+-    [SerializeField] private Image cooldownFillImage;
+-    [SerializeField] private Button clickButton;
+-    [SerializeField] private CanvasGroup interactionBlocker;
+-    [SerializeField] private Text keyText;
+-    [SerializeField] private Text cooldownText;
+-    [SerializeField] private TMP_Text keyTMPText;
+-    [SerializeField] private TMP_Text cooldownTMPText;
+-
+-    [Header("Visual Settings")]
+-    [SerializeField] private Color readyIconColor = Color.white;
+-    [SerializeField] private Color coolingIconColor = new Color(0.45f, 0.45f, 0.45f, 1f);
+-    [SerializeField] private Color lockedIconColor = new Color(0.45f, 0.45f, 0.45f, 1f);
+-    [SerializeField] private Color cooldownOverlayColor = new Color(0f, 0f, 0f, 0.6f);
+-    [SerializeField] private bool useUnscaledTime;
+-
+-    [Header("Options")]
+-    [SerializeField] private string keyLabel = "E";
+-    [SerializeField] private bool showRemainingSeconds = true;
+-    [SerializeField] private bool blockClickWhileCooling = true;
+-    [SerializeField] [Min(0)] private int remainingTimeDecimalPlaces = 1;
+-
+-    private Coroutine cooldownCoroutine;
+-    private float cooldownDuration;
+-    private float remainingCooldown;
+-    private float normalizedProgress;
+-    private bool cachedButtonInteractable = true;
+-    private bool hasCachedButtonInteractable;
+-    private bool cachedCanvasGroupBlocksRaycasts = true;
+-    private bool hasCachedCanvasGroupBlocksRaycasts;
+-    private int lastDisplayedTimeBucket = int.MinValue;
+-    private int lastDisplayedDecimalPlaces = -1;
+-    private string lastCooldownText;
+-
+-    public bool IsCoolingDown { get; private set; }
+-    public bool IsUnlocked { get; private set; } = true;
+-    public float RemainingCooldown => remainingCooldown;
+-    public float CooldownDuration => cooldownDuration;
+-    public float NormalizedProgress => normalizedProgress;
+-    public event Action<float> CooldownProgressChanged;
+-    public event Action<bool> CooldownStateChanged;
+-
+-    private void Awake()
+-    {
+-        ValidateReferences();
+-        ApplyFillDefaults();
+-        ApplyIdleVisual();
+-        ApplyKeyLabel();
+-    }
+-
+-    private void OnValidate()
+-    {
+-        ApplyFillDefaults();
+-        ApplyKeyLabel();
+-    }
+-
+-    private void OnDisable()
+-    {
+-        if (cooldownCoroutine != null)
+-        {
+-            StopCoroutine(cooldownCoroutine);
+-            cooldownCoroutine = null;
+-        }
+-
+-        SetButtonInteractableDuringCooldown(isCoolingDown: false);
+-    }
+-
+-    public void SetKeyLabel(string label)
+-    {
+-        keyLabel = label;
+-        ApplyKeyLabel();
+-    }
+-
+-    public void StartCooldown(float seconds)
+-    {
+-        StartCooldown(seconds, seconds);
+-    }
+-
+-    public void StartCooldown(float remainingSeconds, float totalDurationSeconds)
+-    {
+-        if (!IsUnlocked)
+-        {
+-            ForceReady();
+-            return;
+-        }
+-
+-        float safeRemain = Mathf.Max(0f, remainingSeconds);
+-        float safeTotal = Mathf.Max(safeRemain, totalDurationSeconds);
+-
+-        if (cooldownCoroutine != null)
+-        {
+-            StopCoroutine(cooldownCoroutine);
+-            cooldownCoroutine = null;
+-        }
+-
+-        if (safeRemain <= 0f)
+-        {
+-            ForceReady();
+-            return;
+-        }
+-
+-        cooldownCoroutine = StartCoroutine(CooldownRoutine(safeRemain, safeTotal));
+-    }
+-
+-    public void SetIconSprite(Sprite sprite, bool syncOverlaySprite = true)
+-    {
+-        if (iconImage != null)
+-        {
+-            iconImage.sprite = sprite;
+-        }
+-
+-        if (syncOverlaySprite && cooldownFillImage != null)
+-        {
+-            cooldownFillImage.sprite = sprite;
+-        }
+-    }
+-
+-    public void ForceReady()
+-    {
+-        IsCoolingDown = false;
+-        cooldownDuration = 0f;
+-        remainingCooldown = 0f;
+-        normalizedProgress = 0f;
+-        lastDisplayedTimeBucket = int.MinValue;
+-        lastDisplayedDecimalPlaces = -1;
+-        SetFillAmount(0f);
+-        SetCooldownText(string.Empty);
+-        SetButtonInteractableDuringCooldown(isCoolingDown: !IsUnlocked);
+-        ApplyIdleVisual();
+-        CooldownStateChanged?.Invoke(false);
+-        CooldownProgressChanged?.Invoke(0f);
+-    }
+-
+-    public void SetUnlocked(bool unlocked)
+-    {
+-        if (IsUnlocked == unlocked)
+-        {
+-            return;
+-        }
+-
+-        IsUnlocked = unlocked;
+-        ForceReady();
+-    }
+-
+-    private IEnumerator CooldownRoutine(float remainingDuration, float totalDuration)
+-    {
+-        IsCoolingDown = true;
+-        cooldownDuration = Mathf.Max(0.0001f, totalDuration);
+-        remainingCooldown = Mathf.Max(0f, remainingDuration);
+-        ApplyCoolingVisual();
+-        CooldownStateChanged?.Invoke(true);
+-        SetButtonInteractableDuringCooldown(isCoolingDown: true);
+-        UpdateVisualByRemainingTime(remainingCooldown);
+-
+-        while (remainingCooldown > 0f)
+-        {
+-            float deltaTime = useUnscaledTime ? Time.unscaledDeltaTime : Time.deltaTime;
+-            remainingCooldown = Mathf.Max(0f, remainingCooldown - deltaTime);
+-            UpdateVisualByRemainingTime(remainingCooldown);
+-            yield return null;
+-        }
+-
+-        if (remainingCooldown <= 0f)
+-        {
+-            cooldownCoroutine = null;
+-            ForceReady();
+-        }
+-    }
+-
+-    private void ValidateReferences()
+-    {
+-        if (iconImage == null)
+-        {
+-            Debug.LogWarning($"[{nameof(SkillCooldownUI)}] Icon Image is not assigned on {name}.", this);
+-        }
+-
+-        if (cooldownFillImage == null)
+-        {
+-            Debug.LogWarning($"[{nameof(SkillCooldownUI)}] Cooldown Fill Image is not assigned on {name}.", this);
+-        }
+-    }
+-
+-    private void ApplyFillDefaults()
+-    {
+-        if (cooldownFillImage == null)
+-        {
+-            return;
+-        }
+-
+-        if (iconImage != null && cooldownFillImage.sprite == null)
+-        {
+-            cooldownFillImage.sprite = iconImage.sprite;
+-        }
+-
+-        cooldownFillImage.type = Image.Type.Filled;
+-        cooldownFillImage.fillMethod = Image.FillMethod.Vertical;
+-        cooldownFillImage.fillOrigin = (int)Image.OriginVertical.Bottom;
+-        cooldownFillImage.raycastTarget = false;
+-        cooldownFillImage.color = cooldownOverlayColor;
+-        cooldownFillImage.fillAmount = 0f;
+-    }
+-
+-    private void ApplyReadyVisual()
+-    {
+-        if (iconImage != null)
+-        {
+-            iconImage.color = readyIconColor;
+-        }
+-    }
+-
+-    private void ApplyCoolingVisual()
+-    {
+-        if (iconImage != null)
+-        {
+-            iconImage.color = coolingIconColor;
+-        }
+-    }
+-
+-    private void ApplyLockedVisual()
+-    {
+-        if (iconImage != null)
+-        {
+-            iconImage.color = lockedIconColor;
+-        }
+-    }
+-
+-    private void ApplyIdleVisual()
+-    {
+-        if (IsUnlocked)
+-        {
+-            ApplyReadyVisual();
+-            return;
+-        }
+-
+-        ApplyLockedVisual();
+-    }
+-
+-    private void ApplyKeyLabel()
+-    {
+-        if (keyText != null)
+-        {
+-            keyText.text = keyLabel;
+-        }
+-
+-        if (keyTMPText != null)
+-        {
+-            keyTMPText.text = keyLabel;
+-        }
+-    }
+-
+-    private void UpdateRemainingText(float seconds)
+-    {
+-        if (!showRemainingSeconds)
+-        {
+-            lastDisplayedTimeBucket = int.MinValue;
+-            lastDisplayedDecimalPlaces = -1;
+-            SetCooldownText(string.Empty);
+-            return;
+-        }
+-
+-        int decimals = Mathf.Clamp(remainingTimeDecimalPlaces, 0, 3);
+-        double scale = decimals == 0 ? 1d : decimals == 1 ? 10d : decimals == 2 ? 100d : 1000d;
+-        int displayBucket = (int)Math.Round(seconds * scale, MidpointRounding.ToEven);
+-        if (displayBucket == lastDisplayedTimeBucket && decimals == lastDisplayedDecimalPlaces)
+-        {
+-            return;
+-        }
+-
+-        lastDisplayedTimeBucket = displayBucket;
+-        lastDisplayedDecimalPlaces = decimals;
+-        SetCooldownText(seconds.ToString(RemainingTimeFormats[decimals]));
+-    }
+-
+-    private void SetCooldownText(string value)
+-    {
+-        if (string.Equals(lastCooldownText, value, StringComparison.Ordinal))
+-        {
+-            return;
+-        }
+-
+-        lastCooldownText = value;
+-        if (cooldownText != null)
+-        {
+-            cooldownText.text = value;
+-        }
+-
+-        if (cooldownTMPText != null)
+-        {
+-            cooldownTMPText.text = value;
+-        }
+-    }
+-
+-    private void SetFillAmount(float value)
+-    {
+-        float clamped = Mathf.Clamp01(value);
+-        normalizedProgress = clamped;
+-
+-        if (cooldownFillImage != null)
+-        {
+-            cooldownFillImage.fillAmount = clamped;
+-        }
+-
+-        CooldownProgressChanged?.Invoke(clamped);
+-    }
+-
+-    private void UpdateVisualByRemainingTime(float remaining)
+-    {
+-        float progress = cooldownDuration <= 0f ? 1f : 1f - Mathf.Clamp01(remaining / cooldownDuration);
+-        SetFillAmount(progress);
+-        UpdateRemainingText(remaining);
+-    }
+-
+-    private void SetButtonInteractableDuringCooldown(bool isCoolingDown)
+-    {
+-        if (!blockClickWhileCooling)
+-        {
+-            return;
+-        }
+-
+-        if (isCoolingDown)
+-        {
+-            if (clickButton != null)
+-            {
+-                if (!hasCachedButtonInteractable)
+-                {
+-                    cachedButtonInteractable = clickButton.interactable;
+-                    hasCachedButtonInteractable = true;
+-                }
+-
+-                clickButton.interactable = false;
+-            }
+-
+-            if (interactionBlocker != null)
+-            {
+-                if (!hasCachedCanvasGroupBlocksRaycasts)
+-                {
+-                    cachedCanvasGroupBlocksRaycasts = interactionBlocker.blocksRaycasts;
+-                    hasCachedCanvasGroupBlocksRaycasts = true;
+-                }
+-
+-                interactionBlocker.blocksRaycasts = false;
+-            }
+-
+-            return;
+-        }
+-
+-        if (clickButton != null && hasCachedButtonInteractable)
+-        {
+-            clickButton.interactable = cachedButtonInteractable;
+-            hasCachedButtonInteractable = false;
+-        }
+-
+-        if (interactionBlocker != null && hasCachedCanvasGroupBlocksRaycasts)
+-        {
+-            interactionBlocker.blocksRaycasts = cachedCanvasGroupBlocksRaycasts;
+-            hasCachedCanvasGroupBlocksRaycasts = false;
+-        }
+-    }
+-}
+diff --git a/Assets/_Project/Scripts/UI/LevelUp/ClassChoiceUI.cs b/Assets/_Project/Scripts/UI/LevelUp/ClassChoiceUI.cs
+index c5569a9c..070c890c 100644
+--- a/Assets/_Project/Scripts/UI/LevelUp/ClassChoiceUI.cs
++++ b/Assets/_Project/Scripts/UI/LevelUp/ClassChoiceUI.cs
+@@ -28,8 +28,7 @@ public class ClassChoiceUI : MonoBehaviour
+     [SerializeField] private float uiScaleMultiplier = 1f;
+ 
+     private bool isBound;
+-    private bool pausedByThisUI;
+-    private float previousTimeScale = 1f;
++    private ModalInputScope inputScope;
+     private Canvas classCanvasRoot;
+     private GameObject overlayBlocker;
+     private bool cachedAuthoredUIScale;
+@@ -108,6 +107,7 @@ public class ClassChoiceUI : MonoBehaviour
+ 
+     private void SelectJob(JobType job)
+     {
++        if (inputScope?.CanInteract != true) return;
+         if (job == JobType.None || LevelUpManager.GetCurrentJob() != JobType.None)
+         {
+             AudioManager.Instance?.PlaySFX("UIInvalid");
+@@ -148,39 +148,15 @@ public class ClassChoiceUI : MonoBehaviour
+ 
+         classChoiceUI.transform.SetAsLastSibling();
+ 
+-        if (!pauseGameWhileOpen || pausedByThisUI)
+-        {
+-            return;
+-        }
+-
+-        previousTimeScale = Time.timeScale;
+-        Time.timeScale = 0f;
+-        pausedByThisUI = true;
++        inputScope ??= new ModalInputScope(this,
++            classCanvasRoot != null ? classCanvasRoot.gameObject : classChoiceUI, pauseGameWhileOpen);
+     }
+ 
+     private void HideUI(bool forceRestoreTimeScale = true)
+     {
+-        if (overlayBlocker != null && overlayBlocker.activeSelf)
+-        {
+-            overlayBlocker.SetActive(false);
+-        }
+-
+-        if (classChoiceUI != null && classChoiceUI.activeSelf)
+-        {
+-            classChoiceUI.SetActive(false);
+-        }
+-
+-        if (!pausedByThisUI)
+-        {
+-            return;
+-        }
+-
+-        if (forceRestoreTimeScale)
+-        {
+-            Time.timeScale = previousTimeScale;
+-        }
+-
+-        pausedByThisUI = false;
++        if (overlayBlocker != null && overlayBlocker.activeSelf) overlayBlocker.SetActive(false);
++        if (classChoiceUI != null && classChoiceUI.activeSelf) classChoiceUI.SetActive(false);
++        inputScope?.Dispose(); inputScope = null;
+     }
+ 
+     private void ResolveReferences()
+@@ -284,7 +260,7 @@ public class ClassChoiceUI : MonoBehaviour
+         }
+ 
+         Transform playerTransform = player.transform;
+-        if (attachScriptObjectToPlayer && transform.parent != playerTransform)
++        if (attachScriptObjectToPlayer && transform != playerTransform && transform.parent != playerTransform)
+         {
+             transform.SetParent(playerTransform, false);
+         }
+diff --git a/Assets/_Project/Scripts/UI/LevelUp/LevelUpStackChoiceUI.cs b/Assets/_Project/Scripts/UI/LevelUp/LevelUpStackChoiceUI.cs
+index f00f9172..e3d75876 100644
+--- a/Assets/_Project/Scripts/UI/LevelUp/LevelUpStackChoiceUI.cs
++++ b/Assets/_Project/Scripts/UI/LevelUp/LevelUpStackChoiceUI.cs
+@@ -68,8 +68,7 @@ public class LevelUpStackChoiceUI : MonoBehaviour
+     private readonly Image[] statValueBadges = new Image[VisibleChoiceCount];
+ 
+     private Canvas levelUpCanvasRoot;
+-    private bool pausedByThisUI;
+-    private float previousTimeScale = 1f;
++    private ModalInputScope inputScope;
+     private bool cachedAuthoredUIScale;
+     private Vector3 authoredUIScale = Vector3.one;
+     private bool selectionInProgress;
+@@ -115,7 +114,7 @@ public class LevelUpStackChoiceUI : MonoBehaviour
+ 
+     private void Update()
+     {
+-        if (stackChoicePanel == null || !stackChoicePanel.activeInHierarchy || selectionInProgress)
++        if (stackChoicePanel == null || !stackChoicePanel.activeInHierarchy || selectionInProgress || inputScope?.CanInteract != true)
+         {
+             return;
+         }
+@@ -144,18 +143,7 @@ public class LevelUpStackChoiceUI : MonoBehaviour
+         }
+ 
+         currentChoices.Clear();
+-        List<StackStatType> allStats = new List<StackStatType>
+-        {
+-            StackStatType.AttackPower,
+-            StackStatType.AttackRange,
+-            StackStatType.AttackSpeed,
+-            StackStatType.Magic,
+-            StackStatType.MoveSpeed,
+-            StackStatType.MaxHealth
+-        };
+-
+-        Shuffle(allStats);
+-        currentChoices.AddRange(allStats.Take(VisibleChoiceCount));
++        currentChoices.AddRange(LevelUpChoiceService.BuildChoices().Select(type=>(StackStatType)System.Enum.Parse(typeof(StackStatType),type.ToString())));
+         selectionInProgress = false;
+         EnsureStatValueUI();
+ 
+@@ -204,6 +192,7 @@ public class LevelUpStackChoiceUI : MonoBehaviour
+ 
+     private void SelectChoice(int index)
+     {
++        if (inputScope?.CanInteract != true) return;
+         Debug.Log($"[LevelUpStackChoiceUI] SelectChoice called. index={index}, currentChoices={currentChoices.Count}, panelActive={(stackChoicePanel != null && stackChoicePanel.activeInHierarchy)}");
+ 
+         if (selectionInProgress)
+@@ -225,7 +214,7 @@ public class LevelUpStackChoiceUI : MonoBehaviour
+         SetButtonsInteractable(false);
+ 
+         int? bioGambleResult = ApplyStat(currentChoices[index]);
+-        LevelUpManager.RecordSelection(MapToLegacyChoice(currentChoices[index]));
++        LevelUpChoiceService.RecordSelection(ToCharacterStatType(currentChoices[index]));
+ 
+         if (bioGambleResult.HasValue)
+         {
+@@ -266,55 +255,19 @@ public class LevelUpStackChoiceUI : MonoBehaviour
+ 
+     private int? ApplyStat(StackStatType statType)
+     {
+-        PlayerStats playerStats = PlayerStats.Instance ?? FindFirstObjectByType<PlayerStats>();
+-        if (playerStats == null)
++        IPlayerGrowthRecipient recipient = GrowthChoiceBindings.ResolveRecipient?.Invoke();
++        if (recipient == null || !recipient.IsAvailable)
+         {
+             Debug.LogWarning("[LevelUpStackChoiceUI] PlayerStats instance not found.");
+             return null;
+         }
+-
+         string source = $"LevelUpStackChoiceUI_{statType}_{selectionSerial++}";
+-        PlayerItemManager itemManager = PlayerItemManager.Instance ?? playerStats.GetComponent<PlayerItemManager>();
+-        LevelProgressionConfig config = LevelUpManager.Config;
+-        bool hasBioGamble = HasBioGamble(config, itemManager);
+-        if (hasBioGamble)
+-        {
+-            int minDelta = config.bioGambleMinDelta;
+-            int maxDelta = Mathf.Max(minDelta, config.bioGambleMaxDelta);
+-            int randomDelta = Random.Range(minDelta, maxDelta + 1);
+-            ApplyBioGambleStat(playerStats, statType, randomDelta, source);
+-            return randomDelta;
+-        }
+-
+-        CharacterStatType characterStatType = ToCharacterStatType(statType);
+-        if (config == null || !config.TryGetLevelUpStatValue(characterStatType, out LevelUpStatValueConfig valueConfig))
+-        {
+-            Debug.LogWarning($"[LevelUpStackChoiceUI] Missing level-up stat config for {characterStatType}.");
+-            return null;
+-        }
+-
+-        float modifierValue = config.GetRuntimeModifierValue(valueConfig);
+-        playerStats.ApplyModifier(new CharacterStatModifier(characterStatType, modifierValue, valueConfig.mode, source));
+-        LevelUpManager.RecordResolvedModifier(characterStatType, modifierValue, valueConfig.mode);
+-        if (valueConfig.healWhenPositive
+-            && characterStatType == CharacterStatType.MaxHealth
+-            && valueConfig.mode == CharacterStatModifierMode.Flat
+-            && valueConfig.value > 0f)
+-        {
+-            playerStats.Heal(valueConfig.value);
+-        }
+-
+-        return null;
++        bool ownsBioGamble = GrowthChoiceBindings.OwnsBioGamble?.Invoke(recipient) ?? false;
++        return LevelUpChoiceService.ApplyChoiceTo(recipient,ownsBioGamble,LevelUpManager.Config,ToCharacterStatType(statType),source,LevelUpManager.RecordResolvedModifier);
+     }
+ 
+-    private static bool HasBioGamble(LevelProgressionConfig config, PlayerItemManager itemManager = null)
+-    {
+-        itemManager ??= PlayerItemManager.Instance ?? Object.FindFirstObjectByType<PlayerItemManager>();
+-        return config != null
+-            && config.bioGambleEnabled
+-            && itemManager != null
+-            && itemManager.ContainsItem(PlayerItemCombatEffects.BioGambleId);
+-    }
++    private static bool HasBioGamble(LevelProgressionConfig config)
++        => config != null && config.bioGambleEnabled && (GrowthChoiceBindings.AnyPlayerOwnsBioGamble?.Invoke() ?? false);
+ 
+     private static void PlayStatSelectionSfx(StackStatType statType)
+     {
+@@ -332,41 +285,6 @@ public class LevelUpStackChoiceUI : MonoBehaviour
+         AudioManager.Instance?.PlaySFX(soundKey);
+     }
+ 
+-    private static void ApplyBioGambleStat(PlayerStats playerStats, StackStatType statType, int randomDelta, string source)
+-    {
+-        switch (statType)
+-        {
+-            case StackStatType.AttackPower:
+-                playerStats.ApplyModifier(new CharacterStatModifier(CharacterStatType.AttackPower, randomDelta, CharacterStatModifierMode.Flat, source));
+-                LevelUpManager.RecordResolvedModifier(CharacterStatType.AttackPower, randomDelta, CharacterStatModifierMode.Flat);
+-                break;
+-            case StackStatType.AttackRange:
+-                playerStats.ApplyModifier(new CharacterStatModifier(CharacterStatType.AttackRange, randomDelta / 100f, CharacterStatModifierMode.PercentAdd, source));
+-                LevelUpManager.RecordResolvedModifier(CharacterStatType.AttackRange, randomDelta / 100f, CharacterStatModifierMode.PercentAdd);
+-                break;
+-            case StackStatType.AttackSpeed:
+-                playerStats.ApplyModifier(new CharacterStatModifier(CharacterStatType.AttackSpeed, randomDelta / 100f, CharacterStatModifierMode.PercentAdd, source));
+-                LevelUpManager.RecordResolvedModifier(CharacterStatType.AttackSpeed, randomDelta / 100f, CharacterStatModifierMode.PercentAdd);
+-                break;
+-            case StackStatType.Magic:
+-                playerStats.ApplyModifier(new CharacterStatModifier(CharacterStatType.Magic, randomDelta, CharacterStatModifierMode.Flat, source));
+-                LevelUpManager.RecordResolvedModifier(CharacterStatType.Magic, randomDelta, CharacterStatModifierMode.Flat);
+-                break;
+-            case StackStatType.MoveSpeed:
+-                playerStats.ApplyModifier(new CharacterStatModifier(CharacterStatType.MoveSpeed, randomDelta / 100f, CharacterStatModifierMode.PercentAdd, source));
+-                LevelUpManager.RecordResolvedModifier(CharacterStatType.MoveSpeed, randomDelta / 100f, CharacterStatModifierMode.PercentAdd);
+-                break;
+-            case StackStatType.MaxHealth:
+-                playerStats.ApplyModifier(new CharacterStatModifier(CharacterStatType.MaxHealth, randomDelta, CharacterStatModifierMode.Flat, source));
+-                LevelUpManager.RecordResolvedModifier(CharacterStatType.MaxHealth, randomDelta, CharacterStatModifierMode.Flat);
+-                if (randomDelta > 0)
+-                {
+-                    playerStats.Heal(randomDelta);
+-                }
+-                break;
+-        }
+-    }
+-
+     private void EnsureStatValueUI()
+     {
+         if (statButtons == null)
+@@ -746,7 +664,7 @@ public class LevelUpStackChoiceUI : MonoBehaviour
+         }
+ 
+         Transform playerTransform = player.transform;
+-        if (attachScriptObjectToPlayer && transform.parent != playerTransform)
++        if (attachScriptObjectToPlayer && transform != playerTransform && transform.parent != playerTransform)
+         {
+             transform.SetParent(playerTransform, false);
+         }
+@@ -911,34 +829,14 @@ public class LevelUpStackChoiceUI : MonoBehaviour
+ 
+         stackChoicePanel.transform.SetAsLastSibling();
+ 
+-        if (!pauseGameWhileOpen || pausedByThisUI)
+-        {
+-            return;
+-        }
+-
+-        previousTimeScale = Time.timeScale;
+-        Time.timeScale = 0f;
+-        pausedByThisUI = true;
++        inputScope ??= new ModalInputScope(this,
++            levelUpCanvasRoot != null ? levelUpCanvasRoot.gameObject : stackChoicePanel, pauseGameWhileOpen);
+     }
+ 
+     private void HideUI(bool forceRestoreTimeScale = true)
+     {
+-        if (stackChoicePanel != null && stackChoicePanel.activeSelf)
+-        {
+-            stackChoicePanel.SetActive(false);
+-        }
+-
+-        if (!pausedByThisUI)
+-        {
+-            return;
+-        }
+-
+-        if (forceRestoreTimeScale)
+-        {
+-            Time.timeScale = previousTimeScale;
+-        }
+-
+-        pausedByThisUI = false;
++        if (stackChoicePanel != null && stackChoicePanel.activeSelf) stackChoicePanel.SetActive(false);
++        inputScope?.Dispose(); inputScope = null;
+     }
+ 
+     private void SetButtonsInteractable(bool interactable)
+@@ -1037,29 +935,6 @@ public class LevelUpStackChoiceUI : MonoBehaviour
+         return null;
+     }
+ 
+-    private static void Shuffle<T>(IList<T> list)
+-    {
+-        for (int i = list.Count - 1; i > 0; i--)
+-        {
+-            int j = Random.Range(0, i + 1);
+-            (list[i], list[j]) = (list[j], list[i]);
+-        }
+-    }
+-
+-    private static LevelUpStatChoice MapToLegacyChoice(StackStatType statType)
+-    {
+-        return statType switch
+-        {
+-            StackStatType.AttackPower => LevelUpStatChoice.AttackPowerUp,
+-            StackStatType.AttackRange => LevelUpStatChoice.AttackSpeedRangeUp,
+-            StackStatType.AttackSpeed => LevelUpStatChoice.AttackSpeedRangeUp,
+-            StackStatType.Magic => LevelUpStatChoice.MagicUp,
+-            StackStatType.MoveSpeed => LevelUpStatChoice.SpeedUp,
+-            StackStatType.MaxHealth => LevelUpStatChoice.HealthUp,
+-            _ => LevelUpStatChoice.HealthUp
+-        };
+-    }
+-
+     private static CharacterStatType ToCharacterStatType(StackStatType statType)
+     {
+         return statType switch
+diff --git a/Assets/_Project/Scripts/UI/LevelUp/LevelUpUI.cs b/Assets/_Project/Scripts/UI/LevelUp/LevelUpUI.cs
+index 0dd167a1..5af4b07d 100644
+--- a/Assets/_Project/Scripts/UI/LevelUp/LevelUpUI.cs
++++ b/Assets/_Project/Scripts/UI/LevelUp/LevelUpUI.cs
+@@ -30,6 +30,7 @@ namespace Necrocis
+         private List<GameObject> choiceButtons = new List<GameObject>();  // 생성된 버튼 목록 (정리용)
+         private List<LevelUpStatChoice> currentChoices = new List<LevelUpStatChoice>(); // 현재 표시 중인 스탯 선택지
+         private List<JobType> currentJobs = new List<JobType>();          // 현재 표시 중인 직업 선택지
++        private ModalInputScope inputScope;
+         private bool isShowing;      // UI 표시 중 여부
+         private bool isJobSelection; // 직업 선택 모드 여부 (스탯 선택과 구분)
+ 
+@@ -55,13 +56,14 @@ namespace Necrocis
+         {
+             LevelUpManager.OnLevelUp -= ShowLevelUpChoices;
+             LevelUpManager.OnJobSelect -= ShowJobSelection;
++            HideUI();
+         }
+ 
+         private void Start()
+         {
+             EnsureEventSystem(); // EventSystem이 없으면 UI 클릭이 안 되므로 보장
+-            BuildUI();
+-            uiRoot.SetActive(false);
++            if (uiRoot == null) BuildUI();
++            if (!isShowing) uiRoot.SetActive(false);
+         }
+ 
+         // UI 클릭 처리를 위한 EventSystem 보장
+@@ -78,7 +80,7 @@ namespace Necrocis
+         // 숫자키 입력으로 선택 처리 (직업 선택: 1~3, 스탯 선택: 1~4)
+         private void Update()
+         {
+-            if (!isShowing) return;
++            if (!isShowing || inputScope?.CanInteract != true) return;
+ 
+             var input = InputManager.Instance;
+             if (input == null) return;
+@@ -108,6 +110,7 @@ namespace Necrocis
+         // 레벨업 시 호출: 랜덤 스탯 선택지 4개를 표시하고 게임 일시정지
+         private void ShowLevelUpChoices()
+         {
++            if (uiRoot == null) { EnsureEventSystem(); BuildUI(); }
+             List<LevelUpStatChoice> choices = LevelUpManager.GetRandomChoices();
+             if (choices == null || choices.Count == 0) return;
+ 
+@@ -125,12 +128,13 @@ namespace Necrocis
+ 
+             uiRoot.SetActive(true);
+             isShowing = true;
+-            Time.timeScale = 0f; // 게임 일시정지
++            inputScope ??= new ModalInputScope(this, uiRoot, true);
+         }
+ 
+         // 레벨 10 도달 시 호출: 직업 3종 (전사/마법사/궁수) 선택 UI 표시
+         private void ShowJobSelection()
+         {
++            if (uiRoot == null) { EnsureEventSystem(); BuildUI(); }
+             currentJobs = new List<JobType> { JobType.Warrior, JobType.Mage, JobType.Archer };
+             isJobSelection = true;
+ 
+@@ -147,12 +151,13 @@ namespace Necrocis
+ 
+             uiRoot.SetActive(true);
+             isShowing = true;
+-            Time.timeScale = 0f;
++            inputScope ??= new ModalInputScope(this, uiRoot, true);
+         }
+ 
+         // 직업 선택 처리: LevelUpManager에 직업 설정 → 대기 레벨업 있으면 계속 진행
+         private void SelectJob(JobType job)
+         {
++            if (inputScope?.CanInteract != true) return;
+             AudioManager.Instance?.PlaySFX("UISelect");
+             LevelUpManager.SetJob(job);
+             isJobSelection = false;
+@@ -164,9 +169,7 @@ namespace Necrocis
+             }
+             else
+             {
+-                uiRoot.SetActive(false);
+-                isShowing = false;
+-                Time.timeScale = 1f; // 게임 재개
++                HideUI();
+                 GrantPostLevelUpInvincibility();
+             }
+         }
+@@ -229,6 +232,7 @@ namespace Necrocis
+         // 스탯 선택 처리: 실제 스탯 적용 → 선택 기록 → 대기 레벨업 확인
+         private void SelectChoice(LevelUpStatChoice choice)
+         {
++            if (inputScope?.CanInteract != true) return;
+             string soundKey = choice switch
+             {
+                 LevelUpStatChoice.HealthUp => "StatHealthSelect",
+@@ -251,13 +255,18 @@ namespace Necrocis
+             }
+             else
+             {
+-                uiRoot.SetActive(false);
+-                isShowing = false;
+-                Time.timeScale = 1f;
++                HideUI();
+                 GrantPostLevelUpInvincibility(); // 레벨업 완료 후 1초 무적
+             }
+         }
+ 
++        private void HideUI()
++        {
++            if (uiRoot != null) uiRoot.SetActive(false);
++            isShowing = false;
++            inputScope?.Dispose(); inputScope = null;
++        }
++
+         // 기존 버튼들 제거 (새 선택지 표시 전에 호출)
+         private void ClearButtons()
+         {
+diff --git a/Assets/_Project/Scripts/UI/Primitives/SkillCooldownUI.cs b/Assets/_Project/Scripts/UI/Primitives/SkillCooldownUI.cs
+new file mode 100644
+index 00000000..d27e0383
+--- /dev/null
++++ b/Assets/_Project/Scripts/UI/Primitives/SkillCooldownUI.cs
+@@ -0,0 +1,371 @@
++using System;
++using System.Collections;
++using UnityEngine;
++using UnityEngine.UI;
++using TMPro;
++
++[DisallowMultipleComponent]
++public class SkillCooldownUI : MonoBehaviour
++{
++    private static readonly string[] RemainingTimeFormats = { "F0", "F1", "F2", "F3" };
++
++    [Header("UI References")]
++    [SerializeField] private Image iconImage;
++    [SerializeField] private Image cooldownFillImage;
++    [SerializeField] private Button clickButton;
++    [SerializeField] private CanvasGroup interactionBlocker;
++    [SerializeField] private Text keyText;
++    [SerializeField] private Text cooldownText;
++    [SerializeField] private TMP_Text keyTMPText;
++    [SerializeField] private TMP_Text cooldownTMPText;
++
++    [Header("Visual Settings")]
++    [SerializeField] private Color readyIconColor = Color.white;
++    [SerializeField] private Color coolingIconColor = new Color(0.45f, 0.45f, 0.45f, 1f);
++    [SerializeField] private Color lockedIconColor = new Color(0.45f, 0.45f, 0.45f, 1f);
++    [SerializeField] private Color cooldownOverlayColor = new Color(0f, 0f, 0f, 0.6f);
++    [SerializeField] private bool useUnscaledTime;
++
++    [Header("Options")]
++    [SerializeField] private string keyLabel = "E";
++    [SerializeField] private bool showRemainingSeconds = true;
++    [SerializeField] private bool blockClickWhileCooling = true;
++    [SerializeField] [Min(0)] private int remainingTimeDecimalPlaces = 1;
++
++    private Coroutine cooldownCoroutine;
++    private float cooldownDuration;
++    private float remainingCooldown;
++    private float normalizedProgress;
++    private bool cachedButtonInteractable = true;
++    private bool hasCachedButtonInteractable;
++    private bool cachedCanvasGroupBlocksRaycasts = true;
++    private bool hasCachedCanvasGroupBlocksRaycasts;
++    private int lastDisplayedTimeBucket = int.MinValue;
++    private int lastDisplayedDecimalPlaces = -1;
++    private string lastCooldownText;
++
++    public bool IsCoolingDown { get; private set; }
++    public bool IsUnlocked { get; private set; } = true;
++    public float RemainingCooldown => remainingCooldown;
++    public float CooldownDuration => cooldownDuration;
++    public float NormalizedProgress => normalizedProgress;
++    public event Action<float> CooldownProgressChanged;
++    public event Action<bool> CooldownStateChanged;
++
++    private void Awake()
++    {
++        ValidateReferences();
++        ApplyFillDefaults();
++        ApplyIdleVisual();
++        ApplyKeyLabel();
++    }
++
++    private void OnValidate()
++    {
++        ApplyFillDefaults();
++        ApplyKeyLabel();
++    }
++
++    private void OnDisable()
++    {
++        if (cooldownCoroutine != null)
++        {
++            StopCoroutine(cooldownCoroutine);
++            cooldownCoroutine = null;
++        }
++
++        SetButtonInteractableDuringCooldown(isCoolingDown: false);
++    }
++
++    public void SetKeyLabel(string label)
++    {
++        keyLabel = label;
++        ApplyKeyLabel();
++    }
++
++    public void StartCooldown(float seconds)
++    {
++        StartCooldown(seconds, seconds);
++    }
++
++    public void StartCooldown(float remainingSeconds, float totalDurationSeconds)
++    {
++        if (!IsUnlocked)
++        {
++            ForceReady();
++            return;
++        }
++
++        float safeRemain = Mathf.Max(0f, remainingSeconds);
++        float safeTotal = Mathf.Max(safeRemain, totalDurationSeconds);
++
++        if (cooldownCoroutine != null)
++        {
++            StopCoroutine(cooldownCoroutine);
++            cooldownCoroutine = null;
++        }
++
++        if (safeRemain <= 0f)
++        {
++            ForceReady();
++            return;
++        }
++
++        cooldownCoroutine = StartCoroutine(CooldownRoutine(safeRemain, safeTotal));
++    }
++
++    public void SetIconSprite(Sprite sprite, bool syncOverlaySprite = true)
++    {
++        if (iconImage != null)
++        {
++            iconImage.sprite = sprite;
++        }
++
++        if (syncOverlaySprite && cooldownFillImage != null)
++        {
++            cooldownFillImage.sprite = sprite;
++        }
++    }
++
++    public void ForceReady()
++    {
++        IsCoolingDown = false;
++        cooldownDuration = 0f;
++        remainingCooldown = 0f;
++        normalizedProgress = 0f;
++        lastDisplayedTimeBucket = int.MinValue;
++        lastDisplayedDecimalPlaces = -1;
++        SetFillAmount(0f);
++        SetCooldownText(string.Empty);
++        SetButtonInteractableDuringCooldown(isCoolingDown: !IsUnlocked);
++        ApplyIdleVisual();
++        CooldownStateChanged?.Invoke(false);
++        CooldownProgressChanged?.Invoke(0f);
++    }
++
++    public void SetUnlocked(bool unlocked)
++    {
++        if (IsUnlocked == unlocked)
++        {
++            return;
++        }
++
++        IsUnlocked = unlocked;
++        ForceReady();
++    }
++
++    private IEnumerator CooldownRoutine(float remainingDuration, float totalDuration)
++    {
++        IsCoolingDown = true;
++        cooldownDuration = Mathf.Max(0.0001f, totalDuration);
++        remainingCooldown = Mathf.Max(0f, remainingDuration);
++        ApplyCoolingVisual();
++        CooldownStateChanged?.Invoke(true);
++        SetButtonInteractableDuringCooldown(isCoolingDown: true);
++        UpdateVisualByRemainingTime(remainingCooldown);
++
++        while (remainingCooldown > 0f)
++        {
++            float deltaTime = useUnscaledTime ? Time.unscaledDeltaTime : Time.deltaTime;
++            remainingCooldown = Mathf.Max(0f, remainingCooldown - deltaTime);
++            UpdateVisualByRemainingTime(remainingCooldown);
++            yield return null;
++        }
++
++        if (remainingCooldown <= 0f)
++        {
++            cooldownCoroutine = null;
++            ForceReady();
++        }
++    }
++
++    private void ValidateReferences()
++    {
++        if (iconImage == null)
++        {
++            Debug.LogWarning($"[{nameof(SkillCooldownUI)}] Icon Image is not assigned on {name}.", this);
++        }
++
++        if (cooldownFillImage == null)
++        {
++            Debug.LogWarning($"[{nameof(SkillCooldownUI)}] Cooldown Fill Image is not assigned on {name}.", this);
++        }
++    }
++
++    private void ApplyFillDefaults()
++    {
++        if (cooldownFillImage == null)
++        {
++            return;
++        }
++
++        if (iconImage != null && cooldownFillImage.sprite == null)
++        {
++            cooldownFillImage.sprite = iconImage.sprite;
++        }
++
++        cooldownFillImage.type = Image.Type.Filled;
++        cooldownFillImage.fillMethod = Image.FillMethod.Vertical;
++        cooldownFillImage.fillOrigin = (int)Image.OriginVertical.Bottom;
++        cooldownFillImage.raycastTarget = false;
++        cooldownFillImage.color = cooldownOverlayColor;
++        cooldownFillImage.fillAmount = 0f;
++    }
++
++    private void ApplyReadyVisual()
++    {
++        if (iconImage != null)
++        {
++            iconImage.color = readyIconColor;
++        }
++    }
++
++    private void ApplyCoolingVisual()
++    {
++        if (iconImage != null)
++        {
++            iconImage.color = coolingIconColor;
++        }
++    }
++
++    private void ApplyLockedVisual()
++    {
++        if (iconImage != null)
++        {
++            iconImage.color = lockedIconColor;
++        }
++    }
++
++    private void ApplyIdleVisual()
++    {
++        if (IsUnlocked)
++        {
++            ApplyReadyVisual();
++            return;
++        }
++
++        ApplyLockedVisual();
++    }
++
++    private void ApplyKeyLabel()
++    {
++        if (keyText != null)
++        {
++            keyText.text = keyLabel;
++        }
++
++        if (keyTMPText != null)
++        {
++            keyTMPText.text = keyLabel;
++        }
++    }
++
++    private void UpdateRemainingText(float seconds)
++    {
++        if (!showRemainingSeconds)
++        {
++            lastDisplayedTimeBucket = int.MinValue;
++            lastDisplayedDecimalPlaces = -1;
++            SetCooldownText(string.Empty);
++            return;
++        }
++
++        int decimals = Mathf.Clamp(remainingTimeDecimalPlaces, 0, 3);
++        double scale = decimals == 0 ? 1d : decimals == 1 ? 10d : decimals == 2 ? 100d : 1000d;
++        int displayBucket = (int)Math.Round(seconds * scale, MidpointRounding.ToEven);
++        if (displayBucket == lastDisplayedTimeBucket && decimals == lastDisplayedDecimalPlaces)
++        {
++            return;
++        }
++
++        lastDisplayedTimeBucket = displayBucket;
++        lastDisplayedDecimalPlaces = decimals;
++        SetCooldownText(seconds.ToString(RemainingTimeFormats[decimals]));
++    }
++
++    private void SetCooldownText(string value)
++    {
++        if (string.Equals(lastCooldownText, value, StringComparison.Ordinal))
++        {
++            return;
++        }
++
++        lastCooldownText = value;
++        if (cooldownText != null)
++        {
++            cooldownText.text = value;
++        }
++
++        if (cooldownTMPText != null)
++        {
++            cooldownTMPText.text = value;
++        }
++    }
++
++    private void SetFillAmount(float value)
++    {
++        float clamped = Mathf.Clamp01(value);
++        normalizedProgress = clamped;
++
++        if (cooldownFillImage != null)
++        {
++            cooldownFillImage.fillAmount = clamped;
++        }
++
++        CooldownProgressChanged?.Invoke(clamped);
++    }
++
++    private void UpdateVisualByRemainingTime(float remaining)
++    {
++        float progress = cooldownDuration <= 0f ? 1f : 1f - Mathf.Clamp01(remaining / cooldownDuration);
++        SetFillAmount(progress);
++        UpdateRemainingText(remaining);
++    }
++
++    private void SetButtonInteractableDuringCooldown(bool isCoolingDown)
++    {
++        if (!blockClickWhileCooling)
++        {
++            return;
++        }
++
++        if (isCoolingDown)
++        {
++            if (clickButton != null)
++            {
++                if (!hasCachedButtonInteractable)
++                {
++                    cachedButtonInteractable = clickButton.interactable;
++                    hasCachedButtonInteractable = true;
++                }
++
++                clickButton.interactable = false;
++            }
++
++            if (interactionBlocker != null)
++            {
++                if (!hasCachedCanvasGroupBlocksRaycasts)
++                {
++                    cachedCanvasGroupBlocksRaycasts = interactionBlocker.blocksRaycasts;
++                    hasCachedCanvasGroupBlocksRaycasts = true;
++                }
++
++                interactionBlocker.blocksRaycasts = false;
++            }
++
++            return;
++        }
++
++        if (clickButton != null && hasCachedButtonInteractable)
++        {
++            clickButton.interactable = cachedButtonInteractable;
++            hasCachedButtonInteractable = false;
++        }
++
++        if (interactionBlocker != null && hasCachedCanvasGroupBlocksRaycasts)
++        {
++            interactionBlocker.blocksRaycasts = cachedCanvasGroupBlocksRaycasts;
++            hasCachedCanvasGroupBlocksRaycasts = false;
++        }
++    }
++}

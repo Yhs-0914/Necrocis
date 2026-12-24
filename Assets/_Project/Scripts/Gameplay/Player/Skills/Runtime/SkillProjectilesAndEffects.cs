@@ -6,20 +6,29 @@ namespace Necrocis
 {
     public partial class PlayerClassSkillController
     {
-
-        private void SpawnSkillProjectile(
-            GameObject prefab,
-            float fallbackScale,
-            float damage,
-            float speed,
-            float lifeTime,
-            Vector3 direction,
-            SkillProjectileDebuff debuff,
-            bool shouldDisableOnHit = true, HealthEffectSource? source = null)
+        // Keep authored XY sprites parallel to the screen regardless of camera pitch.
+        // The archer's directional R projectile has its own flight-axis alignment.
+        private static Quaternion SkillSpriteRotation(GameObject visual)
         {
-            SpawnSkillProjectile(prefab, fallbackScale, damage, speed, lifeTime, direction, debuff, null, shouldDisableOnHit, source);
+            if (!visual.TryGetComponent<SpriteRenderer>(out _)) return Quaternion.identity;
+            Camera camera = DontStarveCamera.GetActiveCamera();
+            return camera != null ? camera.transform.rotation : Quaternion.identity;
         }
 
+        // Project only the heading. Tilting the sprite into the flight plane foreshortens it.
+        private static void OrientSkillEffectToward(GameObject effect, Vector3 direction, Vector3 artAxis)
+        {
+            if (effect == null) return;
+            Camera camera = DontStarveCamera.GetActiveCamera();
+            Vector3 projected = camera != null
+                ? camera.transform.InverseTransformDirection(direction)
+                : new Vector3(direction.x, direction.z, 0f);
+            projected.z = 0f;
+            if (projected.sqrMagnitude < .0001f) return;
+            float roll = Vector3.SignedAngle(artAxis, projected, Vector3.forward);
+            effect.transform.rotation = (camera != null ? camera.transform.rotation : Quaternion.identity)
+                * Quaternion.AngleAxis(roll, Vector3.forward);
+        }
 
         private void SpawnSkillProjectile(
             GameObject prefab,
@@ -28,11 +37,10 @@ namespace Necrocis
             float speed,
             float lifeTime,
             Vector3 direction,
-            SkillProjectileDebuff debuff,
-            Vector3? worldSpawnPosition,
+            SkillProjectileDebuff debuff, DirectSkillItemCast itemCast,
             bool shouldDisableOnHit = true, HealthEffectSource? source = null)
         {
-            Vector3 spawnPosition = worldSpawnPosition ?? GetProjectileSpawnPosition(direction);
+            Vector3 spawnPosition = GetProjectileSpawnPosition(direction);
             GameObject projectileObject = CreateProjectileObject(prefab, spawnPosition, fallbackScale);
             if (projectileObject == null)
             {
@@ -46,7 +54,53 @@ namespace Necrocis
             }
 
             projectile.ConfigureVisualSorting(skillEffectSortingOrder);
-            projectile.Launch(direction, damage, speed, lifeTime, enemyMask, shouldDisableOnHit, debuff, null, source);
+            projectile.Launch(direction, damage, speed, lifeTime, enemyMask, shouldDisableOnHit, debuff, null, source, resolveDirectDamage: ResolveDirectSkillDamage);
+            projectile.BindDirectSkillItemCast(itemCast, this);
+        }
+
+        private float ResolveDirectSkillDamage(EnemyController target, float damage)
+        {
+            var items = playerController != null ? playerController.GetComponent<PlayerItemCombatEffects>() : null;
+            return items != null ? items.GetDirectSkillImpactDamage(target, damage) : damage;
+        }
+
+        private DirectSkillItemCast BeginDirectSkillItemCast() => playerController != null
+            ? playerController.GetComponent<PlayerItemCombatEffects>()?.BeginDirectSkillItemCast() ?? default : default;
+
+        private DirectSkillItemCast BeginLinkedSkill(bool isE)
+        {
+            var cast = BeginDirectSkillItemCast();
+            var links = GetComponent<CombatLinkItems>()?.BeginSkill(currentClass, isE, GetFacingDirection(), enemyMask);
+            if (links == null) return cast;
+            return new DirectSkillItemCast(cast, links);
+        }
+
+        // Only the primary skill hit enters this route. Skill DOTs and conditional
+        // secondary explosions keep their original damage paths and do not recurse.
+        private bool ResolveSkillContact(EnemyController target, float damage, HealthEffectSource source, DirectSkillItemCast itemCast)
+        {
+            Vector3 position = target.transform.position;
+            uint generation = target.SpawnGeneration;
+            float impactDamage = ResolveDirectSkillDamage(target, damage);
+            var impact = itemCast.Fissure?.Prepare(target) ?? default;
+            var wick = itemCast.Wick.Prepare(target);
+            var hit = itemCast.ApplyDamage(target, impactDamage, source);
+            ApplyDirectSkillItemEffects(target, generation, impactDamage, position, hit, impact, wick);
+            itemCast.Links?.ResolveResonance();
+            // A class skill can have an innate contact effect (e.g. warrior E bleed)
+            // even when its damage was blocked. Only item procs require an unblocked hit.
+            return hit.HitAccepted && target != null && target.SpawnGeneration == generation && !target.IsDead;
+        }
+
+        internal void ApplyDirectSkillItemEffects(EnemyController target, uint generation, float damage, Vector3 position,
+            DamageResult hit, FrozenFissureCast.Impact impact, NerveWickHit wick)
+        {
+            if (!hit.IsUnblockedHit) return;
+            // 125 already evaluated the pre-hit statuses. Spend the captured slow before
+            // the current skill can renew that same 026 course or apply its own debuffs.
+            impact.Resolve(hit);
+            if (this == null || !isActiveAndEnabled || playerController == null || playerController.IsDead) return;
+            playerController.GetComponent<PlayerItemCombatEffects>()?.ApplyDirectSkillItemEffects(target, generation, damage, position, hit, wick);
         }
 
 
@@ -74,7 +128,7 @@ namespace Necrocis
 
             EnsureProjectilePhysics(projectileObject);
             projectileObject.transform.position = position;
-            projectileObject.transform.rotation = Quaternion.identity;
+            projectileObject.transform.rotation = SkillSpriteRotation(projectileObject);
             return projectileObject;
         }
 
@@ -208,7 +262,7 @@ namespace Necrocis
             }
 
             effect.transform.position = target.transform.position;
-            effect.transform.rotation = Quaternion.identity;
+            effect.transform.rotation = SkillSpriteRotation(effect);
             ConfigureSkillEffectRenderers(effect);
 
             TargetAttachedEffect attachedEffect = effect.GetComponent<TargetAttachedEffect>();
@@ -249,7 +303,7 @@ namespace Necrocis
                 }
 
                 effect.transform.position = position;
-                effect.transform.rotation = Quaternion.identity;
+                effect.transform.rotation = SkillSpriteRotation(effect);
                 effect.transform.localScale *= safeScaleMultiplier;
                 ConfigureSkillEffectRenderers(effect);
                 SchedulePoolReturn(effect, lifeTime);

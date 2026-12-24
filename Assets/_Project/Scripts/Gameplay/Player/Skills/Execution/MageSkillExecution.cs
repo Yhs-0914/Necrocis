@@ -10,6 +10,7 @@ namespace Necrocis
         private void ExecuteMageSkill1()
         {
             HealthEffectSource source = GetSkillHealthEffectSource("mage/E");
+            using var itemCast = BeginLinkedSkill(isE: true);
             Vector3 center = GetSkillCenter(mageSkill1.forwardOffset);
             float baseDamage = mageSkill1.baseDamage;
             float bonusMin = Mathf.Min(mageSkill1.additionalDamageMin, mageSkill1.additionalDamageMax);
@@ -27,9 +28,7 @@ namespace Necrocis
                 {
                     float bonusDamage = UnityEngine.Random.Range(bonusMin, bonusMax + 0.001f);
                     float totalDamage = PlayerCombatCalculator.GetSkillDamage(baseDamage + bonusDamage, CurrentPlayerStats);
-                    uint generation=enemy.SpawnGeneration;
-                    enemy.TakeDamage(totalDamage, source);
-                    if(enemy==null || enemy.SpawnGeneration!=generation)return;
+                    if (!ResolveSkillContact(enemy, totalDamage, source, itemCast)) return;
                     EnemyStatusEffectController status = EnsureStatusController(enemy);
                     status?.ApplyStun(mageSkill1.stunDuration);
                 }, PlayerCombatCalculator.GetSkillDamage(baseDamage + bonusMax, CurrentPlayerStats));
@@ -65,6 +64,7 @@ namespace Necrocis
 
             var targetLife=new EnemyHitLife(target);
             HealthEffectSource source = GetSkillHealthEffectSource("mage/R");
+            using var itemCast = BeginLinkedSkill(isE: false);
             float markLifeTime = Mathf.Max(0.1f, Mathf.Min(mageSkill2.markEffectLifetime, mageSkill2.detonationDelay + 0.05f));
             SpawnAttachedSkillEffect(
                 mageSkill2.markEffectPrefab,
@@ -97,20 +97,20 @@ namespace Necrocis
             Vector3 targetEffectPosition = GetTargetEffectPosition(target);
             float targetEffectScaleMultiplier = GetTargetEffectScaleMultiplier(target);
             float damage = PlayerCombatCalculator.GetSkillDamage(mageSkill2.baseDamage, CurrentPlayerStats);
-            target.TakeDamage(damage, source);
-            if(targetLife.IsCurrent)
+            if (ResolveSkillContact(target, damage, source, itemCast))
             {
                 EnemyStatusEffectController status = EnsureStatusController(target);
                 status?.ApplyDamageTakenIncrease(mageSkill2.damageTakenIncreaseRatio, mageSkill2.damageTakenIncreaseDuration);
             }
 
-            SpawnSkillEffect(
+            var explosion = SpawnSkillEffect(
                 mageSkill2.explosionEffectPrefab,
                 targetEffectPosition,
                 mageSkill2.explosionEffectLifetime,
                 mageSkill2.fallbackEffectScale,
                 new Color(1f, 0.5f, 0.2f, 0.45f),
                 targetEffectScaleMultiplier);
+            MageImpactForeground.Show(targetLife, explosion, mageSkill2.explosionEffectLifetime, skillEffectSortingOrder);
 
             if (enableDebugLogs)
             {

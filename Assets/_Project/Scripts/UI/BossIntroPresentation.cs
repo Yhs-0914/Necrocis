@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.InputSystem;
 
 namespace Necrocis
 {
@@ -110,8 +111,7 @@ namespace Necrocis
             CanvasScaler scaler = GetComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1920f, 1080f);
-            scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
-            scaler.matchWidthOrHeight = 0.5f;
+            scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
 
             GraphicRaycaster raycaster = GetComponent<GraphicRaycaster>();
             raycaster.enabled = false;
@@ -124,9 +124,8 @@ namespace Necrocis
             Palette palette = GetPalette(biomeType);
             RectTransform root = (RectTransform)transform;
 
-            // Keep the live game camera visible. Only a very light neutral wash is
-            // placed above it so the white brush work remains readable.
-            CreateStretchImage("GameplayDim", root, new Color(0.015f, 0.015f, 0.018f, 0.10f));
+            Color accent = Accent(biomeType);
+            CreateStretchImage("GameplayDim", root, new Color(.045f, .012f, .045f, .68f));
 
             if (ActiveVfxOption == BossIntroVfxOption.Option3RedPoster)
             {
@@ -136,8 +135,8 @@ namespace Necrocis
             {
                 if (ActiveVfxOption == BossIntroVfxOption.Option1SpriteSpeedlines)
                 {
-                    CreateGrayPosterField(root, true);
-                    CreateOption1SpeedlineSprites(root, palette);
+                    CreateStretchImage("RegionWash", root, WithAlpha(accent, .09f));
+                    CreateOption1SpeedlineSprites(root, palette, accent);
                 }
                 else
                 {
@@ -152,29 +151,39 @@ namespace Necrocis
             RectTransform portraitStage = CreateRect("PortraitStage", cardRect, new Vector2(0f, -3f), new Vector2(940f, 480f));
             CreatePortraits(portraitStage, portraits, palette);
 
-            Font font = Resources.Load<Font>("PFStardust");
-            if (font == null)
-            {
-                font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            }
-
-            titleRect = CreateRect("BossTitle", root, new Vector2(0f, 384f), new Vector2(960f, 170f));
-            Text title = CreateText(titleRect, "BOSS", font, 126, new Color(0.58f, 0.005f, 0.055f, 1f));
+            Font font = GameUiTheme.LoadFont();
+            titleRect = CreateRect("BossTitle", root, Vector2.zero, new Vector2(1180f, 104f));
+            Text title = CreateText(titleRect, ResolveBossTitle(biomeType), font, 72, accent);
             title.fontStyle = FontStyle.Bold;
-            AddTextOutline(title.gameObject, new Color(0.075f, 0.008f, 0.014f, 0.98f), new Vector2(3f, -3f));
-            AddTextShadow(title.gameObject, new Color(0.015f, 0.008f, 0.01f, 0.94f), new Vector2(8f, -8f));
+            AddTextOutline(title.gameObject, new Color(.08f, .02f, .04f), new Vector2(3f, -3f));
+            AddTextShadow(title.gameObject, Color.black, new Vector2(4f, -5f));
 
-            nameRect = CreateRect("BossName", root, new Vector2(0f, -373f), new Vector2(1300f, 110f));
-            Text bossName = CreateText(nameRect, ResolveBossTitle(biomeType), font, 54, palette.light);
-            bossName.fontStyle = FontStyle.Bold;
-            AddTextOutline(bossName.gameObject, new Color(0.02f, 0.02f, 0.025f, 0.95f), new Vector2(5f, -5f));
+            nameRect = CreateRect("BossHint", root, Vector2.zero, new Vector2(1020f, 74f));
+            var strip = nameRect.gameObject.AddComponent<Image>();
+            strip.color = new Color(.055f, .016f, .036f, .87f);
+            strip.raycastTarget = false;
+            var rule = CreateRect("Accent", nameRect, new Vector2(0, 37), new Vector2(400, 3));
+            rule.gameObject.AddComponent<Image>().color = accent;
+            CreateText(CreateRect("Advice", nameRect, Vector2.zero, nameRect.sizeDelta),
+                Advice(biomeType), font, 32, palette.light);
+
+            RectTransform skip = CreateRect("SkipHint", root, new Vector2(-180, 38), new Vector2(340, 48));
+            skip.anchorMin = skip.anchorMax = Vector2.right;
+            var key = InputManager.Instance.MenuBackAction.GetBindingDisplayString(0);
+            Text skipHint = CreateText(skip, $"[ {key} ]  건너뛰기", font, 23, Color.white);
+            AddTextShadow(skipHint.gameObject, Color.black, new Vector2(2f, -2f));
 
             flashImage = CreateStretchImage("ImpactFlash", root, Color.clear);
             flashImage.transform.SetAsLastSibling();
 
-            inputScope = new ModalInputScope(this, gameObject, true, allowAuxiliary: false);
+            inputScope = new ModalInputScope(this, gameObject, true, Skip, allowAuxiliary: false);
 
             ApplyAnimation(0f);
+        }
+
+        private void Skip()
+        {
+            if (elapsed >= .25f && inputScope?.CanInteract == true) Complete();
         }
 
         private void Update()
@@ -208,10 +217,10 @@ namespace Necrocis
 
             titleRect.anchoredPosition = new Vector2(
                 Mathf.Lerp(-1280f, 0f, enter) + Mathf.Lerp(0f, 1420f, exit),
-                384f);
+                358f);
             nameRect.anchoredPosition = new Vector2(
                 Mathf.Lerp(1180f, 0f, enter) + Mathf.Lerp(0f, -1260f, exit),
-                -373f);
+                -352f);
 
             float portraitPulse = 1f + Mathf.Sin(Mathf.Max(0f, time - EnterDuration) * 5.2f) * 0.012f;
             for (int i = 0; i < portraitRects.Count; i++)
@@ -253,8 +262,8 @@ namespace Necrocis
                 spriteState.rect.localScale = Vector3.one * Mathf.Lerp(1.035f, 1f, spriteEnter);
             }
 
-            float enterFlash = Mathf.Clamp01(1f - Mathf.Abs(time - 0.43f) / 0.11f) * 0.42f;
-            float exitFlash = Mathf.Clamp01(1f - Mathf.Abs(time - ExitStartTime) / 0.10f) * 0.24f;
+            float enterFlash = Mathf.Clamp01(1f - Mathf.Abs(time - 0.43f) / 0.11f) * 0.14f;
+            float exitFlash = Mathf.Clamp01(1f - Mathf.Abs(time - ExitStartTime) / 0.10f) * 0.06f;
             Color flashColor = Color.white;
             flashColor.a = Mathf.Max(enterFlash, exitFlash);
             flashImage.color = flashColor;
@@ -430,7 +439,7 @@ namespace Necrocis
             };
         }
 
-        private void CreateOption1SpeedlineSprites(RectTransform root, Palette palette)
+        private void CreateOption1SpeedlineSprites(RectTransform root, Palette palette, Color accent)
         {
             Sprite upperSprite = Resources.Load<Sprite>(Option1UpperSpritePath);
             Sprite lowerSprite = Resources.Load<Sprite>(Option1LowerSpritePath);
@@ -446,15 +455,15 @@ namespace Necrocis
             AddOption1Sprite(
                 "Option1UpperLeftSpeedlines",
                 root,
-                upperSprite,
-                0.88f,
+                upperSprite, accent,
+                .55f,
                 new Vector2(-135f, 72f),
                 0.025f);
             AddOption1Sprite(
                 "Option1LowerSpeedlines",
                 root,
-                lowerSprite,
-                0.82f,
+                lowerSprite, accent,
+                .48f,
                 new Vector2(-105f, -48f),
                 0.07f);
         }
@@ -462,12 +471,12 @@ namespace Necrocis
         private void AddOption1Sprite(
             string name,
             RectTransform root,
-            Sprite sprite,
+            Sprite sprite, Color accent,
             float baseAlpha,
             Vector2 enterOffset,
             float delay)
         {
-            Image image = CreateStretchImage(name, root, new Color(1f, 1f, 1f, 0f));
+            Image image = CreateStretchImage(name, root, WithAlpha(accent, 0f));
             image.sprite = sprite;
             image.type = Image.Type.Simple;
             image.preserveAspect = false;
@@ -902,17 +911,32 @@ namespace Necrocis
             return color;
         }
 
-        private static string ResolveBossTitle(BiomeType biomeType)
+        internal static Color Accent(BiomeType biome) => biome switch
         {
-            return biomeType switch
-            {
-                BiomeType.Intestine => "INTESTINE OVERLORD",
-                BiomeType.Liver => "LIVER WARDEN",
-                BiomeType.Stomach => "THE DEVOURING STOMACH",
-                BiomeType.Lung => "TWIN LUNGS",
-                _ => "UNKNOWN ABOMINATION"
-            };
-        }
+            BiomeType.Intestine => new Color(.65f, 1f, .77f),
+            BiomeType.Liver => new Color(1f, .67f, .82f),
+            BiomeType.Stomach => new Color(1f, .77f, .45f),
+            BiomeType.Lung => new Color(.66f, .9f, 1f),
+            _ => new Color(1f, .87f, .6f)
+        };
+
+        internal static string ResolveBossTitle(BiomeType biome) => biome switch
+        {
+            BiomeType.Intestine => "장의 군주",
+            BiomeType.Liver => "간의 파수꾼",
+            BiomeType.Stomach => "포식하는 위",
+            BiomeType.Lung => "쌍둥이 폐",
+            _ => "지역 보스"
+        };
+
+        private static string Advice(BiomeType biome) => biome switch
+        {
+            BiomeType.Intestine => "오염된 바닥을 피하고 충격파에 대비하세요",
+            BiomeType.Liver => "혈액 폭탄을 피하고 회복 동작을 주시하세요",
+            BiomeType.Stomach => "돌진 경로에서 옆으로 피하세요",
+            BiomeType.Lung => "한쪽이 쓰러지면 남은 형제가 광폭화합니다",
+            _ => "공격 직전의 움직임을 살피세요"
+        };
 
         private static Palette GetPalette(BiomeType biomeType)
         {

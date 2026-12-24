@@ -1,0 +1,122 @@
+diff --git a/Assets/_Project/Data/BiomeConfigs/IntestineEnemySpawnConfig.asset b/Assets/_Project/Data/BiomeConfigs/IntestineEnemySpawnConfig.asset
+index 245fd0cf..3ffe53cc 100644
+--- a/Assets/_Project/Data/BiomeConfigs/IntestineEnemySpawnConfig.asset
++++ b/Assets/_Project/Data/BiomeConfigs/IntestineEnemySpawnConfig.asset
+@@ -12,6 +12,7 @@ MonoBehaviour:
+   m_Script: {fileID: 11500000, guid: 092be99e08c743a5bbb6e405e5f20f7d, type: 3}
+   m_Name: IntestineEnemySpawnConfig
+   m_EditorClassIdentifier: 
++  normalKillsPerElite: 10
+   enemySpawnRules:
+   - name: Macrophage
+     density: 0.05
+diff --git a/Assets/_Project/Resources/Balance/Difficulty/HardDifficultyBalance.asset b/Assets/_Project/Resources/Balance/Difficulty/HardDifficultyBalance.asset
+index 11311387..50d87511 100644
+--- a/Assets/_Project/Resources/Balance/Difficulty/HardDifficultyBalance.asset
++++ b/Assets/_Project/Resources/Balance/Difficulty/HardDifficultyBalance.asset
+@@ -49,4 +49,5 @@ MonoBehaviour:
+     sceneObjectDensity: 1
+     enemyMaxAlive: 1
+     enemyRespawnCooldown: 1
++  biomeWorldOverrides: []
+   biomeOverrides: []
+diff --git a/Assets/_Project/Resources/Balance/Difficulty/HardLevelProgressionConfig.asset b/Assets/_Project/Resources/Balance/Difficulty/HardLevelProgressionConfig.asset
+index 06eab2af..f20176a2 100644
+--- a/Assets/_Project/Resources/Balance/Difficulty/HardLevelProgressionConfig.asset
++++ b/Assets/_Project/Resources/Balance/Difficulty/HardLevelProgressionConfig.asset
+@@ -13,8 +13,8 @@ MonoBehaviour:
+   m_Name: HardLevelProgressionConfig
+   m_EditorClassIdentifier:
+   maxLevel: 30
+-  baseExp: 100
+-  expMultiplier: 1.25
++  baseExp: 30
++  expIncreasePerLevel: 20
+   enemyKillExp: 10
+   earlyLevelUpperBound: 9
+   earlyExpGainMultiplier: 2
+diff --git a/Assets/_Project/Resources/Balance/Difficulty/NormalDifficultyBalance.asset b/Assets/_Project/Resources/Balance/Difficulty/NormalDifficultyBalance.asset
+index cde6f453..e5711df6 100644
+--- a/Assets/_Project/Resources/Balance/Difficulty/NormalDifficultyBalance.asset
++++ b/Assets/_Project/Resources/Balance/Difficulty/NormalDifficultyBalance.asset
+@@ -49,4 +49,11 @@ MonoBehaviour:
+     sceneObjectDensity: 1
+     enemyMaxAlive: 1
+     enemyRespawnCooldown: 1
++  biomeWorldOverrides:
++  - biome: 1
++    world:
++      enemySpawnerDensity: 1.25
++      sceneObjectDensity: 1
++      enemyMaxAlive: 1.5
++      enemyRespawnCooldown: 1
+   biomeOverrides: []
+diff --git a/Assets/_Project/Resources/Balance/LevelProgressionConfig.asset b/Assets/_Project/Resources/Balance/LevelProgressionConfig.asset
+index 38c1c838..29c840b9 100644
+--- a/Assets/_Project/Resources/Balance/LevelProgressionConfig.asset
++++ b/Assets/_Project/Resources/Balance/LevelProgressionConfig.asset
+@@ -13,8 +13,8 @@ MonoBehaviour:
+   m_Name: LevelProgressionConfig
+   m_EditorClassIdentifier: 
+   maxLevel: 30
+-  baseExp: 100
+-  expMultiplier: 1.25
++  baseExp: 30
++  expIncreasePerLevel: 20
+   enemyKillExp: 10
+   earlyLevelUpperBound: 9
+   earlyExpGainMultiplier: 2
+diff --git a/Assets/_Project/Scripts/Core/Difficulty/DifficultyBalanceService.cs b/Assets/_Project/Scripts/Core/Difficulty/DifficultyBalanceService.cs
+index d768f5f7..d9067d8b 100644
+--- a/Assets/_Project/Scripts/Core/Difficulty/DifficultyBalanceService.cs
++++ b/Assets/_Project/Scripts/Core/Difficulty/DifficultyBalanceService.cs
+@@ -63,6 +63,14 @@ namespace Necrocis
+             return profile != null ? profile.ResolveBiomeConfig(biome, fallback) : fallback;
+         }
+ 
++        public static WorldDifficultyBalance GetWorldBalance(BiomeType biome)
++        {
++            DifficultyBalanceProfile profile = ActiveProfile;
++            return profile != null
++                ? profile.ResolveWorldBalance(biome)
++                : new WorldDifficultyBalance();
++        }
++
+ #if UNITY_EDITOR
+         public static void ResetForTests()
+         {
+diff --git a/Assets/_Project/Scripts/Gameplay/Player/Progression/LevelProgressionConfig.cs b/Assets/_Project/Scripts/Gameplay/Player/Progression/LevelProgressionConfig.cs
+index 7bce7963..3389e6ea 100644
+--- a/Assets/_Project/Scripts/Gameplay/Player/Progression/LevelProgressionConfig.cs
++++ b/Assets/_Project/Scripts/Gameplay/Player/Progression/LevelProgressionConfig.cs
+@@ -11,8 +11,8 @@ namespace Necrocis
+ 
+         [Header("Experience")]
+         [Min(1)] public int maxLevel = 30;
+-        [Min(1)] public int baseExp = 100;
+-        [Min(0.01f)] public float expMultiplier = 1.25f;
++        [Min(1)] public int baseExp = 30;
++        [Min(0)] public int expIncreasePerLevel = 20;
+         [Min(0)] public int enemyKillExp = 10;
+ 
+         [Header("Experience Multipliers")]
+@@ -43,7 +43,7 @@ namespace Necrocis
+ 
+         public int MaxLevel => Mathf.Max(1, maxLevel);
+         public int BaseExp => Mathf.Max(1, baseExp);
+-        public float ExpMultiplier => Mathf.Max(0.01f, expMultiplier);
++        public int ExpIncreasePerLevel => Mathf.Max(0, expIncreasePerLevel);
+         public int EnemyKillExp => Mathf.Max(0, enemyKillExp);
+         public int JobSelectionLevel => Mathf.Max(1, jobSelectionLevel);
+         public int JobBasedChoiceStartLevel => Mathf.Max(1, jobBasedChoiceStartLevel);
+@@ -52,8 +52,8 @@ namespace Necrocis
+ 
+         public int GetRequiredExpForCurrentLevel(int currentLevel)
+         {
+-            int exponent = Mathf.Max(0, currentLevel - 2);
+-            return Mathf.Max(1, Mathf.RoundToInt(BaseExp * Mathf.Pow(ExpMultiplier, exponent)));
++            int completedLevelUps = Mathf.Max(0, currentLevel - 1);
++            return Mathf.Max(1, BaseExp + completedLevelUps * ExpIncreasePerLevel);
+         }
+ 
+         public float GetExpGainMultiplier(int currentLevel, JobType currentJob)

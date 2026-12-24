@@ -8,6 +8,9 @@ namespace Necrocis
         [SerializeField] private bool logDamageToConsole;
         private bool hitByPlayer;
         private bool suppressKillCredit;
+        internal EnemyDefeatStatus DefeatStatus { get; private set; }
+        internal bool IsOrdinaryFieldEnemy => !IsBossEncounter
+            && (Balance != null ? Balance.Current.Tier == MonsterTier.Normal : !IsElite);
 
         public void TakeFloodDamage(float damage) => TakeFloodDamage(damage, GetHealthEffectSource("legacy-flood"));
 
@@ -245,13 +248,47 @@ namespace Necrocis
         public void TakeDamage(float damage, HealthEffectSource source) => TryTakeDamage(damage, source);
         public DamageResult TryTakeDamage(float damage, HealthEffectSource source) => ApplyIncomingDamage(damage, true, source);
 
-        private DamageResult ApplyIncomingDamage(float damage, bool fromPlayer, HealthEffectSource source, bool allowHostSpawn = true)
+        // Secondary kills from 077/089 count for 063 only, even outside a nested callback.
+        internal DamageResult TakeKillChainDamage(float damage, HealthEffectSource source, bool customImpact)
+            => ApplyIncomingDamage(damage, true, source, customImpact: customImpact, contractOnly: true);
+
+        internal DamageResult TryTakePeriodicDamage(float damage, HealthEffectSource source, PeriodicStatus kind, bool customImpact = false)
+            => ApplyIncomingDamage(damage, true, source, customImpact: customImpact, periodicHit: kind);
+
+        internal DamageResult TakeBasicProjectileDamage(float damage, HealthEffectSource source)
+            => ApplyIncomingDamage(damage, true, source, bodyFlashOnly: true);
+
+        internal DamageResult TakeItemHit(ItemTargetHit hit, HealthEffectSource source, bool bodyFlashOnly = false)
+            => ApplyIncomingDamage(hit.Damage, true, source, bodyFlashOnly: bodyFlashOnly, itemHit: hit);
+
+        // Suture stores the evaluated damage, not the rounded HP loss. Its delayed
+        // payment still goes through the normal gate, ledger and kill accounting.
+        internal DamageResult TakeLinkedShot(ItemTargetHit hit, HealthEffectSource source, bool bodyFlashOnly, out float resolved)
+            => ApplyEvaluatedDamage(hit.Damage, true, source, out resolved, bodyFlashOnly: bodyFlashOnly, itemHit: hit);
+
+        internal DamageResult TakeResolvedItemDamage(float damage, HealthEffectSource source)
+            => ApplyEvaluatedDamage(damage, true, source, out _, bodyFlashOnly: true, alreadyResolved: true);
+
+        private DamageResult ApplyIncomingDamage(float damage, bool fromPlayer, HealthEffectSource source,
+            bool allowHostSpawn = true, bool bodyFlashOnly = false, ItemTargetHit itemHit = default,
+            bool customImpact = false, PeriodicStatus? periodicHit = null, bool contractOnly = false)
+            => ApplyEvaluatedDamage(damage, fromPlayer, source, out _, allowHostSpawn, bodyFlashOnly, itemHit,
+                customImpact, periodicHit, contractOnly);
+
+        private DamageResult ApplyEvaluatedDamage(float damage, bool fromPlayer, HealthEffectSource source,
+            out float resolved, bool allowHostSpawn = true, bool bodyFlashOnly = false, ItemTargetHit itemHit = default,
+            bool customImpact = false, PeriodicStatus? periodicHit = null, bool contractOnly = false, bool alreadyResolved = false)
         {
+            resolved = 0f;
             if (IsDead || IsRetiringLifetime || stats == null || damage <= 0f) return DamageResult.Invalid;
             uint expectedGeneration = SpawnGeneration;
-            float finalDamage = fromPlayer ? EnemyCombatCalculator.GetIncomingDamage(damage, statusEffectController) : damage;
+            BasicAttackDamage incoming = itemHit.Amount.Precise ? itemHit.Amount : (BasicAttackDamage)damage;
+            var settled = fromPlayer && !alreadyResolved ? EnemyCombatCalculator.GetIncomingDamage(incoming, statusEffectController) : incoming;
+            float finalDamage = resolved = settled.Value;
             if (finalDamage <= 0f) return DamageResult.Invalid;
-            HealthDeltaPreview preview = stats.PreviewDamage(finalDamage, source);
+            HealthDeltaPreview preview = settled.Precise
+                ? stats.PreviewPreciseDamage(settled.LedgerAmount, source)
+                : stats.PreviewDamage(finalDamage, source);
             DamageBlockReason block = damageGate != null ? damageGate.EvaluateDamage(this, finalDamage, preview) : DamageBlockReason.None;
             if (SpawnGeneration != expectedGeneration || !gameObject.activeInHierarchy) return DamageResult.Invalid;
             if (block != DamageBlockReason.None)
@@ -265,7 +302,10 @@ namespace Necrocis
                 return blocked;
             }
             float previousHealth = stats.CurrentHealth;
-            if (!stats.TryApplyDamage(preview, out float appliedDamage)) return DamageResult.Invalid;
+            // Capture the lethal hit's statuses before HP listeners can clear or add courses.
+            EnemyDefeatStatus defeatStatus = fromPlayer && preview.WholeUnits >= previousHealth
+                ? CaptureDefeatStatus(periodicHit, contractOnly) : default;
+            if (!stats.TryApplyDamageWithEffect(preview, out float appliedDamage, itemHit)) return DamageResult.Invalid;
             if (SpawnGeneration != expectedGeneration || !gameObject.activeInHierarchy)
                 return new DamageResult(true, appliedDamage);
             var result = new DamageResult(true, appliedDamage);
@@ -293,7 +333,10 @@ namespace Necrocis
                 if (appliedDamage > 0f) DamageTaken?.Invoke(this, appliedDamage);
                 if (SpawnGeneration != expectedGeneration || !gameObject.activeInHierarchy) return result;
             }
-            if (appliedDamage > 0f) CombatVfx.PlayEnemyHit(this, appliedDamage, stats.IsDead);
+            float hitWeight = Mathf.Clamp01(appliedDamage / Mathf.Max(.01f, stats.MaxHealth) * 3f);
+            // An accepted fractional W hit still flashes the body while its HP remainder accumulates.
+            if (!customImpact && (appliedDamage > 0f || bodyFlashOnly))
+                CombatVfx.PlayEnemyHit(this, appliedDamage, stats.IsDead, bodyFlashOnly, source);
             if (fromPlayer && logDamageToConsole && config != null && !config.isElite)
             {
                 string enemyName = string.IsNullOrWhiteSpace(config.name) ? gameObject.name : config.name;
@@ -304,14 +347,33 @@ namespace Necrocis
             {
                 if (defeatEventRaised) return new DamageResult(true, appliedDamage, died: true);
                 suppressKillCredit = !fromPlayer && !hitByPlayer;
-                if (!IsBossEncounter) AudioManager.Instance?.PlaySFX("EnemyDeath");
-                if (!suppressKillCredit) EnemyDefeatBindings.NotifyPlayerKill(this, allowHostSpawn);
+                if (!IsBossEncounter) AudioManager.Instance?.PlayEnemyImpact(true, hitWeight);
+                // Tagged environmental kills retain their existing XP/drop policy only.
+                if (fromPlayer)
+                {
+                    // Scope the snapshot to this notification, including nested defeats on recycled components.
+                    var previous = DefeatStatus;
+                    DefeatStatus = defeatStatus;
+                    try { EnemyDefeatBindings.NotifyPlayerKill(this, allowHostSpawn, source); }
+                    finally { DefeatStatus = previous; }
+                }
                 if (SpawnGeneration != expectedGeneration || !gameObject.activeInHierarchy) return result;
                 RaiseDefeated();
                 if (SpawnGeneration == expectedGeneration && gameObject.activeInHierarchy) ChangeState(EnemyDeadState.Instance);
             }
-            else if (appliedDamage > 0f && !IsBossEncounter) AudioManager.Instance?.PlaySFX("EnemyHit");
+            else if (appliedDamage > 0f && !IsBossEncounter) AudioManager.Instance?.PlayEnemyImpact(false, hitWeight);
             return new DamageResult(true, appliedDamage, died: defeated);
+        }
+
+        private EnemyDefeatStatus CaptureDefeatStatus(PeriodicStatus? periodicHit, bool contractOnly)
+        {
+            if (contractOnly) return new EnemyDefeatStatus(null, null, contractOnly: true);
+            var status = statusEffectController;
+            if (status == null) return default;
+            var dualStatusLife = status.HasPoisonAndBleedForHit(periodicHit) ? LogicalLife : null;
+            Vector3? coldBloomOrigin = IsOrdinaryFieldEnemy && status.HasNonPropagatedSlow(Time.timeAsDouble)
+                ? MovementPosition : null;
+            return new EnemyDefeatStatus(dualStatusLife, coldBloomOrigin);
         }
 
         public void GrantExp()
@@ -319,6 +381,9 @@ namespace Necrocis
             if (config == null || experienceGranted) return;
             experienceGranted = true;
             if (SuppressExperienceReward || suppressKillCredit || IsBossEncounter) return;
+            // Boss helpers share the boss encounter role; final-arena waves are summons too.
+            if (FinalBossArena.Instance == null)
+                SaveService.CreditCurrency(IsElite ? CurrencyEconomy.EliteKill : CurrencyEconomy.NormalKill);
             float multiplier = DifficultyBalanceService
                 .GetEnemyBalance(IsBossEncounter)
                 .experienceReward;

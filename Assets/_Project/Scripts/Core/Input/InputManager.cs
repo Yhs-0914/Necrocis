@@ -49,6 +49,7 @@ namespace Necrocis
         public InputAction InventoryAction { get; private set; }
         public InputAction TraversalHoldAction { get; private set; }
         public InputAction MenuBackAction { get; private set; }
+        public InputAction InteractAction { get; private set; }
 
         private void Awake()
         {
@@ -130,6 +131,7 @@ namespace Necrocis
             InventoryAction = ownedActions.FindAction("Inventory", true);
             TraversalHoldAction = ownedActions.FindAction("TraversalHold", true);
             MenuBackAction = ownedActions.FindAction("MenuBack", true);
+            InteractAction = ownedActions.FindAction("Interact", true);
         }
 
         public void SaveRebinds()

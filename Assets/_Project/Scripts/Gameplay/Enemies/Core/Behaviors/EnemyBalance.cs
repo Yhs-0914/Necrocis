@@ -13,7 +13,9 @@ namespace Necrocis
         public bool PatternOwnsContact { get; set; }
         public bool SuppressExperienceReward { get; set; }
 
-        private readonly object playerLevelHealthSource = new object();
+        // Stats own their modifiers. A shared key lets a resumed enemy replace the
+        // saved modifier even when a different pooled component hosts that enemy.
+        private static readonly object playerLevelHealthSource = new object();
         private int healthScalingPlayerLevel = -1;
         private float playerLevelHealthMultiplier = 1f;
         private float playerLevelHealthBonus;

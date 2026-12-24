@@ -1,0 +1,1270 @@
+diff --git a/Assets/_Project/Data/BiomeConfigs/IntestineEnemySpawnConfig.asset b/Assets/_Project/Data/BiomeConfigs/IntestineEnemySpawnConfig.asset
+index 3ffe53cc..82eed6a5 100644
+--- a/Assets/_Project/Data/BiomeConfigs/IntestineEnemySpawnConfig.asset
++++ b/Assets/_Project/Data/BiomeConfigs/IntestineEnemySpawnConfig.asset
+@@ -527,3 +527,258 @@ MonoBehaviour:
+     - {fileID: -157808609, guid: 83bd0097212cd6b47b8ad6fa37ea59f7, type: 3}
+     debrisVfxScale: 25
+     debrisVfxSpeed: 0.08
++  - name: IntestineFoldworm
++    density: 0.02
++    minDistance: 6
++    poissonSalt: 1604
++    allowedRegions:
++    maxAlive: 2
++    activationRadius: 55
++    respawnCooldown: 6
++    spawnRadius: 2
++    moveSpeed: 1.1
++    stoppingDistance: 0.1
++    wanderRadius: 5
++    chaseRadius: 10
++    leashRadius: 14
++    idleDelayRange: {x: 0.4, y: 1.1}
++    maxHealth: 6
++    attackDamage: 1
++    attackRange: 1.5
++    attackCooldown: 1
++    expReward: 10
++    enableContactDamage: 1
++    contactDamage: 1
++    contactKnockbackDistance: 0.45
++    additionalBaseStats: []
++    separationDistance: 1.05
++    separationStrength: 1.2
++    heightOffset: 0
++    scale: {x: 1, y: 1, z: 1}
++    sortingOrder: 1000
++    useBillboard: 1
++    useYSort: 1
++    animationSpeed: 0.16
++    addCollider: 1
++    isTrigger: 0
++    colliderSize: {x: 0.85, y: 1.2, z: 0.85}
++    colliderCenter: {x: 0, y: 0.6, z: 0}
++    idleSprites:
++    - {fileID: 21300000, guid: 361ab4d09436423fa568923e6e0aaf29, type: 3}
++    - {fileID: 21300000, guid: 6e988d90fe0340a1bc216539c04d43e8, type: 3}
++    - {fileID: 21300000, guid: fde25c60bd40402fb944a51406f3afa1, type: 3}
++    - {fileID: 21300000, guid: 773bff98c659437bb0c870078c15d36c, type: 3}
++    moveSprites:
++    - {fileID: 21300000, guid: aa2d0bad64af47b4ba7e3256975dc04b, type: 3}
++    - {fileID: 21300000, guid: 36cafedaf1da454a951ee9ceda1eeeee, type: 3}
++    - {fileID: 21300000, guid: 131786fdf91e43649662aee1da2565c6, type: 3}
++    - {fileID: 21300000, guid: 5e6dfd6e273d4292bce9fe6a3ab827a9, type: 3}
++    attackSprites:
++    - {fileID: 21300000, guid: 93fcd6ac18734016b702738fd29168ab, type: 3}
++    - {fileID: 21300000, guid: 16607da2822b4ecbacc0a2a041329ba8, type: 3}
++    - {fileID: 21300000, guid: bb247899360243dcb7a7e6d67b809cc1, type: 3}
++    - {fileID: 21300000, guid: 9249cb4939464c0d8cd227acbe1101ef, type: 3}
++    attackSpritesUp: []
++    attackSpritesDown: []
++    attackAnimationSpeed: 0.14
++    expandColliderOnAttack: 0
++    attackColliderSize: {x: 0.65, y: 0.95, z: 0.65}
++    attackColliderCenter: {x: 0, y: 0.48, z: 0}
++    deathSprites:
++    - {fileID: 21300000, guid: adfd69f4cd4044db8b2e318a35958f2d, type: 3}
++    - {fileID: 21300000, guid: fadefce004f54515820bf7362df29f92, type: 3}
++    - {fileID: 21300000, guid: b1acddf16dfd4a96ad04cd52f537b327, type: 3}
++    - {fileID: 21300000, guid: af71efb204864ad98c8b34c1029c9dec, type: 3}
++    deathAnimationSpeed: 0.16
++    isRanged: 0
++    projectileSpeed: 6
++    projectileLifeTime: 3
++    projectileSprite: {fileID: 0}
++    projectileScale: {x: 0.3, y: 0.3, z: 0.3}
++    projectileSpawnOffset: 0.5
++    isElite: 0
++    killTriggerEnemyName:
++    killTriggerCount: 5
++    tintColor: {r: 1, g: 1, b: 1, a: 1}
++    splitsOnDeath: 0
++    splitCount: 2
++    splitEnemyName:
++    chargesAtPlayer: 0
++    chargeSpeed: 6
++    chargeAccelTime: 0.3
++    leavesDebrisOnDeath: 0
++    debrisDuration: 5
++    debrisAggroRadius: 8
++    debrisVfxSprites: []
++    debrisVfxScale: 15
++    debrisVfxSpeed: 0.12
++  - name: IntestineVillusHand
++    density: 0.02
++    minDistance: 6
++    poissonSalt: 1605
++    allowedRegions:
++    maxAlive: 2
++    activationRadius: 55
++    respawnCooldown: 6
++    spawnRadius: 2
++    moveSpeed: 0.8
++    stoppingDistance: 0.1
++    wanderRadius: 5
++    chaseRadius: 10
++    leashRadius: 14
++    idleDelayRange: {x: 0.4, y: 1.1}
++    maxHealth: 6
++    attackDamage: 1
++    attackRange: 1.8
++    attackCooldown: 1.2
++    expReward: 10
++    enableContactDamage: 1
++    contactDamage: 1
++    contactKnockbackDistance: 0.45
++    additionalBaseStats: []
++    separationDistance: 1.05
++    separationStrength: 1.2
++    heightOffset: 0
++    scale: {x: 1, y: 1, z: 1}
++    sortingOrder: 1000
++    useBillboard: 1
++    useYSort: 1
++    animationSpeed: 0.16
++    addCollider: 1
++    isTrigger: 0
++    colliderSize: {x: 0.85, y: 1.2, z: 0.85}
++    colliderCenter: {x: 0, y: 0.6, z: 0}
++    idleSprites:
++    - {fileID: 21300000, guid: c039bd6cd16047c688715d8772279634, type: 3}
++    - {fileID: 21300000, guid: dc92508fc8e241b2b4191d9af2b85c13, type: 3}
++    - {fileID: 21300000, guid: 16418169b5d547d1895238758d3a645c, type: 3}
++    - {fileID: 21300000, guid: eff69805cd064b18abcb1527122d2967, type: 3}
++    moveSprites:
++    - {fileID: 21300000, guid: 6b67e6412f354430a377710f3ddcc74e, type: 3}
++    - {fileID: 21300000, guid: 07734beb46ef45f5b7cfaee3402d2709, type: 3}
++    - {fileID: 21300000, guid: 20516140ad0f4244bb01148e62ff7a45, type: 3}
++    - {fileID: 21300000, guid: 8faf23cf33c44eb39b843e829d0d39d0, type: 3}
++    attackSprites:
++    - {fileID: 21300000, guid: e61f2486c3a143a19c775d33563cb932, type: 3}
++    - {fileID: 21300000, guid: bf79a28a162449f988f09003770d70a4, type: 3}
++    - {fileID: 21300000, guid: f5a48eec32a541cebe67ff3d6bd7f7b6, type: 3}
++    - {fileID: 21300000, guid: 38e9a3ec79774231894263faffbfae05, type: 3}
++    attackSpritesUp: []
++    attackSpritesDown: []
++    attackAnimationSpeed: 0.14
++    expandColliderOnAttack: 0
++    attackColliderSize: {x: 0.65, y: 0.95, z: 0.65}
++    attackColliderCenter: {x: 0, y: 0.48, z: 0}
++    deathSprites:
++    - {fileID: 21300000, guid: 1c9c549fa20946e791ccd5c77df20696, type: 3}
++    - {fileID: 21300000, guid: 1a5387e7e2bb4dc1a64c51e6e2dd8bed, type: 3}
++    - {fileID: 21300000, guid: a92c62963e804232bd156139fcb090e3, type: 3}
++    - {fileID: 21300000, guid: c3c12f087c924b8a964ab69fb4d01147, type: 3}
++    deathAnimationSpeed: 0.16
++    isRanged: 0
++    projectileSpeed: 6
++    projectileLifeTime: 3
++    projectileSprite: {fileID: 0}
++    projectileScale: {x: 0.3, y: 0.3, z: 0.3}
++    projectileSpawnOffset: 0.5
++    isElite: 0
++    killTriggerEnemyName:
++    killTriggerCount: 5
++    tintColor: {r: 1, g: 1, b: 1, a: 1}
++    splitsOnDeath: 0
++    splitCount: 2
++    splitEnemyName:
++    chargesAtPlayer: 0
++    chargeSpeed: 6
++    chargeAccelTime: 0.3
++    leavesDebrisOnDeath: 0
++    debrisDuration: 5
++    debrisAggroRadius: 8
++    debrisVfxSprites: []
++    debrisVfxScale: 15
++    debrisVfxSpeed: 0.12
++  - name: IntestineKnottedEel
++    density: 0.02
++    minDistance: 6
++    poissonSalt: 1606
++    allowedRegions:
++    maxAlive: 2
++    activationRadius: 55
++    respawnCooldown: 6
++    spawnRadius: 2
++    moveSpeed: 0.9
++    stoppingDistance: 0.1
++    wanderRadius: 5
++    chaseRadius: 10
++    leashRadius: 14
++    idleDelayRange: {x: 0.4, y: 1.1}
++    maxHealth: 8
++    attackDamage: 1
++    attackRange: 1.7
++    attackCooldown: 1.2
++    expReward: 12
++    enableContactDamage: 1
++    contactDamage: 1
++    contactKnockbackDistance: 0.45
++    additionalBaseStats: []
++    separationDistance: 1.05
++    separationStrength: 1.2
++    heightOffset: 0
++    scale: {x: 1, y: 1, z: 1}
++    sortingOrder: 1000
++    useBillboard: 1
++    useYSort: 1
++    animationSpeed: 0.16
++    addCollider: 1
++    isTrigger: 0
++    colliderSize: {x: 0.85, y: 1.2, z: 0.85}
++    colliderCenter: {x: 0, y: 0.6, z: 0}
++    idleSprites:
++    - {fileID: 21300000, guid: 667ceddb04a342bc9900e05900a165fd, type: 3}
++    - {fileID: 21300000, guid: 9f2d9d1bf9a24d27b0266240d2f53123, type: 3}
++    - {fileID: 21300000, guid: 90926d89b4a649b2a4dcc4f1b7b3463c, type: 3}
++    - {fileID: 21300000, guid: 671499d553784e27b4b7ebf8100cca06, type: 3}
++    moveSprites:
++    - {fileID: 21300000, guid: f0444c5509a6414d8d0f4149f811180c, type: 3}
++    - {fileID: 21300000, guid: 457e69d8972d41c6ab47ae118519945b, type: 3}
++    - {fileID: 21300000, guid: 8bda41f95493416aa626bc6bf0fb3ce1, type: 3}
++    - {fileID: 21300000, guid: 35ff983489154849896cc4e32b4a4091, type: 3}
++    attackSprites:
++    - {fileID: 21300000, guid: 32ac135be8c541ed8a43b994aa836753, type: 3}
++    - {fileID: 21300000, guid: b2a34e51dd284676843dbeda4676a58f, type: 3}
++    - {fileID: 21300000, guid: d5f9ff57c76443a8a2f8b37fdd34e9d4, type: 3}
++    - {fileID: 21300000, guid: fe17f1d4fe194546a5388a1a99893a7d, type: 3}
++    attackSpritesUp: []
++    attackSpritesDown: []
++    attackAnimationSpeed: 0.14
++    expandColliderOnAttack: 0
++    attackColliderSize: {x: 0.65, y: 0.95, z: 0.65}
++    attackColliderCenter: {x: 0, y: 0.48, z: 0}
++    deathSprites:
++    - {fileID: 21300000, guid: d736eb70a556482abe584097469d37ec, type: 3}
++    - {fileID: 21300000, guid: c59079a5e1b54d8fadf1a1896165e526, type: 3}
++    - {fileID: 21300000, guid: f90139b4f6c04f20ba6cd81ae4eefc4e, type: 3}
++    - {fileID: 21300000, guid: 176e99f6c4494958bcd6fb39d09e6731, type: 3}
++    deathAnimationSpeed: 0.16
++    isRanged: 0
++    projectileSpeed: 6
++    projectileLifeTime: 3
++    projectileSprite: {fileID: 0}
++    projectileScale: {x: 0.3, y: 0.3, z: 0.3}
++    projectileSpawnOffset: 0.5
++    isElite: 0
++    killTriggerEnemyName:
++    killTriggerCount: 5
++    tintColor: {r: 1, g: 1, b: 1, a: 1}
++    splitsOnDeath: 0
++    splitCount: 2
++    splitEnemyName:
++    chargesAtPlayer: 0
++    chargeSpeed: 6
++    chargeAccelTime: 0.3
++    leavesDebrisOnDeath: 0
++    debrisDuration: 5
++    debrisAggroRadius: 8
++    debrisVfxSprites: []
++    debrisVfxScale: 15
++    debrisVfxSpeed: 0.12
+diff --git a/Assets/_Project/Data/BiomeConfigs/LiverEnemySpawnConfig.asset b/Assets/_Project/Data/BiomeConfigs/LiverEnemySpawnConfig.asset
+index 403fbac7..d348bc8d 100644
+--- a/Assets/_Project/Data/BiomeConfigs/LiverEnemySpawnConfig.asset
++++ b/Assets/_Project/Data/BiomeConfigs/LiverEnemySpawnConfig.asset
+@@ -11,5 +11,261 @@ MonoBehaviour:
+   m_EditorHideFlags: 0
+   m_Script: {fileID: 11500000, guid: 092be99e08c743a5bbb6e405e5f20f7d, type: 3}
+   m_Name: LiverEnemySpawnConfig
+-  m_EditorClassIdentifier: 
+-  enemySpawnRules: []
++  m_EditorClassIdentifier:
++  normalKillsPerElite: 10
++  enemySpawnRules:
++  - name: LiverSutureCell
++    density: 0.05
++    minDistance: 6
++    poissonSalt: 1607
++    allowedRegions:
++    maxAlive: 2
++    activationRadius: 55
++    respawnCooldown: 6
++    spawnRadius: 2
++    moveSpeed: 0.8
++    stoppingDistance: 0.1
++    wanderRadius: 4
++    chaseRadius: 10
++    leashRadius: 14
++    idleDelayRange: {x: 0.6, y: 1.4}
++    maxHealth: 4
++    attackDamage: 1
++    attackRange: 7
++    attackCooldown: 1.5
++    expReward: 15
++    enableContactDamage: 1
++    contactDamage: 1
++    contactKnockbackDistance: 0.45
++    additionalBaseStats: []
++    separationDistance: 1.3
++    separationStrength: 1
++    heightOffset: 0
++    scale: {x: 1, y: 1, z: 1}
++    sortingOrder: 1000
++    useBillboard: 1
++    useYSort: 1
++    animationSpeed: 0.16
++    addCollider: 1
++    isTrigger: 0
++    colliderSize: {x: 0.85, y: 1.2, z: 0.85}
++    colliderCenter: {x: 0, y: 0.6, z: 0}
++    idleSprites:
++    - {fileID: 21300000, guid: e9fe6b10baa44a9381494289c4d0b4d9, type: 3}
++    - {fileID: 21300000, guid: c41eb5e8b5c44295ba42b693c91a626e, type: 3}
++    - {fileID: 21300000, guid: 70f2ab7fcfa34a28b5dc3ebbc2ee94aa, type: 3}
++    - {fileID: 21300000, guid: 8224dd14a50547ca805a99a3612cb6cd, type: 3}
++    moveSprites:
++    - {fileID: 21300000, guid: c56b55df4ab242be9d8f30d7fbf4861d, type: 3}
++    - {fileID: 21300000, guid: 0fbba67f0bf646c980373b5b30f0ea54, type: 3}
++    - {fileID: 21300000, guid: 0f6907ab02334059b0929e0720e6441c, type: 3}
++    - {fileID: 21300000, guid: 877228d39b4543f6a6269eb75d58a597, type: 3}
++    attackSprites:
++    - {fileID: 21300000, guid: c059af4459954654801fa301e164702b, type: 3}
++    - {fileID: 21300000, guid: 21b322379f3f4d46880480cc98687bd8, type: 3}
++    - {fileID: 21300000, guid: 78f7148e080645ad80f633c7ccbb4a42, type: 3}
++    - {fileID: 21300000, guid: e4163f062f264a72af0bbca7bee7bf9b, type: 3}
++    attackSpritesUp: []
++    attackSpritesDown: []
++    attackAnimationSpeed: 0.14
++    expandColliderOnAttack: 0
++    attackColliderSize: {x: 2, y: 2, z: 2}
++    attackColliderCenter: {x: 0, y: 0.45, z: 0}
++    deathSprites:
++    - {fileID: 21300000, guid: a61f879dc5e74d94aaacb5dbde73ff84, type: 3}
++    - {fileID: 21300000, guid: ea61dae16bca4a37b8c4a9c471b62199, type: 3}
++    - {fileID: 21300000, guid: 842aebef647542eba0645a36ed0d807f, type: 3}
++    - {fileID: 21300000, guid: cd629772b7b34ba194f787be748a3f6c, type: 3}
++    deathAnimationSpeed: 0.16
++    isRanged: 1
++    projectileSpeed: 6
++    projectileLifeTime: 3
++    projectileSprite: {fileID: 0}
++    projectileScale: {x: 0.3, y: 0.3, z: 0.3}
++    projectileSpawnOffset: 0.5
++    isElite: 0
++    killTriggerEnemyName:
++    killTriggerCount: 5
++    tintColor: {r: 1, g: 1, b: 1, a: 1}
++    splitsOnDeath: 0
++    splitCount: 2
++    splitEnemyName:
++    chargesAtPlayer: 0
++    chargeSpeed: 6
++    chargeAccelTime: 0.3
++    leavesDebrisOnDeath: 0
++    debrisDuration: 5
++    debrisAggroRadius: 8
++    debrisVfxSprites: []
++    debrisVfxScale: 15
++    debrisVfxSpeed: 0.12
++  - name: LiverClot
++    density: 0.05
++    minDistance: 6
++    poissonSalt: 1608
++    allowedRegions:
++    maxAlive: 2
++    activationRadius: 55
++    respawnCooldown: 6
++    spawnRadius: 2
++    moveSpeed: 0.8
++    stoppingDistance: 0.1
++    wanderRadius: 5
++    chaseRadius: 10
++    leashRadius: 14
++    idleDelayRange: {x: 0.4, y: 1.1}
++    maxHealth: 8
++    attackDamage: 1
++    attackRange: 1.5
++    attackCooldown: 1.2
++    expReward: 12
++    enableContactDamage: 1
++    contactDamage: 1
++    contactKnockbackDistance: 0.45
++    additionalBaseStats: []
++    separationDistance: 1.05
++    separationStrength: 1.2
++    heightOffset: 0
++    scale: {x: 1, y: 1, z: 1}
++    sortingOrder: 1000
++    useBillboard: 1
++    useYSort: 1
++    animationSpeed: 0.16
++    addCollider: 1
++    isTrigger: 0
++    colliderSize: {x: 0.85, y: 1.2, z: 0.85}
++    colliderCenter: {x: 0, y: 0.6, z: 0}
++    idleSprites:
++    - {fileID: 21300000, guid: 70abbd3304f8427a93faa94de97f50ca, type: 3}
++    - {fileID: 21300000, guid: 5e6ad826ffcc40c8abb5cbd3a60423e8, type: 3}
++    - {fileID: 21300000, guid: 22122ce38b8a42969317363dc7c5562e, type: 3}
++    - {fileID: 21300000, guid: 4ef6025b762648c4b234d1d0664ee3c8, type: 3}
++    moveSprites:
++    - {fileID: 21300000, guid: 0d1364b34ed245f6a87e5c1188c27733, type: 3}
++    - {fileID: 21300000, guid: 9286ae97adad4c98bd1f3247d70ef62a, type: 3}
++    - {fileID: 21300000, guid: bd9d8f986ed24198b9224a2474730686, type: 3}
++    - {fileID: 21300000, guid: b506fbb163da4334bc6cffbeb6b8b77e, type: 3}
++    attackSprites:
++    - {fileID: 21300000, guid: 872bb4e2f87747a796821c2c161f8789, type: 3}
++    - {fileID: 21300000, guid: 2ae355667818403cbf14fb95be4cb3ca, type: 3}
++    - {fileID: 21300000, guid: 61d8f60499a94300bab74355caafb952, type: 3}
++    - {fileID: 21300000, guid: c7c1fe13f17340e095fe3434a6cb7ea8, type: 3}
++    attackSpritesUp: []
++    attackSpritesDown: []
++    attackAnimationSpeed: 0.14
++    expandColliderOnAttack: 0
++    attackColliderSize: {x: 0.65, y: 0.95, z: 0.65}
++    attackColliderCenter: {x: 0, y: 0.48, z: 0}
++    deathSprites:
++    - {fileID: 21300000, guid: efc5c821fc234e11af6838c1b9c8345d, type: 3}
++    - {fileID: 21300000, guid: bcc439ccea9f44d2932e7df880efd461, type: 3}
++    - {fileID: 21300000, guid: b047a797f0b24320be4f70693b4d45e1, type: 3}
++    - {fileID: 21300000, guid: 38ed295b699e454e9abd03f83cf53b61, type: 3}
++    deathAnimationSpeed: 0.16
++    isRanged: 0
++    projectileSpeed: 6
++    projectileLifeTime: 3
++    projectileSprite: {fileID: 0}
++    projectileScale: {x: 0.3, y: 0.3, z: 0.3}
++    projectileSpawnOffset: 0.5
++    isElite: 0
++    killTriggerEnemyName:
++    killTriggerCount: 5
++    tintColor: {r: 1, g: 1, b: 1, a: 1}
++    splitsOnDeath: 0
++    splitCount: 2
++    splitEnemyName:
++    chargesAtPlayer: 0
++    chargeSpeed: 6
++    chargeAccelTime: 0.3
++    leavesDebrisOnDeath: 0
++    debrisDuration: 5
++    debrisAggroRadius: 8
++    debrisVfxSprites: []
++    debrisVfxScale: 15
++    debrisVfxSpeed: 0.12
++  - name: LiverCoagulationCore
++    density: 0.05
++    minDistance: 6
++    poissonSalt: 1609
++    allowedRegions:
++    maxAlive: 2
++    activationRadius: 55
++    respawnCooldown: 6
++    spawnRadius: 2
++    moveSpeed: 0.8
++    stoppingDistance: 0.1
++    wanderRadius: 4
++    chaseRadius: 10
++    leashRadius: 14
++    idleDelayRange: {x: 0.6, y: 1.4}
++    maxHealth: 6
++    attackDamage: 1
++    attackRange: 6.5
++    attackCooldown: 1.8
++    expReward: 15
++    enableContactDamage: 1
++    contactDamage: 1
++    contactKnockbackDistance: 0.45
++    additionalBaseStats: []
++    separationDistance: 1.3
++    separationStrength: 1
++    heightOffset: 0
++    scale: {x: 1, y: 1, z: 1}
++    sortingOrder: 1000
++    useBillboard: 1
++    useYSort: 1
++    animationSpeed: 0.16
++    addCollider: 1
++    isTrigger: 0
++    colliderSize: {x: 0.85, y: 1.2, z: 0.85}
++    colliderCenter: {x: 0, y: 0.6, z: 0}
++    idleSprites:
++    - {fileID: 21300000, guid: 0baf3f5d8dc1427a82c8e7ca76c50fd9, type: 3}
++    - {fileID: 21300000, guid: 3536a6d5e60c4ef099c05d7ee30d74b2, type: 3}
++    - {fileID: 21300000, guid: 0806084ee9884afcb97f7f3a35a02ff8, type: 3}
++    - {fileID: 21300000, guid: 9a8caefdf88a4a5da5417b1f9d6d2e81, type: 3}
++    moveSprites:
++    - {fileID: 21300000, guid: 07efa85b943d4a219696f7da6fd8bb0a, type: 3}
++    - {fileID: 21300000, guid: 98a1c2c4d23041398d577612a0e44a80, type: 3}
++    - {fileID: 21300000, guid: 6d4d9fa6740041f998dd8632de3a086e, type: 3}
++    - {fileID: 21300000, guid: 821b439815b24dcabedce46a770a415c, type: 3}
++    attackSprites:
++    - {fileID: 21300000, guid: f368ce6514bb4d92950bc762a7dd8c27, type: 3}
++    - {fileID: 21300000, guid: 2107ed3c68ba4e80a891cb65b57ac60a, type: 3}
++    - {fileID: 21300000, guid: 547ec58601dc472fb6567a503549c4ba, type: 3}
++    - {fileID: 21300000, guid: 14fa38bbe16745b681ff6a2538e99246, type: 3}
++    attackSpritesUp: []
++    attackSpritesDown: []
++    attackAnimationSpeed: 0.14
++    expandColliderOnAttack: 0
++    attackColliderSize: {x: 2, y: 2, z: 2}
++    attackColliderCenter: {x: 0, y: 0.45, z: 0}
++    deathSprites:
++    - {fileID: 21300000, guid: 951f6a2e642746f38c0ec41292715428, type: 3}
++    - {fileID: 21300000, guid: 90cd673487e64f118ab2d3156ea668c0, type: 3}
++    - {fileID: 21300000, guid: caea8d63d1844e8cabec59b6b8691c3c, type: 3}
++    - {fileID: 21300000, guid: c6eb8586b74c4e82adbbd34206d2953e, type: 3}
++    deathAnimationSpeed: 0.16
++    isRanged: 1
++    projectileSpeed: 6
++    projectileLifeTime: 3
++    projectileSprite: {fileID: 0}
++    projectileScale: {x: 0.3, y: 0.3, z: 0.3}
++    projectileSpawnOffset: 0.5
++    isElite: 0
++    killTriggerEnemyName:
++    killTriggerCount: 5
++    tintColor: {r: 1, g: 1, b: 1, a: 1}
++    splitsOnDeath: 0
++    splitCount: 2
++    splitEnemyName:
++    chargesAtPlayer: 0
++    chargeSpeed: 6
++    chargeAccelTime: 0.3
++    leavesDebrisOnDeath: 0
++    debrisDuration: 5
++    debrisAggroRadius: 8
++    debrisVfxSprites: []
++    debrisVfxScale: 15
++    debrisVfxSpeed: 0.12
+diff --git a/Assets/_Project/Data/BiomeConfigs/LungEnemySpawnConfig.asset b/Assets/_Project/Data/BiomeConfigs/LungEnemySpawnConfig.asset
+index 4e8f9fa4..f53c84ae 100644
+--- a/Assets/_Project/Data/BiomeConfigs/LungEnemySpawnConfig.asset
++++ b/Assets/_Project/Data/BiomeConfigs/LungEnemySpawnConfig.asset
+@@ -11,5 +11,261 @@ MonoBehaviour:
+   m_EditorHideFlags: 0
+   m_Script: {fileID: 11500000, guid: 092be99e08c743a5bbb6e405e5f20f7d, type: 3}
+   m_Name: LungEnemySpawnConfig
+-  m_EditorClassIdentifier: 
+-  enemySpawnRules: []
++  m_EditorClassIdentifier:
++  normalKillsPerElite: 10
++  enemySpawnRules:
++  - name: LungBreathBubble
++    density: 0.05
++    minDistance: 6
++    poissonSalt: 1610
++    allowedRegions:
++    maxAlive: 2
++    activationRadius: 55
++    respawnCooldown: 6
++    spawnRadius: 2
++    moveSpeed: 0.8
++    stoppingDistance: 0.1
++    wanderRadius: 4
++    chaseRadius: 10
++    leashRadius: 14
++    idleDelayRange: {x: 0.6, y: 1.4}
++    maxHealth: 4
++    attackDamage: 1
++    attackRange: 7
++    attackCooldown: 1.5
++    expReward: 15
++    enableContactDamage: 1
++    contactDamage: 1
++    contactKnockbackDistance: 0.45
++    additionalBaseStats: []
++    separationDistance: 1.3
++    separationStrength: 1
++    heightOffset: 0
++    scale: {x: 1, y: 1, z: 1}
++    sortingOrder: 1000
++    useBillboard: 1
++    useYSort: 1
++    animationSpeed: 0.16
++    addCollider: 1
++    isTrigger: 0
++    colliderSize: {x: 0.85, y: 1.2, z: 0.85}
++    colliderCenter: {x: 0, y: 0.6, z: 0}
++    idleSprites:
++    - {fileID: 21300000, guid: f49fbf401761473c995b793e115a812e, type: 3}
++    - {fileID: 21300000, guid: 746ff059623b441facaae2c2b5672036, type: 3}
++    - {fileID: 21300000, guid: 912a868470b843e1aba8aa4219867540, type: 3}
++    - {fileID: 21300000, guid: 47ac75f96c794c1094eb235d8e09dd88, type: 3}
++    moveSprites:
++    - {fileID: 21300000, guid: 3d2ffc55e10f448eab94446a06474b96, type: 3}
++    - {fileID: 21300000, guid: 37ee51bbb92f47edaf5fc2f09ee44024, type: 3}
++    - {fileID: 21300000, guid: d4774d5196844347afe99e061fb343d0, type: 3}
++    - {fileID: 21300000, guid: 0ef0bd5b3f7f43b8877e2635bbfb76cb, type: 3}
++    attackSprites:
++    - {fileID: 21300000, guid: e46b13708cc4423192239e48ad943886, type: 3}
++    - {fileID: 21300000, guid: 6015f8d077324f2d89c00522f464981c, type: 3}
++    - {fileID: 21300000, guid: f7484ecdd2434157a081621fb032055c, type: 3}
++    - {fileID: 21300000, guid: 300e753c673a44c3a2f2891fef614679, type: 3}
++    attackSpritesUp: []
++    attackSpritesDown: []
++    attackAnimationSpeed: 0.14
++    expandColliderOnAttack: 0
++    attackColliderSize: {x: 2, y: 2, z: 2}
++    attackColliderCenter: {x: 0, y: 0.45, z: 0}
++    deathSprites:
++    - {fileID: 21300000, guid: 95f89d61b32940ac86295af802e68f33, type: 3}
++    - {fileID: 21300000, guid: be0fca587e6a46f68780f370878c3020, type: 3}
++    - {fileID: 21300000, guid: a2b04e4e68a44c15b6ef8fe5f8898880, type: 3}
++    - {fileID: 21300000, guid: 33ae27ea7c8e44b1a6a48d7da5d087b1, type: 3}
++    deathAnimationSpeed: 0.16
++    isRanged: 1
++    projectileSpeed: 6
++    projectileLifeTime: 3
++    projectileSprite: {fileID: 0}
++    projectileScale: {x: 0.3, y: 0.3, z: 0.3}
++    projectileSpawnOffset: 0.5
++    isElite: 0
++    killTriggerEnemyName:
++    killTriggerCount: 5
++    tintColor: {r: 1, g: 1, b: 1, a: 1}
++    splitsOnDeath: 0
++    splitCount: 2
++    splitEnemyName:
++    chargesAtPlayer: 0
++    chargeSpeed: 6
++    chargeAccelTime: 0.3
++    leavesDebrisOnDeath: 0
++    debrisDuration: 5
++    debrisAggroRadius: 8
++    debrisVfxSprites: []
++    debrisVfxScale: 15
++    debrisVfxSpeed: 0.12
++  - name: LungCiliaBrush
++    density: 0.05
++    minDistance: 6
++    poissonSalt: 1611
++    allowedRegions:
++    maxAlive: 2
++    activationRadius: 55
++    respawnCooldown: 6
++    spawnRadius: 2
++    moveSpeed: 1.1
++    stoppingDistance: 0.1
++    wanderRadius: 5
++    chaseRadius: 10
++    leashRadius: 14
++    idleDelayRange: {x: 0.4, y: 1.1}
++    maxHealth: 6
++    attackDamage: 1
++    attackRange: 1.7
++    attackCooldown: 1
++    expReward: 10
++    enableContactDamage: 1
++    contactDamage: 1
++    contactKnockbackDistance: 0.45
++    additionalBaseStats: []
++    separationDistance: 1.05
++    separationStrength: 1.2
++    heightOffset: 0
++    scale: {x: 1, y: 1, z: 1}
++    sortingOrder: 1000
++    useBillboard: 1
++    useYSort: 1
++    animationSpeed: 0.16
++    addCollider: 1
++    isTrigger: 0
++    colliderSize: {x: 0.85, y: 1.2, z: 0.85}
++    colliderCenter: {x: 0, y: 0.6, z: 0}
++    idleSprites:
++    - {fileID: 21300000, guid: 5d88a9ca43dd4e068e68f340850a5138, type: 3}
++    - {fileID: 21300000, guid: d8a2d8064fe44d3b8e2aff682fb1eb20, type: 3}
++    - {fileID: 21300000, guid: f3d6a7c6121e478b8a09c6ae0bd1180b, type: 3}
++    - {fileID: 21300000, guid: e9780887e2134ab2893cac5e94ed5bda, type: 3}
++    moveSprites:
++    - {fileID: 21300000, guid: babb767c76b14c358d6c6446b332bcb5, type: 3}
++    - {fileID: 21300000, guid: 0a470bcffd36426b899b61f0d1429571, type: 3}
++    - {fileID: 21300000, guid: cbb0051da4fc46b282d64be98bf21123, type: 3}
++    - {fileID: 21300000, guid: f26b6c76bfc04067818d2ba92c74112b, type: 3}
++    attackSprites:
++    - {fileID: 21300000, guid: 3ae9f0930ba240c98d64db50925f93c3, type: 3}
++    - {fileID: 21300000, guid: 97fefdbf076e4a08b7137812bc05b8c4, type: 3}
++    - {fileID: 21300000, guid: 0cd20056daa14baeac8bcca505054332, type: 3}
++    - {fileID: 21300000, guid: 19c01caf23664465a0a8d40d24b35ce3, type: 3}
++    attackSpritesUp: []
++    attackSpritesDown: []
++    attackAnimationSpeed: 0.14
++    expandColliderOnAttack: 0
++    attackColliderSize: {x: 0.65, y: 0.95, z: 0.65}
++    attackColliderCenter: {x: 0, y: 0.48, z: 0}
++    deathSprites:
++    - {fileID: 21300000, guid: a802d91f115148babb51a0f2c448d82e, type: 3}
++    - {fileID: 21300000, guid: 7d5f7d06a45244b098522d5ee6810435, type: 3}
++    - {fileID: 21300000, guid: a7bd64de012943efbdb2e47b0f6fab16, type: 3}
++    - {fileID: 21300000, guid: 9210d3b6c65e4e33826b6a80c1664cf1, type: 3}
++    deathAnimationSpeed: 0.16
++    isRanged: 0
++    projectileSpeed: 6
++    projectileLifeTime: 3
++    projectileSprite: {fileID: 0}
++    projectileScale: {x: 0.3, y: 0.3, z: 0.3}
++    projectileSpawnOffset: 0.5
++    isElite: 0
++    killTriggerEnemyName:
++    killTriggerCount: 5
++    tintColor: {r: 1, g: 1, b: 1, a: 1}
++    splitsOnDeath: 0
++    splitCount: 2
++    splitEnemyName:
++    chargesAtPlayer: 0
++    chargeSpeed: 6
++    chargeAccelTime: 0.3
++    leavesDebrisOnDeath: 0
++    debrisDuration: 5
++    debrisAggroRadius: 8
++    debrisVfxSprites: []
++    debrisVfxScale: 15
++    debrisVfxSpeed: 0.12
++  - name: LungOverinflatedAlveoli
++    density: 0.05
++    minDistance: 6
++    poissonSalt: 1612
++    allowedRegions:
++    maxAlive: 2
++    activationRadius: 55
++    respawnCooldown: 6
++    spawnRadius: 2
++    moveSpeed: 0.8
++    stoppingDistance: 0.1
++    wanderRadius: 4
++    chaseRadius: 10
++    leashRadius: 14
++    idleDelayRange: {x: 0.6, y: 1.4}
++    maxHealth: 6
++    attackDamage: 1
++    attackRange: 6.5
++    attackCooldown: 1.8
++    expReward: 15
++    enableContactDamage: 1
++    contactDamage: 1
++    contactKnockbackDistance: 0.45
++    additionalBaseStats: []
++    separationDistance: 1.3
++    separationStrength: 1
++    heightOffset: 0
++    scale: {x: 1, y: 1, z: 1}
++    sortingOrder: 1000
++    useBillboard: 1
++    useYSort: 1
++    animationSpeed: 0.16
++    addCollider: 1
++    isTrigger: 0
++    colliderSize: {x: 0.85, y: 1.2, z: 0.85}
++    colliderCenter: {x: 0, y: 0.6, z: 0}
++    idleSprites:
++    - {fileID: 21300000, guid: 8ff106239c8248489a30c45e6e94cec3, type: 3}
++    - {fileID: 21300000, guid: cb97170f6ba947aba255166ee74a28ea, type: 3}
++    - {fileID: 21300000, guid: 61096a8c6f0847a08ba3c481d929b570, type: 3}
++    - {fileID: 21300000, guid: 90cf554a45c5493b9dd674834cd91f2e, type: 3}
++    moveSprites:
++    - {fileID: 21300000, guid: ad50e3587e4a47228099c82bce486d61, type: 3}
++    - {fileID: 21300000, guid: 181a8b72393a48e29de8e18325f044fb, type: 3}
++    - {fileID: 21300000, guid: 1358ff3cf9584ff4bf700c56b7021ca7, type: 3}
++    - {fileID: 21300000, guid: 89053310ced74ea5a9c6390b6310613d, type: 3}
++    attackSprites:
++    - {fileID: 21300000, guid: 28dc1e48fb324a2287cb19a4c150dfc9, type: 3}
++    - {fileID: 21300000, guid: fa315be6323442c1a5c7e4def93ba202, type: 3}
++    - {fileID: 21300000, guid: b87a35453b074aaa8f2657433f32535d, type: 3}
++    - {fileID: 21300000, guid: 53aeeb78d2ec407db22b4ab2b4bd6415, type: 3}
++    attackSpritesUp: []
++    attackSpritesDown: []
++    attackAnimationSpeed: 0.14
++    expandColliderOnAttack: 0
++    attackColliderSize: {x: 2, y: 2, z: 2}
++    attackColliderCenter: {x: 0, y: 0.45, z: 0}
++    deathSprites:
++    - {fileID: 21300000, guid: 720a34d5cc1b440e85c397297c33bf72, type: 3}
++    - {fileID: 21300000, guid: 8bc893e7552f4bdd9a3c99fba9a8af26, type: 3}
++    - {fileID: 21300000, guid: f676a99ab9624fbb81202e9a69268d7b, type: 3}
++    - {fileID: 21300000, guid: 5c40afe89d7c45d58efef0b9283a1918, type: 3}
++    deathAnimationSpeed: 0.16
++    isRanged: 1
++    projectileSpeed: 6
++    projectileLifeTime: 3
++    projectileSprite: {fileID: 0}
++    projectileScale: {x: 0.3, y: 0.3, z: 0.3}
++    projectileSpawnOffset: 0.5
++    isElite: 0
++    killTriggerEnemyName:
++    killTriggerCount: 5
++    tintColor: {r: 1, g: 1, b: 1, a: 1}
++    splitsOnDeath: 0
++    splitCount: 2
++    splitEnemyName:
++    chargesAtPlayer: 0
++    chargeSpeed: 6
++    chargeAccelTime: 0.3
++    leavesDebrisOnDeath: 0
++    debrisDuration: 5
++    debrisAggroRadius: 8
++    debrisVfxSprites: []
++    debrisVfxScale: 15
++    debrisVfxSpeed: 0.12
+diff --git a/Assets/_Project/Data/BiomeConfigs/StomachEnemySpawnConfig.asset b/Assets/_Project/Data/BiomeConfigs/StomachEnemySpawnConfig.asset
+index ec30da64..39009553 100644
+--- a/Assets/_Project/Data/BiomeConfigs/StomachEnemySpawnConfig.asset
++++ b/Assets/_Project/Data/BiomeConfigs/StomachEnemySpawnConfig.asset
+@@ -11,5 +11,261 @@ MonoBehaviour:
+   m_EditorHideFlags: 0
+   m_Script: {fileID: 11500000, guid: 092be99e08c743a5bbb6e405e5f20f7d, type: 3}
+   m_Name: StomachEnemySpawnConfig
+-  m_EditorClassIdentifier: 
+-  enemySpawnRules: []
++  m_EditorClassIdentifier:
++  normalKillsPerElite: 10
++  enemySpawnRules:
++  - name: StomachGulp
++    density: 0.05
++    minDistance: 6
++    poissonSalt: 1601
++    allowedRegions:
++    maxAlive: 2
++    activationRadius: 55
++    respawnCooldown: 6
++    spawnRadius: 2
++    moveSpeed: 0.8
++    stoppingDistance: 0.1
++    wanderRadius: 4
++    chaseRadius: 10
++    leashRadius: 14
++    idleDelayRange: {x: 0.6, y: 1.4}
++    maxHealth: 4
++    attackDamage: 1
++    attackRange: 7
++    attackCooldown: 1.5
++    expReward: 15
++    enableContactDamage: 1
++    contactDamage: 1
++    contactKnockbackDistance: 0.45
++    additionalBaseStats: []
++    separationDistance: 1.3
++    separationStrength: 1
++    heightOffset: 0
++    scale: {x: 1, y: 1, z: 1}
++    sortingOrder: 1000
++    useBillboard: 1
++    useYSort: 1
++    animationSpeed: 0.16
++    addCollider: 1
++    isTrigger: 0
++    colliderSize: {x: 0.85, y: 1.2, z: 0.85}
++    colliderCenter: {x: 0, y: 0.6, z: 0}
++    idleSprites:
++    - {fileID: 21300000, guid: 030cc292497a42cb86a501e6b7065fc6, type: 3}
++    - {fileID: 21300000, guid: b5eacb39c1ee4c5fb04a14290fd55673, type: 3}
++    - {fileID: 21300000, guid: 759ef037f92c489aaccdf74b424f5839, type: 3}
++    - {fileID: 21300000, guid: 2a3fe19565bd4182b95057e2d079590e, type: 3}
++    moveSprites:
++    - {fileID: 21300000, guid: 480ba6f597284f0ba537eee6f98e62d4, type: 3}
++    - {fileID: 21300000, guid: 8f7896b770b947948df26337006bea83, type: 3}
++    - {fileID: 21300000, guid: f8ffc66c972a47b9ba7760e3cce265cf, type: 3}
++    - {fileID: 21300000, guid: 27cc38fa5aee4d0585e4d72d4bda8a3c, type: 3}
++    attackSprites:
++    - {fileID: 21300000, guid: 3104ef8f98f04656b93f98d16529b7f6, type: 3}
++    - {fileID: 21300000, guid: 468b3e6e3a97408d819174c4653318bf, type: 3}
++    - {fileID: 21300000, guid: 480c9a2771174b13bdc633ac6b80fa47, type: 3}
++    - {fileID: 21300000, guid: b8aab18cac06446b903caf31711759bb, type: 3}
++    attackSpritesUp: []
++    attackSpritesDown: []
++    attackAnimationSpeed: 0.14
++    expandColliderOnAttack: 0
++    attackColliderSize: {x: 2, y: 2, z: 2}
++    attackColliderCenter: {x: 0, y: 0.45, z: 0}
++    deathSprites:
++    - {fileID: 21300000, guid: 166ae3c8b7304ea891d4151595fde564, type: 3}
++    - {fileID: 21300000, guid: 178c0f0213dd43578fd9cc041bbc7f8f, type: 3}
++    - {fileID: 21300000, guid: 2fc9cae72ddf46dc8265b8b59de96764, type: 3}
++    - {fileID: 21300000, guid: 72b66e23917e4d96a1675ff2a921f601, type: 3}
++    deathAnimationSpeed: 0.16
++    isRanged: 1
++    projectileSpeed: 6
++    projectileLifeTime: 3
++    projectileSprite: {fileID: 0}
++    projectileScale: {x: 0.3, y: 0.3, z: 0.3}
++    projectileSpawnOffset: 0.5
++    isElite: 0
++    killTriggerEnemyName:
++    killTriggerCount: 5
++    tintColor: {r: 1, g: 1, b: 1, a: 1}
++    splitsOnDeath: 0
++    splitCount: 2
++    splitEnemyName:
++    chargesAtPlayer: 0
++    chargeSpeed: 6
++    chargeAccelTime: 0.3
++    leavesDebrisOnDeath: 0
++    debrisDuration: 5
++    debrisAggroRadius: 8
++    debrisVfxSprites: []
++    debrisVfxScale: 15
++    debrisVfxSpeed: 0.12
++  - name: StomachMucusSnail
++    density: 0.05
++    minDistance: 6
++    poissonSalt: 1602
++    allowedRegions:
++    maxAlive: 2
++    activationRadius: 55
++    respawnCooldown: 6
++    spawnRadius: 2
++    moveSpeed: 0.8
++    stoppingDistance: 0.1
++    wanderRadius: 5
++    chaseRadius: 10
++    leashRadius: 14
++    idleDelayRange: {x: 0.4, y: 1.1}
++    maxHealth: 6
++    attackDamage: 1
++    attackRange: 1.5
++    attackCooldown: 1.1
++    expReward: 10
++    enableContactDamage: 1
++    contactDamage: 1
++    contactKnockbackDistance: 0.45
++    additionalBaseStats: []
++    separationDistance: 1.05
++    separationStrength: 1.2
++    heightOffset: 0
++    scale: {x: 1, y: 1, z: 1}
++    sortingOrder: 1000
++    useBillboard: 1
++    useYSort: 1
++    animationSpeed: 0.16
++    addCollider: 1
++    isTrigger: 0
++    colliderSize: {x: 0.85, y: 1.2, z: 0.85}
++    colliderCenter: {x: 0, y: 0.6, z: 0}
++    idleSprites:
++    - {fileID: 21300000, guid: acf3100d1c5d442eb93096ecf30229da, type: 3}
++    - {fileID: 21300000, guid: 2918ac1db2954045859d033579f95e16, type: 3}
++    - {fileID: 21300000, guid: 81cd95cfb99641cbaba8220bfd118f7c, type: 3}
++    - {fileID: 21300000, guid: cca964bf3e9e432ebb693e5b28f73e73, type: 3}
++    moveSprites:
++    - {fileID: 21300000, guid: ed1f155d553d4862af64d638b7062f0b, type: 3}
++    - {fileID: 21300000, guid: 61d10846c2354aa8b8dfa538efb5fd81, type: 3}
++    - {fileID: 21300000, guid: c8d7e0d394d64aa697fbeec03162ace1, type: 3}
++    - {fileID: 21300000, guid: d493a266b7564fe3b6df0bccf84cdbbd, type: 3}
++    attackSprites:
++    - {fileID: 21300000, guid: 52f8f0f1460e40fbadccfa9a904d962d, type: 3}
++    - {fileID: 21300000, guid: c703f179168c4678aa93c562b2544997, type: 3}
++    - {fileID: 21300000, guid: 274a3ca24d504f8c890bddbc4adb89ce, type: 3}
++    - {fileID: 21300000, guid: 722edc2852474d46a5ee53b35205fe35, type: 3}
++    attackSpritesUp: []
++    attackSpritesDown: []
++    attackAnimationSpeed: 0.14
++    expandColliderOnAttack: 0
++    attackColliderSize: {x: 0.65, y: 0.95, z: 0.65}
++    attackColliderCenter: {x: 0, y: 0.48, z: 0}
++    deathSprites:
++    - {fileID: 21300000, guid: 927c0b32514243709a3706355bb80418, type: 3}
++    - {fileID: 21300000, guid: 940248ec282c434fb477491365dae051, type: 3}
++    - {fileID: 21300000, guid: 107aa6d741e248feb0ed0842b5d71e6a, type: 3}
++    - {fileID: 21300000, guid: b850b8b13e1548c6ac3f60046456ff26, type: 3}
++    deathAnimationSpeed: 0.16
++    isRanged: 0
++    projectileSpeed: 6
++    projectileLifeTime: 3
++    projectileSprite: {fileID: 0}
++    projectileScale: {x: 0.3, y: 0.3, z: 0.3}
++    projectileSpawnOffset: 0.5
++    isElite: 0
++    killTriggerEnemyName:
++    killTriggerCount: 5
++    tintColor: {r: 1, g: 1, b: 1, a: 1}
++    splitsOnDeath: 0
++    splitCount: 2
++    splitEnemyName:
++    chargesAtPlayer: 0
++    chargeSpeed: 6
++    chargeAccelTime: 0.3
++    leavesDebrisOnDeath: 0
++    debrisDuration: 5
++    debrisAggroRadius: 8
++    debrisVfxSprites: []
++    debrisVfxScale: 15
++    debrisVfxSpeed: 0.12
++  - name: StomachOverfedSac
++    density: 0.05
++    minDistance: 6
++    poissonSalt: 1603
++    allowedRegions:
++    maxAlive: 2
++    activationRadius: 55
++    respawnCooldown: 6
++    spawnRadius: 2
++    moveSpeed: 0.8
++    stoppingDistance: 0.1
++    wanderRadius: 4
++    chaseRadius: 10
++    leashRadius: 14
++    idleDelayRange: {x: 0.6, y: 1.4}
++    maxHealth: 6
++    attackDamage: 1
++    attackRange: 6.5
++    attackCooldown: 1.8
++    expReward: 15
++    enableContactDamage: 1
++    contactDamage: 1
++    contactKnockbackDistance: 0.45
++    additionalBaseStats: []
++    separationDistance: 1.3
++    separationStrength: 1
++    heightOffset: 0
++    scale: {x: 1, y: 1, z: 1}
++    sortingOrder: 1000
++    useBillboard: 1
++    useYSort: 1
++    animationSpeed: 0.16
++    addCollider: 1
++    isTrigger: 0
++    colliderSize: {x: 0.85, y: 1.2, z: 0.85}
++    colliderCenter: {x: 0, y: 0.6, z: 0}
++    idleSprites:
++    - {fileID: 21300000, guid: 80d5fa2035ad4b7cb69be99fd5c3a372, type: 3}
++    - {fileID: 21300000, guid: 0565b99a69bb425089752fbfd03dd4ac, type: 3}
++    - {fileID: 21300000, guid: d21b3725b6f0486da3eab6e6c532f23d, type: 3}
++    - {fileID: 21300000, guid: 5b464c1366db494893d1fe9c121f271b, type: 3}
++    moveSprites:
++    - {fileID: 21300000, guid: 2d2a2c748b8f4dbf873493e171ca7949, type: 3}
++    - {fileID: 21300000, guid: 274375968fec48828b6003366a12028f, type: 3}
++    - {fileID: 21300000, guid: 478e4826cf2d4e44a5628a54bb08adc8, type: 3}
++    - {fileID: 21300000, guid: 5a1e8ca4ae7447a89977a799d9f1d42a, type: 3}
++    attackSprites:
++    - {fileID: 21300000, guid: 52e63841a27a42c48391fe04308f5f8c, type: 3}
++    - {fileID: 21300000, guid: d2a2e264481543fbbb90ecc5457cd39e, type: 3}
++    - {fileID: 21300000, guid: 3f774e83e7904d5bbe87684b0c78aaa7, type: 3}
++    - {fileID: 21300000, guid: ca14c4c7f2d34592bbd30e67eaa945dc, type: 3}
++    attackSpritesUp: []
++    attackSpritesDown: []
++    attackAnimationSpeed: 0.14
++    expandColliderOnAttack: 0
++    attackColliderSize: {x: 2, y: 2, z: 2}
++    attackColliderCenter: {x: 0, y: 0.45, z: 0}
++    deathSprites:
++    - {fileID: 21300000, guid: 40fde4575be5449cabb358ddbde01274, type: 3}
++    - {fileID: 21300000, guid: 23a184c77d1d4877a530f36f9b4f26a0, type: 3}
++    - {fileID: 21300000, guid: eab05fdddb394e0186c9be0353e3479d, type: 3}
++    - {fileID: 21300000, guid: c695c4e36b5f4af7a3cf775e1e9ae42a, type: 3}
++    deathAnimationSpeed: 0.16
++    isRanged: 1
++    projectileSpeed: 6
++    projectileLifeTime: 3
++    projectileSprite: {fileID: 0}
++    projectileScale: {x: 0.3, y: 0.3, z: 0.3}
++    projectileSpawnOffset: 0.5
++    isElite: 0
++    killTriggerEnemyName:
++    killTriggerCount: 5
++    tintColor: {r: 1, g: 1, b: 1, a: 1}
++    splitsOnDeath: 0
++    splitCount: 2
++    splitEnemyName:
++    chargesAtPlayer: 0
++    chargeSpeed: 6
++    chargeAccelTime: 0.3
++    leavesDebrisOnDeath: 0
++    debrisDuration: 5
++    debrisAggroRadius: 8
++    debrisVfxSprites: []
++    debrisVfxScale: 15
++    debrisVfxSpeed: 0.12
+diff --git a/Assets/_Project/Editor/BiomeEnemySmokeRunner.cs b/Assets/_Project/Editor/BiomeEnemySmokeRunner.cs
+new file mode 100644
+index 00000000..c79802e3
+--- /dev/null
++++ b/Assets/_Project/Editor/BiomeEnemySmokeRunner.cs
+@@ -0,0 +1,197 @@
++using System;
++using System.Collections.Generic;
++using System.IO;
++using System.Linq;
++using System.Reflection;
++using Necrocis;
++using UnityEditor;
++using UnityEditor.SceneManagement;
++using UnityEngine;
++
++namespace NecrocisEditor
++{
++    /// <summary>Run in an isolated batch project; never changes the user's open scene.</summary>
++    public static class BiomeEnemySmokeRunner
++    {
++        private const string ConfigRoot = "Assets/_Project/Data/BiomeConfigs/";
++        private static readonly string[] Biomes = { "Stomach", "Intestine", "Liver", "Lung" };
++        private static readonly List<EnemySpawnRuleConfig> Rules = new List<EnemySpawnRuleConfig>();
++        private static readonly List<string> Results = new List<string>();
++        private static int index, phase, defeatEvents, experience;
++        private static float started, playerHealth;
++        private static double deadline;
++        private static EnemyController enemy;
++        private static SpriteRenderer renderer;
++        private static Sprite previousSprite;
++        private static bool projectileSeen;
++
++        public static void Run()
++        {
++            if (!Application.isBatchMode)
++                throw new InvalidOperationException("Use an isolated batch project for this smoke test.");
++            try
++            {
++                ValidateAssetsAndScenes();
++                SaveService.UseStorageRootForTests(Path.GetFullPath("Temp/BiomeEnemyTestSave"));
++                Require(SaveService.TryBeginNewGame(GameDifficulty.Normal, out string error), error);
++                EditorSettings.enterPlayModeOptionsEnabled = true;
++                EditorSettings.enterPlayModeOptions = EnterPlayModeOptions.DisableDomainReload;
++                EditorSceneManager.OpenScene("Assets/_Project/Scenes/Hub.unity", OpenSceneMode.Single);
++                EditorApplication.playModeStateChanged += OnPlayMode;
++                deadline = EditorApplication.timeSinceStartup + 150;
++                EditorApplication.update += Tick;
++                EditorApplication.isPlaying = true;
++            }
++            catch (Exception e) { Finish(false, e.ToString()); }
++        }
++
++        private static void ValidateAssetsAndScenes()
++        {
++            var salts = new HashSet<int>();
++            var sprites = new HashSet<Sprite>();
++            foreach (string biome in Biomes)
++            {
++                var config = AssetDatabase.LoadAssetAtPath<BiomeConfig>(ConfigRoot + biome + "BiomeConfig.asset");
++                Require(config != null && config.enemySpawnConfig != null, biome + " config missing");
++                var rules = config.GetEnemySpawnRules().Where(r => r.poissonSalt >= 1601 && r.poissonSalt <= 1612).ToArray();
++                Require(rules.Length == 3, biome + " must have exactly three exclusive enemies");
++                foreach (var r in rules)
++                {
++                    Require(r.name.StartsWith(biome, StringComparison.Ordinal), "Wrong biome: " + r.name);
++                    Require(!r.isElite && !r.splitsOnDeath && !r.chargesAtPlayer && !r.leavesDebrisOnDeath, r.name + " elite flag");
++                    Require(r.maxHealth >= 4 && r.maxHealth <= 8 && r.attackDamage == 1, r.name + " stats");
++                    Require(r.density > 0 && r.maxAlive > 0 && r.enableContactDamage, r.name + " spawn/contact");
++                    Require(salts.Add(r.poissonSalt), "Duplicate pool salt");
++                    foreach (var frames in new[] { r.idleSprites, r.moveSprites, r.attackSprites, r.deathSprites })
++                    {
++                        Require(frames != null && frames.Length == 4, r.name + " missing animation frames");
++                        foreach (var sprite in frames)
++                        {
++                            Require(sprite != null && sprites.Add(sprite), r.name + " missing/reused sprite reference");
++                            var importer = (TextureImporter)AssetImporter.GetAtPath(AssetDatabase.GetAssetPath(sprite));
++                            Require(importer.filterMode == FilterMode.Point && !importer.mipmapEnabled, r.name + " filtering");
++                            Require(sprite.texture.width == 128 && sprite.texture.height == 128, r.name + " size");
++                        }
++                    }
++                    Rules.Add(r);
++                }
++                EditorSceneManager.OpenScene("Assets/_Project/Scenes/" + biome + ".unity", OpenSceneMode.Single);
++                var bridge = UnityEngine.Object.FindFirstObjectByType<ProceduralBiomeBridge>();
++                Require(bridge != null && bridge.GetBiomeConfig() == config, biome + " scene config mismatch");
++                Results.Add(biome + ": 3 exclusive rules, scene reference and 48 sprite imports verified");
++            }
++        }
++
++        private static void OnPlayMode(PlayModeStateChange state)
++        {
++            if (state == PlayModeStateChange.EnteredPlayMode)
++            {
++                LevelUpManager.OnLevelUp = null; // No level-up UI pauses in this disposable test run.
++                LevelUpManager.OnExpGained += amount => experience += amount;
++                phase = 0;
++            }
++        }
++
++        private static void Tick()
++        {
++            try
++            {
++                if (EditorApplication.timeSinceStartup > deadline) throw new Exception("Runtime smoke timed out at enemy " + index + ", phase " + phase);
++                if (!EditorApplication.isPlaying || PlayerController.Instance == null || PlayerController.Instance.HealthComponent == null) return;
++                Time.timeScale = 1;
++                if (index == Rules.Count) { Finish(true, "12/12 runtime interactions passed"); return; }
++                var player = PlayerController.Instance;
++                var health = player.HealthComponent;
++                var rule = Rules[index];
++                if (phase == 0)
++                {
++                    health.ResetHealth();
++                    var position = player.transform.position + Vector3.forward * (rule.isRanged ? 4f : 1.2f);
++                    enemy = EnemyController.Acquire(null, rule.name, EnemyController.GetPoolArchetypeId(rule));
++                    enemy.Configure(null, rule, position, position);
++                    enemy.SetAiSuppressed(true);
++                    Invoke(enemy, "EnsurePlayerTransform");
++                    Require(!enemy.IsElite && enemy.StatusEffects != null && enemy.GetComponent<EnemyContactDamage>() != null, rule.name + " components");
++                    renderer = enemy.GetComponentInChildren<SpriteRenderer>();
++                    Require(renderer.sprite == rule.idleSprites[0], rule.name + " idle start");
++                    previousSprite = renderer.sprite;
++                    started = Time.time; phase = 1;
++                }
++                else if (phase == 1 && Time.time - started > 0.21f)
++                {
++                    Require(renderer.sprite != previousSprite, rule.name + " idle not animating");
++                    enemy.SetMoveAnimation(); previousSprite = renderer.sprite;
++                    Require(previousSprite == rule.moveSprites[0], rule.name + " move start");
++                    started = Time.time; phase = 2;
++                }
++                else if (phase == 2 && Time.time - started > 0.21f)
++                {
++                    Require(renderer.sprite != previousSprite, rule.name + " move not animating");
++                    health.ResetHealth(); playerHealth = health.CurrentHealth;
++                    Require(enemy.TryPerformAttack(0), rule.name + " attack did not start");
++                    Require(renderer.sprite == rule.attackSprites[0], rule.name + " attack frame");
++                    projectileSeen = false; started = Time.time; phase = 3;
++                }
++                else if (phase == 3)
++                {
++                    projectileSeen |= EnemyProjectile.ActiveEnemyProjectiles.Any(p => p != null && p.IsLaunched);
++                    if (Time.time - started < 1.4f) return;
++                    Require(!enemy.IsAttackAnimPlaying, rule.name + " attack did not finish");
++                    Require(health.CurrentHealth < playerHealth, rule.name + " attack caused no damage");
++                    if (rule.isRanged) Require(projectileSeen, rule.name + " no projectile");
++                    EnemyProjectile.ReturnProjectilesOwnedBy(enemy);
++                    health.ResetHealth();
++                    Require(enemy.GetComponent<EnemyContactDamage>().TryApplyTo(player), rule.name + " contact damage");
++                    Require(health.CurrentHealth < health.MaxHealth, rule.name + " contact health");
++                    float before = enemy.Stats.CurrentHealth;
++                    enemy.TakeDamage(1);
++                    Require(enemy.Stats.CurrentHealth < before, rule.name + " incoming damage");
++                    enemy.StatusEffects.ApplyStun(0.2f);
++                    Require(enemy.StatusEffects.IsStunned && !enemy.TryPerformAttack(5), rule.name + " stun");
++                    enemy.StatusEffects.ResetEffects();
++                    defeatEvents = 0; experience = 0;
++                    enemy.Defeated += CountDefeat;
++                    // Killing during an attack must replace its callback with the death sequence.
++                    Require(enemy.TryPerformAttack(5), rule.name + " second attack");
++                    enemy.TakeDamage(999);
++                    Require(enemy.IsDead && enemy.IsDeathAnimPlaying && !enemy.GetComponent<Collider>().enabled, rule.name + " death transition");
++                    Require(renderer.sprite == rule.deathSprites[0], rule.name + " death sprite");
++                    Require(defeatEvents == 1 && experience > 0, rule.name + " defeat/experience");
++                    enemy.TakeDamage(999);
++                    Require(defeatEvents == 1, rule.name + " duplicate defeat event");
++                    started = Time.time; phase = 4;
++                }
++                else if (phase == 4 && Time.time - started > 1f)
++                {
++                    Require(!enemy.gameObject.activeSelf, rule.name + " death did not return to pool");
++                    enemy.Defeated -= CountDefeat;
++                    var recycled = EnemyController.Acquire(null, rule.name, EnemyController.GetPoolArchetypeId(rule));
++                    Require(recycled == enemy, rule.name + " pool reuse");
++                    var position = player.transform.position + Vector3.forward * 10;
++                    recycled.Configure(null, rule, position, position);
++                    recycled.SetAiSuppressed(true);
++                    Require(!recycled.IsDead && !recycled.IsDeathAnimPlaying && !recycled.IsAttackAnimPlaying && recycled.GetComponent<Collider>().enabled, rule.name + " reset flags");
++                    Require(recycled.Stats.CurrentHealth == recycled.Stats.MaxHealth && !recycled.StatusEffects.IsStunned, rule.name + " reset stats/status");
++                    Require(renderer.sprite == rule.idleSprites[0], rule.name + " respawn idle");
++                    recycled.ReleaseToPool();
++                    Results.Add(rule.name + ": idle/move/attack, " + (rule.isRanged ? "projectile" : "melee") + " damage, contact, incoming damage, stun, interrupted-attack death, XP, pool reuse PASS");
++                    index++; phase = 0;
++                }
++            }
++            catch (Exception e) { Finish(false, e.ToString()); }
++        }
++
++        private static void CountDefeat(EnemyController _) => defeatEvents++;
++        private static void Invoke(object instance, string method) => instance.GetType().GetMethod(method, BindingFlags.Instance | BindingFlags.NonPublic).Invoke(instance, null);
++        private static void Require(bool condition, string message) { if (!condition) throw new InvalidOperationException(message); }
++        private static void Finish(bool passed, string message)
++        {
++            EditorApplication.update -= Tick;
++            EditorApplication.playModeStateChanged -= OnPlayMode;
++            Directory.CreateDirectory("Logs");
++            File.WriteAllText("Logs/BiomeEnemySmoke.txt", string.Join("\n", Results) + "\n" + (passed ? "PASS: " : "FAIL: ") + message);
++            if (passed) Debug.Log("[BiomeEnemySmoke] PASS " + message); else Debug.LogError("[BiomeEnemySmoke] FAIL " + message);
++            EditorApplication.Exit(passed ? 0 : 1);
++        }
++    }
++}

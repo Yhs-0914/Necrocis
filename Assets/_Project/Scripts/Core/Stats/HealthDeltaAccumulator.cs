@@ -39,9 +39,11 @@ namespace Necrocis
         public HealthDeltaPreview PreviewDamage(float amount, HealthEffectSource source) => Preview(amount, source, false);
         public HealthDeltaPreview PreviewHealing(float amount, HealthEffectSource source) => Preview(amount, source, true);
 
-        private HealthDeltaPreview Preview(float amount, HealthEffectSource source, bool healing)
+        internal HealthDeltaPreview PreviewPreciseDamage(double amount, HealthEffectSource source) => Preview(amount, source, false);
+
+        private HealthDeltaPreview Preview(double amount, HealthEffectSource source, bool healing)
         {
-            if (float.IsNaN(amount) || float.IsInfinity(amount) || amount < 0f)
+            if (double.IsNaN(amount) || double.IsInfinity(amount) || amount < 0f)
                 throw new ArgumentOutOfRangeException(nameof(amount), "Health deltas must be finite and nonnegative.");
             var ledger = healing ? heal : damage;
             ledger.TryGetValue(source, out double remainder);

@@ -1,0 +1,26 @@
+bdc43d69f9796493d01918ba4dad41e4f754ec15
+2026-05-31
+HOON3771
+item
+
+D	Assets/Packages/com.ncai.varcosound/Editor/VARCOSound.Editor.dll.meta
+M	Assets/TextMesh Pro/Examples & Extras/Resources/Fonts & Materials/Anton SDF.asset
+M	Assets/_Project/Scenes/Hub.unity
+M	Assets/_Project/Scripts/Core/Bootstrap/GameInitializer.cs
+A	Assets/_Project/Scripts/Gameplay/Effects.meta
+M	Assets/_Project/Scripts/Gameplay/Enemies/Combat/EnemyProjectile.cs
+M	Assets/_Project/Scripts/Gameplay/Enemies/Core/Behaviors/EnemyCombat.cs
+M	Assets/_Project/Scripts/Gameplay/Enemies/StatusEffects/EnemyStatusEffectController.cs
+M	Assets/_Project/Scripts/Gameplay/Items/AcidPuddle.cs
+M	Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.cs
+M	Assets/_Project/Scripts/Gameplay/Items/PlayerItemManager.cs
+A	Assets/_Project/Scripts/Gameplay/Items/PlayerItemTestPanel.cs
+A	Assets/_Project/Scripts/Gameplay/Items/PlayerItemTestPanel.cs.meta
+M	Assets/_Project/Scripts/Gameplay/Player/Combat/PlayerAttack.cs
+M	Assets/_Project/Scripts/Gameplay/Player/Combat/Projectile.cs
+M	Assets/_Project/Scripts/Gameplay/Player/Runtime/Health.cs
+M	Assets/_Project/Scripts/Gameplay/Player/Runtime/PlayerController.cs
+M	Assets/_Project/Scripts/Gameplay/Player/Runtime/PlayerStats.cs
+M	Assets/_Project/Scripts/UI/HUD/ExpBarUI.cs
+M	Assets/_Project/Scripts/UI/HUD/PlayerSkillCooldownUIBinder.cs
+M	Assets/_Project/Scripts/UI/LevelUp/LevelUpStackChoiceUI.cs

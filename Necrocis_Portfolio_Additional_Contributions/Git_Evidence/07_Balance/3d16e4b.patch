@@ -1,0 +1,1154 @@
+diff --git a/Assets/_Project/Data/MonsterBalance/MonsterProgressionProfile.asset b/Assets/_Project/Data/MonsterBalance/MonsterProgressionProfile.asset
+index 083b2c4a..fd720b72 100644
+--- a/Assets/_Project/Data/MonsterBalance/MonsterProgressionProfile.asset
++++ b/Assets/_Project/Data/MonsterBalance/MonsterProgressionProfile.asset
+@@ -21,30 +21,30 @@ MonoBehaviour:
+     fieldEliteExperience: 100
+     bossExperience: 240
+   - stage: 1
+-    maxHealth: 1.15
++    maxHealth: 1
+     attackPower: 1.08
+     experience: 1.1
+-    bossHealth: 1.19444444
++    bossHealth: 1
+     fieldEliteExperience: 120
+     bossExperience: 300
+   - stage: 2
+-    maxHealth: 1.35
++    maxHealth: 1
+     attackPower: 1.2
+     experience: 1.25
+-    bossHealth: 1.38888889
++    bossHealth: 1
+     fieldEliteExperience: 125
+     bossExperience: 300
+   - stage: 3
+-    maxHealth: 1.6
++    maxHealth: 1
+     attackPower: 1.35
+     experience: 1.4
+-    bossHealth: 1.61111111
++    bossHealth: 1
+     fieldEliteExperience: 140
+     bossExperience: 350
+   - stage: 4
+-    maxHealth: 1.85
++    maxHealth: 1
+     attackPower: 1.5
+     experience: 1.6
+-    bossHealth: 1.83333333
++    bossHealth: 1
+     fieldEliteExperience: 160
+     bossExperience: 400
+diff --git a/Assets/_Project/Editor/ItemBalanceReviewChecks.cs b/Assets/_Project/Editor/ItemBalanceReviewChecks.cs
+new file mode 100644
+index 00000000..f4c509f1
+--- /dev/null
++++ b/Assets/_Project/Editor/ItemBalanceReviewChecks.cs
+@@ -0,0 +1,224 @@
++using System;
++using System.Collections.Generic;
++using System.IO;
++using System.Reflection;
++using Necrocis;
++using UnityEditor;
++using UnityEditor.SceneManagement;
++using UnityEngine;
++
++namespace NecrocisEditor
++{
++    // Batch-only regression checks in an empty scene and isolated save storage.
++    public static class ItemBalanceReviewChecks
++    {
++        private const BindingFlags Private = BindingFlags.Instance | BindingFlags.NonPublic;
++        private static readonly List<string> checks = new List<string>();
++        private static bool passed, started, oldOptionsEnabled;
++        private static EnterPlayModeOptions oldOptions;
++        private static double deadline;
++
++        public static void Run()
++        {
++            if (!Application.isBatchMode || EditorApplication.isPlayingOrWillChangePlaymode)
++                throw new InvalidOperationException("Run in an isolated Unity batch project.");
++            checks.Clear(); passed = false; started = false;
++            oldOptionsEnabled = EditorSettings.enterPlayModeOptionsEnabled;
++            oldOptions = EditorSettings.enterPlayModeOptions;
++            EditorSettings.enterPlayModeOptionsEnabled = true;
++            EditorSettings.enterPlayModeOptions = EnterPlayModeOptions.DisableDomainReload;
++            SaveService.UseStorageRootForTests(Path.GetFullPath("tmp/item-review-saves"));
++            EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
++            new GameObject("ReviewAudioListener").AddComponent<AudioListener>();
++            deadline = EditorApplication.timeSinceStartup + 120;
++            EditorApplication.playModeStateChanged += OnState;
++            EditorApplication.update += Timeout;
++            EditorApplication.isPlaying = true;
++        }
++
++        private static void Timeout()
++        {
++            if (!started && EditorApplication.isPlaying && !EditorApplication.isCompiling && Time.frameCount > 2)
++            {
++                started = true;
++                Execute();
++                return;
++            }
++            if (EditorApplication.timeSinceStartup < deadline) return;
++            checks.Add("FAIL: timeout");
++            Finish();
++        }
++
++        private static void OnState(PlayModeStateChange state)
++        {
++            if (state == PlayModeStateChange.EnteredEditMode) Finish();
++        }
++
++        private static void Execute()
++        {
++            try
++            {
++                var go = new GameObject("ItemReviewPlayer");
++                var stats = go.AddComponent<PlayerStats>();
++                stats.EnsureInitialized();
++                var inventory = go.AddComponent<PlayerItemManager>();
++                inventory.PopulateBasicProjectileTemplateItems();
++                var effects = go.GetComponent<PlayerItemCombatEffects>();
++                Require(inventory.ItemEntries.Count == 68, "catalog contains 68 items");
++                float attack = stats.AttackPower, health = stats.MaxHealth;
++
++                Acquire(inventory, "forbidden_growth");
++                Equal(attack + 3, stats.AttackPower, "forbidden growth grants useful attack");
++                Equal(health - 2, stats.MaxHealth, "forbidden growth health cost");
++                Require(inventory.RemoveItem("forbidden_growth"), "remove forbidden growth");
++                Equal(attack, stats.AttackPower, "removing curse restores attack");
++                Equal(health, stats.MaxHealth, "removing curse restores maximum health");
++
++                float range = stats.AttackRange, move = stats.MoveSpeed;
++                Acquire(inventory, "dense_muscle");
++                Equal(attack + 1, stats.AttackPower, "dense muscle attack");
++                Equal(range, stats.AttackRange, "dense muscle only grants attack");
++                Acquire(inventory, "vital_cell");
++                Equal(health + 1, stats.MaxHealth, "vital cell grants health");
++                Equal(move, stats.MoveSpeed, "vital cell does not grant movement");
++                Acquire(inventory, "elongated_fiber");
++                Acquire(inventory, "elongated_fiber");
++                Equal(range * 1.2f, stats.AttackRange, "new range item stacks additively");
++                Require(inventory.RemoveItem("elongated_fiber"), "remove one range stack");
++                Equal(range * 1.1f, stats.AttackRange, "removing one range stack preserves the other");
++                Acquire(inventory, "active_fiber");
++                Acquire(inventory, "active_fiber");
++                Equal(move + 2, stats.MoveSpeed, "new movement item stacks");
++                Require(inventory.RemoveItem("active_fiber"), "remove one movement stack");
++                Equal(move + 1, stats.MoveSpeed, "removing one movement stack preserves the other");
++                float attackSpeed = stats.AttackSpeed;
++                Acquire(inventory, "swift_cell");
++                Equal(attackSpeed * 1.15f, stats.AttackSpeed, "swift cell keeps fifteen percent bonus");
++                var saved = inventory.CaptureSavedItems();
++                inventory.ClearAllItems();
++                Equal(range, stats.AttackRange, "clearing removes new range item");
++                Equal(move, stats.MoveSpeed, "clearing removes new movement item");
++                inventory.RestoreSavedItems(saved);
++                Equal(range * 1.1f, stats.AttackRange, "new range item restores exactly once");
++                Equal(move + 1, stats.MoveSpeed, "new movement item restores exactly once");
++                inventory.ClearAllItems();
++
++                Acquire(inventory, "double_core"); Acquire(inventory, "triple_core");
++                Equal(4, effects.GetForwardProjectileCount(), "multi-core combination adds a fourth shot");
++                Equal(2, effects.GetForwardProjectileCount() * effects.GetForwardProjectileDamageMultiplier(4), "combined volley has 200 percent total damage");
++                inventory.ClearAllItems();
++                Acquire(inventory, "muscle_spasm");
++                Equal(1, effects.GetAttackCooldownMultiplier(), "muscle spasm preserves ranged speed");
++                Equal(1.25f, effects.GetAttackCooldownMultiplier(true), "muscle spasm melee tradeoff remains");
++                inventory.ClearAllItems();
++
++                Acquire(inventory, "blood_contract");
++                Equal(1.25f, effects.GetIncomingDamageMultiplier(), "unfinished contract has cost");
++                for (int i = 0; i < 80; i++) effects.NotifyEnemyDefeatedByPlayer(null);
++                Equal(health + 4, stats.MaxHealth, "contract earns all four health rewards");
++                Equal(1, effects.GetIncomingDamageMultiplier(), "completed contract removes cost");
++                saved = inventory.CaptureSavedItems();
++                inventory.ClearAllItems(); inventory.RestoreSavedItems(saved);
++                Equal(1, effects.GetIncomingDamageMultiplier(), "contract completion survives save restoration");
++                Equal(health + 4, stats.MaxHealth, "restored contract health does not compound");
++                inventory.ClearAllItems();
++
++                stats.Heal(health);
++                Acquire(inventory, "overheated_organ");
++                float current = stats.CurrentHealth;
++                for (int i = 0; i < 10; i++) effects.NotifyBasicAttackPerformed(3, ~0, 8, Vector3.forward);
++                Equal(current, stats.CurrentHealth, "overheating cannot damage player");
++                Equal(1, effects.GetAttackCooldownMultiplier(), "overheat resets stacks after burst");
++                inventory.ClearAllItems();
++
++                Acquire(inventory, "decay_organ");
++                Set(effects, "decayOrganStartTime", Time.time - 540.1f);
++                Invoke(effects, "UpdateDecayOrganState");
++                Equal(3, effects.GetOutgoingBasicDamageFlatBonus(), "decay rewards sustained combat with attack +3");
++                inventory.ClearAllItems();
++                Acquire(inventory, "mutation_rampage");
++                for (int i = 0; i < 30; i++)
++                {
++                    Invoke(effects, "ApplyRandomMutationRampageModifier");
++                    Require(stats.AttackPower >= attack && stats.MoveSpeed >= move && stats.AttackSpeed >= 1,
++                        "mutation never weakens stats " + i);
++                }
++                inventory.ClearAllItems();
++
++                var target = Enemy(new Vector3(0, 0, 4));
++                var nearby = Enemy(new Vector3(1, 0, 4));
++                Acquire(inventory, "explosive_blood_cell");
++                effects.ApplyBeamExplosion(target, 7);
++                Equal(93, nearby.Stats.CurrentHealth, "beam explosion damages adjacent target");
++                Equal(100, target.Stats.CurrentHealth, "beam explosion does not double-hit primary");
++                Acquire(inventory, "beam_organ");
++                float baseBeam = effects.BeamDamageMultiplier;
++                Acquire(inventory, "piercing_mucus"); Acquire(inventory, "reflux_organ"); Acquire(inventory, "vascular_reflection");
++                Equal(baseBeam * 1.55f, effects.BeamDamageMultiplier, "trajectory items improve beam damage");
++                Acquire(inventory, "hypertrophy_cell"); Acquire(inventory, "pulse_bullet");
++                Equal(.8f * 1.45f * 1.2f, effects.BeamRadius, "beam inherits size effects");
++                inventory.ClearAllItems();
++
++                var status = target.gameObject.AddComponent<EnemyStatusEffectController>();
++                status.Initialize(target);
++                status.ApplyPoison(4, 1, 10); status.ApplyPoison(3, 1, .5f);
++                Equal(10, Get<float>(status, "poisonTickDamage"), "weak infection cannot replace strong poison");
++                status.ApplyBleed(3.2f, .8f, 8); status.ApplyBleed(3.2f, .8f, 1);
++                Equal(8, Get<float>(status, "bleedTickDamage"), "weak child projectile cannot replace strong bleed");
++                status.ResetEffects();
++
++                var puddle = AcidPuddle.Spawn(target.transform.position, .5f, 4, 2, 1);
++                float pendingTick = Get<float>(puddle, "nextTickTime");
++                for (int i = 0; i < 20; i++)
++                    Require(AcidPuddle.Spawn(target.transform.position, .5f, 4, 2, 1) == puddle, "rapid hits refresh existing acid " + i);
++                Equal(pendingTick, Get<float>(puddle, "nextTickTime"), "acid refresh preserves pending tick");
++                AcidPuddle.Spawn(new Vector3(30, 0, 0), .5f, 4, 2, 1);
++                Require(AcidPuddle.Spawn(new Vector3(60, 0, 0), .5f, 4, 2, 1) == null, "third area cannot evict unticked acid");
++                Set(puddle, "nextTickTime", Time.time - 1);
++                Invoke(puddle, "Update");
++                Equal(99.5f, target.Stats.CurrentHealth, "acid still deals damage after rapid hits and overflow");
++                passed = true;
++            }
++            catch (Exception error)
++            {
++                checks.Add("FAIL: " + error);
++                Debug.LogException(error);
++            }
++            EditorApplication.isPlaying = false;
++        }
++
++        private static EnemyController Enemy(Vector3 position)
++        {
++            var go = new GameObject("ItemReviewEnemy");
++            go.transform.position = position;
++            var stats = go.AddComponent<CharacterStats>();
++            stats.ConfigureBaseStats(new CharacterStatValue(CharacterStatType.MaxHealth, 100));
++            var enemy = go.AddComponent<EnemyController>();
++            Set(enemy, "stats", stats);
++            Set(enemy, "config", new EnemySpawnRuleConfig { name = "Review", maxHealth = 100, expReward = 0 });
++            var active = (List<EnemyController>)typeof(EnemyController).GetField("ActiveEnemies", BindingFlags.Static | BindingFlags.NonPublic).GetValue(null);
++            active.Add(enemy);
++            return enemy;
++        }
++
++        private static void Finish()
++        {
++            EditorApplication.update -= Timeout;
++            EditorApplication.playModeStateChanged -= OnState;
++            EditorSettings.enterPlayModeOptionsEnabled = oldOptionsEnabled;
++            EditorSettings.enterPlayModeOptions = oldOptions;
++            SaveService.ResetStaticStateForTests();
++            Directory.CreateDirectory("output/item-review");
++            File.WriteAllLines("output/item-review/unity-checks.txt", checks);
++            Debug.Log("[ItemReview] " + (passed ? "PASS" : "FAIL") + ": " + checks.Count + " checks");
++            EditorApplication.Exit(passed ? 0 : 1);
++        }
++
++        private static void Acquire(PlayerItemManager inventory, string id) => Require(inventory.TryAcquireItem(id, out _), "acquire " + id);
++        private static void Require(bool value, string label) { if (!value) throw new Exception(label); checks.Add("PASS: " + label); }
++        private static void Equal(float expected, float actual, string label) => Require(Mathf.Abs(expected - actual) < .001f, label + " (" + actual + ")");
++        private static void Set(object target, string name, object value) => target.GetType().GetField(name, Private).SetValue(target, value);
++        private static T Get<T>(object target, string name) => (T)target.GetType().GetField(name, Private).GetValue(target);
++        private static void Invoke(object target, string name) => target.GetType().GetMethod(name, Private).Invoke(target, null);
++    }
++}
+diff --git a/Assets/_Project/Resources/Balance/Difficulty/HardLevelProgressionConfig.asset b/Assets/_Project/Resources/Balance/Difficulty/HardLevelProgressionConfig.asset
+index 80443e76..ed711ab7 100644
+--- a/Assets/_Project/Resources/Balance/Difficulty/HardLevelProgressionConfig.asset
++++ b/Assets/_Project/Resources/Balance/Difficulty/HardLevelProgressionConfig.asset
+@@ -31,7 +31,7 @@ MonoBehaviour:
+   normalEnemySpawnMinCount: 1
+   normalEnemySpawnMaxCount: 2
+   enemyHealthLevelInterval: 5
+-  normalEnemyHealthIncreasePerBand: 0.15
++  normalEnemyHealthBonusPerBand: 2
+   eliteEnemyHealthIncreasePerBand: 0.12
+   playerBaseStats:
+   - statType: 0
+@@ -74,5 +74,5 @@ MonoBehaviour:
+     value: 2
+     healWhenPositive: 1
+   bioGambleEnabled: 1
+-  bioGambleMinDelta: 0
++  bioGambleMinDelta: 1
+   bioGambleMaxDelta: 2
+diff --git a/Assets/_Project/Resources/Balance/LevelProgressionConfig.asset b/Assets/_Project/Resources/Balance/LevelProgressionConfig.asset
+index 15ae0b38..5c249b98 100644
+--- a/Assets/_Project/Resources/Balance/LevelProgressionConfig.asset
++++ b/Assets/_Project/Resources/Balance/LevelProgressionConfig.asset
+@@ -31,7 +31,7 @@ MonoBehaviour:
+   normalEnemySpawnMinCount: 1
+   normalEnemySpawnMaxCount: 2
+   enemyHealthLevelInterval: 5
+-  normalEnemyHealthIncreasePerBand: 0.15
++  normalEnemyHealthBonusPerBand: 2
+   eliteEnemyHealthIncreasePerBand: 0.12
+   playerBaseStats:
+   - statType: 0
+@@ -74,5 +74,5 @@ MonoBehaviour:
+     value: 2
+     healWhenPositive: 1
+   bioGambleEnabled: 1
+-  bioGambleMinDelta: 0
++  bioGambleMinDelta: 1
+   bioGambleMaxDelta: 2
+diff --git a/Assets/_Project/Scripts/Core/Balance/CampaignRewardRules.cs b/Assets/_Project/Scripts/Core/Balance/CampaignRewardRules.cs
+index efac9a71..20f4e211 100644
+--- a/Assets/_Project/Scripts/Core/Balance/CampaignRewardRules.cs
++++ b/Assets/_Project/Scripts/Core/Balance/CampaignRewardRules.cs
+@@ -8,24 +8,32 @@ namespace Necrocis
+ 
+     public static class CampaignRewardRules
+     {
++        public const string StarterRewardId = "campaign.starter-mutation";
+         public const int NormalKillsPerRecovery = 30;
+         public const int RecoveriesPerRegion = 3;
+         public const float RecoveryHealth = 2f;
+-        public const float NormalItemDropChance = 0.01f;
+-        public const float EliteItemDropChance = 0.10f;
++        public const float NormalItemDropChance = 0f;
++        public const float EliteItemDropChance = 0.15f;
+ 
+         public static bool ShouldDropItem(MonsterTier tier, float roll) => tier == MonsterTier.Boss
+             || (roll >= 0f && roll < (tier == MonsterTier.Elite ? EliteItemDropChance : NormalItemDropChance));
+ 
+-        // A visible change to combat immediately, without a random defensive-only opening.
+-        public static List<string> ChooseStarterOffers(IEnumerable<string> catalog, IEnumerable<string> owned, JobType job)
++        // Draw from the entire catalog without job preferences or role quotas.
++        public static List<string> ChooseStarterOffers(IEnumerable<string> catalog, IEnumerable<string> owned, int seed)
+         {
+-            var available = new HashSet<string>(catalog ?? Array.Empty<string>(), StringComparer.OrdinalIgnoreCase);
+-            available.ExceptWith(owned ?? Array.Empty<string>());
+-            string[] preferred = job == JobType.Warrior
+-                ? new[] { "muscle_spasm", "blood_drone", "electric_neural_network", "infected_host" }
+-                : new[] { "double_core", "piercing_mucus", "explosive_blood_cell", "split_tissue" };
+-            return RefreshOffers(preferred.Where(available.Contains), catalog, owned, null, 0);
++            var excluded = new HashSet<string>(owned ?? Array.Empty<string>(), StringComparer.OrdinalIgnoreCase);
++            var available = (catalog ?? Array.Empty<string>()).Where(id => !string.IsNullOrWhiteSpace(id)
++                    && (!excluded.Contains(id) || PlayerStatItemCatalog.IsRepeatable(id)))
++                .Distinct(StringComparer.OrdinalIgnoreCase).OrderBy(id => id, StringComparer.Ordinal).ToList();
++            var random = new Random(seed);
++            var result = new List<string>(3);
++            while (result.Count < 3 && available.Count > 0)
++            {
++                int index = random.Next(available.Count);
++                result.Add(available[index]);
++                available.RemoveAt(index);
++            }
++            return result;
+         }
+ 
+         private static readonly HashSet<string> survival = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+@@ -33,7 +41,8 @@ namespace Necrocis
+           "split_regeneration", "imperfect_regeneration", "blood_contract", "guardian_organ", "vital_cell", "vital_organ" };
+         private static readonly HashSet<string> utility = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+         { "homing_cell", "hypertrophy_cell", "piercing_mucus", "pulse_bullet", "vascular_reflection",
+-          "freezing_nerve", "overclock_nerve", "muscle_spasm", "gluttonous_organ", "tentacle_colony", "elastic_fiber" };
++          "freezing_nerve", "overclock_nerve", "muscle_spasm", "gluttonous_organ", "tentacle_colony", "elastic_fiber",
++          "elongated_fiber", "active_fiber" };
+ 
+         public static CampaignRewardRole Role(string id) => survival.Contains(id) ? CampaignRewardRole.Survival
+             : utility.Contains(id) ? CampaignRewardRole.Utility : CampaignRewardRole.Attack;
+diff --git a/Assets/_Project/Scripts/Gameplay/Items/AcidPuddle.cs b/Assets/_Project/Scripts/Gameplay/Items/AcidPuddle.cs
+index deb7ecb6..f514fdbe 100644
+--- a/Assets/_Project/Scripts/Gameplay/Items/AcidPuddle.cs
++++ b/Assets/_Project/Scripts/Gameplay/Items/AcidPuddle.cs
+@@ -23,14 +23,22 @@ namespace Necrocis
+         public static AcidPuddle Spawn(Vector3 position, float tickDamage, float duration, float radius, float tickInterval)
+         {
+             PruneInactivePuddles();
++            // Refresh nearby acid without restarting its pending damage tick.
++            foreach (var active in ActivePuddles)
++            {
++                Vector3 delta = active.transform.position - position;
++                delta.y = 0f;
++                if (delta.sqrMagnitude > Mathf.Max(0.2f, radius) * Mathf.Max(0.2f, radius)) continue;
++                active.tickDamage = Mathf.Max(active.tickDamage, tickDamage);
++                active.remainingTicks = Mathf.Max(active.remainingTicks,
++                    Mathf.Max(1, Mathf.RoundToInt(duration / Mathf.Max(0.05f, active.tickInterval))));
++                active.startTime = Time.time;
++                return active;
++            }
+             if (ActivePuddles.Count >= MaxActivePuddles)
+             {
+-                AcidPuddle oldestPuddle = ActivePuddles[0];
+-                ActivePuddles.RemoveAt(0);
+-                if (oldestPuddle != null && oldestPuddle.gameObject.activeInHierarchy)
+-                {
+-                    RuntimePool.Release(oldestPuddle.gameObject);
+-                }
++                // Keep both existing areas alive long enough to deal their damage.
++                return null;
+             }
+ 
+             GameObject puddleObject = RuntimePool.Acquire(PoolName, CreateFunc);
+diff --git a/Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.cs b/Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.cs
+index 8e135db7..52d60d75 100644
+--- a/Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.cs
++++ b/Assets/_Project/Scripts/Gameplay/Items/PlayerItemCombatEffects.cs
+@@ -148,23 +148,22 @@ namespace Necrocis
+         [SerializeField] private float overheatStackWindow = 1.4f;
+         [SerializeField] private float overheatPerStackAttackSpeedBonus = 0.06f;
+         [SerializeField] private float overheatDecayInterval = 5f;
+-        [SerializeField] private float overheatExplosionRadius = 2.5f;
++        [SerializeField] private float overheatExplosionRadius = 4f;
+         [SerializeField] private float overheatExplosionDamageMultiplier = 1.5f;
+-        [SerializeField] private float overheatExplosionSelfDamage = 1f;
+-        [SerializeField] private float mutantEyeAccuracyPenaltyAngle = 40f;
+-        [SerializeField] private float mutantEyeFlatDamageBonus = 0.75f;
++        [SerializeField] private float mutantEyeAccuracyPenaltyAngle = 20f;
++        [SerializeField] private float mutantEyeFlatDamageBonus = 2.5f;
+         [SerializeField] private float organTentacleAutoAttackInterval = 1.2f;
+         [SerializeField] private float organTentacleAutoAttackRadius = 4.5f;
+         [SerializeField] private float organTentacleAutoAttackDamageMultiplier = 0.3f;
+         [SerializeField] private int organTentacleMaxTargets = 2;
+-        [SerializeField] private float organTentacleBaseAttackPenaltyMultiplier = 0.8f;
+-        [SerializeField] private float rampageMoveSecondsPerBonus = 8f;
++        [SerializeField] private float organTentacleBaseAttackPenaltyMultiplier = 1f;
++        [SerializeField] private float rampageMoveSecondsPerBonus = 6f;
+         [SerializeField] private int rampageMaxAttackBonus = 3;
+-        [SerializeField] private float rampageAttackBonusPerStack = 0.25f;
++        [SerializeField] private float rampageAttackBonusPerStack = 0.75f;
+         [SerializeField] private float rampageIdleSecondsPerDecay = 4f;
+         [SerializeField] private float muscleSpasmMeleeRangeMultiplier = 1.7f;
+         [SerializeField] private float muscleSpasmAttackSpeedMultiplier = 0.8f;
+-        [SerializeField] private float unstableCoreMinAttackRatio = 0.7f;
++        [SerializeField] private float unstableCoreMinAttackRatio = 0.9f;
+         [SerializeField] private float unstableCoreMaxAttackRatio = 1.5f;
+         [SerializeField] private float unstableCoreRerollInterval = 5f;
+         [SerializeField] private float bioResonanceStackDamageBonus = 0.1f;
+@@ -175,28 +174,28 @@ namespace Necrocis
+         [SerializeField] private float voidCellChance = 0.2f;
+         [SerializeField] private float voidCellDamageMultiplier = 0.7f;
+         [SerializeField] private float voidCellSpawnRadius = 2.2f;
+-        [SerializeField] private float forbiddenGrowthMaxHealthPenalty = 3f;
+-        [SerializeField] private float forbiddenGrowthFlatAttackBonus = 0.75f;
++        [SerializeField] private float forbiddenGrowthMaxHealthPenalty = 2f;
++        [SerializeField] private float forbiddenGrowthFlatAttackBonus = 3f;
+         [SerializeField] private float overclockNerveMaxHealthPenalty = 2f;
+         [SerializeField] private float overclockNerveFlatMoveSpeedBonus = 2f;
+         [SerializeField] private float bloodContractIncomingDamageMultiplier = 1.25f;
+         [SerializeField, Min(1)] private int bloodContractKillsPerHeal = 20;
+         [SerializeField] private float bloodContractHealthGainAmount = 1f;
+         [SerializeField, Min(1)] private int bloodContractMaxHealthGainCount = 4;
+-        [SerializeField] private float hyperplasiaMissingHealthAttackBonusMax = 0.75f;
+-        [SerializeField] private float decayOrganSecondsPerAttackBonus = 180f;
+-        [SerializeField] private int decayOrganMaxAttackBonus = 3;
+-        [SerializeField] private float decayOrganAttackBonusPerStack = 0.25f;
+-        [SerializeField] private float ruptureMuscleAttackBonusPerStack = 0.2f;
+-        [SerializeField] private float ruptureMuscleMovePenaltyPerStack = 0.25f;
++        [SerializeField] private float hyperplasiaMissingHealthAttackBonusMax = 3f;
++        [SerializeField] private float decayOrganSecondsPerAttackBonus = 90f;
++        [SerializeField] private int decayOrganMaxAttackBonus = 6;
++        [SerializeField] private float decayOrganAttackBonusPerStack = 0.5f;
++        [SerializeField] private float ruptureMuscleAttackBonusPerStack = 1f;
++        [SerializeField] private float ruptureMuscleMovePenaltyPerStack = 0.15f;
+         [SerializeField] private int ruptureMuscleMaxStacks = 3;
+         [SerializeField] private float ruptureMuscleDecayDelay = 3f;
+         [SerializeField] private float imperfectRegenMaxHealthPenalty = 2f;
+         [SerializeField] private float imperfectRegenDelay = 2f;
+         [SerializeField] private float imperfectRegenHealPerTrigger = 1f;
+         [SerializeField] private float imperfectRegenCooldownDuration = 15f;
+-        [SerializeField] private float severanceReflexDuration = 3f;
+-        [SerializeField] private float severanceReflexFlatAttackBonus = 0.75f;
++        [SerializeField] private float severanceReflexDuration = 5f;
++        [SerializeField] private float severanceReflexFlatAttackBonus = 3f;
+         [SerializeField] private float exoskeletonDamageReductionRatio = 0.25f;
+         [SerializeField] private float exoskeletonMoveSpeedPenalty = 1.5f;
+         [SerializeField] private float plateletMembraneInterval = 20f;
+@@ -204,7 +203,7 @@ namespace Necrocis
+         [SerializeField] private float recoveryFactorInterval = 45f;
+         [SerializeField] private float recoveryFactorHealAmount = 1f;
+         [SerializeField] private float reflectiveSkinDamageRatio = 0.75f;
+-        [SerializeField] private float bioBarrierIdleSecondsPerStep = 1.5f;
++        [SerializeField] private float bioBarrierIdleSecondsPerStep = 0.5f;
+         [SerializeField] private float bioBarrierReductionPerStep = 0.1f;
+         [SerializeField] private float bioBarrierMaxReduction = 0.3f;
+         [SerializeField] private float splitRegenerationReviveHealth = 4f;
+@@ -248,7 +247,7 @@ namespace Necrocis
+         [SerializeField] private float infectionTransferTickDamage = 0.5f;
+         [SerializeField] private float infectionTransferCooldown = 5f;
+         [SerializeField] private float macrophageDuration = 5f;
+-        [SerializeField] private float macrophageAttackBonusPerStack = 0.2f;
++        [SerializeField] private float macrophageAttackBonusPerStack = 0.75f;
+         [SerializeField, Min(1)] private int macrophageMaxStacks = 3;
+         [SerializeField] private float gluttonousOrganDuration = 3f;
+         [SerializeField] private float gluttonousOrganMoveBonusPerStack = 0.5f;
+@@ -260,11 +259,11 @@ namespace Necrocis
+         [SerializeField] private float bloodflowAccelerationRadius = 9f;
+         [SerializeField] private float bloodflowAccelerationAttackSpeedBonus = 0.25f;
+         [SerializeField] private float focusedNerveRadius = 6f;
+-        [SerializeField] private float focusedNerveHighAttackBonus = 0.5f;
+-        [SerializeField] private float focusedNerveLowAttackBonus = 0.25f;
+-        [SerializeField] private float executionInstinctHealthThreshold = 0.2f;
+-        [SerializeField, Range(0f, 1f)] private float executionInstinctChance = 0.2f;
+-        [SerializeField] private float executionInstinctBossDamageMultiplier = 1.5f;
++        [SerializeField] private float focusedNerveHighAttackBonus = 2.5f;
++        [SerializeField] private float focusedNerveLowAttackBonus = 1.25f;
++        [SerializeField] private float executionInstinctHealthThreshold = 0.3f;
++        [SerializeField, Range(0f, 1f)] private float executionInstinctChance = 0.35f;
++        [SerializeField] private float executionInstinctBossDamageMultiplier = 2f;
+         [SerializeField] private float berserkCellDuration = 15f;
+         [SerializeField] private float berserkCellAttackBonus = 0.5f;
+         [SerializeField] private float berserkCellMoveBonus = 0.5f;
+@@ -280,25 +279,21 @@ namespace Necrocis
+         [SerializeField] private float grotesqueGrowthSmallScale = 0.75f;
+         [SerializeField] private float grotesqueGrowthLargeScale = 1.35f;
+         [SerializeField] private float grotesqueGrowthSmallMoveBonus = 1f;
+-        [SerializeField] private float grotesqueGrowthLargeAttackBonus = 0.5f;
+-        [SerializeField] private float grotesqueGrowthLargeMovePenalty = 0.5f;
++        [SerializeField] private float grotesqueGrowthLargeAttackBonus = 2f;
++        [SerializeField] private float grotesqueGrowthLargeMovePenalty = 0.25f;
+         [SerializeField] private float mutationRampageInterval = 15f;
+-        [SerializeField] private float mutationRampageDuration = 7f;
+-        [SerializeField, Range(0f, 1f)] private float mutationRampageBuffChance = 0.6f;
+-        [SerializeField] private float mutationRampageAttackBuff = 0.5f;
+-        [SerializeField] private float mutationRampageMoveBuff = 1f;
++        [SerializeField] private float mutationRampageDuration = 10f;
++        [SerializeField] private float mutationRampageAttackBuff = 2f;
++        [SerializeField] private float mutationRampageMoveBuff = 1.5f;
+         [SerializeField] private float mutationRampageAttackSpeedBuff = 0.3f;
+-        [SerializeField] private float mutationRampageAttackDebuff = 0.5f;
+-        [SerializeField] private float mutationRampageMoveDebuff = 0.75f;
+-        [SerializeField] private float mutationRampageAttackSpeedDebuff = 0.15f;
+         [SerializeField, Range(0f, 1f)] private float parasiticBombChance = 0.2f;
+         [SerializeField] private float parasiticBombRadius = 4f;
+         [SerializeField] private float parasiticBombDamageMultiplier = 1f;
+-        [SerializeField] private float frenzyHormoneDuration = 3f;
++        [SerializeField] private float frenzyHormoneDuration = 5f;
+         [SerializeField] private float frenzyHormoneCooldown = 8f;
+-        [SerializeField] private float frenzyHormoneAttackBonus = 0.5f;
+-        [SerializeField] private float frenzyHormoneMoveBonus = 1f;
+-        [SerializeField] private float frenzyHormoneAttackSpeedBonus = 0.2f;
++        [SerializeField] private float frenzyHormoneAttackBonus = 2f;
++        [SerializeField] private float frenzyHormoneMoveBonus = 1.5f;
++        [SerializeField] private float frenzyHormoneAttackSpeedBonus = 0.3f;
+ 
+ 
+         private PlayerItemManager itemManager;
+@@ -506,8 +501,12 @@ namespace Necrocis
+         public bool HasFrenzyHormone => HasItem(FrenzyHormoneId);
+ 
+         public int BeamHitBufferSize => Mathf.Max(1, beamHitBufferSize);
+-        public float BeamRadius => Mathf.Max(0.05f, beamRadius);
+-        public float BeamDamageMultiplier => Mathf.Max(0.05f, beamDamageMultiplier);
++        public float BeamRadius => Mathf.Max(0.05f, beamRadius) * GetScaleMultiplier()
++            * (HasPulseBullet ? 1.2f : 1f);
++        // Trajectory effects become beam damage bonuses when no moving projectile exists.
++        public float BeamDamageMultiplier => Mathf.Max(0.05f, beamDamageMultiplier)
++            * (1f + (HasPiercingMucus ? 0.2f : 0f) + (HasRefluxOrgan ? 0.2f : 0f)
++                + (HasVascularReflection ? 0.15f : 0f));
+         public float CellProliferationDamageMultiplier => Mathf.Max(0.05f, cellProliferationDamageMultiplier);
+ 
+         private void Awake()
+@@ -721,7 +720,7 @@ namespace Necrocis
+         {
+             if (HasItem(TripleCoreId))
+             {
+-                return 3;
++                return HasItem(DoubleCoreId) ? 4 : 3;
+             }
+ 
+             if (HasItem(DoubleCoreId))
+@@ -875,7 +874,7 @@ namespace Necrocis
+                 : 1f;
+         }
+ 
+-        public float GetAttackCooldownMultiplier()
++        public float GetAttackCooldownMultiplier(bool meleeAttack = false)
+         {
+             float speedMultiplier = 1f;
+ 
+@@ -896,7 +895,7 @@ namespace Necrocis
+                 speedMultiplier *= burstMultiplier;
+             }
+ 
+-            if (HasMuscleSpasm)
++            if (HasMuscleSpasm && meleeAttack)
+             {
+                 speedMultiplier *= Mathf.Clamp(muscleSpasmAttackSpeedMultiplier, 0.25f, 1f);
+             }
+@@ -1044,7 +1043,7 @@ namespace Necrocis
+ 
+                 if (overheatStacks >= Mathf.Max(1, overheatMaxStacks))
+                 {
+-                    TriggerOverheatExplosionSelfDamage(attackDamage);
++                    TriggerOverheatExplosion(attackDamage);
+                     overheatStacks = 0;
+                     overheatLastAttackTime = float.NegativeInfinity;
+                     overheatNextDecayTime = float.PositiveInfinity;
+@@ -1066,7 +1065,7 @@ namespace Necrocis
+         public float GetIncomingDamageMultiplier()
+         {
+             float multiplier = 1f;
+-            if (HasBloodContract)
++            if (HasBloodContract && bloodContractHealthGainCount < Mathf.Max(1, bloodContractMaxHealthGainCount))
+             {
+                 multiplier *= Mathf.Max(1f, bloodContractIncomingDamageMultiplier);
+             }
+@@ -1158,7 +1157,7 @@ namespace Necrocis
+             TriggerInfectionTransference(enemy);
+             TriggerMacrophageBuff();
+             TriggerGluttonousOrganBuff();
+-            TriggerParasiticBomb();
++            TriggerParasiticBomb(enemy);
+ 
+             if (!HasBloodContract || playerStats == null || playerStats.IsDead)
+             {
+@@ -1340,6 +1339,52 @@ namespace Necrocis
+             }
+         }
+ 
++        public Vector3 ResolveBeamDirection(Vector3 direction, float range)
++        {
++            if (!HasHomingCell) return direction;
++            EnemyController best = null;
++            float bestDistance = range * range;
++            foreach (var enemy in EnemyController.ActiveEnemyControllers)
++            {
++                if (!IsEnemyTargetable(enemy)) continue;
++                Vector3 delta = enemy.transform.position - transform.position;
++                delta.y = 0f;
++                if (delta.sqrMagnitude <= 0.0001f || delta.sqrMagnitude > bestDistance
++                    || Vector3.Dot(direction.normalized, delta.normalized) < 0.7071f) continue;
++                best = enemy;
++                bestDistance = delta.sqrMagnitude;
++            }
++            if (best == null) return direction;
++            Vector3 aimed = best.transform.position - transform.position;
++            aimed.y = 0f;
++            return aimed.normalized;
++        }
++
++        private readonly List<EnemyController> beamExplosionTargets = new List<EnemyController>();
++
++        public void ApplyBeamExplosion(EnemyController primary, float sourceDamage)
++        {
++            if (!HasExplosiveBloodCell || primary == null) return;
++            Vector3 center = primary.transform.position;
++            float radius = GetExplosionRadius();
++            float damage = sourceDamage * GetExplosionDamageMultiplier();
++            beamExplosionTargets.Clear();
++            beamExplosionTargets.AddRange(EnemyController.ActiveEnemyControllers);
++            foreach (var enemy in beamExplosionTargets)
++            {
++                if (enemy == primary || !IsEnemyTargetable(enemy)) continue;
++                Vector3 delta = enemy.transform.position - center;
++                delta.y = 0f;
++                if (delta.sqrMagnitude > radius * radius) continue;
++                float applied = ApplyPerTargetDamageModifiers(enemy, damage);
++                enemy.TakeDamage(applied);
++                TryApplyPostDamageExecutionInstinct(enemy, applied);
++                ApplyCommonOnHitEffects(enemy, applied, center);
++            }
++            SpawnPooledCircleVisual("PlayerItem.BeamExplosion", "BeamExplosion", center, radius * 2f,
++                Color.white, 1100, 0.2f, TextureSpriteCache.LoadResourceSprite("ItemEffects/explosive_blood_cell_effect"));
++        }
++
+         public void SpawnSplitProjectiles(Vector3 origin, Vector3 forwardDirection, float damage, LayerMask mask, float range)
+         {
+             Vector3 forward = forwardDirection.sqrMagnitude > 0.0001f
+@@ -1850,7 +1895,7 @@ namespace Necrocis
+             Vector3 previousPosition = chainOrigin;
+             int maxHits = Mathf.Max(1, electricChainMaxHits);
+             float radius = Mathf.Max(0.1f, electricChainRadius);
+-            float damage = Mathf.Max(0f, electricChainDamage);
++            float damage = Mathf.Max(electricChainDamage, GetCompanionBaseDamage() * 0.4f);
+             if (damage <= 0f)
+             {
+                 return;
+@@ -1917,7 +1962,7 @@ namespace Necrocis
+                 status?.ApplyPoison(
+                     Mathf.Max(0.1f, infectionTransferDuration),
+                     Mathf.Max(0.1f, infectionTransferTickInterval),
+-                    Mathf.Max(0f, infectionTransferTickDamage));
++                    Mathf.Max(infectionTransferTickDamage, GetCompanionBaseDamage() * 0.15f));
+                 SpawnInfectionTransferVisual(center, enemy.transform.position);
+             }
+ 
+@@ -1959,9 +2004,9 @@ namespace Necrocis
+                 Mathf.Max(0f, gluttonousOrganMoveBonusPerStack) * gluttonousOrganStacks);
+         }
+ 
+-        private void TriggerParasiticBomb()
++        private void TriggerParasiticBomb(EnemyController defeatedEnemy)
+         {
+-            if (applyingParasiticBombDamage || !HasParasiticBomb || playerStats == null || playerStats.IsDead)
++            if (applyingParasiticBombDamage || !HasParasiticBomb || defeatedEnemy == null || playerStats == null || playerStats.IsDead)
+             {
+                 return;
+             }
+@@ -1971,7 +2016,7 @@ namespace Necrocis
+                 return;
+             }
+ 
+-            Vector3 center = playerController != null ? playerController.transform.position : transform.position;
++            Vector3 center = defeatedEnemy.transform.position;
+             float radius = Mathf.Max(0.1f, parasiticBombRadius);
+             float damage = Mathf.Max(0.1f, playerStats.AttackPower * Mathf.Max(0f, parasiticBombDamageMultiplier));
+             int hitCount = Physics.OverlapSphereNonAlloc(
+@@ -2133,7 +2178,6 @@ namespace Necrocis
+             }
+ 
+             playerStats.RuntimeStats.RemoveModifiersFromSource(mutationRampageModifierSource);
+-            bool isBuff = UnityEngine.Random.value <= Mathf.Clamp01(mutationRampageBuffChance);
+             int statRoll = UnityEngine.Random.Range(0, 3);
+             CharacterStatType statType;
+             float value;
+@@ -2141,20 +2185,22 @@ namespace Necrocis
+             if (statRoll == 0)
+             {
+                 statType = CharacterStatType.AttackPower;
+-                value = isBuff ? Mathf.Max(0f, mutationRampageAttackBuff) : -Mathf.Max(0f, mutationRampageAttackDebuff);
++                value = Mathf.Max(0f, mutationRampageAttackBuff);
+             }
+             else if (statRoll == 1)
+             {
+                 statType = CharacterStatType.MoveSpeed;
+-                value = isBuff ? Mathf.Max(0f, mutationRampageMoveBuff) : -Mathf.Max(0f, mutationRampageMoveDebuff);
++                value = Mathf.Max(0f, mutationRampageMoveBuff);
+             }
+             else
+             {
+                 statType = CharacterStatType.AttackSpeed;
+-                value = isBuff ? Mathf.Max(0f, mutationRampageAttackSpeedBuff) : -Mathf.Max(0f, mutationRampageAttackSpeedDebuff);
++                value = Mathf.Max(0f, mutationRampageAttackSpeedBuff);
+             }
+ 
+-            playerStats.RuntimeStats.AddModifier(statType, value, CharacterStatModifierMode.Flat, mutationRampageModifierSource);
++            playerStats.RuntimeStats.AddModifier(statType, value,
++                statType == CharacterStatType.AttackSpeed ? CharacterStatModifierMode.PercentAdd : CharacterStatModifierMode.Flat,
++                mutationRampageModifierSource);
+             mutationRampageModifierApplied = true;
+         }
+ 
+@@ -3701,7 +3747,7 @@ namespace Necrocis
+             ApplyFrenzyHormoneBuff();
+         }
+ 
+-        private void TriggerOverheatExplosionSelfDamage(float attackDamage)
++        private void TriggerOverheatExplosion(float attackDamage)
+         {
+             SpawnOverheatExplosionVisual();
+ 
+@@ -3736,8 +3782,6 @@ namespace Necrocis
+                 }
+             }
+ 
+-            float selfDamage = Mathf.Max(0.1f, overheatExplosionSelfDamage);
+-            playerStats?.RuntimeStats?.ApplyDamage(selfDamage);
+         }
+ 
+         private void SpawnVoidCellProjectile(float attackDamage, LayerMask mask, float range, Vector3 fallbackDirection)
+diff --git a/Assets/_Project/Scripts/Gameplay/Items/PlayerItemManager.cs b/Assets/_Project/Scripts/Gameplay/Items/PlayerItemManager.cs
+index 46a45f7e..66cf0217 100644
+--- a/Assets/_Project/Scripts/Gameplay/Items/PlayerItemManager.cs
++++ b/Assets/_Project/Scripts/Gameplay/Items/PlayerItemManager.cs
+@@ -236,66 +236,66 @@ namespace Necrocis
+         {
+             var entries = new List<PlayerItemEntry>
+             {
+-                new PlayerItemEntry("double_core", "이중핵", "발사체 2개 발사 (각 70% 피해)", PlayerItemCategory.BasicProjectile),
+-                new PlayerItemEntry("triple_core", "삼중핵", "발사체 3개 발사 (각 50% 피해)", PlayerItemCategory.BasicProjectile),
+-                new PlayerItemEntry("homing_cell", "유도 세포", "적을 추적하는 유도 투사체", PlayerItemCategory.BasicProjectile),
+-                new PlayerItemEntry("hypertrophy_cell", "비대 세포", "투사체 크기·충돌 범위 45%, 사거리 25% 증가", PlayerItemCategory.BasicProjectile),
+-                new PlayerItemEntry("reflux_organ", "역류 장기", "왕복 경로마다 최대 3명 타격, 복귀 중 같은 적 재적중 시 60% 피해", PlayerItemCategory.BasicProjectile),
+-                new PlayerItemEntry("piercing_mucus", "관통 점액", "최대 3명 관통, 관통할 때마다 피해 25% 감소", PlayerItemCategory.BasicProjectile),
++                new PlayerItemEntry("double_core", "이중핵", "발사체 2개 발사 (각 70% 피해, 삼중핵과 함께 보유 시 4발·각 50%)", PlayerItemCategory.BasicProjectile),
++                new PlayerItemEntry("triple_core", "삼중핵", "발사체 3개 발사 (각 50% 피해, 이중핵과 함께 보유 시 4발)", PlayerItemCategory.BasicProjectile),
++                new PlayerItemEntry("homing_cell", "유도 세포", "적을 추적하는 유도 투사체 (광선은 전방 45도 안의 가까운 적을 조준)", PlayerItemCategory.BasicProjectile),
++                new PlayerItemEntry("hypertrophy_cell", "비대 세포", "투사체 크기·충돌 범위 45%, 사거리 25% 증가 (광선 폭·사거리에도 적용)", PlayerItemCategory.BasicProjectile),
++                new PlayerItemEntry("reflux_organ", "역류 장기", "왕복 경로마다 최대 3명 타격, 복귀 피해 60% (광선 사용 시 피해 +20%)", PlayerItemCategory.BasicProjectile),
++                new PlayerItemEntry("piercing_mucus", "관통 점액", "최대 3명 관통, 관통마다 피해 25% 감소 (광선 사용 시 피해 +20%)", PlayerItemCategory.BasicProjectile),
+                 new PlayerItemEntry("laryngeal_nerve", "후두 신경", "뒤쪽으로 75% 피해의 추가 투사체 발사", PlayerItemCategory.BasicProjectile),
+-                new PlayerItemEntry("beam_organ", "광선 기관", "80% 피해의 관통 광선 공격 (다중핵·후방 발사·세포 증식 적용)", PlayerItemCategory.BasicProjectile),
++                new PlayerItemEntry("beam_organ", "광선 기관", "80% 피해의 관통 광선 공격 (다중핵·후방·증식·분열·폭발 적용, 궤도 효과는 광선 보너스로 전환)", PlayerItemCategory.BasicProjectile),
+                 new PlayerItemEntry("split_tissue", "분열 조직", "적 명중 시 양옆으로 각각 35% 피해의 추가 투사체 생성 (추가 분열 없음)", PlayerItemCategory.BasicProjectile),
+                 new PlayerItemEntry("explosive_blood_cell", "폭발 혈구", "원거리 직접 피해 70%, 주변 적에게 같은 피해의 폭발 공격", PlayerItemCategory.BasicProjectile),
+-                new PlayerItemEntry("acidic_rupture", "산성 파열", "적중 위치에 4초간 1초마다 0.5 피해를 주는 산성 장판 생성 (동시에 최대 2개)", PlayerItemCategory.BasicProjectile),
++                new PlayerItemEntry("acidic_rupture", "산성 파열", "적중 위치에 4초간 초당 0.5 피해의 산성 장판 생성 (최대 2개, 근처 장판은 지속 갱신)", PlayerItemCategory.BasicProjectile),
+                 new PlayerItemEntry("cell_proliferation", "세포 증식", "공격마다 25% 확률로 0.5초 후 70% 피해의 추가 공격", PlayerItemCategory.BasicProjectile),
+-                new PlayerItemEntry("pulse_bullet", "맥동 탄환", "투사체가 이동하며 크기와 실제 충돌 범위가 증가하거나 감소", PlayerItemCategory.BasicProjectile),
+-                new PlayerItemEntry("vascular_reflection", "혈관 반사", "벽에 튕기는 반사 투사체", PlayerItemCategory.BasicProjectile),
+-                new PlayerItemEntry("toxic_mucosa", "독성 점막", "적중 시 4초간 1초마다 적중 피해의 15% 중독 피해 (지속 갱신)", PlayerItemCategory.BasicProjectile),
++                new PlayerItemEntry("pulse_bullet", "맥동 탄환", "투사체가 이동하며 크기와 충돌 범위가 변화 (광선 사용 시 폭 +20%)", PlayerItemCategory.BasicProjectile),
++                new PlayerItemEntry("vascular_reflection", "혈관 반사", "벽에 튕기는 반사 투사체 (광선 사용 시 피해 +15%)", PlayerItemCategory.BasicProjectile),
++                new PlayerItemEntry("toxic_mucosa", "독성 점막", "적중 시 4초간 1초마다 적중 피해의 15% 중독 피해 (지속 갱신, 강한 중독 유지)", PlayerItemCategory.BasicProjectile),
+                 new PlayerItemEntry("freezing_nerve", "빙결 신경", "공격 적중 시 2초간 적 이동속도 30% 감소", PlayerItemCategory.BasicProjectile),
+-                new PlayerItemEntry("hemorrhage_organ", "출혈 기관", "적중 시 3.2초간 0.8초마다 적중 피해의 15% 출혈 피해 (지속 갱신)", PlayerItemCategory.BasicProjectile),
+-                new PlayerItemEntry("overheated_organ", "과열 기관", "연속 공격마다 공격속도 +6% (10중첩 시 주변 150% 피해, 자신 1 피해)", PlayerItemCategory.BasicProjectile),
+-                new PlayerItemEntry("mutant_eye", "돌연변이 안구", "발사 방향이 좌우 40도 내에서 무작위 변화, 기본 공격 피해 +0.75", PlayerItemCategory.BasicProjectile),
+-                new PlayerItemEntry("organ_tentacle", "장기 촉수", "주변 적 최대 2명을 1.2초마다 30% 피해로 공격, 기본 공격 피해 20% 감소", PlayerItemCategory.BasicProjectile),
+-                new PlayerItemEntry("rampage_bloodflow", "폭주 혈류", "이동 8초마다 기본 공격 피해 +0.25 (최대 +0.75), 정지 시 4초마다 감소", PlayerItemCategory.BasicProjectile),
+-                new PlayerItemEntry("muscle_spasm", "근육 경련", "근접 공격 범위 1.7배, 공격속도 20% 감소", PlayerItemCategory.BasicProjectile),
+-                new PlayerItemEntry("unstable_core", "불안정 핵", "5초마다 기본 공격 피해가 70~150% 사이에서 변경", PlayerItemCategory.BasicProjectile),
++                new PlayerItemEntry("hemorrhage_organ", "출혈 기관", "적중 시 3.2초간 0.8초마다 적중 피해의 15% 출혈 피해 (지속 갱신, 강한 출혈 유지)", PlayerItemCategory.BasicProjectile),
++                new PlayerItemEntry("overheated_organ", "과열 기관", "연속 공격마다 공격속도 +6% (10중첩 시 주변 150% 피해 후 중첩 초기화, 자해 없음)", PlayerItemCategory.BasicProjectile),
++                new PlayerItemEntry("mutant_eye", "돌연변이 안구", "발사 방향이 좌우 20도 내에서 무작위 변화, 기본 공격 피해 +2.5", PlayerItemCategory.BasicProjectile),
++                new PlayerItemEntry("organ_tentacle", "장기 촉수", "주변 적 최대 2명을 1.2초마다 공격력의 30% 피해로 자동 공격", PlayerItemCategory.BasicProjectile),
++                new PlayerItemEntry("rampage_bloodflow", "폭주 혈류", "이동 6초마다 기본 공격 피해 +0.75 (최대 +2.25), 정지 시 4초마다 감소", PlayerItemCategory.BasicProjectile),
++                new PlayerItemEntry("muscle_spasm", "근육 경련", "근접 공격 범위 1.7배, 근접 공격속도 20% 감소 (원거리 공속 유지)", PlayerItemCategory.BasicProjectile),
++                new PlayerItemEntry("unstable_core", "불안정 핵", "5초마다 기본 공격 피해가 90~150% 사이에서 변경", PlayerItemCategory.BasicProjectile),
+                 new PlayerItemEntry("bio_resonance", "생체 공명", "3초 내 같은 적 연속 공격 시 피해 +10% (최대 +30%)", PlayerItemCategory.BasicProjectile),
+                 new PlayerItemEntry("blood_pressure_burst", "혈압 폭발", "잃은 체력 10%당 공격속도 +6% (최대 +54%)", PlayerItemCategory.BasicProjectile),
+                 new PlayerItemEntry("void_cell", "공허 세포", "공격 시 20% 확률로 적 주변에서 70% 피해의 추가 탄환 생성", PlayerItemCategory.BasicProjectile),
+-                new PlayerItemEntry("forbidden_growth", "금단 성장", "최대 체력 -3, 공격력 +0.75", PlayerItemCategory.BasicProjectile),
+-                new PlayerItemEntry("overclock_nerve", "과속 신경", "체력 -2, 이동속도 +2 증가", PlayerItemCategory.BasicProjectile),
+-                new PlayerItemEntry("blood_contract", "피의 계약", "적 20명 처치 시 최대 체력 +1 (최대 +4), 받는 피해 1.25배", PlayerItemCategory.BasicProjectile),
+-                new PlayerItemEntry("hyperplasia_heart", "과증식 심장", "잃은 체력에 비례해 기본 공격 피해 증가 (최대 +0.75)", PlayerItemCategory.BasicProjectile),
+-                new PlayerItemEntry("decay_organ", "부패 장기", "전투 시간 3분마다 기본 공격 피해 +0.25 (최대 +0.75)", PlayerItemCategory.BasicProjectile),
+-                new PlayerItemEntry("rupture_muscle", "파열 근육", "공격 2회마다 기본 공격 피해 +0.2·이동속도 -0.25 (최대 3중첩)", PlayerItemCategory.BasicProjectile),
++                new PlayerItemEntry("forbidden_growth", "금단 성장", "최대 체력 -2, 공격력 +3", PlayerItemCategory.BasicProjectile),
++                new PlayerItemEntry("overclock_nerve", "과속 신경", "최대 체력 -2, 이동속도 +2 증가", PlayerItemCategory.BasicProjectile),
++                new PlayerItemEntry("blood_contract", "피의 계약", "적 20명 처치마다 최대 체력 +1 및 회복 (최대 +4), 완료 전 받는 피해 1.25배·80킬 완료 시 페널티 해제", PlayerItemCategory.BasicProjectile),
++                new PlayerItemEntry("hyperplasia_heart", "과증식 심장", "잃은 체력에 비례해 기본 공격 피해 증가 (최대 +3)", PlayerItemCategory.BasicProjectile),
++                new PlayerItemEntry("decay_organ", "부패 장기", "전투 시간 90초마다 기본 공격 피해 +0.5 (최대 +3)", PlayerItemCategory.BasicProjectile),
++                new PlayerItemEntry("rupture_muscle", "파열 근육", "공격 2회마다 기본 공격 피해 +1·이동속도 -0.15 (최대 3중첩)", PlayerItemCategory.BasicProjectile),
+                 new PlayerItemEntry("imperfect_regeneration", "불완전 재생", "최대 체력 -2, 피격 2초 후 체력 +1 회복 (15초 쿨타임)", PlayerItemCategory.BasicProjectile),
+-                new PlayerItemEntry("severance_reflex", "절단 반사", "피격 후 3초간 기본 공격 피해 +0.75", PlayerItemCategory.BasicProjectile),
+-                new PlayerItemEntry("bio_gamble", "생체 도박", "성장량이 0배·1배·2배로 결정 (확률 20%·60%·20%)", PlayerItemCategory.BasicProjectile),
++                new PlayerItemEntry("severance_reflex", "절단 반사", "피격 후 5초간 기본 공격 피해 +3", PlayerItemCategory.BasicProjectile),
++                new PlayerItemEntry("bio_gamble", "생체 도박", "기본 성장량 보장, 30% 확률로 성장량 2배", PlayerItemCategory.BasicProjectile),
+                 new PlayerItemEntry("exoskeleton", "외골격", "받는 피해 25% 감소, 대신 이동속도 -1.5", PlayerItemCategory.BasicProjectile),
+-                new PlayerItemEntry("platelet_membrane", "혈소판 막", "20초마다 피해 1을 막는 보호막 생성", PlayerItemCategory.BasicProjectile),
++                new PlayerItemEntry("platelet_membrane", "혈소판 막", "피해 1을 흡수하는 보호막 (소진 후 20초에 재생성)", PlayerItemCategory.BasicProjectile),
+                 new PlayerItemEntry("recovery_factor", "회복 인자", "전투 시간 45초마다 체력 +1 회복", PlayerItemCategory.BasicProjectile),
+                 new PlayerItemEntry("reflective_skin", "반사 피부", "피격 시 실제 받은 피해의 75% 반사", PlayerItemCategory.BasicProjectile),
+-                new PlayerItemEntry("bio_barrier", "생체 장막", "정지 1.5초마다 받는 피해 10% 감소 (최대 30%)", PlayerItemCategory.BasicProjectile),
++                new PlayerItemEntry("bio_barrier", "생체 장막", "정지 0.5초마다 받는 피해 10% 감소 (최대 30%)", PlayerItemCategory.BasicProjectile),
+                 new PlayerItemEntry("split_regeneration", "분열 재생", "한 런에 한 번, 체력이 0이 되기 직전 체력 4로 부활하고 1.5초 무적", PlayerItemCategory.BasicProjectile),
+                 new PlayerItemEntry("infected_host", "감염 숙주", "잡몹 처치 시 15% 확률로 6초간 30% 피해의 아군 생성 (최대 2명)", PlayerItemCategory.BasicProjectile),
+                 new PlayerItemEntry("spore_colony", "포자 군집", "일정 시간마다 적에게 달려드는 작은 포자 생명체 소환", PlayerItemCategory.BasicProjectile),
+                 new PlayerItemEntry("blood_drone", "혈액 드론", "1초마다 가까운 적에게 공격력의 25% 피해", PlayerItemCategory.BasicProjectile),
+                 new PlayerItemEntry("guardian_organ", "수호 장기", "플레이어 주변을 맴돌며 4초마다 적 투사체 하나 방어", PlayerItemCategory.BasicProjectile),
+                 new PlayerItemEntry("tentacle_colony", "촉수 군체", "3초마다 적 2명에게 1.2초간 50% 둔화와 10% 피해", PlayerItemCategory.BasicProjectile),
+-                new PlayerItemEntry("electric_neural_network", "전기 신경망", "적 처치 시 최대 3명에게 피해 1의 연쇄 전류 (5초 쿨타임)", PlayerItemCategory.BasicProjectile),
+-                new PlayerItemEntry("infection_transference", "감염 전이", "적 처치 시 주변 3명에게 3초간 초당 0.5 감염 피해 (5초 쿨타임)", PlayerItemCategory.BasicProjectile),
+-                new PlayerItemEntry("macrophage", "대식 세포", "적 처치 시 5초간 공격력 +0.2 (최대 3중첩)", PlayerItemCategory.BasicProjectile),
++                new PlayerItemEntry("electric_neural_network", "전기 신경망", "적 처치 시 최대 3명에게 공격력 40%의 연쇄 전류 (최소 피해 1, 5초 쿨타임)", PlayerItemCategory.BasicProjectile),
++                new PlayerItemEntry("infection_transference", "감염 전이", "적 처치 시 주변 3명에게 3초간 초당 공격력 15% 감염 피해 (최소 0.5, 5초 쿨타임)", PlayerItemCategory.BasicProjectile),
++                new PlayerItemEntry("macrophage", "대식 세포", "적 처치 시 5초간 공격력 +0.75 (최대 3중첩)", PlayerItemCategory.BasicProjectile),
+                 new PlayerItemEntry("gluttonous_organ", "폭식 장기", "적 처치 시 3초 동안 이동속도 증가 (최대 4스택)", PlayerItemCategory.BasicProjectile),
+                 new PlayerItemEntry("heart_sniper", "심장 저격", "체력 60% 이상인 적에게 직접 공격 피해 25% 증가", PlayerItemCategory.BasicProjectile),
+                 new PlayerItemEntry("bloodflow_acceleration", "혈류 가속", "보스·엘리트 근처에서 공격속도 25% 증가", PlayerItemCategory.BasicProjectile),
+-                new PlayerItemEntry("focused_nerve", "집중 신경", "주변 적 1명 이하일 때 기본 공격 피해 +0.5, 2~3명일 때 +0.25", PlayerItemCategory.BasicProjectile),
+-                new PlayerItemEntry("execution_instinct", "처형 본능", "체력 20% 미만 적을 20% 확률로 처형 (보스·엘리트는 추가 피해 50%)", PlayerItemCategory.BasicProjectile),
++                new PlayerItemEntry("focused_nerve", "집중 신경", "주변 적 1명 이하일 때 기본 공격 피해 +2.5, 2~3명일 때 +1.25", PlayerItemCategory.BasicProjectile),
++                new PlayerItemEntry("execution_instinct", "처형 본능", "체력 30% 미만 적을 35% 확률로 처형 (보스·엘리트는 추가 피해 100%)", PlayerItemCategory.BasicProjectile),
+                 new PlayerItemEntry("berserk_cell", "광폭 세포", "보스전 진입 시 15초간 공격력 +0.5, 이동속도 +0.5, 공격속도 +25%", PlayerItemCategory.BasicProjectile),
+-                new PlayerItemEntry("unstable_cell", "불안정 세포", "투사체 속도 50~150%, 80% 이하의 느린 탄은 피해 130%", PlayerItemCategory.BasicProjectile),
+-                new PlayerItemEntry("grotesque_growth", "기괴 성장", "10초마다 소형화·이동속도 +1 또는 대형화·공격력 +0.5·이동속도 -0.5", PlayerItemCategory.BasicProjectile),
+-                new PlayerItemEntry("mutation_rampage", "돌연변이 폭주", "15초마다 7초간 무작위 스탯 버프 또는 디버프", PlayerItemCategory.BasicProjectile),
+-                new PlayerItemEntry("parasitic_bomb", "기생 폭탄", "적 처치 시 20% 확률로 반경 4에 공격력 100% 폭발", PlayerItemCategory.BasicProjectile),
+-                new PlayerItemEntry("frenzy_hormone", "광란 호르몬", "피격 시 공격력 +0.5·이동속도 +1·공격속도 +20% 중 하나 (3초 지속, 8초 쿨타임)", PlayerItemCategory.BasicProjectile)
++                new PlayerItemEntry("unstable_cell", "불안정 세포", "투사체 속도 50~150%, 느린 탄 30%는 피해 130% (광선도 30% 확률로 피해 130%)", PlayerItemCategory.BasicProjectile),
++                new PlayerItemEntry("grotesque_growth", "기괴 성장", "10초마다 소형화·이동속도 +1 또는 대형화·공격력 +2·이동속도 -0.25", PlayerItemCategory.BasicProjectile),
++                new PlayerItemEntry("mutation_rampage", "돌연변이 폭주", "15초마다 10초간 공격력 +2·이동속도 +1.5·공격속도 +30% 중 하나 (약화 없음)", PlayerItemCategory.BasicProjectile),
++                new PlayerItemEntry("parasitic_bomb", "기생 폭탄", "적 처치 시 20% 확률로 처치한 적 위치에 반경 4·공격력 100% 폭발", PlayerItemCategory.BasicProjectile),
++                new PlayerItemEntry("frenzy_hormone", "광란 호르몬", "피격 시 공격력 +2·이동속도 +1.5·공격속도 +30% 중 하나 (5초 지속, 8초 쿨타임)", PlayerItemCategory.BasicProjectile)
+             };
+             foreach (var item in PlayerStatItemCatalog.Items)
+                 entries.Add(new PlayerItemEntry(item.Id, item.Name, item.Description,
+@@ -600,23 +600,23 @@ namespace Necrocis
+             }
+             else if (string.Equals(entry.ItemId, PlayerItemCombatEffects.TripleCoreId, StringComparison.OrdinalIgnoreCase))
+             {
+-                entry.SetDescription("발사체 3개 발사 (각 50% 피해)");
++                entry.SetDescription("발사체 3개 발사 (각 50% 피해, 이중핵과 함께 보유 시 4발)");
+             }
+             else if (string.Equals(entry.ItemId, PlayerItemCombatEffects.HypertrophyCellId, StringComparison.OrdinalIgnoreCase))
+             {
+-                entry.SetDescription("투사체 크기·충돌 범위 45%, 사거리 25% 증가");
++                entry.SetDescription("투사체 크기·충돌 범위 45%, 사거리 25% 증가 (광선 폭·사거리에도 적용)");
+             }
+             else if (string.Equals(entry.ItemId, PlayerItemCombatEffects.RefluxOrganId, StringComparison.OrdinalIgnoreCase))
+             {
+-                entry.SetDescription("왕복 경로마다 최대 3명 타격, 복귀 중 같은 적 재적중 시 60% 피해");
++                entry.SetDescription("왕복 경로마다 최대 3명 타격, 복귀 피해 60% (광선 사용 시 피해 +20%)");
+             }
+             else if (string.Equals(entry.ItemId, PlayerItemCombatEffects.PiercingMucusId, StringComparison.OrdinalIgnoreCase))
+             {
+-                entry.SetDescription("최대 3명 관통, 관통할 때마다 피해 25% 감소");
++                entry.SetDescription("최대 3명 관통, 관통마다 피해 25% 감소 (광선 사용 시 피해 +20%)");
+             }
+             else if (string.Equals(entry.ItemId, PlayerItemCombatEffects.BeamOrganId, StringComparison.OrdinalIgnoreCase))
+             {
+-                entry.SetDescription("80% 피해의 관통 광선 공격 (다중핵·후방 발사·세포 증식 적용)");
++                entry.SetDescription("80% 피해의 관통 광선 공격 (다중핵·후방·증식·분열·폭발 적용, 궤도 효과는 광선 보너스로 전환)");
+             }
+             else if (string.Equals(entry.ItemId, PlayerItemCombatEffects.SplitTissueId, StringComparison.OrdinalIgnoreCase))
+             {
+@@ -628,35 +628,35 @@ namespace Necrocis
+             }
+             else if (string.Equals(entry.ItemId, PlayerItemCombatEffects.AcidicRuptureId, StringComparison.OrdinalIgnoreCase))
+             {
+-                entry.SetDescription("적중 위치에 4초간 1초마다 0.5 피해를 주는 산성 장판 생성 (동시에 최대 2개)");
++                entry.SetDescription("적중 위치에 4초간 초당 0.5 피해의 산성 장판 생성 (최대 2개, 근처 장판은 지속 갱신)");
+             }
+             else if (string.Equals(entry.ItemId, PlayerItemCombatEffects.OverheatedOrganId, StringComparison.OrdinalIgnoreCase))
+             {
+-                entry.SetDescription("연속 공격마다 공격속도 +6% (10중첩 시 주변 150% 피해, 자신 1 피해)");
++                entry.SetDescription("연속 공격마다 공격속도 +6% (10중첩 시 주변 150% 피해 후 중첩 초기화, 자해 없음)");
+             }
+             else if (string.Equals(entry.ItemId, PlayerItemCombatEffects.MutantEyeId, StringComparison.OrdinalIgnoreCase))
+             {
+-                entry.SetDescription("발사 방향이 좌우 40도 내에서 무작위 변화, 기본 공격 피해 +0.75");
++                entry.SetDescription("발사 방향이 좌우 20도 내에서 무작위 변화, 기본 공격 피해 +2.5");
+             }
+             else if (string.Equals(entry.ItemId, PlayerItemCombatEffects.MuscleSpasmId, StringComparison.OrdinalIgnoreCase))
+             {
+-                entry.SetDescription("근접 공격 범위 1.7배, 공격속도 20% 감소");
++                entry.SetDescription("근접 공격 범위 1.7배, 근접 공격속도 20% 감소 (원거리 공속 유지)");
+             }
+             else if (string.Equals(entry.ItemId, PlayerItemCombatEffects.ToxicMucosaId, StringComparison.OrdinalIgnoreCase))
+             {
+-                entry.SetDescription("적중 시 4초간 1초마다 적중 피해의 15% 중독 피해 (지속 갱신)");
++                entry.SetDescription("적중 시 4초간 1초마다 적중 피해의 15% 중독 피해 (지속 갱신, 강한 중독 유지)");
+             }
+             else if (string.Equals(entry.ItemId, PlayerItemCombatEffects.HemorrhageOrganId, StringComparison.OrdinalIgnoreCase))
+             {
+-                entry.SetDescription("적중 시 3.2초간 0.8초마다 적중 피해의 15% 출혈 피해 (지속 갱신)");
++                entry.SetDescription("적중 시 3.2초간 0.8초마다 적중 피해의 15% 출혈 피해 (지속 갱신, 강한 출혈 유지)");
+             }
+             else if (string.Equals(entry.ItemId, PlayerItemCombatEffects.OrganTentacleId, StringComparison.OrdinalIgnoreCase))
+             {
+-                entry.SetDescription("주변 적 최대 2명을 1.2초마다 30% 피해로 공격, 기본 공격 피해 20% 감소");
++                entry.SetDescription("주변 적 최대 2명을 1.2초마다 공격력의 30% 피해로 자동 공격");
+             }
+             else if (string.Equals(entry.ItemId, PlayerItemCombatEffects.PulseBulletId, StringComparison.OrdinalIgnoreCase))
+             {
+-                entry.SetDescription("투사체가 이동하며 크기와 실제 충돌 범위가 증가하거나 감소");
++                entry.SetDescription("투사체가 이동하며 크기와 충돌 범위가 변화 (광선 사용 시 폭 +20%)");
+             }
+             else if (string.Equals(entry.ItemId, PlayerItemCombatEffects.FreezingNerveId, StringComparison.OrdinalIgnoreCase))
+             {
+@@ -664,11 +664,11 @@ namespace Necrocis
+             }
+             else if (string.Equals(entry.ItemId, PlayerItemCombatEffects.RampageBloodFlowId, StringComparison.OrdinalIgnoreCase))
+             {
+-                entry.SetDescription("이동 8초마다 기본 공격 피해 +0.25 (최대 +0.75), 정지 시 4초마다 감소");
++                entry.SetDescription("이동 6초마다 기본 공격 피해 +0.75 (최대 +2.25), 정지 시 4초마다 감소");
+             }
+             else if (string.Equals(entry.ItemId, PlayerItemCombatEffects.UnstableCoreId, StringComparison.OrdinalIgnoreCase))
+             {
+-                entry.SetDescription("5초마다 기본 공격 피해가 70~150% 사이에서 변경");
++                entry.SetDescription("5초마다 기본 공격 피해가 90~150% 사이에서 변경");
+             }
+             else if (string.Equals(entry.ItemId, PlayerItemCombatEffects.VoidCellId, StringComparison.OrdinalIgnoreCase))
+             {
+@@ -684,15 +684,15 @@ namespace Necrocis
+             }
+             else if (string.Equals(entry.ItemId, PlayerItemCombatEffects.ForbiddenGrowthId, StringComparison.OrdinalIgnoreCase))
+             {
+-                entry.SetDescription("최대 체력 -3, 공격력 +0.75");
++                entry.SetDescription("최대 체력 -2, 공격력 +3");
+             }
+             else if (string.Equals(entry.ItemId, PlayerItemCombatEffects.OverclockNerveId, StringComparison.OrdinalIgnoreCase))
+             {
+-                entry.SetDescription("체력 -2, 이동속도 +2 증가");
++                entry.SetDescription("최대 체력 -2, 이동속도 +2 증가");
+             }
+             else if (string.Equals(entry.ItemId, PlayerItemCombatEffects.BloodContractId, StringComparison.OrdinalIgnoreCase))
+             {
+-                entry.SetDescription("적 20명 처치 시 최대 체력 +1 (최대 +4), 받는 피해 1.25배");
++                entry.SetDescription("적 20명 처치마다 최대 체력 +1 및 회복 (최대 +4), 완료 전 받는 피해 1.25배·80킬 완료 시 페널티 해제");
+             }
+             else if (string.Equals(entry.ItemId, PlayerItemCombatEffects.ImperfectRegenerationId, StringComparison.OrdinalIgnoreCase))
+             {
+@@ -700,23 +700,23 @@ namespace Necrocis
+             }
+             else if (string.Equals(entry.ItemId, PlayerItemCombatEffects.SeveranceReflexId, StringComparison.OrdinalIgnoreCase))
+             {
+-                entry.SetDescription("피격 후 3초간 기본 공격 피해 +0.75");
++                entry.SetDescription("피격 후 5초간 기본 공격 피해 +3");
+             }
+             else if (string.Equals(entry.ItemId, PlayerItemCombatEffects.HyperplasiaHeartId, StringComparison.OrdinalIgnoreCase))
+             {
+-                entry.SetDescription("잃은 체력에 비례해 기본 공격 피해 증가 (최대 +0.75)");
++                entry.SetDescription("잃은 체력에 비례해 기본 공격 피해 증가 (최대 +3)");
+             }
+             else if (string.Equals(entry.ItemId, PlayerItemCombatEffects.DecayOrganId, StringComparison.OrdinalIgnoreCase))
+             {
+-                entry.SetDescription("전투 시간 3분마다 기본 공격 피해 +0.25 (최대 +0.75)");
++                entry.SetDescription("전투 시간 90초마다 기본 공격 피해 +0.5 (최대 +3)");
+             }
+             else if (string.Equals(entry.ItemId, PlayerItemCombatEffects.RuptureMuscleId, StringComparison.OrdinalIgnoreCase))
+             {
+-                entry.SetDescription("공격 2회마다 기본 공격 피해 +0.2·이동속도 -0.25 (최대 3중첩)");
++                entry.SetDescription("공격 2회마다 기본 공격 피해 +1·이동속도 -0.15 (최대 3중첩)");
+             }
+             else if (string.Equals(entry.ItemId, PlayerItemCombatEffects.BioGambleId, StringComparison.OrdinalIgnoreCase))
+             {
+-                entry.SetDescription("성장량이 0배·1배·2배로 결정 (확률 20%·60%·20%)");
++                entry.SetDescription("기본 성장량 보장, 30% 확률로 성장량 2배");
+             }
+             else if (string.Equals(entry.ItemId, PlayerItemCombatEffects.ExoskeletonId, StringComparison.OrdinalIgnoreCase))
+             {
+@@ -724,7 +724,7 @@ namespace Necrocis
+             }
+             else if (string.Equals(entry.ItemId, PlayerItemCombatEffects.PlateletMembraneId, StringComparison.OrdinalIgnoreCase))
+             {
+-                entry.SetDescription("20초마다 피해 1을 막는 보호막 생성");
++                entry.SetDescription("피해 1을 흡수하는 보호막 (소진 후 20초에 재생성)");
+             }
+             else if (string.Equals(entry.ItemId, PlayerItemCombatEffects.RecoveryFactorId, StringComparison.OrdinalIgnoreCase))
+             {
+@@ -736,7 +736,7 @@ namespace Necrocis
+             }
+             else if (string.Equals(entry.ItemId, PlayerItemCombatEffects.BioBarrierId, StringComparison.OrdinalIgnoreCase))
+             {
+-                entry.SetDescription("정지 1.5초마다 받는 피해 10% 감소 (최대 30%)");
++                entry.SetDescription("정지 0.5초마다 받는 피해 10% 감소 (최대 30%)");
+             }
+             else if (string.Equals(entry.ItemId, PlayerItemCombatEffects.InfectedHostId, StringComparison.OrdinalIgnoreCase))
+             {
+@@ -760,15 +760,15 @@ namespace Necrocis
+             }
+             else if (string.Equals(entry.ItemId, PlayerItemCombatEffects.ElectricNeuralNetworkId, StringComparison.OrdinalIgnoreCase))
+             {
+-                entry.SetDescription("적 처치 시 최대 3명에게 피해 1의 연쇄 전류 (5초 쿨타임)");
++                entry.SetDescription("적 처치 시 최대 3명에게 공격력 40%의 연쇄 전류 (최소 피해 1, 5초 쿨타임)");
+             }
+             else if (string.Equals(entry.ItemId, PlayerItemCombatEffects.InfectionTransferenceId, StringComparison.OrdinalIgnoreCase))
+             {
+-                entry.SetDescription("적 처치 시 주변 3명에게 3초간 초당 0.5 감염 피해 (5초 쿨타임)");
++                entry.SetDescription("적 처치 시 주변 3명에게 3초간 초당 공격력 15% 감염 피해 (최소 0.5, 5초 쿨타임)");
+             }
+             else if (string.Equals(entry.ItemId, PlayerItemCombatEffects.MacrophageId, StringComparison.OrdinalIgnoreCase))
+             {
+-                entry.SetDescription("적 처치 시 5초간 공격력 +0.2 (최대 3중첩)");
++                entry.SetDescription("적 처치 시 5초간 공격력 +0.75 (최대 3중첩)");
+             }
+             else if (string.Equals(entry.ItemId, PlayerItemCombatEffects.GluttonousOrganId, StringComparison.OrdinalIgnoreCase))
+             {
+@@ -784,11 +784,11 @@ namespace Necrocis
+             }
+             else if (string.Equals(entry.ItemId, PlayerItemCombatEffects.FocusedNerveId, StringComparison.OrdinalIgnoreCase))
+             {
+-                entry.SetDescription("주변 적 1명 이하일 때 기본 공격 피해 +0.5, 2~3명일 때 +0.25");
++                entry.SetDescription("주변 적 1명 이하일 때 기본 공격 피해 +2.5, 2~3명일 때 +1.25");
+             }
+             else if (string.Equals(entry.ItemId, PlayerItemCombatEffects.ExecutionInstinctId, StringComparison.OrdinalIgnoreCase))
+             {
+-                entry.SetDescription("체력 20% 미만 적을 20% 확률로 처형 (보스·엘리트는 추가 피해 50%)");
++                entry.SetDescription("체력 30% 미만 적을 35% 확률로 처형 (보스·엘리트는 추가 피해 100%)");
+             }
+             else if (string.Equals(entry.ItemId, PlayerItemCombatEffects.BerserkCellId, StringComparison.OrdinalIgnoreCase))
+             {
+@@ -796,23 +796,23 @@ namespace Necrocis
+             }
+             else if (string.Equals(entry.ItemId, PlayerItemCombatEffects.UnstableCellId, StringComparison.OrdinalIgnoreCase))
+             {
+-                entry.SetDescription("투사체 속도 50~150%, 80% 이하의 느린 탄은 피해 130%");
++                entry.SetDescription("투사체 속도 50~150%, 느린 탄 30%는 피해 130% (광선도 30% 확률로 피해 130%)");
+             }
+             else if (string.Equals(entry.ItemId, PlayerItemCombatEffects.GrotesqueGrowthId, StringComparison.OrdinalIgnoreCase))
+             {
+-                entry.SetDescription("10초마다 소형화·이동속도 +1 또는 대형화·공격력 +0.5·이동속도 -0.5");
++                entry.SetDescription("10초마다 소형화·이동속도 +1 또는 대형화·공격력 +2·이동속도 -0.25");
+             }
+             else if (string.Equals(entry.ItemId, PlayerItemCombatEffects.MutationRampageId, StringComparison.OrdinalIgnoreCase))
+             {
+-                entry.SetDescription("15초마다 7초간 무작위 스탯 버프 또는 디버프");
++                entry.SetDescription("15초마다 10초간 공격력 +2·이동속도 +1.5·공격속도 +30% 중 하나 (약화 없음)");
+             }
+             else if (string.Equals(entry.ItemId, PlayerItemCombatEffects.ParasiticBombId, StringComparison.OrdinalIgnoreCase))
+             {
+-                entry.SetDescription("적 처치 시 20% 확률로 반경 4에 공격력 100% 폭발");
++                entry.SetDescription("적 처치 시 20% 확률로 처치한 적 위치에 반경 4·공격력 100% 폭발");
+             }
+             else if (string.Equals(entry.ItemId, PlayerItemCombatEffects.FrenzyHormoneId, StringComparison.OrdinalIgnoreCase))
+             {
+-                entry.SetDescription("피격 시 공격력 +0.5·이동속도 +1·공격속도 +20% 중 하나 (3초 지속, 8초 쿨타임)");
++                entry.SetDescription("피격 시 공격력 +2·이동속도 +1.5·공격속도 +30% 중 하나 (5초 지속, 8초 쿨타임)");
+             }
+         }
+ 
+diff --git a/Assets/_Project/Scripts/Gameplay/Items/PlayerStatItemCatalog.cs b/Assets/_Project/Scripts/Gameplay/Items/PlayerStatItemCatalog.cs
+index 29a8823d..a90c2877 100644
+--- a/Assets/_Project/Scripts/Gameplay/Items/PlayerStatItemCatalog.cs
++++ b/Assets/_Project/Scripts/Gameplay/Items/PlayerStatItemCatalog.cs
+@@ -28,8 +28,10 @@ namespace Necrocis
+             new Definition("hardened_muscle", "경화 근육", "공격력 +2 (중복 획득 시 누적)", CharacterStatType.AttackPower, 2f),
+             new Definition("vital_cell", "생명 세포", "최대 체력 +1 (반 칸), 획득 시 체력 +1 회복 (중복 누적)", CharacterStatType.MaxHealth, 1f),
+             new Definition("vital_organ", "생명 장기", "최대 체력 +2 (한 칸), 획득 시 체력 +2 회복 (중복 누적)", CharacterStatType.MaxHealth, 2f),
+-            new Definition("swift_cell", "신속 세포", "공격속도 +5% (중복 획득 시 합산)", CharacterStatType.AttackSpeed, 0.05f, CharacterStatModifierMode.PercentAdd),
+-            new Definition("elastic_fiber", "탄성 섬유", "이동속도 +0.5 (중복 획득 시 누적)", CharacterStatType.MoveSpeed, 0.5f)
++            new Definition("swift_cell", "신속 세포", "공격속도 +15% (중복 획득 시 합산)", CharacterStatType.AttackSpeed, 0.15f, CharacterStatModifierMode.PercentAdd),
++            new Definition("elastic_fiber", "탄성 섬유", "이동속도 +0.5 (중복 획득 시 누적)", CharacterStatType.MoveSpeed, 0.5f),
++            new Definition("elongated_fiber", "신장 섬유", "공격 범위 +10% (중복 획득 시 합산)", CharacterStatType.AttackRange, 0.1f, CharacterStatModifierMode.PercentAdd),
++            new Definition("active_fiber", "활성 섬유", "이동속도 +1 (중복 획득 시 누적)", CharacterStatType.MoveSpeed, 1f)
+         });
+ 
+         public static bool TryGet(string id, out Definition definition)
+diff --git a/Assets/_Project/Scripts/Gameplay/Player/Progression/LevelProgressionConfig.cs b/Assets/_Project/Scripts/Gameplay/Player/Progression/LevelProgressionConfig.cs
+index 617b6b33..ce0f26ed 100644
+--- a/Assets/_Project/Scripts/Gameplay/Player/Progression/LevelProgressionConfig.cs
++++ b/Assets/_Project/Scripts/Gameplay/Player/Progression/LevelProgressionConfig.cs
+@@ -40,8 +40,9 @@ namespace Necrocis
+ 
+         [Header("Enemy Health by Player Level")]
+         [Min(1)] public int enemyHealthLevelInterval = 5;
+-        [Tooltip("구간마다 기본 체력에 더하는 비율입니다. 복리로 증가하지 않습니다.")]
+-        [Min(0f)] public float normalEnemyHealthIncreasePerBand = 0.15f;
++        [Tooltip("잡몹은 첫 구간 이후 구간마다 최대 체력에 이 고정값을 누적해서 더합니다. 2이면 +0/+2/+4/+6/+8/+10입니다.")]
++        [Min(0)] public int normalEnemyHealthBonusPerBand = 2;
++        [Tooltip("엘리트는 구간마다 기본 체력에 이 비율을 더합니다. 복리로 증가하지 않습니다.")]
+         [Min(0f)] public float eliteEnemyHealthIncreasePerBand = 0.12f;
+ 
+         [Header("Player Base Stats")]
+@@ -52,13 +53,13 @@ namespace Necrocis
+ 
+         [Header("Bio Gamble")]
+         public bool bioGambleEnabled = true;
+-        public int bioGambleMinDelta = 0;
++        public int bioGambleMinDelta = 1;
+         public int bioGambleMaxDelta = 2;
+ 
+         public int RollGrowthMultiplier()
+         {
+             float roll = UnityEngine.Random.value;
+-            return roll < 0.2f ? 0 : roll < 0.8f ? 1 : 2;
++            return roll < 0.7f ? 1 : 2;
+         }
+ 
+         public int MaxLevel => Mathf.Max(1, maxLevel);
+@@ -86,10 +87,16 @@ namespace Necrocis
+ 
+         public float GetEnemyHealthMultiplier(int currentLevel, MonsterTier tier)
+         {
+-            if (tier == MonsterTier.Boss) return 1f;
++            if (tier != MonsterTier.Elite) return 1f;
+             int band = (Mathf.Clamp(currentLevel, 1, MaxLevel) - 1) / Mathf.Max(1, enemyHealthLevelInterval);
+-            float increase = tier == MonsterTier.Elite ? eliteEnemyHealthIncreasePerBand : normalEnemyHealthIncreasePerBand;
+-            return 1f + band * Mathf.Max(0f, increase);
++            return 1f + band * Mathf.Max(0f, eliteEnemyHealthIncreasePerBand);
++        }
++
++        public float GetEnemyHealthBonus(int currentLevel, MonsterTier tier)
++        {
++            if (tier != MonsterTier.Normal) return 0f;
++            int band = (Mathf.Clamp(currentLevel, 1, MaxLevel) - 1) / Mathf.Max(1, enemyHealthLevelInterval);
++            return band * (float)Mathf.Max(0, normalEnemyHealthBonusPerBand);
+         }
+ 
+         public float GetExpGainMultiplier(int currentLevel, JobType currentJob)

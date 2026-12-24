@@ -214,6 +214,12 @@ public class ClassChoiceUI : MonoBehaviour
     private void BindButtons()
     {
         ResolveReferences();
+        // Each card commits immediately. The original panel also has an unused Choice button.
+        if (classChoiceUI != null)
+        {
+            Transform confirm = classChoiceUI.transform.Find("ConfirmButton");
+            if (confirm != null) confirm.gameObject.SetActive(false);
+        }
         TryBindButton(warriorButton, ChooseWarrior);
         TryBindButton(archerButton, ChooseArcher);
         TryBindButton(mageButton, ChooseMage);

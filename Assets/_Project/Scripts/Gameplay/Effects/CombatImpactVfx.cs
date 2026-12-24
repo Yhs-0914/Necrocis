@@ -22,6 +22,7 @@ namespace Necrocis
         private float elapsed;
         private float effectScale;
         private bool showRing;
+        private SpriteRenderer muzzleBody;
 
         public static GameObject CreateObject()
         {
@@ -47,9 +48,11 @@ namespace Necrocis
             int mistCount,
             float lifeTime,
             bool withRing,
-            float directionalBias)
+            float directionalBias,
+            SpriteRenderer followMuzzle = null)
         {
             EnsureComponents();
+            muzzleBody = followMuzzle;
             transform.SetParent(null, false);
             transform.position = position;
             transform.rotation = GetCameraRotation();
@@ -74,6 +77,14 @@ namespace Necrocis
 
             autoReturn.Schedule(duration);
             enabled = true;
+        }
+
+        private void OnDisable() => muzzleBody = null;
+
+        private void LateUpdate()
+        {
+            if (muzzleBody != null && RangedMuzzleSockets.TryGetWorldPosition(muzzleBody, out var position))
+                transform.position = position;
         }
 
         private void Update()
@@ -102,6 +113,26 @@ namespace Necrocis
             }
         }
 
+        // Impact variation historically consumes Unity's shared random stream. Keep
+        // the same draws for a suppressed burst without acquiring a particle system.
+        internal static void SkipBurst(int fragmentCount, int mistCount)
+        {
+            for (int i = 0; i < fragmentCount; i++) FragmentSample(.25f);
+            for (int i = 0; i < mistCount; i++) MistSample(.25f);
+        }
+
+        private static (float angle, float radial, float speed, float lift, Vector3 offset,
+            float tint, float lifetime, float size, float rotation) FragmentSample(float life)
+            => (Random.Range(-72f, 72f), Random.Range(0f, 360f), Random.Range(1.1f, 3.8f),
+                Random.Range(.2f, 1.25f), Random.insideUnitSphere, Random.value,
+                Random.Range(life * .7f, life * 1.25f), Random.Range(.06f, .18f), Random.Range(0f, 360f));
+
+        private static (float angle, float speed, float lift, float tint, float alpha,
+            Vector3 offset, float lifetime, float size, float rotation) MistSample(float life)
+            => (Random.Range(0f, 360f), Random.Range(.15f, .8f), Random.Range(.05f, .4f),
+                Random.Range(.15f, .65f), Random.Range(.12f, .32f), Random.insideUnitSphere,
+                Random.Range(life * .9f, life * 1.45f), Random.Range(.24f, .55f), Random.Range(0f, 360f));
+
         private void EmitFragments(
             Vector3 worldPosition,
             Vector3 direction,
@@ -129,23 +160,23 @@ namespace Necrocis
             float bias = Mathf.Clamp01(directionalBias);
             for (int i = 0; i < count; i++)
             {
-                float angle = Random.Range(-72f, 72f);
-                Vector3 radial = Quaternion.AngleAxis(Random.Range(0f, 360f), Vector3.up) * Vector3.forward;
+                var sample = FragmentSample(duration);
+                Vector3 radial = Quaternion.AngleAxis(sample.radial, Vector3.up) * Vector3.forward;
                 Vector3 biased = hasDirection
-                    ? Quaternion.AngleAxis(angle, Vector3.up) * forward
+                    ? Quaternion.AngleAxis(sample.angle, Vector3.up) * forward
                     : radial;
                 Vector3 velocity = Vector3.Slerp(radial, biased, bias).normalized;
-                velocity *= Random.Range(1.1f, 3.8f) * effectScale;
-                velocity.y = Random.Range(0.2f, 1.25f) * Mathf.Sqrt(effectScale);
+                velocity *= sample.speed * effectScale;
+                velocity.y = sample.lift * Mathf.Sqrt(effectScale);
 
                 ParticleSystem.EmitParams parameters = new ParticleSystem.EmitParams
                 {
-                    position = worldPosition + Random.insideUnitSphere * effectScale * 0.06f,
+                    position = worldPosition + sample.offset * effectScale * 0.06f,
                     velocity = velocity,
-                    startColor = Color.Lerp(primary, secondary, Random.value),
-                    startLifetime = Random.Range(duration * 0.7f, duration * 1.25f),
-                    startSize = Random.Range(0.06f, 0.18f) * effectScale,
-                    rotation = Random.Range(0f, 360f)
+                    startColor = Color.Lerp(primary, secondary, sample.tint),
+                    startLifetime = sample.lifetime,
+                    startSize = sample.size * effectScale,
+                    rotation = sample.rotation
                 };
                 fragments.Emit(parameters, 1);
             }
@@ -163,20 +194,21 @@ namespace Necrocis
 
             for (int i = 0; i < count; i++)
             {
-                Vector3 velocity = Quaternion.AngleAxis(Random.Range(0f, 360f), Vector3.up) * Vector3.forward;
-                velocity *= Random.Range(0.15f, 0.8f) * effectScale;
-                velocity.y = Random.Range(0.05f, 0.4f);
+                var sample = MistSample(duration);
+                Vector3 velocity = Quaternion.AngleAxis(sample.angle, Vector3.up) * Vector3.forward;
+                velocity *= sample.speed * effectScale;
+                velocity.y = sample.lift;
 
-                Color color = Color.Lerp(primary, secondary, Random.Range(0.15f, 0.65f));
-                color.a = Mathf.Min(color.a, Random.Range(0.12f, 0.32f));
+                Color color = Color.Lerp(primary, secondary, sample.tint);
+                color.a = Mathf.Min(color.a, sample.alpha);
                 ParticleSystem.EmitParams parameters = new ParticleSystem.EmitParams
                 {
-                    position = worldPosition + Random.insideUnitSphere * effectScale * 0.1f,
+                    position = worldPosition + sample.offset * effectScale * 0.1f,
                     velocity = velocity,
                     startColor = color,
-                    startLifetime = Random.Range(duration * 0.9f, duration * 1.45f),
-                    startSize = Random.Range(0.24f, 0.55f) * effectScale,
-                    rotation = Random.Range(0f, 360f)
+                    startLifetime = sample.lifetime,
+                    startSize = sample.size * effectScale,
+                    rotation = sample.rotation
                 };
                 mist.Emit(parameters, 1);
             }

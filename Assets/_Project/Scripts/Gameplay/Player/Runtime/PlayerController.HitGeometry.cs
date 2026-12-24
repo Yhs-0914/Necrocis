@@ -14,6 +14,22 @@ namespace Necrocis
         public float AttackEdgePadding => Mathf.Clamp(attackEdgePadding, 0, .2f);
         public float HurtboxWidthRatio => Mathf.Clamp(hurtboxWidthRatio, .5f, 1f);
 
+        // Ground attacks test XZ only. Keep this independent of billboard pose and camera tilt.
+        public Vector3 GroundHitPoint
+        {
+            get
+            {
+                Vector3 point = transform.position;
+                if (combatCapsule != null)
+                {
+                    Vector3 center = combatCapsule.transform.TransformPoint(combatCapsule.center);
+                    point.x = center.x;
+                    point.z = center.z;
+                }
+                return point;
+            }
+        }
+
         private void InitializeCombatHitbox()
         {
             combatCapsule = HitCollider as CapsuleCollider;

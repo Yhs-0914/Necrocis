@@ -1,0 +1,15 @@
+75f29be1f961022fb658cad025603f733e0d1640
+2026-04-10
+HOON3771
+Add TargetAttachedEffect and refactor projectiles
+
+M	Assets/01. Scenes/Hub.unity
+A	Assets/02.Scripts/Core/TargetAttachedEffect.cs
+A	Assets/02.Scripts/Core/TargetAttachedEffect.cs.meta
+M	Assets/02.Scripts/Player/Skills/PlayerClassSkillController.cs
+M	Assets/02.Scripts/Player/Skills/SkillProjectile.cs
+A	Assets/03.Prefeb/Acher_2skill_test.prefab
+A	Assets/03.Prefeb/Acher_2skill_test.prefab.meta
+M	Assets/03.Prefeb/Mage_2skill.prefab
+A	Assets/04. Images/Skill/Acher/Acher_2skill_1.png
+A	Assets/04. Images/Skill/Acher/Acher_2skill_1.png.meta

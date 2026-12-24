@@ -1,0 +1,13 @@
+9855ac37988dde8c9091f30c270431e7acc53109
+2026-09-20
+HOON3771
+intestine_gimmick
+
+A	Assets/_Project/Art/Generated/BossArena/intestine_transit_bolus.png
+A	Assets/_Project/Art/Generated/BossArena/intestine_transit_bolus.png.meta
+A	Assets/_Project/Editor/IntestineTransitSmokeRunner.cs
+A	Assets/_Project/Editor/IntestineTransitSmokeRunner.cs.meta
+M	Assets/_Project/Scenes/Intestine.unity
+A	Assets/_Project/Scripts/World/Biomes/Runtime/IntestineTransitHazard.cs
+A	Assets/_Project/Scripts/World/Biomes/Runtime/IntestineTransitHazard.cs.meta
+A	Exports/IntestineTransit-image-prompt.md

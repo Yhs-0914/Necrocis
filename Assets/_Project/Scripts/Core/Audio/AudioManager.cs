@@ -255,8 +255,33 @@ namespace Necrocis
             return false;
         }
 
+        private float nextHitSound, nextDeathSound, nextCooldownSound;
+
+        public void PlayEnemyImpact(bool lethal, float weight)
+        {
+            // Keep a separate voice for a kill even during sustained multi-target damage.
+            float now = Time.unscaledTime;
+            if (lethal)
+            {
+                if (now < nextDeathSound) return;
+                nextDeathSound = now + .115f;
+                nextHitSound = Mathf.Max(nextHitSound, now + .055f);
+                PlaySFX("EnemyDeath", .92f);
+                return;
+            }
+            if (now < nextHitSound) return;
+            nextHitSound = now + .065f;
+            PlaySFX("EnemyHit", Mathf.Lerp(.48f, .88f, weight));
+        }
+
         public bool PlaySFX(string clipName, float volumeScale = 1f)
         {
+            if (clipName == "SkillCooldown")
+            {
+                if (Time.unscaledTime < nextCooldownSound) return false;
+                nextCooldownSound = Time.unscaledTime + .28f;
+                volumeScale *= .55f;
+            }
             EnsureInitialized();
 
             if (string.IsNullOrWhiteSpace(clipName))

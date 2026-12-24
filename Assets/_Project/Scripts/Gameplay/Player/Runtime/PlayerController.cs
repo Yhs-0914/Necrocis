@@ -9,6 +9,10 @@ namespace Necrocis
     {
         public static event System.Action OnPlayerDied;
         public event System.Action DeathPresentationRequested;
+        internal event System.Action<double> BeforeWalkingStep;
+        internal event System.Func<Vector3, bool> BeforeWalkingCandidate;
+        internal event System.Action<Vector3, double> OrdinaryDashStarted;
+        internal event System.Action<double> OrdinaryDashCompleted;
         internal static PlayerController ExistingInstance => instance;
         internal SpriteRenderer AuthoredSpriteRenderer => spriteRenderer;
 
@@ -113,6 +117,10 @@ namespace Necrocis
         private bool isDashing = false;
         private float lastDashTime = float.NegativeInfinity;
         private Vector3 dashVelocity;
+        private Coroutine ordinaryDash;
+        private bool dashInterrupted;
+        private bool dashStepPending;
+        private Vector3 dashStepOrigin;
 
         [Header("Debug")]
         [SerializeField] private bool enableDebugLogs;
@@ -342,7 +350,10 @@ namespace Necrocis
             // 대시 입력 (Space)
             if (input.DashAction.WasPressedThisFrame() && !isDashing && Time.time >= lastDashTime + dashCooldown)
             {
-                StartCoroutine(DashCoroutine());
+                Vector3 origin = MotorPosition;
+                WalkingContinuityVersion++;
+                ordinaryDash = StartCoroutine(DashCoroutine());
+                OrdinaryDashStarted?.Invoke(origin, Time.timeAsDouble);
             }
 
             if (isMoving)
@@ -375,7 +386,7 @@ namespace Necrocis
         /// </summary>
         private void UpdateAnimationState()
         {
-            if (isPlayingAttackAnim) return;
+            if (channelPose || isPlayingAttackAnim) return;
             Sprite[] newAnimation;
             float newFrameRate;
 
@@ -438,6 +449,7 @@ namespace Necrocis
         /// </summary>
         private void UpdateAnimation()
         {
+            if (channelPose && !isPlayingDeathAnimation) return;
             if (isPlayingAttackAnim && Time.time >= attackAnimEndTime)
             {
                 isPlayingAttackAnim = false;
@@ -473,10 +485,41 @@ namespace Necrocis
         /// <summary>
         /// ?대룞 泥섎━
         /// </summary>
+        // Sample the accepted ordinary step after PhysX has resolved contacts. Skill movement,
+        // dash and teleports never issue a walk observation.
+        private double walkStepTime = double.NegativeInfinity;
+        private double forcedStepTime = double.NegativeInfinity;
+        private Vector3 walkStepOrigin, walkStepDirection;
+        internal Vector3 MotorPosition => characterController == null && rb != null ? rb.position : transform.position;
+        internal ProceduralTerrainMotor TerrainMotor => proceduralTerrainMotor;
+        internal bool WalkedThisPhysicsStep => walkStepTime == Time.fixedTimeAsDouble && forcedStepTime != walkStepTime
+            && Vector3.Dot(MotorPosition - walkStepOrigin, walkStepDirection) > .00001f;
+        internal int WalkingContinuityVersion { get; private set; }
+        internal Vector3 AcceptedWalkDirection => AcceptedWalkDisplacement.normalized;
+        internal Vector3 AcceptedWalkDisplacement
+        {
+            get
+            {
+                Vector3 displacement = MotorPosition - walkStepOrigin;
+                displacement.y = 0f;
+                return displacement;
+            }
+        }
+
+        internal bool TryShortenOrdinaryDashCooldown(float seconds)
+        {
+            float remaining = lastDashTime + dashCooldown - Time.time;
+            if (remaining <= 0f) return false;
+            lastDashTime -= Mathf.Min(remaining, seconds);
+            return true;
+        }
+
         private void Move()
         {
+            walkStepTime = double.NegativeInfinity;
             if (MovementExecutions.BlocksOrdinaryInput)
             {
+                if (isDashing) dashInterrupted = true;
                 movement = Vector3.zero;
                 isMoving = false;
                 return;
@@ -484,13 +527,17 @@ namespace Necrocis
 
             if (IsControlBlocked())
             {
+                if (isDashing) dashInterrupted = true;
                 StopMotion();
                 return;
             }
 
             if (isDashing)
             {
-                TryMoveWithHeight(dashVelocity * Time.fixedDeltaTime);
+                ObserveDashStep();
+                dashStepOrigin = MotorPosition;
+                dashStepPending = TryMoveWithHeight(dashVelocity * Time.fixedDeltaTime);
+                if (!dashStepPending) dashInterrupted = true;
                 return;
             }
 
@@ -505,8 +552,16 @@ namespace Necrocis
                 return;
             }
 
-            Vector3 moveVector = movement * MoveSpeed * Time.fixedDeltaTime;
-            bool moved = TryMoveWithHeight(moveVector);
+            BeforeWalkingStep?.Invoke(Time.fixedTimeAsDouble);
+            bool adjustWalkingCandidate = BeforeWalkingCandidate != null;
+            Vector3 moveVector = adjustWalkingCandidate ? movement : movement * MoveSpeed * Time.fixedDeltaTime;
+            walkStepOrigin = MotorPosition;
+            bool moved = TryMoveWithHeight(moveVector, adjustWalkingCandidate);
+            if (moved)
+            {
+                walkStepTime = Time.fixedTimeAsDouble;
+                walkStepDirection = movement;
+            }
 
             if (!moved && rb != null)
             {
@@ -519,105 +574,44 @@ namespace Necrocis
         // ?믪씠 湲곕컲 ?대룞 ?쒖빟 泥섎━
         // BiomeManager媛 ?덉쑝硫?CanMove()濡??대룞 媛???щ? ?뺤씤
         // ?媛곸꽑 ?대룞??遺덇??섎㈃ X/Z 異?媛쒕퀎濡??쒕룄 (踰??щ씪?대뵫 ?④낵)
-        private bool TryMoveWithHeight(Vector3 moveVector)
+        private bool TryMoveWithHeight(Vector3 moveVector, bool adjustWalkingCandidate = false)
         {
+            // MovePosition may advance the rigidbody before the Transform catches up.
+            Vector3 origin = MotorPosition;
+            var terrain = proceduralTerrainMotor != null && proceduralTerrainMotor.HasActiveMap ? proceduralTerrainMotor : null;
+            var surface = terrain == null ? PlayerWorldBindings.ResolveSurface() : null;
+            if (TryHeightMoveCandidate(origin, moveVector, terrain, surface, adjustWalkingCandidate)) return true;
 
-            if (proceduralTerrainMotor != null && proceduralTerrainMotor.HasActiveMap)
-            {
-                // MovePosition can advance rb.position before Transform is synchronized. Use
-                // the same position as ApplyMove when several dash/knockback steps run together.
-                Vector3 proceduralCurrentPos = characterController == null && rb != null ? rb.position : transform.position;
-                Vector3 proceduralTargetPos = proceduralCurrentPos + moveVector;
-                if (proceduralTerrainMotor.CanMove(proceduralCurrentPos, proceduralTargetPos))
-                {
-                    ApplyMove(moveVector);
-                    return true;
-                }
-
-                Vector3 proceduralMoveX = new Vector3(moveVector.x, 0f, 0f);
-                Vector3 proceduralMoveZ = new Vector3(0f, 0f, moveVector.z);
-                if (Mathf.Abs(moveVector.x) >= Mathf.Abs(moveVector.z))
-                {
-                    if (proceduralMoveX.sqrMagnitude > 0f && proceduralTerrainMotor.CanMove(proceduralCurrentPos, proceduralCurrentPos + proceduralMoveX))
-                    {
-                        ApplyMove(proceduralMoveX);
-                        return true;
-                    }
-
-                    if (proceduralMoveZ.sqrMagnitude > 0f && proceduralTerrainMotor.CanMove(proceduralCurrentPos, proceduralCurrentPos + proceduralMoveZ))
-                    {
-                        ApplyMove(proceduralMoveZ);
-                        return true;
-                    }
-                }
-                else
-                {
-                    if (proceduralMoveZ.sqrMagnitude > 0f && proceduralTerrainMotor.CanMove(proceduralCurrentPos, proceduralCurrentPos + proceduralMoveZ))
-                    {
-                        ApplyMove(proceduralMoveZ);
-                        return true;
-                    }
-
-                    if (proceduralMoveX.sqrMagnitude > 0f && proceduralTerrainMotor.CanMove(proceduralCurrentPos, proceduralCurrentPos + proceduralMoveX))
-                    {
-                        ApplyMove(proceduralMoveX);
-                        return true;
-                    }
-                }
-
-                return false;
-            }
-
-            IPlayerWorldSurface biome = PlayerWorldBindings.ResolveSurface();
-            if (biome == null)
-            {
-                ApplyMove(moveVector);
-                return true;
-            }
-
-            Vector3 currentPos = characterController == null && rb != null ? rb.position : transform.position;
-            Vector3 targetPos = currentPos + moveVector;
-            if (CanMoveInBiome(biome, currentPos, targetPos))
-            {
-                ApplyMove(moveVector);
-                return true;
-            }
-
-            // ?媛곸꽑 ?대룞 遺덇? ????異뺣퀎 遺꾨━ ?대룞 ?쒕룄
             Vector3 moveX = new Vector3(moveVector.x, 0f, 0f);
             Vector3 moveZ = new Vector3(0f, 0f, moveVector.z);
-
-            if (Mathf.Abs(moveVector.x) >= Mathf.Abs(moveVector.z))
-            {
-                if (moveX.sqrMagnitude > 0f && CanMoveInBiome(biome, currentPos, currentPos + moveX))
-                {
-                    ApplyMove(moveX);
-                    return true;
-                }
-
-                if (moveZ.sqrMagnitude > 0f && CanMoveInBiome(biome, currentPos, currentPos + moveZ))
-                {
-                    ApplyMove(moveZ);
-                    return true;
-                }
-
-                return false;
-            }
-
-            if (moveZ.sqrMagnitude > 0f && CanMoveInBiome(biome, currentPos, currentPos + moveZ))
-            {
-                ApplyMove(moveZ);
-                return true;
-            }
-
-            if (moveX.sqrMagnitude > 0f && CanMoveInBiome(biome, currentPos, currentPos + moveX))
-            {
-                ApplyMove(moveX);
-                return true;
-            }
-
-            return false;
+            bool xFirst = Mathf.Abs(moveVector.x) >= Mathf.Abs(moveVector.z);
+            Vector3 first = xFirst ? moveX : moveZ;
+            Vector3 second = xFirst ? moveZ : moveX;
+            return (first.sqrMagnitude > 0f && TryHeightMoveCandidate(origin, first, terrain, surface, adjustWalkingCandidate))
+                || (second.sqrMagnitude > 0f && TryHeightMoveCandidate(origin, second, terrain, surface, adjustWalkingCandidate));
         }
+
+        private bool TryHeightMoveCandidate(Vector3 origin, Vector3 candidate,
+            ProceduralTerrainMotor terrain, IPlayerWorldSurface surface, bool adjustWalkingCandidate)
+        {
+            bool boosted = adjustWalkingCandidate && BeforeWalkingCandidate?.Invoke(candidate) == true;
+            Vector3 displacement = adjustWalkingCandidate ? candidate * (MoveSpeed * Time.fixedDeltaTime) : candidate;
+            if (!CanTakeHeightStep(origin, origin + displacement, terrain, surface))
+            {
+                if (!boosted) return false;
+                // If the bonus would cross a boundary, let the same ordinary step try its normal distance.
+                BeforeWalkingCandidate?.Invoke(Vector3.zero);
+                displacement = candidate * (MoveSpeed * Time.fixedDeltaTime);
+                if (!CanTakeHeightStep(origin, origin + displacement, terrain, surface)) return false;
+            }
+
+            ApplyMove(displacement);
+            return true;
+        }
+
+        private bool CanTakeHeightStep(Vector3 origin, Vector3 target, ProceduralTerrainMotor terrain, IPlayerWorldSurface surface)
+            => terrain != null ? terrain.CanMove(origin, target)
+                : surface == null || CanMoveInBiome(surface, origin, target);
 
         private bool CanMoveInBiome(IPlayerWorldSurface biome, Vector3 currentPosition, Vector3 targetPosition)
         {
@@ -654,6 +648,12 @@ namespace Necrocis
                 movedAny = true;
             }
 
+            if (movedAny)
+            {
+                forcedStepTime = Time.fixedTimeAsDouble;
+                WalkingContinuityVersion++;
+                if (isDashing) dashInterrupted = true;
+            }
             return movedAny;
         }
         // ApplyMove: 蹂寃??ы빆???고???媛앹껜??諛섏쁺?⑸땲??
@@ -682,7 +682,8 @@ namespace Necrocis
             if (IsDead || IsBossDisplaced
                 || (proceduralTerrainMotor != null && proceduralTerrainMotor.IsTraversing)) return false;
             IsBossDisplaced = true;
-            isDashing = false;
+            WalkingContinuityVersion++;
+            CancelOrdinaryDash();
             StopMotion();
             return true;
         }
@@ -690,6 +691,7 @@ namespace Necrocis
         public void SetBossDisplacementPosition(Vector3 position)
         {
             if (!IsBossDisplaced) return;
+            forcedStepTime = Time.fixedTimeAsDouble;
             transform.position = position;
             if (rb != null) rb.position = position;
         }
@@ -733,6 +735,9 @@ namespace Necrocis
         /// </summary>
         public void SpawnAt(Vector3 position)
         {
+            CancelOrdinaryDash();
+            forcedStepTime = Time.fixedTimeAsDouble;
+            WalkingContinuityVersion++;
             transform.position = position;
 
             if (rb != null)
@@ -787,6 +792,8 @@ namespace Necrocis
 
         private void ResetRuntimeAfterDeath()
         {
+            CancelOrdinaryDash();
+            EndBeamChannelPose(interrupted: true);
             MovementExecutions.CancelAll();
             IsBossDisplaced = false;
             deathHandled = false;
@@ -1048,6 +1055,8 @@ namespace Necrocis
         private IEnumerator DashCoroutine()
         {
             isDashing = true;
+            dashInterrupted = false;
+            dashStepPending = false;
             lastDashTime = Time.time;
             AudioManager.Instance?.PlaySFX("PlayerDash"); // [Sound] 대시
 
@@ -1060,7 +1069,31 @@ namespace Necrocis
 
             yield return new WaitForSeconds(dashDuration);
 
+            bool attemptedStep = dashStepPending;
+            ObserveDashStep();
+            bool completed = attemptedStep && !dashInterrupted && !IsControlBlocked()
+                && !MovementExecutions.BlocksOrdinaryInput;
+            ordinaryDash = null;
             isDashing = false;
+            dashVelocity = Vector3.zero;
+            if (completed) OrdinaryDashCompleted?.Invoke(Time.timeAsDouble);
+        }
+
+        private void ObserveDashStep()
+        {
+            if (!dashStepPending) return;
+            // Rigidbody.MovePosition is resolved by physics after FixedUpdate.
+            if (Vector3.Dot(MotorPosition - dashStepOrigin, dashVelocity.normalized) <= .00001f)
+                dashInterrupted = true;
+            dashStepPending = false;
+        }
+
+        private void CancelOrdinaryDash()
+        {
+            if (ordinaryDash != null) StopCoroutine(ordinaryDash);
+            ordinaryDash = null;
+            isDashing = false;
+            dashStepPending = false;
             dashVelocity = Vector3.zero;
         }
 
@@ -1110,6 +1143,8 @@ namespace Necrocis
 
         private void OnDisable()
         {
+            CancelOrdinaryDash();
+            EndBeamChannelPose(interrupted: true);
             MovementExecutions.CancelAll();
             if (playerStatsEventsBound && playerStats != null) playerStats.HealthChanged -= HandlePlayerHealthChanged;
             playerStatsEventsBound = false;
@@ -1120,6 +1155,7 @@ namespace Necrocis
 
         private void HandleSceneLoaded(UnityEngine.SceneManagement.Scene scene, UnityEngine.SceneManagement.LoadSceneMode mode)
         {
+            CancelOrdinaryDash();
             MovementExecutions.CancelAll();
             if (IsBossDisplaced) EndBossDisplacement();
             movementControlsReversedUntil = float.NegativeInfinity;
@@ -1128,8 +1164,6 @@ namespace Necrocis
             deathHandled = false;
             movement = Vector3.zero;
             isMoving = false;
-            isDashing = false;
-            dashVelocity = Vector3.zero;
 
             if (rb != null)
             {
@@ -1229,8 +1263,7 @@ namespace Necrocis
             MovementExecutions.CancelAll();
             deathHandled = true;
             StopMotion();
-            isDashing = false;
-            dashVelocity = Vector3.zero;
+            CancelOrdinaryDash();
             AudioManager.Instance?.PlayPlayerSfx(PlayerSoundId.Death);
             AudioManager.Instance?.StopBgm();
 

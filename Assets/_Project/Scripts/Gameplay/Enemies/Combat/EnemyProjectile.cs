@@ -33,6 +33,7 @@ namespace Necrocis
 
         public static IReadOnlyList<EnemyProjectile> ActiveEnemyProjectiles => ActiveProjectiles;
         public bool IsLaunched => launched && gameObject.activeSelf;
+        internal Vector3 FlightDirection => moveDirection;
 
         public static int ReturnProjectilesOwnedBy(EnemyController owner)
         {

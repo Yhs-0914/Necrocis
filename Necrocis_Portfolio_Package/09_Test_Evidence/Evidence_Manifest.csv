@@ -1,0 +1,61 @@
+﻿패키지 경로,프로젝트 기준 원본 경로,보존 범위,내용,크기(B),SHA-256
+09_Test_Evidence/DashRain/cases.csv,tmp/dash2/evidence/cases.csv,포함,13개 조건 전후 각각 13행의 요청·HP·거리,2502,ab36c1de10cbed362803a49be87b4004d650bcdb3f75213124e7a580d40b8e51
+09_Test_Evidence/DashRain/build-manifest.json,tmp/dash2/evidence/build-manifest.json,포함,소스 기준 및 컴파일·빌드 자료,613,9f15f502fcc408a235b37c41c4e135c019f3ad2a0f870dd6b96acadb8580bef3
+09_Test_Evidence/DashRain/dashrain-before-after.png,tmp/dash2/evidence/dashrain-before-after.png,포함,1.7 비교 도식,45914,daae11e2650ff8dd259ea5763e6a872d517ccb43d6e55c9cfb8945a7c4bd8f70
+09_Test_Evidence/Pooling/compare-40.csv,tmp/pool4/evidence/compare-40.csv,포함,40조건 전후 요청·성공·포화·피해,3178,3dbee7f9eef43473108d8e22e29a94d436375da594dcd0c345f25ea2b92dfe23
+09_Test_Evidence/Pooling/demand-cases.csv,tmp/pool4/evidence/demand/cases.csv,포함,96슬롯 시험의 40조건 수요,3791,0e17244c8af9b4ff6f717dfa05faee90e03937b3a9e6bb71af562083d9c1bc17
+09_Test_Evidence/Pooling/demand-seeds-cases.csv,tmp/pool4/evidence/demand-seeds/cases.csv,포함,12개 시드별 일반·고속 수요,2840,eb9e1b48cbc9a66a82528bad8132f29edb6e5814a98deb396a6fb64c7a407045
+09_Test_Evidence/Pooling/after-seeds-occupancy.csv,tmp/pool4/evidence/after-seeds/occupancy.csv,포함,최고 점유와 예약 근거,1988,6ca50edfc4d4251cbb8717f596cc77a1869d73a7f66cd13ec6cf69ce8331be70
+09_Test_Evidence/Pooling/lifetime-by-case.csv,tmp/pool4/evidence/lifetime-by-case.csv,포함,종류별 피크와 수명,10622,8f32ce6e40120a1daab2f5b1aaeb7891e5f0415b787d581d8f9ada45e9ec2b5f
+09_Test_Evidence/Pooling/frame-summary.csv,tmp/pool4/evidence/frame-summary.csv,포함,일반 CPU·GC·관리 힙,5314,a5e2ae56dbc7559caf37f6df927524e56f8174842f8f175ae19160676e39f8f9
+09_Test_Evidence/Pooling/after-occupancy.csv,tmp/pool4/evidence/after/occupancy.csv,포함,슬롯 생성·메모리 증가,2996,74035ac6fd843de34f4464f6eeb4848242e3c7fc021959ebe30353f630111e91
+09_Test_Evidence/Pooling/control-after-occupancy.csv,tmp/pool4/evidence/control-after/occupancy.csv,포함,동일 부하 대조군 점유,408,5bcd391b9e0808d196488e50eea11529695a1bc31fd1e89a2b32802d13caeed8
+09_Test_Evidence/Pooling/sessions.csv,tmp/pool4/evidence/boundary/sessions.csv,포함,세션 재시작 및 대여 안정성,174,a534ed9a70c455c238046235b528767e9be55e1be7f6bdf9376938d135cf4932
+09_Test_Evidence/Pooling/extended-cases.csv,tmp/pool4/evidence/extended/cases.csv,포함,"확장 9조건과 1,995발",1253,fa0472d6eda8e521c0d957d21f7a72d1cea1d28b863347e2e7b277772bd6fb68
+09_Test_Evidence/Pooling/requests-launches.png,tmp/pool4/evidence/requests-launches.png,포함,복합 조합 요청 및 성공 비교 그래프,30642,1baa35a0cda37b48452fd359ac18ecbe1f72a3a20cbca3862f1e596dbf82d937
+09_Test_Evidence/Pooling/before-cases.csv,Necrocis_Portfolio/06_ProjectilePool_Improvement/Evidence/before-cases.csv,포함,시연 수정 전 세 반복,577,af0256ed6b8a01c16b88a8352a933953af9854a0e7f8dcb15b0c918f38bd6f97
+09_Test_Evidence/Pooling/after-cases.csv,Necrocis_Portfolio/06_ProjectilePool_Improvement/Evidence/after-cases.csv,포함,시연 수정 후 세 반복,608,6d753e7763c0d1d638345d02af83b7a9ce6b2fd8ed728a5c1bd6bafab3c47e32
+09_Test_Evidence/GC/function-statistics.csv,tmp/pool5a/evidence/function-statistics.csv,포함,5-A 마커별 CPU·할당,68151,d3a63ad989aa901519a13e40f03ce44358f22762a9f83254f33f23bbf348a877
+09_Test_Evidence/GC/frame-statistics.csv,tmp/pool5a/evidence/frame-statistics.csv,포함,5-A 프레임별 통계 요약,5226,b49d4d764a9ddc17cec4113991e1c151025b76f9a9a52733e47abecd894078bd
+09_Test_Evidence/GC/combat-comparison.json,tmp/pool5b/evidence/combat-comparison.json,포함,5-B 249/250 이벤트 차이 원본 요약,817,a2e6758db49bed6b42cd998edc7ad7f52394b1dd9c3789a0ed1c440b040cfee1
+09_Test_Evidence/GC/profile-summary.csv,tmp/pool5b/evidence/profile-summary.csv,포함,5-B Cold·Steady 비교,4240,a79ed59425dde46a558a746cd2cd1605afccfaf120469dbbbdb67e229954a681
+09_Test_Evidence/GC/combat.csv,tmp/pool5c/evidence/combat.csv,포함,동일 코드 반복과 수정 전후 비교,6151,1c1f7825f8bd263d002e1938e3d7944a14591a7c0bb9fff5ab72297207ac1644
+09_Test_Evidence/GC/performance.csv,tmp/pool5c/evidence/performance.csv,포함,5-C CPU·메모리·일반 카운터,6152,34fc3c8f9c9f12722fe227aeafacc03bbe3a1a4d79d93b34a5addf83fc45b927
+09_Test_Evidence/GC/raw-statistics.csv,tmp/pool5c/evidence/raw-statistics.csv,포함,5-C RAW 기반 GC Alloc,42820,c3d5fdcf165585b10a7b5ce3fb44cff9a106b2a5e15e7f0d660f2bdc0a94de0c
+09_Test_Evidence/GC/raw-improvements.csv,tmp/pool5c/evidence/raw-improvements.csv,포함,5-C RAW의 동일 통계 감소율,1042,6456e7d97b40adcbd2230100905eba3b76cbcb880785235d7a884ecf4ccf31e3
+09_Test_Evidence/GC/improvements.csv,tmp/pool5c/evidence/improvements.csv,포함,5-C 일반 CPU·메모리 변화,2955,1adef1595df4edf8d6440ca1814106db8ae0747bcbb0af6f880376f28bb52b07
+09_Test_Evidence/GC/markers.csv,tmp/pool5c/evidence/markers.csv,포함,5-C 마커별 호출량·CPU·GC,97578,38c2597c76c5dc570fe391bad3d63b236cdfd42672ab6225195afc6eeb149157
+09_Test_Evidence/GC/trace-comparison.json,tmp/pool5c/evidence/trace-comparison.json,포함,피해 요청·HP 이벤트와 최초 논리 차이,19445,420f07937b75cb971498c6690157048a4915f6e32d0f430a8205b410a5bf0d81
+09_Test_Evidence/GC/trace-before-1-events.csv,tmp/pool5c/evidence/trace-before-1/events.csv,포함,수정 전 추적 1 이벤트,3591730,a00d69810cc9f35a1c4cd90e070b5552c1ae0c1415e7b3e4bf438206a6531aab
+09_Test_Evidence/GC/trace-after-1-events.csv,tmp/pool5c/evidence/trace-after-1/events.csv,포함,수정 후 추적 1 이벤트,3591730,89a4aa5adabc2d7e922d7f36095c48176e616f0690e67dd5635f82606fc26acb
+09_Test_Evidence/GC/checks.txt,tmp/pool5c/evidence/checks/checks.txt,포함,스냅샷 주요 검사,1911,7104542cf0cd982a00ab088c10683236519d590c289c28a9f1c6bb483d4839a6
+09_Test_Evidence/GC/retention.txt,tmp/pool5c/evidence/checks/retention.txt,포함,보유 상한·중복 반환 검사,73,bdfc69a65a0a9b5c557f4c43059234d866f99154da67d41d8f340992edac1dde
+09_Test_Evidence/GC/gc-cpu-comparison.png,tmp/pool5c/evidence/gc-cpu-comparison.png,포함,Main Thread GC·스냅샷·BehaviourUpdate 비교 그래프,45940,7e4cc5db7129fb845de373e5b09453455906968cadae03187adbd85d392f4c9b
+09_Test_Evidence/Build/release-source.json,tmp/pool5c/evidence/release-source.json,포함,Windows x64 최종 검증 빌드 소스 SHA 및 해시,359,bb8248195a0803277aad1a5935467e6daeb2ed9e658ebdd06e2a65cd1aa6d9be
+09_Test_Evidence/Build/release-probe-check.json,tmp/pool5c/evidence/release-probe-check.json,포함,정식 빌드 어셈블리 계측 표식 확인,614,0faab625203ce98e80736ecf06eedf229ca56a40bb199e2ef7d8c9374daabcbd
+09_Test_Evidence/Build/validation-manifest.json,tmp/pool5c/evidence/validation-manifest.json,포함,"최종 검증 매니페스트, 원본 참조 해시",8089,d0577cabf3044857e20825c81d55fb4b0d606e16fba0d43e1857569f2c8e3981
+09_Test_Evidence/Build/exits.txt,tmp/pool5c/evidence/exits.txt,포함,실행·빌드 결과 종료 코드,480,0420033ac039cc035be09930f0a43dc1badf1e2c9d9c7c535c33554f89214ec8
+09_Test_Evidence/Build/Game_Capture_Run_Summary.txt,Necrocis_Portfolio/09_Reports/Gameplay_Evidence/Game_Capture_Run_Summary.txt,포함,7단계 게임 화면 QA 결과 요약,2045,cc568f412e1d8dcfe3e07d2e78cc65ea8f78f06d60a532ba4b2b10f65bfc94af
+,tmp/dash2/evidence/before-cases.log,원본 경로,DashRain 수정 전 Unity 로그,427947,
+,tmp/dash2/evidence/after-cases.log,원본 경로,DashRain 수정 후 Unity 로그,443544,
+,Necrocis_Portfolio/05_DashRain_Improvement/DashRain_Pause_Before.mp4,원본 경로,DashRain 정지 전 시연,1040707,
+,Necrocis_Portfolio/05_DashRain_Improvement/DashRain_Pause_After.mp4,원본 경로,DashRain 정지 개선 시연,1221653,
+,tmp/pool4/evidence/boundary.log,원본 경로,풀 상한과 재진입 검사 로그,92087,
+,tmp/pool3-run/player-final/ProjectileTrial.exe,원본 경로,고정 풀 QA 플레이어,667648,
+,tmp/pool4/player-after/ProjectileTrial.exe,원본 경로,개선 풀 QA 플레이어,667648,
+,tmp/pool5a/evidence/detail/combined-12-1.raw,원본 경로,5-A 상세 Profiler RAW,55363315,
+,tmp/pool5b/evidence/before-matched/steady-before-matched.raw,원본 경로,5-B 수정 전 RAW,26353396,
+,tmp/pool5b/evidence/after-matched/steady-after-matched.raw,원본 경로,5-B 수정 후 RAW,25040738,
+,tmp/pool5c/evidence/detail-before/steady-before-combined-12-1.raw,원본 경로,5-C C 밀집 고속 수정 전 RAW,53817269,
+,tmp/pool5c/evidence/detail-after/steady-after-combined-12-1.raw,원본 경로,5-C C 밀집 고속 수정 후 RAW,50807123,
+,tmp/pool5c/evidence/detail-after/cold-after-combined-12-1.raw,원본 경로,5-C Cold C RAW,13994732,
+,tmp/pool5c/evidence/detail-after/cold-after-combined-6-1.raw,원본 경로,5-C Cold D RAW,15436051,
+,tmp/pool5c/evidence/trace-before-2/events.csv,원본 경로,추적 수정 전 반복 2,3591730,
+,tmp/pool5c/evidence/trace-after-2/events.csv,원본 경로,추적 수정 후 반복 2,3591730,
+,tmp/pool5c/evidence/detail-hierarchy.csv,원본 경로,Profiler 전체 계층 출력,40916405,
+,tmp/pool5c/release/Necrocis.exe,원본 경로,Windows x64 릴리스,667648,
+,tmp/pool5c/evidence/release.log,원본 경로,Windows x64 릴리스 빌드 로그,703012,
+,tmp/pool5c/evidence/CampaignBalanceChecks.log,원본 경로,캠페인 433개 검사,29657,
+,tmp/pool5c/evidence/ItemBalanceReviewChecks.log,원본 경로,아이템 230개 검사,67380,
+,tmp/pool5c/evidence/MeetingBalanceChecks.log,원본 경로,밸런스 145개 검사,60609,
+,tmp/pool5c/evidence/FinalBossDashRainChecks.log,원본 경로,DashRain 13개 검사,499782,

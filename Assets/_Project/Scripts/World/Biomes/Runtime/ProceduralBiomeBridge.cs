@@ -29,6 +29,7 @@ namespace Necrocis
 
         private MapGenerator mapGenerator;
         private readonly List<EnemySpawnRuleConfig> normalEnemyRules = new List<EnemySpawnRuleConfig>();
+        private IEnemyRuleCatalog enemyRuleCatalog;
         private MidBossArenaController bossArena;
         private static readonly System.Func<GameObject> CreateSpawnerNode = CreateInactiveSpawnerNode;
         protected override bool CreatesChunkTilemaps => false;
@@ -44,11 +45,12 @@ namespace Necrocis
         public void Configure(BiomeConfig biomeConfig)
         {
             config = biomeConfig;
+            enemyRuleCatalog = null;
         }
 
         public BiomeConfig GetBiomeConfig() => config;
         public IEnemyRuleCatalog GetEnemyRuleCatalog()
-            => new BiomeEnemyRuleCatalog(config != null ? config.GetEnemySpawnRules() : null);
+            => enemyRuleCatalog ?? new BiomeEnemyRuleCatalog(config != null ? config.GetEnemySpawnRules() : null);
 
         protected override void Awake()
         {
@@ -61,6 +63,7 @@ namespace Necrocis
             }
 
             biomeType = config.biomeType;
+            mapGenerator.FloorBiome = biomeType;
             mapWidth = mapGenerator.MapWidth;
             mapHeight = mapGenerator.MapHeight;
             chunkSize = proceduralChunkSize;
@@ -161,8 +164,14 @@ namespace Necrocis
                         break;
                     }
                 }
-                if (existingCycle == null) gameObject.AddComponent<StomachAcidCycle>();
+                if (existingCycle == null) existingCycle = gameObject.AddComponent<StomachAcidCycle>();
+                existingCycle.SetBossArena(bossArena);
             }
+            var merchantSpawner = WorldMerchantSpawner.Ensure(this);
+            merchantSpawner?.SpawnNow();
+            WorldRecoveryPlacement.SpawnForBiome(this, mapGenerator, merchantSpawner);
+            if (config.spawnWorldItems && biomeType != BiomeType.None)
+                gameObject.AddComponent<GoldenVessel>().Initialize(this, mapGenerator, merchantSpawner);
             context.MarkEncounterPrepared();
         }
 
@@ -178,6 +187,7 @@ namespace Necrocis
                     : 10);
 
             IReadOnlyList<EnemySpawnRuleConfig> rules = config.GetEnemySpawnRules();
+            enemyRuleCatalog = new BiomeEnemyRuleCatalog(rules);
             for (int i = 0; i < rules.Count; i++)
             {
                 EnemySpawnRuleConfig rule = rules[i];

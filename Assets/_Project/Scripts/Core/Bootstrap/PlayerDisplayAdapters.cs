@@ -53,6 +53,8 @@ namespace Necrocis
             public SkillDisplay(PlayerClassSkillController skills){this.skills=skills;}
             public UnityEngine.Object Owner=>skills;
             private static PlayerClassSkillController.SkillSlot Slot(int value)=>value==1?PlayerClassSkillController.SkillSlot.Skill1:PlayerClassSkillController.SkillSlot.Skill2;
+            public bool IsValveAccelerating => skills.IsValveAccelerating;
+            public bool CanReturnToMuscle => skills.CanReturnToMuscle;
             public float GetRemainingCooldown(int slot)=>skills.GetRemainingCooldown(Slot(slot));
             public CooldownSnapshot GetCooldownSnapshot(int slot)=>skills.GetCooldownSnapshot(Slot(slot));
             public event Action<int,float> CooldownStarted
@@ -76,7 +78,6 @@ namespace Necrocis
             public int MaxItemSlots=>items.MaxItemSlots;
             public bool IsRestoringSavedItems=>items.IsRestoringSavedItems;
             public IReadOnlyList<IInventoryItemView> AcquiredItems=>items.AcquiredItems;
-            public bool RemoveItem(string id)=>items.RemoveItem(id);
             private void Add(Action<IInventoryItemView> callback,bool acquire)
             {
                 var map=acquire?added:removed;Action<PlayerItemManager,PlayerItemManager.AcquiredPlayerItem> bridge=(_,item)=>callback(item);
