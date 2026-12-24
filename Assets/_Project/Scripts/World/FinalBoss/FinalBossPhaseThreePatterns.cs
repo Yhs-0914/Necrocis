@@ -27,7 +27,7 @@ namespace Necrocis
         private LineRenderer playerDangerBadge;
         private PlayerController grabbedPlayer;
         private Vector3 grabSafePosition;
-        private string patternLabel = "CORE EXPOSED", patternHint = "ATTACK THE MOVING CORE";
+        private string patternLabel = "CORE EXPOSED", patternHint = "움직이는 코어를 공격하세요";
         private static readonly Color WarningColor = new Color(1f, .12f, .24f, .48f);
         private static readonly Color ImpactColor = new Color(.35f, .9f, 1f, .6f);
         public MobilePattern CurrentMobilePattern { get; private set; }
@@ -68,7 +68,7 @@ namespace Necrocis
                 while (IsActive && FinalBossHomingProjectile.ActiveCount > 0) yield return null;
                 attacking = false;
                 CurrentMobilePattern = MobilePattern.None;
-                Announce("CORE EXPOSED", "ATTACK NOW / KEEP YOUR DISTANCE");
+                Announce("CORE EXPOSED", "거리를 유지하며 공격하세요");
                 yield return new WaitForSeconds(collapseStarted ? 1.1f : patternRecovery);
             }
         }
@@ -80,7 +80,7 @@ namespace Necrocis
         }
 
         private string TimerHint() => collapseStarted
-            ? $"{(TimeRemaining > 0f ? Mathf.CeilToInt(TimeRemaining) + "s" : "OVERTIME")}  /  {patternHint}"
+            ? $"{(TimeRemaining > 0f ? Mathf.CeilToInt(TimeRemaining) + "초" : "시간 초과")}  /  {patternHint}"
             : patternHint;
 
         private WaitForSeconds Windup(float seconds)
@@ -249,7 +249,7 @@ namespace Necrocis
 
         private IEnumerator DashRain()
         {
-            Announce("NEURAL RUSH", "LEAVE THE DASH LANE / WATCH THE SKY");
+            Announce("NEURAL RUSH", "돌진 경로 이탈 · 낙하 주의");
             var lane = new DashLane(Position, DirectionToPlayer(), 12f, 3.2f);
             const float windup = 1.15f, dashDuration = .55f;
             var warning = Lane(lane.Origin, lane.Direction, lane.MaxLength, lane.FullWidth, windup);
@@ -310,7 +310,7 @@ namespace Necrocis
 
         private IEnumerator GrabThrow()
         {
-            Announce("SYNAPTIC GRASP", "STEP OUT OF THE NARROW CLAW LANE");
+            Announce("SYNAPTIC GRASP", "촉수 경로에서 벗어나세요");
             Vector3 origin = Position, direction = DirectionToPlayer();
             var warning = Lane(origin, direction, 9f, 2.4f, 1.3f);
             FinalBossTentacleVisual claw = FinalBossTentacleVisual.Create(EffectRoot);
@@ -333,7 +333,7 @@ namespace Necrocis
             }
             if (grabbedPlayer != null)
             {
-                Announce("CAUGHT", "THE CLAW IS THROWING YOU BACK");
+                Announce("CAUGHT", "뒤로 밀려납니다");
                 PlayMeleeAnimation(.95f);
                 Vector3 start = grabSafePosition;
                 for (float t = 0f; t < .3f && grabbedPlayer != null && !grabbedPlayer.IsDead; t += Time.deltaTime)
@@ -397,10 +397,10 @@ namespace Necrocis
 
         private IEnumerator TentacleCombo()
         {
-            Announce("TENTACLE I / PIERCE", "SIDESTEP THE STRAIGHT THRUST");
+            Announce("TENTACLE I / PIERCE", "옆으로 피하세요");
             yield return Thrust(DirectionToPlayer(), 11f, 2.4f, .95f);
             yield return new WaitForSeconds(.35f);
-            Announce("TENTACLE II / SPLIT", "MOVE INTO THE GAPS BETWEEN THE CLAWS");
+            Announce("TENTACLE II / SPLIT", "촉수 사이로 이동하세요");
             Vector3 direction = DirectionToPlayer(), origin = Position;
             var warnings = new List<FinalBossTelegraph>();
             var directions = new List<Vector3>();
@@ -422,7 +422,7 @@ namespace Necrocis
             foreach (var warning in warnings) warning.Dismiss();
             for (int i = 0; i < directions.Count; i++) StartCoroutine(AnimateThrust(origin, directions[i], 9f, 1.6f, limbs[i]));
             yield return new WaitForSeconds(.75f);
-            Announce("TENTACLE III / REAP", "GET OUTSIDE THE CIRCULAR SWEEP");
+            Announce("TENTACLE III / REAP", "원 밖으로 피하세요");
             origin = Position;
             var circle = Circle(origin, 7.5f, 1.2f);
             FinalBossTentacleVisual sweep = FinalBossTentacleVisual.Create(EffectRoot);
@@ -485,7 +485,7 @@ namespace Necrocis
 
         private IEnumerator HomingSwarm()
         {
-            Announce("SYNAPTIC SWARM", "A LARGE SWARM IS FORMING / KEEP MOVING");
+            Announce("SYNAPTIC SWARM", "계속 움직여 군집을 피하세요");
             var warning = Circle(Position, 4f, 1.15f);
             var ports = new FinalBossNeuralVfx[6];
             for (int i = 0; i < ports.Length; i++)
@@ -513,7 +513,7 @@ namespace Necrocis
 
         private IEnumerator Reflection()
         {
-            Announce("REFLECTION INCOMING", "STOP FIRING WHEN THE CYAN SHIELD CLOSES");
+            Announce("REFLECTION INCOMING", "청록 보호막이 닫히면 사격 중지");
             var warning = Circle(Position, 4f, 1.2f);
             yield return Windup(1.2f);
             warning.Dismiss();
@@ -521,7 +521,7 @@ namespace Necrocis
                 FinalBossNeuralVfx.Shape.Shield, 4.65f, new Color(.22f, .78f, 1f, .85f));
             Owner?.SetMobileReflection(true);
             reflectingAppearance = true;
-            Announce("REFLECTION ACTIVE", "HOLD FIRE / THE CORE IS REFLECTING DAMAGE");
+            Announce("REFLECTION ACTIVE", "공격 중지 · 피해가 돌아옵니다");
             yield return new WaitForSeconds(3f);
             Owner?.SetMobileReflection(false);
             reflectingAppearance = false;
@@ -530,7 +530,7 @@ namespace Necrocis
 
         private IEnumerator CellBombs()
         {
-            Announce("CELLULAR APOCALYPSE", "WATCH THE MARKED LANDING ZONES");
+            Announce("CELLULAR APOCALYPSE", "낙하 표시 밖으로 피하세요");
             for (int wave = 0; wave < 4; wave++)
             {
                 Vector3 target = PlayerPosition;
@@ -694,7 +694,7 @@ namespace Necrocis
                 neuralBoundary = FinalBossNeuralVfx.Create(boundaryVisual.transform, Vector3.zero,
                     FinalBossNeuralVfx.Shape.Boundary, 1f, ImpactColor);
                 boundaryVisual.enabled = false;
-                Announce("TERMINAL COLLAPSE", "THE ARENA IS SHRINKING / FINISH THE CORE");
+                Announce("TERMINAL COLLAPSE", "전장 축소 · 코어를 파괴하세요");
             }
             if (!collapseStarted) return;
             collapseElapsed += Time.deltaTime;

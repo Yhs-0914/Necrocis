@@ -47,11 +47,34 @@ namespace Necrocis
             if (boxCollider != null) boxCollider.enabled = false;
         }
 
+        private float deathElapsed, deathDuration, deathOpacity;
+        private bool fadeOnly;
+
+        internal void TickDeathFade(float deltaTime)
+        {
+            deathElapsed += deltaTime;
+            float t = Mathf.Clamp01(deathElapsed / deathDuration);
+            if (spriteRenderer != null)
+            {
+                Color color = spriteRenderer.color;
+                float fade = Mathf.InverseLerp(fadeOnly ? .1f : .62f, 1f, t);
+                color.a = deathOpacity * Mathf.SmoothStep(1f, 0f, fade);
+                spriteRenderer.color = color;
+            }
+            if (fadeOnly && t >= 1f) deathAnimPlaying = false;
+        }
+
         public void PlayDeathAnimation(System.Action onComplete)
         {
             Sprite[] deathFrames = ResolvePatternDeathFrames(config != null ? config.deathSprites : null);
-            if (deathFrames == null || deathFrames.Length == 0)
+            deathElapsed = 0f;
+            deathOpacity = spriteRenderer != null ? spriteRenderer.color.a : 1f;
+            fadeOnly = deathFrames == null || deathFrames.Length == 0;
+            deathDuration = fadeOnly ? .18f : Mathf.Max(.01f, deathFrames.Length * config.deathAnimationSpeed);
+            if (fadeOnly)
             {
+                if (animatedSprite != null) animatedSprite.Stop();
+                deathAnimPlaying = spriteRenderer != null && spriteRenderer.sprite != null;
                 onComplete?.Invoke();
                 return;
             }

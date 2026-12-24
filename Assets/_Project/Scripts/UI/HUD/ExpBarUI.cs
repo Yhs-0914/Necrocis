@@ -44,7 +44,7 @@ namespace Necrocis
         private static readonly Vector2 LevelTextSize = new Vector2(150f, 88f);
         private static readonly Vector2 ExpTextPosition = new Vector2(53f, 2f);
         private static readonly Vector2 ExpTextSize = new Vector2(360f, 88f);
-        private const int HudFontSize = 24;
+        private const int HudFontSize = 28;
         private static readonly Color HudTextColor = new Color(1f, 0.92f, 0.95f, 1f);
         private static readonly Color HudTextOutlineColor = new Color(0.12f, 0.015f, 0.07f, 0.95f);
         private static readonly Vector2 HudTextOutlineDistance = new Vector2(1.5f, -1.5f);

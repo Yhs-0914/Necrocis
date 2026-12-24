@@ -63,6 +63,7 @@ namespace Necrocis
             }
 
             biomeType = config.biomeType;
+            mapGenerator.FloorBiome = biomeType;
             mapWidth = mapGenerator.MapWidth;
             mapHeight = mapGenerator.MapHeight;
             chunkSize = proceduralChunkSize;

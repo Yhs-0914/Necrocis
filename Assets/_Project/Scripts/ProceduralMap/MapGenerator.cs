@@ -120,6 +120,8 @@ namespace ProceduralMap
         private OccupancyGrid thirdFloorOccupancyGrid;
         private readonly List<UnityEngine.Tilemaps.Tile> runtimeTiles = new List<UnityEngine.Tilemaps.Tile>();
         private UnityEngine.Tilemaps.Tile baseRuntimeTile;
+        internal Necrocis.BiomeType FloorBiome { get; set; }
+        private BiomeFloorDetail floorDetail;
         private readonly Dictionary<Vector2Int, UnityEngine.Tilemaps.Tile> authoredTiles = new Dictionary<Vector2Int, UnityEngine.Tilemaps.Tile>();
         private readonly List<Sprite> authoredSprites = new List<Sprite>();
         private readonly UnityEngine.Tilemaps.Tile[] grassRuntimeTiles = new UnityEngine.Tilemaps.Tile[9];
@@ -704,6 +706,11 @@ namespace ProceduralMap
             if (generateRoads) GenerateRoads(new System.Random(unchecked(randomSeed ^ 0x2A6F91C3)));
             ConfigureTilemapOrder();
             CreateRuntimeTiles();
+            if (FloorBiome != Necrocis.BiomeType.None && Application.isPlaying)
+            {
+                SetSortingOrder(baseTilemap, -1);
+                floorDetail = new BiomeFloorDetail(baseTilemap, randomSeed, FloorBiome);
+            }
 
             GenerateSecondFloorShapes(new System.Random(unchecked(randomSeed * 397 ^ 0x51ED270B)));
             if (generateThirdFloor)
@@ -1316,6 +1323,7 @@ namespace ProceduralMap
                 }
             }
 
+            floorDetail?.Paint(gridData, startX, startY, endX, endY, bottomEmptyRows);
             LoadChunkObstacles(coordinate);
             RenderAcidFloodChunk(coordinate);
             activeChunks.Add(coordinate);
@@ -1327,6 +1335,7 @@ namespace ProceduralMap
             int startY = coordinate.y * chunkSize;
             int endX = Mathf.Min(startX + chunkSize, mapWidth);
             int endY = Mathf.Min(startY + chunkSize, mapHeight);
+            floorDetail?.Clear(startX, startY, endX, endY);
             for (int y = startY; y < endY; y++)
             for (int x = startX; x < endX; x++)
             {
@@ -1385,6 +1394,7 @@ namespace ProceduralMap
             EnsureObstacleRoot();
             if (!objectPool) objectPool = ObjectPoolManager.GetOrCreate();
             var instances = new List<GameObject>(plan.Count);
+            var camera = useXZWorld ? Necrocis.DontStarveCamera.GetActiveCamera() : null;
             for (int i = 0; i < plan.Count; i++)
             {
                 ObstacleSpawnData spawn = plan[i];
@@ -1393,6 +1403,8 @@ namespace ProceduralMap
                     : spawn.Position;
                 GameObject instance = objectPool.Get(spawn.Prefab, spawnPosition, Quaternion.identity, obstacleRoot);
                 instance.name = spawn.Name;
+                if (camera != null && instance.TryGetComponent<SpriteRenderer>(out var sprite))
+                    FaceMapSprite(sprite, camera.transform.rotation);
                 if (spawn.FlipX)
                 {
                     Vector3 scale = instance.transform.localScale;
@@ -1402,6 +1414,35 @@ namespace ProceduralMap
                 instances.Add(instance);
             }
             chunkObstacleInstances[coordinate] = instances;
+        }
+
+        private static void FaceMapSprite(SpriteRenderer source, Quaternion facing)
+        {
+            if (!source.TryGetComponent<Collider2D>(out _))
+            {
+                // Lava pops animate their world position and swap the root sprite.
+                source.transform.rotation = facing;
+                return;
+            }
+
+            // Keep the original collision plane intact. Reuse the visual on chunk reload.
+            Transform art = source.transform.Find("CameraFacingArt");
+            if (art == null)
+            {
+                art = new GameObject("CameraFacingArt").transform;
+                art.SetParent(source.transform, false);
+                art.gameObject.layer = source.gameObject.layer;
+                var display = art.gameObject.AddComponent<SpriteRenderer>();
+                display.sprite = source.sprite;
+                display.sharedMaterial = source.sharedMaterial;
+                display.color = source.color;
+                display.flipX = source.flipX;
+                display.flipY = source.flipY;
+                display.sortingLayerID = source.sortingLayerID;
+                display.sortingOrder = source.sortingOrder;
+                source.enabled = false;
+            }
+            art.rotation = facing;
         }
 
         private void EnsureObstacleRoot()
@@ -1550,6 +1591,8 @@ namespace ProceduralMap
 
         private void ReleaseRuntimeTiles()
         {
+            floorDetail?.Dispose();
+            floorDetail = null;
             authoredTiles.Clear();
             foreach (Sprite sprite in authoredSprites)
             {

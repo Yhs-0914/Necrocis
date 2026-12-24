@@ -27,6 +27,7 @@ namespace Necrocis
         private static readonly Color WarmCell = new Color(1f, 0.5f, 0.18f, 0.85f);
         private static readonly Color NecroticPurple = new Color(0.38f, 0.035f, 0.28f, 0.86f);
         private static readonly Color BoneWhite = new Color(1f, 0.93f, 0.72f, 0.95f);
+        internal static readonly Color GuardTint = new Color(.42f, .91f, 1f);
 
         public static void PlayEnemySpawn(EnemyController enemy)
         {
@@ -54,7 +55,9 @@ namespace Necrocis
                 0f);
         }
 
-        public static void PlayEnemyHit(EnemyController enemy, float damage, bool lethal)
+        private static float shakeWindowEnd, strongestHit;
+
+        public static void PlayEnemyHit(EnemyController enemy, float damage, bool lethal, float weight = 0f)
         {
             if (enemy == null || !TryGetVisualContext(enemy.transform, out Vector3 center, out float targetScale))
             {
@@ -66,7 +69,9 @@ namespace Necrocis
             {
                 flash = enemy.gameObject.AddComponent<CombatHitFlash>();
             }
-            flash.Flash(lethal ? BoneWhite : new Color(1f, 0.72f, 0.62f, 1f), lethal ? 0.1f : 0.065f);
+            bool heavy = weight >= .75f;
+            flash.Flash(lethal || heavy ? BoneWhite : new Color(1f, .56f, .48f),
+                lethal ? .16f : Mathf.Lerp(.085f, .145f, weight));
 
             if (!IsNearView(center))
             {
@@ -82,20 +87,32 @@ namespace Necrocis
             }
 
             float damageScale = Mathf.Clamp(0.82f + Mathf.Log10(1f + Mathf.Max(0f, damage)) * 0.24f, 0.82f, 1.45f);
-            float scale = targetScale * damageScale * (lethal ? 1.3f : 0.78f);
+            float scale = targetScale * damageScale * (lethal ? 1.3f : Mathf.Lerp(.68f, 1.04f, weight));
             SpawnImpact(
                 center,
                 direction,
                 scale,
                 lethal ? BloodRed : new Color(1f, 0.12f, 0.18f, 0.86f),
-                lethal ? NecroticPurple : WarmCell,
-                lethal ? 18 : 8,
-                lethal ? 7 : 3,
-                lethal ? 0.46f : 0.25f,
-                lethal,
-                0.78f);
+                lethal ? NecroticPurple : heavy ? BoneWhite : WarmCell,
+                lethal ? 18 : heavy ? 11 : 6,
+                lethal ? 7 : heavy ? 3 : 1,
+                lethal ? .46f : heavy ? .28f : .19f,
+                lethal || heavy,
+                .78f);
 
-            AddCameraShake(lethal ? 0.16f : 0.045f, lethal ? 0.22f : 0.09f);
+            // The camera adds impulses. A volley should only contribute its strongest hit.
+            float now = Time.unscaledTime;
+            if (now >= shakeWindowEnd || now < shakeWindowEnd - .075f)
+            {
+                shakeWindowEnd = now + .075f;
+                strongestHit = 0f;
+            }
+            float strength = lethal ? .15f : Mathf.Lerp(.022f, .098f, weight);
+            if (strength > strongestHit)
+            {
+                AddCameraShake(strength - strongestHit, lethal ? .19f : heavy ? .125f : .075f);
+                strongestHit = strength;
+            }
         }
 
         public static void PlayPlayerHit(Transform player, Vector3 sourcePosition, float damage, bool lethal)
@@ -129,6 +146,30 @@ namespace Necrocis
             AddCameraShake(lethal ? 0.25f : Mathf.Lerp(0.09f, 0.15f, damageWeight), lethal ? 0.32f : 0.18f);
         }
 
+        public static void PlaySkillCast(Transform player, PlayerClassType job, Vector3 facing, bool second)
+        {
+            if (!TryGetPlayerPresentationContext(player, out _, out var center, out var scale)) return;
+            GetJobColors(job switch
+            {
+                PlayerClassType.Mage => JobType.Mage,
+                PlayerClassType.Archer => JobType.Archer,
+                _ => JobType.Warrior
+            }, out var primary, out var accent);
+
+            bool mage = job == PlayerClassType.Mage;
+            bool archer = job == PlayerClassType.Archer;
+            Vector3 origin = center + facing * (mage ? 0f : .34f * scale);
+            // Cosmetic particles must not advance the random sequence used by skill targeting.
+            var state = UnityEngine.Random.state;
+            try
+            {
+                SpawnImpact(origin, facing, scale * (second ? 1.05f : .74f),
+                    primary, accent, second ? 12 : 7, mage ? 3 : 0,
+                    second ? .32f : .21f, mage || second, mage ? 0f : archer ? .96f : .56f);
+            }
+            finally { UnityEngine.Random.state = state; }
+        }
+
         public static void PlayMeleeSwing(Vector3 origin, Vector3 direction, float radius)
         {
             GameObject arcObject = RuntimePool.Acquire(MeleeArcPoolName, CreateMeleeArcFunc);
@@ -160,28 +201,31 @@ namespace Necrocis
             SpawnImpact(
                 origin,
                 direction,
-                0.48f,
+                0.36f,
                 BoneWhite,
                 WarmCell,
                 7,
                 2,
-                0.19f,
-                true,
+                0.13f,
+                false,
                 0.94f);
         }
 
-        public static void PlayProjectileImpact(Vector3 position, Vector3 direction)
+        public static void PlayProjectileImpact(Vector3 position, Vector3 direction, DamageResult result)
         {
+            if (!result.HitAccepted) return;
+            bool guarded = result.HpBlock != DamageBlockReason.None;
+            bool damaging = result.HpApplied > 0f;
             SpawnImpact(
                 position,
-                direction,
-                0.38f,
-                BoneWhite,
-                new Color(1f, 0.18f, 0.2f, 0.82f),
+                guarded ? -direction : direction,
+                guarded ? .64f : damaging ? .48f : .24f,
+                guarded ? GuardTint : BoneWhite,
+                guarded ? GuardTint : damaging ? BloodRed : BoneWhite,
                 5,
                 1,
-                0.17f,
-                false,
+                guarded ? .21f : .15f,
+                guarded,
                 0.9f);
         }
 

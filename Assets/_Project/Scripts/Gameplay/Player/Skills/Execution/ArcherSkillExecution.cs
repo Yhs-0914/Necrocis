@@ -171,7 +171,18 @@ namespace Necrocis
 
             EnsureProjectilePhysics(projectileObject);
             projectileObject.transform.position = spawnPosition;
-            projectileObject.transform.rotation = GetArcherSkill2ProjectileRotation(direction, archerSkill2.projectilePrefab != null);
+            if (archerSkill2.autoRollToCamera && archerSkill2.projectilePrefab != null &&
+                archerSkill2.prefabSurfaceNormalAxis == ProjectileDirectionReferenceAxis.Forward &&
+                archerSkill2.prefabDirectionAxis != ProjectileDirectionReferenceAxis.Forward &&
+                archerSkill2.prefabRotationOffsetEuler == Vector3.zero &&
+                projectileObject.TryGetComponent<SpriteRenderer>(out _))
+            {
+                OrientSkillEffectToward(projectileObject, direction, GetDirectionReferenceAxis(archerSkill2.prefabDirectionAxis));
+            }
+            else
+            {
+                projectileObject.transform.rotation = GetArcherSkill2ProjectileRotation(direction, archerSkill2.projectilePrefab != null);
+            }
 
             if (archerSkill2.projectilePrefab != null)
             {

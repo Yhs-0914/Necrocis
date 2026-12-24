@@ -85,11 +85,35 @@ namespace Necrocis
         }
 
 
+        private bool steeringAroundPlayer;
+
         public void SetChaseDestination()
         {
             if (playerTransform == null) return;
+            steeringAroundPlayer = false;
             Vector3 chase = playerTransform.position;
-            chase.y = GetCurrentPosition().y;
+            Vector3 current = GetCurrentPosition();
+            chase.y = current.y;
+            if (!IsBossEncounter && !IsElite && !IsCharger && !config.isRanged)
+            {
+                // Stable per-spawn lanes avoid steering jitter and leave the combat RNG untouched.
+                int lane = (int)(unchecked((uint)GetInstanceID() + SpawnGeneration) % 3u) - 1;
+                Vector3 approach = chase - current;
+                float distance = approach.magnitude;
+                float directRange = Mathf.Max(2f, config.attackRange + .75f);
+                float offset = Mathf.Clamp((distance - directRange) * .42f, 0f, 2.2f);
+                if (lane != 0 && offset > 0f)
+                {
+                    Vector3 flank = chase + Vector3.Cross(Vector3.up, approach / distance) * (offset * lane);
+                    var world = WorldQueries;
+                    if (world == null || !world.HasTerrain ||
+                        (world.IsValidCell(world.WorldToCell(flank)) && world.IsWalkableCell(world.WorldToCell(flank))))
+                    {
+                        chase = flank;
+                        steeringAroundPlayer = true;
+                    }
+                }
+            }
             SetDestination(chase);
         }
 
@@ -143,6 +167,13 @@ namespace Necrocis
             }
 
             bool moved = TryMove(currentPosition, step);
+            if (!moved && steeringAroundPlayer && currentState == EnemyChaseState.Instance && playerTransform != null)
+            {
+                Vector3 direct = playerTransform.position - currentPosition;
+                direct.y = 0f;
+                step = Vector3.ClampMagnitude(direct, step.magnitude);
+                moved = TryMove(currentPosition, step);
+            }
             if (!moved)
             {
                 hasDestination = false;

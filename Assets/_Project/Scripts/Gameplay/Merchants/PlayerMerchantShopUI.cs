@@ -12,15 +12,17 @@ namespace Necrocis
         private static readonly Color Gold = new Color(1, .84f, .48f);
         private static readonly Color Ink = new Color(.94f, .85f, .80f);
         private static readonly Color Muted = new Color(.72f, .60f, .61f);
-        private static readonly Color PanelTrim = new Color(.15f, .065f, .10f);
-        private static readonly Color CardTint = new Color(.14f, .06f, .09f, .84f);
+        private Sprite actionSprite;
         private PlayerController player;
         private PlayerItemManager inventory;
         private WorldMerchantNpc nearby, merchant;
         private MerchantShopSaveData stock;
         private GameObject canvasObject, overlay;
         private RectTransform prompt;
-        private Text balance, status;
+        private Text balance, status, recoveryDetail;
+        private float displayedRecovery = -1f;
+        private long recoveryBalance = -1;
+        private readonly Text[] shortfalls = new Text[3];
         private Button recovery;
         private readonly Button[] buyButtons = new Button[3];
         private readonly Text[] buyLabels = new Text[3];
@@ -200,14 +202,30 @@ namespace Necrocis
                 balance.text = amount.ToString("N0", CultureInfo.InvariantCulture);
             }
             for (int i = 0; i < buyButtons.Length; i++)
-                buyButtons[i].interactable = offerPrices[i] >= 0 && amount >= offerPrices[i];
+            {
+                int price = offerPrices[i];
+                buyButtons[i].interactable = price >= 0 && amount >= price;
+                bool shortfall = price >= 0 && amount < price;
+                shortfalls[i].gameObject.SetActive(shortfall);
+                if (shortfall) shortfalls[i].text = $"{price - amount:N0} 부족";
+                buyLabels[i].color = price < 0 ? Muted : Gold;
+                buyLabels[i].rectTransform.anchoredPosition = shortfall ? new Vector2(-57f, 0f) : Vector2.zero;
+                buyLabels[i].rectTransform.sizeDelta = new Vector2(shortfall ? 112f : 220f, 42f);
+            }
             RefreshRecoveryAvailability(amount);
         }
 
         private void RefreshRecoveryAvailability(long amount)
         {
-            recovery.interactable = !player.IsDead && player.CurrentHealth < player.MaxHealth - .0001f
-                && amount >= CurrencyEconomy.RecoveryPrice;
+            float heal = Mathf.Clamp(player.MaxHealth - player.CurrentHealth, 0f, CurrencyEconomy.RecoveryHealth);
+            int price = CurrencyEconomy.RecoveryPrice;
+            recovery.interactable = !player.IsDead && heal > .0001f && amount >= price;
+            if (displayedRecovery == heal && recoveryBalance == amount) return;
+            displayedRecovery = heal;
+            recoveryBalance = amount;
+            recoveryDetail.text = heal <= .0001f ? "체력이 가득 찼습니다"
+                : amount < price ? $"HP +{heal:0.##}   ·   {price - amount:N0} 부족"
+                : $"HP +{heal:0.##}   ·   즉시 회복";
         }
 
         private void BuildUi()
@@ -220,56 +238,62 @@ namespace Necrocis
             DontDestroyOnLoad(canvasObject);
             var canvas = canvasObject.GetComponent<Canvas>(); canvas.renderMode = RenderMode.ScreenSpaceOverlay; canvas.sortingOrder = 230;
             var scaler = canvasObject.GetComponent<CanvasScaler>(); scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scaler.referenceResolution = new Vector2(1920, 1080); scaler.matchWidthOrHeight = .5f;
-            var promptBackground = RuntimeUiFactory.CreateImage("MerchantPrompt", canvasObject.transform, new Color(.10f, .035f, .055f, .94f));
+            scaler.referenceResolution = new Vector2(1920, 1080); scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
+            var art = Resources.LoadAll<Sprite>("Merchants/CellShop");
+            var panelSprite = System.Array.Find(art, sprite => sprite.name == "ShopFrame");
+            actionSprite = System.Array.Find(art, sprite => sprite.name == "ShopAction");
+            var cardSprite = Resources.Load<Sprite>("UI/Inventory/inventory_card");
+            var promptBackground = RuntimeUiFactory.CreateImage("MerchantPrompt", canvasObject.transform, actionSprite, Color.white);
             promptBackground.raycastTarget = false;
             prompt = promptBackground.rectTransform;
-            Rect(prompt, new Vector2(250, 48), Vector2.zero);
+            Rect(prompt, new Vector2(318, 62), Vector2.zero);
             Text("Label", prompt, "[ F ]  거래하기", 26, Gold, Vector2.zero, new Vector2(238, 44));
             prompt.gameObject.SetActive(false);
             var shade = RuntimeUiFactory.CreateImage("MerchantShopOverlay", canvasObject.transform, new Color(.02f, .005f, .01f, .84f));
             overlay = shade.gameObject; RuntimeUiFactory.Stretch(shade.rectTransform);
-            var panelSprite = GameUiTheme.LoadStatChoicePanel();
-            var panel = RuntimeUiFactory.CreateImage("MerchantPanel", overlay.transform, panelSprite, panelSprite != null ? Color.white : PanelTrim);
-            panel.preserveAspect = true;
+            var panel = RuntimeUiFactory.CreateImage("MerchantPanel", overlay.transform, panelSprite, Color.white);
             panel.raycastTarget = false;
-            Rect(panel.rectTransform, new Vector2(1560, 680), Vector2.zero);
-
-            // The title and footer cover the stat panel's baked-in labels.
-            var title = RuntimeUiFactory.CreateImage("TitlePlaque", panel.transform, PanelTrim);
-            Rect(title.rectTransform, new Vector2(276, 68), new Vector2(0, 247));
-            Text("Title", title.transform, "세포 상인", 46, Gold, Vector2.zero, new Vector2(252, 60));
-            Text("Subtitle", panel.transform, "살아 돌아갈 준비는 되었나?", 22, Ink, new Vector2(-400, 247), new Vector2(380, 44));
+            Rect(panel.rectTransform, new Vector2(1536, 792), Vector2.zero);
+            Text("Title", panel.transform, "세포 상인", 46, Gold, new Vector2(0, 278), new Vector2(330, 68));
+            Text("Subtitle", panel.transform, "살아 돌아갈 준비는 되었나?", 22, Ink, new Vector2(-400, 278), new Vector2(380, 44));
             var coin = RuntimeUiFactory.CreateImage("WalletCoin", panel.transform, Resources.Load<Sprite>(PlayerCurrencyUI.CoinResourcePath), Color.white);
-            coin.preserveAspect = true; Rect(coin.rectTransform, new Vector2(44, 44), new Vector2(330, 247));
-            balance = Text("Balance", panel.transform, "0", 32, Gold, new Vector2(475, 247), new Vector2(230, 48));
+            coin.preserveAspect = true; Rect(coin.rectTransform, new Vector2(44, 44), new Vector2(330, 278));
+            balance = Text("Balance", panel.transform, "0", 32, Gold, new Vector2(475, 278), new Vector2(230, 48));
             balance.alignment = TextAnchor.MiddleLeft;
             balance.resizeTextForBestFit = true; balance.resizeTextMinSize = 16; balance.resizeTextMaxSize = 32;
             for (int i = 0; i < 3; i++)
             {
                 int index = i;
-                var card = RuntimeUiFactory.CreateImage("ItemCard" + i, panel.transform, CardTint);
-                Rect(card.rectTransform, new Vector2(380, 336), new Vector2(-400 + 400 * i, 35));
+                var card = RuntimeUiFactory.CreateImage("ItemCard" + i, panel.transform, cardSprite, Color.white);
+                Rect(card.rectTransform, new Vector2(390, 400), new Vector2(-402 + 402 * i, 25));
                 icons[i] = RuntimeUiFactory.CreateImage("Icon", card.transform, Color.white); icons[i].preserveAspect = true;
-                Rect(icons[i].rectTransform, new Vector2(88, 88), new Vector2(0, 110));
-                names[i] = Text("Name", card.transform, "", 29, Ink, new Vector2(0, 42), new Vector2(348, 44));
+                Rect(icons[i].rectTransform, new Vector2(108, 108), new Vector2(0, 120));
+                names[i] = Text("Name", card.transform, "", 29, Ink, new Vector2(0, 42), new Vector2(310, 44));
                 names[i].resizeTextForBestFit = true; names[i].resizeTextMinSize = 20; names[i].resizeTextMaxSize = 29;
-                descriptions[i] = Text("Description", card.transform, "", 21, Muted, new Vector2(0, -35), new Vector2(342, 106));
+                descriptions[i] = Text("Description", card.transform, "", 21, Muted, new Vector2(0, -35), new Vector2(305, 110));
                 descriptions[i].horizontalOverflow = HorizontalWrapMode.Wrap; descriptions[i].verticalOverflow = VerticalWrapMode.Truncate;
                 descriptions[i].resizeTextForBestFit = true; descriptions[i].resizeTextMinSize = 16; descriptions[i].resizeTextMaxSize = 21;
-                buyButtons[i] = Button("BuyItem" + i, card.transform, "구매", new Vector2(0, -129), new Vector2(340, 52), () => BuyItem(index));
+                buyButtons[i] = Button("BuyItem" + i, card.transform, "구매", new Vector2(0, -127), new Vector2(310, 66), () => BuyItem(index));
                 buyLabels[i] = buyButtons[i].GetComponentInChildren<Text>();
+                shortfalls[i] = Text("Shortfall", buyButtons[i].transform, "", 21, new Color(1f, .61f, .53f),
+                    new Vector2(58f, 0f), new Vector2(110f, 42f));
+                shortfalls[i].resizeTextForBestFit = true;
+                shortfalls[i].resizeTextMinSize = 15;
+                shortfalls[i].resizeTextMaxSize = 21;
+                shortfalls[i].horizontalOverflow = HorizontalWrapMode.Wrap;
+                shortfalls[i].raycastTarget = false;
+                shortfalls[i].gameObject.SetActive(false);
             }
-            var recoveryRow = RuntimeUiFactory.CreateImage("RecoveryRow", panel.transform, CardTint);
-            Rect(recoveryRow.rectTransform, new Vector2(1180, 62), new Vector2(0, -173));
+            var recoveryRow = (RectTransform)RuntimeUiFactory.CreateUiObject("RecoveryRow", panel.transform).transform;
+            Rect(recoveryRow, new Vector2(1180, 62), new Vector2(0, -211));
             Text("RecoveryTitle", recoveryRow.transform, "체력 회복 물약", 28, Ink, new Vector2(-390, 0), new Vector2(330, 44));
-            Text("RecoveryDetail", recoveryRow.transform, "즉시 2HP 회복 · 반복 구매 가능", 21, Muted, new Vector2(20, 0), new Vector2(410, 44));
-            recovery = Button("BuyRecovery", recoveryRow.transform, "회복  " + CurrencyEconomy.RecoveryPrice, new Vector2(455, 0), new Vector2(230, 46), BuyRecovery);
-            var footer = RuntimeUiFactory.CreateImage("ShopFooter", panel.transform, PanelTrim);
-            Rect(footer.rectTransform, new Vector2(1180, 54), new Vector2(0, -237));
+            recoveryDetail = Text("RecoveryDetail", recoveryRow.transform, "", 21, Muted, new Vector2(20, 0), new Vector2(410, 44));
+            recovery = Button("BuyRecovery", recoveryRow.transform, "회복  " + CurrencyEconomy.RecoveryPrice, new Vector2(455, 0), new Vector2(288, 60), BuyRecovery);
+            var footer = (RectTransform)RuntimeUiFactory.CreateUiObject("ShopFooter", panel.transform).transform;
+            Rect(footer, new Vector2(1180, 54), new Vector2(0, -278));
             status = Text("Status", footer.transform, "", 21, Ink, new Vector2(-115, 0), new Vector2(840, 50));
             status.alignment = TextAnchor.MiddleLeft; status.horizontalOverflow = HorizontalWrapMode.Wrap;
-            Button("Close", footer.transform, "닫기  [ESC / F]", new Vector2(455, 0), new Vector2(230, 44), Close);
+            Button("Close", footer.transform, "닫기  [ESC / F]", new Vector2(455, 0), new Vector2(288, 60), Close);
             overlay.SetActive(false);
         }
 
@@ -280,13 +304,13 @@ namespace Necrocis
             Rect(text.rectTransform, dimensions, position); text.alignment = TextAnchor.MiddleCenter;
             text.GetComponent<Shadow>().effectDistance = new Vector2(1, -1); return text;
         }
-        private static Button Button(string name, Transform parent, string label, Vector2 position, Vector2 size, UnityEngine.Events.UnityAction action)
+        private Button Button(string name, Transform parent, string label, Vector2 position, Vector2 size, UnityEngine.Events.UnityAction action)
         {
-            var image = RuntimeUiFactory.CreateImage(name, parent, new Color(.43f, .17f, .17f)); Rect(image.rectTransform, size, position);
+            var image = RuntimeUiFactory.CreateImage(name, parent, actionSprite, Color.white); Rect(image.rectTransform, size, position);
             var button = image.gameObject.AddComponent<Button>(); button.targetGraphic = image; button.onClick.AddListener(action);
             var colors = button.colors; colors.highlightedColor = new Color(1, .86f, .64f); colors.pressedColor = new Color(.75f, .6f, .45f);
             colors.disabledColor = new Color(.4f, .35f, .35f, .6f); button.colors = colors;
-            var text = Text("Label", image.transform, label, 25, Gold, Vector2.zero, size); text.resizeTextForBestFit = true;
+            var text = Text("Label", image.transform, label, 25, Gold, Vector2.zero, size * .7f); text.horizontalOverflow = HorizontalWrapMode.Wrap; text.resizeTextForBestFit = true;
             text.resizeTextMinSize = 16; text.resizeTextMaxSize = 25; return button;
         }
     }

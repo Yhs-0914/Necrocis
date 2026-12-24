@@ -9,6 +9,18 @@ namespace Necrocis
         public static readonly GameplaySessionActions Instance=new GameplaySessionActions();
         private GameplaySessionActions(){}
         public bool IsPlayerDead=>PlayerController.Instance!=null && PlayerController.Instance.IsDead;
+        public DeathDestination Destination
+        {
+            get
+            {
+                if (SaveService.HasPendingFinalClear && SaveService.PendingOperationDifficulty == GameDifficulty.Hard)
+                    return DeathDestination.CompletedHardRun;
+                if (SaveService.HasPendingHardDeath || (SaveService.HasActiveSession && SaveService.ActiveDifficulty == GameDifficulty.Hard))
+                    return DeathDestination.EndHardRun;
+                return SaveService.HasActiveSession ? DeathDestination.RestoreNormal : DeathDestination.Hub;
+            }
+        }
+
         public bool TryPrepare(out DeathReturnPlan plan,out string error)
         {
             plan=default;error=string.Empty;bool completedHardClear=false;
@@ -61,7 +73,7 @@ namespace Necrocis
             if(!Application.CanStreamedLevelBeLoaded(SceneLoader.SCENE_MAIN_MENU)){status="메인메뉴를 불러올 수 없습니다.";return false;}
             if(!string.IsNullOrEmpty(clearSaveError)||SaveService.HasPendingTerminalOperation)
             {
-                if(!SaveService.TryMarkFinalBossDefeated(out clearSaveError)){status="클리어 저장 실패. Yes로 다시 시도할 수 있습니다.";return false;}
+                if(!SaveService.TryMarkFinalBossDefeated(out clearSaveError)){status="저장에 실패했습니다. ‘메인 메뉴로’를 누르면 다시 저장합니다.";return false;}
                 clearSaveError=string.Empty;
             }
             return true;

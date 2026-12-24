@@ -273,6 +273,9 @@ namespace Necrocis
             menuStatusText.alignment = TextAnchor.MiddleCenter;
             storageRecoveryButton = menuStatusText.gameObject.AddComponent<UnityEngine.UI.Button>();
             storageRecoveryButton.targetGraphic = menuStatusText;
+            var statusColors = storageRecoveryButton.colors;
+            statusColors.disabledColor = Color.white;
+            storageRecoveryButton.colors = statusColors;
             storageRecoveryButton.onClick.AddListener(RetryStorageRecovery);
         }
 
@@ -326,10 +329,10 @@ namespace Necrocis
             Text description = CreateText(
                 "DifficultyDescription",
                 panel.transform,
-                "Normal은 진행을 유지합니다.\nHard는 사망하면 Run 전체가 초기화됩니다.",
+                "일반   ·   사망해도 진행 기록을 유지합니다.\n하드   ·   사망하면 이번 도전의 기록이 사라집니다.",
                 27,
                 new Color(0.92f, 0.82f, 0.72f, 1f));
-            SetRect(description.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(680f, 90f), new Vector2(0f, 115f));
+            SetRect(description.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(760f, 90f), new Vector2(0f, 115f));
             description.alignment = TextAnchor.MiddleCenter;
 
             normalDifficultyButton = CreateMenuButton(
@@ -342,6 +345,14 @@ namespace Necrocis
                 "HardDifficultyButton",
                 "Hard",
                 new Vector2(0f, -70f));
+            foreach (var option in new[] { normalDifficultyButton, hardDifficultyButton })
+            {
+                option.GetComponent<RectTransform>().sizeDelta = new Vector2(660f, 66f);
+                var caption = option.GetComponentInChildren<Text>();
+                caption.resizeTextForBestFit = true;
+                caption.resizeTextMinSize = 21;
+                caption.resizeTextMaxSize = 30;
+            }
             difficultyBackButton = CreateMenuButton(
                 panel.transform,
                 "DifficultyBackButton",
@@ -458,10 +469,10 @@ namespace Necrocis
             continueButton.gameObject.SetActive(hasContinueSave || showRecovery);
             continueButton.interactable = hasContinueSave || showRecovery;
             string storageError = SaveService.LastStorageError;
-            menuStatusText.gameObject.SetActive(hasContinueSave || !string.IsNullOrEmpty(storageError));
+            menuStatusText.gameObject.SetActive(true);
             bool recoveryAvailable = SaveService.HasStorageRecoveryIssue;
             menuStatusText.text = !string.IsNullOrEmpty(storageError) ? "[복구 재시도] " + storageError
-                : hasContinueSave ? BuildLatestSummary(summaries) : string.Empty;
+                : hasContinueSave ? BuildLatestSummary(summaries) : "저장된 진행 기록이 없습니다";
             storageRecoveryButton.interactable = recoveryAvailable;
             menuStatusText.raycastTarget = recoveryAvailable;
             ApplyMainMenuLayout(hasContinueSave || showRecovery);
@@ -526,7 +537,7 @@ namespace Necrocis
             ContinueSaveSummary latest = summaries
                 .OrderByDescending(summary => summary.LastSavedUtcTicks)
                 .First();
-            return $"{latest.Difficulty} · Lv.{latest.Level} · 보스 {latest.DefeatedBossCount}/4";
+            return $"{DifficultyName(latest.Difficulty)} · Lv.{latest.Level} · 보스 {latest.DefeatedBossCount}/4";
         }
 
         public void StartGame()
@@ -543,15 +554,17 @@ namespace Necrocis
 
             SetMainMenuEnabled(false);
             normalDifficultyButton.GetComponentInChildren<Text>().text = SaveService.HasContinueSave(GameDifficulty.Normal)
-                ? "Normal · 진행을 새로 시작"
-                : "Normal · 새 게임";
+                ? "일반 · 기존 기록 덮어쓰기"
+                : "일반 · 새 게임";
             bool hardUnlocked = SaveService.IsHardUnlocked;
             hardDifficultyButton.interactable = hardUnlocked;
             hardDifficultyButton.GetComponentInChildren<Text>().text = hardUnlocked
                 ? (SaveService.HasContinueSave(GameDifficulty.Hard)
-                    ? "Hard · 현재 Run 포기 후 시작"
-                    : "Hard · 새 Run")
-                : "Hard · Normal 최종 보스 클리어 후 해금";
+                    ? "하드 · 기존 기록 덮어쓰기"
+                    : "하드 · 새 게임")
+                : "하드 · 일반 최종 보스 처치 후 해금";
+            hardDifficultyButton.GetComponentInChildren<Text>().color = hardUnlocked
+                ? new Color(1f, .87f, .62f) : new Color(.8f, .72f, .69f);
             difficultyOverlay.SetActive(true);
             normalDifficultyButton.Select();
         }
@@ -607,10 +620,19 @@ namespace Necrocis
                 : normalContinueButton).Select();
         }
 
+        private static string DifficultyName(GameDifficulty difficulty) =>
+            difficulty == GameDifficulty.Hard ? "하드" : "일반";
+
         private static string FormatContinueSummary(ContinueSaveSummary summary)
         {
-            string job = summary.Job == JobType.None ? "미전직" : summary.Job.ToString();
-            return $"{summary.Difficulty} · Lv.{summary.Level} {job} · 보스 {summary.DefeatedBossCount}/4";
+            string job = summary.Job switch
+            {
+                JobType.Warrior => "전사",
+                JobType.Archer => "궁수",
+                JobType.Mage => "법사",
+                _ => "미전직"
+            };
+            return $"{DifficultyName(summary.Difficulty)} · Lv.{summary.Level} {job} · 보스 {summary.DefeatedBossCount}/4";
         }
 
         private void CloseContinueSelection()
@@ -651,9 +673,9 @@ namespace Necrocis
             ContinueSaveSummary summary = SaveService.GetContinueSummaries()
                 .First(value => value.Difficulty == difficulty);
             confirmationBody.text =
-                $"{difficulty} 진행을 처음부터 다시 시작하시겠습니까?\n"
+                $"{DifficultyName(difficulty)} 진행을 처음부터 다시 시작하시겠습니까?\n"
                 + $"현재 Lv.{summary.Level}, 보스 {summary.DefeatedBossCount}/4 진행이 삭제됩니다.\n"
-                + "Hard 해금·메인 화면 공개 그림·설정은 유지됩니다.";
+                + "하드 해금 상태와 메인 화면 그림, 설정은 유지됩니다.";
             pendingConfirmation = () => BeginNewGame(difficulty);
             difficultyOverlay.SetActive(false);
             confirmationOverlay.SetActive(true);
@@ -842,14 +864,14 @@ namespace Necrocis
             SetRect(rect, new Vector2(0.5f, 0.5f), new Vector2(470f, 66f), position);
 
             Image image = buttonObject.AddComponent<Image>();
-            image.color = new Color(0.14f, 0.035f, 0.035f, 0.42f);
+            image.color = Color.white;
             Button button = buttonObject.AddComponent<Button>();
             button.targetGraphic = image;
             ColorBlock colors = button.colors;
-            colors.normalColor = new Color(0.38f, 0.2f, 0.19f, 0.48f);
-            colors.highlightedColor = new Color(0.82f, 0.37f, 0.13f, 0.8f);
-            colors.pressedColor = new Color(0.95f, 0.61f, 0.23f, 0.92f);
-            colors.selectedColor = new Color(0.76f, 0.29f, 0.1f, 0.85f);
+            colors.normalColor = new Color(0.22f, 0.075f, 0.095f, 0.88f);
+            colors.highlightedColor = new Color(0.51f, 0.16f, 0.12f, 1f);
+            colors.pressedColor = new Color(0.32f, 0.075f, 0.08f, 1f);
+            colors.selectedColor = new Color(0.46f, 0.115f, 0.10f, 1f);
             colors.disabledColor = new Color(0.14f, 0.1f, 0.1f, 0.35f);
             colors.colorMultiplier = 1f;
             colors.fadeDuration = 0.1f;

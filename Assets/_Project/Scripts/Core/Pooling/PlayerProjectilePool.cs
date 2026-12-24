@@ -167,7 +167,7 @@ namespace Necrocis
                 if (second.Object == null) first.Dispose();
             }
         }
-
+        
         public void ReturnProjectile(GameObject obj)
         {
             if (obj == null || !obj.activeSelf || !returning.Add(obj)) return;

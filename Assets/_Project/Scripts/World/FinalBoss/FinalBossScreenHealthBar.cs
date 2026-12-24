@@ -9,8 +9,6 @@ namespace Necrocis
     public sealed class FinalBossScreenHealthBar : MonoBehaviour
     {
         private const int SegmentCount = 4;
-        // The EXP artwork occupies roughly the lower 160 reference pixels despite its transparent canvas.
-        private const float GaugeVerticalCenter = 222f;
         private static readonly Color NormalAccent = new Color(.96f, .07f, .3f, 1f);
         private static readonly Color ReflectionAccent = new Color(.68f, .3f, 1f, 1f);
         private static readonly Color TrailColor = new Color(1f, .55f, .18f, .9f);
@@ -28,7 +26,6 @@ namespace Necrocis
         private Image hitFlash;
         private Text stateText;
         private Text hintText;
-        private RectTransform panelRect;
         private float stateDuration;
         private float stateElapsed;
         private float targetValue = 1f;
@@ -74,13 +71,9 @@ namespace Necrocis
             Image panel = RuntimeUiFactory.CreateImage(
                 "StageGaugePanel",
                 transform,
-                new Color(.025f, .005f, .022f, .72f));
-            panelRect = panel.rectTransform;
-            RuntimeUiFactory.SetRect(
-                panel.rectTransform,
-                new Vector2(.5f, 0f),
-                new Vector2(650f, 70f),
-                new Vector2(0f, 205f));
+                new Color(.025f, .005f, .022f, .88f));
+            RuntimeUiFactory.SetRect(panel.rectTransform, Vector2.one,
+                new Vector2(640f, 144f), new Vector2(-346f, -96f));
 
             Shadow shadow = panel.gameObject.AddComponent<Shadow>();
             shadow.effectColor = new Color(0f, 0f, 0f, .8f);
@@ -89,17 +82,17 @@ namespace Necrocis
             stateText = RuntimeUiFactory.CreateText(
                 "StageLabel",
                 panel.transform,
-                "CEREBRUM  //  PHASE II",
+                "대뇌  ·  2단계",
                 font,
-                16,
+                25,
                 new Color(1f, .78f, .88f, .95f));
             stateText.fontStyle = FontStyle.Bold;
             stateText.alignment = TextAnchor.MiddleCenter;
             RuntimeUiFactory.SetRect(
                 stateText.rectTransform,
                 new Vector2(.5f, .5f),
-                new Vector2(420f, 24f),
-                new Vector2(0f, 20f));
+                new Vector2(600f, 34f),
+                new Vector2(0f, 48f));
 
             neuralLine = RuntimeUiFactory.CreateImage(
                 "NeuralConnection",
@@ -119,17 +112,22 @@ namespace Necrocis
                 float x = startX + i * (segmentWidth + gap);
                 BuildSegment(panel.transform, i, new Vector2(x, -13f), segmentWidth);
                 sealLabels[i] = RuntimeUiFactory.CreateText("SealName", panel.transform, "", font,
-                    11, new Color(.85f, .86f, .92f));
+                    18, new Color(.85f, .86f, .92f));
                 sealLabels[i].alignment = TextAnchor.MiddleCenter;
                 RuntimeUiFactory.SetRect(sealLabels[i].rectTransform, new Vector2(.5f, .5f),
-                    new Vector2(segmentWidth, 16f), new Vector2(x, 3f));
+                    new Vector2(segmentWidth, 24f), new Vector2(x, 16f));
             }
 
             hintText = RuntimeUiFactory.CreateText("PatternHint", panel.transform, "", font,
-                13, new Color(.78f, .8f, .88f));
+                24, new Color(1f, .91f, .76f));
             hintText.alignment = TextAnchor.MiddleCenter;
+            hintText.resizeTextForBestFit = true;
+            hintText.resizeTextMinSize = 18;
+            hintText.resizeTextMaxSize = 24;
+            hintText.horizontalOverflow = HorizontalWrapMode.Wrap;
+            hintText.verticalOverflow = VerticalWrapMode.Truncate;
             RuntimeUiFactory.SetRect(hintText.rectTransform, new Vector2(.5f, .5f),
-                new Vector2(590f, 20f), new Vector2(0f, -34f));
+                new Vector2(612f, 36f), new Vector2(0f, -46f));
             hintText.gameObject.SetActive(false);
 
             for (int i = 0; i <= SegmentCount; i++)
@@ -202,13 +200,39 @@ namespace Necrocis
             targetValue = next;
         }
 
+        // Keep the pattern identifiers stable for reflection and phase logic.
+        private static string PatternName(string label) => label switch
+        {
+            "AWAKENING" => "각성",
+            "NEURAL OVERDRIVE" => "신경 과부하",
+            "CELLS IN FLIGHT" => "세포 비행",
+            "CORE EXPOSED" => "코어 노출",
+            "HOMING CELLS" => "추적 세포",
+            "CELL BARRAGE" => "세포 탄막",
+            "REFLECTION INCOMING" => "반사 준비",
+            "REFLECTION ACTIVE" => "피해 반사 중",
+            "PHASE III  //  UNBOUND" => "3단계 해방",
+            "CEREBRUM SILENCED" => "처치 완료",
+            "ELECTRIC SURGE" => "전기 방출",
+            "CELLULAR RAIN" => "세포 낙하",
+            "TENTACLE SWEEP" => "촉수 휩쓸기",
+            "SYNAPSES CHARGING" => "신경 충전",
+            "NEURAL RUSH" => "신경 돌진",
+            "SYNAPTIC GRASP" => "촉수 포획",
+            "CAUGHT" => "붙잡힘",
+            "TENTACLE I / PIERCE" => "촉수 1 · 관통",
+            "TENTACLE II / SPLIT" => "촉수 2 · 분열",
+            "TENTACLE III / REAP" => "촉수 3 · 회전",
+            "SYNAPTIC SWARM" => "신경 군집",
+            "CELLULAR APOCALYPSE" => "세포 폭격",
+            "TERMINAL COLLAPSE" => "최종 붕괴",
+            _ => label
+        };
+
         public void SetPattern(string label, Color accent, string hint = "", float duration = 0f)
         {
             if (hintText != null && !objectiveVisible)
             {
-                RuntimeUiFactory.SetRect(panelRect, new Vector2(.5f, 0f),
-                    new Vector2(650f, 104f), new Vector2(0f, GaugeVerticalCenter));
-                stateText.rectTransform.anchoredPosition = new Vector2(0f, 31f);
                 hintText.gameObject.SetActive(!string.IsNullOrEmpty(hint));
                 hintText.text = hint;
             }
@@ -218,9 +242,7 @@ namespace Necrocis
             ApplyAccent(reflecting ? ReflectionAccent : accent);
             if (stateText != null)
             {
-                stateText.text = reflecting
-                    ? "CEREBRUM  //  REFLECTION ACTIVE"
-                    : "CEREBRUM  //  " + label;
+                stateText.text = "대뇌  ·  " + PatternName(label);
                 stateText.color = reflecting
                     ? new Color(.86f, .68f, 1f, 1f)
                     : new Color(1f, .78f, .88f, .95f);
@@ -232,18 +254,22 @@ namespace Necrocis
         {
             seals = pillars;
             objectiveVisible = true;
-            RuntimeUiFactory.SetRect(panelRect, new Vector2(.5f, 0f),
-                new Vector2(650f, 104f), new Vector2(0f, GaugeVerticalCenter));
-            stateText.rectTransform.anchoredPosition = new Vector2(0f, 31f);
             if (hintText != null)
             {
                 hintText.gameObject.SetActive(true);
-                hintText.text = "DESTROY THE SEALS TO AWAKEN THE CEREBRUM";
+                hintText.text = "봉인을 모두 파괴해 대뇌를 깨우세요";
             }
             for (int i = 0; i < SegmentCount; i++)
             {
                 FinalBossPillar pillar = seals != null && i < seals.Count ? seals[i] : null;
-                sealLabels[i].text = pillar != null ? pillar.Biome.ToString().ToUpperInvariant() : "";
+                sealLabels[i].text = pillar == null ? "" : pillar.Biome switch
+                {
+                    BiomeType.Intestine => "장",
+                    BiomeType.Liver => "간",
+                    BiomeType.Stomach => "위",
+                    BiomeType.Lung => "폐",
+                    _ => pillar.Biome.ToString()
+                };
             }
         }
 
@@ -253,7 +279,7 @@ namespace Necrocis
             SetValue(total > 0 ? (total - destroyed) / (float)total : 0f, 0f, 0f);
             ApplyAccent(new Color(.28f, .86f, 1f));
             if (stateText != null)
-                stateText.text = $"PHASE I  //  BREAK SEALS  {destroyed}/{total}";
+                stateText.text = $"대뇌  ·  봉인 파괴  {destroyed}/{total}";
         }
 
         public void Hide()
@@ -266,7 +292,7 @@ namespace Necrocis
             float delta = Time.deltaTime;
             stateElapsed += delta;
             revealTimer = Mathf.Max(0f, revealTimer - delta);
-            float desiredAlpha = objectiveVisible || reflecting || stateElapsed < stateDuration || revealTimer > 0f ? 1f : .62f;
+            float desiredAlpha = objectiveVisible || reflecting || stateElapsed < stateDuration || revealTimer > 0f ? 1f : .86f;
             if (canvasGroup != null)
                 canvasGroup.alpha = Mathf.MoveTowards(canvasGroup.alpha, desiredAlpha, delta * 3.8f);
 

@@ -328,6 +328,16 @@ namespace Necrocis
             cachedAppliedAnchorPos=new Vector2(float.MinValue,float.MinValue);
         }
 
+        private Vector2 DisplayHeartSize()
+        {
+            // Reserve the right side of the HUD for boss objectives even with two rows.
+            var size = new Vector2(Mathf.Max(1f, heartSize.x), Mathf.Max(1f, heartSize.y));
+            int count = maxVisibleHearts > 0 ? Mathf.Min(maxVisibleHearts, heartImages.Count) : heartImages.Count;
+            if (!Application.isPlaying || count <= 0) return size;
+            float available = Mathf.Max(1f, canvasReferenceResolution.x * .54f - (count - 1) * spacing);
+            return size * Mathf.Min(1f, available / (count * size.x));
+        }
+
         private void ApplyContainerLayoutSettings()
         {
             if (heartContainer == null)
@@ -357,7 +367,7 @@ namespace Necrocis
             int columns=maxVisibleHearts>0?maxVisibleHearts:Mathf.Max(1,heartImages.Count);
             int usedColumns=Mathf.Min(columns,heartImages.Count);
             int rows=(heartImages.Count+columns-1)/columns;
-            var size=new Vector2(Mathf.Max(1f,heartSize.x),Mathf.Max(1f,heartSize.y));
+            var size = DisplayHeartSize();
             heartContainer.sizeDelta=new Vector2(usedColumns*size.x+Mathf.Max(0,usedColumns-1)*spacing,rows*size.y+Mathf.Max(0,rows-1)*spacing);
             for(int i=0;i<heartImages.Count;i++)
             {
@@ -373,9 +383,7 @@ namespace Necrocis
                 return;
             }
 
-            Vector2 clampedSize = new Vector2(
-                Mathf.Max(1f, heartSize.x),
-                Mathf.Max(1f, heartSize.y));
+            Vector2 clampedSize = DisplayHeartSize();
 
             if (!force && cachedAppliedHeartSize == clampedSize)
             {

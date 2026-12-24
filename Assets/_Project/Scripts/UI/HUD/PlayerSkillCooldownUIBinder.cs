@@ -257,7 +257,10 @@ public class PlayerSkillCooldownUIBinder : MonoBehaviour
             return;
         }
 
-        float safeSlotSize = SlotSize;
+        // Keep both slots clear of the XP frame on narrower displays.
+        RectTransform canvasRect = canvas.transform as RectTransform;
+        float available = canvasRect != null ? (canvasRect.rect.width - ExpBarWidth) * .5f : float.MaxValue;
+        float safeSlotSize = Mathf.Clamp((available - 36f - SkillGapFromExpBar - SlotSpacing) * .5f, 88f, SlotSize);
         float safeSpacing = SlotSpacing;
         float containerWidth = (safeSlotSize * 2f) + safeSpacing + 24f;
         float containerHeight = safeSlotSize + 24f;
@@ -269,7 +272,6 @@ public class PlayerSkillCooldownUIBinder : MonoBehaviour
 
         float expBarRightEdgeOffset = (ExpBarWidth * 0.5f) + SkillGapFromExpBar;
         float rootX = expBarRightEdgeOffset;
-        RectTransform canvasRect = canvas.transform as RectTransform;
         if (canvasRect != null)
         {
             float halfWidth = canvasRect.rect.width * 0.5f;
@@ -277,7 +279,9 @@ public class PlayerSkillCooldownUIBinder : MonoBehaviour
             rootX = Mathf.Min(rootX, maxRootX);
         }
 
-        root.anchoredPosition = new Vector2(rootX, ExpBarBottomMargin);
+        // Stack above the bar only when there is no room beside it.
+        float bottom = rootX < ExpBarWidth * .5f ? 184f : ExpBarBottomMargin;
+        root.anchoredPosition = new Vector2(rootX, bottom);
         root.sizeDelta = new Vector2(containerWidth, containerHeight);
 
         float slotY = 12f + (safeSlotSize * 0.5f);

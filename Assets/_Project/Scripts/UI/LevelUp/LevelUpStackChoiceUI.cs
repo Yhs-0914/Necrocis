@@ -218,6 +218,7 @@ public class LevelUpStackChoiceUI : MonoBehaviour
 
         if (bioGambleResult.HasValue)
         {
+            levelPrompt.text = $"바이오 갬블   ·   {bioGambleResult.Value:+0;-0;0}";
             ShowBioGambleResult(index, bioGambleResult.Value);
             StartCoroutine(CompleteBioGambleSelectionAfterReveal());
             return;
@@ -767,6 +768,7 @@ public class LevelUpStackChoiceUI : MonoBehaviour
 
         scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
         scaler.referenceResolution = canvasReferenceResolution;
+        scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
 
         if (canvas.GetComponent<GraphicRaycaster>() == null)
         {
@@ -816,6 +818,57 @@ public class LevelUpStackChoiceUI : MonoBehaviour
         }
     }
 
+    private Text levelPrompt;
+    private Coroutine reveal;
+    private CanvasGroup choiceGroup;
+
+    private void PrepareLevelPrompt()
+    {
+        if (levelPrompt == null)
+        {
+            var background = stackChoicePanel.transform.Find("Background_Image")?.GetComponent<Image>();
+            var parent = background != null ? background.transform : stackChoicePanel.transform;
+            var anchor = new Vector2(.5f, background != null ? 164f / 1064f : .5f);
+            if (background != null && background.sprite != null && background.sprite.name == "스탯창")
+            {
+                // [선택] is baked into the art. Reuse the matching motif one repeat to the right.
+                var patch = RuntimeUiFactory.CreateUiObject("FooterPattern", parent).AddComponent<RawImage>();
+                patch.raycastTarget = false;
+                patch.texture = background.sprite.texture;
+                patch.uvRect = new Rect(1970f / 2453f, 135f / 1064f, 112f / 2453f, 58f / 1064f);
+                patch.rectTransform.anchorMin = anchor - new Vector2(56f / 2453f, 29f / 1064f);
+                patch.rectTransform.anchorMax = anchor + new Vector2(56f / 2453f, 29f / 1064f);
+                patch.rectTransform.sizeDelta = Vector2.zero;
+                patch.rectTransform.anchoredPosition = Vector2.zero;
+            }
+            levelPrompt = RuntimeUiFactory.CreateText("LevelPrompt", parent, "",
+                GameUiTheme.LoadFont(), 31, Color.white);
+            RuntimeUiFactory.SetRect(levelPrompt.rectTransform, anchor, new Vector2(980, 60),
+                background != null ? Vector2.zero : new Vector2(0, -110));
+            levelPrompt.rectTransform.localScale = Vector3.one * .4f;
+            levelPrompt.alignment = TextAnchor.MiddleCenter;
+        }
+        string guide = LevelUpManager.HasPendingLevelUp()
+            ? "하나 선택 후 다음 선택이 이어집니다"
+            : "능력치 하나를 선택하세요";
+        levelPrompt.text = $"레벨 업   Lv. {LevelUpManager.GetCurrentLevel()}   ·   {guide}";
+    }
+
+    private IEnumerator RevealChoices()
+    {
+        Vector3 scale = authoredUIScale * Mathf.Max(.1f, uiScaleMultiplier);
+        for (float t = 0; t < .23f; t += Time.unscaledDeltaTime)
+        {
+            float progress = t / .23f;
+            choiceGroup.alpha = Mathf.SmoothStep(.25f, 1f, progress * 1.4f);
+            stackChoicePanel.transform.localScale = scale * (1f - .07f * Mathf.Pow(1f - progress, 3));
+            yield return null;
+        }
+        choiceGroup.alpha = 1f;
+        stackChoicePanel.transform.localScale = scale;
+        reveal = null;
+    }
+
     private void ShowUI()
     {
         EnsureEventSystem();
@@ -831,6 +884,11 @@ public class LevelUpStackChoiceUI : MonoBehaviour
         }
 
         stackChoicePanel.transform.SetAsLastSibling();
+        PrepareLevelPrompt();
+        if (!stackChoicePanel.TryGetComponent(out choiceGroup))
+            choiceGroup = stackChoicePanel.AddComponent<CanvasGroup>();
+        if (reveal != null) StopCoroutine(reveal);
+        reveal = StartCoroutine(RevealChoices());
 
         inputScope ??= new ModalInputScope(this,
             levelUpCanvasRoot != null ? levelUpCanvasRoot.gameObject : stackChoicePanel, pauseGameWhileOpen);
@@ -838,6 +896,13 @@ public class LevelUpStackChoiceUI : MonoBehaviour
 
     private void HideUI(bool forceRestoreTimeScale = true)
     {
+        if (reveal != null)
+        {
+            StopCoroutine(reveal);
+            reveal = null;
+            if (choiceGroup != null) choiceGroup.alpha = 1f;
+            if (stackChoicePanel != null) NormalizeStackChoiceRect();
+        }
         if (stackChoicePanel != null && stackChoicePanel.activeSelf) stackChoicePanel.SetActive(false);
         inputScope?.Dispose(); inputScope = null;
     }

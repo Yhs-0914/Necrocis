@@ -36,6 +36,7 @@ namespace Necrocis
         [SerializeField] private Transform objectsParent;
 
         private bool isGenerated = false;
+        private HubGuideUI guide;
 
         public bool IsGenerated => isGenerated;
         public HubMapRenderer MapRenderer => mapRenderer;
@@ -53,7 +54,15 @@ namespace Necrocis
         private void Start()
         {
             GenerateHub();
+            guide = new HubGuideUI(transform);
         }
+
+        private void LateUpdate()
+        {
+            guide?.Refresh(portals, altar);
+        }
+
+        private void OnDisable() => guide?.Hide();
 
         /// <summary>
         /// 중간방 생성

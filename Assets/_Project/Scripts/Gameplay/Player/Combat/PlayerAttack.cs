@@ -203,7 +203,7 @@ namespace Necrocis
             float baseDamage = PlayerCombatCalculator.GetBasicAttackDamage(stats, meleeAttackDamage) + flatDamageBonus;
             float finalDamage = baseDamage * damageMultiplier * unstableMultiplier;
             itemEffects?.NotifyBasicAttackPerformed(finalDamage, meleeTargetMask, effectiveAttackOffset + effectiveDepth * 0.5f, direction);
-            SpawnMeleeSlashVisual(boxCenter, direction, slashSprite, slashWorldSize);
+            var slash = SpawnMeleeSlashVisual(boxCenter, direction, slashSprite, slashWorldSize);
 
             EnsureMeleeOverlapBuffer();
             var meleeHitEnemies=new HashSet<EnemyController>();
@@ -236,22 +236,25 @@ namespace Necrocis
                     : finalDamage;
                 var hitLife = new EnemyHitLife(enemy);
                 Vector3 hitPosition = enemy.transform.position;
-                enemy.TakeDamage(appliedDamage, source);
+                var result = enemy.TryTakeDamage(appliedDamage, source);
+                if (slash != null) slash.RegisterContact(result);
                 itemEffects?.TryApplyPostDamageExecutionInstinct(enemy, appliedDamage, hitLife.Generation);
                 itemEffects?.ApplyCommonOnHitEffects(enemy, appliedDamage, hitPosition, hitLife.Generation);
 
             }
         }
 
-        private void SpawnMeleeSlashVisual(Vector3 center, Vector3 direction, Sprite sprite, float targetWorldSize)
+        private BasicMeleeSlashVisual SpawnMeleeSlashVisual(Vector3 center, Vector3 direction, Sprite sprite, float targetWorldSize)
         {
-            if (sprite == null) return;
+            if (sprite == null) return null;
             GameObject pooledVisual = RuntimePool.Acquire(MeleeSlashPoolName, CreateMeleeSlashFunc);
-            if (pooledVisual == null) return;
-            pooledVisual.GetComponent<BasicMeleeSlashVisual>().Show(this, sprite,
+            if (pooledVisual == null) return null;
+            var slash = pooledVisual.GetComponent<BasicMeleeSlashVisual>();
+            slash.Show(this, sprite,
                 new Vector3(center.x, transform.position.y + meleeSlashHeightOffset, center.z),
                 GetScreenAlignedRotation(direction), GetMeleeSlashWorldScale(sprite, targetWorldSize),
                 meleeSlashSortingOrder, Mathf.Max(0.02f, meleeSlashLifetime));
+            return slash;
         }
 
         private Sprite GetMeleeSlashSprite()

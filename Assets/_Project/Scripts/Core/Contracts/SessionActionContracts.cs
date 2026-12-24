@@ -7,8 +7,11 @@ namespace Necrocis
         public readonly bool MainMenu,RestoreNormalProgress;
         public DeathReturnPlan(bool menu,bool restore){MainMenu=menu;RestoreNormalProgress=restore;}
     }
+    public enum DeathDestination { Hub, RestoreNormal, EndHardRun, CompletedHardRun }
+
     public interface IDeathReturnActions
     {
+        DeathDestination Destination { get; }
         bool TryPrepare(out DeathReturnPlan plan,out string error);
         IEnumerator Execute(DeathReturnPlan plan);
     }

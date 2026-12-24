@@ -315,7 +315,7 @@ namespace Necrocis
             closeButton.onClick.AddListener(() => { if (inputScope?.CanInteract == true) SetOpen(false); });
 
             GameObject scrollObject = CreateUiObject("ItemScroll", panel.transform);
-            SetRect(scrollObject.GetComponent<RectTransform>(), new Vector2(0f, -22f), new Vector2(1190f, 520f));
+            SetRect(scrollObject.GetComponent<RectTransform>(), Vector2.zero, new Vector2(1190f, 520f));
             itemScroll = scrollObject.AddComponent<ScrollRect>();
             itemScroll.horizontal = true;
             itemScroll.vertical = false;
@@ -346,13 +346,16 @@ namespace Necrocis
 
             Text hint = CreateText("Hint", panel.transform, 22, FontStyle.Normal, TextAnchor.MiddleCenter);
             inventoryHint = hint;
-            SetRect(hint.rectTransform, new Vector2(0f, -326f), new Vector2(1100f, 40f));
+            SetRect(hint.rectTransform, new Vector2(0f, -305f), new Vector2(1100f, 46f));
             hint.text = "I 키로 닫기  ·  휠 / 드래그로 전체 보기  ·  보유 개수 제한 없음";
             hint.color = MutedTextColor;
 
             replacementHint = CreateText("ReplacementHint", panel.transform, 22, FontStyle.Normal, TextAnchor.MiddleCenter);
-            SetRect(replacementHint.rectTransform, new Vector2(0f, 312f), new Vector2(1250f, 88f));
+            SetRect(replacementHint.rectTransform, new Vector2(0f, -302f), new Vector2(1180f, 74f));
             replacementHint.color = MainTextColor;
+            replacementHint.resizeTextForBestFit = true;
+            replacementHint.resizeTextMinSize = 16;
+            replacementHint.resizeTextMaxSize = 22;
 
             canvasObject.SetActive(false);
         }
@@ -369,13 +372,14 @@ namespace Necrocis
                 && itemManager.TryGetItemEntry(replacementItemId, out var incoming)
                 ? $"{incoming.DisplayName}\n{incoming.Description}\n교체할 아이템을 선택하세요. I 키로 취소할 수 있습니다."
                 : string.Empty;
-            if (rewardOptions != null) replacementHint.text = requiresRewardSelection
-                ? $"시작 아이템 선택\n아이템 {rewardOptions.Count}개 중 1개를 선택하고 모험을 시작하세요."
-                : $"아이템 {rewardOptions.Count}개 중 1개를 선택하세요.\nI 키로 닫으면 상자에 다시 접근해 선택할 수 있습니다.";
             closeButton.gameObject.SetActive(!requiresRewardSelection);
+            inventoryHint.gameObject.SetActive(string.IsNullOrEmpty(replacementHint.text));
+            inventoryHint.color = rewardOptions == null ? MutedTextColor : MainTextColor;
             inventoryHint.text = requiresRewardSelection
-                ? "선택한 아이템을 즉시 획득합니다. · 이번 모험에서 1회만 선택할 수 있습니다."
-                : "I 키로 닫기  ·  휠 / 드래그로 전체 보기  ·  보유 개수 제한 없음";
+                ? "시작 아이템을 하나 선택하면 모험이 시작됩니다"
+                : rewardOptions != null
+                    ? "하나를 선택하세요   ·   I로 닫으면 상자에서 다시 선택할 수 있습니다"
+                    : "I로 닫기   ·   휠 또는 드래그로 이동   ·   보유 개수 제한 없음";
 
             for (int i = cardContainer.childCount - 1; i >= 0; i--)
             {
@@ -422,7 +426,7 @@ namespace Necrocis
 
             GameObject iconFrame = CreateUiObject("IconFrame", card.transform);
             RectTransform iconFrameRect = iconFrame.GetComponent<RectTransform>();
-            SetRect(iconFrameRect, new Vector2(0f, 66f), new Vector2(142f, 142f));
+            SetRect(iconFrameRect, new Vector2(0f, 77f), new Vector2(124f, 124f));
             Image iconFrameImage = iconFrame.AddComponent<Image>();
             iconFrameImage.color = new Color(0.12f, 0.035f, 0.055f, 0.9f);
             Outline iconOutline = iconFrame.AddComponent<Outline>();
@@ -435,7 +439,7 @@ namespace Necrocis
                 RectTransform iconRect = iconObject.GetComponent<RectTransform>();
                 iconRect.anchorMin = new Vector2(0.5f, 0.5f);
                 iconRect.anchorMax = new Vector2(0.5f, 0.5f);
-                iconRect.sizeDelta = new Vector2(124f, 124f);
+                iconRect.sizeDelta = new Vector2(114f, 114f);
                 Image icon = iconObject.AddComponent<Image>();
                 icon.sprite = item.Icon;
                 icon.preserveAspect = true;
@@ -449,7 +453,10 @@ namespace Necrocis
             }
 
             Text description = CreateText("Description", card.transform, 20, FontStyle.Normal, TextAnchor.UpperCenter);
-            SetRect(description.rectTransform, new Vector2(0f, -94f), new Vector2(width - 52f, 140f));
+            SetRect(description.rectTransform, new Vector2(0f, -80f), new Vector2(width - 94f, 162f));
+            description.resizeTextForBestFit = true;
+            description.resizeTextMinSize = 16;
+            description.resizeTextMaxSize = 22;
             description.text = string.IsNullOrWhiteSpace(item.Description) ? "아이템 설명이 없습니다." : item.Description;
             description.color = MainTextColor;
 

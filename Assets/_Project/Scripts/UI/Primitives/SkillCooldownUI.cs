@@ -23,7 +23,6 @@ public class SkillCooldownUI : MonoBehaviour
     [SerializeField] private Color readyIconColor = Color.white;
     [SerializeField] private Color coolingIconColor = new Color(0.45f, 0.45f, 0.45f, 1f);
     [SerializeField] private Color lockedIconColor = new Color(0.45f, 0.45f, 0.45f, 1f);
-    [SerializeField] private Color cooldownOverlayColor = new Color(0f, 0f, 0f, 0.6f);
     [SerializeField] private bool useUnscaledTime;
 
     [Header("Options")]
@@ -32,6 +31,7 @@ public class SkillCooldownUI : MonoBehaviour
     [SerializeField] private bool blockClickWhileCooling = true;
     [SerializeField] [Min(0)] private int remainingTimeDecimalPlaces = 1;
 
+    private Text slotStatus;
     private Coroutine cooldownCoroutine;
     private float cooldownDuration;
     private float remainingCooldown;
@@ -55,6 +55,25 @@ public class SkillCooldownUI : MonoBehaviour
     private void Awake()
     {
         ValidateReferences();
+        if (cooldownText == null && cooldownTMPText == null && transform is RectTransform)
+        {
+            slotStatus = new GameObject("SlotStatus", typeof(RectTransform), typeof(Text)).GetComponent<Text>();
+            slotStatus.transform.SetParent(transform, false);
+            slotStatus.rectTransform.anchorMin = new Vector2(.1f, .12f);
+            slotStatus.rectTransform.anchorMax = new Vector2(.9f, .46f);
+            slotStatus.rectTransform.offsetMin = slotStatus.rectTransform.offsetMax = Vector2.zero;
+            slotStatus.font = Necrocis.GameUiTheme.LoadFont();
+            slotStatus.alignment = TextAnchor.MiddleCenter;
+            slotStatus.resizeTextForBestFit = true;
+            slotStatus.resizeTextMinSize = 14;
+            slotStatus.resizeTextMaxSize = 32;
+            slotStatus.fontStyle = FontStyle.Bold;
+            slotStatus.color = new Color(1f, .86f, .57f);
+            slotStatus.raycastTarget = false;
+            var outline = slotStatus.gameObject.AddComponent<Outline>();
+            outline.effectDistance = new Vector2(2, -2);
+            outline.effectColor = new Color(.1f, .025f, .04f, 1f);
+        }
         ApplyFillDefaults();
         ApplyIdleVisual();
         ApplyKeyLabel();
@@ -208,7 +227,8 @@ public class SkillCooldownUI : MonoBehaviour
         cooldownFillImage.fillMethod = Image.FillMethod.Vertical;
         cooldownFillImage.fillOrigin = (int)Image.OriginVertical.Bottom;
         cooldownFillImage.raycastTarget = false;
-        cooldownFillImage.color = cooldownOverlayColor;
+        // Reveal the ready icon from the bottom over the dimmed cooldown icon.
+        cooldownFillImage.color = readyIconColor;
         cooldownFillImage.fillAmount = 0f;
     }
 
@@ -238,6 +258,7 @@ public class SkillCooldownUI : MonoBehaviour
 
     private void ApplyIdleVisual()
     {
+        if (slotStatus != null) slotStatus.text = IsUnlocked ? string.Empty : "잠김";
         if (IsUnlocked)
         {
             ApplyReadyVisual();
@@ -272,7 +293,7 @@ public class SkillCooldownUI : MonoBehaviour
 
         int decimals = Mathf.Clamp(remainingTimeDecimalPlaces, 0, 3);
         double scale = decimals == 0 ? 1d : decimals == 1 ? 10d : decimals == 2 ? 100d : 1000d;
-        int displayBucket = (int)Math.Round(seconds * scale, MidpointRounding.ToEven);
+        int displayBucket = (int)Math.Ceiling(seconds * scale);
         if (displayBucket == lastDisplayedTimeBucket && decimals == lastDisplayedDecimalPlaces)
         {
             return;
@@ -280,7 +301,7 @@ public class SkillCooldownUI : MonoBehaviour
 
         lastDisplayedTimeBucket = displayBucket;
         lastDisplayedDecimalPlaces = decimals;
-        SetCooldownText(seconds.ToString(RemainingTimeFormats[decimals]));
+        SetCooldownText((displayBucket / scale).ToString(RemainingTimeFormats[decimals]));
     }
 
     private void SetCooldownText(string value)
@@ -319,7 +340,8 @@ public class SkillCooldownUI : MonoBehaviour
     {
         float progress = cooldownDuration <= 0f ? 1f : 1f - Mathf.Clamp01(remaining / cooldownDuration);
         SetFillAmount(progress);
-        UpdateRemainingText(remaining);
+        if (cooldownText != null || cooldownTMPText != null)
+            UpdateRemainingText(remaining);
     }
 
     private void SetButtonInteractableDuringCooldown(bool isCoolingDown)

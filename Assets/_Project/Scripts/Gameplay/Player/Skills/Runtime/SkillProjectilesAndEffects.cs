@@ -6,6 +6,29 @@ namespace Necrocis
 {
     public partial class PlayerClassSkillController
     {
+        // Keep authored XY sprites parallel to the screen regardless of camera pitch.
+        // The archer's directional R projectile has its own flight-axis alignment.
+        private static Quaternion SkillSpriteRotation(GameObject visual)
+        {
+            if (!visual.TryGetComponent<SpriteRenderer>(out _)) return Quaternion.identity;
+            Camera camera = DontStarveCamera.GetActiveCamera();
+            return camera != null ? camera.transform.rotation : Quaternion.identity;
+        }
+
+        // Project only the heading. Tilting the sprite into the flight plane foreshortens it.
+        private static void OrientSkillEffectToward(GameObject effect, Vector3 direction, Vector3 artAxis)
+        {
+            if (effect == null) return;
+            Camera camera = DontStarveCamera.GetActiveCamera();
+            Vector3 projected = camera != null
+                ? camera.transform.InverseTransformDirection(direction)
+                : new Vector3(direction.x, direction.z, 0f);
+            projected.z = 0f;
+            if (projected.sqrMagnitude < .0001f) return;
+            float roll = Vector3.SignedAngle(artAxis, projected, Vector3.forward);
+            effect.transform.rotation = (camera != null ? camera.transform.rotation : Quaternion.identity)
+                * Quaternion.AngleAxis(roll, Vector3.forward);
+        }
 
         private void SpawnSkillProjectile(
             GameObject prefab,
@@ -74,7 +97,7 @@ namespace Necrocis
 
             EnsureProjectilePhysics(projectileObject);
             projectileObject.transform.position = position;
-            projectileObject.transform.rotation = Quaternion.identity;
+            projectileObject.transform.rotation = SkillSpriteRotation(projectileObject);
             return projectileObject;
         }
 
@@ -208,7 +231,7 @@ namespace Necrocis
             }
 
             effect.transform.position = target.transform.position;
-            effect.transform.rotation = Quaternion.identity;
+            effect.transform.rotation = SkillSpriteRotation(effect);
             ConfigureSkillEffectRenderers(effect);
 
             TargetAttachedEffect attachedEffect = effect.GetComponent<TargetAttachedEffect>();
@@ -249,7 +272,7 @@ namespace Necrocis
                 }
 
                 effect.transform.position = position;
-                effect.transform.rotation = Quaternion.identity;
+                effect.transform.rotation = SkillSpriteRotation(effect);
                 effect.transform.localScale *= safeScaleMultiplier;
                 ConfigureSkillEffectRenderers(effect);
                 SchedulePoolReturn(effect, lifeTime);

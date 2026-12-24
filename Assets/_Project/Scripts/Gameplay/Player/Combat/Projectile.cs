@@ -348,9 +348,9 @@ namespace Necrocis
             var hitLife = new EnemyHitLife(enemy);
             try
             {
-                enemy.TakeDamage(appliedDamage, damageSource);
+                var result = enemy.TryTakeDamage(appliedDamage, damageSource);
                 if (!IsCurrentFlight(generation)) return HitResult.Terminated;
-                CombatVfx.PlayProjectileImpact(transform.position, moveDirection);
+                CombatVfx.PlayProjectileImpact(transform.position, moveDirection, result);
                 if (!IsCurrentFlight(generation)) return HitResult.Terminated;
 
                 if (effects != null && effects.IsAvailable)

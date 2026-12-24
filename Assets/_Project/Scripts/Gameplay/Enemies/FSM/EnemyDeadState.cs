@@ -7,9 +7,6 @@ namespace Necrocis
     {
         public static readonly EnemyDeadState Instance = new EnemyDeadState();
 
-        private static readonly System.Collections.Generic.HashSet<EnemyController> waitingForAnim
-            = new System.Collections.Generic.HashSet<EnemyController>();
-
         public void Enter(EnemyController enemy)
         {
             enemy.DisableCollider();
@@ -22,24 +19,15 @@ namespace Necrocis
             }
 
             // 사망 애니메이션 재생 시작
-            waitingForAnim.Add(enemy);
-            enemy.PlayDeathAnimation(() =>
-            {
-                waitingForAnim.Remove(enemy);
-            });
+            enemy.PlayDeathAnimation(null);
         }
 
         public void Update(EnemyController enemy, float deltaTime)
         {
-            // 사망 애니메이션이 끝날 때까지 대기
-            if (waitingForAnim.Contains(enemy)) return;
-
-            enemy.ReleaseToPool();
+            if (enemy.IsDeathAnimPlaying) enemy.TickDeathFade(deltaTime);
+            if (!enemy.IsDeathAnimPlaying) enemy.ReleaseToPool();
         }
 
-        public void Exit(EnemyController enemy)
-        {
-            waitingForAnim.Remove(enemy);
-        }
+        public void Exit(EnemyController enemy) { }
     }
 }

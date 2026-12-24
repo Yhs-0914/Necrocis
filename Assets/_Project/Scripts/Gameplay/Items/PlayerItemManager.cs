@@ -516,6 +516,14 @@ namespace Necrocis
 
             switch (entry.ItemId)
             {
+                case "dense_muscle": AssignStatIcon(entry, 0xF47C51, "042E7F7F3E1C08"); break;
+                case "hardened_muscle": AssignStatIcon(entry, 0xED503B, "14367F7F3E3E1C"); break;
+                case "vital_cell": AssignStatIcon(entry, 0xF55386, "00367F7F3E1C08"); break;
+                case "vital_organ": AssignStatIcon(entry, 0xDC285D, "083E3E7F3E3E08"); break;
+                case "swift_cell": AssignStatIcon(entry, 0xEFB939, "060C183E0C1830"); break;
+                case "elastic_fiber": AssignStatIcon(entry, 0x56DFB7, "3C42021C20423C"); break;
+                case "elongated_fiber": AssignStatIcon(entry, 0x79BAFF, "0000227F220000"); break;
+                case "active_fiber": AssignStatIcon(entry, 0x7DD957, "00241209122400"); break;
                 case PlayerItemIds.BeamOrganId:
                     entry.AssignIconIfMissing(GetFallbackIcon(entry.ItemId, new Color(1f, 0.35f, 0.15f), true));
                     break;
@@ -585,7 +593,14 @@ namespace Necrocis
             }
         }
 
-        private static Sprite GetFallbackIcon(string key, Color accentColor, bool beamPattern)
+        // Two hex digits per row form a seven-pixel emblem inside the cell.
+        private static void AssignStatIcon(PlayerItemEntry entry, int rgb, string rows)
+        {
+            Color32 tint = new Color32((byte)(rgb >> 16), (byte)(rgb >> 8), (byte)rgb, 255);
+            entry.AssignIconIfMissing(GetFallbackIcon(entry.ItemId, tint, false, rows));
+        }
+
+        private static Sprite GetFallbackIcon(string key, Color accentColor, bool beamPattern, string rows = null)
         {
             if (FallbackIconCache.TryGetValue(key, out Sprite cached) && cached != null)
             {
@@ -625,6 +640,22 @@ namespace Necrocis
                 }
             }
 
+            if (rows != null)
+            {
+                texture.filterMode = FilterMode.Point;
+                for (int row = 0; row < 7; row++)
+                {
+                    int bits = System.Convert.ToInt32(rows.Substring(row * 2, 2), 16);
+                    for (int x = 0; x < 28; x++)
+                    {
+                        if ((bits & (64 >> (x / 4))) == 0) continue;
+                        int top = 37 - row * 4;
+                        texture.SetPixel(10 + x, top - 4, edge);
+                        for (int y = 0; y < 4; y++)
+                            texture.SetPixel(10 + x, top - y, new Color(1f, .95f, .79f));
+                    }
+                }
+            }
             texture.Apply();
             Sprite sprite = Sprite.Create(texture, new Rect(0f, 0f, size, size), new Vector2(0.5f, 0.5f), size);
             sprite.name = $"RuntimeItemIcon_{key}";

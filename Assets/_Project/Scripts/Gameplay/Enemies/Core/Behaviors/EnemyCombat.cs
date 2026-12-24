@@ -293,7 +293,8 @@ namespace Necrocis
                 if (appliedDamage > 0f) DamageTaken?.Invoke(this, appliedDamage);
                 if (SpawnGeneration != expectedGeneration || !gameObject.activeInHierarchy) return result;
             }
-            if (appliedDamage > 0f) CombatVfx.PlayEnemyHit(this, appliedDamage, stats.IsDead);
+            float hitWeight = Mathf.Clamp01(appliedDamage / Mathf.Max(.01f, stats.MaxHealth) * 3f);
+            if (appliedDamage > 0f) CombatVfx.PlayEnemyHit(this, appliedDamage, stats.IsDead, hitWeight);
             if (fromPlayer && logDamageToConsole && config != null && !config.isElite)
             {
                 string enemyName = string.IsNullOrWhiteSpace(config.name) ? gameObject.name : config.name;
@@ -304,13 +305,13 @@ namespace Necrocis
             {
                 if (defeatEventRaised) return new DamageResult(true, appliedDamage, died: true);
                 suppressKillCredit = !fromPlayer && !hitByPlayer;
-                if (!IsBossEncounter) AudioManager.Instance?.PlaySFX("EnemyDeath");
+                if (!IsBossEncounter) AudioManager.Instance?.PlayEnemyImpact(true, hitWeight);
                 if (!suppressKillCredit) EnemyDefeatBindings.NotifyPlayerKill(this, allowHostSpawn);
                 if (SpawnGeneration != expectedGeneration || !gameObject.activeInHierarchy) return result;
                 RaiseDefeated();
                 if (SpawnGeneration == expectedGeneration && gameObject.activeInHierarchy) ChangeState(EnemyDeadState.Instance);
             }
-            else if (appliedDamage > 0f && !IsBossEncounter) AudioManager.Instance?.PlaySFX("EnemyHit");
+            else if (appliedDamage > 0f && !IsBossEncounter) AudioManager.Instance?.PlayEnemyImpact(false, hitWeight);
             return new DamageResult(true, appliedDamage, died: defeated);
         }
 

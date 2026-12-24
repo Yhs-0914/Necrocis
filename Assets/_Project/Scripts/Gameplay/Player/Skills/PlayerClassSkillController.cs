@@ -530,7 +530,8 @@ namespace Necrocis
                 else metrics.skill2Uses++;
             }
             if(slot==SkillSlot.Skill1)skill1CooldownDuration=effectiveCooldown;else skill2CooldownDuration=effectiveCooldown;
-            AudioManager.Instance?.PlaySFX("SkillUse");
+            CombatVfx.PlaySkillCast(transform, currentClass, GetFacingDirection(), slot == SkillSlot.Skill2);
+            AudioManager.Instance?.PlaySFX("SkillUse", .28f);
             CooldownStarted?.Invoke(slot, effectiveCooldown);
             return true;
         }

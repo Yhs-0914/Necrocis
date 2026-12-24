@@ -185,6 +185,8 @@ namespace Necrocis
 
             CreateActionButton("CompleteBiomeBossesButton", panelObject.transform, new Vector2(520f, -445f), new Vector2(620f, 58f), "4개 맵 보스 처치 완료 (저장 반영)", CompleteBiomeBosses, new Color(0.38f, 0.24f, 0.53f, 1f));
 
+            CreateActionButton("SpawnTrainingEnemyButton", panelObject.transform, new Vector2(-265f, -445f), new Vector2(174f, 58f), "무한 잡몹 소환", SpawnTrainingEnemy, new Color(0.17f, 0.4f, 0.5f, 1f));
+
             statusText = CreateLabel("Status", panelObject.transform, new Vector2(0f, -500f), new Vector2(1740f, 46f), 24, TextAnchor.MiddleCenter);
             statusText.color = new Color(0.97f, 0.83f, 0.35f, 1f);
             canvasObject.SetActive(false);
@@ -499,6 +501,49 @@ namespace Necrocis
             }
 
             UpdateStatus($"생성 실패: {selectedCatalogItemId}");
+        }
+
+        private void SpawnTrainingEnemy()
+        {
+            if (!IsAvailable || inputScope?.CanInteract != true) return;
+
+            PlayerController player = PlayerController.Instance != null
+                ? PlayerController.Instance
+                : GetComponent<PlayerController>();
+            if (player == null)
+            {
+                UpdateStatus("플레이어를 찾을 수 없어 잡몹을 소환하지 못했습니다.");
+                return;
+            }
+
+            Sprite sprite = TextureSpriteCache.LoadResourceSprite("FinalBoss/PhaseTwo/HomingNeuralCell");
+            if (sprite == null) sprite = TextureSpriteCache.GetCircleSprite();
+
+            var config = new EnemySpawnRuleConfig
+            {
+                name = "연습용 잡몹",
+                enableContactDamage = false,
+                isTrigger = true,
+                idleSprites = new[] { sprite },
+                scale = Vector3.one * TextureSpriteCache.GetUniformScaleForWorldSize(sprite, 1.1f)
+            };
+
+            Vector3 position = player.transform.position;
+            var enemy = new GameObject(config.name).AddComponent<EnemyController>();
+            enemy.Configure(null, config, position, position);
+            enemy.SetAiSuppressed(true);
+            enemy.SetPatternPositionLocked(true);
+            enemy.SuppressExperienceReward = true;
+            enemy.BindDamageGate(new TrainingEnemyDamageGate());
+            Physics.SyncTransforms();
+
+            UpdateStatus("현재 위치에 무한 체력 잡몹 1마리를 소환했습니다.");
+        }
+
+        private sealed class TrainingEnemyDamageGate : IEnemyDamageGate
+        {
+            public DamageBlockReason EvaluateDamage(EnemyController target, float finalDamage, HealthDeltaPreview preview)
+                => DamageBlockReason.Invincible;
         }
 
         private WorldItemSpawner ResolveWorldItemSpawner()
