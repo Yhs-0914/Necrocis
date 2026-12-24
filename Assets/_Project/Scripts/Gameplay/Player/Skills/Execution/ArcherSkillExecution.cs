@@ -9,6 +9,7 @@ namespace Necrocis
 
         private void ExecuteArcherSkill1FanShot()
         {
+            using var itemCast = BeginLinkedSkill(isE: true);
             SkillProjectileDebuff debuff = new SkillProjectileDebuff
             {
                 applyPoison = true,
@@ -41,7 +42,7 @@ namespace Necrocis
                     projectileSpeed,
                     projectileLifeTime,
                     shotDirection,
-                    debuff,
+                    debuff, itemCast,
                     false, GetSkillHealthEffectSource("archer/E"));
             }
 
@@ -66,6 +67,7 @@ namespace Necrocis
         {
             archerSkill2Running = true;
             Vector3 direction = GetArcherSkill2Direction();
+            using var itemCast = BeginLinkedSkill(isE: false);
 
             float aimDuration = Mathf.Max(0f, archerSkill2.aimDuration);
             if (aimDuration > 0f)
@@ -78,7 +80,7 @@ namespace Necrocis
                 yield return null;
             }
 
-            FireArcherSkill2Projectile(direction);
+            FireArcherSkill2Projectile(direction, itemCast);
             if (enableDebugLogs)
             {
                 Debug.Log("Archer Skill R fired a piercing cell spear.");
@@ -113,7 +115,7 @@ namespace Necrocis
         }
 
 
-        private void FireArcherSkill2Projectile(Vector3 direction)
+        private void FireArcherSkill2Projectile(Vector3 direction, DirectSkillItemCast itemCast)
         {
             Vector3 moveDirection = direction.sqrMagnitude > 0.0001f ? direction.normalized : GetFacingDirection();
             float range = Mathf.Max(0.5f, archerSkill2.range);
@@ -136,7 +138,7 @@ namespace Necrocis
                 projectile = projectileObject.AddComponent<SkillProjectile>();
             }
 
-            projectile.ConfigureVisualSorting(skillEffectSortingOrder);
+            projectile.ConfigureVisualSorting(SkillVisualLayers.BelowActors);
             projectile.ConfigureHitDetection(
                 archerSkill2.projectileHitRadius,
                 skillHitHeightOffset,
@@ -151,7 +153,24 @@ namespace Necrocis
                 enemyMask,
                 false,
                 default(SkillProjectileDebuff),
-                (enemy, position) => HandleArcherSkill2HitFromSource(enemy, position, source), source);
+                (enemy, position) => TriggerArcherSkill2VirusExplosionFromSource(enemy, position, source), source, needsPriorPoison: true, resolveDirectDamage: ResolveDirectSkillDamage,
+                forwardReach: GetSpearReach(projectileObject));
+            projectile.BindDirectSkillItemCast(itemCast, this);
+        }
+
+
+        private float GetSpearReach(GameObject shot)
+        {
+            // The bright point is at U = .975. Only the forward half of the
+            // centered sprite is solid. Its faded trailing half cannot hit.
+            if (shot.TryGetComponent(out SpriteRenderer renderer) && renderer.sprite != null)
+            {
+                const float tipU = .975f;
+                Bounds bounds = renderer.sprite.bounds;
+                float tipX = Mathf.Lerp(bounds.min.x, bounds.max.x, tipU);
+                return Mathf.Abs(tipX * renderer.transform.lossyScale.x);
+            }
+            return Mathf.Max(.5f, archerSkill2.projectileVisualLength) * .5f;
         }
 
 
@@ -169,7 +188,9 @@ namespace Necrocis
                 return null;
             }
 
-            EnsureProjectilePhysics(projectileObject);
+            // Only the directed sweep owns hits. An auto-fitted trigger would
+            // use the length of this sprite as its diameter in every direction.
+            if (projectileObject.TryGetComponent(out Collider collider)) collider.enabled = false;
             projectileObject.transform.position = spawnPosition;
             if (archerSkill2.autoRollToCamera && archerSkill2.projectilePrefab != null &&
                 archerSkill2.prefabSurfaceNormalAxis == ProjectileDirectionReferenceAxis.Forward &&
@@ -195,6 +216,7 @@ namespace Necrocis
                 projectileObject.transform.localScale = new Vector3(thickness, length * 0.5f, thickness);
             }
 
+            SkillVisualLayers.Spear(projectileObject);
             ConfigureArcherSkill2AfterImage(projectileObject);
             return projectileObject;
         }
@@ -208,6 +230,7 @@ namespace Necrocis
             }
 
             ProjectileAfterImageTrail afterImageTrail = projectileObject.GetComponent<ProjectileAfterImageTrail>();
+            if (afterImageTrail == null && !archerSkill2.enableAfterImage) return;
             if (afterImageTrail == null)
             {
                 afterImageTrail = projectileObject.AddComponent<ProjectileAfterImageTrail>();
@@ -302,28 +325,6 @@ namespace Necrocis
         }
 
 
-        private void HandleArcherSkill2EnemyHit(EnemyController enemy, Vector3 hitPosition)
-        {
-            HandleArcherSkill2HitFromSource(enemy, hitPosition, GetSkillHealthEffectSource("archer/R"));
-        }
-
-        private void HandleArcherSkill2HitFromSource(EnemyController enemy, Vector3 hitPosition, HealthEffectSource source)
-        {
-            if (enemy == null)
-            {
-                return;
-            }
-
-            EnemyStatusEffectController status = EnsureStatusController(enemy);
-            if (status == null || !status.IsPoisoned)
-            {
-                return;
-            }
-
-            TriggerArcherSkill2VirusExplosionFromSource(enemy, hitPosition, source);
-        }
-
-
         private void TriggerArcherSkill2VirusExplosion(EnemyController target, Vector3 fallbackCenter)
         {
             TriggerArcherSkill2VirusExplosionFromSource(target, fallbackCenter, GetSkillHealthEffectSource("archer/R"));
@@ -340,13 +341,14 @@ namespace Necrocis
                 archerSkill2.virusExplosionRadius,
                 enemy => enemy.TakeDamage(damage, source.WithEffect("virus-explosion")), damage);
 
-            SpawnSkillEffect(
+            var explosion = SpawnSkillEffect(
                 archerSkill2.virusExplosionEffectPrefab,
                 center,
                 archerSkill2.virusExplosionEffectLifetime,
                 Mathf.Max(0.25f, archerSkill2.virusExplosionRadius * 0.9f),
                 new Color(1f, 0.45f, 0.2f, 0.45f),
                 effectScaleMultiplier);
+            SkillVisualLayers.Virus(explosion);
 
             if (enableDebugLogs)
             {

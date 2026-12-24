@@ -31,8 +31,8 @@ namespace Necrocis
             var grid = biome.WorldToGrid(player.transform.position);
             if (!biome.IsValidPosition(grid.x, grid.y) || !biome.IsWalkable(grid.x, grid.y)) return;
             var offers = CampaignRewardRules.ChooseStarterOffers(
-                inventory.ItemEntries.Where(item => item != null).Select(item => item.ItemId),
-                inventory.AcquiredItems.Select(item => item.ItemId), Random.Range(1, int.MaxValue));
+                inventory.RewardItemIds,
+                inventory.AcquiredItems.Select(item => item.ItemId), Random.Range(1, int.MaxValue), job, LevelUpManager.GetCurrentLevel());
             if (offers.Count == 0) { starterRewardHandled = true; return; }
             var position = biome.GridToWorld(grid.x, grid.y);
             position.y = biome.GetGroundHeight(grid.x, grid.y) + itemGroundOffset;
@@ -94,8 +94,8 @@ namespace Necrocis
             var saved = SaveService.FindWorldReward(id);
             if (saved != null) return saved;
             var inventory = PlayerItemManager.Instance;
-            var offers = CampaignRewardRules.ChooseOffers(inventory.ItemEntries.Where(item => item != null).Select(item => item.ItemId),
-                inventory.AcquiredItems.Select(item => item.ItemId), preferred?.ItemId, Random.Range(1, int.MaxValue));
+            var offers = CampaignRewardRules.ChooseOffers(inventory.RewardItemIds,
+                inventory.AcquiredItems.Select(item => item.ItemId), preferred?.ItemId, Random.Range(1, int.MaxValue), LevelUpManager.GetCurrentJob(), LevelUpManager.GetCurrentLevel());
             return SaveService.RememberWorldReward(new WorldRewardSaveData
             {
                 id = id, biome = BiomeManager.Active != null ? BiomeManager.Active.BiomeType : BiomeType.None,
@@ -137,11 +137,11 @@ namespace Necrocis
             if (inventory == null) return false;
             PlayerItemManager.PlayerItemEntry entry = null;
             foreach (string id in reward.itemChoices ?? new List<string>())
-                if (inventory.TryGetItemEntry(id, out entry)) break;
+                if (inventory.IsRewardCandidate(id) && inventory.TryGetItemEntry(id, out entry)) break;
             if (entry == null)
             {
-                reward.itemChoices = CampaignRewardRules.ChooseOffers(inventory.ItemEntries.Where(item => item != null).Select(item => item.ItemId),
-                    inventory.AcquiredItems.Select(item => item.ItemId), null, Random.Range(1, int.MaxValue));
+                reward.itemChoices = CampaignRewardRules.ChooseOffers(inventory.RewardItemIds,
+                    inventory.AcquiredItems.Select(item => item.ItemId), null, Random.Range(1, int.MaxValue), LevelUpManager.GetCurrentJob(), LevelUpManager.GetCurrentLevel());
                 if (reward.itemChoices.Count == 0 || !inventory.TryGetItemEntry(reward.itemChoices[0], out entry)) return false;
                 if (SaveService.HasActiveSession) SaveService.TrySaveActiveRun(out _);
             }

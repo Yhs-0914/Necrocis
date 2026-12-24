@@ -13,7 +13,7 @@ namespace Necrocis
             if(ownership!=null)return;
             ownership=new ItemOwnershipTransitions(this);
             queries=new ItemCombatQueries(this);
-            timed=new ItemTimedModifiers(this,ownership,queries);
+            timed=new ItemTimedModifiers(this,ownership);
             attack=new ItemAttackEffects(this,ownership,queries,timed);
             ownership.timed=timed;
             ownership.attack=attack;
@@ -24,6 +24,7 @@ namespace Necrocis
         private ItemCombatQueries Queries {get{EnsureExecutors();return queries;}}
         IItemCombatSettings IItemCombatHost.Settings=>this;
         Transform IItemCombatHost.Transform=>transform;
+        SavedItemStateData IItemCombatHost.TakeRestoringItemState(string id) => itemManager?.TakeRestoringItemState(id);
         bool IItemCombatHost.RunRevivalUsed { get => itemManager != null && itemManager.SplitRegenerationUsedForRun; set { if (itemManager != null) itemManager.SplitRegenerationUsedForRun = value; } }
         bool IItemCombatHost.HasStatsOwner=>playerStats!=null;
         bool IItemCombatHost.HasManagedStatsOwner=>!ReferenceEquals(playerStats,null);
@@ -42,6 +43,7 @@ namespace Necrocis
         List<EnemyController> IItemCombatHost.SharedTargets=>tempEnemyTargets;
         ItemKillEffectState IItemCombatHost.KillState=>killState;
         ItemCompanionRuntime IItemCombatHost.Companions=>Companions;
+        void IItemCombatHost.ClearInfectedHosts() => companionRuntime?.ClearInfectedHosts();
         int IItemCombatHost.ExistingCompanionCount=>companionRuntime!=null?companionRuntime.ActiveCount:0;
         SpriteRenderer IItemCombatHost.UnstableCoreOverlay=>unstableCoreOverlay;
         bool IItemCombatHost.Enabled{get=>enabled;set=>enabled=value;}
@@ -61,21 +63,26 @@ namespace Necrocis
             }
         }
         void IItemCombatHost.SleepEmptyInventory(){disablingForEmptyInventory=true;enabled=false;}
+        double? IItemCombatHost.LastActiveChannelPulse => GetComponent<PlayerAttack>()?.LastActiveChannelPulse;
+        double IItemCombatHost.CombatDeadline() => CombatDeadline();
+        void IItemCombatHost.SyncCombatRecovery() => SyncCombatRecovery();
         void IItemCombatHost.Heal(float amount,HealthEffectSource source)=>playerStats.Heal(amount,source);
         void IItemCombatHost.TakeDamage(float amount,HealthEffectSource source)=>playerStats.TakeDamage(amount,source);
-        void IItemCombatHost.ApplyBypassDamage(float amount,HealthEffectSource source)
+        void IItemCombatHost.PayHealthCost(float amount,HealthEffectSource source)
         {
             var coordinator=GetComponent<PlayerDamageCoordinator>();
-            if(coordinator!=null)coordinator.ApplyBypassDamage(amount,source);
-            else playerStats.TakeDamage(amount,source);
+            if (coordinator != null) coordinator.PayHealthCost(amount, source);
+            else
+            {
+                var stats = playerStats.RuntimeStats;
+                stats.TryApplyDamage(stats.PreviewDamage(amount, source), out _, isHealthCost: true);
+            }
         }
-        void IItemCombatHost.SpawnTentacleStrikeVisual(Vector3 hitPosition)
-            => ItemTentacleVfx.PlayStrike(this, hitPosition);
+        Vector3 IItemCombatHost.GetPlayerVisualCenter()=>GetPlayerVisualCenter();
+        void IItemCombatHost.PlayOrganTentacleStrike(EnemyController enemy)
+            => OrganTentacleStrikeVisual.Play(enemy, tentacleStrikes);
         void IItemCombatHost.SpawnOverheatExplosionVisual()=>SpawnOverheatExplosionVisual();
-        void IItemCombatHost.SpawnTentacleBindVisual(EnemyHitLife target, float duration)
-            => ItemTentacleVfx.PlayBind(this, target, duration);
         void IItemCombatHost.ClearPlateletMembraneOutline()=>ClearPlateletMembraneOutline();
         void IItemCombatHost.UpdatePlateletMembraneOutline()=>UpdatePlateletMembraneOutline();
-        void IItemCombatHost.ClearKillChainStatBuff(object source,ref float value)=>ClearKillChainStatBuff(source,ref value);
     }
 }

@@ -2,42 +2,44 @@ using System;
 
 namespace Necrocis
 {
+    public enum EnemyDamageKind { DirectCombat, Environment, Periodic }
+
     // Final outgoing damage, including difficulty/progression. Safe to keep in a projectile/DoT.
     public readonly struct EnemyDamageRequest
     {
         public float Amount { get; }
-        public bool IsTerrainDamage { get; }
-        public bool IsContactDamage => !IsTerrainDamage && EffectSource.EffectId.EndsWith("contact", StringComparison.Ordinal);
         public HealthEffectSource EffectSource { get; }
+        public EnemyDamageKind Kind { get; }
         private readonly EnemyController source;
         private readonly uint generation;
-        public bool IsCombatDamage => !IsTerrainDamage && ( !ReferenceEquals(source, null) || EffectSource == HealthEffectSource.Legacy
-            || EffectSource.EffectId.StartsWith("final-boss/", StringComparison.Ordinal));
         public EnemyController Source => source != null && source.SpawnGeneration == generation
             && source.gameObject.activeInHierarchy ? source : null;
 
         public EnemyDamageRequest(float amount, EnemyController source)
             : this(amount, source, source != null ? source.SpawnGeneration : 0,
-                source != null ? source.GetHealthEffectSource("attack") : HealthEffectSource.Legacy)
+                source != null ? source.GetHealthEffectSource("attack") : HealthEffectSource.Legacy, EnemyDamageKind.DirectCombat)
         {
         }
 
-        public EnemyDamageRequest(float amount, EnemyController source, HealthEffectSource effectSource)
-            : this(amount, source, source != null ? source.SpawnGeneration : 0, effectSource)
+        public EnemyDamageRequest(float amount, EnemyController source, HealthEffectSource effectSource,
+            EnemyDamageKind kind = EnemyDamageKind.DirectCombat)
+            : this(amount, source, source != null ? source.SpawnGeneration : 0, effectSource, kind)
         {
         }
 
-        private EnemyDamageRequest(float amount, EnemyController source, uint generation, HealthEffectSource effectSource, bool terrain = false)
+        private EnemyDamageRequest(float amount, EnemyController source, uint generation, HealthEffectSource effectSource,
+            EnemyDamageKind kind)
         {
             if (!MonsterBalanceNumbers.NonNegative(amount)) throw new ArgumentOutOfRangeException(nameof(amount));
-            Amount = amount; IsTerrainDamage = terrain;
+            Amount = amount;
             this.source = source;
             this.generation = generation;
             EffectSource = effectSource;
+            Kind = kind;
         }
 
-        public EnemyDamageRequest AsTerrain() => new EnemyDamageRequest(Amount, source, generation, EffectSource, true);
-        public EnemyDamageRequest WithAmount(float amount) => new EnemyDamageRequest(amount, source, generation, EffectSource, IsTerrainDamage);
-        public EnemyDamageRequest WithEffect(string effectId) => new EnemyDamageRequest(Amount, source, generation, EffectSource.WithEffect(effectId), IsTerrainDamage);
+        public EnemyDamageRequest WithAmount(float amount) => new EnemyDamageRequest(amount, source, generation, EffectSource, Kind);
+        public EnemyDamageRequest WithEffect(string effectId) => new EnemyDamageRequest(Amount, source, generation, EffectSource.WithEffect(effectId), Kind);
+        internal EnemyDamageRequest WithKind(EnemyDamageKind kind) => new EnemyDamageRequest(Amount, source, generation, EffectSource, kind);
     }
 }

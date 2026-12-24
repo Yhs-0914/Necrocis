@@ -22,6 +22,7 @@ namespace Necrocis
     {
         public static Func<GameObject,IItemStatRecipient> StatRecipient;
         public static Action<IItemStatRecipient,float> Heal;
+        public static Action<PlayerItemManager> NormalizeCapacity;
         public static Func<int> SlotOverride;
         public static Func<ItemDescriptionPolicy> DescriptionPolicy;
         public static Action<PlayerItemBase,IItemStatRecipient> ApplyImplementation;

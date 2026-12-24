@@ -72,7 +72,7 @@ namespace Necrocis
             rewardRequested = ui.RequestReward(reward.itemChoices, selected =>
             {
                 if (this == null || reward.collected) return;
-                WorldItemRewardChoice.PlayPickup(player, selected, transform.position + Vector3.up * 0.45f);
+                WorldItemRewardChoice.PlayPickupSound(itemManager, selected);
                 SaveService.CompleteWorldReward(reward);
                 collected = true;
                 Destroy(gameObject);

@@ -97,6 +97,7 @@ namespace Necrocis
                     pillar?.Initialize(this, map);
             sealGauge.BindSeals(pillars);
             initialized = true;
+            WorldProgressBindings.Encounters.BeginBossCombat(null);
             SpawnInitialMinions();
             nextSpawnTime = Time.time + spawnInterval;
         }

@@ -33,6 +33,8 @@ public class SkillCooldownUI : MonoBehaviour
 
     private Text slotStatus;
     private Coroutine cooldownCoroutine;
+    // Linked skill timers can change rate while the indicator is already running.
+    public Func<float> ReadRemaining { private get; set; }
     private float cooldownDuration;
     private float remainingCooldown;
     private float normalizedProgress;
@@ -186,7 +188,7 @@ public class SkillCooldownUI : MonoBehaviour
         while (remainingCooldown > 0f)
         {
             float deltaTime = useUnscaledTime ? Time.unscaledDeltaTime : Time.deltaTime;
-            remainingCooldown = Mathf.Max(0f, remainingCooldown - deltaTime);
+            remainingCooldown = Mathf.Max(0f, ReadRemaining?.Invoke() ?? remainingCooldown - deltaTime);
             UpdateVisualByRemainingTime(remainingCooldown);
             yield return null;
         }

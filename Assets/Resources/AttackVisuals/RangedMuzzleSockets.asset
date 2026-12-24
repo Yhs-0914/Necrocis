@@ -1,0 +1,164 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5e2c56e849f49e2be537e2aaee5d176, type: 3}
+  m_Name: RangedMuzzleSockets
+  m_EditorClassIdentifier: Assembly-CSharp::Necrocis.RangedMuzzleSockets
+  sockets:
+  - sprite: {fileID: 473467103, guid: a71f4732a4349ab45b4b1d038597c5f8, type: 3}
+    pixel: {x: 11.5, y: 13.5}
+  - sprite: {fileID: 1733217041, guid: a71f4732a4349ab45b4b1d038597c5f8, type: 3}
+    pixel: {x: 10.5, y: 19.5}
+    beamPose: {fileID: 21300101, guid: bd13c103ebd84f93a7536bea66c14f93, type: 3}
+  - sprite: {fileID: 2031901382, guid: a71f4732a4349ab45b4b1d038597c5f8, type: 3}
+    pixel: {x: 12.5, y: 11.5}
+    beamPose: {fileID: 21300102, guid: bd13c103ebd84f93a7536bea66c14f93, type: 3}
+  - sprite: {fileID: -1032360651, guid: a71f4732a4349ab45b4b1d038597c5f8, type: 3}
+    pixel: {x: 12.5, y: 10.5}
+    beamPose: {fileID: 21300103, guid: bd13c103ebd84f93a7536bea66c14f93, type: 3}
+  - sprite: {fileID: -1086118437, guid: a71f4732a4349ab45b4b1d038597c5f8, type: 3}
+    pixel: {x: 12.5, y: 12.5}
+    beamPose: {fileID: 21300104, guid: bd13c103ebd84f93a7536bea66c14f93, type: 3}
+  - sprite: {fileID: -142706833, guid: a71f4732a4349ab45b4b1d038597c5f8, type: 3}
+    pixel: {x: 10.5, y: 16.5}
+  - sprite: {fileID: -1419643422, guid: a71f4732a4349ab45b4b1d038597c5f8, type: 3}
+    pixel: {x: 12.5, y: 12.5}
+  - sprite: {fileID: -899670226, guid: f6b1c8cfcf35f2f4bae2583f3994ec92, type: 3}
+    pixel: {x: 12.5, y: 21.5}
+  - sprite: {fileID: 1131253077, guid: f6b1c8cfcf35f2f4bae2583f3994ec92, type: 3}
+    pixel: {x: 12.5, y: 20.5}
+    beamPose: {fileID: 21300105, guid: bd13c103ebd84f93a7536bea66c14f93, type: 3}
+  - sprite: {fileID: 611762123, guid: f6b1c8cfcf35f2f4bae2583f3994ec92, type: 3}
+    pixel: {x: 12.5, y: 19.5}
+    beamPose: {fileID: 21300106, guid: bd13c103ebd84f93a7536bea66c14f93, type: 3}
+  - sprite: {fileID: 796117679, guid: f6b1c8cfcf35f2f4bae2583f3994ec92, type: 3}
+    pixel: {x: 9.5, y: 23.5}
+  - sprite: {fileID: -1440868619, guid: f6b1c8cfcf35f2f4bae2583f3994ec92, type: 3}
+    pixel: {x: 11.5, y: 19.5}
+    beamPose: {fileID: 21300108, guid: bd13c103ebd84f93a7536bea66c14f93, type: 3}
+  - sprite: {fileID: -1649178037, guid: f6b1c8cfcf35f2f4bae2583f3994ec92, type: 3}
+    pixel: {x: 12.5, y: 17.5}
+  - sprite: {fileID: -222998668, guid: f6b1c8cfcf35f2f4bae2583f3994ec92, type: 3}
+    pixel: {x: 11.5, y: 22.5}
+  - sprite: {fileID: 1538301260, guid: f6b1c8cfcf35f2f4bae2583f3994ec92, type: 3}
+    pixel: {x: 12.5, y: 19.5}
+  - sprite: {fileID: 1026968551, guid: 1c4c19e0b74898b4d9f97fbd006e2d34, type: 3}
+    pixel: {x: 6.5, y: 13.5}
+  - sprite: {fileID: -109901780, guid: 1c4c19e0b74898b4d9f97fbd006e2d34, type: 3}
+    pixel: {x: 4.5, y: 13.5}
+    beamPose: {fileID: 21300109, guid: bd13c103ebd84f93a7536bea66c14f93, type: 3}
+  - sprite: {fileID: 1358352355, guid: 1c4c19e0b74898b4d9f97fbd006e2d34, type: 3}
+    pixel: {x: 2.5, y: 13.5}
+    beamPose: {fileID: 21300110, guid: bd13c103ebd84f93a7536bea66c14f93, type: 3}
+  - sprite: {fileID: 396661531, guid: 1c4c19e0b74898b4d9f97fbd006e2d34, type: 3}
+    pixel: {x: 0.5, y: 13.5}
+    beamPose: {fileID: 21300111, guid: bd13c103ebd84f93a7536bea66c14f93, type: 3}
+  - sprite: {fileID: -1919738816, guid: 1c4c19e0b74898b4d9f97fbd006e2d34, type: 3}
+    pixel: {x: 4.5, y: 11.5}
+    beamPose: {fileID: 21300112, guid: bd13c103ebd84f93a7536bea66c14f93, type: 3}
+  - sprite: {fileID: -1120030093, guid: 1c4c19e0b74898b4d9f97fbd006e2d34, type: 3}
+    pixel: {x: 5.5, y: 12.5}
+  - sprite: {fileID: -1825373977, guid: 1c4c19e0b74898b4d9f97fbd006e2d34, type: 3}
+    pixel: {x: 6.5, y: 13.5}
+  - sprite: {fileID: 1854845344, guid: 91408e7b1930021409373f88edded66b, type: 3}
+    pixel: {x: 17.5, y: 13.5}
+  - sprite: {fileID: 185265195, guid: 91408e7b1930021409373f88edded66b, type: 3}
+    pixel: {x: 17.5, y: 13.5}
+    beamPose: {fileID: 21300113, guid: bd13c103ebd84f93a7536bea66c14f93, type: 3}
+  - sprite: {fileID: -1019248385, guid: 91408e7b1930021409373f88edded66b, type: 3}
+    pixel: {x: 23.5, y: 13.5}
+    beamPose: {fileID: 21300114, guid: bd13c103ebd84f93a7536bea66c14f93, type: 3}
+  - sprite: {fileID: 453055036, guid: 91408e7b1930021409373f88edded66b, type: 3}
+    pixel: {x: 26.5, y: 13.5}
+    beamPose: {fileID: 21300115, guid: bd13c103ebd84f93a7536bea66c14f93, type: 3}
+  - sprite: {fileID: -1862753149, guid: 91408e7b1930021409373f88edded66b, type: 3}
+    pixel: {x: 18.5, y: 11.5}
+    beamPose: {fileID: 21300116, guid: bd13c103ebd84f93a7536bea66c14f93, type: 3}
+  - sprite: {fileID: 29129795, guid: 91408e7b1930021409373f88edded66b, type: 3}
+    pixel: {x: 17.5, y: 12.5}
+  - sprite: {fileID: -1378290488, guid: 91408e7b1930021409373f88edded66b, type: 3}
+    pixel: {x: 17.5, y: 13.5}
+  - sprite: {fileID: -274872550, guid: 91408e7b1930021409373f88edded66b, type: 3}
+    pixel: {x: 17.5, y: 13.5}
+  - sprite: {fileID: -14930700, guid: 0bb24eaba23805c41ac2d4d289729d87, type: 3}
+    pixel: {x: 11.5, y: 13.5}
+  - sprite: {fileID: -186876251, guid: 0bb24eaba23805c41ac2d4d289729d87, type: 3}
+    pixel: {x: 7.5, y: 15.5}
+    beamPose: {fileID: 21300117, guid: bd13c103ebd84f93a7536bea66c14f93, type: 3}
+  - sprite: {fileID: 1399142536, guid: 0bb24eaba23805c41ac2d4d289729d87, type: 3}
+    pixel: {x: 5.5, y: 12.5}
+    beamPose: {fileID: 21300118, guid: bd13c103ebd84f93a7536bea66c14f93, type: 3}
+  - sprite: {fileID: 1756949266, guid: 0bb24eaba23805c41ac2d4d289729d87, type: 3}
+    pixel: {x: 4.5, y: 9.5}
+    beamPose: {fileID: 21300119, guid: bd13c103ebd84f93a7536bea66c14f93, type: 3}
+  - sprite: {fileID: 1769731569, guid: 0bb24eaba23805c41ac2d4d289729d87, type: 3}
+    pixel: {x: 9.5, y: 10.5}
+    beamPose: {fileID: 21300120, guid: bd13c103ebd84f93a7536bea66c14f93, type: 3}
+  - sprite: {fileID: 1682209298, guid: 0bb24eaba23805c41ac2d4d289729d87, type: 3}
+    pixel: {x: 10.5, y: 14.5}
+  - sprite: {fileID: 1748518814, guid: 0bb24eaba23805c41ac2d4d289729d87, type: 3}
+    pixel: {x: 11.5, y: 13.5}
+  - sprite: {fileID: 592109666, guid: 60086018e4d26c24cb8f445c02f7d73c, type: 3}
+    pixel: {x: 11.5, y: 13.5}
+  - sprite: {fileID: 1413492923, guid: 60086018e4d26c24cb8f445c02f7d73c, type: 3}
+    pixel: {x: 15.5, y: 15.5}
+    beamPose: {fileID: 21300121, guid: bd13c103ebd84f93a7536bea66c14f93, type: 3}
+  - sprite: {fileID: -1056920907, guid: 60086018e4d26c24cb8f445c02f7d73c, type: 3}
+    pixel: {x: 20.5, y: 12.5}
+    beamPose: {fileID: 21300122, guid: bd13c103ebd84f93a7536bea66c14f93, type: 3}
+  - sprite: {fileID: 691243504, guid: 60086018e4d26c24cb8f445c02f7d73c, type: 3}
+    pixel: {x: 20.5, y: 9.5}
+    beamPose: {fileID: 21300123, guid: bd13c103ebd84f93a7536bea66c14f93, type: 3}
+  - sprite: {fileID: 27914981, guid: 60086018e4d26c24cb8f445c02f7d73c, type: 3}
+    pixel: {x: 13.5, y: 10.5}
+    beamPose: {fileID: 21300124, guid: bd13c103ebd84f93a7536bea66c14f93, type: 3}
+  - sprite: {fileID: 329601219, guid: 60086018e4d26c24cb8f445c02f7d73c, type: 3}
+    pixel: {x: 12.5, y: 14.5}
+  - sprite: {fileID: -1789705467, guid: 60086018e4d26c24cb8f445c02f7d73c, type: 3}
+    pixel: {x: 12.5, y: 13.5}
+  - sprite: {fileID: -788079195, guid: feaab75d677f98d40ab43fff035f1595, type: 3}
+    pixel: {x: 5.5, y: 19.5}
+  - sprite: {fileID: -1325355417, guid: feaab75d677f98d40ab43fff035f1595, type: 3}
+    pixel: {x: 3.5, y: 22.5}
+    beamPose: {fileID: 21300125, guid: bd13c103ebd84f93a7536bea66c14f93, type: 3}
+  - sprite: {fileID: 1441486747, guid: feaab75d677f98d40ab43fff035f1595, type: 3}
+    pixel: {x: 4.5, y: 21.5}
+    beamPose: {fileID: 21300126, guid: bd13c103ebd84f93a7536bea66c14f93, type: 3}
+  - sprite: {fileID: -874047568, guid: feaab75d677f98d40ab43fff035f1595, type: 3}
+    pixel: {x: 3.5, y: 17.5}
+    beamPose: {fileID: 21300127, guid: bd13c103ebd84f93a7536bea66c14f93, type: 3}
+  - sprite: {fileID: -940766273, guid: feaab75d677f98d40ab43fff035f1595, type: 3}
+    pixel: {x: 4.5, y: 18.5}
+    beamPose: {fileID: 21300128, guid: bd13c103ebd84f93a7536bea66c14f93, type: 3}
+  - sprite: {fileID: 1761766204, guid: feaab75d677f98d40ab43fff035f1595, type: 3}
+    pixel: {x: 5.5, y: 20.5}
+  - sprite: {fileID: -909269295, guid: feaab75d677f98d40ab43fff035f1595, type: 3}
+    pixel: {x: 4.5, y: 19.5}
+  - sprite: {fileID: 544086308, guid: feaab75d677f98d40ab43fff035f1595, type: 3}
+    pixel: {x: 5.5, y: 19.5}
+  - sprite: {fileID: 454686028, guid: 32b5e832442b87c41a34efc97b6a9323, type: 3}
+    pixel: {x: 18.5, y: 19.5}
+  - sprite: {fileID: -1399119966, guid: 32b5e832442b87c41a34efc97b6a9323, type: 3}
+    pixel: {x: 15.5, y: 22.5}
+    beamPose: {fileID: 21300129, guid: bd13c103ebd84f93a7536bea66c14f93, type: 3}
+  - sprite: {fileID: -1708288852, guid: 32b5e832442b87c41a34efc97b6a9323, type: 3}
+    pixel: {x: 14.5, y: 21.5}
+    beamPose: {fileID: 21300130, guid: bd13c103ebd84f93a7536bea66c14f93, type: 3}
+  - sprite: {fileID: 1779661732, guid: 32b5e832442b87c41a34efc97b6a9323, type: 3}
+    pixel: {x: 16.5, y: 17.5}
+    beamPose: {fileID: 21300131, guid: bd13c103ebd84f93a7536bea66c14f93, type: 3}
+  - sprite: {fileID: 251215034, guid: 32b5e832442b87c41a34efc97b6a9323, type: 3}
+    pixel: {x: 17.5, y: 18.5}
+    beamPose: {fileID: 21300132, guid: bd13c103ebd84f93a7536bea66c14f93, type: 3}
+  - sprite: {fileID: -559522082, guid: 32b5e832442b87c41a34efc97b6a9323, type: 3}
+    pixel: {x: 19.5, y: 20.5}
+  - sprite: {fileID: -19540089, guid: 32b5e832442b87c41a34efc97b6a9323, type: 3}
+    pixel: {x: 17.5, y: 19.5}

@@ -80,6 +80,9 @@ namespace Necrocis
         public EnemySpawnRuleConfig Config => config;
         public CharacterStats Stats => stats;
         public EnemyStatusEffectController StatusEffects => statusEffectController;
+        private SpriteRenderer statusBodyOverride;
+        internal SpriteRenderer StatusBody => statusBodyOverride != null ? statusBodyOverride : spriteRenderer;
+        internal void SetStatusBody(SpriteRenderer renderer) => statusBodyOverride = renderer;
         public static IReadOnlyList<EnemyController> ActiveEnemyControllers => ActiveEnemies;
         private static readonly HashSet<EnemyController> ActiveMembership = new HashSet<EnemyController>();
         internal static bool IsRegisteredActive(EnemyController enemy) => ActiveMembership.Contains(enemy);

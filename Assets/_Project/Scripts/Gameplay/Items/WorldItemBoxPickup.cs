@@ -59,7 +59,7 @@ namespace Necrocis
             {
                 if (this == null || collected || reward.collected) return;
                 collected = true;
-                WorldItemRewardChoice.PlayPickup(player, selected, player.transform.position);
+                WorldItemRewardChoice.PlayPickupSound(itemManager, selected);
                 SaveService.CompleteWorldReward(reward);
                 Destroy(gameObject);
             }))

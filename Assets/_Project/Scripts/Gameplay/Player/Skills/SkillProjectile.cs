@@ -4,6 +4,9 @@ using UnityEngine;
 
 namespace Necrocis
 {
+    public delegate void DirectSkillHitHandler(EnemyController target, uint generation, float damage,
+        Vector3 position, DamageResult result);
+
     [System.Serializable]
     public struct SkillProjectileDebuff
     {
@@ -51,12 +54,19 @@ namespace Necrocis
         private float despawnTime;
         private bool initialized;
         private Collider hitCollider;
+        private float forwardReach;
+        private RaycastHit[] sweepBuffer;
         private bool hasImpacted = true;
         private uint launchGeneration;
         private int visualSortingOrder = 5200;
         private Collider[] hitBuffer = new Collider[HitBufferSize];
         private readonly HashSet<long> hitEnemyIds = new HashSet<long>();
         private Action<EnemyController, Vector3> onEnemyHit;
+        private DirectSkillHitHandler onDirectPlayerHit;
+        private Func<EnemyController, float, float> resolveDirectDamage;
+        private DirectSkillItemCast itemCast;
+        private PlayerClassSkillController skillOwner;
+        private bool needsPriorPoison;
         private int propAttackToken;
 
         public void Launch(
@@ -68,7 +78,11 @@ namespace Necrocis
             bool shouldDisableOnHit,
             SkillProjectileDebuff debuff,
             Action<EnemyController, Vector3> onEnemyHit = null,
-            HealthEffectSource? source = null)
+            HealthEffectSource? source = null,
+            DirectSkillHitHandler onDirectPlayerHit = null,
+            bool needsPriorPoison = false,
+            Func<EnemyController, float, float> resolveDirectDamage = null,
+            float forwardReach = 0f)
         {
             unchecked { launchGeneration++; }
             moveDirection = direction.sqrMagnitude > 0.0001f ? direction.normalized : Vector3.forward;
@@ -82,12 +96,29 @@ namespace Necrocis
             disableOnHit = shouldDisableOnHit;
             this.debuff = debuff;
             this.onEnemyHit = onEnemyHit;
+            this.onDirectPlayerHit = onDirectPlayerHit;
+            ReleaseItemCast();
+            this.needsPriorPoison = needsPriorPoison;
+            this.resolveDirectDamage = resolveDirectDamage;
+            this.forwardReach = forwardReach;
             hitCollider = GetComponent<Collider>();
             propAttackToken = ResidueRubble.NextAttackToken();
             despawnTime = Time.time + lifeTime;
             initialized = true;
             hasImpacted = false;
             hitEnemyIds.Clear();
+        }
+
+        internal void BindDirectSkillItemCast(DirectSkillItemCast cast, PlayerClassSkillController owner)
+        {
+            itemCast = cast;
+            skillOwner = owner;
+        }
+
+        private void ReleaseItemCast()
+        {
+            itemCast = default;
+            skillOwner = null;
         }
 
         public void ConfigureHitDetection(float radius, float heightOffset, float verticalHalfHeight)
@@ -116,16 +147,21 @@ namespace Necrocis
             uint generation = launchGeneration;
             if (hasImpacted || !IsCurrentFlight(generation)) return;
 
-            Vector3 nextPosition = transform.position + moveDirection * speed * Time.deltaTime;
+            Vector3 start = transform.position;
+            float travel = speed * Time.deltaTime;
+            Vector3 nextPosition = start + moveDirection * travel;
             if (keepFlightHeight)
             {
                 nextPosition.y = flightHeight;
             }
 
-            ResidueRubble.HitAlongSegment(transform.position, nextPosition, hitCheckRadius, damage, targetMask, propAttackToken);
+            // The end cap already extends one radius beyond its center.
+            float extension = Mathf.Max(0f, forwardReach - hitCheckRadius);
+            ResidueRubble.HitAlongSegment(start, nextPosition + moveDirection * extension, hitCheckRadius, damage, targetMask, propAttackToken);
             if (!IsCurrentFlight(generation)) return;
             transform.position = nextPosition;
-            TryDetectHitByOverlap();
+            if (forwardReach > 0f) SweepForward(start, travel + extension, generation);
+            else TryDetectHitByOverlap();
             if (hasImpacted || !IsCurrentFlight(generation)) return;
 
             if (Time.time >= despawnTime)
@@ -136,12 +172,23 @@ namespace Necrocis
 
         private void OnTriggerEnter(Collider other)
         {
-            if (hasImpacted)
-            {
-                return;
-            }
-
+            if (hasImpacted || forwardReach > 0f) return;
             TryApplyHit(other);
+        }
+
+        private void SweepForward(Vector3 start, float length, uint generation)
+        {
+            sweepBuffer ??= new RaycastHit[HitBufferSize];
+            using var contacts = ListLease<Projectile.TargetContact>.Rent();
+            Projectile.CollectTargetContacts(start + Vector3.up * hitCheckHeightOffset, hitCheckVerticalHalfHeight,
+                moveDirection, length, hitCheckRadius + PlayerAttackGeometry.Padding, targetMask, true,
+                ref hitBuffer, ref sweepBuffer, contacts.Items);
+            foreach (var contact in contacts.Items)
+            {
+                Collider other = contact.Collider;
+                if (!contact.Life.IsCurrent || other == null || !other.enabled || !other.gameObject.activeInHierarchy) continue;
+                if (TryApplyHit(other) == HitResult.Terminated || !IsCurrentFlight(generation)) return;
+            }
         }
 
         private void TryDetectHitByOverlap()
@@ -211,8 +258,17 @@ namespace Necrocis
                 return HitResult.Ignored;
             }
 
-            Vector3 receivingCenter=transform.position+Vector3.up*hitCheckHeightOffset;
-            if(!EnemyReceivingShape.Allows(enemy,other) || !EnemyReceivingShape.IntersectsCapsule(enemy,receivingCenter+Vector3.up*hitCheckVerticalHalfHeight,receivingCenter-Vector3.up*hitCheckVerticalHalfHeight,Mathf.Max(Mathf.Max(.05f,hitCheckRadius),PlayerAttackGeometry.ColliderRadius(hitCollider))+PlayerAttackGeometry.Padding))return HitResult.Ignored;
+            if (!EnemyReceivingShape.Allows(enemy, other)) return HitResult.Ignored;
+            // The sweep already verified contact against the actual receiving regions
+            // along its length. The point overlap check only applies to round shots.
+            if (forwardReach <= 0f)
+            {
+                Vector3 center = transform.position + Vector3.up * hitCheckHeightOffset;
+                Vector3 axis = Vector3.up * hitCheckVerticalHalfHeight;
+                float radius = Mathf.Max(.05f, Mathf.Max(hitCheckRadius, PlayerAttackGeometry.ColliderRadius(hitCollider)));
+                if (!EnemyReceivingShape.IntersectsCapsule(enemy, center + axis, center - axis, radius + PlayerAttackGeometry.Padding))
+                    return HitResult.Ignored;
+            }
             long enemyId = enemy.LogicalLife?.Id ?? (long.MinValue+unchecked((uint)enemy.GetInstanceID()));
             if (!hitEnemyIds.Add(enemyId))
             {
@@ -222,31 +278,45 @@ namespace Necrocis
             bool terminates = disableOnHit || IsBossTarget(enemy);
             if (terminates) hasImpacted = true; // Reserve this hit before invoking damage and skill callbacks.
             var hitLife = new EnemyHitLife(enemy);
+            Vector3 directHitPosition = new Vector3(transform.position.x, enemy.transform.position.y, transform.position.z);
             try
             {
-                enemy.TakeDamage(damage, damageSource);
+                bool allowCallback = !needsPriorPoison || (enemy.StatusEffects != null && enemy.StatusEffects.IsPoisoned);
+                float impactDamage = resolveDirectDamage != null ? resolveDirectDamage(enemy, damage) : damage;
+                var impact = itemCast.Fissure?.Prepare(enemy) ?? default;
+                var wick = itemCast.Wick.Prepare(enemy);
+                var links = itemCast.Links;
+                var directHit = itemCast.ApplyDamage(enemy, impactDamage, damageSource);
                 if (!IsCurrentFlight(generation)) return HitResult.Terminated;
-                EnemyStatusEffectController status = hitLife.IsCurrent ? EnsureStatusController(enemy) : null;
+                skillOwner?.ApplyDirectSkillItemEffects(enemy, hitLife.Generation, impactDamage, directHitPosition, directHit, impact, wick);
+                links?.ResolveResonance();
                 if (!IsCurrentFlight(generation)) return HitResult.Terminated;
-                if (hitLife.IsCurrent && debuff.applyStun)
+                onDirectPlayerHit?.Invoke(enemy, hitLife.Generation, impactDamage, directHitPosition, directHit);
+                if (!IsCurrentFlight(generation)) return HitResult.Terminated;
+                bool canDebuff = directHit.HitAccepted && hitLife.IsCurrent && !enemy.IsDead;
+                EnemyStatusEffectController status = canDebuff ? EnsureStatusController(enemy) : null;
+                if (!IsCurrentFlight(generation)) return HitResult.Terminated;
+                if (canDebuff && hitLife.IsCurrent && !enemy.IsDead && debuff.applyStun)
                 {
                     status?.ApplyStun(debuff.stunDuration);
                     if (!IsCurrentFlight(generation)) return HitResult.Terminated;
                 }
 
-                if (hitLife.IsCurrent && debuff.applyPoison)
+                if (canDebuff && hitLife.IsCurrent && !enemy.IsDead && debuff.applyPoison)
                 {
-                    status?.ApplyPoison(debuff.poisonDuration, debuff.poisonTickInterval, debuff.poisonTickDamage, damageSource.WithEffect("poison"));
+                    bool startedPoison = status?.ApplyPoisonCourse(debuff.poisonDuration, debuff.poisonTickInterval,
+                        debuff.poisonTickDamage, damageSource.WithEffect("poison")) == true;
+                    wick.Resolve(directHit, startedPoison);
                     if (!IsCurrentFlight(generation)) return HitResult.Terminated;
                 }
 
-                if (hitLife.IsCurrent && debuff.applyDamageTakenIncrease)
+                if (canDebuff && hitLife.IsCurrent && !enemy.IsDead && debuff.applyDamageTakenIncrease)
                 {
                     status?.ApplyDamageTakenIncrease(debuff.damageTakenIncreaseRatio, debuff.damageTakenIncreaseDuration);
                     if (!IsCurrentFlight(generation)) return HitResult.Terminated;
                 }
 
-                if (hitLife.HasNotRespawned) onEnemyHit?.Invoke(enemy, transform.position);
+                if (directHit.HitAccepted && allowCallback && hitLife.HasNotRespawned) onEnemyHit?.Invoke(enemy, transform.position);
                 if (!IsCurrentFlight(generation)) return HitResult.Terminated;
                 SpawnHitEffect(transform.position);
                 if (!IsCurrentFlight(generation)) return HitResult.Terminated;
@@ -370,6 +440,9 @@ namespace Necrocis
             hasImpacted = true;
             initialized = false;
             onEnemyHit = null;
+            onDirectPlayerHit = null;
+            resolveDirectDamage = null;
+            ReleaseItemCast();
             hitEnemyIds.Clear();
         }
     }

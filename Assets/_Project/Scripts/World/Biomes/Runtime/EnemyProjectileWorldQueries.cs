@@ -71,7 +71,11 @@ namespace Necrocis
 
         public static bool HasClearFlightPath(Vector3 from, Vector3 to, float radius)
         {
-            if (!HasClearPath(from, to)) return false;
+            return HasClearPath(from, to) && HasWalkableFlightCells(from, to, radius);
+        }
+
+        internal static bool HasWalkableFlightCells(Vector3 from, Vector3 to, float radius)
+        {
             BiomeManager biome = BiomeManager.Active;
             if (biome == null) return true;
             Vector2 a = Planar(from), b = Planar(to);

@@ -58,28 +58,39 @@ namespace Necrocis
         {
             if (stats == null || stats.IsDead || deathNotified || request.Amount <= 0f) return DamageResult.Invalid;
             if ((health != null && health.IsInvincible) || (player != null && player.IsDashInvincible))
+            {
+                effects?.SettleImperfectRegeneration();
                 return new DamageResult(true, 0f, DamageBlockReason.Invincible);
+            }
             effects?.NotifyCombatInteraction();
+            effects?.SyncCombatRecovery(); // Settle due combat healing against the pre-hit HP.
             EnemyController attacker = request.Source;
             Vector3 sourcePosition = attacker != null ? attacker.transform.position : transform.position - Vector3.forward;
-            float amount = effects != null ? effects.ProcessIncomingDamage(request.Amount, attacker) : request.Amount;
+            // Freeze 071 before defense callbacks. 070, shields and 063 resolve once in that order.
+            ItemDamageReflection reflection = effects != null ? effects.CaptureDamageReflection() : default;
+            float amount = effects != null ? effects.ProcessIncomingDamage(request.Amount) : request.Amount;
             if (amount <= 0f) return new DamageResult(true, 0f, DamageBlockReason.Absorbed);
-            uint attackerGeneration = attacker != null ? attacker.SpawnGeneration : 0;
             DamageResult result = ApplyFinalDamage(amount, request.EffectSource, sourcePosition, true);
-            if (request.IsCombatDamage && result.HpApplied > 0)
-            {
-                if (attacker != null && attacker.SpawnGeneration == attackerGeneration) effects?.ReflectAppliedDamage(attacker, result.HpApplied);
-            }
+            // Use committed loss, not pending fractional damage or HP changed by later callbacks.
+            // Resolve the request again: callbacks may have recycled the attacker into a new life.
+            if (result.HitAccepted) reflection.Apply(result.HpApplied, request.Source);
             return result;
         }
 
-        public DamageResult ApplyBypassDamage(float amount, HealthEffectSource source)
+        public DamageResult ApplyBypassDamage(float amount, HealthEffectSource source) =>
+            ApplyUnmitigatedDamage(amount, source, isHealthCost: false);
+
+        internal DamageResult PayHealthCost(float amount, HealthEffectSource source) =>
+            ApplyUnmitigatedDamage(amount, source, isHealthCost: true);
+
+        private DamageResult ApplyUnmitigatedDamage(float amount, HealthEffectSource source, bool isHealthCost)
         {
             if (stats == null || stats.IsDead || deathNotified || amount <= 0f) return DamageResult.Invalid;
-            return ApplyFinalDamage(amount, source, transform.position - Vector3.forward, false);
+            effects?.SyncCombatRecovery();
+            return ApplyFinalDamage(amount, source, transform.position - Vector3.forward, false, isHealthCost);
         }
 
-        private DamageResult ApplyFinalDamage(float amount, HealthEffectSource source, Vector3 sourcePosition, bool showHit)
+        private DamageResult ApplyFinalDamage(float amount, HealthEffectSource source, Vector3 sourcePosition, bool showHit, bool isHealthCost = false)
         {
             HealthDeltaPreview preview = stats.PreviewDamage(amount, source);
             float? revivalHealth = null;
@@ -89,13 +100,11 @@ namespace Necrocis
                 revivalHealth = reviveHealth;
             if (showHit && preview.WholeUnits >= 1f && !revivalHealth.HasValue)
                 AudioManager.Instance?.PlaySFX("PlayerHit");
-            if (!stats.TryApplyDamage(preview, out float applied, revivalHealth)) return DamageResult.Invalid;
+            if (!stats.TryApplyDamage(preview, out float applied, revivalHealth, isHealthCost,
+                onRevivalCommitted: revivalHealth.HasValue ? CommitRevival : null)) return DamageResult.Invalid;
             if (applied > 0f) SaveService.RecordPlayerHit(applied, stats.IsDead);
             if (revivalHealth.HasValue)
             {
-                ownerStats?.AdvanceHealthEffectGeneration();
-                deathNotified = false;
-                health?.BeginRevivalProtection();
                 return new DamageResult(true, applied, revived: true);
             }
             if (showHit && applied >= 1f)
@@ -104,6 +113,14 @@ namespace Necrocis
                 if (!stats.IsDead) health?.BeginHitProtection();
             }
             return new DamageResult(true, applied, died: stats.IsDead);
+        }
+
+        // A save or another incoming hit from an HP callback must observe the revived life.
+        private void CommitRevival()
+        {
+            ownerStats?.AdvanceHealthEffectGeneration();
+            deathNotified = false;
+            health?.BeginRevivalProtection();
         }
 
         private void HandleHealthChanged(CharacterStats sender, CharacterHealthChangedEventArgs args)
@@ -125,8 +142,8 @@ namespace Necrocis
                 {
                     if (ownerStats != null) ownerStats.BeginHealthLifetime();
                     else stats.BeginHealthLifetime();
-                    stats.AdjustCurrentHealth(Mathf.Clamp(reviveHealth, Mathf.Min(1f, stats.MaxHealth), stats.MaxHealth));
                     health?.BeginRevivalProtection();
+                    stats.AdjustCurrentHealth(Mathf.Clamp(reviveHealth, Mathf.Min(1f, stats.MaxHealth), stats.MaxHealth));
                     return true;
                 }
                 deathNotified = true;

@@ -23,6 +23,8 @@ namespace Necrocis
     public interface ISkillCooldownDisplay
     {
         UnityEngine.Object Owner {get;}
+        bool IsValveAccelerating {get;}
+        bool CanReturnToMuscle {get;}
         float GetRemainingCooldown(int slot);
         CooldownSnapshot GetCooldownSnapshot(int slot);
         event Action<int,float> CooldownStarted;
@@ -41,7 +43,6 @@ namespace Necrocis
         int MaxItemSlots {get;}
         bool IsRestoringSavedItems {get;}
         IReadOnlyList<IInventoryItemView> AcquiredItems {get;}
-        bool RemoveItem(string itemId);
         event Action<IInventoryItemView> ItemAcquired;
         event Action<IInventoryItemView> ItemRemoved;
     }

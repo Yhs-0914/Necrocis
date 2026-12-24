@@ -9,16 +9,15 @@ namespace Necrocis
     /// </summary>
     public static class CombatVfx
     {
+        private static int lastWideSkillImpulseFrame = -1;
         private const string ImpactPoolName = "CombatVfx.Impact";
         private const string MeleeArcPoolName = "CombatVfx.MeleeArc";
-        private const string ItemPickupPoolName = "CombatVfx.ItemPickup";
         private const string LevelUpPoolName = "CombatVfx.LevelUp";
         private const string JobChangePoolName = "CombatVfx.JobChange";
         private const string BossEncounterPoolName = "CombatVfx.BossEncounter.V3";
 
         private static readonly Func<GameObject> CreateImpactFunc = CombatImpactVfx.CreateObject;
         private static readonly Func<GameObject> CreateMeleeArcFunc = MeleeArcVfx.CreateObject;
-        private static readonly Func<GameObject> CreateItemPickupFunc = ItemPickupVfx.CreateObject;
         private static readonly Func<GameObject> CreateLevelUpFunc = LevelUpVfx.CreateObject;
         private static readonly Func<GameObject> CreateJobChangeFunc = JobChangeVfx.CreateObject;
         private static readonly Func<GameObject> CreateBossEncounterFunc = BossEncounterVfx.CreateObject;
@@ -27,7 +26,6 @@ namespace Necrocis
         private static readonly Color WarmCell = new Color(1f, 0.5f, 0.18f, 0.85f);
         private static readonly Color NecroticPurple = new Color(0.38f, 0.035f, 0.28f, 0.86f);
         private static readonly Color BoneWhite = new Color(1f, 0.93f, 0.72f, 0.95f);
-        internal static readonly Color GuardTint = new Color(.42f, .91f, 1f);
 
         public static void PlayEnemySpawn(EnemyController enemy)
         {
@@ -55,9 +53,11 @@ namespace Necrocis
                 0f);
         }
 
-        private static float shakeWindowEnd, strongestHit;
+        public static void PlayEnemyHit(EnemyController enemy, float damage, bool lethal)
+            => PlayEnemyHit(enemy, damage, lethal, bodyFlashOnly: false);
 
-        public static void PlayEnemyHit(EnemyController enemy, float damage, bool lethal, float weight = 0f)
+        internal static void PlayEnemyHit(EnemyController enemy, float damage, bool lethal, bool bodyFlashOnly,
+            HealthEffectSource source = default)
         {
             if (enemy == null || !TryGetVisualContext(enemy.transform, out Vector3 center, out float targetScale))
             {
@@ -69,14 +69,32 @@ namespace Necrocis
             {
                 flash = enemy.gameObject.AddComponent<CombatHitFlash>();
             }
-            bool heavy = weight >= .75f;
-            flash.Flash(lethal || heavy ? BoneWhite : new Color(1f, .56f, .48f),
-                lethal ? .16f : Mathf.Lerp(.085f, .145f, weight));
+            flash.Flash(lethal ? BoneWhite : new Color(1f, 0.72f, 0.62f, 1f), lethal ? 0.1f : 0.065f);
 
             if (!IsNearView(center))
             {
                 return;
             }
+
+            const int fragments = 8, mist = 3;
+            // A wide attack supplies its own contact art. Keep the tint and a single
+            // impulse on each hit frame, even when poison explosions chain together.
+            if (!lethal && source.EffectId is "skill/warrior/E" or "skill/archer/R" or "skill/archer/R/virus-explosion")
+            {
+                if (damage > 0f && lastWideSkillImpulseFrame != Time.frameCount)
+                {
+                    lastWideSkillImpulseFrame = Time.frameCount;
+                    AddCameraShake(.045f, .09f);
+                }
+                CombatImpactVfx.SkipBurst(fragments, mist);
+                return;
+            }
+
+            // Item contacts such as 102 and 105 share the parent strike's impulse.
+            if (!lethal && bodyFlashOnly && lastWideSkillImpulseFrame == Time.frameCount
+                && source.EffectId.StartsWith("item/", StringComparison.Ordinal)) return;
+            if (damage > 0f) AddCameraShake(lethal ? 0.16f : 0.045f, lethal ? 0.22f : 0.09f);
+            if (bodyFlashOnly && !lethal) return;
 
             Vector3 direction = Vector3.zero;
             PlayerController player = PlayerController.Instance;
@@ -87,32 +105,18 @@ namespace Necrocis
             }
 
             float damageScale = Mathf.Clamp(0.82f + Mathf.Log10(1f + Mathf.Max(0f, damage)) * 0.24f, 0.82f, 1.45f);
-            float scale = targetScale * damageScale * (lethal ? 1.3f : Mathf.Lerp(.68f, 1.04f, weight));
+            float scale = targetScale * damageScale * (lethal ? 1.3f : 0.78f);
             SpawnImpact(
                 center,
                 direction,
                 scale,
                 lethal ? BloodRed : new Color(1f, 0.12f, 0.18f, 0.86f),
-                lethal ? NecroticPurple : heavy ? BoneWhite : WarmCell,
-                lethal ? 18 : heavy ? 11 : 6,
-                lethal ? 7 : heavy ? 3 : 1,
-                lethal ? .46f : heavy ? .28f : .19f,
-                lethal || heavy,
-                .78f);
-
-            // The camera adds impulses. A volley should only contribute its strongest hit.
-            float now = Time.unscaledTime;
-            if (now >= shakeWindowEnd || now < shakeWindowEnd - .075f)
-            {
-                shakeWindowEnd = now + .075f;
-                strongestHit = 0f;
-            }
-            float strength = lethal ? .15f : Mathf.Lerp(.022f, .098f, weight);
-            if (strength > strongestHit)
-            {
-                AddCameraShake(strength - strongestHit, lethal ? .19f : heavy ? .125f : .075f);
-                strongestHit = strength;
-            }
+                lethal ? NecroticPurple : WarmCell,
+                lethal ? 18 : fragments,
+                lethal ? 7 : mist,
+                lethal ? 0.46f : 0.25f,
+                lethal,
+                0.78f);
         }
 
         public static void PlayPlayerHit(Transform player, Vector3 sourcePosition, float damage, bool lethal)
@@ -145,6 +149,8 @@ namespace Necrocis
             DamageVignetteOverlay.Pulse(lethal ? 0.42f : Mathf.Lerp(0.16f, 0.25f, damageWeight), lethal ? 0.55f : 0.28f);
             AddCameraShake(lethal ? 0.25f : Mathf.Lerp(0.09f, 0.15f, damageWeight), lethal ? 0.32f : 0.18f);
         }
+
+        internal static readonly Color GuardTint = new Color(.42f, .91f, 1f);
 
         public static void PlaySkillCast(Transform player, PlayerClassType job, Vector3 facing, bool second)
         {
@@ -197,36 +203,124 @@ namespace Necrocis
         }
 
         public static void PlayRangedMuzzle(Vector3 origin, Vector3 direction)
+            => PlayRangedMuzzle(origin, direction, null);
+
+        internal static void PlayRangedMuzzle(Vector3 origin, Vector3 direction, SpriteRenderer body)
         {
             SpawnImpact(
                 origin,
                 direction,
-                0.36f,
+                0.48f,
                 BoneWhite,
                 WarmCell,
                 7,
                 2,
-                0.13f,
-                false,
-                0.94f);
+                0.19f,
+                true,
+                0.94f,
+                body);
         }
 
-        public static void PlayProjectileImpact(Vector3 position, Vector3 direction, DamageResult result)
+        public static void PlayProjectileImpact(Vector3 position, Vector3 direction)
         {
-            if (!result.HitAccepted) return;
-            bool guarded = result.HpBlock != DamageBlockReason.None;
-            bool damaging = result.HpApplied > 0f;
             SpawnImpact(
                 position,
-                guarded ? -direction : direction,
-                guarded ? .64f : damaging ? .48f : .24f,
-                guarded ? GuardTint : BoneWhite,
-                guarded ? GuardTint : damaging ? BloodRed : BoneWhite,
+                direction,
+                0.38f,
+                BoneWhite,
+                new Color(1f, 0.18f, 0.2f, 0.82f),
                 5,
                 1,
-                guarded ? .21f : .15f,
-                guarded,
+                0.17f,
+                false,
                 0.9f);
+        }
+
+        public static void PlayWallReflection(Vector3 contact, Vector3 outgoing)
+        {
+            SpawnImpact(contact, outgoing, 0.35f, BoneWhite, WarmCell, 4, 0, 0.15f, true, 0.9f);
+        }
+
+        internal static void PlayAfterimageFiber(Vector3 position, Vector3 direction)
+        {
+            SpawnImpact(position, direction, 1.25f, new Color(.82f, .94f, 1f, .96f),
+                new Color(.32f, .74f, 1f, .9f), 12, 3, .26f, true, .85f);
+        }
+
+        internal static void PlayElasticJoint(Vector3 position, Vector3 direction)
+        {
+            SpawnImpact(position + Vector3.up * .18f, -direction, .9f, new Color(1f, .85f, .72f, .9f),
+                new Color(.96f, .42f, .24f, .85f), 8, 2, .21f, true, .85f);
+        }
+
+        internal static void PlayTwinStep(Vector3 position, Vector3 direction)
+        {
+            Vector3 side = Vector3.Cross(Vector3.up, direction) * .24f;
+            Vector3 feet = position + Vector3.up * .2f;
+            var bright = new Color(1f, .86f, .68f, .95f);
+            var warm = new Color(.96f, .42f, .26f, .9f);
+            SpawnImpact(feet + side, -direction, .8f, bright, warm, 6, 1, .24f, true, .9f);
+            SpawnImpact(feet - side - direction * .28f, -direction, .63f, warm, bright, 4, 0, .18f, true, .9f);
+        }
+
+        internal static void PlayFrozenFissure(Vector3 position)
+        {
+            SpawnImpact(position + Vector3.up * .58f, Vector3.zero, 1.48f,
+                new Color(.79f, .98f, 1f, .96f), new Color(.25f, .63f, .92f, .95f), 11, 2, .54f, true, 0f);
+        }
+
+        internal static void PlayBloodtrailReceptor(Vector3 position, Vector3 direction)
+        {
+            SpawnImpact(position + Vector3.up * .20f, -direction, 1.02f,
+                new Color(1f, .48f, .43f, .94f), new Color(.74f, .16f, .23f, .9f),
+                8, 1, .4f, false, .84f);
+        }
+
+        internal static void PlayClotDisruptor(Vector3 position)
+        {
+            SpawnImpact(position + Vector3.up * .57f, Vector3.zero, 1.2f,
+                new Color(1f, .77f, .66f, .94f), new Color(.72f, .12f, .24f, .93f), 10, 2, .5f, true, 0f);
+        }
+
+        internal static void PlayCompoundAntigen(Vector3 position)
+        {
+            Vector3 center = position + Vector3.up * .62f;
+            var crimson = new Color(.96f, .34f, .44f, .96f);
+            var frost = new Color(.58f, .87f, 1f, .96f);
+            var amber = new Color(.86f, .96f, .38f, .95f);
+            SpawnImpact(center, Vector3.zero, 1.62f, amber, frost, 12, 2, .54f, true, 0f);
+            SpawnImpact(center, Vector3.zero, .94f, crimson, amber, 6, 0, .4f, false, 0f);
+        }
+
+        internal static void PlayNerveWick(Vector3 position)
+        {
+            Vector3 center = position + Vector3.up * .64f;
+            var venom = new Color(.83f, .98f, .32f, .96f);
+            var wound = new Color(.82f, .20f, .28f, .93f);
+            SpawnImpact(center, Vector3.zero, 1.45f, venom, wound, 11, 1, .48f, true, .72f);
+        }
+
+        internal static void PlaySlowCoagulum(Vector3 position)
+        {
+            Vector3 center = position + Vector3.up * .64f;
+            var frost = new Color(.69f, .92f, 1f, .98f);
+            var clot = new Color(.70f, .20f, .35f, .92f);
+            SpawnImpact(center, Vector3.zero, 1.52f, frost, clot, 10, 1, .55f, true, .8f);
+        }
+
+        internal static void PlaySerumLeech(Vector3 center)
+        {
+            var serum = new Color(.99f, .87f, .53f, .97f);
+            var vein = new Color(.75f, .26f, .40f, .9f);
+            SpawnImpact(center, Vector3.zero, 1.42f, serum, vein, 12, 2, .55f, true, .66f);
+        }
+
+        internal static void PlayColdBloom(Vector3 origin)
+        {
+            Vector3 center = origin + Vector3.up * .5f;
+            var ice = new Color(.71f, .95f, 1f, .98f);
+            var blue = new Color(.31f, .55f, .94f, .9f);
+            SpawnImpact(center, Vector3.zero, 1.75f, ice, blue, 13, 2, .58f, true, .66f);
         }
 
         public static void PlayHostileProjectileImpact(Vector3 position, Vector3 direction)
@@ -269,47 +363,6 @@ namespace Necrocis
                 0.22f,
                 true,
                 0.88f);
-        }
-
-        public static void PlayItemPickup(
-            Vector3 visualPosition,
-            Transform collector,
-            PlayerItemCategory category)
-        {
-            if (collector == null || !IsNearView(visualPosition))
-            {
-                return;
-            }
-
-            Color primary = GetItemCategoryColor(category);
-            Color accent = Color.Lerp(primary, BoneWhite, 0.72f);
-            Vector3 collectorCenter = collector.position + Vector3.up * 0.7f;
-            float collectorScale = 1f;
-            if (TryGetPlayerPresentationContext(
-                    collector,
-                    out _,
-                    out Vector3 presentationCenter,
-                    out float presentationScale))
-            {
-                collectorCenter = presentationCenter;
-                collectorScale = presentationScale;
-            }
-
-            GameObject pickupObject = RuntimePool.Acquire(ItemPickupPoolName, CreateItemPickupFunc);
-            if (pickupObject != null && pickupObject.TryGetComponent(out ItemPickupVfx pickupVfx))
-            {
-                pickupVfx.Show(
-                    visualPosition,
-                    collector,
-                    collectorCenter,
-                    primary,
-                    accent,
-                    collectorScale);
-            }
-            else
-            {
-                RuntimePool.Release(pickupObject);
-            }
         }
 
         public static void PlayLevelUp(Transform player)
@@ -456,7 +509,8 @@ namespace Necrocis
             int mist,
             float duration,
             bool ring,
-            float directionalBias)
+            float directionalBias,
+            SpriteRenderer muzzleBody = null)
         {
             if (!IsNearView(position))
             {
@@ -480,7 +534,8 @@ namespace Necrocis
                 mist,
                 duration,
                 ring,
-                directionalBias);
+                directionalBias,
+                muzzleBody);
         }
 
         private static bool TryGetVisualContext(Transform target, out Vector3 center, out float scale)
@@ -771,21 +826,6 @@ namespace Necrocis
                 && viewport.x <= 0.92f
                 && viewport.y >= 0.1f
                 && viewport.y <= 0.9f;
-        }
-
-        private static Color GetItemCategoryColor(PlayerItemCategory category)
-        {
-            return category switch
-            {
-                PlayerItemCategory.AttackStyle => new Color(1f, 0.28f, 0.08f, 0.95f),
-                PlayerItemCategory.HighRiskHighReturn => new Color(0.76f, 0.08f, 0.62f, 0.95f),
-                PlayerItemCategory.SurvivalDefense => new Color(0.18f, 0.88f, 0.92f, 0.95f),
-                PlayerItemCategory.SummonPet => new Color(0.28f, 0.92f, 0.42f, 0.95f),
-                PlayerItemCategory.ChainClear => new Color(0.32f, 0.56f, 1f, 0.95f),
-                PlayerItemCategory.BossSpecialized => new Color(1f, 0.72f, 0.12f, 0.98f),
-                PlayerItemCategory.FunRandom => new Color(1f, 0.24f, 0.78f, 0.95f),
-                _ => new Color(0.96f, 0.08f, 0.2f, 0.95f)
-            };
         }
 
         private static void AddCameraShake(float strength, float duration)

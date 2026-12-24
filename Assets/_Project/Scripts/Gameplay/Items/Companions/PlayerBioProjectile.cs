@@ -118,7 +118,7 @@ namespace Necrocis
                 else PoseBurst(t);
                 return;
             }
-            if (RetiredItemHealthSources.Contains(damageSource) || !ItemEnemyQueries.IsTargetable(target) || target.SpawnGeneration != targetGeneration)
+            if (!ItemEnemyQueries.IsTargetable(target) || target.SpawnGeneration != targetGeneration)
             {
                 ReleaseSelf();
                 return;

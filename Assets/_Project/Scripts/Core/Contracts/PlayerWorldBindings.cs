@@ -11,6 +11,7 @@ namespace Necrocis
     public static class PlayerWorldBindings
     {
         public static Func<IPlayerWorldSurface> ResolveSurface;
+        public static Func<Vector3, Vector3, float, bool> HasProjectilePath;
         public static Func<Transform> ResolvePlayerTransform;
         public static Func<Vector3,Vector3,Vector2,bool> CanTraverse;
         public static Action<IPlayerTerrainQueries> ConnectTerrain;

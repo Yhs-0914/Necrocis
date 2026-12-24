@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace Necrocis
@@ -55,8 +54,7 @@ namespace Necrocis
                 itemManager.PopulateBasicProjectileTemplateItems();
             }
 
-            List<PlayerItemManager.PlayerItemEntry> candidates = BuildCandidates(itemManager.ItemEntries);
-            if (candidates.Count == 0)
+            if (itemManager.RewardItemIds.Count == 0)
             {
                 return;
             }
@@ -88,7 +86,8 @@ namespace Necrocis
             bool snapToWalkableGround = true, bool ignoreBiomeScope = false)
         {
             var inventory = PlayerItemManager.Instance;
-            if (inventory == null || !inventory.TryGetItemEntry(itemId, out var preferred)) return false;
+            if (inventory == null || !inventory.IsRewardCandidate(itemId)
+                || !inventory.TryGetItemEntry(itemId, out var preferred)) return false;
             var biome = BiomeManager.Active;
             if (!ignoreBiomeScope && spawnOnlyInIntestine && (biome == null || biome.BiomeType != BiomeType.Intestine)) return false;
             return TrySpawnChoiceRewardAt("item." + System.Guid.NewGuid().ToString("N"), worldPosition, preferred, snapToWalkableGround);
@@ -97,28 +96,6 @@ namespace Necrocis
         public void SetAutoSpawnOnStart(bool enabled)
         {
             autoSpawnOnStart = enabled;
-        }
-
-        private List<PlayerItemManager.PlayerItemEntry> BuildCandidates(IReadOnlyList<PlayerItemManager.PlayerItemEntry> entries)
-        {
-            List<PlayerItemManager.PlayerItemEntry> result = new List<PlayerItemManager.PlayerItemEntry>();
-            if (entries == null)
-            {
-                return result;
-            }
-
-            for (int i = 0; i < entries.Count; i++)
-            {
-                PlayerItemManager.PlayerItemEntry entry = entries[i];
-                if (entry == null || string.IsNullOrWhiteSpace(entry.ItemId))
-                {
-                    continue;
-                }
-
-                result.Add(entry);
-            }
-
-            return result;
         }
 
         private bool TryFindNearestWalkableSpawnPosition(

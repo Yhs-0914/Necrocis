@@ -36,7 +36,7 @@ namespace Necrocis
             var catalog = new HashSet<string>(inventory.ItemEntries.Where(item => item != null).Select(item => item.ItemId), StringComparer.OrdinalIgnoreCase);
             var owned = inventory.OwnedItemIds;
             var purchased = new HashSet<string>(stock.purchasedItemIds, StringComparer.OrdinalIgnoreCase);
-            bool IsEligible(string id) => inventory.CanAcquireItem(id) && MerchantItemPricing.TryQuote(id, owned, out _);
+            bool IsEligible(string id) => inventory.IsRewardCandidate(id) && inventory.CanAcquireItem(id) && MerchantItemPricing.TryQuote(id, owned, out _);
             // Keep valid saved offers and sold-out slots when refreshing stock.
             var offers = stock.itemIds.Where(id => !string.IsNullOrWhiteSpace(id) && catalog.Contains(id)
                     && (purchased.Contains(id) || IsEligible(id)))
@@ -89,7 +89,7 @@ namespace Necrocis
                 stock.purchasedItemIds ??= new List<string>();
                 if (stock.purchasedItemIds.Contains(itemId)) { message = "이미 판매된 상품입니다."; return false; }
                 var owned = inventory.OwnedItemIds.ToArray();
-                if (!MerchantItemPricing.TryQuote(itemId, owned, out var quote) || !inventory.CanAcquireItem(itemId))
+                if (!inventory.IsRewardCandidate(itemId) || !MerchantItemPricing.TryQuote(itemId, owned, out var quote) || !inventory.CanAcquireItem(itemId))
                 { message = "이미 같은 아이템이나 상위 단계를 보유하고 있습니다."; return false; }
                 if (!SaveService.PrepareMerchantPurchase(out message)) return false;
                 if (!SaveService.TrySpendCurrency(quote.Price)) { message = "재화가 부족합니다."; return false; }

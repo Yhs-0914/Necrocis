@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Text;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -21,24 +20,24 @@ namespace Necrocis
         [SerializeField] private int sortingOrder = 220;
 
         private PlayerItemManager itemManager;
+        private Text hitTestLabel;
         private ModalInputScope inputScope;
         private GameObject canvasObject;
         private GameObject panelObject;
         private Transform catalogContent;
         private Transform acquiredContent;
+        private InputField searchField;
+        private Text catalogEmptyText;
+        private Text acquiredEmptyText;
         private Text titleText;
         private Text summaryText;
         private Text detailText;
         private Text statusText;
-        private Text hitTestLabel;
-        private InputField searchField;
-        private string searchQuery = string.Empty;
-        private Font panelFont;
 
         private string selectedCatalogItemId;
         private string selectedAcquiredItemId;
-#endif
 
+#endif
         public static bool IsAvailable
         {
             get
@@ -106,13 +105,12 @@ namespace Necrocis
             RefreshHitTestLabel();
             inputScope = new ModalInputScope(this, canvasObject, false, HidePanel);
             RefreshLists();
+            searchField.ActivateInputField();
             UpdateStatus($"{toggleKey}: 테스트 패널 열기/닫기");
-            if (inputScope.CanInteract) searchField.ActivateInputField();
         }
 
         private void HidePanel()
         {
-            if (searchField != null) searchField.DeactivateInputField();
             inputScope?.Dispose(); inputScope = null;
             if (canvasObject != null) canvasObject.SetActive(false);
         }
@@ -165,16 +163,17 @@ namespace Necrocis
             summaryText = CreateLabel("Summary", panelObject.transform, new Vector2(0f, 420f), new Vector2(1740f, 42f), 26, TextAnchor.MiddleCenter);
             summaryText.color = new Color(0.77f, 0.89f, 0.98f, 1f);
 
-            CreateSearchField();
-
-            detailText = CreateLabel("Detail", panelObject.transform, new Vector2(0f, 310f), new Vector2(1740f, 50f), 24, TextAnchor.MiddleCenter);
+            detailText = CreateLabel("Detail", panelObject.transform, new Vector2(0f, 365f), new Vector2(1740f, 60f), 24, TextAnchor.MiddleCenter);
             detailText.color = new Color(0.93f, 0.93f, 0.93f, 1f);
 
-            CreateLabel("CatalogLabel", panelObject.transform, new Vector2(-450f, 260f), new Vector2(840f, 40f), 26, TextAnchor.MiddleLeft).text = "전체 아이템 목록";
-            CreateLabel("AcquiredLabel", panelObject.transform, new Vector2(450f, 260f), new Vector2(840f, 40f), 26, TextAnchor.MiddleLeft).text = "현재 보유 아이템";
+            CreateSearchField();
+            CreateLabel("CatalogLabel", panelObject.transform, new Vector2(-450f, 262f), new Vector2(840f, 38f), 26, TextAnchor.MiddleLeft).text = "전체 아이템 목록";
+            CreateLabel("AcquiredLabel", panelObject.transform, new Vector2(450f, 262f), new Vector2(840f, 38f), 26, TextAnchor.MiddleLeft).text = "현재 보유 아이템";
 
-            catalogContent = CreateScrollList(panelObject.transform, new Vector2(-450f, -35f), new Vector2(840f, 550f));
-            acquiredContent = CreateScrollList(panelObject.transform, new Vector2(450f, -35f), new Vector2(840f, 550f));
+            catalogContent = CreateScrollList(panelObject.transform, new Vector2(-450f, -40f), new Vector2(840f, 560f));
+            acquiredContent = CreateScrollList(panelObject.transform, new Vector2(450f, -40f), new Vector2(840f, 560f));
+            catalogEmptyText = CreateSearchEmptyMessage(catalogContent);
+            acquiredEmptyText = CreateSearchEmptyMessage(acquiredContent);
 
             CreateActionButton("RefreshButton", panelObject.transform, new Vector2(-690f, -365f), new Vector2(220f, 68f), "새로고침", RefreshLists, new Color(0.2f, 0.3f, 0.42f, 1f));
             CreateActionButton("AddButton", panelObject.transform, new Vector2(-430f, -365f), new Vector2(260f, 68f), "선택 아이템 추가", AddSelectedCatalogItem, new Color(0.18f, 0.44f, 0.22f, 1f));
@@ -201,68 +200,74 @@ namespace Necrocis
 
         private void CreateSearchField()
         {
-            CreateLabel("SearchLabel", panelObject.transform, new Vector2(-800f, 365f), new Vector2(140f, 50f), 26, TextAnchor.MiddleLeft).text = "아이템 검색";
-            GameObject root = CreateUiObject("ItemSearch", panelObject.transform);
-            RectTransform rect = root.GetComponent<RectTransform>();
-            rect.anchoredPosition = new Vector2(-30f, 365f);
-            rect.sizeDelta = new Vector2(1340f, 52f);
+            GameObject root = CreateUiObject("SearchField", panelObject.transform);
+            RectTransform rect = (RectTransform)root.transform;
+            rect.anchoredPosition = new Vector2(-60f, 310f);
+            rect.sizeDelta = new Vector2(720f, 42f);
+
             Image background = root.AddComponent<Image>();
-            background.color = new Color(0.13f, 0.19f, 0.25f, 1f);
+            background.color = new Color(0.13f, 0.2f, 0.27f, 1f);
             searchField = root.AddComponent<InputField>();
             searchField.targetGraphic = background;
-            searchField.contentType = InputField.ContentType.Standard;
-            searchField.lineType = InputField.LineType.SingleLine;
-            searchField.characterLimit = 80;
-            Text valueText = CreateLabel("SearchText", root.transform, Vector2.zero, Vector2.zero, 24, TextAnchor.MiddleLeft);
-            Text placeholder = CreateLabel("Placeholder", root.transform, Vector2.zero, Vector2.zero, 24, TextAnchor.MiddleLeft);
-            placeholder.text = "한글 이름 또는 아이템 ID 입력 (예: 점액, 혈액드론)";
-            placeholder.color = new Color(0.65f, 0.71f, 0.78f, 1f);
-            foreach (Text text in new[] { valueText, placeholder })
-            {
-                text.horizontalOverflow = HorizontalWrapMode.Overflow;
-                text.supportRichText = false;
-                text.raycastTarget = false;
-                text.rectTransform.anchorMin = Vector2.zero;
-                text.rectTransform.anchorMax = Vector2.one;
-                text.rectTransform.offsetMin = new Vector2(14f, 6f);
-                text.rectTransform.offsetMax = new Vector2(-14f, -6f);
-            }
-            searchField.textComponent = valueText;
-            searchField.placeholder = placeholder;
-            searchField.onValueChanged.AddListener(HandleSearchChanged);
-            CreateActionButton("ClearSearchButton", panelObject.transform, new Vector2(770f, 365f), new Vector2(180f, 52f),
-                "검색 초기화", () => { searchField.text = string.Empty; searchField.ActivateInputField(); }, new Color(.2f, .3f, .42f, 1f));
+            searchField.textComponent = CreateSearchText(root.transform, "Text", "");
+            searchField.placeholder = CreateSearchText(root.transform, "Placeholder", "아이템 이름 또는 ID 검색");
+            searchField.placeholder.color = new Color(0.71f, 0.77f, 0.83f, 1f);
+            searchField.onValueChanged.AddListener(ApplySearch);
+
+            CreateActionButton("ClearSearchButton", panelObject.transform, new Vector2(360f, 310f),
+                new Vector2(104f, 42f), "지우기", () =>
+                {
+                    searchField.text = string.Empty;
+                    searchField.ActivateInputField();
+                }, new Color(0.2f, 0.3f, 0.42f, 1f));
         }
 
-        private void HandleSearchChanged(string value)
+        private Text CreateSearchText(Transform parent, string name, string value)
         {
-            string query = NormalizeSearch(value);
-            if (string.Equals(searchQuery, query, StringComparison.Ordinal)) return;
-            searchQuery = query;
+            Text label = CreateLabel(name, parent, Vector2.zero, Vector2.zero, 24, TextAnchor.MiddleLeft);
+            label.text = value;
+            label.raycastTarget = false;
+            label.horizontalOverflow = HorizontalWrapMode.Overflow;
+            RectTransform rect = label.rectTransform;
+            rect.anchorMin = Vector2.zero;
+            rect.anchorMax = Vector2.one;
+            rect.offsetMin = new Vector2(14f, 2f);
+            rect.offsetMax = new Vector2(-14f, -2f);
+            return label;
+        }
+
+        private Text CreateSearchEmptyMessage(Transform content)
+        {
+            Text label = CreateLabel("NoSearchResults", content.parent, Vector2.zero,
+                new Vector2(600f, 40f), 24, TextAnchor.MiddleCenter);
+            label.text = "검색 결과가 없습니다.";
+            label.raycastTarget = false;
+            label.gameObject.SetActive(false);
+            return label;
+        }
+
+        private void ApplySearch(string _)
+        {
+            selectedCatalogItemId = null;
+            selectedAcquiredItemId = null;
+            detailText.text = string.Empty;
             RefreshLists();
-            foreach (Transform content in new[] { catalogContent, acquiredContent })
-            {
-                if (content == null) continue;
-                ScrollRect scroll = content.GetComponentInParent<ScrollRect>();
-                scroll.StopMovement();
-                scroll.verticalNormalizedPosition = 1f;
-                // Reset the content too: the layout height updates at the end of the frame.
-                ((RectTransform)content).anchoredPosition = Vector2.zero;
-            }
+            ScrollToTop(catalogContent);
+            ScrollToTop(acquiredContent);
         }
 
-        private static string NormalizeSearch(string value)
+        private static void ScrollToTop(Transform content)
         {
-            if (string.IsNullOrEmpty(value)) return string.Empty;
-            var result = new StringBuilder(value.Length);
-            foreach (char character in value.Normalize(NormalizationForm.FormC))
-                if (!char.IsWhiteSpace(character)) result.Append(character);
-            return result.ToString();
+            ScrollRect scroll = content.GetComponentInParent<ScrollRect>();
+            scroll.StopMovement();
+            ((RectTransform)content).anchoredPosition = Vector2.zero;
         }
 
-        private bool MatchesSearch(string displayName, string itemId) => searchQuery.Length == 0
-            || NormalizeSearch(displayName).IndexOf(searchQuery, StringComparison.OrdinalIgnoreCase) >= 0
-            || NormalizeSearch(itemId).IndexOf(searchQuery, StringComparison.OrdinalIgnoreCase) >= 0;
+        private static bool MatchesSearch(string name, string id, string query)
+        {
+            return query.Length == 0 || id.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0
+                || (name ?? string.Empty).IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0;
+        }
 
         private static void EnsureEventSystem()
         {
@@ -371,34 +376,26 @@ namespace Necrocis
                 return;
             }
 
-            for (int i = catalogContent.childCount - 1; i >= 0; i--)
-            {
-                GameObject row = catalogContent.GetChild(i).gameObject;
-                row.SetActive(false);
-                Destroy(row);
-            }
+            ClearRows(catalogContent);
+            ClearRows(acquiredContent);
 
-            for (int i = acquiredContent.childCount - 1; i >= 0; i--)
-            {
-                GameObject row = acquiredContent.GetChild(i).gameObject;
-                row.SetActive(false);
-                Destroy(row);
-            }
-
+            string query = searchField.text.Trim();
+            int catalogTotal = 0, acquiredTotal = 0;
+            int catalogMatches = 0;
+            int acquiredMatches = 0;
             IReadOnlyList<PlayerItemManager.PlayerItemEntry> entries = itemManager.ItemEntries;
-            int catalogMatches = 0, acquiredMatches = 0;
-            bool catalogSelectionVisible = false, acquiredSelectionVisible = false;
             for (int i = 0; i < entries.Count; i++)
             {
                 PlayerItemManager.PlayerItemEntry entry = entries[i];
-                if (entry == null || string.IsNullOrWhiteSpace(entry.ItemId))
+                // F8 bypasses level requirements, but only for active items.
+                if (entry == null || PlayerItemIds.IsExcludedFromRewards(entry.ItemId)) continue;
+                catalogTotal++;
+                if (!MatchesSearch(entry.DisplayName, entry.ItemId, query))
                 {
                     continue;
                 }
 
-                if (!MatchesSearch(entry.DisplayName, entry.ItemId)) continue;
                 catalogMatches++;
-
                 string label = $"{entry.DisplayName} ({entry.ItemId})";
                 if (!string.IsNullOrWhiteSpace(entry.Description))
                 {
@@ -406,8 +403,7 @@ namespace Necrocis
                 }
 
                 bool selected = string.Equals(selectedCatalogItemId, entry.ItemId, StringComparison.OrdinalIgnoreCase);
-                catalogSelectionVisible |= selected;
-                CreateItemRow(catalogContent, label, selected, () =>
+                CreateItemRow(catalogContent, entry.Icon, label, selected, () =>
                 {
                     selectedCatalogItemId = entry.ItemId;
                     detailText.text = $"선택: {entry.DisplayName} ({entry.ItemId})";
@@ -419,18 +415,17 @@ namespace Necrocis
             for (int i = 0; i < acquired.Count; i++)
             {
                 PlayerItemManager.AcquiredPlayerItem item = acquired[i];
-                if (item == null || string.IsNullOrWhiteSpace(item.ItemId))
+                if (item == null || PlayerItemIds.IsExcludedFromRewards(item.ItemId)) continue;
+                acquiredTotal++;
+                if (!MatchesSearch(item.DisplayName, item.ItemId, query))
                 {
                     continue;
                 }
 
-                if (!MatchesSearch(item.DisplayName, item.ItemId)) continue;
                 acquiredMatches++;
-
-                string label = $"{i + 1}. {item.DisplayName} ({item.ItemId})";
+                string label = $"{acquiredTotal}. {item.DisplayName} ({item.ItemId})";
                 bool selected = string.Equals(selectedAcquiredItemId, item.ItemId, StringComparison.OrdinalIgnoreCase);
-                acquiredSelectionVisible |= selected;
-                CreateItemRow(acquiredContent, label, selected, () =>
+                CreateItemRow(acquiredContent, item.Icon, label, selected, () =>
                 {
                     selectedAcquiredItemId = item.ItemId;
                     detailText.text = $"삭제 대상: {item.DisplayName} ({item.ItemId})";
@@ -438,29 +433,27 @@ namespace Necrocis
                 });
             }
 
-            bool selectionHidden = !catalogSelectionVisible && selectedCatalogItemId != null
-                || !acquiredSelectionVisible && selectedAcquiredItemId != null;
-            if (!catalogSelectionVisible) selectedCatalogItemId = null;
-            if (!acquiredSelectionVisible) selectedAcquiredItemId = null;
-            if (selectionHidden) detailText.text = "목록에서 아이템을 선택하세요.";
-            if (catalogMatches == 0) CreateEmptySearchRow(catalogContent, "검색 결과가 없습니다.");
-            if (acquiredMatches == 0) CreateEmptySearchRow(acquiredContent, searchQuery.Length > 0 ? "검색에 맞는 보유 아이템이 없습니다." : "보유 아이템이 없습니다.");
-            summaryText.text = searchQuery.Length == 0
-                ? $"보유: {itemManager.ItemCount}개 (제한 없음) | 카탈로그: {entries.Count}"
-                : $"검색 결과 | 전체 목록: {catalogMatches}/{entries.Count}개 | 보유 목록: {acquiredMatches}/{itemManager.ItemCount}개";
+            bool filtering = query.Length > 0;
+            catalogEmptyText.gameObject.SetActive(filtering && catalogMatches == 0);
+            acquiredEmptyText.gameObject.SetActive(filtering && acquiredMatches == 0);
+            summaryText.text = filtering
+                ? $"보유 검색: {acquiredMatches}/{acquiredTotal}개 | 카탈로그 검색: {catalogMatches}/{catalogTotal}개"
+                : $"보유: {acquiredTotal}개 (제한 없음) | 카탈로그: {catalogTotal}";
         }
 
-        private void CreateEmptySearchRow(Transform parent, string message)
+        private void ClearRows(Transform content)
         {
-            Text text = CreateLabel("EmptySearch", parent, Vector2.zero, new Vector2(0f, 62f), 24, TextAnchor.MiddleCenter);
-            text.text = message;
-            text.color = new Color(.65f, .71f, .78f, 1f);
+            foreach (Transform child in content)
+            {
+                child.gameObject.SetActive(false);
+                Destroy(child.gameObject);
+            }
         }
 
         private void AddSelectedCatalogItem()
         {
             if (!IsAvailable || inputScope?.CanInteract != true) return;
-            if (itemManager == null || string.IsNullOrWhiteSpace(selectedCatalogItemId))
+            if (itemManager == null || PlayerItemIds.IsExcludedFromRewards(selectedCatalogItemId))
             {
                 UpdateStatus("추가할 아이템을 먼저 선택하세요.");
                 return;
@@ -479,9 +472,15 @@ namespace Necrocis
         private void SpawnSelectedCatalogItemAtPlayer()
         {
             if (!IsAvailable || inputScope?.CanInteract != true) return;
-            if (itemManager == null || string.IsNullOrWhiteSpace(selectedCatalogItemId))
+            if (itemManager == null || PlayerItemIds.IsExcludedFromRewards(selectedCatalogItemId))
             {
                 UpdateStatus("생성할 아이템을 먼저 선택하세요.");
+                return;
+            }
+
+            if (!itemManager.IsRewardCandidate(selectedCatalogItemId))
+            {
+                UpdateStatus("현재 보상으로 생성할 수 없습니다. 직접 추가로 시험하세요.");
                 return;
             }
 
@@ -591,7 +590,7 @@ namespace Necrocis
             }
 
             string itemId = selectedAcquiredItemId;
-            if (string.IsNullOrWhiteSpace(itemId))
+            if (PlayerItemIds.IsExcludedFromRewards(itemId))
             {
                 UpdateStatus("삭제할 보유 아이템을 먼저 선택하세요.");
                 return;
@@ -619,9 +618,9 @@ namespace Necrocis
                 return;
             }
 
-            itemManager.ClearAllItems();
+            itemManager.ClearTestPanelItems();
             selectedAcquiredItemId = null;
-            UpdateStatus("모든 보유 아이템을 삭제했습니다.");
+            UpdateStatus("테스트 목록의 보유 아이템을 모두 삭제했습니다.");
             RefreshLists();
         }
 
@@ -695,7 +694,7 @@ namespace Necrocis
             }
         }
 
-        private void CreateItemRow(Transform parent, string label, bool selected, Action onClick)
+        private void CreateItemRow(Transform parent, Sprite icon, string label, bool selected, Action onClick)
         {
             GameObject row = CreateUiObject("Row", parent);
             RectTransform rowRect = row.GetComponent<RectTransform>();
@@ -709,14 +708,33 @@ namespace Necrocis
             Button button = row.AddComponent<Button>();
             button.onClick.AddListener(() => { if (inputScope?.CanInteract == true) onClick?.Invoke(); });
 
+            const float padding = 10f;
+            const float iconSize = 48f;
+            float textLeft = padding;
+            if (icon != null)
+            {
+                Image image = CreateUiObject("Icon", row.transform).AddComponent<Image>();
+                image.sprite = icon;
+                image.preserveAspect = true;
+                image.raycastTarget = false;
+                RectTransform iconRect = image.rectTransform;
+                iconRect.anchorMin = iconRect.anchorMax = new Vector2(0f, 0.5f);
+                iconRect.sizeDelta = new Vector2(iconSize, iconSize);
+                iconRect.anchoredPosition = new Vector2(padding + iconSize * 0.5f, 0f);
+                textLeft += iconSize + padding;
+            }
+
             Text rowText = CreateLabel("Text", row.transform, Vector2.zero, new Vector2(0f, 0f), 22, TextAnchor.MiddleLeft);
             rowText.text = label;
+            rowText.resizeTextForBestFit = true;
+            rowText.resizeTextMinSize = 16;
+            rowText.resizeTextMaxSize = rowText.fontSize;
             rowText.color = new Color(0.95f, 0.95f, 0.95f, 1f);
             RectTransform textRect = rowText.rectTransform;
             textRect.anchorMin = Vector2.zero;
             textRect.anchorMax = Vector2.one;
-            textRect.offsetMin = new Vector2(10f, 0f);
-            textRect.offsetMax = new Vector2(-10f, 0f);
+            textRect.offsetMin = new Vector2(textLeft, 0f);
+            textRect.offsetMax = new Vector2(-padding, 0f);
         }
 
         private void ToggleHitTests()
@@ -778,8 +796,7 @@ namespace Necrocis
             rect.sizeDelta = size;
 
             Text text = textObject.AddComponent<Text>();
-            if (panelFont == null) panelFont = Resources.Load<Font>("PFStardust") ?? Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            text.font = panelFont;
+            text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             text.fontSize = fontSize;
             text.alignment = alignment;
             text.horizontalOverflow = HorizontalWrapMode.Wrap;

@@ -25,8 +25,8 @@ namespace Necrocis
             }
             if (reward.collected) return reward;
             var offers = CampaignRewardRules.RefreshOffers(reward.itemChoices,
-                inventory.ItemEntries.Where(item => item != null).Select(item => item.ItemId),
-                inventory.AcquiredItems.Select(item => item.ItemId), preferred, UnityEngine.Random.Range(1, int.MaxValue));
+                inventory.RewardItemIds,
+                inventory.AcquiredItems.Select(item => item.ItemId), preferred, UnityEngine.Random.Range(1, int.MaxValue), LevelUpManager.GetCurrentJob(), LevelUpManager.GetCurrentLevel());
             bool changed = reward.itemChoices == null || !reward.itemChoices.SequenceEqual(offers, StringComparer.OrdinalIgnoreCase);
             reward.itemChoices = offers;
             if (isNew) reward = SaveService.RememberWorldReward(reward);
@@ -34,13 +34,11 @@ namespace Necrocis
             return reward;
         }
 
-        public static void PlayPickup(PlayerController player, string selected, Vector3 position)
+        public static void PlayPickupSound(PlayerItemManager inventory, string selected)
         {
             var category = PlayerItemCategory.BasicProjectile;
-            var inventory = player.GetComponent<PlayerItemManager>();
             if (inventory != null && inventory.TryGetItemEntry(selected, out var entry)) category = entry.Category;
             AudioManager.Instance?.PlayItemCategorySFX(category);
-            CombatVfx.PlayItemPickup(position, player.transform, category);
         }
     }
 }

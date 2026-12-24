@@ -7,6 +7,7 @@ namespace Necrocis
             ItemGroundPlacementBindings.Resolve=ItemGroundPlacementPolicy.Resolve;
             ItemInventoryBindings.Heal=(recipient,amount)=>{if(recipient is PlayerStats stats)stats.Heal(amount);};
             ItemInventoryBindings.SlotOverride=()=>DifficultyBalanceService.ActiveProfile?.items?.maxSlotsOverride??0;
+            ItemInventoryBindings.NormalizeCapacity = NormalizeCapacity;
             ItemInventoryBindings.DescriptionPolicy=()=>{
                 var config=LevelUpManager.Config;
                 return new ItemDescriptionPolicy(config!=null && config.bioGambleEnabled,config!=null?config.bioGambleMinDelta:0,config!=null?config.bioGambleMaxDelta:0);
@@ -35,8 +36,23 @@ namespace Necrocis
             };
             EnemyDefeatBindings.PlayerKillReaction=(enemy,allowHostSpawn)=>{
                 var player=PlayerController.Instance;
-                if(player!=null)player.GetComponent<PlayerItemCombatEffects>()?.NotifyEnemyDefeatedByPlayer(enemy, allowHostSpawn);
+                if(player!=null)player.GetComponent<PlayerItemCombatEffects>()?.NotifyResolvedEnemyDefeat(enemy, allowHostSpawn, enemy?.DefeatStatus.DualStatusLife);
             };
+        }
+
+        // Old slots saved nominal gains. Normalize only after all grants, penalties and
+        // completed contract milestones are in place, never partway through a restore.
+        private static void NormalizeCapacity(PlayerItemManager items)
+        {
+            var owner = items.GetComponent<PlayerStats>();
+            if (owner == null) return;
+            var stats = owner.RuntimeStats;
+            float excess = stats.ExcessMaximumHealth;
+            if (excess <= 0f) return;
+            excess = items.TrimCapacityGrants(stats, excess);
+            var effects = items.GetComponent<PlayerItemCombatEffects>();
+            if (excess > 0f && effects != null) excess = effects.TrimContractCapacity(excess);
+            if (excess > 0f) LevelUpManager.TrimCapacityGrants(stats, excess);
         }
     }
 }

@@ -46,6 +46,11 @@ namespace Necrocis
         public float damageRemainder;
         public float healingRemainder;
         public bool splitRegenerationUsed;
+        public double splitRevivalProtectionSecondsRemaining;
+        public int pendingLevelUpChoices;
+        public bool hasOpenLevelUpChoice;
+        public List<LevelUpRewardType> openStatChoices;
+        public List<LevelUpStatChoice> openLegacyChoices;
         public List<LevelUpStatChoice> selectionHistory = new List<LevelUpStatChoice>();
         public List<SavedStatModifierData> levelUpModifiers = new List<SavedStatModifierData>();
         public List<SavedItemStateData> items = new List<SavedItemStateData>();
@@ -60,17 +65,76 @@ namespace Necrocis
         public float value;
     }
 
+    public enum LinkAttackKind { None = 0, Melee = 1, Ranged = 2 }
+    public enum GrotesqueGrowthForm { None = 0, Small = 1, Large = 2 }
+    public enum MutationRampageStat { None = 0, AttackPower = 1, MoveSpeed = 2, AttackSpeed = 3 }
+
     [Serializable]
     public sealed class SavedItemStateData
     {
         public string itemId;
+        // Separately stored from milestone counts. A reward earned at the HP cap can grant zero.
+        public bool hasRecordedCapacity;
+        public float recordedCapacity;
         public int bloodContractKillProgress;
+        public int bloodContractHitProgress;
         public int bloodContractHealthGainCount;
         public bool splitRegenerationUsed;
-        public float decayOrganElapsedSeconds;
+        public double decayOrganElapsedSeconds;
+        public int ruptureMuscleAttacks;
+        public double ruptureMuscleDecayRemaining;
+        public bool imperfectRegenHealPending;
+        public double imperfectRegenHealRemaining;
+        public double imperfectRegenCooldownRemaining;
+        public double severanceReflexSecondsRemaining;
+        public double ciliatedSoleBuffRemaining;
+        public double ciliatedSoleCooldownRemaining;
+        public double afterimageFiberWindowRemaining;
+        public double afterimageFiberCooldownRemaining;
+        public double elasticJointBuffRemaining;
+        public double elasticJointCooldownRemaining;
+        public int serumLeechKillProgress;
+        public double serumLeechPauseRemaining;
+        public double coldBloomCooldownRemaining;
+        public double pressurePouchCooldownRemaining;
+        public double twinStepCooldownRemaining;
+        public LinkAttackKind linkItemLastAttack;
+        public int linkItemCount;
+        public double linkItemCooldownRemaining;
+        public double linkItemWindowRemaining;
         public float plateletMembraneShield;
         public float plateletMembraneCooldownRemaining;
         public float recoveryFactorCooldownRemaining;
+        public bool hasUnstableCoreRoll;
+        public float unstableCoreMultiplier;
+        public double unstableCoreSecondsRemaining;
+        public int rampageStacks;
+        public float rampageWalkSeconds;
+        public float rampageRestSeconds;
+        public int overheatStacks;
+        public float overheatSecondsRemaining;
+        public double electricChainCooldownRemaining;
+        public double infectionTransferCooldownRemaining;
+        public int macrophageStacks;
+        public double macrophageSecondsRemaining;
+        public int gluttonousOrganStacks;
+        public double gluttonousOrganSecondsRemaining;
+        public double berserkCellSecondsRemaining;
+        public CharacterStatType frenzyHormoneStat;
+        public double frenzyHormoneEffectRemaining;
+        public double frenzyHormoneCooldownRemaining;
+        public GrotesqueGrowthForm grotesqueGrowthForm;
+        public double grotesqueGrowthSecondsRemaining;
+        public MutationRampageStat mutationRampageStat;
+        public bool mutationRampageIsDebuff;
+        public double mutationRampageEffectRemaining;
+        public double mutationRampageRollRemaining;
+        public bool hasTentacleBindTimer;
+        public double tentacleBindSecondsRemaining;
+        public bool hasSporeSpawnTimer;
+        public double sporeSpawnSecondsRemaining;
+        public bool hasOrganTentacleTimer;
+        public float organTentacleSecondsRemaining;
     }
 
     [Serializable]

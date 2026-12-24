@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using UnityEngine;
-using static Necrocis.ItemCompanionResources;
 
 namespace Necrocis
 {
@@ -17,7 +16,10 @@ namespace Necrocis
         private EnemyController target;
         private uint targetGeneration;
         private float damage;
-        private float expireTime;
+        private double expireTime;
+        private bool sharedDamageSource;
+        private SpriteRenderer sporeBody;
+        private double bornAt;
         private float searchRadius;
         private float attackRadius;
         private float attackInterval;
@@ -26,7 +28,9 @@ namespace Necrocis
         private bool destroyOnAttack;
         private Sprite idleSprite;
         private Sprite[] attackSprites;
-        private SpriteRenderer infectionMarkerRenderer;
+        private InfectedHostVisual hostVisual;
+        private float groundOffset;
+        internal bool HasExpired => Time.timeAsDouble >= expireTime;
         private float attackVisualEndTime;
         private float attackVisualFrameTime;
         private uint healthGeneration;
@@ -47,11 +51,12 @@ namespace Necrocis
             float searchRadius,
             float attackRadius,
             float attackInterval,
-            bool destroyOnAttack)
+            bool destroyOnAttack, Sprite[] moveFrames = null, HealthEffectSource? source = null)
         {
             RetireHealthSource();
             unchecked { healthGeneration++; }
-            damageSource = HealthEffectSource.ForOwner(this, "bio-summon/attack", healthGeneration);
+            sharedDamageSource = source.HasValue;
+            damageSource = source ?? HealthEffectSource.ForOwner(this, "bio-summon/attack", healthGeneration);
             this.owner = owner;
             Kind = kind;
             this.damage = Mathf.Max(0f, damage);
@@ -65,7 +70,8 @@ namespace Necrocis
             attackVisualEndTime = 0f;
             attackVisualFrameTime = 0f;
             moveSpeed = kind == SummonKind.Spore ? 5.2f : 3.2f;
-            expireTime = Time.time + Mathf.Max(0.1f, lifetime);
+            bornAt = Time.timeAsDouble;
+            expireTime = bornAt + Mathf.Max(0.1f, lifetime);
 
             if (spriteRenderer == null)
             {
@@ -75,63 +81,51 @@ namespace Necrocis
             spriteRenderer.sprite = idleSprite;
             spriteRenderer.color = color;
             spriteRenderer.sortingOrder = kind == SummonKind.Spore ? 5100 : 5050;
-            spriteRenderer.enabled = true;
+            spriteRenderer.enabled = false;
             transform.localScale = visualScale;
             SyncBillboard();
 
             if (kind == SummonKind.InfectedHost)
             {
-                EnsureInfectionMarker();
-            }
-            else if (infectionMarkerRenderer != null)
-            {
-                infectionMarkerRenderer.enabled = false;
-            }
-        }
-
-        private void EnsureInfectionMarker()
-        {
-            Sprite markerSprite = TextureSpriteCache.LoadResourceSprite(InfectedHostEffectPath);
-            if (markerSprite == null)
-            {
-                return;
-            }
-
-            GameObject markerObject;
-            if (infectionMarkerRenderer == null)
-            {
-                markerObject = new GameObject("InfectedHostMarker");
-                markerObject.transform.SetParent(transform, false);
-                infectionMarkerRenderer = markerObject.AddComponent<SpriteRenderer>();
+                if (sporeBody != null) sporeBody.gameObject.SetActive(false);
+                if (hostVisual == null)
+                {
+                    var child = new GameObject("InfectedBody");
+                    child.transform.SetParent(transform, false);
+                    hostVisual = child.AddComponent<InfectedHostVisual>();
+                }
+                hostVisual.Show(idleSprite, moveFrames, attackSprites, color, spriteRenderer.sortingOrder);
             }
             else
             {
-                markerObject = infectionMarkerRenderer.gameObject;
+                if (hostVisual != null) hostVisual.gameObject.SetActive(false);
+                if (sporeBody == null)
+                {
+                    var child = new GameObject("SporeJumper");
+                    child.transform.SetParent(transform, false);
+                    sporeBody = child.AddComponent<SpriteRenderer>();
+                }
+                sporeBody.gameObject.SetActive(true);
+                sporeBody.sprite = idleSprite;
+                sporeBody.sortingOrder = spriteRenderer.sortingOrder;
+                sporeBody.color = color;
+                sporeBody.flipX = false;
+                AnimateSpore(Vector3.zero);
             }
-
-            markerObject.transform.localPosition = Vector3.zero;
-            markerObject.transform.localRotation = Quaternion.identity;
-            infectionMarkerRenderer.sprite = markerSprite;
-            infectionMarkerRenderer.color = Color.white;
-            infectionMarkerRenderer.sortingOrder = spriteRenderer.sortingOrder + 1;
-            infectionMarkerRenderer.enabled = true;
-
-            float parentScale = Mathf.Max(
-                0.0001f,
-                Mathf.Max(Mathf.Abs(transform.lossyScale.x), Mathf.Abs(transform.lossyScale.y)));
-            float markerScale = TextureSpriteCache.GetUniformScaleForWorldSize(markerSprite, 0.48f);
-            markerObject.transform.localScale = Vector3.one * (markerScale / parentScale);
+            var biome = BiomeManager.Active;
+            groundOffset = biome != null ? transform.position.y - biome.GetGroundHeight(transform.position) : 0f;
         }
 
         private void Update()
         {
-            if ((owner == null || !owner.IsAvailable) || Time.time >= expireTime)
+            if ((owner == null || !owner.IsAvailable) || HasExpired)
             {
                 ReleaseToPool();
                 return;
             }
 
-            UpdateAttackVisual();
+            if (Time.timeScale <= 0) return;
+            if (Kind != SummonKind.InfectedHost) UpdateAttackVisual();
             if (!ItemEnemyQueries.IsTargetable(target)||target.SpawnGeneration!=targetGeneration)
             {
                 target = owner.FindClosestEnemy(transform.position, searchRadius);
@@ -146,28 +140,36 @@ namespace Necrocis
 
             Vector3 toTarget = target.transform.position - transform.position;
             toTarget.y = 0f;
-            float attackDistance = attackRadius;
+            bool pouncing = Kind == SummonKind.Spore && toTarget.sqrMagnitude <= attackRadius * attackRadius;
+            float attackDistance = pouncing ? Mathf.Min(.25f, attackRadius) : attackRadius;
             if (toTarget.sqrMagnitude > attackDistance * attackDistance)
             {
-                Vector3 step = toTarget.normalized * moveSpeed * Time.deltaTime;
-                transform.position += step;
+                float speed = pouncing ? 2f * moveSpeed : moveSpeed;
+                Move(Vector3.ClampMagnitude(toTarget, speed * Time.deltaTime));
                 return;
             }
 
+            if (Kind == SummonKind.InfectedHost) hostVisual.Animate(Vector3.zero);
             if (Time.time < nextAttackTime)
             {
                 return;
             }
 
             nextAttackTime = Time.time + attackInterval;
-            StartAttackVisual();
+            if (Kind == SummonKind.InfectedHost)
+            {
+                hostVisual.Strike(toTarget);
+                hostVisual.Animate(Vector3.zero);
+            }
+            else StartAttackVisual();
             uint generation = healthGeneration;
-            if(target.LogicalLife!=null)healthRecipients.Add(target.LogicalLife);
+            if (!sharedDamageSource && target.LogicalLife != null) healthRecipients.Add(target.LogicalLife);
+            Vector3 impact = Kind == SummonKind.Spore ? target.transform.position + Vector3.up * .24f : transform.position;
             target.TakeCompanionDamage(damage, damageSource);
             if (generation != healthGeneration || !isActiveAndEnabled) return;
             if (destroyOnAttack)
             {
-                SpawnBurstVisual();
+                SporeDustBurst.Play(impact);
                 ReleaseToPool();
             }
         }
@@ -195,16 +197,16 @@ namespace Necrocis
 
             attackVisualEndTime = Time.time + 0.35f;
             attackVisualFrameTime = Time.time;
-            spriteRenderer.sprite = attackSprites[0] != null ? attackSprites[0] : idleSprite;
+            sporeBody.sprite = attackSprites[0] != null ? attackSprites[0] : idleSprite;
         }
 
         private void UpdateAttackVisual()
         {
             if (attackSprites == null || attackSprites.Length == 0 || Time.time >= attackVisualEndTime)
             {
-                if (spriteRenderer != null && spriteRenderer.sprite != idleSprite)
+                if (sporeBody != null && sporeBody.sprite != idleSprite)
                 {
-                    spriteRenderer.sprite = idleSprite;
+                    sporeBody.sprite = idleSprite;
                 }
 
                 return;
@@ -223,7 +225,7 @@ namespace Necrocis
             attackVisualFrameTime = Time.time;
             if (attackSprites[frameIndex] != null)
             {
-                spriteRenderer.sprite = attackSprites[frameIndex];
+                sporeBody.sprite = attackSprites[frameIndex];
             }
         }
 
@@ -239,23 +241,40 @@ namespace Necrocis
             toHome.y = 0f;
             if (toHome.sqrMagnitude <= 1.8f * 1.8f)
             {
+                if (Kind == SummonKind.InfectedHost) hostVisual.Animate(Vector3.zero);
+                else AnimateSpore(Vector3.zero);
                 return;
             }
 
-            transform.position += toHome.normalized * moveSpeed * 0.5f * Time.deltaTime;
+            Move(toHome.normalized * moveSpeed * 0.5f * Time.deltaTime);
         }
 
-        private void SpawnBurstVisual()
+        private void Move(Vector3 step)
         {
-            ItemEffectVisuals.SpawnPooledCircleVisual(
-                SporeBurstVisualPoolName,
-                "SporeBurstVisual",
-                transform.position,
-                0.9f,
-                new Color(0.52f, 1f, 0.45f, 0.45f),
-                5150,
-                0.18f,
-                TextureSpriteCache.LoadResourceSprite(SporeColonyEffectPath));
+            Vector3 next = transform.position + step;
+            var biome = BiomeManager.Active;
+            if (biome != null)
+            {
+                var tile = biome.WorldToGrid(next);
+                if (!biome.IsWalkable(tile.x, tile.y)) next = transform.position;
+                next.y = biome.GetGroundHeight(next) + groundOffset;
+            }
+            Vector3 travel = next - transform.position;
+            if (Kind == SummonKind.InfectedHost) hostVisual.Animate(travel);
+            else AnimateSpore(travel);
+            transform.position = next;
+        }
+
+        private void AnimateSpore(Vector3 travel)
+        {
+            bool hopping = travel.sqrMagnitude > .00001f;
+            float phase = Mathf.Repeat((float)(Time.timeAsDouble - bornAt) * (hopping ? 3.8f : 1.7f), 1);
+            float lift = Mathf.Sin(Mathf.PI * phase);
+            float height = .20f + lift * (hopping ? .30f : .08f);
+            sporeBody.transform.position = transform.position + Vector3.up * height;
+            sporeBody.transform.localScale = new Vector3(1.10f - .16f * lift, .83f + .23f * lift, 1);
+            float side = Vector3.Dot(travel, transform.right);
+            if (Mathf.Abs(side) > .001f) sporeBody.flipX = side < 0;
         }
 
         private void SyncBillboard()
